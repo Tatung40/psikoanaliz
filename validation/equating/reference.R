@@ -38,6 +38,10 @@ if (requireNamespace("equate", quietly = TRUE)) {
   }
   safe("ctt_neat_linear_levine_lts", { e <- equate(nx, ny, type = "linear", method = "levine", lts = TRUE); list(yx = e$concordance$yx) })
   safe("ctt_neat_linear_tucker_internal", { e <- equate(nx, ny, type = "linear", method = "tucker", internal = TRUE); list(yx = e$concordance$yx) })
+  safe("ctt_src_freqest", paste(deparse(equate:::freqest), collapse = "\n"))
+  safe("ctt_src_equipercentile", paste(deparse(equate:::equipercentile), collapse = "\n"))
+  safe("ctt_src_linear", paste(deparse(equate:::linear), collapse = "\n"))
+  safe("ctt_src_loglinear", paste(deparse(equate:::loglinear), collapse = "\n"))
   safe("ctt_eg_equate_formals", names(formals(equate:::equate.freqtab)))
 } else emit("ctt_unavailable", list(error = "equate not installed"))
 
@@ -63,6 +67,11 @@ if (!requireNamespace("plink", quietly = TRUE)) emit("plink_unavailable", list(e
       ose <- equate(out, method = "OSE", weights1 = wt, weights2 = wt, syn.weights = c(.5, .5), D = 1.7)
       list(tse = tse, ose = ose) })
   }
+  safe("plink_dich_1PL_equate_MM", {
+    px <- as.matrix(x[, c("a", "b", "c")]); py <- as.matrix(y[, c("a", "b", "c")]); px[, 3] <- 0; py[, 3] <- 0; px[, 1] <- 1; py[, 1] <- 1
+    pm <- as.poly.mod(nrow(px)); pars <- as.irt.pars(list(X = px, Y = py), common = common, cat = list(rep(2, nrow(px)), rep(2, nrow(py))), poly.mod = list(pm, pm), grp.names = c("X", "Y"))
+    out <- plink(pars, base.grp = 2, D = 1.7, weights.t = wt, weights.f = wt, rescale = "MM")
+    list(tse = equate(out, method = "TSE", D = 1.7), ose = equate(out, method = "OSE", weights1 = wt, weights2 = wt, syn.weights = c(.5, .5), D = 1.7)) })
   safe("plink_dich_prob", list(p = mixed(as.irt.pars(as.matrix(x[, c("a", "b", "c")]), cat = rep(2, nrow(x)),
        poly.mod = as.poly.mod(nrow(x))), theta = c(-2, 0, 1.5), D = 1.7)$prob))
   pp <- read.csv(paste0(F, "irt_poly.csv"))
@@ -83,6 +92,10 @@ if (!requireNamespace("plink", quietly = TRUE)) emit("plink_unavailable", list(e
     for (sym in c(FALSE, TRUE)) safe(paste0("plink_poly_", model, if (sym) "_sym" else ""), {
       out <- plink(pars, base.grp = 2, D = 1.7, weights.t = wt, weights.f = wt, symmetric = sym)
       list(constants = lapply(link.con(out), function(z) as.list(z))) })
+    if (model == "PCM") safe("plink_poly_PCM_equate_MM", {
+      out <- plink(pars, base.grp = 2, D = 1.7, weights.t = wt, weights.f = wt, rescale = "MM")
+      list(tse = equate(out, method = "TSE", D = 1.7),
+           ose = equate(out, method = "OSE", weights1 = wt, weights2 = wt, syn.weights = c(.5, .5), D = 1.7)) })
     if (model != "NRM") safe(paste0("plink_poly_", model, "_equate"), {
       out <- plink(pars, base.grp = 2, D = 1.7, weights.t = wt, weights.f = wt, rescale = "SL")
       list(tse = equate(out, method = "TSE", D = 1.7),
