@@ -13,6 +13,23 @@ RUN = EQ / "r_reference_run_46173780153.txt"
 KNOWN_NOT_CERTIFIED = {"ctt_eg_equipercentile_loglinear3"}  # R-default glm stopping; see high-precision reference
 
 
+def same_evidence(a, b, path="evidence"):
+    """Archived evidence must regenerate with identical structure, keys and statuses; floats may differ only by
+    cross-CPU rounding (<= 1e-12 absolute or 1e-9 relative). Scientific acceptance tolerances are applied elsewhere."""
+    if isinstance(a, dict):
+        assert isinstance(b, dict) and a.keys() == b.keys(), path
+        for k in a:
+            same_evidence(a[k], b[k], f"{path}.{k}")
+    elif isinstance(a, list):
+        assert isinstance(b, list) and len(a) == len(b), path
+        for i, (x, y) in enumerate(zip(a, b)):
+            same_evidence(x, y, f"{path}[{i}]")
+    elif isinstance(a, float) or isinstance(b, float):
+        assert abs(a - b) <= 1e-12 + 1e-9 * max(abs(a), abs(b)), (path, a, b)
+    else:
+        assert a == b, (path, a, b)
+
+
 def test_ctt_matches_archived_r_equate():
     R = compare_ctt.refs(RUN)
     for k, v in compare_ctt.python_results().items():
@@ -36,7 +53,7 @@ def test_irt_matches_archived_r_plink():
                 assert v["status"] == "FAIL"
             else:
                 assert v["status"] == "PASS", (key, part, v)
-    assert json.loads((EQ / "evidence_irt.json").read_text()) == out  # archived evidence regenerates exactly
+    same_evidence(json.loads((EQ / "evidence_irt.json").read_text()), out)  # archived evidence regenerates
 
 
 def test_identity_and_known_transformation():
@@ -77,7 +94,7 @@ def test_gap_closure_matches_archived_r_reference():
     import subprocess
     run = EQ / "r_reference_gap_run_46183580176.txt"
     out = json.loads(subprocess.run([sys.executable, str(EQ / "compare_gap.py"), str(run)], capture_output=True, text=True, check=True).stdout)
-    assert out == json.loads((EQ / "evidence_gap.json").read_text())  # archived evidence regenerates exactly
+    same_evidence(json.loads((EQ / "evidence_gap.json").read_text()), out)  # archived evidence regenerates
     def walk(d):
         for k, v in d.items():
             if isinstance(v, dict) and "status" in v:
