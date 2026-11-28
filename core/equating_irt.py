@@ -1,0 +1,223 @@
+"""IRT scale linking and IRT true/observed-score equating for dichotomous, polytomous and mixed-format forms.
+
+Parameterizations follow the R package ``plink`` (Weeks, 2010), the independent numerical reference:
+  drm  : P = c + (1-c) / (1 + exp(-D a (theta - b)))
+  grm  : P*_k = 1 / (1 + exp(-D a (theta - b_k))), ordered boundaries b_1 < ... < b_{m-1}
+  gpcm : P_k proportional to exp(sum_{v<=k} D a (theta - b_v)); PCM is gpcm with a = 1
+  nrm  : P_k proportional to exp(a_k theta + c_k)  (linking only; no score equating)
+Linking convention theta_Y = A theta_X + B (form X onto the base scale Y). Category scores are 0..m-1.
+Methods: mean/mean, mean/sigma, Haebara and Stocking-Lord (non-symmetric on the base scale, or symmetric).
+Equating: IRT true-score equating and IRT observed-score equating (generalized Lord-Wingersky recursion,
+synthetic population, equipercentile conversion). Standard errors are not produced (WITHHELD).
+"""
+from __future__ import annotations
+
+import numpy as np
+from scipy.optimize import brentq, minimize
+
+STATUS = "NUMERICAL REFERENCE: R plink (see validation/equating); inferential outputs WITHHELD"
+MODELS = ("drm", "grm", "gpcm", "nrm")
+
+
+class Item:
+    def __init__(self, model, params, item_id=None):
+        if model not in MODELS:
+            raise ValueError(f"Desteklenmeyen model: {model}")
+        p = np.asarray(params, float)
+        if p.ndim != 1 or not len(p) or not np.isfinite(p).all():
+            raise ValueError(f"{item_id}: parametreler sonlu olmalı")
+        if model == "drm":
+            p = np.r_[p, np.zeros(3 - len(p))] if len(p) < 3 else p
+            if len(p) != 3 or p[0] <= 0 or not 0 <= p[2] < 1:
+                raise ValueError(f"{item_id}: 2 kategorili madde için a > 0 ve 0 <= c < 1 gerekli")
+        elif model in ("grm", "gpcm"):
+            if len(p) < 2 or p[0] <= 0:
+                raise ValueError(f"{item_id}: a > 0 ve en az bir eşik gerekli")
+            if model == "grm" and np.any(np.diff(p[1:]) <= 0):
+                raise ValueError(f"{item_id}: GRM eşikleri kesin artan olmalı")
+        else:
+            if len(p) % 2 or len(p) < 4:
+                raise ValueError(f"{item_id}: NRM için eşit sayıda eğim ve kesişim gerekli")
+        self.model, self.p, self.id = model, p, item_id
+
+    @property
+    def ncat(self):
+        return 2 if self.model == "drm" else len(self.p) // 2 if self.model == "nrm" else len(self.p)
+
+    def probs(self, theta, D=1.7):
+        t = np.atleast_1d(np.asarray(theta, float))[:, None]
+        p = self.p
+        if self.model == "drm":
+            q = p[2] + (1 - p[2]) / (1 + np.exp(-D * p[0] * (t - p[1])))
+            return np.hstack([1 - q, q])
+        if self.model == "grm":
+            s = 1 / (1 + np.exp(-D * p[0] * (t - p[1:])))
+            s = np.hstack([np.ones_like(t), s, np.zeros_like(t)])
+            return s[:, :-1] - s[:, 1:]
+        if self.model == "gpcm":
+            z = np.hstack([np.zeros_like(t), np.cumsum(D * p[0] * (t - p[1:]), axis=1)])
+        else:
+            k = len(p) // 2
+            z = p[:k] * t + p[k:]
+        z -= z.max(1, keepdims=True)
+        e = np.exp(z)
+        return e / e.sum(1, keepdims=True)
+
+    def expected(self, theta, D=1.7):
+        if self.model == "nrm":
+            raise ValueError("NRM kategorileri sıralı değil; beklenen puan tanımsız")
+        return self.probs(theta, D) @ np.arange(self.ncat)
+
+    def to_base(self, A, B):
+        """Item on the base (Y) scale for theta_Y = A theta_X + B."""
+        p = self.p.copy()
+        if self.model == "nrm":
+            k = len(p) // 2
+            p[:k], p[k:] = p[:k] / A, p[k:] - p[:k] / A * B
+        elif self.model == "drm":
+            p[0], p[1] = p[0] / A, A * p[1] + B
+        else:
+            p[0], p[1:] = p[0] / A, A * p[1:] + B
+        return Item(self.model, p, self.id)
+
+
+def anchors(form_x, form_y):
+    """Common items matched by identifier; models and category counts must agree."""
+    ix, iy = {i.id: i for i in form_x}, {i.id: i for i in form_y}
+    if len(ix) != len(form_x) or len(iy) != len(form_y):
+        raise ValueError("Madde kimlikleri form içinde benzersiz olmalı")
+    common = [k for k in ix if k in iy]
+    if len(common) < 2:
+        raise ValueError("En az iki ortak (çapa) madde gerekli")
+    for k in common:
+        if ix[k].model != iy[k].model or ix[k].ncat != iy[k].ncat:
+            raise ValueError(f"Çapa {k}: model veya kategori sayısı formlar arasında farklı")
+    return [ix[k] for k in common], [iy[k] for k in common]
+
+
+def _locations(items):
+    out = []
+    for it in items:
+        if it.model == "nrm":
+            raise ValueError("Ortalama/ortalama ve ortalama/sigma NRM için tanımlı değil")
+        out += [it.p[1]] if it.model == "drm" else list(it.p[1:])
+    return np.asarray(out)
+
+
+def moment_methods(ax, ay):
+    """Mean/mean (slopes and all location parameters) and mean/sigma (location parameters)."""
+    bx, by = _locations(ax), _locations(ay)
+    if bx.std() <= 0:
+        raise ValueError("Çapa konum parametrelerinin yayılımı sıfır")
+    A_ms = by.std() / bx.std()
+    A_mm = np.mean([i.p[0] for i in ax]) / np.mean([i.p[0] for i in ay])
+    return {"mean/mean": dict(A=A_mm, B=by.mean() - A_mm * bx.mean()),
+            "mean/sigma": dict(A=A_ms, B=by.mean() - A_ms * bx.mean())}
+
+
+def _criterion(coef, ax, ay, theta_y, w_y, theta_x, w_x, method, symmetric, D):
+    B, A = coef
+    if A <= 0:
+        return np.inf
+    total = 0.
+    parts = [(theta_y, w_y, ay, [i.to_base(A, B) for i in ax])]
+    if symmetric:
+        parts.append((theta_x, w_x, ax, [i.to_base(1 / A, -B / A) for i in ay]))
+    for t, w, target, moved in parts:
+        if method == "stocking-lord":
+            d = sum(i.expected(t, D) for i in target) - sum(i.expected(t, D) for i in moved)
+            loss = d ** 2
+        else:  # Haebara: correct-response probability for dichotomous items, all categories for polytomous
+            loss = sum(((i.probs(t, D)[:, 1:] - j.probs(t, D)[:, 1:]) ** 2).sum(1) if i.model == "drm"
+                       else ((i.probs(t, D) - j.probs(t, D)) ** 2).sum(1) for i, j in zip(target, moved))
+        total += float(w @ loss)
+    return total
+
+
+def characteristic_curve(ax, ay, theta_y, w_y, theta_x=None, w_x=None, *, method="stocking-lord",
+                         symmetric=False, D=1.7, start=(0., 1.)):
+    if method not in ("stocking-lord", "haebara"):
+        raise ValueError("Yöntem stocking-lord veya haebara olmalı")
+    if method == "stocking-lord" and any(i.model == "nrm" for i in ax):
+        raise ValueError("Stocking-Lord beklenen puan gerektirir; NRM için yalnız Haebara")
+    theta_x = theta_y if theta_x is None else theta_x
+    w_x = w_y if w_x is None else w_x
+    args = (ax, ay, np.asarray(theta_y, float), np.asarray(w_y, float), np.asarray(theta_x, float),
+            np.asarray(w_x, float), method, symmetric, D)
+    f = lambda c: _criterion(c, *args)
+    a = minimize(f, np.asarray(start, float), method="Nelder-Mead",
+                 options=dict(xatol=1e-12, fatol=1e-16, maxiter=20000, maxfev=40000))
+    b = minimize(f, a.x, method="BFGS", options=dict(gtol=1e-12))
+    best = b if b.success and b.fun <= a.fun else a
+    if not (a.success or b.success) or best.x[1] <= 0:
+        raise RuntimeError("Bağlantılama ölçütü yakınsamadı")
+    return dict(A=float(best.x[1]), B=float(best.x[0]), criterion=float(best.fun), method=method,
+                symmetric=symmetric, converged=True)
+
+
+def link(form_x, form_y, theta, weights, *, D=1.7, symmetric=False, rasch=False):
+    """All linking methods on the common items. ``rasch`` fixes A = 1 (Rasch/PCM identification)."""
+    ax, ay = anchors(form_x, form_y)
+    out = {}
+    if not any(i.model == "nrm" for i in ax):
+        out.update(moment_methods(ax, ay))
+    for m in ("haebara", "stocking-lord"):
+        if m == "stocking-lord" and any(i.model == "nrm" for i in ax):
+            continue
+        out[m] = characteristic_curve(ax, ay, theta, weights, method=m, symmetric=symmetric, D=D)
+    if rasch:
+        bx, by = _locations(ax), _locations(ay)
+        out = {"mean (A=1)": dict(A=1., B=float(by.mean() - bx.mean()))}
+    return out
+
+
+# ---------------------------------------------------------------- equating (forms on the common scale)
+def tcc(items, theta, D=1.7):
+    return sum(i.expected(theta, D) for i in items)
+
+
+def true_score(form_x, form_y, D=1.7):
+    """IRT true-score equating; X items must already be on the Y scale."""
+    if any(i.model == "nrm" for i in list(form_x) + list(form_y)):
+        raise ValueError("NRM için puan eşitleme reddedildi (sıralı olmayan kategoriler)")
+    lo_x = sum(i.p[2] for i in form_x if i.model == "drm"); hi_x = sum(i.ncat - 1 for i in form_x)
+    lo_y = sum(i.p[2] for i in form_y if i.model == "drm"); hi_y = sum(i.ncat - 1 for i in form_y)
+    rows = []
+    for s in range(int(hi_x) + 1):
+        if s <= lo_x:
+            theta, eq = np.nan, (s * lo_y / lo_x if lo_x > 0 else 0.)
+        elif s >= hi_x:
+            theta, eq = np.nan, float(hi_y)
+        else:
+            theta = brentq(lambda t: tcc(form_x, t, D)[0] - s, -60, 60, xtol=1e-14, rtol=1e-15, maxiter=500)
+            eq = float(tcc(form_y, theta, D)[0])
+        rows.append((s, theta, eq))
+    s, th, eq = map(np.asarray, zip(*rows))
+    return dict(score=s.astype(int), theta=th, y_equivalent=eq)
+
+
+def score_distribution(items, theta, weights, D=1.7):
+    """Generalized Lord-Wingersky recursion (category convolution) marginalized over the quadrature."""
+    w = np.asarray(weights, float)
+    if w.ndim != 1 or np.any(w < 0) or w.sum() <= 0:
+        raise ValueError("Geçersiz latent ağırlıklar")
+    dist = np.ones((len(w), 1))
+    for it in items:
+        P = it.probs(theta, D)
+        new = np.zeros((len(w), dist.shape[1] + it.ncat - 1))
+        for k in range(it.ncat):
+            new[:, k:k + dist.shape[1]] += dist * P[:, [k]]
+        dist = new
+    return (w / w.sum()) @ dist
+
+
+def observed_score(form_x, form_y, quad_1, quad_2, *, w1=.5, D=1.7):
+    """IRT observed-score equating; quad_g = (theta, weights) for population g on the common scale."""
+    from core.equating_ctt import equipercentile
+    if any(i.model == "nrm" for i in list(form_x) + list(form_y)):
+        raise ValueError("NRM için puan eşitleme reddedildi (sıralı olmayan kategoriler)")
+    if not 0 <= w1 <= 1:
+        raise ValueError("Sentetik ağırlık [0, 1] aralığında olmalı")
+    f = w1 * score_distribution(form_x, *quad_1, D) + (1 - w1) * score_distribution(form_x, *quad_2, D)
+    g = w1 * score_distribution(form_y, *quad_1, D) + (1 - w1) * score_distribution(form_y, *quad_2, D)
+    return dict(score=np.arange(len(f)), fx=f, gy=g, y_equivalent=equipercentile(f, g))

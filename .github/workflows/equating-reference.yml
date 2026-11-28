@@ -1,0 +1,36 @@
+name: equating-reference
+on:
+  push:
+    branches: [feature/test-equating]
+    paths: ['validation/equating/reference.R', 'validation/equating/fixtures/**', '.github/workflows/equating-reference.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  r-reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with: {r-version: '4.6.1', use-public-rspm: true}
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            any::equate
+            any::equateIRT
+            any::jsonlite
+            any::statmod
+            any::lattice
+            any::MASS
+          cache-version: 1
+      - name: Install plink (CRAN, else CRAN archive; build time only)
+        run: |
+          Rscript -e 'if (!requireNamespace("plink", quietly=TRUE)) try(install.packages("plink", repos="https://cloud.r-project.org"))'
+          Rscript -e 'if (!requireNamespace("plink", quietly=TRUE)) { a <- "https://cran.r-project.org/src/contrib/Archive/plink/"; v <- regmatches(readLines(a), regexpr("plink_[0-9.-]+\\.tar\\.gz", readLines(a))); install.packages(paste0(a, tail(sort(v), 1)), repos=NULL, type="source") }'
+          Rscript -e 'cat("plink", as.character(packageVersion("plink")), "\n")' || true
+      - name: Independent R reference (EQREF lines)
+        run: Rscript validation/equating/reference.R | tee equating_reference.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: equating-reference, path: equating_reference.txt, retention-days: 90}

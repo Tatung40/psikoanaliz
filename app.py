@@ -168,7 +168,7 @@ if "nav_page" not in st.session_state:
     st.session_state.nav_page = _restored_page or "1. Ana Sayfa"
     st.session_state["_session_restored"] = bool(_restored_page and _restored_page != "1. Ana Sayfa")
 
-RIBBON_MENUS = ("📁 Veri", "🧮 KTK", "📐 MTK", "⚖️ DIF", "🧬 MIRT", "📊 G Kuramı", "🤝 Puanlayıcı", "📄 Raporlar", "🔐 Oturum")
+RIBBON_MENUS = ("📁 Veri", "🧮 KTK", "📐 MTK", "⚖️ DIF", "🧬 MIRT", "🔄 Test Eşitleme", "📊 G Kuramı", "🤝 Puanlayıcı", "📄 Raporlar", "🔐 Oturum")
 
 
 def _ribbon_key(label):
@@ -270,6 +270,12 @@ with _ribbon:
     with st.popover("🧬 MIRT", key=_ribbon_key("🧬 MIRT"), on_change="rerun"):
         st.button("🧬 Çok Boyutlu MTK (MIRT)", key="nav_multidim", use_container_width=True,
                   on_click=navigate_to, args=("Çok Boyutlu MTK (MIRT)",))
+    with st.popover("🔄 Test Eşitleme", key=_ribbon_key("🔄 Test Eşitleme"), on_change="rerun"):
+        for _label, _page in (("🔄 KTK Eşitleme", "Test Eşitleme: KTK"),
+                              ("🔄 MTK Bağlantılama", "Test Eşitleme: MTK Bağlantılama"),
+                              ("🔄 MTK Puan Eşitleme", "Test Eşitleme: MTK Puan Eşitleme"),
+                              ("🔄 Eşitleme Kapsamı ve Sertifika", "Test Eşitleme: Kapsam ve Sertifika")):
+            st.button(_label, key=f"nav_{_page}", use_container_width=True, on_click=navigate_to, args=(_page,))
     with st.popover("📊 G Kuramı", key=_ribbon_key("📊 G Kuramı"), on_change="rerun"):
         st.button("📊 G ve D Çalışmaları", key="nav_generalizability", use_container_width=True,
                   on_click=navigate_to, args=("Genellenebilirlik Kuramı (G ve D Çalışmaları)",))
@@ -1627,6 +1633,11 @@ elif selected_page == "MTK: RaschPy MFRM (Deneysel)":
     from ui.raschpy_mfrm_view import render as render_raschpy_mfrm
     instrument_code_capture(globals())
     render_raschpy_mfrm()           # independent RaschPy 1.4.0 engine; does not touch the R/TAM page
+elif selected_page.startswith("Test Eşitleme: "):
+    render_academic_header()
+    from ui.equating_view import render as render_equating
+    instrument_code_capture(globals())
+    render_equating(selected_page)      # own uploads/examples and exports; no prior data load required
 elif selected_page == "Puanlayıcı Güvenirliği ve Uyum":
     render_academic_header()
     from ui.rater_reliability_view import render as render_rater_reliability
