@@ -57,30 +57,30 @@ def upload(page, port, csv):
     page.get_by_text("başarıyla yüklendi").wait_for(timeout=60_000)
 
 
+def ribbon_menus():
+    """Ribbon menu labels, read from app.py (single source of truth; no hand-kept route map)."""
+    import ast, re
+    src = (ROOT / "app.py").read_text(encoding="utf-8")
+    return ast.literal_eval(re.search(r"^RIBBON_MENUS = (\(.*?\))$", src, re.M).group(1))
+
+
 def nav(page, label):
-    """Navigate through the visible ribbon, as a real user would."""
-    groups = {
-        "📁 Veri Yükleme": "📁 Veri",
-        "🧬 B14 Python mirt Çok Kategorili Rapor": "📐 MTK",
-        "📏 RSM — Derecelendirme Ölçeği Modeli": "📐 MTK",
-        "⚖️ Gözlenen Puan DIF (MH / Lojistik)": "⚖️ DIF",
-    }
-    for model in ("Rasch", "1PL", "2PL", "3PL", "4PL", "GRM", "PCM", "GPCM", "NRM"):
-        groups[f"📐 {model} Modeli"] = "📐 MTK"
-    groups.update({
-        "🏠 Ana Sayfa": "📁 Veri",
-        "⚙️ Puanlama ve Veri Hazırlama": "📁 Veri",
-        "❓ Kayıp Veri Atama": "📁 Veri",
-        "📋 Betimsel İstatistikler": "📁 Veri",
-        "🧬 Çok Boyutlu MTK (MIRT)": "🧬 MIRT",
-        "⚖️ DIF Analiz Merkezi": "⚖️ DIF",
-        "📊 Model Karşılaştırması": "📐 MTK",
-        "📄 Raporlama": "📄 Raporlar",
-    })
-    page.get_by_role("button", name=groups[label], exact=True).click()
-    page.get_by_role("button", name=label, exact=True).click()
-    page.wait_for_timeout(800)
+    """Navigate through the visible ribbon as a real user would: open menus until the route is found."""
+    target = page.locator('[data-testid="stPopoverBody"]').get_by_role("button", name=label, exact=True)
     wait_idle(page)
+    for menu in ribbon_menus():
+        page.get_by_role("button", name=menu, exact=True).click()
+        wait_idle(page)  # opening a keyed menu reruns the script; act only on the settled menu
+        try:
+            target.wait_for(state="visible", timeout=1_500)
+        except Exception:
+            page.keyboard.press("Escape"); page.wait_for_timeout(150)
+            continue
+        target.click()
+        page.wait_for_timeout(800)
+        wait_idle(page)
+        return menu
+    raise AssertionError(f"Route {label!r} is not reachable from any ribbon menu")
 
 
 def wait_idle(page, timeout=180_000):

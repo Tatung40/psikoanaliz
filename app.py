@@ -90,7 +90,7 @@ st.set_page_config(
     page_title="PsikoAnaliz — Psikometrik Analiz Platformu",
     page_icon="📐",
     layout="wide",
-    initial_sidebar_state="collapsed"
+    initial_sidebar_state="auto"
 )
 
 
@@ -168,8 +168,19 @@ if "nav_page" not in st.session_state:
     st.session_state.nav_page = _restored_page or "1. Ana Sayfa"
     st.session_state["_session_restored"] = bool(_restored_page and _restored_page != "1. Ana Sayfa")
 
+RIBBON_MENUS = ("📁 Veri", "🧮 KTK", "📐 MTK", "⚖️ DIF", "🧬 MIRT", "📊 G Kuramı", "🤝 Puanlayıcı", "📄 Raporlar", "🔐 Oturum")
+
+
+def _ribbon_key(label):
+    # The generation changes on every navigation, so each menu is a fresh widget that renders closed.
+    return f"ribbon_menu_{RIBBON_MENUS.index(label)}_{st.session_state.get('_ribbon_generation', 0)}"
+
+
 def navigate_to(page):
     st.session_state.nav_page = page
+    # Close every ribbon dropdown so it never covers the analysis workspace after navigation
+    # (native keyed popovers; no DOM manipulation).
+    st.session_state["_ribbon_generation"] = st.session_state.get("_ribbon_generation", 0) + 1
 
 st.markdown("""
 <div style="background:#164877;color:white;padding:0.65rem 1rem;border-radius:8px;font-size:1.15rem;font-weight:700;">
@@ -184,7 +195,7 @@ if "horizontal" in _nav_inspect.signature(st.container).parameters:
 else:
     _ribbon = st.container()
 with _ribbon:
-    with st.popover("📁 Veri"):
+    with st.popover("📁 Veri", key=_ribbon_key("📁 Veri"), on_change="rerun"):
         st.button("🏠 Ana Sayfa", use_container_width=True,
                   on_click=navigate_to, args=("1. Ana Sayfa",))
         st.button("📁 Veri Yükleme", use_container_width=True,
@@ -200,7 +211,7 @@ with _ribbon:
                   on_click=navigate_to, args=("Boyutluluk ve Faktör Analizi",))
         st.button("🔗 Yerel Bağımsızlık ve Madde Uyumu", key="nav_local_fit", use_container_width=True,
                   on_click=navigate_to, args=("Yerel Bağımsızlık ve Madde Uyumu",))
-    with st.popover("🧮 KTK"):
+    with st.popover("🧮 KTK", key=_ribbon_key("🧮 KTK"), on_change="rerun"):
         for label, page in [
             ("📊 Test İstatistikleri", "4. Test İstatistikleri"),
             ("🔍 Madde Analizi", "5. Madde Analizi"),
@@ -214,7 +225,7 @@ with _ribbon:
         st.button("📄 Alfa ve Madde Karşılaştırması (Pingouin)",
                   key="nav_ctt_dual",use_container_width=True,
                   on_click=navigate_to,args=("KTK: Çift Motor Rapor",))
-    with st.popover("📐 MTK"):
+    with st.popover("📐 MTK", key=_ribbon_key("📐 MTK"), on_change="rerun"):
         st.caption("Python mirt: gelişmiş analiz ayarları, parametreler, grafikler ve indirmeler.")
         for m in ("Rasch","1PL","2PL","3PL","4PL"):
             st.button(f"📐 {m} Modeli",key=f"irt_nav_{m}",
@@ -240,7 +251,7 @@ with _ribbon:
                   key="nav_irt_b14",use_container_width=True,
                   on_click=navigate_to,args=("MTK: Çok Kategorili B14",))
         st.caption("RSM ayrı model sayfasındadır; Python mirt fit_mirt API'sinde yoktur.")
-    with st.popover("⚖️ DIF"):
+    with st.popover("⚖️ DIF", key=_ribbon_key("⚖️ DIF"), on_change="rerun"):
         st.button("⚖️ MTK DIF Ön Taraması", key="irt_nav_MTK: Çok Modelli DIF Taraması",
                   use_container_width=True, on_click=navigate_to, args=("MTK: Çok Modelli DIF Taraması",))
         st.caption("Formel DIF sayfalarında doğrulama durumu ayrıca belirtilir.")
@@ -256,16 +267,16 @@ with _ribbon:
                   use_container_width=True,on_click=navigate_to,args=("MTK: 3PL/4PL Bootstrap DIF",))
         st.button("⚖️ Python mirt — DIF Analizleri",key="nav_python_mirt_dif",
                   use_container_width=True,on_click=navigate_to,args=("MTK: Python mirt DIF",))
-    with st.popover("🧬 MIRT"):
+    with st.popover("🧬 MIRT", key=_ribbon_key("🧬 MIRT"), on_change="rerun"):
         st.button("🧬 Çok Boyutlu MTK (MIRT)", key="nav_multidim", use_container_width=True,
                   on_click=navigate_to, args=("Çok Boyutlu MTK (MIRT)",))
-    with st.popover("📊 G Kuramı"):
+    with st.popover("📊 G Kuramı", key=_ribbon_key("📊 G Kuramı"), on_change="rerun"):
         st.button("📊 G ve D Çalışmaları", key="nav_generalizability", use_container_width=True,
                   on_click=navigate_to, args=("Genellenebilirlik Kuramı (G ve D Çalışmaları)",))
-    with st.popover("🤝 Puanlayıcı"):
+    with st.popover("🤝 Puanlayıcı", key=_ribbon_key("🤝 Puanlayıcı"), on_change="rerun"):
         st.button("🤝 Puanlayıcı Güvenirliği ve Uyum", key="nav_rater_reliability", use_container_width=True,
                   on_click=navigate_to, args=("Puanlayıcı Güvenirliği ve Uyum",))
-    with st.popover("📄 Raporlar"):
+    with st.popover("📄 Raporlar", key=_ribbon_key("📄 Raporlar"), on_change="rerun"):
         for label, page in [
             ("📄 Raporlama", "10. Raporlama"),
             ("📚 Formüller ve Yöntemler", "11. Formüller ve Yöntemler"),
@@ -273,7 +284,7 @@ with _ribbon:
         ]:
             st.button(label, key=f"nav_{page}", use_container_width=True,
                       on_click=navigate_to, args=(page,))
-    with st.popover("🔐 Oturum"):
+    with st.popover("🔐 Oturum", key=_ribbon_key("🔐 Oturum"), on_change="rerun"):
         st.caption(PRIVACY_DISCLOSURE)
         if st.button("🗑️ Oturum Verilerini Temizle", key="clear_privacy_session", use_container_width=True):
             clear_active_analysis_session()
