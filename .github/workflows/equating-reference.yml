@@ -2,7 +2,7 @@ name: equating-reference
 on:
   push:
     branches: [feature/test-equating]
-    paths: ['validation/equating/**', 'core/equating*.py', 'core/irt_linking.py', 'core/irt_equating.py', '.github/workflows/equating-reference.yml']
+    paths: ['validation/equating/reference.R', 'validation/equating/fixtures/**', '.github/workflows/equating-reference.yml']
   workflow_dispatch:
 permissions:
   contents: read

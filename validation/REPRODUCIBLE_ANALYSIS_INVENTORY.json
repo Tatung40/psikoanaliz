@@ -113,6 +113,18 @@
     "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
   },
   {
+    "screen": "ui/equating_view.py",
+    "core_imports": [
+      "core.equating_ctt",
+      "core.equating_irt",
+      "core.equating_scope.CTT_SCOPE",
+      "core.equating_scope.IRT_SCOPE",
+      "core.equating_scope.WITHHELD",
+      "core.equating_scope.scope_label"
+    ],
+    "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
+  },
+  {
     "screen": "ui/example_datasets_view.py",
     "core_imports": [
       "core.example_datasets"

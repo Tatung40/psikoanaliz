@@ -1,0 +1,510 @@
+{
+ "plink_dich_3PL": {
+  "mean/mean": {
+   "status": "PASS",
+   "max_abs": 6.972691539708364e-07,
+   "A": 1.103787697269154,
+   "B": 0.2919559571018515
+  },
+  "mean/sigma": {
+   "status": "PASS",
+   "max_abs": 4.564518369387649e-07,
+   "A": 1.0993699505452137,
+   "B": 0.2901974564518369
+  },
+  "haebara": {
+   "status": "PASS",
+   "max_abs": 4.663793784498438e-07,
+   "A": 1.0934844663793784,
+   "B": 0.2878248519004811
+  },
+  "stocking-lord": {
+   "status": "PASS",
+   "max_abs": 4.6290374761115416e-07,
+   "A": 1.0983103713912867,
+   "B": 0.28479346290374763
+  }
+ },
+ "plink_dich_3PL_sym": {
+  "mean/mean": {
+   "status": "PASS",
+   "max_abs": 6.972691539708364e-07,
+   "A": 1.103787697269154,
+   "B": 0.2919559571018515
+  },
+  "mean/sigma": {
+   "status": "PASS",
+   "max_abs": 4.564518369387649e-07,
+   "A": 1.0993699505452137,
+   "B": 0.2901974564518369
+  },
+  "haebara": {
+   "status": "PASS",
+   "max_abs": 3.815224989822674e-07,
+   "A": 1.0939910389784047,
+   "B": 0.288011618477501
+  },
+  "stocking-lord": {
+   "status": "PASS",
+   "max_abs": 4.7593896579378736e-07,
+   "A": 1.0986704759389658,
+   "B": 0.2849049113297559
+  }
+ },
+ "plink_dich_3PL_equate": {
+  "TSE": {
+   "status": "PASS",
+   "max_abs": 2.9660663862784986e-06,
+   "n": 21
+  },
+  "OSE": {
+   "status": "PASS",
+   "max_abs": 2.8854567464264846e-06,
+   "n": 20,
+   "scope": "scores 1..max",
+   "lowest_score_convention": {
+    "python": -0.38559450215784097,
+    "plink": 0.0,
+    "note": "plink fixes the lowest score to 0; Kolen-Brennan continuization kept"
+   }
+  }
+ },
+ "plink_dich_2PL": {
+  "mean/mean": {
+   "status": "PASS",
+   "max_abs": 6.972691539708364e-07,
+   "A": 1.103787697269154,
+   "B": 0.2919559571018515
+  },
+  "mean/sigma": {
+   "status": "PASS",
+   "max_abs": 4.564518369387649e-07,
+   "A": 1.0993699505452137,
+   "B": 0.2901974564518369
+  },
+  "haebara": {
+   "status": "PASS",
+   "max_abs": 1.9197218614763756e-07,
+   "A": 1.094102808027814,
+   "B": 0.2880511639413684
+  },
+  "stocking-lord": {
+   "status": "PASS",
+   "max_abs": 4.106025925931789e-07,
+   "A": 1.0984535893974074,
+   "B": 0.2849916560494581
+  }
+ },
+ "plink_dich_2PL_sym": {
+  "mean/mean": {
+   "status": "PASS",
+   "max_abs": 6.972691539708364e-07,
+   "A": 1.103787697269154,
+   "B": 0.2919559571018515
+  },
+  "mean/sigma": {
+   "status": "PASS",
+   "max_abs": 4.564518369387649e-07,
+   "A": 1.0993699505452137,
+   "B": 0.2901974564518369
+  },
+  "haebara": {
+   "status": "PASS",
+   "max_abs": 1.5889437365856907e-07,
+   "A": 1.0945181588943738,
+   "B": 0.28819814679586364
+  },
+  "stocking-lord": {
+   "status": "PASS",
+   "max_abs": 7.037255383979257e-08,
+   "A": 1.0987819356876445,
+   "B": 0.28508792962744617
+  }
+ },
+ "plink_dich_2PL_equate": {
+  "TSE": {
+   "status": "PASS",
+   "max_abs": 3.817843877484961e-06,
+   "n": 21
+  },
+  "OSE": {
+   "status": "PASS",
+   "max_abs": 3.3111262407459208e-06,
+   "n": 20,
+   "scope": "scores 1..max",
+   "lowest_score_convention": {
+    "python": -0.35919758181262706,
+    "plink": 0.0,
+    "note": "plink fixes the lowest score to 0; Kolen-Brennan continuization kept"
+   }
+  }
+ },
+ "plink_dich_1PL": {
+  "mean/mean": {
+   "status": "PASS",
+   "max_abs": 1.249999999619611e-07,
+   "A": 1.0,
+   "B": 0.25064287500000004
+  },
+  "mean/sigma": {
+   "status": "PASS",
+   "max_abs": 4.564518369387649e-07,
+   "A": 1.0993699505452137,
+   "B": 0.2901974564518369
+  },
+  "haebara": {
+   "status": "PASS",
+   "max_abs": 4.2305976033496506e-07,
+   "A": 1.0648114230597603,
+   "B": 0.29964799777024176
+  },
+  "stocking-lord": {
+   "status": "PASS",
+   "max_abs": 3.0004812012762727e-07,
+   "A": 1.05364269995188,
+   "B": 0.3003391993213198
+  }
+ },
+ "plink_dich_1PL_sym": {
+  "mean/mean": {
+   "status": "PASS",
+   "max_abs": 1.249999999619611e-07,
+   "A": 1.0,
+   "B": 0.25064287500000004
+  },
+  "mean/sigma": {
+   "status": "PASS",
+   "max_abs": 4.564518369387649e-07,
+   "A": 1.0993699505452137,
+   "B": 0.2901974564518369
+  },
+  "haebara": {
+   "status": "PASS",
+   "max_abs": 3.006881202916034e-07,
+   "A": 1.0636431794362196,
+   "B": 0.29936769931187973
+  },
+  "stocking-lord": {
+   "status": "PASS",
+   "max_abs": 3.0777932674697084e-07,
+   "A": 1.0520670446074782,
+   "B": 0.30011069222067327
+  }
+ },
+ "plink_dich_1PL_equate": {
+  "TSE": {
+   "status": "FAIL",
+   "max_abs": 0.1515246396072989,
+   "n": 21
+  },
+  "OSE": {
+   "status": "FAIL",
+   "max_abs": 0.11881696108937057,
+   "n": 20,
+   "scope": "scores 1..max",
+   "lowest_score_convention": {
+    "python": -0.26377862295590826,
+    "plink": 0.0,
+    "note": "plink fixes the lowest score to 0; Kolen-Brennan continuization kept"
+   }
+  }
+ },
+ "plink_poly_GRM": {
+  "mean/mean": {
+   "status": "PASS",
+   "max_abs": 7.409961935156417e-07,
+   "A": 1.097305481743681,
+   "B": 0.2994627409961935
+  },
+  "mean/sigma": {
+   "status": "PASS",
+   "max_abs": 1.3302696136308079e-06,
+   "A": 1.097323845669557,
+   "B": 0.29946133026961363
+  },
+  "haebara": {
+   "status": "PASS",
+   "max_abs": 2.5455090196802033e-07,
+   "A": 1.0944357876318196,
+   "B": 0.29123474544909805
+  },
+  "stocking-lord": {
+   "status": "PASS",
+   "max_abs": 3.541304851584215e-07,
+   "A": 1.0930323541304852,
+   "B": 0.3002592733509186
+  }
+ },
+ "plink_poly_GRM_sym": {
+  "mean/mean": {
+   "status": "PASS",
+   "max_abs": 7.409961935156417e-07,
+   "A": 1.097305481743681,
+   "B": 0.2994627409961935
+  },
+  "mean/sigma": {
+   "status": "PASS",
+   "max_abs": 1.3302696136308079e-06,
+   "A": 1.097323845669557,
+   "B": 0.29946133026961363
+  },
+  "haebara": {
+   "status": "PASS",
+   "max_abs": 4.947517990849803e-07,
+   "A": 1.0950565052482009,
+   "B": 0.2912949287490934
+  },
+  "stocking-lord": {
+   "status": "PASS",
+   "max_abs": 3.127769688249238e-07,
+   "A": 1.092896869132033,
+   "B": 0.30022931277696885
+  }
+ },
+ "plink_poly_GRM_equate": {
+  "TSE": {
+   "status": "PASS",
+   "max_abs": 3.787772264729483e-06,
+   "n": 31
+  },
+  "OSE": {
+   "status": "PASS",
+   "max_abs": 3.3920957029920373e-06,
+   "n": 30,
+   "scope": "scores 1..max",
+   "lowest_score_convention": {
+    "python": 0.14792689409048265,
+    "plink": 0.0,
+    "note": "plink fixes the lowest score to 0; Kolen-Brennan continuization kept"
+   }
+  }
+ },
+ "plink_poly_GPCM": {
+  "mean/mean": {
+   "status": "PASS",
+   "max_abs": 4.826514161671014e-07,
+   "A": 1.0838895173485839,
+   "B": 0.30006066697233
+  },
+  "mean/sigma": {
+   "status": "PASS",
+   "max_abs": 8.444307189048317e-07,
+   "A": 1.108158155569281,
+   "B": 0.2946554951962208
+  },
+  "haebara": {
+   "status": "PASS",
+   "max_abs": 4.693220672091769e-07,
+   "A": 1.1013164693220672,
+   "B": 0.29252487339692096
+  },
+  "stocking-lord": {
+   "status": "PASS",
+   "max_abs": 2.468474639139018e-07,
+   "A": 1.1031771280307285,
+   "B": 0.2969327531525361
+  }
+ },
+ "plink_poly_GPCM_sym": {
+  "mean/mean": {
+   "status": "PASS",
+   "max_abs": 4.826514161671014e-07,
+   "A": 1.0838895173485839,
+   "B": 0.30006066697233
+  },
+  "mean/sigma": {
+   "status": "PASS",
+   "max_abs": 8.444307189048317e-07,
+   "A": 1.108158155569281,
+   "B": 0.2946554951962208
+  },
+  "haebara": {
+   "status": "PASS",
+   "max_abs": 4.567032152458239e-08,
+   "A": 1.1027349543296785,
+   "B": 0.29244999422562595
+  },
+  "stocking-lord": {
+   "status": "PASS",
+   "max_abs": 2.1208104072911738e-07,
+   "A": 1.1038707879189593,
+   "B": 0.2967421589623108
+  }
+ },
+ "plink_poly_GPCM_equate": {
+  "TSE": {
+   "status": "PASS",
+   "max_abs": 3.919463823720548e-06,
+   "n": 32
+  },
+  "OSE": {
+   "status": "PASS",
+   "max_abs": 4.025749175795568e-06,
+   "n": 31,
+   "scope": "scores 1..max",
+   "lowest_score_convention": {
+    "python": -0.26916063508959054,
+    "plink": 0.0,
+    "note": "plink fixes the lowest score to 0; Kolen-Brennan continuization kept"
+   }
+  }
+ },
+ "plink_poly_PCM": {
+  "mean/mean": {
+   "status": "PASS",
+   "max_abs": 5.624999999676028e-07,
+   "A": 1.0,
+   "B": 0.30783456249999996
+  },
+  "mean/sigma": {
+   "status": "PASS",
+   "max_abs": 9.535477824562655e-07,
+   "A": 0.9750395942466303,
+   "B": 0.3023379535477825
+  },
+  "haebara": {
+   "status": "PASS",
+   "max_abs": 4.226240795102143e-07,
+   "A": 0.9734693310993148,
+   "B": 0.3026175773759205
+  },
+  "stocking-lord": {
+   "status": "PASS",
+   "max_abs": 3.609606700205603e-07,
+   "A": 0.9741703459290235,
+   "B": 0.30440436096067003
+  }
+ },
+ "plink_poly_PCM_sym": {
+  "mean/mean": {
+   "status": "PASS",
+   "max_abs": 5.624999999676028e-07,
+   "A": 1.0,
+   "B": 0.30783456249999996
+  },
+  "mean/sigma": {
+   "status": "PASS",
+   "max_abs": 9.535477824562655e-07,
+   "A": 0.9750395942466303,
+   "B": 0.3023379535477825
+  },
+  "haebara": {
+   "status": "PASS",
+   "max_abs": 2.9929719791432774e-07,
+   "A": 0.972844299297198,
+   "B": 0.30249209394851995
+  },
+  "stocking-lord": {
+   "status": "PASS",
+   "max_abs": 4.168226109824147e-07,
+   "A": 0.973575416822611,
+   "B": 0.3042826451053271
+  }
+ },
+ "plink_poly_PCM_equate": {
+  "TSE": {
+   "status": "FAIL",
+   "max_abs": 0.11013263961346276,
+   "n": 32
+  },
+  "OSE": {
+   "status": "FAIL",
+   "max_abs": 0.1023811843835416,
+   "n": 31,
+   "scope": "scores 1..max",
+   "lowest_score_convention": {
+    "python": 0.20930405274287367,
+    "plink": 0.0,
+    "note": "plink fixes the lowest score to 0; Kolen-Brennan continuization kept"
+   }
+  }
+ },
+ "plink_mixed": {
+  "mean/mean": {
+   "status": "PASS",
+   "max_abs": 4.809729475252489e-07,
+   "A": 1.0947417947650129,
+   "B": 0.29454748097294753
+  },
+  "mean/sigma": {
+   "status": "PASS",
+   "max_abs": 3.838653964693961e-07,
+   "A": 1.1045451765080985,
+   "B": 0.29439261613460355
+  },
+  "haebara": {
+   "status": "PASS",
+   "max_abs": 4.937826911244336e-07,
+   "A": 1.1005608614579263,
+   "B": 0.2920504937826911
+  },
+  "stocking-lord": {
+   "status": "PASS",
+   "max_abs": 4.840060740529673e-07,
+   "A": 1.1030296343102277,
+   "B": 0.29391448400607406
+  }
+ },
+ "plink_mixed_equate": {
+  "TSE": {
+   "status": "PASS",
+   "max_abs": 9.80640090375573e-06,
+   "n": 52
+  },
+  "OSE": {
+   "status": "PASS",
+   "max_abs": 9.754918472992813e-06,
+   "n": 51,
+   "scope": "scores 1..max",
+   "lowest_score_convention": {
+    "python": -0.3660883723919132,
+    "plink": 0.0,
+    "note": "plink fixes the lowest score to 0; Kolen-Brennan continuization kept"
+   }
+  }
+ },
+ "plink_dich_1PL_equate_MM": {
+  "TSE": {
+   "status": "PASS",
+   "max_abs": 1.0872914160131586e-06,
+   "n": 21
+  },
+  "OSE": {
+   "status": "PASS",
+   "max_abs": 7.003867459332014e-07,
+   "n": 20,
+   "scope": "scores 1..max",
+   "lowest_score_convention": {
+    "python": -0.18906914816193654,
+    "plink": 0.0,
+    "note": "plink fixes the lowest score to 0; Kolen-Brennan continuization kept"
+   }
+  },
+  "constants": {
+   "A": 1.0,
+   "B": 0.25064287500000004
+  }
+ },
+ "plink_poly_PCM_equate_MM": {
+  "TSE": {
+   "status": "PASS",
+   "max_abs": 1.1377942669810182e-05,
+   "n": 32
+  },
+  "OSE": {
+   "status": "PASS",
+   "max_abs": 1.0998927759686694e-05,
+   "n": 31,
+   "scope": "scores 1..max",
+   "lowest_score_convention": {
+    "python": 0.16572657070777874,
+    "plink": 0.0,
+    "note": "plink fixes the lowest score to 0; Kolen-Brennan continuization kept"
+   }
+  },
+  "constants": {
+   "A": 1.0,
+   "B": 0.30783456249999996
+  }
+ }
+}

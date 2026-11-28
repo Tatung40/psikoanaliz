@@ -1,0 +1,329 @@
+"""Test Eşitleme ve Bağlantılama — KTK eşitleme, MTK bağlantılama ve MTK puan eşitleme ekranları.
+
+Only R-referenced, scientifically compatible combinations are offered (validation/equating/CERTIFICATION.md).
+Results are cached per session by a hash of every result-affecting input; nothing is shared across sessions.
+"""
+import hashlib
+import io
+import json
+import zipfile
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import streamlit as st
+
+from core import equating_ctt as C
+from core import equating_irt as I
+from core.equating_scope import CTT_SCOPE, IRT_SCOPE, WITHHELD, scope_label
+
+ROOT = Path(__file__).resolve().parents[1]
+FIX = ROOT / "validation/equating/fixtures"
+KEY = "_equating_results"
+DESIGNS = {"Eşdeğer gruplar (EG)": "EG", "Tek grup (SG)": "SG", "Ortak test ile denk olmayan gruplar (NEAT)": "NEAT"}
+TYPES_TR = {"mean": "Ortalama", "linear": "Doğrusal", "equipercentile": "Eşit yüzdelikli"}
+METHODS_TR = {"tucker": "Tucker", "levine": "Levine (gözlenen puan)", "levine true": "Levine (gerçek puan)",
+              "braun/holland": "Braun–Holland", "frequency estimation": "Frekans kestirimi",
+              "chained": "Zincirleme", "nominal weights": "Nominal ağırlıklar"}
+FAMILIES = {"İki kategorili 3PL": ("dich", "3PL"), "İki kategorili 2PL": ("dich", "2PL"),
+            "İki kategorili 1PL/Rasch (A=1)": ("dich", "1PL"), "GRM": ("poly", "GRM"), "GPCM": ("poly", "GPCM"),
+            "PCM (A=1)": ("poly", "PCM"), "Karma format (3PL + GPCM)": ("mixed", "MIXED")}
+LINK_TR = {"mean/mean": "Ortalama/Ortalama", "mean/sigma": "Ortalama/Sigma", "haebara": "Haebara",
+           "stocking-lord": "Stocking–Lord", "mean (A=1)": "Ortalama kaydırma (A=1)"}
+THETA = np.linspace(-4, 4, 41)
+WEIGHTS = np.exp(-THETA ** 2 / 2) / np.exp(-THETA ** 2 / 2).sum()
+NOTE = ("Bağlantılama (linking) formları ortak bir yetenek ölçeğine taşır; kalibrasyon parametre kestirimidir; "
+        "eşitleme (equating) puanları birbirinin yerine kullanılabilir kılar ve formların aynı yapıyı eşit "
+        "güvenirlikle ölçtüğü varsayımını gerektirir. Sayısal R eşdeğerliği çıkarımsal geçerlilik değildir; "
+        "standart hatalar ve güven aralıkları WITHHELD.")
+
+
+def _hash(*parts):
+    h = hashlib.sha256()
+    for p in parts:
+        h.update(p.to_csv(index=False).encode() if isinstance(p, pd.DataFrame) else json.dumps(p, sort_keys=True, default=str).encode())
+    return h.hexdigest()
+
+
+def _cached(page, key, compute):
+    """Session-local, one result per page; recomputed only when an input hash changes. Failures are never cached."""
+    store = st.session_state.get(KEY, {})
+    if store.get(page, {}).get("key") != key:
+        store.pop(page, None)
+        result = compute()  # raises on refusal: nothing is stored
+        store = st.session_state.setdefault(KEY, {})
+        store[page] = dict(key=key, result=result, bundle=None)
+    return store[page]
+
+
+def _source(label, example, help_text, key):
+    up = st.file_uploader(label, type=["csv"], key=key, help=help_text)
+    if up is not None:
+        return pd.read_csv(up), up.name
+    st.caption(f"Dosya yüklenmezse örnek veri kullanılır: `{example}` (indirip şablon olarak kullanabilirsiniz).")
+    df = pd.read_csv(FIX / example)
+    st.download_button("Örnek/şablon CSV indir", df.to_csv(index=False).encode(), example, "text/csv", key=key + "_tpl")
+    return df, example
+
+
+def _figure(kind, result):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(figsize=(6, 4))
+    if kind == "equating":
+        for name, tab in result["tables"].items():
+            if "y_eşdeğeri" in tab:
+                ax.plot(tab["x_puanı"], tab["y_eşdeğeri"], marker="o", ms=3, label=name)
+        lo, hi = ax.get_xlim(); ax.plot([lo, hi], [lo, hi], "k--", lw=.8, label="Özdeşlik")
+        ax.set_xlabel("X form puanı"); ax.set_ylabel("Y ölçeğinde eşdeğer puan")
+    else:
+        tab = result["tables"]["Test karakteristik eğrileri"]
+        for col in [c for c in tab if c != "theta"]:
+            ax.plot(tab["theta"], tab[col], label=col)
+        ax.set_xlabel("θ (Y ölçeği)"); ax.set_ylabel("Beklenen test puanı")
+    ax.legend(fontsize=7); ax.grid(alpha=.3); fig.tight_layout()
+    buf = io.BytesIO(); fig.savefig(buf, format="png", dpi=130); plt.close(fig)
+    return buf.getvalue()
+
+
+def _docx(title, result, png):
+    from docx import Document
+    from docx.shared import Inches
+    doc = Document(); doc.add_heading(title, 1)
+    for k, v in result["meta"].items():
+        doc.add_paragraph(f"{k}: {v}")
+    doc.add_paragraph(NOTE)
+    for w in result["warnings"]:
+        doc.add_paragraph("Uyarı: " + w)
+    for name, tab in result["tables"].items():
+        doc.add_heading(name, 2)
+        t = tab.head(80)
+        table = doc.add_table(rows=1, cols=len(t.columns)); table.style = "Table Grid"
+        for c, col in zip(table.rows[0].cells, t.columns):
+            c.text = str(col)
+        for row in t.itertuples(index=False):
+            cells = table.add_row().cells
+            for c, v in zip(cells, row):
+                c.text = f"{v:.6f}" if isinstance(v, (float, np.floating)) else str(v)
+    if png:
+        doc.add_picture(io.BytesIO(png), width=Inches(5.5))
+    out = io.BytesIO(); doc.save(out)
+    return out.getvalue()
+
+
+def _exports(page, title, entry, kind):
+    if entry["bundle"] is None:  # built once per result; reruns reuse the same bytes
+        r = entry["result"]; png = _figure(kind, r)
+        meta = dict(r["meta"], Uyarılar=r["warnings"], WITHHELD=WITHHELD, Not=NOTE)
+        csv = "\n\n".join(f"# {n}\n" + t.to_csv(index=False) for n, t in r["tables"].items()).encode()
+        xbuf = io.BytesIO()
+        with pd.ExcelWriter(xbuf, engine="openpyxl") as w:
+            pd.DataFrame([(k, json.dumps(v, ensure_ascii=False, default=str) if not isinstance(v, str) else v) for k, v in meta.items()],
+                         columns=["Alan", "Değer"]).to_excel(w, sheet_name="Kapsam", index=False)
+            for n, t in r["tables"].items():
+                t.to_excel(w, sheet_name=n[:31], index=False)
+        docx = _docx(title, r, png)
+        manifest = json.dumps(dict(page=page, input_sha256=entry["key"], **meta), ensure_ascii=False, indent=1, default=str).encode()
+        zbuf = io.BytesIO()
+        with zipfile.ZipFile(zbuf, "w", zipfile.ZIP_DEFLATED) as z:
+            z.writestr("sonuclar.csv", csv); z.writestr("sonuclar.xlsx", xbuf.getvalue()); z.writestr("akademik_rapor.docx", docx)
+            z.writestr("grafik.png", png); z.writestr("manifest.json", manifest)
+        entry["bundle"] = dict(csv=csv, xlsx=xbuf.getvalue(), docx=docx, png=png, manifest=manifest, zip=zbuf.getvalue())
+    b = entry["bundle"]
+    st.image(b["png"], use_container_width=True)
+    cols = st.columns(3)
+    for i, (ext, mime) in enumerate([("csv", "text/csv"), ("xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"),
+                                     ("docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"),
+                                     ("png", "image/png"), ("manifest", "application/json"), ("zip", "application/zip")]):
+        name = "manifest.json" if ext == "manifest" else f"esitleme.{ext}"
+        cols[i % 3].download_button(ext.upper(), b[ext], name, mime, key=f"eq_dl_{page}_{ext}", use_container_width=True)
+
+
+def _show(result):
+    st.success(result["meta"]["Bilimsel durum"])
+    for w in result["warnings"]:
+        st.warning(w)
+    st.caption(NOTE)
+    for name, tab in result["tables"].items():
+        st.markdown(f"**{name}**")
+        st.dataframe(tab, hide_index=True, use_container_width=True)
+
+
+# ------------------------------------------------------------------ KTK eşitleme
+def ctt_compute(df, design, type_, method, w1, degree, kx, ky, kv, internal=True):
+    warnings = []
+    if design == "NEAT" and method in ("levine", "levine true") and not internal:
+        raise ValueError("Levine (dış çapa): " + WITHHELD["Levine (dış çapa)"])
+    if design == "EG":
+        if not {"form", "score"} <= set(df.columns):
+            raise ValueError("EG verisi 'form' (X/Y) ve 'score' sütunları gerektirir")
+        fx, fy = C.freq(df.score[df.form == "X"], kx), C.freq(df.score[df.form == "Y"], ky)
+        if type_ == "mean" and kx != ky:
+            raise ValueError("Ortalama eşitleme farklı puan aralıklarında reddedilir (R equate ölçek oranlı eğim kullanır; kapsam dışı)")
+        r = C.equate_groups(fx, fy, type_, degree)
+    elif design == "SG":
+        if not {"x", "y"} <= set(df.columns):
+            raise ValueError("SG verisi aynı kişilere ait 'x' ve 'y' sütunları gerektirir")
+        r = C.single_group(C.bifreq(df.x, df.y, kx, ky), type_, degree)
+    else:
+        if not {"group", "total", "anchor"} <= set(df.columns):
+            raise ValueError("NEAT verisi 'group' (P/Q), 'total' ve 'anchor' sütunları gerektirir")
+        P, Q = df[df.group == "P"], df[df.group == "Q"]
+        r = C.neat(C.bifreq(P.total, P.anchor, kx, kv), C.bifreq(Q.total, Q.anchor, ky, kv), type_,
+                   "levine" if method == "levine true" else method, w1=w1, lts=method == "levine true")
+        warnings.append("NEAT: ortak test her iki grupta aynı yapıyı ölçmeli; yöntem varsayımları (ör. Tucker/Levine) farklıdır.")
+    if degree:
+        warnings.append("Loglinear ön düzgünleştirme: R equate ile sayısal fark glm yakınsama toleransı düzeyindedir (bkz. kapsam).")
+    lbl = scope_label("ctt", design, type_, method, degree)
+    tab = pd.DataFrame({"x_puanı": r["scale"], "y_eşdeğeri": r["yx"]})
+    return dict(meta={"Desen": design, "Tür": TYPES_TR[type_], "Yöntem": METHODS_TR.get(method, "—"),
+                      "Sentetik ağırlık (P)": r.get("w1", "—"), "Bilimsel durum": lbl},
+                tables={"Puan dönüşüm tablosu": tab}, warnings=warnings)
+
+
+def render_ctt():
+    page = "Test Eşitleme: KTK"
+    st.subheader("🔄 KTK Test Eşitleme")
+    design = DESIGNS[st.selectbox("Veri toplama deseni", list(DESIGNS), key="eq_ctt_design")]
+    example = {"EG": "ctt_eg.csv", "SG": "ctt_sg.csv", "NEAT": "ctt_neat.csv"}[design]
+    df, src = _source("Puan verisi (CSV)", example, "EG: form,score · SG: x,y · NEAT: group,total,anchor", f"eq_ctt_up_{design}")
+    types = list(C.TYPES)
+    type_ = st.selectbox("Eşitleme türü", types, index=2, format_func=TYPES_TR.get, key="eq_ctt_type")
+    method, w1, degree, internal = None, None, None, True
+    if design == "NEAT":
+        opts = list(C.NEAT_SUPPORT[type_]) + (["levine true"] if type_ == "linear" else [])
+        method = st.selectbox("NEAT yöntemi", opts, format_func=METHODS_TR.get, key=f"eq_ctt_method_{type_}")
+        w1 = st.slider("Sentetik popülasyon ağırlığı (P grubu)", 0., 1., .5, .05, key="eq_ctt_w1")
+        internal = st.checkbox("Ortak test toplam puana dahil (iç çapa)", value=True, key="eq_ctt_internal")
+    elif type_ == "equipercentile" and st.checkbox("Loglinear ön düzgünleştirme", key="eq_ctt_smooth"):
+        degree = int(st.number_input("Loglinear derece", 1, 6, 3, key="eq_ctt_degree"))
+    c1, c2, c3 = st.columns(3)
+    def num(col, sel=None):
+        if col not in df:
+            return 0
+        v = pd.to_numeric(df[col] if sel is None else df.loc[sel, col], errors="coerce")
+        return int(v.max()) if v.notna().any() else 0
+    xmax = num("score", df.form == "X") if design == "EG" and "form" in df else num("x") if design == "SG" else num("total", df.group == "P") if "group" in df else 0
+    ymax = num("score", df.form == "Y") if design == "EG" and "form" in df else num("y") if design == "SG" else num("total", df.group == "Q") if "group" in df else 0
+    st.caption("Puan aralığı test uzunluğuna göre bildirilmelidir; varsayılan gözlenen en yüksek puandır.")
+    kx = int(c1.number_input("X en yüksek puan", 1, 500, max(xmax, 1), key=f"eq_ctt_kx_{design}"))
+    ky = int(c2.number_input("Y en yüksek puan", 1, 500, max(ymax, 1), key=f"eq_ctt_ky_{design}"))
+    kv = int(c3.number_input("Ortak test en yüksek puan", 1, 500, max(num("anchor"), 1), key="eq_ctt_kv")) if design == "NEAT" else None
+    if st.button("Eşitlemeyi çalıştır", key="eq_ctt_run", type="primary"):
+        st.session_state["eq_ctt_requested"] = True
+    if not st.session_state.get("eq_ctt_requested"):
+        return
+    args = (design, type_, method, w1, degree, kx, ky, kv, internal)
+    try:
+        entry = _cached(page, _hash(df, args), lambda: ctt_compute(df, *args))
+    except (ValueError, RuntimeError) as e:
+        st.error(f"Analiz reddedildi: {e}"); return
+    _show(entry["result"]); _exports(page, "KTK Test Eşitleme Raporu", entry, "equating")
+
+
+# ------------------------------------------------------------------ MTK
+def _forms(df, family):
+    kind, model = FAMILIES[family]
+    need = {"form", "item"}
+    if not need <= set(df.columns):
+        raise ValueError("Parametre tablosu 'form' ve 'item' sütunları gerektirir")
+    def build(z, m):
+        items = []
+        for _, r in z.iterrows():
+            if m in ("3PL", "2PL", "1PL"):
+                a = 1. if m == "1PL" else float(r.a); c = float(r.c) if m == "3PL" and "c" in r and pd.notna(r.c) else 0.
+                items.append(I.Item("drm", [a, float(r.b), c], str(r["item"])))
+            else:
+                k = int(r.ncat); p = [1. if m == "PCM" else float(r.a)] + [float(r[f"b{j+1}"]) for j in range(k - 1)]
+                items.append(I.Item("grm" if m == "GRM" else "gpcm", p, str(r["item"])))
+        return items
+    if kind == "dich":
+        return {f: build(df[df.form == f], model) for f in ("X", "Y")}
+    if kind == "poly":
+        if "model" in df:
+            df = df[df.model == model]
+        return {f: build(df[df.form == f], model) for f in ("X", "Y")}
+    raise ValueError("Karma format örnek dosyası için iki tablo gerekir")
+
+
+def _mixed_forms(dich, poly):
+    d = {f: [I.Item(i.model, i.p, "D:" + i.id) for i in _forms(dich, "İki kategorili 3PL")[f]] for f in ("X", "Y")}
+    g = {f: [I.Item(i.model, i.p, "G:" + i.id) for i in _forms(poly, "GPCM")[f]] for f in ("X", "Y")}
+    return {f: d[f] + g[f] for f in ("X", "Y")}
+
+
+def irt_compute(forms, family, equate, method, w1, symmetric):
+    rasch = FAMILIES[family][1] in ("1PL", "PCM")
+    ax, ay = I.anchors(forms["X"], forms["Y"])
+    links = I.link(forms["X"], forms["Y"], THETA, WEIGHTS, symmetric=symmetric, rasch=rasch)
+    ltab = pd.DataFrame([dict(Yöntem=LINK_TR[m], A=v["A"], B=v["B"], Durum=scope_label("link", family, m, symmetric))
+                         for m, v in links.items()])
+    anchor = pd.DataFrame(dict(Çapa=[i.id for i in ax], Model=[i.model for i in ax], Kategori=[i.ncat for i in ax]))
+    warnings = [] if not rasch else ["Rasch/1PL/PCM: model tanımı gereği eğimler 1'de tutulur; A=1 ve yalnız ortalama kaydırma uygulanır."]
+    chosen = "mean (A=1)" if rasch else method
+    A, B = links[chosen]["A"], links[chosen]["B"]
+    X = [i.to_base(A, B) for i in forms["X"]]
+    tcc = pd.DataFrame(dict(theta=THETA, **{"X (önce)": I.tcc(forms["X"], THETA), "X (Y ölçeğinde)": I.tcc(X, THETA), "Y": I.tcc(forms["Y"], THETA)}))
+    tables = {"Bağlantılama sabitleri": ltab, "Çapa maddeleri": anchor, "Test karakteristik eğrileri": tcc,
+              "Dönüştürülmüş X parametreleri": pd.DataFrame([dict(Madde=i.id, Model=i.model, **{f"p{j}": v for j, v in enumerate(i.p)}) for i in X])}
+    meta = {"Model ailesi": family, "Bağlantılama yöntemi": LINK_TR[chosen], "A": A, "B": B,
+            "Ölçüt": "simetrik (Q1+Q2)" if symmetric else "temel ölçek (Q1)", "D": 1.7,
+            "Bilimsel durum": scope_label("link", family, chosen, symmetric)}
+    if equate:
+        t = I.true_score(X, forms["Y"]); o = I.observed_score(X, forms["Y"], (THETA, WEIGHTS), (THETA, WEIGHTS), w1=w1)
+        tables["Gerçek puan eşitleme"] = pd.DataFrame({"x_puanı": t["score"], "theta": t["theta"], "y_eşdeğeri": t["y_equivalent"]})
+        tables["Gözlenen puan eşitleme"] = pd.DataFrame({"x_puanı": o["score"], "y_eşdeğeri": o["y_equivalent"], "f(x)": o["fx"],
+                                                          "g(y) [aynı uzunluk varsa]": o["gy"][:len(o["fx"])] if len(o["gy"]) >= len(o["fx"]) else np.nan})
+        warnings.append("Gözlenen puan eşitlemede en düşük puanın dönüşümü Kolen–Brennan sürekleştirmesini izler; R plink bu uç noktayı 0'a sabitler.")
+        meta["Bilimsel durum"] = scope_label("equate", family, chosen, symmetric)
+        meta["Sentetik ağırlık"] = w1
+    return dict(meta=meta, tables=tables, warnings=warnings)
+
+
+def render_irt(equate):
+    page = "Test Eşitleme: MTK Puan Eşitleme" if equate else "Test Eşitleme: MTK Bağlantılama"
+    st.subheader("🔄 MTK Puan Eşitleme" if equate else "🔄 MTK Ölçek Bağlantılama")
+    family = st.selectbox("Model ailesi", list(FAMILIES), key=f"eq_irt_family_{equate}")
+    st.caption(f"NRM: {WITHHELD['NRM']}")
+    kind = FAMILIES[family][0]
+    if kind == "mixed":
+        dich, _ = _source("İki kategorili parametreler (CSV)", "irt_dich.csv", "form,item,a,b,c", f"eq_irt_up_d_{equate}")
+        poly, _ = _source("GPCM parametreleri (CSV)", "irt_poly.csv", "form,item,model,ncat,a,b1..", f"eq_irt_up_p_{equate}")
+        inputs = (dich, poly)
+    else:
+        ex = "irt_dich.csv" if kind == "dich" else "irt_poly.csv"
+        df, _ = _source("Madde parametre tablosu (CSV, iki form; ortak maddeler aynı kimlikle)", ex,
+                        "form (X/Y), item, a, b, c  ·  çok kategorili: model, ncat, a, b1..b(k-1)", f"eq_irt_up_{kind}_{equate}")
+        inputs = (df,)
+    rasch = FAMILIES[family][1] in ("1PL", "PCM")
+    method = "mean (A=1)" if rasch else st.selectbox("Eşitlemede kullanılacak bağlantılama", ["stocking-lord", "haebara", "mean/sigma", "mean/mean"],
+                                                     format_func=LINK_TR.get, key=f"eq_irt_method_{equate}")
+    symmetric = st.checkbox("Simetrik ölçüt (Q1+Q2)", key=f"eq_irt_sym_{equate}")
+    w1 = st.slider("Sentetik popülasyon ağırlığı", 0., 1., .5, .05, key="eq_irt_w1") if equate else .5
+    run_key = f"eq_irt_requested_{equate}"
+    if st.button("Analizi çalıştır", key=f"eq_irt_run_{equate}", type="primary"):
+        st.session_state[run_key] = True
+    if not st.session_state.get(run_key):
+        return
+    try:
+        forms = _mixed_forms(*inputs) if kind == "mixed" else _forms(inputs[0], family)
+        entry = _cached(page, _hash(*inputs, (family, equate, method, w1, symmetric)),
+                        lambda: irt_compute(forms, family, equate, method, w1, symmetric))
+    except (ValueError, RuntimeError, KeyError) as e:
+        st.error(f"Analiz reddedildi: {e}"); return
+    _show(entry["result"]); _exports(page, "MTK Eşitleme/Bağlantılama Raporu", entry, "equating" if equate else "tcc")
+
+
+def render_scope():
+    st.subheader("🔄 Eşitleme: Kapsam ve Sertifika")
+    st.caption(NOTE)
+    st.markdown("**KTK**"); st.dataframe(pd.DataFrame(CTT_SCOPE), hide_index=True, use_container_width=True)
+    st.markdown("**MTK**"); st.dataframe(pd.DataFrame(IRT_SCOPE), hide_index=True, use_container_width=True)
+    st.markdown("**WITHHELD / KAPSAM DIŞI**")
+    st.dataframe(pd.DataFrame([dict(Kapsam=k, Gerekçe=v) for k, v in WITHHELD.items()]), hide_index=True, use_container_width=True)
+
+
+def render(page):
+    {"Test Eşitleme: KTK": render_ctt, "Test Eşitleme: MTK Bağlantılama": lambda: render_irt(False),
+     "Test Eşitleme: MTK Puan Eşitleme": lambda: render_irt(True), "Test Eşitleme: Kapsam ve Sertifika": render_scope}[page]()

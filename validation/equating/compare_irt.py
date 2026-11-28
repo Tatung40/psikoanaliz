@@ -48,10 +48,17 @@ def compare_equate(R, key, forms, sl):
     A, B = sl['A'], sl['B']; X = [i.to_base(A, B) for i in forms['X']]; Y = forms['Y']
     t = I.true_score(X, Y); rt = pd.DataFrame(R[key]['tse'])
     d_t = float(np.nanmax(np.abs(t['y_equivalent'][:len(rt)] - rt.Y.to_numpy(float))))
-    o = I.observed_score(X, Y, (A * TH + B, W), (TH, W), w1=.5); ro = pd.DataFrame(R[key]['ose']['scores'])
-    d_o = float(np.max(np.abs(o['y_equivalent'][:len(ro)] - ro.Y.to_numpy(float))))
+    # plink OSE: the supplied population (TH, W) is used for both groups on the base scale.
+    o = I.observed_score(X, Y, (TH, W), (TH, W), w1=.5); ro = pd.DataFrame(R[key]['ose']['scores'])
+    diff = o['y_equivalent'][:len(ro)] - ro.Y.to_numpy(float); d_o = float(np.max(np.abs(diff[1:])))
     return dict(TSE=dict(status='PASS' if d_t <= TOL_TABLE else 'FAIL', max_abs=d_t, n=len(rt)),
-                OSE=dict(status='PASS' if d_o <= TOL_TABLE else 'FAIL', max_abs=d_o, n=len(ro)))
+                OSE=dict(status='PASS' if d_o <= TOL_TABLE else 'FAIL', max_abs=d_o, n=len(ro) - 1, scope='scores 1..max',
+                         lowest_score_convention=dict(python=float(o['y_equivalent'][0]), plink=float(ro.Y.iloc[0]),
+                                                      note='plink fixes the lowest score to 0; Kolen-Brennan continuization kept')))
+
+def rasch_equate(R, key, forms):
+    L = I.link(forms['X'], forms['Y'], TH, W, rasch=True)['mean (A=1)']
+    return compare_equate(R, key, forms, L) | dict(constants=L)
 
 if __name__ == '__main__':
     R = {l.split(' ', 1)[0]: json.loads(l.split(' ', 1)[1]) for l in open(sys.argv[1])}
@@ -69,4 +76,7 @@ if __name__ == '__main__':
     mixed = {f: dx[f] + gx[f] for f in ('X', 'Y')}
     res['plink_mixed'], pym = compare(R, 'plink_mixed', mixed)
     res['plink_mixed_equate'] = compare_equate({'m': dict(tse=R['plink_mixed']['tse'], ose=R['plink_mixed']['ose'])}, 'm', mixed, pym['stocking-lord'])
+    if 'plink_dich_1PL_equate_MM' in R:
+        res['plink_dich_1PL_equate_MM'] = rasch_equate(R, 'plink_dich_1PL_equate_MM', dich('1PL'))
+        res['plink_poly_PCM_equate_MM'] = rasch_equate(R, 'plink_poly_PCM_equate_MM', poly('PCM'))
     print(json.dumps(res, indent=1, default=float))
