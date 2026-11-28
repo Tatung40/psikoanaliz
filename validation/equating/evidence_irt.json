@@ -59,11 +59,11 @@
   },
   "OSE": {
    "status": "PASS",
-   "max_abs": 2.8854567464264846e-06,
+   "max_abs": 2.885456718004775e-06,
    "n": 20,
    "scope": "scores 1..max",
    "lowest_score_convention": {
-    "python": -0.38559450215784097,
+    "python": -0.38559476152798466,
     "plink": 0.0,
     "note": "plink fixes the lowest score to 0; Kolen-Brennan continuization kept"
    }
@@ -129,11 +129,11 @@
   },
   "OSE": {
    "status": "PASS",
-   "max_abs": 3.3111262407459208e-06,
+   "max_abs": 3.311299737518425e-06,
    "n": 20,
    "scope": "scores 1..max",
    "lowest_score_convention": {
-    "python": -0.35919758181262706,
+    "python": -0.3591975938208488,
     "plink": 0.0,
     "note": "plink fixes the lowest score to 0; Kolen-Brennan continuization kept"
    }
@@ -199,11 +199,11 @@
   },
   "OSE": {
    "status": "FAIL",
-   "max_abs": 0.11881696108937057,
+   "max_abs": 0.1188169607838585,
    "n": 20,
    "scope": "scores 1..max",
    "lowest_score_convention": {
-    "python": -0.26377862295590826,
+    "python": -0.2637786336254963,
     "plink": 0.0,
     "note": "plink fixes the lowest score to 0; Kolen-Brennan continuization kept"
    }
@@ -269,11 +269,11 @@
   },
   "OSE": {
    "status": "PASS",
-   "max_abs": 3.3920957029920373e-06,
+   "max_abs": 3.392572722304976e-06,
    "n": 30,
    "scope": "scores 1..max",
    "lowest_score_convention": {
-    "python": 0.14792689409048265,
+    "python": 0.1479268926816527,
     "plink": 0.0,
     "note": "plink fixes the lowest score to 0; Kolen-Brennan continuization kept"
    }
@@ -339,11 +339,11 @@
   },
   "OSE": {
    "status": "PASS",
-   "max_abs": 4.025749175795568e-06,
+   "max_abs": 4.028987401483164e-06,
    "n": 31,
    "scope": "scores 1..max",
    "lowest_score_convention": {
-    "python": -0.26916063508959054,
+    "python": -0.26916063533881485,
     "plink": 0.0,
     "note": "plink fixes the lowest score to 0; Kolen-Brennan continuization kept"
    }
@@ -409,11 +409,11 @@
   },
   "OSE": {
    "status": "FAIL",
-   "max_abs": 0.1023811843835416,
+   "max_abs": 0.10238118357998172,
    "n": 31,
    "scope": "scores 1..max",
    "lowest_score_convention": {
-    "python": 0.20930405274287367,
+    "python": 0.20930405143835107,
     "plink": 0.0,
     "note": "plink fixes the lowest score to 0; Kolen-Brennan continuization kept"
    }
@@ -453,11 +453,11 @@
   },
   "OSE": {
    "status": "PASS",
-   "max_abs": 9.754918472992813e-06,
+   "max_abs": 9.757657029041411e-06,
    "n": 51,
    "scope": "scores 1..max",
    "lowest_score_convention": {
-    "python": -0.3660883723919132,
+    "python": -0.36608808894417666,
     "plink": 0.0,
     "note": "plink fixes the lowest score to 0; Kolen-Brennan continuization kept"
    }
@@ -471,11 +471,11 @@
   },
   "OSE": {
    "status": "PASS",
-   "max_abs": 7.003867459332014e-07,
+   "max_abs": 7.002484334606152e-07,
    "n": 20,
    "scope": "scores 1..max",
    "lowest_score_convention": {
-    "python": -0.18906914816193654,
+    "python": -0.18906915558967607,
     "plink": 0.0,
     "note": "plink fixes the lowest score to 0; Kolen-Brennan continuization kept"
    }
@@ -493,11 +493,11 @@
   },
   "OSE": {
    "status": "PASS",
-   "max_abs": 1.0998927759686694e-05,
+   "max_abs": 1.1001198462423645e-05,
    "n": 31,
    "scope": "scores 1..max",
    "lowest_score_convention": {
-    "python": 0.16572657070777874,
+    "python": 0.165726569202565,
     "plink": 0.0,
     "note": "plink fixes the lowest score to 0; Kolen-Brennan continuization kept"
    }

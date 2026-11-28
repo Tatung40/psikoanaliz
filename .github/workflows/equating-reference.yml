@@ -1,8 +1,8 @@
 name: equating-reference
 on:
   push:
-    branches: [feature/test-equating]
-    paths: ['validation/equating/reference.R', 'validation/equating/fixtures/**', '.github/workflows/equating-reference.yml']
+    branches: [feature/test-equating, feature/equating-gap-closure]
+    paths: ['validation/equating/reference.R', 'validation/equating/reference_gap.R', 'validation/equating/fixtures/**', '.github/workflows/equating-reference.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -31,6 +31,8 @@ jobs:
           Rscript -e 'cat("plink", as.character(packageVersion("plink")), "\n")' || true
       - name: Independent R reference (EQREF lines)
         run: Rscript validation/equating/reference.R | tee equating_reference.txt
+      - name: Gap-closure R reference (EQREF lines)
+        run: Rscript validation/equating/reference_gap.R | tee equating_reference_gap.txt
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: equating-reference, path: equating_reference.txt, retention-days: 90}
+        with: {name: equating-reference, path: equating_reference*.txt, retention-days: 90}

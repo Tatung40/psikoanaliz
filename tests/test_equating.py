@@ -10,12 +10,14 @@ from core import equating_ctt as C, equating_irt as I
 import compare_ctt, compare_irt
 
 RUN = EQ / "r_reference_run_46173780153.txt"
-KNOWN_NOT_CERTIFIED = {"ctt_eg_mean", "ctt_eg_equipercentile_loglinear3", "ctt_neat_equipercentile_frequencyestimation"}
+KNOWN_NOT_CERTIFIED = {"ctt_eg_equipercentile_loglinear3"}  # R-default glm stopping; see high-precision reference
 
 
 def test_ctt_matches_archived_r_equate():
     R = compare_ctt.refs(RUN)
     for k, v in compare_ctt.python_results().items():
+        if k not in R:  # newer methods are referenced by the gap-closure run
+            continue
         d = float(np.max(np.abs(np.asarray(v) - np.asarray(R[k]["yx"], float))))
         if k in KNOWN_NOT_CERTIFIED:
             assert d > compare_ctt.TOL  # negative evidence stays negative; scope labels reflect it
@@ -39,8 +41,8 @@ def test_irt_matches_archived_r_plink():
 
 def test_identity_and_known_transformation():
     f = C.freq(np.r_[np.arange(21), np.arange(5, 15)], 20)
-    for t in C.TYPES:
-        assert np.allclose(C.equate_groups(f, f, t)["yx"], np.arange(21), atol=1e-12)
+    for t in C.TYPES:  # equate rounds percentile ranks to 1e-10, so identity holds to ~1e-9 for equipercentile
+        assert np.allclose(C.equate_groups(f, f, t)["yx"], np.arange(21), atol=1e-12 if t != "equipercentile" else 1e-8), t
     d = pd.read_csv(EQ / "fixtures/irt_dich.csv"); y = d[d.form == "Y"]
     Y = [I.Item("drm", [a, b, c], i) for a, b, c, i in zip(y.a, y.b, y.c, y.item)]
     A, B = 1.3, -.4
@@ -71,15 +73,49 @@ def test_refusals():
     with pytest.raises(ValueError): I.observed_score(n, n, (np.zeros(1), np.ones(1)), (np.zeros(1), np.ones(1)))
 
 
+def test_gap_closure_matches_archived_r_reference():
+    import subprocess
+    run = EQ / "r_reference_gap_run_46183580176.txt"
+    out = json.loads(subprocess.run([sys.executable, str(EQ / "compare_gap.py"), str(run)], capture_output=True, text=True, check=True).stdout)
+    assert out == json.loads((EQ / "evidence_gap.json").read_text())  # archived evidence regenerates exactly
+    def walk(d):
+        for k, v in d.items():
+            if isinstance(v, dict) and "status" in v:
+                yield k, v["status"]
+            elif isinstance(v, dict):
+                yield from walk(v)
+    statuses = dict(walk(out))
+    assert statuses and all(v in ("PASS", "RECORDED", "R OUTPUT RECORDED") for v in statuses.values()), statuses
+    # The R-default loglinear failure stays negative in the original run; the gap run certifies only the high-precision reference.
+    assert "ctt_eg_loglinear3_hp_eps1e-12" in out["ctt"]
+
+
 def test_ui_refusals_and_scope():
     from ui import equating_view as V
     eg = pd.read_csv(EQ / "fixtures/ctt_eg.csv")
-    with pytest.raises(ValueError, match="farklı puan"): V.ctt_compute(eg, "EG", "mean", None, None, None, 20, 25, None)
+    r = V.ctt_compute(eg, "EG", "mean", None, None, None, 20, 25, None)
+    assert any("aralık" in w for w in r["warnings"])
     ne = pd.read_csv(EQ / "fixtures/ctt_neat.csv")
-    with pytest.raises(ValueError, match="dış çapa"): V.ctt_compute(ne, "NEAT", "linear", "levine", .5, None, 20, 20, 8, internal=False)
-    r = V.ctt_compute(ne, "NEAT", "equipercentile", "frequency estimation", .5, None, 20, 20, 8)
-    assert r["meta"]["Bilimsel durum"].startswith("LIMITED EVIDENCE")
-    assert "NRM" in V.WITHHELD and "Standart hatalar, güven aralıkları, bootstrap" in V.WITHHELD
+    assert V.ctt_compute(ne, "NEAT", "linear", "levine", .5, None, 20, 20, 8, internal=False)["meta"]["Bilimsel durum"].startswith("NUMERICALLY CERTIFIED")
+    assert V.ctt_compute(ne, "NEAT", "equipercentile", "frequency estimation", .5, None, 20, 20, 8)["meta"]["Bilimsel durum"].startswith("NUMERICALLY CERTIFIED")
+    sm = V.ctt_compute(eg, "EG", "equipercentile", None, None, 3, 20, 25, None)["meta"]["Bilimsel durum"]
+    assert "yüksek hassasiyetli" in sm and "iddia edilmez" in sm
+    cb = pd.read_csv(EQ / "fixtures/ctt_cb.csv")
+    with pytest.raises(ValueError): C.counterbalanced(np.ones((3, 3)), np.ones((3, 3)), "equipercentile")
+    assert V.ctt_compute(cb, "CB", "linear", None, None, None, 20, 20, None)["meta"]["Bilimsel durum"].startswith("NUMERICALLY CERTIFIED")
+    for key in ("Ağırlıklı bisektör, standart hatalar, güven aralıkları, bootstrap", "CB eşit yüzdelikli", "Çekirdek (kernel) eşitleme"):
+        assert key in V.WITHHELD
+    net = pd.read_csv(EQ / "fixtures/irt_multi.csv")
+    r = V.network_compute(net, "İki kategorili 3PL", "stocking-lord", "A", "C", "B")
+    tab = r["tables"]["Bağlantılama ağı"]
+    assert {"doğrudan", "zincir", "ters zincir"} <= set(tab["Tür"]) and tab["Tür"].str.startswith("ağırlıksız bisektör").any()
+    t = r["tables"]["Ters dönüşüm ve yön bağımlılığı"]
+    fwd = tab[tab["Tür"] == "zincir"].iloc[0]
+    comp = I.compose(dict(A=fwd.A, B=fwd.B), dict(A=t.A[0], B=t.B[0]))
+    assert abs(comp["A"] - 1) < 1e-12 and abs(comp["B"]) < 1e-12   # mathematical inverse is exact
+    assert abs(t.A[1] - 1) > 1e-6                                   # non-symmetric links are direction dependent (reported, not hidden)
+    with pytest.raises(ValueError, match="kopuk"):
+        I.paths({("A", "B"): dict(A=1, B=0), ("C", "D"): dict(A=1, B=0)}, "A", "D")
 
 
 def _app(page):
@@ -122,7 +158,7 @@ def test_actual_ui_exports_cache_and_session_isolation(monkeypatch):
 def test_failed_analysis_is_not_cached():
     import ui.equating_view as V
     at = _app("Test Eşitleme: KTK")
-    at.selectbox(key="eq_ctt_type").set_value("mean").run()
+    at.number_input(key="eq_ctt_kx_EG").set_value(10).run()  # declared range below observed scores: refused, no clipping
     at.button(key="eq_ctt_run").click().run()
     assert not at.exception and any("reddedildi" in e.value for e in at.error)
     assert "Test Eşitleme: KTK" not in (at.session_state[V.KEY] if V.KEY in at.session_state else {})
@@ -136,3 +172,25 @@ def test_actual_irt_equating_ui(family):
     assert not at.exception and not at.error
     assert any("NUMERICALLY CERTIFIED" in s.value for s in at.success)
     assert len(at.get("download_button")) >= 6
+
+
+@pytest.mark.parametrize("design", ["Dengelenmiş tek grup (CB)"])
+def test_actual_cb_ui(design):
+    at = _app("Test Eşitleme: KTK")
+    at.selectbox(key="eq_ctt_design").set_value(design).run()
+    at.button(key="eq_ctt_run").click().run()
+    assert not at.exception and not at.error and any("NUMERICALLY CERTIFIED" in s.value for s in at.success)
+
+
+def test_actual_network_and_nrm_ui():
+    at = _app("Test Eşitleme: MTK Bağlantılama")
+    at.checkbox(key="eq_irt_network").check().run()
+    at.button(key="eq_net_run").click().run()
+    assert not at.exception and not at.error and any("equateIRT" in s.value for s in at.success)
+    at = _app("Test Eşitleme: MTK Bağlantılama")
+    at.selectbox(key="eq_irt_family_False").set_value("NRM (yalnız Haebara bağlantılama)").run()
+    at.button(key="eq_irt_run_False").click().run()
+    assert not at.exception and not at.error and any("EXPERIMENTAL" in s.value for s in at.success)
+    at = _app("Test Eşitleme: MTK Puan Eşitleme")
+    at.selectbox(key="eq_irt_family_True").set_value("NRM (yalnız Haebara bağlantılama)").run()
+    assert any("reddedilir" in e.value for e in at.error)
