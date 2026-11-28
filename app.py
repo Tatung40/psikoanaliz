@@ -299,6 +299,9 @@ with _ribbon:
             st.info("Henüz analiz için veri yüklenmedi.")
 
 selected_page = st.session_state.nav_page
+# Active-page indication below the ribbon (visible on every width without opening a menu).
+import re as _nav_re
+st.caption("📍 Etkin sayfa: **" + _nav_re.sub(r"^\d+[A-Z]?\.\s*", "", selected_page) + "**")
 if st.query_params.get("sayfa") != selected_page:
     st.query_params["sayfa"] = selected_page
 

@@ -53,9 +53,10 @@ def main(out):
                         nav(page, label)
                         page.wait_for_timeout(400)
                         errs = page.locator('[data-testid="stException"]').count()
-                        ok = dict(page=page.url.split("sayfa=")[-1], exception=errs, popover_open=open_count(page), overflow=overflow(page))
+                        ok = dict(page=page.url.split("sayfa=")[-1], exception=errs,
+                                  active_label=page.get_by_text("Etkin sayfa:", exact=False).count() == 1, popover_open=open_count(page), overflow=overflow(page))
                         res["routes"].setdefault(w, {})[label] = ok
-                        if errs or ok["popover_open"] or ok["overflow"] > 1:
+                        if errs or ok["popover_open"] or ok["overflow"] > 1 or not ok["active_label"]:
                             rec["failures"].append({label: ok})
                 if w in (1440, 390):
                     nav(page, "📐 2PL Modeli"); page.screenshot(path=str(out / f"ribbon_{w}_2pl.png"), full_page=False)
