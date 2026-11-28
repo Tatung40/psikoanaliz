@@ -1,5 +1,6 @@
 # Gap-closure independent R reference (separate from reference.R, whose archived runs stay unchanged).
 suppressPackageStartupMessages({library(jsonlite); library(equate); library(plink); library(equateIRT)})
+EQ <- equate::equate  # plink masks equate(); always use the equate package explicitly
 F <- "validation/equating/fixtures/"
 emit <- function(name, value) cat("EQREF", name, toJSON(value, auto_unbox = TRUE, digits = NA, na = "null"), "\n")
 safe <- function(name, expr) tryCatch(emit(name, expr), error = function(e) emit(name, list(error = conditionMessage(e))))
@@ -14,26 +15,26 @@ hp <- function(f) { d <- as.data.frame(f); s <- equate:::sf(d, 3)
   m <- glm(data.frame(f = d[, 2], s), family = poisson, control = glm.control(epsilon = 1e-12, maxit = 1000))
   as.freqtab(cbind(d[, 1], fitted(m))) }
 safe("ctt_eg_loglinear3_hp_eps1e-12", { sx <- hp(fx); sy <- hp(fy)
-  list(yx = equate(sx, sy, type = "equipercentile")$concordance$yx, sx = as.numeric(sx), sy = as.numeric(sy)) })
+  list(yx = EQ(sx, sy, type = "equipercentile")$concordance$yx, sx = as.numeric(sx), sy = as.numeric(sy)) })
 eu <- read.csv(paste0(F, "ctt_eg_unequal.csv"))
 ux <- freqtab(eu$score[eu$form == "X"], scales = 0:20); uy <- freqtab(eu$score[eu$form == "Y"], scales = 0:20)
 for (type in c("mean", "linear", "equipercentile", "circle-arc"))
-  safe(paste0("ctt_egu_", type), list(yx = equate(ux, uy, type = type)$concordance$yx))
+  safe(paste0("ctt_egu_", type), list(yx = EQ(ux, uy, type = type)$concordance$yx))
 sg <- read.csv(paste0(F, "ctt_sg.csv")); fxy <- freqtab(sg[, c("x", "y")], scales = list(0:20, 0:20))
-safe("ctt_sg_circle-arc", list(yx = equate(fxy, type = "circle-arc")$concordance$yx))
+safe("ctt_sg_circle-arc", list(yx = EQ(fxy, type = "circle-arc")$concordance$yx))
 ne <- read.csv(paste0(F, "ctt_neat.csv"))
 nx <- freqtab(ne[ne$group == "P", c("total", "anchor")], scales = list(0:20, 0:8))
 ny <- freqtab(ne[ne$group == "Q", c("total", "anchor")], scales = list(0:20, 0:8))
 for (m in c("tucker", "chained", "levine", "nominal weights", "braun/holland"))
-  safe(paste0("ctt_neat_circle-arc_", gsub("[ /]", "", m)), list(yx = equate(nx, ny, type = "circle-arc", method = m, ws = .5)$concordance$yx))
+  safe(paste0("ctt_neat_circle-arc_", gsub("[ /]", "", m)), list(yx = EQ(nx, ny, type = "circle-arc", method = m, ws = .5)$concordance$yx))
 for (type in c("mean", "linear")) safe(paste0("ctt_neat_", type, "_levine_external"),
-  list(yx = equate(nx, ny, type = type, method = "levine", internal = FALSE, ws = .5)$concordance$yx))
-safe("ctt_neat_linear_levine_lts_external", list(yx = equate(nx, ny, type = "linear", method = "levine", internal = FALSE, lts = TRUE)$concordance$yx))
+  list(yx = EQ(nx, ny, type = type, method = "levine", internal = FALSE, ws = .5)$concordance$yx))
+safe("ctt_neat_linear_levine_lts_external", list(yx = EQ(nx, ny, type = "linear", method = "levine", internal = FALSE, lts = TRUE)$concordance$yx))
 cb <- read.csv(paste0(F, "ctt_cb.csv"))
 c1 <- freqtab(cb[cb$group == 1, c("x", "y")], scales = list(0:20, 0:20), design = "cb")
 c2 <- freqtab(cb[cb$group == 2, c("x", "y")], scales = list(0:20, 0:20), design = "cb")
 for (type in c("mean", "linear", "equipercentile")) safe(paste0("ctt_cb_", type), {
-  e <- equate(c1, c2, type = type); list(yx = e$concordance$yx, design = e$design) })
+  e <- EQ(c1, c2, type = type); list(yx = e$concordance$yx, design = e$design) })
 
 # ---- Multiple forms: equateIRT (dichotomous; D = 1 with a scaled by 1.7)
 d <- read.csv(paste0(F, "irt_multi.csv"))
@@ -49,12 +50,13 @@ for (v in c("3PL", "1PL")) {
       lapply(al, function(z) list(A = z$A, B = z$B, ni = z$ni)) })
     safe(paste0("eirt_", v, "_chain_bisector_", m), {
       al <- alldirec(mods = mods, method = m, quadrature = TRUE, nq = 30)
-      ch <- chainec(direclist = al, pths = data.frame(c("A"), c("B"), c("C")))
-      chr <- chainec(direclist = al, pths = data.frame(c("C"), c("B"), c("A")))
-      bis <- bisectorec(ecall = c(ch, al["A.C"]), weighted = FALSE, unweighted = TRUE)
-      tse <- tryCatch(score(ch[[1]], method = "TSE", D = 1, se = FALSE), error = function(e) conditionMessage(e))
-      ose <- tryCatch(score(ch[[1]], method = "OSE", D = 1, se = FALSE), error = function(e) conditionMessage(e))
-      list(chain = eqc(ch), chain_reverse = eqc(chr), bisector = eqc(bis), tse = tse, ose = ose) })
+      ch <- chainec(direclist = al, pths = matrix(c("A", "B", "C"), 1))
+      chr <- chainec(direclist = al, pths = matrix(c("C", "B", "A"), 1))
+      e <- function(z) tryCatch({ q <- eqc(z); if (is.data.frame(q)) q else as.data.frame(q) }, error = function(err) conditionMessage(err))
+      bis <- tryCatch(e(bisectorec(ecall = c(ch, al["A.C"]), weighted = FALSE, unweighted = TRUE)), error = function(err) conditionMessage(err))
+      tse <- tryCatch(score(ch[[1]], method = "TSE", D = 1, se = FALSE), error = function(err) conditionMessage(err))
+      ose <- tryCatch(score(ch[[1]], method = "OSE", D = 1, se = FALSE), error = function(err) conditionMessage(err))
+      list(chain = e(ch), chain_raw = capture.output(print(ch)), chain_reverse = e(chr), bisector = bis, tse = tse, ose = ose) })
   }
 }
 safe("eirt_gauss_quad", { g <- statmod::gauss.quad.prob(30, dist = "normal"); list(nodes = g$nodes, weights = g$weights) })

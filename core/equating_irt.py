@@ -111,8 +111,10 @@ def moment_methods(ax, ay):
         raise ValueError("Çapa konum parametrelerinin yayılımı sıfır")
     A_ms = by.std() / bx.std()
     A_mm = np.mean([i.p[0] for i in ax]) / np.mean([i.p[0] for i in ay])
+    A_gm = float(np.exp(np.mean(np.log([i.p[0] / j.p[0] for i, j in zip(ax, ay)]))))
     return {"mean/mean": dict(A=A_mm, B=by.mean() - A_mm * bx.mean()),
-            "mean/sigma": dict(A=A_ms, B=by.mean() - A_ms * bx.mean())}
+            "mean/sigma": dict(A=A_ms, B=by.mean() - A_ms * bx.mean()),
+            "mean/gmean": dict(A=A_gm, B=by.mean() - A_gm * bx.mean())}
 
 
 def _criterion(coef, ax, ay, theta_y, w_y, theta_x, w_x, method, symmetric, D):
