@@ -9,7 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from validation.browser_e2e_polytomous_dif import ROOT, Server, ribbon_menus, upload, nav, wait_idle
 
-WIDTHS = (320, 375, 390, 430, 768, 1024, 1440)
+WIDTHS = tuple(int(w) for w in os.environ.get("RIBBON_WIDTHS", "").split(",") if w) or (320, 375, 390, 430, 768, 1024, 1440)
 FULL = (1440, 390)
 SKIP = {"🗑️ Oturum Verilerini Temizle"}
 
@@ -70,19 +70,27 @@ def main(out):
             upload(page, srv.port, ROOT / "validation/mirt_phase3/fixtures/2PL_2D.csv")
             for label in ("📋 Betimsel İstatistikler", "🧬 Çok Boyutlu MTK (MIRT)", "📐 2PL Modeli"):
                 nav(page, label)
-            page.get_by_role("button", name="🔐 Oturum", exact=True).click()
-            res["checks"]["data_survives_navigation"] = page.get_by_text("Aktif Veri: N=", exact=False).first.is_visible()
-            page.keyboard.press("Escape"); page.wait_for_timeout(300)
+            def visible(loc, timeout=20_000):
+                try:
+                    loc.wait_for(state="visible", timeout=timeout); return True
+                except Exception:
+                    return False
+            # The uploaded items are still offered on the analysis page after navigating elsewhere and back.
+            res["checks"]["data_survives_navigation"] = visible(page.get_by_text("Madde sütunları").first) and visible(page.get_by_text("M10", exact=True).first)
+            # Settings: inline on this page; if a page uses the sidebar, it must open from the native toggle on a phone.
             toggle = page.locator('[data-testid="stExpandSidebarButton"], [data-testid="stSidebarCollapsedControl"] button').first
             if toggle.is_visible():
                 toggle.click(); page.wait_for_timeout(800)
-            res["checks"]["mobile_settings_reachable"] = page.get_by_text("MTK model seçimi").first.is_visible()
+            res["checks"]["mobile_settings_reachable"] = visible(page.get_by_text("Madde sütunları").first) and page.get_by_role("button", name="Python mirt ile hesapla").count() >= 1
+            res["checks"]["no_sidebar_page_navigation"] = page.locator('[data-testid="stSidebarNav"]').count() == 0
             page.screenshot(path=str(out / "ribbon_390_settings.png"))
-            page.keyboard.press("Escape")
-            page.get_by_role("button", name="🔐 Oturum", exact=True).click()
-            page.get_by_role("button", name="🗑️ Oturum Verilerini Temizle", exact=True).click(); wait_idle(page)
-            page.get_by_role("button", name="🔐 Oturum", exact=True).click()
-            res["checks"]["privacy_cleared"] = page.get_by_text("Henüz analiz için veri yüklenmedi.").first.is_visible()
+            page.get_by_role("button", name="🔐 Oturum", exact=True).click(); wait_idle(page)
+            page.get_by_role("button", name="🗑️ Oturum Verilerini Temizle", exact=True).click()
+            page.wait_for_timeout(1_000); wait_idle(page)
+            gone = page.get_by_text("M10", exact=True).count() == 0  # uploaded items no longer offered
+            page.get_by_role("button", name="🔐 Oturum", exact=True).click(); wait_idle(page)
+            res["checks"]["privacy_cleared"] = gone and visible(page.get_by_text("Henüz analiz için veri yüklenmedi.").first)
+            page.screenshot(path=str(out / "ribbon_390_after_clear.png"))
             browser.close()
         res["route_count"] = len(res["routes"].get(1440, {}))
         failures = [f for r in res["widths"].values() for f in r["failures"]]
