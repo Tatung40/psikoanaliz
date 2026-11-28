@@ -43,6 +43,10 @@ co3 <- lapply(c("A", "B", "C"), function(f) { z <- d[d$form == f, ]
 co1 <- lapply(c("A", "B", "C"), function(f) { z <- d[d$form == f, ]; m <- cbind(Dffclt = z$b); rownames(m) <- z$item; m })
 for (v in c("3PL", "1PL")) {
   mods <- tryCatch(modIRT(coef = if (v == "3PL") co3 else co1, names = c("A", "B", "C"), ltparam = FALSE, lparam = FALSE, display = FALSE), error = function(e) e)
+  # bisectorec dereferences covariance matrices even when unweighted; unweighted A/B do not depend on them.
+  # Supply an explicit diagonal covariance (API requirement only; SE/weighted bisector are WITHHELD).
+  if (!inherits(mods, "error")) mods <- tryCatch({ vv <- lapply(mods, function(m) { n <- names(m$coefficients); matrix(diag(1e-4, length(n)), length(n), dimnames = list(n, n)) })
+    modIRT(coef = if (v == "3PL") co3 else co1, var = vv, names = c("A", "B", "C"), ltparam = FALSE, lparam = FALSE, display = FALSE) }, error = function(e) e)
   if (inherits(mods, "error")) { emit(paste0("eirt_", v), list(error = conditionMessage(mods))); next }
   for (m in c("mean-mean", "mean-gmean", "mean-sigma", "Haebara", "Stocking-Lord")) {
     safe(paste0("eirt_", v, "_direct_", m), {
