@@ -20,8 +20,8 @@ from core.equating_scope import CTT_SCOPE, IRT_SCOPE, WITHHELD, scope_label
 ROOT = Path(__file__).resolve().parents[1]
 FIX = ROOT / "validation/equating/fixtures"
 KEY = "_equating_results"
-DESIGNS = {"Eşdeğer gruplar (EG)": "EG", "Tek grup (SG)": "SG", "Ortak test ile denk olmayan gruplar (NEAT)": "NEAT"}
-TYPES_TR = {"mean": "Ortalama", "linear": "Doğrusal", "equipercentile": "Eşit yüzdelikli"}
+DESIGNS = {"Eşdeğer gruplar (EG)": "EG", "Tek grup (SG)": "SG", "Dengelenmiş tek grup (CB)": "CB", "Ortak test ile denk olmayan gruplar (NEAT)": "NEAT"}
+TYPES_TR = {"mean": "Ortalama", "linear": "Doğrusal", "equipercentile": "Eşit yüzdelikli", "circle-arc": "Dairesel yay"}
 METHODS_TR = {"tucker": "Tucker", "levine": "Levine (gözlenen puan)", "levine true": "Levine (gerçek puan)",
               "braun/holland": "Braun–Holland", "frequency estimation": "Frekans kestirimi",
               "chained": "Zincirleme", "nominal weights": "Nominal ağırlıklar"}
@@ -153,15 +153,19 @@ def _show(result):
 # ------------------------------------------------------------------ KTK eşitleme
 def ctt_compute(df, design, type_, method, w1, degree, kx, ky, kv, internal=True):
     warnings = []
-    if design == "NEAT" and method in ("levine", "levine true") and not internal:
-        raise ValueError("Levine (dış çapa): " + WITHHELD["Levine (dış çapa)"])
     if design == "EG":
         if not {"form", "score"} <= set(df.columns):
             raise ValueError("EG verisi 'form' (X/Y) ve 'score' sütunları gerektirir")
         fx, fy = C.freq(df.score[df.form == "X"], kx), C.freq(df.score[df.form == "Y"], ky)
         if type_ == "mean" and kx != ky:
-            raise ValueError("Ortalama eşitleme farklı puan aralıklarında reddedilir (R equate ölçek oranlı eğim kullanır; kapsam dışı)")
+            warnings.append("Farklı puan aralıkları: ortalama eşitlemede eğim puan aralıkları oranıdır (R equate genel doğrusal kuralı).")
         r = C.equate_groups(fx, fy, type_, degree)
+    elif design == "CB":
+        if not {"group", "x", "y"} <= set(df.columns):
+            raise ValueError("CB verisi 'group' (1: X sonra Y, 2: Y sonra X), 'x' ve 'y' sütunları gerektirir")
+        g1, g2 = df[df.group.astype(str) == "1"], df[df.group.astype(str) == "2"]
+        r = C.counterbalanced(C.bifreq(g1.x, g1.y, kx, ky), C.bifreq(g2.x, g2.y, kx, ky), type_)
+        warnings.append("CB: iki sıralamanın momentleri eşit ağırlıkla birleştirilir; sıralama etkisi varsayımı kullanıcıya aittir.")
     elif design == "SG":
         if not {"x", "y"} <= set(df.columns):
             raise ValueError("SG verisi aynı kişilere ait 'x' ve 'y' sütunları gerektirir")
@@ -171,7 +175,7 @@ def ctt_compute(df, design, type_, method, w1, degree, kx, ky, kv, internal=True
             raise ValueError("NEAT verisi 'group' (P/Q), 'total' ve 'anchor' sütunları gerektirir")
         P, Q = df[df.group == "P"], df[df.group == "Q"]
         r = C.neat(C.bifreq(P.total, P.anchor, kx, kv), C.bifreq(Q.total, Q.anchor, ky, kv), type_,
-                   "levine" if method == "levine true" else method, w1=w1, lts=method == "levine true")
+                   "levine" if method == "levine true" else method, w1=w1, lts=method == "levine true", internal=internal)
         warnings.append("NEAT: ortak test her iki grupta aynı yapıyı ölçmeli; yöntem varsayımları (ör. Tucker/Levine) farklıdır.")
     if degree:
         warnings.append("Loglinear ön düzgünleştirme: R equate ile sayısal fark glm yakınsama toleransı düzeyindedir (bkz. kapsam).")
@@ -186,10 +190,10 @@ def render_ctt():
     page = "Test Eşitleme: KTK"
     st.subheader("🔄 KTK Test Eşitleme")
     design = DESIGNS[st.selectbox("Veri toplama deseni", list(DESIGNS), key="eq_ctt_design")]
-    example = {"EG": "ctt_eg.csv", "SG": "ctt_sg.csv", "NEAT": "ctt_neat.csv"}[design]
-    df, src = _source("Puan verisi (CSV)", example, "EG: form,score · SG: x,y · NEAT: group,total,anchor", f"eq_ctt_up_{design}")
-    types = list(C.TYPES)
-    type_ = st.selectbox("Eşitleme türü", types, index=2, format_func=TYPES_TR.get, key="eq_ctt_type")
+    example = {"EG": "ctt_eg.csv", "SG": "ctt_sg.csv", "CB": "ctt_cb.csv", "NEAT": "ctt_neat.csv"}[design]
+    df, src = _source("Puan verisi (CSV)", example, "EG: form,score · SG: x,y · CB: group(1/2),x,y · NEAT: group,total,anchor", f"eq_ctt_up_{design}")
+    types = ["mean", "linear"] if design == "CB" else list(C.TYPES)
+    type_ = st.selectbox("Eşitleme türü", types, index=min(2, len(types) - 1), format_func=TYPES_TR.get, key=f"eq_ctt_type_{design}")
     method, w1, degree, internal = None, None, None, True
     if design == "NEAT":
         opts = list(C.NEAT_SUPPORT[type_]) + (["levine true"] if type_ == "linear" else [])
@@ -204,8 +208,8 @@ def render_ctt():
             return 0
         v = pd.to_numeric(df[col] if sel is None else df.loc[sel, col], errors="coerce")
         return int(v.max()) if v.notna().any() else 0
-    xmax = num("score", df.form == "X") if design == "EG" and "form" in df else num("x") if design == "SG" else num("total", df.group == "P") if "group" in df else 0
-    ymax = num("score", df.form == "Y") if design == "EG" and "form" in df else num("y") if design == "SG" else num("total", df.group == "Q") if "group" in df else 0
+    xmax = num("score", df.form == "X") if design == "EG" and "form" in df else num("x") if design in ("SG", "CB") else num("total", df.group == "P") if "group" in df else 0
+    ymax = num("score", df.form == "Y") if design == "EG" and "form" in df else num("y") if design in ("SG", "CB") else num("total", df.group == "Q") if "group" in df else 0
     st.caption("Puan aralığı test uzunluğuna göre bildirilmelidir; varsayılan gözlenen en yüksek puandır.")
     kx = int(c1.number_input("X en yüksek puan", 1, 500, max(xmax, 1), key=f"eq_ctt_kx_{design}"))
     ky = int(c2.number_input("Y en yüksek puan", 1, 500, max(ymax, 1), key=f"eq_ctt_ky_{design}"))

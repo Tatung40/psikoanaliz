@@ -12,9 +12,10 @@ from __future__ import annotations
 import numpy as np
 
 STATUS = "NUMERICAL REFERENCE: R equate (see validation/equating); inferential outputs WITHHELD"
-TYPES = ("mean", "linear", "equipercentile")
+TYPES = ("mean", "linear", "equipercentile", "circle-arc")
 NEAT_METHODS = ("nominal weights", "tucker", "levine", "braun/holland", "frequency estimation", "chained")
-NEAT_SUPPORT = {"mean": ("nominal weights", "tucker", "levine", "chained"),
+NEAT_SUPPORT = {"circle-arc": ("nominal weights", "tucker", "levine", "braun/holland", "chained"),
+                "mean": ("nominal weights", "tucker", "levine", "chained"),
                 "linear": ("nominal weights", "tucker", "levine", "braun/holland", "chained"),
                 "equipercentile": ("frequency estimation", "chained")}
 
@@ -44,6 +45,12 @@ def moments(f):
     p = f / f.sum(); s = np.arange(len(f))
     m = p @ s
     return m, np.sqrt(p @ (s - m) ** 2)
+
+
+def sample_moments(f):
+    """Mean and N-1 standard deviation of a frequency table (R equate ``sd.freqtab`` convention)."""
+    n = f.sum(); s = np.arange(len(f)); m = (f @ s) / n
+    return m, np.sqrt((f @ s ** 2 - (f @ s) ** 2 / n) / (n - 1))
 
 
 def _check_var(sd, name):
@@ -147,11 +154,14 @@ def equate_groups(fx, fy, type="equipercentile", smooth_degree=None):
             raise ValueError("Ön düzgünleştirme yalnızca eşit yüzdelikli eşitlemede kullanılır")
         fx, fy = loglinear(fx, smooth_degree), loglinear(fy, smooth_degree)
     x = np.arange(len(fx), dtype=float)
-    (mx, sx), (my, sy) = moments(fx), moments(fy)
+    (mx, sx), (my, sy) = sample_moments(fx), sample_moments(fy)
     if type == "mean":
-        yx = x - mx + my
+        # R equate general-linear mean equating: slope = ratio of score-scale ranges (1 for equal ranges).
+        yx = (len(fy) - 1) / (len(fx) - 1) * (x - mx) + my
     elif type == "linear":
         _check_var(sx, "X"); _check_var(sy, "Y"); yx = _linear(x, mx, sx, my, sy)
+    elif type == "circle-arc":
+        yx = circle_arc(x, (0., mx, len(fx) - 1.), (0., my, len(fy) - 1.))
     else:
         if np.count_nonzero(fx) < 2 or np.count_nonzero(fy) < 2:
             raise ValueError("Eşit yüzdelikli eşitleme için en az iki dolu puan gerekli")
@@ -198,6 +208,17 @@ def neat(tx, ty, type="linear", method="tucker", w1=None, internal=True, lts=Fal
     for val, nm in ((v1v, "P ortak test"), (v2v, "Q ortak test"), (v1x, "X"), (v2y, "Y")):
         _check_var(np.sqrt(val), nm)
     dm, dv = m1v - m2v, v1v - v2v
+    if type == "circle-arc":
+        Kx, Ky = tx.shape[0] - 1., ty.shape[0] - 1.
+        if method == "chained":
+            mid = (m1x, m2y + 1 * (m1v - m2v))
+        elif method == "braun/holland":
+            mid = tuple(moments(d)[0] for d in neat(tx, ty, "linear", "braun/holland", w1=w1)["fs_gs"])
+        else:
+            syn = neat(tx, ty, "linear", method, w1=w1, internal=internal)["synthetic"]
+            mid = (syn["mean_x"], syn["mean_y"])
+        yx = circle_arc(x, (0., mid[0], Kx), (0., mid[1], Ky))
+        return dict(scale=x.astype(int), yx=yx, type=type, method=method, w1=w1)
     if method in ("tucker", "levine", "nominal weights"):
         # Sample (N-1) variances/covariances for these synthetic-population methods (R equate convention).
         k1, k2 = tx.sum() / (tx.sum() - 1), ty.sum() / (ty.sum() - 1)
@@ -248,4 +269,46 @@ def neat(tx, ty, type="linear", method="tucker", w1=None, internal=True, lts=Fal
         yx = _linear(x, mx, sx, my, sy)
     else:
         yx = equipercentile(fs, gs)
-    return dict(scale=x.astype(int), yx=yx, type=type, method=method, w1=w1, fs=fs, gs=gs)
+    return dict(scale=x.astype(int), yx=yx, type=type, method=method, w1=w1, fs=fs, gs=gs, fs_gs=(fs, gs))
+
+
+def circle_arc(x, xp, yp):
+    """Simplified circle-arc equating (Livingston & Kim, 2009), ported from R equate ``circlearc`` (simple=TRUE).
+
+    xp, yp: (low, mid, high) points. A linear function joins the end points; a circle through the
+    three points' residuals from that line is added inside [low, high]; outside, the line is used.
+    """
+    x = np.asarray(x, float)
+    slope = (yp[2] - yp[0]) / (xp[2] - xp[0]); intercept = yp[0] - slope * xp[0]
+    yps = [yp[i] - (xp[i] * slope + intercept) for i in range(3)]
+    out = slope * x + intercept
+    inside = (x >= xp[0]) & (x <= xp[2])
+    if yps[1] == 0:
+        out[inside] = x[inside]
+        return out
+    cx = (xp[2] ** 2 - xp[0] ** 2) / (2 * (xp[2] - xp[0]))
+    cy = ((xp[0] ** 2) * (xp[2] - xp[1]) - (xp[1] ** 2 + yps[1] ** 2) * (xp[2] - xp[0]) + (xp[2] ** 2) * (xp[1] - xp[0])) / (2 * (yps[1] * (xp[0] - xp[2])))
+    r = np.hypot(cx - xp[0], cy)
+    root = np.sqrt(r ** 2 - (x[inside] - cx) ** 2)
+    out[inside] = (cy - root if yps[1] < 0 else cy + root) + out[inside]
+    return out
+
+
+def counterbalanced(t1, t2, type="linear"):
+    """Counterbalanced single-group design: t1 = group taking X then Y, t2 = Y then X (both tables X by Y).
+
+    Mean/linear equating with X and Y moments averaged equally over the two orders (R equate ``cb``).
+    """
+    if type not in ("mean", "linear"):
+        raise ValueError("Dengelenmiş desen: yalnız ortalama ve doğrusal eşitleme (R referansı)")
+    t1, t2 = np.asarray(t1, float), np.asarray(t2, float)
+    if t1.shape != t2.shape or t1.ndim != 2:
+        raise ValueError("İki sıralama grubu aynı X×Y tablosu biçiminde olmalı")
+    m = [sample_moments(t.sum(ax)) for t in (t1, t2) for ax in (1, 0)]  # x1, y1, x2, y2
+    mux, muy = (m[0][0] + m[2][0]) / 2, (m[1][0] + m[3][0]) / 2
+    sx, sy = np.sqrt((m[0][1] ** 2 + m[2][1] ** 2) / 2), np.sqrt((m[1][1] ** 2 + m[3][1] ** 2) / 2)
+    x = np.arange(t1.shape[0], dtype=float)
+    if type == "mean":
+        return dict(scale=x.astype(int), yx=(t1.shape[1] - 1) / (t1.shape[0] - 1) * (x - mux) + muy, type=type, design="CB")
+    _check_var(sx, "X"); _check_var(sy, "Y")
+    return dict(scale=x.astype(int), yx=_linear(x, mux, sx, muy, sy), type=type, design="CB")

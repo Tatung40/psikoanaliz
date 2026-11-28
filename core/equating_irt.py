@@ -135,7 +135,7 @@ def _criterion(coef, ax, ay, theta_y, w_y, theta_x, w_x, method, symmetric, D):
 
 
 def characteristic_curve(ax, ay, theta_y, w_y, theta_x=None, w_x=None, *, method="stocking-lord",
-                         symmetric=False, D=1.7, start=(0., 1.)):
+                         symmetric=False, D=1.7, start=(0., 1.), fix_A=None):
     if method not in ("stocking-lord", "haebara"):
         raise ValueError("Yöntem stocking-lord veya haebara olmalı")
     if method == "stocking-lord" and any(i.model == "nrm" for i in ax):
@@ -144,6 +144,12 @@ def characteristic_curve(ax, ay, theta_y, w_y, theta_x=None, w_x=None, *, method
     w_x = w_y if w_x is None else w_x
     args = (ax, ay, np.asarray(theta_y, float), np.asarray(w_y, float), np.asarray(theta_x, float),
             np.asarray(w_x, float), method, symmetric, D)
+    if fix_A is not None:  # Rasch/PCM identification: optimize B only (R equateIRT itmp = 1)
+        from scipy.optimize import minimize_scalar
+        r = minimize_scalar(lambda B: _criterion((B, fix_A), *args), bracket=(-1., 1.), tol=1e-14)
+        if not np.isfinite(r.fun):
+            raise RuntimeError("Bağlantılama ölçütü yakınsamadı")
+        return dict(A=float(fix_A), B=float(r.x), criterion=float(r.fun), method=method, symmetric=symmetric, converged=True)
     f = lambda c: _criterion(c, *args)
     a = minimize(f, np.asarray(start, float), method="Nelder-Mead",
                  options=dict(xatol=1e-12, fatol=1e-16, maxiter=20000, maxfev=40000))
@@ -168,7 +174,72 @@ def link(form_x, form_y, theta, weights, *, D=1.7, symmetric=False, rasch=False)
     if rasch:
         bx, by = _locations(ax), _locations(ay)
         out = {"mean (A=1)": dict(A=1., B=float(by.mean() - bx.mean()))}
+        for m in ("haebara", "stocking-lord"):
+            out[m + " (A=1)"] = characteristic_curve(ax, ay, theta, weights, method=m, symmetric=symmetric, D=D, fix_A=1.)
     return out
+
+
+# ---------------------------------------------------------------- multiple forms (R equateIRT conventions)
+def compose(*links):
+    """Chain theta_1 -> theta_2 -> ... : A = A_k A_{k-1}..., B = B_k + A_k B_{k-1} (equateIRT chainec)."""
+    A, B = 1., 0.
+    for l in links:
+        A, B = l["A"] * A, l["B"] + l["A"] * B
+    return dict(A=A, B=B)
+
+
+def inverse(link):
+    return dict(A=1 / link["A"], B=-link["B"] / link["A"])
+
+
+def network(forms, method, theta, weights, *, D=1.7, rasch=False):
+    """Direct links for every form pair sharing >= 2 anchors (both directions)."""
+    names = list(forms); out = {}
+    for i in names:
+        for j in names:
+            if i == j:
+                continue
+            try:
+                ax, ay = anchors(forms[i], forms[j])
+            except ValueError:
+                continue
+            out[(i, j)] = link(forms[i], forms[j], theta, weights, D=D, rasch=rasch)[method]
+    if not out:
+        raise ValueError("Formlar arasında ortak madde ağı yok")
+    return out
+
+
+def paths(direct, start, end, length=None):
+    """All simple paths start -> end in the anchor network (optionally of a fixed number of forms)."""
+    nodes = {a for a, _ in direct} | {b for _, b in direct}
+    if start not in nodes or end not in nodes:
+        raise ValueError("Başlangıç veya hedef form ağda yok")
+    found, stack = [], [[start]]
+    while stack:
+        p = stack.pop()
+        for (a, b) in direct:
+            if a == p[-1] and b not in p:
+                q = p + [b]
+                if b == end:
+                    if length is None or len(q) == length:
+                        found.append(q)
+                else:
+                    stack.append(q)
+    if not found:
+        raise ValueError(f"{start} ile {end} arasında bağlantı yolu yok (kopuk çapa ağı)")
+    return sorted(found, key=len)
+
+
+def chain(direct, path):
+    return compose(*[direct[(a, b)] for a, b in zip(path, path[1:])])
+
+
+def bisector(direct, start, end):
+    """Unweighted bisector over all direct/chain paths (equateIRT bisectorec, weights (1+A^2)^-1/2)."""
+    ps = paths(direct, start, end); ls = [chain(direct, p) for p in ps]
+    w = np.array([(1 + l["A"] ** 2) ** -.5 for l in ls])
+    return dict(A=float(w @ [l["A"] for l in ls] / w.sum()), B=float(w @ [l["B"] for l in ls] / w.sum()),
+                paths=[".".join(p) for p in ps])
 
 
 # ---------------------------------------------------------------- equating (forms on the common scale)

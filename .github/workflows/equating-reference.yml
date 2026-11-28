@@ -1,7 +1,7 @@
 name: equating-reference
 on:
   push:
-    branches: [feature/test-equating]
+    branches: [feature/test-equating, feature/equating-gap-closure]
     paths: ['validation/equating/reference.R', 'validation/equating/reference_gap.R', 'validation/equating/fixtures/**', '.github/workflows/equating-reference.yml']
   workflow_dispatch:
 permissions:

@@ -10,12 +10,14 @@ from core import equating_ctt as C, equating_irt as I
 import compare_ctt, compare_irt
 
 RUN = EQ / "r_reference_run_46173780153.txt"
-KNOWN_NOT_CERTIFIED = {"ctt_eg_mean", "ctt_eg_equipercentile_loglinear3", "ctt_neat_equipercentile_frequencyestimation"}
+KNOWN_NOT_CERTIFIED = {"ctt_eg_equipercentile_loglinear3"}  # R-default glm stopping; see high-precision reference
 
 
 def test_ctt_matches_archived_r_equate():
     R = compare_ctt.refs(RUN)
     for k, v in compare_ctt.python_results().items():
+        if k not in R:  # newer methods are referenced by the gap-closure run
+            continue
         d = float(np.max(np.abs(np.asarray(v) - np.asarray(R[k]["yx"], float))))
         if k in KNOWN_NOT_CERTIFIED:
             assert d > compare_ctt.TOL  # negative evidence stays negative; scope labels reflect it
@@ -39,8 +41,8 @@ def test_irt_matches_archived_r_plink():
 
 def test_identity_and_known_transformation():
     f = C.freq(np.r_[np.arange(21), np.arange(5, 15)], 20)
-    for t in C.TYPES:
-        assert np.allclose(C.equate_groups(f, f, t)["yx"], np.arange(21), atol=1e-12)
+    for t in C.TYPES:  # equate rounds percentile ranks to 1e-10, so identity holds to ~1e-9 for equipercentile
+        assert np.allclose(C.equate_groups(f, f, t)["yx"], np.arange(21), atol=1e-12 if t != "equipercentile" else 1e-8), t
     d = pd.read_csv(EQ / "fixtures/irt_dich.csv"); y = d[d.form == "Y"]
     Y = [I.Item("drm", [a, b, c], i) for a, b, c, i in zip(y.a, y.b, y.c, y.item)]
     A, B = 1.3, -.4
