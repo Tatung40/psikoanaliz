@@ -76,8 +76,39 @@ def percentile_point(g, P):
     return (p - below) / (G[ys] - below) + ys - .5
 
 
+def equip_freq(f, g):
+    """Equipercentile inversion for frequency-table inputs, ported from R equate 2.0.9 ``equip``.
+
+    Exact equate conventions: percentile ranks and the cumulative Y distribution rounded to 10
+    decimals; ranks of exactly 0/1 map to the scale ends -1/2 / K+1/2; when Y has zero-frequency
+    cells, the upper and lower inverses are averaged (K&B 2014, sec. 2.5.2).
+    """
+    f, g = np.asarray(f, float), np.asarray(g, float)
+    p = f / f.sum()
+    prank = np.round(np.cumsum(p) - .5 * p, 10)
+    fy = np.round(np.cumsum(g / g.sum()), 10)
+    sn = len(g); yscale = np.arange(sn, dtype=float)
+    yx = np.zeros(len(prank))
+    none, one = prank == 0, prank == 1
+    bot, top = int(none.sum()), int((~one).sum())  # 0-based [bot, top) interior
+    yx[none], yx[one] = -.5, sn - 1 + .5
+    for i in range(bot, top):
+        yu = int(np.sum(fy <= prank[i]))            # 0-based index of the upper Y score
+        below = fy[yu - 1] if yu > 0 else 0.
+        yx[i] = yscale[yu] - .5 + (prank[i] - below) / (fy[yu] - below)
+    if np.any(g == 0):
+        start = bot + int(np.sum(prank[~none] <= fy.min()))
+        for i in range(start, top):
+            yl = int(np.sum(fy < prank[i])) - 1     # 0-based lower index
+            low = yscale[yl] + .5 + (prank[i] - fy[yl]) / (fy[yl + 1] - fy[yl])
+            yx[i] = (yx[i] + low) / 2
+    return yx
+
+
 def equipercentile(f, g, points=None):
-    pts = np.arange(len(f)) if points is None else np.asarray(points, float)
+    if points is None:
+        return equip_freq(f, g)
+    pts = np.asarray(points, float)
     return np.array([percentile_point(g, percentile_rank(f, x)) for x in pts])
 
 
