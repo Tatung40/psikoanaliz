@@ -1,7 +1,7 @@
 [theme]
-primaryColor = "#1E3A8A"
+primaryColor = "#164877"
 backgroundColor = "#F8FAFC"
-secondaryBackgroundColor = "#EDF2F7"
+secondaryBackgroundColor = "#EAF0F7"
 textColor = "#0F172A"
 font = "sans serif"
 
@@ -11,3 +11,7 @@ maxUploadSize = 50
 
 [browser]
 gatherUsageStats = false
+
+[client]
+# Primary navigation lives in the top ribbon; in-app st.switch_page links remain functional.
+showSidebarNavigation = false

@@ -52,14 +52,35 @@ class Server:
 
 def upload(page, port, csv):
     page.goto(f"http://127.0.0.1:{port}")
-    page.get_by_role("button", name="📁 Veri Yükleme").click()
+    nav(page, "📁 Veri Yükleme")
     page.locator("input[type=file]").first.set_input_files(str(csv))
     page.get_by_text("başarıyla yüklendi").wait_for(timeout=60_000)
 
 
+def ribbon_menus():
+    """Ribbon menu labels, read from app.py (single source of truth; no hand-kept route map)."""
+    import ast, re
+    src = (ROOT / "app.py").read_text(encoding="utf-8")
+    return ast.literal_eval(re.search(r"^RIBBON_MENUS = (\(.*?\))$", src, re.M).group(1))
+
+
 def nav(page, label):
-    page.get_by_role("button", name=label).first.click()
-    page.wait_for_timeout(800)
+    """Navigate through the visible ribbon as a real user would: open menus until the route is found."""
+    target = page.locator('[data-testid="stPopoverBody"]').get_by_role("button", name=label, exact=True)
+    wait_idle(page)
+    for menu in ribbon_menus():
+        page.get_by_role("button", name=menu, exact=True).click()
+        wait_idle(page)  # opening a keyed menu reruns the script; act only on the settled menu
+        try:
+            target.wait_for(state="visible", timeout=1_500)
+        except Exception:
+            page.keyboard.press("Escape"); page.wait_for_timeout(150)
+            continue
+        target.click()
+        page.wait_for_timeout(800)
+        wait_idle(page)
+        return menu
+    raise AssertionError(f"Route {label!r} is not reachable from any ribbon menu")
 
 
 def wait_idle(page, timeout=180_000):

@@ -5,8 +5,10 @@ from pathlib import Path
 def test_engine_nav_routes_and_expanders():
     text=Path("app.py").read_text(encoding="utf-8")
     ast.parse(text)
-    assert 'with st.expander("🧮 KTK Analizleri"' in text
-    assert 'with st.expander("📐 MTK Modelleri ve Analizler"' in text
+    # Primary navigation is the top ribbon (keyed native popovers), not sidebar expanders.
+    assert 'with st.popover("🧮 KTK", key=_ribbon_key("🧮 KTK")' in text
+    assert 'with st.popover("📐 MTK", key=_ribbon_key("📐 MTK")' in text
+    assert 'with st.expander("🧮 KTK Analizleri"' not in text and 'with st.sidebar.radio' not in text
     assert 'with st.expander("🔬 Ayrıntılı MTK Model Raporları"' not in text
     for retired in ("EserPsychometrics Yerel KTK Motoru", "Bağımsız KTK Motoru", "Python mirt Kütüphanesi — MTK",
                     '"MTK: İkili Rapor"'):
