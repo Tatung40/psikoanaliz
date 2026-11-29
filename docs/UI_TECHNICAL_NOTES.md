@@ -134,6 +134,10 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 - Motor: R TAM {…} (MML).
 - TAM kaynak koddan derlenecektir.
 
+## ui/missing_completion_view.py
+
+- SH/GA/p üretilmez.
+
 ## ui/python_mirt_dif_view.py
 
 - Doğrulanmış API destek matrisi
