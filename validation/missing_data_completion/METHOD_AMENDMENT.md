@@ -18,3 +18,8 @@ Hand-written deterministic fixtures (including normal likelihood algebra fixture
 Little(1988), JASA83(404),1198–1202, doi:10.1080/01621459.1988.10478722.
 Dempster,Laird & Rubin(1977), JRSSB39(1),1–38; Enders(2010), Applied Missing Data Analysis.
 No shared UI/manual changes before Claude cleanup. New APIs remain standalone Phase A engines until Phase B. All failed evidence retained.
+
+## Independent R derivative audit (registered before execution)
+The direct observed-normal likelihood's analytic R gradient is checked against central differences at h=1e-5 and h=5e-6 at the common start, maximum absolute discrepancy <=1e-5 for each step. This is a floating-point derivative identity gate, not a Type-I/power criterion. R BFGS reltol1e-14/max2000. Deterministic Gaussian-quantile-grid fixture N96/p3, one all-blank row explicitly excluded (N_used95); no random sampling or claim of a truly Gaussian DGP. Regression fixture N12, two explicit predictors(continuous/binary), two continuous targets, original-data fits only. Fixture definitions are versioned before the independent comparison.
+
+Normalized-correlation covariance conditioning gate: maximum condition number1e8 for EM and Little covariance blocks, invariant to measurement units. No ridge/eigenvalue replacement. A reused Little fit must also match the successful output digest(mean/covariance/logLik/settings), preventing accidental stale/tampered estimates from retaining a valid input signature. These are prospective numerical safety gates, not relaxed scientific criteria.

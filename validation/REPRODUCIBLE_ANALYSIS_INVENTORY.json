@@ -38,6 +38,11 @@
     "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
   },
   {
+    "screen": "ui/__init__.py",
+    "core_imports": [],
+    "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
+  },
+  {
     "screen": "ui/academic_word.py",
     "core_imports": [
       "core.academic_screen_results.adapt_screen",
@@ -282,6 +287,11 @@
     "core_imports": [
       "core.polytomous_dif"
     ],
+    "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
+  },
+  {
+    "screen": "ui/presentation.py",
+    "core_imports": [],
     "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
   },
   {

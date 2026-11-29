@@ -182,13 +182,21 @@ def test_failed_analysis_is_not_cached():
     assert "Test Eşitleme: KTK" not in (at.session_state[V.KEY] if V.KEY in at.session_state else {})
 
 
+def _statuses(at):
+    """Full scientific status stays in the cached result (exports/manifest); the screen shows no certification banner."""
+    from ui.equating_view import KEY
+    shown = " ".join(str(x.value) for kind in ("success", "info", "warning", "caption", "markdown") for x in getattr(at, kind))
+    assert "CERTIFIED" not in shown and "equateIRT" not in shown and "validation/" not in shown, shown
+    return " ".join(v["result"]["meta"]["Bilimsel durum"] for v in at.session_state[KEY].values())
+
+
 @pytest.mark.parametrize("family", ["GRM", "GPCM", "PCM (A=1)", "Karma format (3PL + GPCM)"])
 def test_actual_irt_equating_ui(family):
     at = _app("Test Eşitleme: MTK Puan Eşitleme")
     at.selectbox(key="eq_irt_family_True").set_value(family).run()
     at.button(key="eq_irt_run_True").click().run()
     assert not at.exception and not at.error
-    assert any("NUMERICALLY CERTIFIED" in s.value for s in at.success)
+    assert _statuses(at).startswith("NUMERICALLY CERTIFIED")
     assert len(at.get("download_button")) >= 6
 
 
@@ -197,18 +205,19 @@ def test_actual_cb_ui(design):
     at = _app("Test Eşitleme: KTK")
     at.selectbox(key="eq_ctt_design").set_value(design).run()
     at.button(key="eq_ctt_run").click().run()
-    assert not at.exception and not at.error and any("NUMERICALLY CERTIFIED" in s.value for s in at.success)
+    assert not at.exception and not at.error and _statuses(at).startswith("NUMERICALLY CERTIFIED")
 
 
 def test_actual_network_and_nrm_ui():
     at = _app("Test Eşitleme: MTK Bağlantılama")
     at.checkbox(key="eq_irt_network").check().run()
     at.button(key="eq_net_run").click().run()
-    assert not at.exception and not at.error and any("equateIRT" in s.value for s in at.success)
+    assert not at.exception and not at.error and "equateIRT" in _statuses(at)
     at = _app("Test Eşitleme: MTK Bağlantılama")
     at.selectbox(key="eq_irt_family_False").set_value("NRM (yalnız Haebara bağlantılama)").run()
     at.button(key="eq_irt_run_False").click().run()
-    assert not at.exception and not at.error and any("EXPERIMENTAL" in s.value for s in at.success)
+    assert not at.exception and not at.error and "EXPERIMENTAL" in _statuses(at)
+    assert any(c.value.startswith("Deneysel") for c in at.caption)   # uncertified result keeps a short label
     at = _app("Test Eşitleme: MTK Puan Eşitleme")
     at.selectbox(key="eq_irt_family_True").set_value("NRM (yalnız Haebara bağlantılama)").run()
     assert any("reddedilir" in e.value for e in at.error)
@@ -278,14 +287,14 @@ def test_final_cycle_ui_flows():
     at.checkbox(key="eq_irt_network").check().run()
     at.radio(key="eq_net_kind").set_value("Eşzamanlı çoklu form (equateMultiple)").run()
     at.button(key="eq_sim_run").click().run()
-    assert not at.exception and not at.error and any("equateMultiple" in s.value for s in at.success)
+    assert not at.exception and not at.error and "equateMultiple" in _statuses(at)
     assert len(at.get("download_button")) >= 6
     at = _app("Test Eşitleme: KTK")
     at.selectbox(key="eq_ctt_type_EG").set_value("kernel").run()
     at.button(key="eq_ctt_run").click().run()
-    assert not at.exception and not at.error and any("kequate" in s.value for s in at.success)
+    assert not at.exception and not at.error and "kequate" in _statuses(at)
     at = _app("Test Eşitleme: MTK Puan Eşitleme")
     at.selectbox(key="eq_irt_family_True").set_value("GRM").run()
     at.checkbox(key="eq_irt_chain").check().run()
     at.button(key="eq_chain_run").click().run()
-    assert not at.exception and not at.error and any("zincir" in s.value for s in at.success)
+    assert not at.exception and not at.error and "zincir" in _statuses(at)

@@ -2,7 +2,7 @@
 
 Shared components under test: core.reproducible (late-import instrumentation), ui.academic_word (display-only
 widgets), ui.irt_python_library_view (extras/bundle/Wright with the click), ui.irt_rsm_view (no cache copies),
-ui.validation_details (one collapsed technical section).
+ui.presentation (clean screens: no technical section, no internal identifiers).
 """
 from pathlib import Path
 
@@ -15,7 +15,7 @@ from streamlit.testing.v1 import AppTest
 from tests.test_reproducible_page_reruns import _state
 from tests.test_reproducible_result_fields import _replay
 from ui.reproducible_capture import python_code, replay_manifest
-from ui.validation_details import INTERNAL, TITLE
+from ui.presentation import INTERNAL, STRONG
 
 APP = str(Path(__file__).resolve().parents[1] / "app.py")
 
@@ -70,15 +70,10 @@ def test_single_click_yields_complete_outputs_and_replayable_code(page, dataset,
     downloads = {b.key for b in at.get("download_button")}
     assert {"repro_py", "repro_zip"} <= downloads
     assert not [w for w in at.warning if "eski Word ve Python kodu kapatıldı" in str(w.value)]
-    # Routine notices sit in one collapsed section; visible text exposes no internal identifiers.
-    sections = [e for e in at.expander if e.label == TITLE]
-    assert len(sections) <= 1 and all(not getattr(e.proto, "expanded", False) for e in sections)
-    inside = [str(x.value) for e in sections for x in list(e.info) + list(e.success) + list(e.caption)]
-    for element in list(at.info) + list(at.success) + list(at.caption):
-        if str(element.value) in inside:
-            inside.remove(str(element.value))
-        elif not str(element.value).startswith(("GENERATED", "Bağımsız çalıştırma")):
-            assert not INTERNAL.search(str(element.value)), element.value
+    # Clean screens: no technical/validation section, no certification narrative, no internal identifiers.
+    assert not [e for e in at.expander if "Doğrulama Ayrıntıları" in str(e.label)]
+    for element in list(at.info) + list(at.success) + list(at.caption) + list(at.warning):
+        assert not INTERNAL.search(str(element.value)) and not STRONG.search(str(element.value)), element.value
     if view:                                                  # display-only change: no refit, code stays valid
         widget = next(w for w in at.selectbox if w.key == view)
         widget.select(widget.options[-1]).run()
@@ -89,13 +84,17 @@ def test_single_click_yields_complete_outputs_and_replayable_code(page, dataset,
 
 def test_risks_and_failures_stay_visible():
     import streamlit as st
-    from ui.validation_details import routine
-    assert routine("info", "Aşağıdaki özet, Python mirt kütüphanesinin doğrudan ürettiği çıktıdır.")
-    assert routine("success", "Python mirt analizi tamamlandı.")
+    from ui.presentation import UNCERTIFIED_LABEL, clean, install
+    install()
+    assert clean("Aşağıdaki özet, Python mirt kütüphanesinin doğrudan ürettiği çıktıdır.", "info")[0] is None
+    assert clean("Python mirt analizi tamamlandı.", "success")[0] == "Analiz tamamlandı."
     for text in ("Veri veya analiz ayarları değişti; yeniden başlatın.", "Kestirim yakınsamadı.",
-                 "Kayıp veri işlemi uygulandı.", "Bilimsel kullanım sınırı: yorumlanmamalı."):
-        assert not routine("info", text)
-    assert routine("caption", "Motor: python_mirt | Model: 2PL") and routine("caption", "ValueError: x")
-    assert routine("caption", "core.irt_python_mirt_adapter.fit_python_mirt: no faithful public serialization")
-    assert not routine("caption", "Ön kontrol: 300 kişi × 8 madde; eksik yanıt: 0.")
-    assert st.warning.__name__ == "warning" and not getattr(st.warning, "__validation_details__", False)
+                 "Kayıp veri işlemi uygulandı.", "MML kestirimi yakınsama ölçütünü sağlamadı; sonuçlar geçicidir."):
+        assert clean(text, "warning")[0] == text
+    assert clean("Motor: python_mirt | Model: 2PL", "caption")[0] == "Model: 2PL" and clean("ValueError: x", "caption")[0] is None
+    assert clean("core.irt_python_mirt_adapter.fit_python_mirt: no faithful public serialization", "caption")[0] is None
+    assert clean("Ön kontrol: 300 kişi × 8 madde; eksik yanıt: 0.", "caption")[0] == "Ön kontrol: 300 kişi × 8 madde; eksik yanıt: 0."
+    out, label = clean("NOT CERTIFIED — p/q ve kararlar kapalı; betimsel LR ve kütüphane eğrileri.", "info")
+    assert label and (out is None or "NOT CERTIFIED" not in out)   # uncertified result keeps UNCERTIFIED_LABEL
+    assert UNCERTIFIED_LABEL.startswith("Doğrulanmamış")
+    assert getattr(st.error, "__presentation__", False) is False   # errors are never filtered

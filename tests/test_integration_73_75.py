@@ -36,8 +36,9 @@ def app_with_real_fits(actual_fits,monkeypatch):
     at=AppTest.from_file(str(Path('app.py').resolve()),default_timeout=120)
     for k,v in dict(raw_df=data,scored_df=None,item_cols=list(x.columns),id_col='ID',group_col=None,is_dichotomous=True,nav_page='MTK: Python mirt Rasch').items():at.session_state[k]=v
     at.run();assert not at.exception
-    assert all(f'irt_nav_{m}' in {b.key for b in at.button} for m in ('Rasch','1PL','2PL','3PL','4PL'))
-    assert all(f'python_irt_{m}' in {b.key for b in at.button} for m in ('GRM','PCM','GPCM','NRM'))
+    family=next(w for w in at.segmented_control if w.key.startswith('nav_family_'))      # shared model selector
+    assert {'Rasch','1PL','2PL','3PL','4PL'}<=set(family.options)
+    assert {'nav_MTK: Python mirt Rasch','nav_MTK: Python mirt GRM'}<={b.key for b in at.button}
     return at,calls,downloads,data
 
 
@@ -77,7 +78,7 @@ def test_comparison_requires_matched_solver_and_bad_settings_fail_closed(actual_
     at.checkbox(key='python_mirt_solver_advanced_Rasch').check().run()
     at.number_input(key='python_mirt_solver_Rasch_n_quadpts').set_value(61).run()
     at.button(key='python_mirt_start_Rasch').click().run()
-    at.button(key='irt_nav_2PL').click().run()
+    at.segmented_control(key=next(w.key for w in at.segmented_control if w.key.startswith('nav_family_'))).set_value('2PL').run()
     at.button(key='python_mirt_start_2PL').click().run()
     assert not at.exception and len(calls)==2
     comparison=pd.read_csv(io.BytesIO(downloads['python_mirt_compare_csv_2PL']))

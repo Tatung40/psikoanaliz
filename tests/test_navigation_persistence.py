@@ -52,7 +52,10 @@ def test_manual_navigation_clear_data_and_unknown_page():
     assert not at.exception and at.query_params["sayfa"] in ("4. Test İstatistikleri", ["4. Test İstatistikleri"])
     at.button(key="clear_privacy_session").click().run()
     assert at.session_state["nav_page"] == "4. Test İstatistikleri" and at.session_state["raw_df"] is None
-    at.button(key="nav_irt_b14").click().run()
+    at.button(key="nav_MTK: Python mirt GRM").click().run()          # menu entry: Çok Kategorili Modeller
+    assert at.session_state["nav_page"] == "MTK: Python mirt GRM"
+    family = at.segmented_control(key="nav_family_Çok Kategorili Modeller_" + str(at.session_state["_ribbon_generation"]))
+    family.set_value("Model Karşılaştırması").run()                    # shared family selector reaches every route
     assert at.session_state["nav_page"] == "MTK: Çok Kategorili B14"
     bad = st_testing.AppTest.from_file(APP, default_timeout=120)
     bad.query_params["sayfa"] = "yok-boyle-sayfa"

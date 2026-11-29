@@ -161,7 +161,7 @@ def test_page_runs_example_and_isolates_sessions():
     at.button(key="rpm_run").click().run(); assert not at.exception
     assert len(at.session_state["rpm_results"]) == 1 and any("Kestirim tamamlandı" in s.value for s in at.success)
     assert [t.label for t in at.tabs] == ["Genel Bakış", "Parametreler", "Bireyler", "Grafikler", "Tanılar", "İndir"]
-    assert any(e.label == "İleri Düzey / Teknik Ayrıntılar" and not e.proto.expanded for e in at.expander)
+    assert not any(e.label == "İleri Düzey / Teknik Ayrıntılar" for e in at.expander)   # technical details: exports/docs only
     assert not at.json and any("Puanlayıcı Katılıkları" in m.value for m in at.markdown)
     assert {m.label for m in at.metric} >= {"Birey (N)", "Madde", "Puanlayıcı", "Model", "Parametre durumu"}
     other = AppTest.from_string("from ui.raschpy_mfrm_view import render\nrender()", default_timeout=60); other.run()
@@ -222,7 +222,8 @@ def test_page_all_models_render_with_consistent_status(model):
     at.button(key="rpm_run").click().run(); assert not at.exception
     metric = {m.label: m.value for m in at.metric}["Parametre durumu"]
     assert metric == RP.status(model, "parameters")
-    assert any(w for w in at.warning if "NOT CERTIFIED" in w.value) == (metric == "NOT CERTIFIED")
+    labelled = any("Doğrulanmamış" in x.value for x in at.warning)   # short uncertified parameter label
+    assert labelled == (metric == "NOT CERTIFIED") and not any("NOT CERTIFIED" in w.value for w in at.warning)
     assert not any("AIC" in b.label for b in at.button)
 
 

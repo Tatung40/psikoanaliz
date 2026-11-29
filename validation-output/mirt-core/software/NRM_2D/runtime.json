@@ -1,0 +1,9 @@
+{
+  "model": "NRM",
+  "N": 100,
+  "dimensions": 2,
+  "fit_seconds": 1.6807422289998613,
+  "report_seconds": 3.6316395389999343,
+  "converged": true,
+  "note": "One software fixture timing only; no P95 or independent scientific evidence"
+}

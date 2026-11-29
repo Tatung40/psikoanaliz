@@ -1,4 +1,4 @@
-"""Navigation regression: direct Rasch/1PL-4PL buttons open Python mirt pages."""
+"""Navigation regression: the binary-model menu entry and model selector open the Rasch/1PL-4PL pages."""
 from pathlib import Path
 import pytest
 
@@ -13,6 +13,8 @@ def test_binary_direct_navigation(model):
     assert not at.exception
     assert not any(x.key == "binary_irt_quick_model" for x in at.selectbox)
     assert not any(x.key == "binary_irt_quick_go" for x in at.button)
-    at.button(key=f"irt_nav_{model}").click().run()
+    at.button(key="nav_MTK: Python mirt Rasch").click().run()          # menu entry: İki Kategorili Modeller
+    if model != "Rasch":                                                # shared model selector
+        next(w for w in at.segmented_control if w.key.startswith("nav_family_")).set_value(model).run()
     assert not at.exception
     assert at.session_state["nav_page"] == f"MTK: Python mirt {model}"
