@@ -1,0 +1,841 @@
+{
+  "status": "FAIL",
+  "extra": {
+    "gaussian": {
+      "Python": {
+        "status": "EXECUTED",
+        "converged": true,
+        "mean": [
+          0.03269123410747497,
+          -0.017772170935578983,
+          0.12994346122762834
+        ],
+        "covariance": [
+          [
+            0.9453166212261983,
+            0.35092380820509944,
+            -0.18785321538021027
+          ],
+          [
+            0.35092380820509944,
+            1.0773846639634777,
+            0.324305692409727
+          ],
+          [
+            -0.18785321538021027,
+            0.324305692409727,
+            0.9754718689613728
+          ]
+        ],
+        "loglik": -344.27289457033385,
+        "iterations": 20,
+        "n_used": 95,
+        "n_total": 96,
+        "warnings": [
+          "Sürekli sayısal değişkenler için çok değişkenli normal model açıkça varsayılmıştır; bu beyan verinin normal olduğunu kanıtlamaz. EM gözlenen-veri ML kestirimidir; göz ardı edilebilir eksiklik/MAR koşulu uygulamaya özgüdür. Koşullu ortalamayla tek doldurma, çoklu atama veya Rubin birleştirmesi değildir; atama belirsizliğini ve parametre standart hatalarını sağlamaz. EM yakınsaması global optimum kanıtı değildir.",
+          "Tamamen boş satırlar ML hesabından çıkarıldı ve doldurulmadı; satır/ID bilgileri korunur."
+        ],
+        "Little": {
+          "statistic": 2.9786703860391004,
+          "df": 9,
+          "p": 0.9651346056973605,
+          "p_status": "ASYMPTOTIC / NORMAL-MODEL ASSUMPTION / NOT CALIBRATION-CERTIFIED"
+        }
+      },
+      "R": {
+        "Status": "EXECUTED",
+        "Error": "",
+        "R": "R version 4.6.1 (2026-06-24)",
+        "input_md5": "3daabfbeb8b537655fc87a287df001b1"
+      },
+      "status": "FAIL",
+      "error": "AssertionError: "
+    },
+    "regression": {
+      "Python": {
+        "status": "EXECUTED",
+        "method_status": "DESCRIPTIVE / SINGLE IMPUTATION",
+        "inferential_status": "WITHHELD",
+        "warnings": [
+          "Deterministik regresyon tek atamadır: artık varyansı eklenmez, varyans ve ilişkiler bozulabilir. Atanmış veri üzerinden standart hata/güven aralığı ve p-değeri geçerliliği sağlanmış değildir. Doğrusal koşullu ortalama ve kayıp veri varsayımları araştırmacı tarafından değerlendirilmelidir."
+        ],
+        "coefficients": [
+          {
+            "Target": "y1",
+            "Term": "Intercept",
+            "Estimate": 1.180147058823529,
+            "Role": "intercept"
+          },
+          {
+            "Target": "y1",
+            "Term": "x",
+            "Estimate": 2.0036764705882355,
+            "Role": "predictor"
+          },
+          {
+            "Target": "y1",
+            "Term": "group",
+            "Estimate": -0.9448529411764726,
+            "Role": "predictor"
+          },
+          {
+            "Target": "y2",
+            "Term": "Intercept",
+            "Estimate": -2.1286764705882355,
+            "Role": "intercept"
+          },
+          {
+            "Target": "y2",
+            "Term": "x",
+            "Estimate": 0.5036764705882352,
+            "Role": "predictor"
+          },
+          {
+            "Target": "y2",
+            "Term": "group",
+            "Estimate": 1.5551470588235294,
+            "Role": "predictor"
+          }
+        ]
+      },
+      "R": {
+        "Status": "EXECUTED",
+        "Error": "",
+        "R": "R version 4.6.1 (2026-06-24)",
+        "input_md5": "48ac620ae2d434190e30addcba44cbd6"
+      },
+      "status": "PASS — LIMITED NUMERICAL REFERENCE",
+      "differences": {
+        "coefficients": 4.440892098500626e-15
+      }
+    }
+  },
+  "R_execution": "EXECUTED",
+  "scope": "Deterministic numerical/reference fixtures for existing single-imputation methods, normal observed-data ML/EM plus Little formula, and continuous OLS single imputation; not MI, generic FIML, bias/coverage, Type-I or missingness-mechanism certification.",
+  "acceptance": "Exact selected/unselected values, original missingness, row identity and expected refusal. Numeric fixtures use exactly representable values. KNN comparisons use k=1, unique closest donors or explicit no-overlap mean fallback; no tie/general-k certification. Declared homogeneous mode ties choose the smallest observed numeric/lexical value; nominal codes have no order interpretation.",
+  "results": {
+    "keep_numeric": {
+      "method": "keep",
+      "Python": {
+        "status": "EXECUTED",
+        "n_before": 5,
+        "n_after": 5,
+        "original_index": [
+          101,
+          104,
+          107,
+          110,
+          113
+        ],
+        "output_index": [
+          101,
+          104,
+          107,
+          110,
+          113
+        ],
+        "expected_values_exact": true,
+        "observed_values_preserved": true
+      },
+      "R": {
+        "case": "keep_numeric",
+        "method": "keep",
+        "status": "EXECUTED",
+        "error": "",
+        "R": "R version 4.6.1 (2026-06-24)",
+        "neighbours": "1",
+        "binary_round": "FALSE",
+        "input_md5": "5c00454bb6c4acee737b52e11c72cbb2",
+        "output_md5": "0f56feec150188e8a3d60aece904fa78",
+        "reference_md5": "0b0eaca59beaa520117cc7ffaff75c9a",
+        "protocol_md5": "e387a02ba88d38def21072ead285186f"
+      },
+      "status": "PASS — EXACT DETERMINISTIC FIXTURE"
+    },
+    "listwise_numeric": {
+      "method": "listwise",
+      "Python": {
+        "status": "EXECUTED",
+        "n_before": 5,
+        "n_after": 2,
+        "original_index": [
+          101,
+          104,
+          107,
+          110,
+          113
+        ],
+        "output_index": [
+          101,
+          110
+        ],
+        "expected_values_exact": true,
+        "observed_values_preserved": true
+      },
+      "R": {
+        "case": "listwise_numeric",
+        "method": "listwise",
+        "status": "EXECUTED",
+        "error": "",
+        "R": "R version 4.6.1 (2026-06-24)",
+        "neighbours": "1",
+        "binary_round": "FALSE",
+        "input_md5": "5c00454bb6c4acee737b52e11c72cbb2",
+        "output_md5": "c0e43edfb25234a26e751e9f575816ef",
+        "reference_md5": "0b0eaca59beaa520117cc7ffaff75c9a",
+        "protocol_md5": "e387a02ba88d38def21072ead285186f"
+      },
+      "status": "PASS — EXACT DETERMINISTIC FIXTURE"
+    },
+    "zero_numeric": {
+      "method": "zero",
+      "Python": {
+        "status": "EXECUTED",
+        "n_before": 4,
+        "n_after": 4,
+        "original_index": [
+          101,
+          104,
+          107,
+          110
+        ],
+        "output_index": [
+          101,
+          104,
+          107,
+          110
+        ],
+        "expected_values_exact": true,
+        "observed_values_preserved": true
+      },
+      "R": {
+        "case": "zero_numeric",
+        "method": "zero",
+        "status": "EXECUTED",
+        "error": "",
+        "R": "R version 4.6.1 (2026-06-24)",
+        "neighbours": "1",
+        "binary_round": "FALSE",
+        "input_md5": "fabcaebe5db1ce67da1857a047d6f8e1",
+        "output_md5": "a72b19fcdd7d1c68dc412837819f7f10",
+        "reference_md5": "0b0eaca59beaa520117cc7ffaff75c9a",
+        "protocol_md5": "e387a02ba88d38def21072ead285186f"
+      },
+      "status": "PASS — EXACT DETERMINISTIC FIXTURE"
+    },
+    "mode_numeric": {
+      "method": "mode",
+      "Python": {
+        "status": "EXECUTED",
+        "n_before": 4,
+        "n_after": 4,
+        "original_index": [
+          101,
+          104,
+          107,
+          110
+        ],
+        "output_index": [
+          101,
+          104,
+          107,
+          110
+        ],
+        "expected_values_exact": true,
+        "observed_values_preserved": true
+      },
+      "R": {
+        "case": "mode_numeric",
+        "method": "mode",
+        "status": "EXECUTED",
+        "error": "",
+        "R": "R version 4.6.1 (2026-06-24)",
+        "neighbours": "1",
+        "binary_round": "FALSE",
+        "input_md5": "67b1d9fb5df4cd11843d42b00c466a72",
+        "output_md5": "82627c3d7a5b989c5e954d7b271fa5fc",
+        "reference_md5": "0b0eaca59beaa520117cc7ffaff75c9a",
+        "protocol_md5": "e387a02ba88d38def21072ead285186f"
+      },
+      "status": "PASS — EXACT DETERMINISTIC FIXTURE"
+    },
+    "median_numeric": {
+      "method": "median",
+      "Python": {
+        "status": "EXECUTED",
+        "n_before": 5,
+        "n_after": 5,
+        "original_index": [
+          101,
+          104,
+          107,
+          110,
+          113
+        ],
+        "output_index": [
+          101,
+          104,
+          107,
+          110,
+          113
+        ],
+        "expected_values_exact": true,
+        "observed_values_preserved": true
+      },
+      "R": {
+        "case": "median_numeric",
+        "method": "median",
+        "status": "EXECUTED",
+        "error": "",
+        "R": "R version 4.6.1 (2026-06-24)",
+        "neighbours": "1",
+        "binary_round": "FALSE",
+        "input_md5": "14379fb1723e21a5aa86ff8defea7050",
+        "output_md5": "e7a0fe8bc52abdf48760cfc421c61f0b",
+        "reference_md5": "0b0eaca59beaa520117cc7ffaff75c9a",
+        "protocol_md5": "e387a02ba88d38def21072ead285186f"
+      },
+      "status": "PASS — EXACT DETERMINISTIC FIXTURE"
+    },
+    "keep_nominal": {
+      "method": "keep",
+      "Python": {
+        "status": "EXECUTED",
+        "n_before": 4,
+        "n_after": 4,
+        "original_index": [
+          101,
+          104,
+          107,
+          110
+        ],
+        "output_index": [
+          101,
+          104,
+          107,
+          110
+        ],
+        "expected_values_exact": true,
+        "observed_values_preserved": true
+      },
+      "R": {
+        "case": "keep_nominal",
+        "method": "keep",
+        "status": "EXECUTED",
+        "error": "",
+        "R": "R version 4.6.1 (2026-06-24)",
+        "neighbours": "1",
+        "binary_round": "FALSE",
+        "input_md5": "ddf3ebd509d36d7e9adfb84e3701d9e1",
+        "output_md5": "4b490495b414f470b8e069e8bb24cf57",
+        "reference_md5": "0b0eaca59beaa520117cc7ffaff75c9a",
+        "protocol_md5": "e387a02ba88d38def21072ead285186f"
+      },
+      "status": "PASS — EXACT DETERMINISTIC FIXTURE"
+    },
+    "listwise_nominal": {
+      "method": "listwise",
+      "Python": {
+        "status": "EXECUTED",
+        "n_before": 4,
+        "n_after": 2,
+        "original_index": [
+          101,
+          104,
+          107,
+          110
+        ],
+        "output_index": [
+          101,
+          110
+        ],
+        "expected_values_exact": true,
+        "observed_values_preserved": true
+      },
+      "R": {
+        "case": "listwise_nominal",
+        "method": "listwise",
+        "status": "EXECUTED",
+        "error": "",
+        "R": "R version 4.6.1 (2026-06-24)",
+        "neighbours": "1",
+        "binary_round": "FALSE",
+        "input_md5": "ddf3ebd509d36d7e9adfb84e3701d9e1",
+        "output_md5": "76c95399c8c7eb1f563853064ff8e9b4",
+        "reference_md5": "0b0eaca59beaa520117cc7ffaff75c9a",
+        "protocol_md5": "e387a02ba88d38def21072ead285186f"
+      },
+      "status": "PASS — EXACT DETERMINISTIC FIXTURE"
+    },
+    "mode_nominal": {
+      "method": "mode",
+      "Python": {
+        "status": "EXECUTED",
+        "n_before": 4,
+        "n_after": 4,
+        "original_index": [
+          101,
+          104,
+          107,
+          110
+        ],
+        "output_index": [
+          101,
+          104,
+          107,
+          110
+        ],
+        "expected_values_exact": true,
+        "observed_values_preserved": true
+      },
+      "R": {
+        "case": "mode_nominal",
+        "method": "mode",
+        "status": "EXECUTED",
+        "error": "",
+        "R": "R version 4.6.1 (2026-06-24)",
+        "neighbours": "1",
+        "binary_round": "FALSE",
+        "input_md5": "ddf3ebd509d36d7e9adfb84e3701d9e1",
+        "output_md5": "fddfe93e888361cacb06ab92fb54ad5f",
+        "reference_md5": "0b0eaca59beaa520117cc7ffaff75c9a",
+        "protocol_md5": "e387a02ba88d38def21072ead285186f"
+      },
+      "status": "PASS — EXACT DETERMINISTIC FIXTURE"
+    },
+    "knn_unique": {
+      "method": "knn",
+      "Python": {
+        "status": "EXECUTED",
+        "n_before": 4,
+        "n_after": 4,
+        "original_index": [
+          101,
+          104,
+          107,
+          110
+        ],
+        "output_index": [
+          101,
+          104,
+          107,
+          110
+        ],
+        "expected_values_exact": true,
+        "observed_values_preserved": true
+      },
+      "R": {
+        "case": "knn_unique",
+        "method": "knn",
+        "status": "EXECUTED",
+        "error": "",
+        "R": "R version 4.6.1 (2026-06-24)",
+        "neighbours": "1",
+        "binary_round": "FALSE",
+        "input_md5": "f4582acfb24c381a6dbd5b07e64be2fc",
+        "output_md5": "c650a06e468388fbb8c61e9d6788c1c6",
+        "reference_md5": "0b0eaca59beaa520117cc7ffaff75c9a",
+        "protocol_md5": "e387a02ba88d38def21072ead285186f"
+      },
+      "status": "PASS — EXACT DETERMINISTIC FIXTURE"
+    },
+    "knn_no_overlap_mean": {
+      "method": "knn",
+      "Python": {
+        "status": "EXECUTED",
+        "n_before": 4,
+        "n_after": 4,
+        "original_index": [
+          101,
+          104,
+          107,
+          110
+        ],
+        "output_index": [
+          101,
+          104,
+          107,
+          110
+        ],
+        "expected_values_exact": true,
+        "observed_values_preserved": true
+      },
+      "R": {
+        "case": "knn_no_overlap_mean",
+        "method": "knn",
+        "status": "EXECUTED",
+        "error": "",
+        "R": "R version 4.6.1 (2026-06-24)",
+        "neighbours": "1",
+        "binary_round": "FALSE",
+        "input_md5": "1709bbdfae49a4b39f46cf9f003a988d",
+        "output_md5": "d46e0f7a0d43376088da8840aadae119",
+        "reference_md5": "0b0eaca59beaa520117cc7ffaff75c9a",
+        "protocol_md5": "e387a02ba88d38def21072ead285186f"
+      },
+      "status": "PASS — EXACT DETERMINISTIC FIXTURE"
+    },
+    "knn_binary_consent": {
+      "method": "knn",
+      "Python": {
+        "status": "EXECUTED",
+        "n_before": 3,
+        "n_after": 3,
+        "original_index": [
+          101,
+          104,
+          107
+        ],
+        "output_index": [
+          101,
+          104,
+          107
+        ],
+        "expected_values_exact": true,
+        "observed_values_preserved": true
+      },
+      "R": {
+        "case": "knn_binary_consent",
+        "method": "knn",
+        "status": "EXECUTED",
+        "error": "",
+        "R": "R version 4.6.1 (2026-06-24)",
+        "neighbours": "1",
+        "binary_round": "TRUE",
+        "input_md5": "05e78b718b6e3e0cf682bb3fe84e6f62",
+        "output_md5": "b128963b768bf1d886ba43bf406d11fd",
+        "reference_md5": "0b0eaca59beaa520117cc7ffaff75c9a",
+        "protocol_md5": "e387a02ba88d38def21072ead285186f"
+      },
+      "status": "PASS — EXACT DETERMINISTIC FIXTURE"
+    },
+    "refuse_nominal_median": {
+      "method": "median",
+      "Python": {
+        "status": "EXPECTED REFUSAL",
+        "error": "Bu yöntem sayısal veri gerektirir; nominal etiketlerde yalnız keep/listwise/mode desteklenir."
+      },
+      "R": {
+        "case": "refuse_nominal_median",
+        "method": "median",
+        "status": "ERROR",
+        "error": "Metric imputation requires numeric data",
+        "R": "R version 4.6.1 (2026-06-24)",
+        "neighbours": "1",
+        "binary_round": "FALSE",
+        "input_md5": "ddf3ebd509d36d7e9adfb84e3701d9e1",
+        "output_md5": "",
+        "reference_md5": "0b0eaca59beaa520117cc7ffaff75c9a",
+        "protocol_md5": "e387a02ba88d38def21072ead285186f"
+      },
+      "status": "PASS — EXPECTED REFUSAL"
+    },
+    "refuse_all_missing_mode": {
+      "method": "mode",
+      "Python": {
+        "status": "EXPECTED REFUSAL",
+        "error": "Tamamı eksik olan maddeye atama yapılamaz."
+      },
+      "R": {
+        "case": "refuse_all_missing_mode",
+        "method": "mode",
+        "status": "ERROR",
+        "error": "All-missing selected column is unidentified",
+        "R": "R version 4.6.1 (2026-06-24)",
+        "neighbours": "1",
+        "binary_round": "FALSE",
+        "input_md5": "65fac3802bb9b926e5bd64cb2994ee28",
+        "output_md5": "",
+        "reference_md5": "0b0eaca59beaa520117cc7ffaff75c9a",
+        "protocol_md5": "e387a02ba88d38def21072ead285186f"
+      },
+      "status": "PASS — EXPECTED REFUSAL"
+    },
+    "mode_tie_numeric": {
+      "method": "mode",
+      "Python": {
+        "status": "EXECUTED",
+        "n_before": 5,
+        "n_after": 5,
+        "original_index": [
+          101,
+          104,
+          107,
+          110,
+          113
+        ],
+        "output_index": [
+          101,
+          104,
+          107,
+          110,
+          113
+        ],
+        "expected_values_exact": true,
+        "observed_values_preserved": true
+      },
+      "R": {
+        "case": "mode_tie_numeric",
+        "method": "mode",
+        "status": "EXECUTED",
+        "error": "",
+        "R": "R version 4.6.1 (2026-06-24)",
+        "neighbours": "1",
+        "binary_round": "FALSE",
+        "input_md5": "11c00350c565a18fb48d64c57dd2badd",
+        "output_md5": "f147660227bee3529d8bc50ef23206e0",
+        "reference_md5": "0b0eaca59beaa520117cc7ffaff75c9a",
+        "protocol_md5": "e387a02ba88d38def21072ead285186f"
+      },
+      "status": "PASS — EXACT DETERMINISTIC FIXTURE"
+    },
+    "mode_tie_nominal": {
+      "method": "mode",
+      "Python": {
+        "status": "EXECUTED",
+        "n_before": 5,
+        "n_after": 5,
+        "original_index": [
+          101,
+          104,
+          107,
+          110,
+          113
+        ],
+        "output_index": [
+          101,
+          104,
+          107,
+          110,
+          113
+        ],
+        "expected_values_exact": true,
+        "observed_values_preserved": true
+      },
+      "R": {
+        "case": "mode_tie_nominal",
+        "method": "mode",
+        "status": "EXECUTED",
+        "error": "",
+        "R": "R version 4.6.1 (2026-06-24)",
+        "neighbours": "1",
+        "binary_round": "FALSE",
+        "input_md5": "0fd6d83f3f5084d3d3f50f354c8615ae",
+        "output_md5": "df6469a30cf60bc6401c253c71e0979f",
+        "reference_md5": "0b0eaca59beaa520117cc7ffaff75c9a",
+        "protocol_md5": "e387a02ba88d38def21072ead285186f"
+      },
+      "status": "PASS — EXACT DETERMINISTIC FIXTURE"
+    },
+    "knn_overlap_weighting": {
+      "method": "knn",
+      "Python": {
+        "status": "EXECUTED",
+        "n_before": 3,
+        "n_after": 3,
+        "original_index": [
+          101,
+          104,
+          107
+        ],
+        "output_index": [
+          101,
+          104,
+          107
+        ],
+        "expected_values_exact": true,
+        "observed_values_preserved": true
+      },
+      "R": {
+        "case": "knn_overlap_weighting",
+        "method": "knn",
+        "status": "EXECUTED",
+        "error": "",
+        "R": "R version 4.6.1 (2026-06-24)",
+        "neighbours": "1",
+        "binary_round": "FALSE",
+        "input_md5": "83a9baa474e4dd7d20fa4438e1a7673a",
+        "output_md5": "64cf46024472d1d6ce8761112deffbb2",
+        "reference_md5": "0b0eaca59beaa520117cc7ffaff75c9a",
+        "protocol_md5": "e387a02ba88d38def21072ead285186f"
+      },
+      "status": "PASS — EXACT DETERMINISTIC FIXTURE"
+    }
+  },
+  "versions": {
+    "Python": "3.11.18",
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "sklearn": "1.9.1",
+    "scipy": "1.17.1",
+    "statsmodels": "0.15.0",
+    "R": "R version 4.6.1 (2026-06-24)"
+  },
+  "sha256": {
+    "validation/missing_data_completion/fixtures.json": "c4ed45f6c691443c39c9955b33130b7c798a45bea385aa9cabf5fa8e0e895f71",
+    "validation/missing_data_completion/reference.R": "373c938b44e0f10d2e88cc916013460bf877e7861df51606867fedc730a751af",
+    "validation/missing_data_completion/compare.py": "ca2ec822154aea9dd27b78d3b904e0ab1513e323b70db5caa996a7d51257e945",
+    "core/missing_imputation.py": "7612dabc1d83008472f39def42d6e577125e5db881416e3cb0fadb14e086d58e",
+    "core/missing_advisor.py": "317cdbff8e6e1aaf51f91b3ae2b149f7a7f2807e355a895ac15635ed14a18b6a",
+    "core/missing_gaussian.py": "b1ea66b9bf0e9500c60f3f1ed399246ffca65636f5c9a6e200bbc645b7dc5e7c",
+    "core/missing_regression.py": "0d7716a9b0118f544dc19b4a8373965837e4cfe5477c71bcc14d6f9a087bcdc8",
+    "validation/missing_data_completion/PROTOCOL.md": "4550540c353d113ed996817dfef732d66b1f442624fa9e7503a267a503e52d27",
+    "validation/missing_data_completion/METHOD_AMENDMENT.md": "4001e6309c10425d672055cf047c83fa11212ea09977a5f09db5efc994a1d499"
+  },
+  "protocol": {
+    "path": "/home/runner/work/psikoanaliz/psikoanaliz/validation/missing_data_completion/PROTOCOL.md",
+    "sha256": "4550540c353d113ed996817dfef732d66b1f442624fa9e7503a267a503e52d27"
+  },
+  "cli_provenance": {
+    "argv": [
+      "validation/missing_data_completion/compare.py",
+      "--output",
+      "validation-output/missing-completion"
+    ],
+    "ci": {
+      "GITHUB_RUN_ID": "46279282412",
+      "GITHUB_SHA": "7b26f992e34d08752821129df0eff3220cfce893",
+      "GITHUB_REPOSITORY": "Tatung40/psikoanaliz"
+    }
+  },
+  "warnings": [
+    "Single imputation does not propagate missing-data uncertainty.",
+    "Little p is normal-model asymptotic screening: nonrejection does not prove MCAR; rejection does not distinguish MAR/MNAR. No Type-I/coverage certificate.",
+    "Normal EM is specialized joint-normal observed likelihood plus conditional means, not generic analysis-level FIML or multiple imputation.",
+    "KNN scope: exactly k=1 with unique nearest donors or recorded no-overlap mean fallback."
+  ],
+  "raw_inputs": {
+    "inputs/knn_overlap_weighting.csv": "ID,A,B,C\n001,0.0,__ESER_MISSING__,0.0\n002,1.0,10.0,__ESER_MISSING__\n003,0.9,20.0,0.9\n",
+    "inputs/listwise_nominal.csv": "ID,Colour,Form,Audit\n001,\"blue,green\",square,__ESER_MISSING__\n002,\"blue,green\",__ESER_MISSING__,b\n003,__ESER_MISSING__,circle,c\n004,red,square,d\n",
+    "inputs/knn_no_overlap_mean.csv": "ID,V1,V2,V3\n001,__ESER_MISSING__,50.0,__ESER_MISSING__\n002,1.0,__ESER_MISSING__,10.0\n003,3.0,__ESER_MISSING__,30.0\n004,2.0,__ESER_MISSING__,20.0\n",
+    "inputs/mode_nominal.csv": "ID,Colour,Form,Audit\n001,\"blue,green\",square,__ESER_MISSING__\n002,\"blue,green\",__ESER_MISSING__,b\n003,__ESER_MISSING__,circle,c\n004,red,square,d\n",
+    "inputs/refuse_all_missing_mode.csv": "ID,V1,V2\n001,__ESER_MISSING__,1.0\n002,__ESER_MISSING__,2.0\n003,__ESER_MISSING__,3.0\n",
+    "inputs/keep_numeric.csv": "ID,V1,V2,Audit\n001,1.0,2.0,__ESER_MISSING__\n002,__ESER_MISSING__,4.0,b\n003,3.0,__ESER_MISSING__,c\n004,4.0,8.0,d\n005,__ESER_MISSING__,__ESER_MISSING__,all selected missing\n",
+    "inputs/knn_binary_consent.csv": "ID,V1,V2\n001,__ESER_MISSING__,1.0\n002,0.0,1.0\n003,1.0,0.0\n",
+    "inputs/median_numeric.csv": "ID,V1,V2,Audit\n001,1.0,2.0,a\n002,2.0,__ESER_MISSING__,b\n003,__ESER_MISSING__,6.0,c\n004,4.0,8.0,__ESER_MISSING__\n005,5.0,10.0,e\n",
+    "inputs/knn_unique.csv": "ID,V1,V2,V3\n001,1.0,__ESER_MISSING__,10.0\n002,2.0,20.0,11.0\n003,10.0,100.0,20.0\n004,3.0,30.0,12.0\n",
+    "inputs/mode_numeric.csv": "ID,V1,V2,Audit\n001,1.0,4.0,a\n002,1.0,__ESER_MISSING__,b\n003,2.0,4.0,__ESER_MISSING__\n004,__ESER_MISSING__,6.0,d\n",
+    "inputs/mode_tie_nominal.csv": "ID,Label\n001,b\n002,a\n003,__ESER_MISSING__\n004,b\n005,a\n",
+    "inputs/refuse_nominal_median.csv": "ID,Colour,Form,Audit\n001,\"blue,green\",square,__ESER_MISSING__\n002,\"blue,green\",__ESER_MISSING__,b\n003,__ESER_MISSING__,circle,c\n004,red,square,d\n",
+    "inputs/listwise_numeric.csv": "ID,V1,V2,Audit\n001,1.0,2.0,__ESER_MISSING__\n002,__ESER_MISSING__,4.0,b\n003,3.0,__ESER_MISSING__,c\n004,4.0,8.0,d\n005,__ESER_MISSING__,__ESER_MISSING__,all selected missing\n",
+    "inputs/zero_numeric.csv": "ID,V1,V2,Audit\n001,1.0,2.0,__ESER_MISSING__\n002,__ESER_MISSING__,4.0,b\n003,3.0,__ESER_MISSING__,c\n004,4.0,8.0,d\n",
+    "inputs/mode_tie_numeric.csv": "ID,V1,Audit\n001,2.0,__ESER_MISSING__\n002,1.0,b\n003,__ESER_MISSING__,c\n004,2.0,d\n005,1.0,e\n",
+    "inputs/keep_nominal.csv": "ID,Colour,Form,Audit\n001,\"blue,green\",square,__ESER_MISSING__\n002,\"blue,green\",__ESER_MISSING__,b\n003,__ESER_MISSING__,circle,c\n004,red,square,d\n",
+    "inputs/gaussian.csv": "ID,G1,G2,G3\n001,__ESER_MISSING__,__ESER_MISSING__,__ESER_MISSING__\n002,-2.1538746917937099,-0.74080041562990395,0.76644404214574502\n003,-1.9424443303534999,__ESER_MISSING__,-0.210712661550019\n004,-1.79335194477469,-1.2223143822367799,0.83610910132190996\n005,-1.6759397215188401,-0.17013243690273699,__ESER_MISSING__\n006,-1.5779228558198799,-2.2282127210557898,0.88508159864716796\n007,-1.49307839847946,-0.69312016878389304,-0.0217104421412656\n008,-1.4177971391608399,0.41043721841903802,2.0881488379334501\n009,-1.34979006218949,-1.3029373990850299,0.049274566610328301\n010,-1.2875097681155301,__ESER_MISSING__,-1.36248896845267\n011,-1.2298587580184499,1.5119937650470401,0.98223462854863397\n012,__ESER_MISSING__,-0.77174000148255695,-0.88680275534279696\n013,-1.1254068577274401,0.26429663975196199,0.92303833837047899\n014,-1.07751556813803,-1.5025373065757499,__ESER_MISSING__\n015,-1.0319760595548,-0.32201553530114502,1.0841484360964899\n016,-0.98848195786290205,0.94154108286350302,0.159443942045596\n017,-0.94678175657477803,__ESER_MISSING__,1.3982061155021399\n018,-0.90666621712533202,0.12776334917514001,0.20109230589625701\n019,-0.86795920279977301,-1.8817085767998001,-2.37476356518872\n020,-0.83051087731870499,-0.43478493394046402,0.30061837306009398\n021,-0.79419256905507096,0.66881435740550299,-0.78049493255012803\n022,-0.75889283213980296,-1.0598050603039999,0.39832694933319901\n023,__ESER_MISSING__,-0.00292823970961381,__ESER_MISSING__\n024,-0.69097168783422103,__ESER_MISSING__,1.4355558426550701\n025,-0.65818903995656597,-0.56277133614732799,-0.39656001021832599\n026,-0.62609901275838198,0.47183703336878702,1.4739916100150701\n027,-0.59464120156563904,-1.2856399886860099,-0.320993381037463\n028,-0.56376119200921804,-0.13199321187900601,2.2829577315266101\n029,-0.53340970683584898,1.1630966647969501,0.53564452573560395\n030,-0.50354189480616796,-0.70964937001800799,-1.3824341099372199\n031,-0.47411673363691997,__ESER_MISSING__,0.57348242169247798\n032,-0.445096525169006,-1.64886218228861,__ESER_MISSING__\n033,-0.41644646562885601,-0.26352613758056198,0.712035864429721\n034,__ESER_MISSING__,0.85263496076845402,-0.208662361887582\n035,-0.360129891555864,-0.88493829418435499,0.91427882983102104\n036,-0.33240517216253002,0.16134862925125201,-0.114748150047028\n037,-0.30493367571927399,2.4549551512967902,2.37734694111233\n038,-0.27769043950813699,__ESER_MISSING__,-0.0076396045302980203\n039,-0.25065179435656798,0.63678625502143604,-1.3466639011870001\n040,-0.22379519777224099,-1.1103043787750799,0.064455464173885493\n041,-0.197099084157532,0.022530389365924601,__ESER_MISSING__\n042,-0.170542729316082,1.3581071839002099,0.95231902266264401\n043,-0.144106126878917,-0.55397903921378899,-0.72316326108413997\n044,-0.117769874610463,0.462322438692506,1.05610566574897\n045,__ESER_MISSING__,__ESER_MISSING__,-0.66855144318852699\n046,-0.065323205324220798,-0.114378190684538,1.4079830130204201\n047,-0.039176085543034297,1.0182644296147401,0.20050602667308601\n048,-0.013055726497893,-0.729083887320498,-2.1209617808154801\n049,0.0130557264978931,0.30950317999353699,0.27072135778777201\n050,0.039176085543034297,-2.5479703078584799,__ESER_MISSING__\n051,0.065323205324220701,-0.25482731764465999,0.391629482695041\n052,0.091515068821060697,__ESER_MISSING__,-0.55309418877549699\n053,0.117769874610463,-0.94726250174923998,0.52351810466725301\n054,0.144106126878917,0.16820701901808399,-0.41582522235202302\n055,0.170542729316082,1.55276835374011,1.56901981177511\n056,__ESER_MISSING__,-0.405132054181783,-0.30205512711965299\n057,0.22379519777224099,0.61173802605613403,2.65027532495305\n058,0.25065179435656898,-1.2620619341646899,-0.26980799980822301\n059,0.27769043950813699,__ESER_MISSING__,__ESER_MISSING__\n060,0.30493367571927399,1.18424235463978,0.59652643430336105\n061,0.33240517216253002,-0.57462987757733497,-1.0697348337097701\n062,0.360129891555864,0.45845063420708199,0.70204700256368002\n063,0.38813427741270801,-2.0180276946992599,-1.11963742323714\n064,0.41644646562885601,-0.104895531386469,0.93156332642312001\n065,0.445096525169006,0.94997635286422399,-0.114266360542275\n066,0.47411673363691997,__ESER_MISSING__,1.4618331589037901\n067,__ESER_MISSING__,0.320345790061076,-0.0255057616984701\n068,0.53340970683584898,1.7646162532125,__ESER_MISSING__\n069,0.56376119200921804,-0.24778010796578001,0.080907306025178802\n070,0.59464120156564004,0.77188561255719201,-0.92476969888560101\n071,0.62609901275838198,-1.0683751136501001,0.14754395698507999\n072,0.65818903995656497,0.191190078441764,-0.73607303094271104\n073,0.69097168783422103,__ESER_MISSING__,1.0899391334397901\n074,0.72451438304623506,-0.40460900589038301,-0.61438381231766304\n075,0.75889283213980296,0.62574238280479499,1.43133230494048\n076,0.79419256905507096,-1.66447693118422,-0.68362568194242201\n077,0.83051087731870499,0.066883609289305396,__ESER_MISSING__\n078,__ESER_MISSING__,1.1342965982986299,0.25783107654196302\n079,0.90666621712533202,-0.58933304113146601,-1.48551536584443\n080,0.94678175657477803,__ESER_MISSING__,0.35682122582023301\n081,0.98848195786290205,2.0219084067708502,-0.46968314902709202\n082,1.0319760595548,-0.055254844784676203,0.52000404900053099\n083,1.07751556813803,0.97177165041395097,-0.45497709064890501\n084,1.1254068577274401,-0.83596635781384998,0.75496370706541704\n085,1.17602888550484,0.39855438342880001,-0.356239583335903\n086,1.2298587580184499,1.6064794508113001,__ESER_MISSING__\n087,1.2875097681155201,__ESER_MISSING__,-0.26992057993378199\n088,1.34979006218949,0.86056079917902994,-1.40278320110318\n089,__ESER_MISSING__,-1.29712294606839,-0.31545094839698401\n090,1.49307839847948,0.32547835531028502,-1.14208301979035\n091,1.5779228558199501,1.42023220233676,0.62591961258218798\n092,1.6759397215188401,-0.28138030026818001,-1.0262944786406301\n093,1.79335194477487,0.824772264828737,0.81601123981184798\n094,1.9424443303534999,__ESER_MISSING__,-0.137249964034514\n095,2.1538746917937099,0.36572186471508999,__ESER_MISSING__\n096,2.5616819377985398,1.5226876909878699,-0.290488429045892\n",
+    "inputs/regression.csv": "ID,x,group,y1,y2\n001,-3,0,-4.875,-3.625\n002,-2,1,__ESER_MISSING__,-1.625\n003,-1,0,-0.75,__ESER_MISSING__\n004,0,1,0.25,-0.5\n005,1,0,3.125,-1.625\n006,2,1,__ESER_MISSING__,0.375\n007,3,0,7.25,__ESER_MISSING__\n008,4,1,8.25,1.5\n009,5,0,11.125,0.375\n010,6,1,__ESER_MISSING__,2.375\n011,7,0,15.25,__ESER_MISSING__\n012,8,1,16.25,3.5\n"
+  },
+  "raw_reference": {
+    "R_summary.csv": "\"case\",\"method\",\"status\",\"error\",\"R\",\"neighbours\",\"binary_round\",\"input_md5\",\"output_md5\",\"reference_md5\",\"protocol_md5\"\n\"keep_numeric\",\"keep\",\"EXECUTED\",\"\",\"R version 4.6.1 (2026-06-24)\",1,FALSE,\"5c00454bb6c4acee737b52e11c72cbb2\",\"0f56feec150188e8a3d60aece904fa78\",\"0b0eaca59beaa520117cc7ffaff75c9a\",\"e387a02ba88d38def21072ead285186f\"\n\"listwise_numeric\",\"listwise\",\"EXECUTED\",\"\",\"R version 4.6.1 (2026-06-24)\",1,FALSE,\"5c00454bb6c4acee737b52e11c72cbb2\",\"c0e43edfb25234a26e751e9f575816ef\",\"0b0eaca59beaa520117cc7ffaff75c9a\",\"e387a02ba88d38def21072ead285186f\"\n\"zero_numeric\",\"zero\",\"EXECUTED\",\"\",\"R version 4.6.1 (2026-06-24)\",1,FALSE,\"fabcaebe5db1ce67da1857a047d6f8e1\",\"a72b19fcdd7d1c68dc412837819f7f10\",\"0b0eaca59beaa520117cc7ffaff75c9a\",\"e387a02ba88d38def21072ead285186f\"\n\"mode_numeric\",\"mode\",\"EXECUTED\",\"\",\"R version 4.6.1 (2026-06-24)\",1,FALSE,\"67b1d9fb5df4cd11843d42b00c466a72\",\"82627c3d7a5b989c5e954d7b271fa5fc\",\"0b0eaca59beaa520117cc7ffaff75c9a\",\"e387a02ba88d38def21072ead285186f\"\n\"median_numeric\",\"median\",\"EXECUTED\",\"\",\"R version 4.6.1 (2026-06-24)\",1,FALSE,\"14379fb1723e21a5aa86ff8defea7050\",\"e7a0fe8bc52abdf48760cfc421c61f0b\",\"0b0eaca59beaa520117cc7ffaff75c9a\",\"e387a02ba88d38def21072ead285186f\"\n\"keep_nominal\",\"keep\",\"EXECUTED\",\"\",\"R version 4.6.1 (2026-06-24)\",1,FALSE,\"ddf3ebd509d36d7e9adfb84e3701d9e1\",\"4b490495b414f470b8e069e8bb24cf57\",\"0b0eaca59beaa520117cc7ffaff75c9a\",\"e387a02ba88d38def21072ead285186f\"\n\"listwise_nominal\",\"listwise\",\"EXECUTED\",\"\",\"R version 4.6.1 (2026-06-24)\",1,FALSE,\"ddf3ebd509d36d7e9adfb84e3701d9e1\",\"76c95399c8c7eb1f563853064ff8e9b4\",\"0b0eaca59beaa520117cc7ffaff75c9a\",\"e387a02ba88d38def21072ead285186f\"\n\"mode_nominal\",\"mode\",\"EXECUTED\",\"\",\"R version 4.6.1 (2026-06-24)\",1,FALSE,\"ddf3ebd509d36d7e9adfb84e3701d9e1\",\"fddfe93e888361cacb06ab92fb54ad5f\",\"0b0eaca59beaa520117cc7ffaff75c9a\",\"e387a02ba88d38def21072ead285186f\"\n\"knn_unique\",\"knn\",\"EXECUTED\",\"\",\"R version 4.6.1 (2026-06-24)\",1,FALSE,\"f4582acfb24c381a6dbd5b07e64be2fc\",\"c650a06e468388fbb8c61e9d6788c1c6\",\"0b0eaca59beaa520117cc7ffaff75c9a\",\"e387a02ba88d38def21072ead285186f\"\n\"knn_no_overlap_mean\",\"knn\",\"EXECUTED\",\"\",\"R version 4.6.1 (2026-06-24)\",1,FALSE,\"1709bbdfae49a4b39f46cf9f003a988d\",\"d46e0f7a0d43376088da8840aadae119\",\"0b0eaca59beaa520117cc7ffaff75c9a\",\"e387a02ba88d38def21072ead285186f\"\n\"knn_binary_consent\",\"knn\",\"EXECUTED\",\"\",\"R version 4.6.1 (2026-06-24)\",1,TRUE,\"05e78b718b6e3e0cf682bb3fe84e6f62\",\"b128963b768bf1d886ba43bf406d11fd\",\"0b0eaca59beaa520117cc7ffaff75c9a\",\"e387a02ba88d38def21072ead285186f\"\n\"refuse_nominal_median\",\"median\",\"ERROR\",\"Metric imputation requires numeric data\",\"R version 4.6.1 (2026-06-24)\",1,FALSE,\"ddf3ebd509d36d7e9adfb84e3701d9e1\",\"\",\"0b0eaca59beaa520117cc7ffaff75c9a\",\"e387a02ba88d38def21072ead285186f\"\n\"refuse_all_missing_mode\",\"mode\",\"ERROR\",\"All-missing selected column is unidentified\",\"R version 4.6.1 (2026-06-24)\",1,FALSE,\"65fac3802bb9b926e5bd64cb2994ee28\",\"\",\"0b0eaca59beaa520117cc7ffaff75c9a\",\"e387a02ba88d38def21072ead285186f\"\n\"mode_tie_numeric\",\"mode\",\"EXECUTED\",\"\",\"R version 4.6.1 (2026-06-24)\",1,FALSE,\"11c00350c565a18fb48d64c57dd2badd\",\"f147660227bee3529d8bc50ef23206e0\",\"0b0eaca59beaa520117cc7ffaff75c9a\",\"e387a02ba88d38def21072ead285186f\"\n\"mode_tie_nominal\",\"mode\",\"EXECUTED\",\"\",\"R version 4.6.1 (2026-06-24)\",1,FALSE,\"0fd6d83f3f5084d3d3f50f354c8615ae\",\"df6469a30cf60bc6401c253c71e0979f\",\"0b0eaca59beaa520117cc7ffaff75c9a\",\"e387a02ba88d38def21072ead285186f\"\n\"knn_overlap_weighting\",\"knn\",\"EXECUTED\",\"\",\"R version 4.6.1 (2026-06-24)\",1,FALSE,\"83a9baa474e4dd7d20fa4438e1a7673a\",\"64cf46024472d1d6ce8761112deffbb2\",\"0b0eaca59beaa520117cc7ffaff75c9a\",\"e387a02ba88d38def21072ead285186f\"\n",
+    "R_stderr.log": "",
+    "R_stdout.log": "Independent base-R reference executed 16 imputation cases; one Gaussian ML and two OLS fits; no psychometric calibration or Monte Carlo.\n",
+    "R_sessionInfo.txt": "R version 4.6.1 (2026-06-24)\nPlatform: x86_64-pc-linux-gnu\nRunning under: Ubuntu 26.04.1 LTS\n\nMatrix products: default\nBLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 \nLAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0\n\nlocale:\n [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       \n [4] LC_COLLATE=C.UTF-8     LC_MONETARY=C.UTF-8    LC_MESSAGES=C.UTF-8   \n [7] LC_PAPER=C.UTF-8       LC_NAME=C              LC_ADDRESS=C          \n[10] LC_TELEPHONE=C         LC_MEASUREMENT=C.UTF-8 LC_IDENTIFICATION=C   \n\ntime zone: UTC\ntzcode source: system (glibc)\n\nattached base packages:\n[1] stats     graphics  grDevices utils     datasets  methods   base     \n\nloaded via a namespace (and not attached):\n[1] compiler_4.6.1 tools_4.6.1   \n",
+    "R/knn_overlap_weighting.csv": "\"ID\",\"A\",\"B\",\"C\"\n\"001\",0,20,0\n\"002\",1,10,0\n\"003\",0.9,20,0.9\n",
+    "R/listwise_nominal.csv": "\"ID\",\"Colour\",\"Form\",\"Audit\"\n\"001\",\"blue,green\",\"square\",__ESER_MISSING__\n\"004\",\"red\",\"square\",\"d\"\n",
+    "R/knn_no_overlap_mean.csv": "\"ID\",\"V1\",\"V2\",\"V3\"\n\"001\",2,50,20\n\"002\",1,50,10\n\"003\",3,50,30\n\"004\",2,50,20\n",
+    "R/mode_nominal.csv": "\"ID\",\"Colour\",\"Form\",\"Audit\"\n\"001\",\"blue,green\",\"square\",__ESER_MISSING__\n\"002\",\"blue,green\",\"square\",\"b\"\n\"003\",\"blue,green\",\"circle\",\"c\"\n\"004\",\"red\",\"square\",\"d\"\n",
+    "R/keep_numeric.csv": "\"ID\",\"V1\",\"V2\",\"Audit\"\n\"001\",1,2,__ESER_MISSING__\n\"002\",__ESER_MISSING__,4,\"b\"\n\"003\",3,__ESER_MISSING__,\"c\"\n\"004\",4,8,\"d\"\n\"005\",__ESER_MISSING__,__ESER_MISSING__,\"all selected missing\"\n",
+    "R/knn_binary_consent.csv": "\"ID\",\"V1\",\"V2\"\n\"001\",0,1\n\"002\",0,1\n\"003\",1,0\n",
+    "R/median_numeric.csv": "\"ID\",\"V1\",\"V2\",\"Audit\"\n\"001\",1,2,\"a\"\n\"002\",2,7,\"b\"\n\"003\",3,6,\"c\"\n\"004\",4,8,__ESER_MISSING__\n\"005\",5,10,\"e\"\n",
+    "R/knn_unique.csv": "\"ID\",\"V1\",\"V2\",\"V3\"\n\"001\",1,20,10\n\"002\",2,20,11\n\"003\",10,100,20\n\"004\",3,30,12\n",
+    "R/mode_numeric.csv": "\"ID\",\"V1\",\"V2\",\"Audit\"\n\"001\",1,4,\"a\"\n\"002\",1,4,\"b\"\n\"003\",2,4,__ESER_MISSING__\n\"004\",1,6,\"d\"\n",
+    "R/gaussian_mean.csv": "\"Variable\",\"Mean\"\n\"G1\",0.0326912343815349\n\"G2\",-0.017772169790834\n\"G3\",0.129943461510941\n",
+    "R/mode_tie_nominal.csv": "\"ID\",\"Label\"\n\"001\",\"b\"\n\"002\",\"a\"\n\"003\",\"a\"\n\"004\",\"b\"\n\"005\",\"a\"\n",
+    "R/listwise_numeric.csv": "\"ID\",\"V1\",\"V2\",\"Audit\"\n\"001\",1,2,__ESER_MISSING__\n\"004\",4,8,\"d\"\n",
+    "R/zero_numeric.csv": "\"ID\",\"V1\",\"V2\",\"Audit\"\n\"001\",1,2,__ESER_MISSING__\n\"002\",0,4,\"b\"\n\"003\",3,0,\"c\"\n\"004\",4,8,\"d\"\n",
+    "R/gaussian_data.csv": "\"ID\",\"G1\",\"G2\",\"G3\"\n1,\"__ESER_MISSING__\",\"__ESER_MISSING__\",\"__ESER_MISSING__\"\n2,\"-2.1538746917937099\",\"-0.74080041562990395\",\"0.76644404214574502\"\n3,\"-1.9424443303534999\",\"-1.0589310554712446\",\"-0.210712661550019\"\n4,\"-1.79335194477469\",\"-1.2223143822367799\",\"0.83610910132190996\"\n5,\"-1.6759397215188401\",\"-0.17013243690273699\",\"0.66998411952800629\"\n6,\"-1.5779228558198799\",\"-2.2282127210557898\",\"0.88508159864716796\"\n7,\"-1.49307839847946\",\"-0.69312016878389304\",\"-0.0217104421412656\"\n8,\"-1.4177971391608399\",\"0.41043721841903802\",\"2.0881488379334501\"\n9,\"-1.34979006218949\",\"-1.3029373990850299\",\"0.049274566610328301\"\n10,\"-1.2875097681155301\",\"-1.2449112299639411\",\"-1.36248896845267\"\n11,\"-1.2298587580184499\",\"1.5119937650470401\",\"0.98223462854863397\"\n12,\"0.051155537731730621\",\"-0.77174000148255695\",\"-0.88680275534279696\"\n13,\"-1.1254068577274401\",\"0.26429663975196199\",\"0.92303833837047899\"\n14,\"-1.07751556813803\",\"-1.5025373065757499\",\"-0.095698138645298525\"\n15,\"-1.0319760595548\",\"-0.32201553530114502\",\"1.0841484360964899\"\n16,\"-0.98848195786290205\",\"0.94154108286350302\",\"0.159443942045596\"\n17,\"-0.94678175657477803\",\"0.069570418751972035\",\"1.3982061155021399\"\n18,\"-0.90666621712533202\",\"0.12776334917514001\",\"0.20109230589625701\"\n19,\"-0.86795920279977301\",\"-1.8817085767998001\",\"-2.37476356518872\"\n20,\"-0.83051087731870499\",\"-0.43478493394046402\",\"0.30061837306009398\"\n21,\"-0.79419256905507096\",\"0.66881435740550299\",\"-0.78049493255012803\"\n22,\"-0.75889283213980296\",\"-1.0598050603039999\",\"0.39832694933319901\"\n23,\"0.037526172835885677\",\"-0.00292823970961381\",\"0.13441166245615754\"\n24,\"-0.69097168783422103\",\"0.2015725833668558\",\"1.4355558426550701\"\n25,\"-0.65818903995656597\",\"-0.56277133614732799\",\"-0.39656001021832599\"\n26,\"-0.62609901275838198\",\"0.47183703336878702\",\"1.4739916100150701\"\n27,\"-0.59464120156563904\",\"-1.2856399886860099\",\"-0.320993381037463\"\n28,\"-0.56376119200921804\",\"-0.13199321187900601\",\"2.2829577315266101\"\n29,\"-0.53340970683584898\",\"1.1630966647969501\",\"0.53564452573560395\"\n30,\"-0.50354189480616796\",\"-0.70964937001800799\",\"-1.3824341099372199\"\n31,\"-0.47411673363691997\",\"-0.061916318944674004\",\"0.57348242169247798\"\n32,\"-0.445096525169006\",\"-1.64886218228861\",\"-0.37992429028533981\"\n33,\"-0.41644646562885601\",\"-0.26352613758056198\",\"0.712035864429721\"\n34,\"0.51699560910707243\",\"0.85263496076845402\",\"-0.208662361887582\"\n35,\"-0.360129891555864\",\"-0.88493829418435499\",\"0.91427882983102104\"\n36,\"-0.33240517216253002\",\"0.16134862925125201\",\"-0.114748150047028\"\n37,\"-0.30493367571927399\",\"2.4549551512967902\",\"2.37734694111233\"\n38,\"-0.27769043950813699\",\"-0.216687849121427\",\"-0.0076396045302980203\"\n39,\"-0.25065179435656798\",\"0.63678625502143604\",\"-1.3466639011870001\"\n40,\"-0.22379519777224099\",\"-1.1103043787750799\",\"0.064455464173885493\"\n41,\"-0.197099084157532\",\"0.022530389365924601\",\"0.22786509902658481\"\n42,\"-0.170542729316082\",\"1.3581071839002099\",\"0.95231902266264401\"\n43,\"-0.144106126878917\",\"-0.55397903921378899\",\"-0.72316326108413997\"\n44,\"-0.117769874610463\",\"0.462322438692506\",\"1.05610566574897\"\n45,\"0.18646279654926889\",\"-0.28324004396861074\",\"-0.66855144318852699\"\n46,\"-0.065323205324220798\",\"-0.114378190684538\",\"1.4079830130204201\"\n47,\"-0.039176085543034297\",\"1.0182644296147401\",\"0.20050602667308601\"\n48,\"-0.013055726497893\",\"-0.729083887320498\",\"-2.1209617808154801\"\n49,\"0.0130557264978931\",\"0.30950317999353699\",\"0.27072135778777201\"\n50,\"0.039176085543034297\",\"-2.5479703078584799\",\"-0.92502149765401809\"\n51,\"0.065323205324220701\",\"-0.25482731764465999\",\"0.391629482695041\"\n52,\"0.091515068821060697\",\"-0.27791715626076335\",\"-0.55309418877549699\"\n53,\"0.117769874610463\",\"-0.94726250174923998\",\"0.52351810466725301\"\n54,\"0.144106126878917\",\"0.16820701901808399\",\"-0.41582522235202302\"\n55,\"0.170542729316082\",\"1.55276835374011\",\"1.56901981177511\"\n56,\"0.01196585345692297\",\"-0.405132054181783\",\"-0.30205512711965299\"\n57,\"0.22379519777224099\",\"0.61173802605613403\",\"2.65027532495305\"\n58,\"0.25065179435656898\",\"-1.2620619341646899\",\"-0.26980799980822301\"\n59,\"0.27769043950813699\",\"0.073177309717180256\",\"0.081257245879857942\"\n60,\"0.30493367571927399\",\"1.18424235463978\",\"0.59652643430336105\"\n61,\"0.33240517216253002\",\"-0.57462987757733497\",\"-1.0697348337097701\"\n62,\"0.360129891555864\",\"0.45845063420708199\",\"0.70204700256368002\"\n63,\"0.38813427741270801\",\"-2.0180276946992599\",\"-1.11963742323714\"\n64,\"0.41644646562885601\",\"-0.104895531386469\",\"0.93156332642312001\"\n65,\"0.445096525169006\",\"0.94997635286422399\",\"-0.114266360542275\"\n66,\"0.47411673363691997\",\"0.74236433078261865\",\"1.4618331589037901\"\n67,\"0.22881906257238349\",\"0.320345790061076\",\"-0.0255057616984701\"\n68,\"0.53340970683584898\",\"1.7646162532125\",\"0.69465973399780845\"\n69,\"0.56376119200921804\",\"-0.24778010796578001\",\"0.080907306025178802\"\n70,\"0.59464120156564004\",\"0.77188561255719201\",\"-0.92476969888560101\"\n71,\"0.62609901275838198\",\"-1.0683751136501001\",\"0.14754395698507999\"\n72,\"0.65818903995656497\",\"0.191190078441764\",\"-0.73607303094271104\"\n73,\"0.69097168783422103\",\"0.68476212309589235\",\"1.0899391334397901\"\n74,\"0.72451438304623506\",\"-0.40460900589038301\",\"-0.61438381231766304\"\n75,\"0.75889283213980296\",\"0.62574238280479499\",\"1.43133230494048\"\n76,\"0.79419256905507096\",\"-1.66447693118422\",\"-0.68362568194242201\"\n77,\"0.83051087731870499\",\"0.066883609289305396\",\"-0.11659824999855065\"\n78,\"0.48112380285693784\",\"1.1342965982986299\",\"0.25783107654196302\"\n79,\"0.90666621712533202\",\"-0.58933304113146601\",\"-1.48551536584443\"\n80,\"0.94678175657477803\",\"0.49315004342507707\",\"0.35682122582023301\"\n81,\"0.98848195786290205\",\"2.0219084067708502\",\"-0.46968314902709202\"\n82,\"1.0319760595548\",\"-0.055254844784676203\",\"0.52000404900053099\"\n83,\"1.07751556813803\",\"0.97177165041395097\",\"-0.45497709064890501\"\n84,\"1.1254068577274401\",\"-0.83596635781384998\",\"0.75496370706541704\"\n85,\"1.17602888550484\",\"0.39855438342880001\",\"-0.356239583335903\"\n86,\"1.2298587580184499\",\"1.6064794508113001\",\"0.3829061147031978\"\n87,\"1.2875097681155201\",\"0.38482977333965224\",\"-0.26992057993378199\"\n88,\"1.34979006218949\",\"0.86056079917902994\",\"-1.40278320110318\"\n89,\"-0.36385882975312767\",\"-1.29712294606839\",\"-0.31545094839698401\"\n90,\"1.49307839847948\",\"0.32547835531028502\",\"-1.14208301979035\"\n91,\"1.5779228558199501\",\"1.42023220233676\",\"0.62591961258218798\"\n92,\"1.6759397215188401\",\"-0.28138030026818001\",\"-1.0262944786406301\"\n93,\"1.79335194477487\",\"0.824772264828737\",\"0.81601123981184798\"\n94,\"1.9424443303534999\",\"0.73834704362979897\",\"-0.137249964034514\"\n95,\"2.1538746917937099\",\"0.36572186471508999\",\"-0.4596345486888278\"\n96,\"2.5616819377985398\",\"1.5226876909878699\",\"-0.290488429045892\"\n",
+    "R/mode_tie_numeric.csv": "\"ID\",\"V1\",\"Audit\"\n\"001\",2,__ESER_MISSING__\n\"002\",1,\"b\"\n\"003\",1,\"c\"\n\"004\",2,\"d\"\n\"005\",1,\"e\"\n",
+    "R/regression_coefficients.csv": "\"Target\",\"Term\",\"Estimate\"\n\"y1\",\"Intercept\",1.18014705882353\n\"y1\",\"x\",2.00367647058824\n\"y1\",\"group\",-0.94485294117647\n\"y2\",\"Intercept\",-2.12867647058824\n\"y2\",\"x\",0.503676470588235\n\"y2\",\"group\",1.55514705882353\n",
+    "R/keep_nominal.csv": "\"ID\",\"Colour\",\"Form\",\"Audit\"\n\"001\",\"blue,green\",\"square\",__ESER_MISSING__\n\"002\",\"blue,green\",__ESER_MISSING__,\"b\"\n\"003\",__ESER_MISSING__,\"circle\",\"c\"\n\"004\",\"red\",\"square\",\"d\"\n",
+    "R/extra_status.csv": "\"Case\",\"Status\",\"Error\",\"R\",\"input_md5\"\n\"gaussian\",\"EXECUTED\",\"\",\"R version 4.6.1 (2026-06-24)\",\"3daabfbeb8b537655fc87a287df001b1\"\n\"regression\",\"EXECUTED\",\"\",\"R version 4.6.1 (2026-06-24)\",\"48ac620ae2d434190e30addcba44cbd6\"\n",
+    "R/regression_data.csv": "\"ID\",\"x\",\"group\",\"y1\",\"y2\"\n\"001\",-3,0,-4.875,-3.625\n\"002\",-2,1,-3.77205882352941,-1.625\n\"003\",-1,0,-0.75,-2.63235294117647\n\"004\",0,1,0.25,-0.5\n\"005\",1,0,3.125,-1.625\n\"006\",2,1,4.24264705882353,0.375\n\"007\",3,0,7.25,-0.617647058823529\n\"008\",4,1,8.25,1.5\n\"009\",5,0,11.125,0.375\n\"010\",6,1,12.2573529411765,2.375\n\"011\",7,0,15.25,1.39705882352941\n\"012\",8,1,16.25,3.5\n",
+    "R/gaussian_covariance.csv": "\"\",\"G1\",\"G2\",\"G3\"\n\"G1\",0.945316604697316,0.350923804520413,-0.187853213777384\n\"G2\",0.350923804520413,1.07738463836067,0.324305694862803\n\"G3\",-0.187853213777384,0.324305694862803,0.975471874760831\n",
+    "R/gaussian_metrics.csv": "\"Status\",\"Converged\",\"LogLik\",\"Function_evaluations\",\"Gradient_evaluations\",\"Max_abs_gradient\",\"Normalized_covariance_condition\",\"FD_error_h1\",\"FD_error_h2\",\"N_total\",\"N_used\",\"All_missing_rows\",\"Little_statistic\",\"Little_df\",\"Little_p\",\"Missing_patterns\",\"R\",\"input_md5\"\n\"EXECUTED\",TRUE,-344.272894570334,52,17,2.55879121578986e-06,3.27602900033327,8.52654282270646e-09,1.13686847713623e-08,96,95,1,2.97867040043098,9,0.965134605134881,7,\"R version 4.6.1 (2026-06-24)\",\"3daabfbeb8b537655fc87a287df001b1\"\n"
+  },
+  "raw_python": {
+    "Python/knn_overlap_weighting.csv": "ID,A,B,C\n001,0.0,20.0,0.0\n002,1.0,10.0,0.0\n003,0.9,20.0,0.9\n",
+    "Python/listwise_nominal.csv": "ID,Colour,Form,Audit\n001,\"blue,green\",square,__ESER_MISSING__\n004,red,square,d\n",
+    "Python/knn_no_overlap_mean.csv": "ID,V1,V2,V3\n001,2.0,50.0,20.0\n002,1.0,50.0,10.0\n003,3.0,50.0,30.0\n004,2.0,50.0,20.0\n",
+    "Python/mode_nominal.csv": "ID,Colour,Form,Audit\n001,\"blue,green\",square,__ESER_MISSING__\n002,\"blue,green\",square,b\n003,\"blue,green\",circle,c\n004,red,square,d\n",
+    "Python/keep_numeric.csv": "ID,V1,V2,Audit\n001,1.0,2.0,__ESER_MISSING__\n002,__ESER_MISSING__,4.0,b\n003,3.0,__ESER_MISSING__,c\n004,4.0,8.0,d\n005,__ESER_MISSING__,__ESER_MISSING__,all selected missing\n",
+    "Python/knn_binary_consent.csv": "ID,V1,V2\n001,0.0,1.0\n002,0.0,1.0\n003,1.0,0.0\n",
+    "Python/median_numeric.csv": "ID,V1,V2,Audit\n001,1.0,2.0,a\n002,2.0,7.0,b\n003,3.0,6.0,c\n004,4.0,8.0,__ESER_MISSING__\n005,5.0,10.0,e\n",
+    "Python/knn_unique.csv": "ID,V1,V2,V3\n001,1.0,20.0,10.0\n002,2.0,20.0,11.0\n003,10.0,100.0,20.0\n004,3.0,30.0,12.0\n",
+    "Python/mode_numeric.csv": "ID,V1,V2,Audit\n001,1.0,4.0,a\n002,1.0,4.0,b\n003,2.0,4.0,__ESER_MISSING__\n004,1.0,6.0,d\n",
+    "Python/gaussian_mean.csv": "Variable,Mean\nG1,0.03269123410747497\nG2,-0.017772170935578983\nG3,0.12994346122762834\n",
+    "Python/mode_tie_nominal.csv": "ID,Label\n001,b\n002,a\n003,a\n004,b\n005,a\n",
+    "Python/listwise_numeric.csv": "ID,V1,V2,Audit\n001,1.0,2.0,__ESER_MISSING__\n004,4.0,8.0,d\n",
+    "Python/zero_numeric.csv": "ID,V1,V2,Audit\n001,1.0,2.0,__ESER_MISSING__\n002,0.0,4.0,b\n003,3.0,0.0,c\n004,4.0,8.0,d\n",
+    "Python/gaussian_data.csv": "ID,G1,G2,G3\n001,__ESER_MISSING__,__ESER_MISSING__,__ESER_MISSING__\n002,-2.1538746917937099,-0.74080041562990395,0.76644404214574502\n003,-1.9424443303534999,-1.0589310498406428,-0.210712661550019\n004,-1.79335194477469,-1.2223143822367799,0.83610910132190996\n005,-1.6759397215188401,-0.17013243690273699,0.6699841082246677\n006,-1.5779228558198799,-2.2282127210557898,0.88508159864716796\n007,-1.49307839847946,-0.69312016878389304,-0.0217104421412656\n008,-1.4177971391608399,0.41043721841903802,2.0881488379334501\n009,-1.34979006218949,-1.3029373990850299,0.049274566610328301\n010,-1.2875097681155301,-1.2449112266126272,-1.36248896845267\n011,-1.2298587580184499,1.5119937650470401,0.98223462854863397\n012,0.051155543550457913,-0.77174000148255695,-0.88680275534279696\n013,-1.1254068577274401,0.26429663975196199,0.92303833837047899\n014,-1.07751556813803,-1.5025373065757499,-0.09569812721820678\n015,-1.0319760595548,-0.32201553530114502,1.0841484360964899\n016,-0.98848195786290205,0.94154108286350302,0.159443942045596\n017,-0.94678175657477803,0.06957042121883511,1.3982061155021399\n018,-0.90666621712533202,0.12776334917514001,0.20109230589625701\n019,-0.86795920279977301,-1.8817085767998001,-2.37476356518872\n020,-0.83051087731870499,-0.43478493394046402,0.30061837306009398\n021,-0.79419256905507096,0.66881435740550299,-0.78049493255012803\n022,-0.75889283213980296,-1.0598050603039999,0.39832694933319901\n023,0.03752617287055994,-0.00292823970961381,0.13441166237744737\n024,-0.69097168783422103,0.20157258498715258,1.4355558426550701\n025,-0.65818903995656597,-0.56277133614732799,-0.39656001021832599\n026,-0.62609901275838198,0.47183703336878702,1.4739916100150701\n027,-0.59464120156563904,-1.2856399886860099,-0.320993381037463\n028,-0.56376119200921804,-0.13199321187900601,2.2829577315266101\n029,-0.53340970683584898,1.1630966647969501,0.53564452573560395\n030,-0.50354189480616796,-0.70964937001800799,-1.3824341099372199\n031,-0.47411673363691997,-0.061916318122184483,0.57348242169247798\n032,-0.445096525169006,-1.64886218228861,-0.37992427189783273\n033,-0.41644646562885601,-0.26352613758056198,0.712035864429721\n034,0.51699560277130052,0.85263496076845402,-0.208662361887582\n035,-0.360129891555864,-0.88493829418435499,0.91427882983102104\n036,-0.33240517216253002,0.16134862925125201,-0.114748150047028\n037,-0.30493367571927399,2.4549551512967902,2.37734694111233\n038,-0.27769043950813699,-0.21668784900367355,-0.0076396045302980203\n039,-0.25065179435656798,0.63678625502143604,-1.3466639011870001\n040,-0.22379519777224099,-1.1103043787750799,0.064455464173885493\n041,-0.197099084157532,0.022530389365924601,0.22786509676762567\n042,-0.170542729316082,1.3581071839002099,0.95231902266264401\n043,-0.144106126878917,-0.55397903921378899,-0.72316326108413997\n044,-0.117769874610463,0.462322438692506,1.05610566574897\n045,0.18646279844689539,-0.28324004458942631,-0.66855144318852699\n046,-0.065323205324220798,-0.114378190684538,1.4079830130204201\n047,-0.039176085543034297,1.0182644296147401,0.20050602667308601\n048,-0.013055726497893,-0.729083887320498,-2.1209617808154801\n049,0.0130557264978931,0.30950317999353699,0.27072135778777201\n050,0.039176085543034297,-2.5479703078584799,-0.92502146329421009\n051,0.065323205324220701,-0.25482731764465999,0.391629482695041\n052,0.091515068821060697,-0.2779171574185974,-0.55309418877549699\n053,0.117769874610463,-0.94726250174923998,0.52351810466725301\n054,0.144106126878917,0.16820701901808399,-0.41582522235202302\n055,0.170542729316082,1.55276835374011,1.56901981177511\n056,0.011965856496921765,-0.405132054181783,-0.30205512711965299\n057,0.22379519777224099,0.61173802605613403,2.65027532495305\n058,0.25065179435656898,-1.2620619341646899,-0.26980799980822301\n059,0.27769043950813699,0.073177308038885225,0.081257245977956777\n060,0.30493367571927399,1.18424235463978,0.59652643430336105\n061,0.33240517216253002,-0.57462987757733497,-1.0697348337097701\n062,0.360129891555864,0.45845063420708199,0.70204700256368002\n063,0.38813427741270801,-2.0180276946992599,-1.11963742323714\n064,0.41644646562885601,-0.104895531386469,0.93156332642312001\n065,0.445096525169006,0.94997635286422399,-0.114266360542275\n066,0.47411673363691997,0.74236432853432421,1.4618331589037901\n067,0.2288190601861117,0.320345790061076,-0.0255057616984701\n068,0.53340970683584898,1.7646162532125,0.69465971393745396\n069,0.56376119200921804,-0.24778010796578001,0.080907306025178802\n070,0.59464120156564004,0.77188561255719201,-0.92476969888560101\n071,0.62609901275838198,-1.0683751136501001,0.14754395698507999\n072,0.65818903995656497,0.191190078441764,-0.73607303094271104\n073,0.69097168783422103,0.68476212009375381,1.0899391334397901\n074,0.72451438304623506,-0.40460900589038301,-0.61438381231766304\n075,0.75889283213980296,0.62574238280479499,1.43133230494048\n076,0.79419256905507096,-1.66447693118422,-0.68362568194242201\n077,0.83051087731870499,0.066883609289305396,-0.11659824476228459\n078,0.48112379438487363,1.1342965982986299,0.25783107654196302\n079,0.90666621712533202,-0.58933304113146601,-1.48551536584443\n080,0.94678175657477803,0.4931500395072706,0.35682122582023301\n081,0.98848195786290205,2.0219084067708502,-0.46968314902709202\n082,1.0319760595548,-0.055254844784676203,0.52000404900053099\n083,1.07751556813803,0.97177165041395097,-0.45497709064890501\n084,1.1254068577274401,-0.83596635781384998,0.75496370706541704\n085,1.17602888550484,0.39855438342880001,-0.356239583335903\n086,1.2298587580184499,1.6064794508113001,0.3829061022673696\n087,1.2875097681155201,0.38482976823358284,-0.26992057993378199\n088,1.34979006218949,0.86056079917902994,-1.40278320110318\n089,-0.36385882006831477,-1.29712294606839,-0.31545094839698401\n090,1.49307839847948,0.32547835531028502,-1.14208301979035\n091,1.5779228558199501,1.42023220233676,0.62591961258218798\n092,1.6759397215188401,-0.28138030026818001,-1.0262944786406301\n093,1.79335194477487,0.824772264828737,0.81601123981184798\n094,1.9424443303534999,0.73834703635964127,-0.137249964034514\n095,2.1538746917937099,0.36572186471508999,-0.45963453706861601\n096,2.5616819377985398,1.5226876909878699,-0.290488429045892\n",
+    "Python/mode_tie_numeric.csv": "ID,V1,Audit\n001,2.0,__ESER_MISSING__\n002,1.0,b\n003,1.0,c\n004,2.0,d\n005,1.0,e\n",
+    "Python/regression_coefficients.csv": "Target,Term,Estimate,Role\ny1,Intercept,1.180147058823529,intercept\ny1,x,2.0036764705882355,predictor\ny1,group,-0.94485294117647256,predictor\ny2,Intercept,-2.1286764705882355,intercept\ny2,x,0.50367647058823517,predictor\ny2,group,1.5551470588235294,predictor\n",
+    "Python/keep_nominal.csv": "ID,Colour,Form,Audit\n001,\"blue,green\",square,__ESER_MISSING__\n002,\"blue,green\",__ESER_MISSING__,b\n003,__ESER_MISSING__,circle,c\n004,red,square,d\n",
+    "Python/regression_data.csv": "ID,x,group,y1,y2\n001,-3,0,-4.875,-3.625\n002,-2,1,-3.7720588235294126,-1.625\n003,-1,0,-0.75,-2.6323529411764701\n004,0,1,0.25,-0.5\n005,1,0,3.125,-1.625\n006,2,1,4.2426470588235272,0.375\n007,3,0,7.25,-0.61764705882352966\n008,4,1,8.25,1.5\n009,5,0,11.125,0.375\n010,6,1,12.257352941176469,2.375\n011,7,0,15.25,1.3970588235294108\n012,8,1,16.25,3.5\n",
+    "Python/gaussian_covariance.csv": ",G1,G2,G3\nG1,0.9453166212261983,0.35092380820509944,-0.18785321538021027\nG2,0.35092380820509944,1.0773846639634777,0.324305692409727\nG3,-0.18785321538021027,0.324305692409727,0.9754718689613728\n"
+  },
+  "files_sha256": {
+    "manifest.csv": "6b70e4b6986ee3e0e750c0ee7d189cfa6a6ba3e44e0603bdc5a2e2ee5380a041",
+    "R_summary.csv": "67a8158c072dd32780f6a9a85fb1353a9c156fc1e94c9bf18b722b754b206ba8",
+    "R_stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "R_stdout.log": "3a86cf043900cad213384347f2c749f5f082319de1a96029c8ff8c1895a92d71",
+    "PROTOCOL.md": "4550540c353d113ed996817dfef732d66b1f442624fa9e7503a267a503e52d27",
+    "R_sessionInfo.txt": "faf2f23a89def9e0b6d24bf63a57f9bd7d97b2e7f53c278013376cff309c6cdf",
+    "R/knn_overlap_weighting.csv": "9eabec7af6b248cdd4870f002321cd2175cf4b3e295b4e83d1d8b13558310e43",
+    "R/listwise_nominal.csv": "3ad775cfddca0bb12eb721e59e8df2c8e27e9b2d49c957d66e76c63115caadc6",
+    "R/knn_no_overlap_mean.csv": "0682cdb1e06fef10b8a0d14e85152a4d426fdd3086ec60b8aa26bc0e2c5b6845",
+    "R/mode_nominal.csv": "197d908c7e2637fc25dbdaa23b0c8cbefc8afad68924e44b16e074b921259b35",
+    "R/keep_numeric.csv": "9f8ed2127cf9bb6a1183b00a65439f01c078e407d9649d7a953c432a421ec840",
+    "R/knn_binary_consent.csv": "6bab356ba513848de4be824a4e3f2febbd870f9dbfd67164d58c3359b8eb776b",
+    "R/median_numeric.csv": "4c4a3fe69ab6f4cab1625b94d22fd08ece3ff4badaf87e7b77a5385635e1c14e",
+    "R/knn_unique.csv": "cbd7154ca0dded1889f0dc4407e6bad72bf5a75ef211d13bca7ba9b2fe2d2f01",
+    "R/mode_numeric.csv": "3b8627a32d3de1fbb5bb4d98cf781a8fd3e8256204a651181c6e6c56397d4709",
+    "R/gaussian_mean.csv": "0b5ac5a38eb15f2a1c9b0f0fa86b0525836a3005581248aa5623c97483f768eb",
+    "R/mode_tie_nominal.csv": "c78c13d4f806f31cf3788c29fae615a59ea2eaf4ec447bf1753c91917330f15a",
+    "R/listwise_numeric.csv": "b4f29df0c2db0833a4e777a53b6be4eecccfb11002d594757e2817f653130b65",
+    "R/zero_numeric.csv": "fe996830c2b9f788541761a2115e997c415714da8dfce036e637c56b01c6926b",
+    "R/gaussian_data.csv": "9ba3bdefade5cdb5e423b6891c99fa6ad4a2ed6ed39c8c967a3d735ec86126d3",
+    "R/mode_tie_numeric.csv": "08f1a9e12a1b40a31ec7c6137f36aa213b8191a69801d3ea6037b04bc5f88759",
+    "R/regression_coefficients.csv": "397ba3de534d6fe8c73658fc370674832297a9baf5abd7dc85ffb2e5a36bb3f1",
+    "R/keep_nominal.csv": "64d11db841d67ffb8bb9a74ff9639078a46ccf319137a6786c88d53efd236b52",
+    "R/extra_status.csv": "873878341c39ae3deccf32ad355226d88d5fb3bb868a12828f45adf9f2e3d558",
+    "R/regression_data.csv": "06b97c5bec6c002cc044a9b3076b08f806e9ce78ba35c723176784852cd35302",
+    "R/gaussian_covariance.csv": "f57fdb504b91574c3a5808c09e9dac8c30105a74a81a5d1c14b0749d52b55e9e",
+    "R/gaussian_metrics.csv": "e52fd9311eadc5fe67758dc794cb24bec13103d70fcbf522a0a83bcaafd91d89",
+    "Python/knn_overlap_weighting.csv": "06d5c6fa2b596b2911e4d67ad0cbfd401ac7b0d0d3fc15ed3418f6112c75c404",
+    "Python/listwise_nominal.csv": "58f204ebc385d16e0cde2669e4d54cfe93d72729e15573f152e7b76ff3faa931",
+    "Python/knn_no_overlap_mean.csv": "468780c6af19b10294d823bb1677b9211b63535772df121ba7b92cb5a2f5e5b6",
+    "Python/mode_nominal.csv": "4412b7e99c3e0e08d6e2d947615910a1d638071e09cee7a581de657207b1fc94",
+    "Python/keep_numeric.csv": "bdd850e8dda5d3c048c594e0bc100592c3c8f18dd2a62df7932eaac6710d1fc2",
+    "Python/knn_binary_consent.csv": "12f6daba58b15a701a143a390860fcb8f93b98cb7aa1a178de2ea0604bcc6031",
+    "Python/median_numeric.csv": "295120d397a3eaca1ef1cbd8ab325e959abf421992c2b8f4dcb1b531252ff4b5",
+    "Python/knn_unique.csv": "758dc591cce307269f274b98d490c341e175db87a78ab86e3f7f9dcc4f084802",
+    "Python/mode_numeric.csv": "2e1f587acaccc99fc8a3cdda20ad9b1ea1fcad2591c245cdfd08d594b4f77066",
+    "Python/gaussian_mean.csv": "05e3cd2ca9661da0dbc61594080e8c59baf7f73f18b41c203d4e5c2145625991",
+    "Python/mode_tie_nominal.csv": "40369e25758df0702aa72a8e24c87a4277fff1f5fc64bca30c752d33093a022a",
+    "Python/listwise_numeric.csv": "6f6e66b11abde34052b4616224807f71f6b52491ff8501a1da0f9629948ee607",
+    "Python/zero_numeric.csv": "c32c655bdea07c82b5185c1eb48812b75fce79495f92d6259227eedf72f7fb5f",
+    "Python/gaussian_data.csv": "41fe5444c1284bd2ba06791f5da189ad47b9c0c0bedfad3f27d6e4b07440dbd7",
+    "Python/mode_tie_numeric.csv": "bd5f63908ebb69c3ba1fae0c6910c149bdf592a6b92d7c3963889ef181ee87c4",
+    "Python/regression_coefficients.csv": "18b3ea4c6e5d3664f3600d1b274d66d222b92e9b726969da3eaf7afb6c5cb06f",
+    "Python/keep_nominal.csv": "8ab8f44573e4716dc17aeb05c33743e9984cb2c7cd55dd523572b61808e37223",
+    "Python/regression_data.csv": "b865f77c546ed4efda1204912e3ec320783b9e89f57cb7773a3e6795028f6a49",
+    "Python/gaussian_covariance.csv": "9c6b6375bdcaf6df21278f896b6fa7ab7f6050a8f9d65e14ed5da007fc5fed8d",
+    "inputs/knn_overlap_weighting.csv": "987431838db5ae4fc224aaad300abadd13f14af6fbe732e4fa317c6dc3041572",
+    "inputs/listwise_nominal.csv": "8ab8f44573e4716dc17aeb05c33743e9984cb2c7cd55dd523572b61808e37223",
+    "inputs/knn_no_overlap_mean.csv": "20cb21e9e095c597846e8328f4b9dcecc691fe4a73c7195756988f582e6e6486",
+    "inputs/mode_nominal.csv": "8ab8f44573e4716dc17aeb05c33743e9984cb2c7cd55dd523572b61808e37223",
+    "inputs/refuse_all_missing_mode.csv": "db1ce3ac419f5b8d6923d77c49385ce935a3cd789d8dd46b90df4b423a64c32b",
+    "inputs/keep_numeric.csv": "bdd850e8dda5d3c048c594e0bc100592c3c8f18dd2a62df7932eaac6710d1fc2",
+    "inputs/knn_binary_consent.csv": "b60184dcb4ee577bf2ee57a8beb4b4fc2a994e2b072c4ad9d49d0d26890147a8",
+    "inputs/median_numeric.csv": "e95574c62f7b7f00367404a443bdb7eaed48eb59c5f4df25c99a9d552a408489",
+    "inputs/knn_unique.csv": "0b320a087a25907a8e07659ad8348d2567140bdab73c2169e06151e636179595",
+    "inputs/mode_numeric.csv": "fdac3564b003ec054083f634b63d2a82778d531ce8ce40a4a24dc5235610bd05",
+    "inputs/mode_tie_nominal.csv": "03f2dcc5429d560814363e4a6062b123f937fae412a49e0d6231bc8d65ef6eb4",
+    "inputs/refuse_nominal_median.csv": "8ab8f44573e4716dc17aeb05c33743e9984cb2c7cd55dd523572b61808e37223",
+    "inputs/listwise_numeric.csv": "bdd850e8dda5d3c048c594e0bc100592c3c8f18dd2a62df7932eaac6710d1fc2",
+    "inputs/zero_numeric.csv": "be8d368c57d30bfd3609d356ae38d6d3cdeaccc1670fc33a3dbdfd633c70b846",
+    "inputs/mode_tie_numeric.csv": "231a98157d8eb0f833c73e3ae5ddc3e0c4cb8ca8919a7075fe6a00865790f00c",
+    "inputs/keep_nominal.csv": "8ab8f44573e4716dc17aeb05c33743e9984cb2c7cd55dd523572b61808e37223",
+    "inputs/gaussian.csv": "9e340ba6b50f070bc267c627ab5326017d95e9b5358070d1bd1494363ee40296",
+    "inputs/regression.csv": "49b5dc62a917c327a59d845ec7367dd6a810a5edbb040d62de4fac3587547fc8"
+  }
+}

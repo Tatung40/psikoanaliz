@@ -21,6 +21,7 @@ on:
       - 'tests/test_irt_python_mirt_adapter.py'
       - 'pages/90_Kayip_Veri_Analizi_ve_Atama.py'
       - 'tests/test_missing_*.py'
+      - 'validation/missing_data_completion/**'
       - 'tests/test_irt_missing_*.py'
       - '.github/workflows/missing-irt-validation.yml'
   workflow_dispatch:
@@ -30,11 +31,72 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Retain pre-reference status even if setup or tests fail
+        run: |
+          mkdir -p validation-output
+          printf 'NOT EXECUTED: reference setup/tests have not completed.\n' > validation-output/missing-completion.stage.log
+          git rev-parse HEAD >> validation-output/missing-completion.stage.log
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Fetch exact comparison commits only
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ && "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git fetch --no-tags --depth=1 origin "$BASE_SHA" "$HEAD_SHA"
+      - name: Select existing IRT campaigns from exact PR trees (no numerical work)
+        id: scope
+        run: |
+          python validation/missing_data_completion/ci_scope.py \
+            --event "${{ github.event_name }}" \
+            --base "${{ github.event.pull_request.base.sha }}" \
+            --head "${{ github.event.pull_request.head.sha || github.sha }}" \
+            --github-output "$GITHUB_OUTPUT"
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.6.1'
       - name: Install numerical dependencies
         run: python -m pip install -r requirements.txt
+      - name: Exact generated inventory regression (no numerical work)
+        run: python -m pytest -q tests/test_reproducible.py::test_inventory_is_current_and_includes_missing_data_page
+      - name: Focused missing-data completion and selector regressions
+        run: python -m pytest -q tests/test_missing_ci_scope.py tests/test_missing_imputation_contract.py tests/test_missing_nominal_advisor.py tests/test_missing_gaussian.py tests/test_missing_regression.py tests/test_missing_data_completion_reference.py tests/test_missing_completion_ui.py
+      - name: Independent native base-R missing-data references (no R packages)
+        run: |
+          mkdir -p validation-output
+          printf 'REQUESTED / RESULT UNKNOWN: inspect canonical report and R logs; no PASS inferred.\n' > validation-output/missing-completion.stage.log
+          Rscript -e 'cat(R.version.string); print(sessionInfo())' > validation-output/missing-completion.base-R-session.log 2>&1
+          PYTHONPATH=. python validation/missing_data_completion/compare.py --output validation-output/missing-completion > validation-output/missing-completion.stdout.log 2> validation-output/missing-completion.stderr.log
+      - name: Expose canonical reference report without re-executing R
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = Path('validation-output/missing-completion/report.json')
+          if report.is_file():
+              print('MISSING_REFERENCE_REPORT=' + json.dumps(json.loads(report.read_text()), ensure_ascii=False, allow_nan=False))
+          else:
+              stage = Path('validation-output/missing-completion.stage.log')
+              print('MISSING_REFERENCE_UNAVAILABLE=' + json.dumps({
+                  'report': 'MISSING', 'stage': stage.read_text() if stage.exists() else 'UNKNOWN',
+                  'note': 'See prior setup/test/runner failure and retained logs; no scientific PASS inferred.'}))
+              raise SystemExit('Canonical reference report missing')
+          PY
+      - name: Upload complete missing-data reference evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: missing-data-completion-reference
+          path: |
+            validation-output/missing-completion/
+            validation-output/missing-completion*.log
+          if-no-files-found: error
       - name: Execute every missing-data and IRT numerical gate
         run: python -m pytest -q tests/test_missing_imputation.py tests/test_missing_decision.py tests/test_irt_binary_navigation.py tests/test_irt_library_model_smoke.py tests/test_irt_library_curves.py tests/test_irt_library_parameter_mapping.py tests/test_irt_library_diagnostics.py tests/test_irt_python_mirt_parameters.py tests/test_irt_library_only_controls.py tests/test_irt_python_mirt_adapter.py
       - name: Compile Streamlit app and verify static UI contracts
@@ -49,10 +111,13 @@ jobs:
       - name: Verify known-truth simulation generator
         run: python -m pytest -q tests/test_known_truth_irt_recovery.py
       - name: Run independent known-truth parameter recovery
+        if: steps.scope.outputs.run_irt_campaigns == 'true'
         run: PYTHONPATH=. python validation/known_truth_irt_recovery.py > python_mirt_known_truth_recovery.json
       - name: Run 3PL and 4PL sample-size sensitivity
+        if: steps.scope.outputs.run_irt_campaigns == 'true'
         run: PYTHONPATH=. python -c 'import json; from validation.known_truth_irt_recovery import sensitivity_run; print(json.dumps(sensitivity_run(), indent=2, allow_nan=False))' > python_mirt_34pl_sensitivity.json
       - name: Validate sensitivity experiment integrity
+        if: steps.scope.outputs.run_irt_campaigns == 'true'
         run: |
           python - <<'PY'
           import json
@@ -64,11 +129,13 @@ jobs:
           print('Sensitivity experiment design verified; recovery errors remain empirical.')
           PY
       - name: Upload 3PL and 4PL sensitivity report
+        if: steps.scope.outputs.run_irt_campaigns == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: python-mirt-34pl-sensitivity
           path: python_mirt_34pl_sensitivity.json
       - name: Upload known-truth recovery report
+        if: steps.scope.outputs.run_irt_campaigns == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: python-mirt-known-truth-recovery
@@ -76,8 +143,10 @@ jobs:
       - name: Inspect real Python mirt fit-object structure
         run: python validation/inspect_python_mirt_api.py > python_mirt_api_report.json
       - name: Generate fixed-seed Python mirt simulation stability report
+        if: steps.scope.outputs.run_irt_campaigns == 'true'
         run: PYTHONPATH=. python validation/python_mirt_parameter_recovery.py > python_mirt_simulation_stability.json
       - name: Upload simulation stability report
+        if: steps.scope.outputs.run_irt_campaigns == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: python-mirt-simulation-stability
