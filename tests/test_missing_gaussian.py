@@ -120,7 +120,7 @@ def test_nonidentified_or_singular_cases_refuse_without_ridge_or_pinv(kind):
     elif kind == "all_blank_column":
         frame = pd.DataFrame({"x": np.arange(8.), "y": np.full(8, np.nan)})
     elif kind == "constant":
-        frame = pd.DataFrame({"x": np.arange(8.), "y": np.ones(8)})
+        frame = pd.DataFrame({"x": np.arange(8.), "y": np.full(8,2.5)})
     elif kind == "singular":
         frame = pd.DataFrame({"x": np.arange(8.), "y": 2 * np.arange(8.)})
     else:
