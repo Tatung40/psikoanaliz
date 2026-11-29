@@ -160,4 +160,4 @@ def advise(frame, columns, page):
 def method_label(method):
     return {"keep": "Kayıpları koru (motor doğrudan işler)", "listwise": "Tam kayıt analizi (eksik satırları çıkar)",
             "zero": "0 puan (puanlama kuralı)", "mode": "En sık kategori ile tek atama", "median": "Medyan ile tek atama",
-            "knn": "KNN ile tek atama"}.get(method, str(method))
+            "knn": "KNN ile tek atama", "regression": "Regresyon ataması", "em": "EM koşullu ortalama ataması"}.get(method, str(method))

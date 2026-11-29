@@ -107,7 +107,7 @@ def python_case(case):
 def _csv_frame(path, case, token):
     kinds = dict(zip(case["columns"], case["kinds"]))
     dtype = {column: float if kind == "numeric" else str for column, kind in kinds.items()}
-    return pd.read_csv(path, dtype=dtype, keep_default_na=False, na_values=[token])
+    return pd.read_csv(path, dtype=dtype, keep_default_na=False, na_values=[token], float_precision="round_trip")
 
 
 
@@ -117,11 +117,12 @@ def _close(a,b,tol,rtol=0):
     assert np.allclose(a,b,atol=tol,rtol=rtol),"Independent numerical mismatch"
 
 
-def _prepare_extra(output,specification):
+def _prepare_extra(output,specification,write_inputs=True):
     extra={}
     for name in ("gaussian","regression"):
         case=specification[name];frame=_fixture_frame(case)
-        frame.to_csv(output/"inputs"/(name+".csv"),index=False,na_rep=specification["na_token"],float_format="%.17g")
+        if write_inputs:
+            frame.to_csv(output/"inputs"/(name+".csv"),index=False,na_rep=specification["na_token"],float_format="%.17g")
         record=dict(Python=dict(status="FAIL"),R=dict(status="NOT EXECUTED"),status="PENDING")
         try:
             if name=="gaussian":
@@ -136,6 +137,7 @@ def _prepare_extra(output,specification):
                 little=little_mcar(frame,case["selected"],fit_result=fit,**options)
                 record["Python"]["Little"]={k:little.get(k) for k in ("statistic","df","p","p_status")}
                 assert little.get("p") is not None,"Little inference withheld under acknowledged reference model"
+                fit["data"].to_csv(output/"Python/gaussian_data.csv",index=False,na_rep=specification["na_token"],float_format="%.17g")
                 pd.DataFrame({"Variable":case["selected"],"Mean":fit["mean"]}).to_csv(output/"Python/gaussian_mean.csv",index=False)
                 pd.DataFrame(fit["covariance"],index=case["selected"],columns=case["selected"]).to_csv(output/"Python/gaussian_covariance.csv")
                 record["Python"]["status"]="EXECUTED"
@@ -181,6 +183,18 @@ def _compare_extra(output,specification,extra):
                 _close([record["Python"]["Little"]["p"]],[metric.Little_p],1e-7)
                 assert int(record["Python"]["n_used"])==int(metric.N_used)==95
                 assert metric.FD_error_h1<=1e-5 and metric.FD_error_h2<=1e-5
+                py_data=_csv_frame(output/"Python/gaussian_data.csv",case,specification["na_token"])
+                r_data=_csv_frame(output/"R/gaussian_data.csv",case,specification["na_token"])
+                original=_fixture_frame(case).reset_index(drop=True)
+                for column,kind in zip(case["columns"],case["kinds"]):
+                    assert np.array_equal(py_data[column].isna(),r_data[column].isna()),"Filled-data NA mask mismatch"
+                    observed=original[column].notna()
+                    if kind=="numeric":
+                        assert np.array_equal(py_data.loc[observed,column],original.loc[observed,column])
+                        assert np.array_equal(r_data.loc[observed,column],original.loc[observed,column])
+                        valid=py_data[column].notna()
+                        _close(py_data.loc[valid,column],r_data.loc[valid,column],1e-5,1e-6)
+                    else:assert py_data[column].tolist()==r_data[column].tolist()==original[column].tolist()
                 record["R"]["metrics"]=metric.to_dict()
                 record["differences"]=dict(mean=float(np.max(np.abs(np.asarray(record["Python"]["mean"])-mean.Mean.to_numpy()))),
                     covariance=float(np.max(np.abs(np.asarray(record["Python"]["covariance"])-covariance.to_numpy()))),
@@ -296,6 +310,7 @@ def run(output, protocol=PROTOCOL):
         report["R_reason"] = "Rscript unavailable; independent comparison NOT EXECUTED"
         if any(row["Python"]["status"] == "FAIL" for row in [*results.values(),*extra.values()]):
             report["status"] = "FAIL"
+    report["raw_inputs"]={str(path.relative_to(output)):path.read_text() for path in (output/"inputs").glob("*.csv")}
     report["raw_reference"]={str(path.relative_to(output)):path.read_bytes().decode("utf-8") for path in output.rglob("*")
        if path.is_file() and (path.parent.name=="R" or path.name in ("R_summary.csv","R_sessionInfo.txt","R_stdout.log","R_stderr.log"))}
     report["raw_python"]={str(path.relative_to(output)):path.read_bytes().decode("utf-8") for path in (output/"Python").glob("*.csv")}
@@ -315,7 +330,7 @@ def verify_archive(path):
     assert set(archived["sha256"])==set(sources),"Reference source family changed"
     for name,source in sources.items():
         assert _hash(source)==archived["sha256"][name],"Frozen reference/source changed: "+name
-    for container in ("raw_reference","raw_python"):
+    for container in ("raw_reference","raw_python","raw_inputs"):
         for name,text in archived[container].items():
             assert hashlib.sha256(text.encode("utf-8")).hexdigest()==archived["files_sha256"][name],"Archived bytes changed: "+name
     specification=json.loads(FIXTURES.read_text())
@@ -323,7 +338,7 @@ def verify_archive(path):
     with tempfile.TemporaryDirectory(prefix="missing-reference-audit-") as directory:
         output=Path(directory)
         for sub in ("inputs","Python","R"):(output/sub).mkdir()
-        for name,text in archived["raw_reference"].items():
+        for name,text in {**archived["raw_reference"],**archived["raw_inputs"]}.items():
             relative=Path(name)
             assert not relative.is_absolute() and ".." not in relative.parts
             target=output/relative;target.parent.mkdir(parents=True,exist_ok=True)
@@ -333,7 +348,9 @@ def verify_archive(path):
             assert old["status"].startswith("PASS"),"Historical failure cannot become a PASS"
             py_record,frame=python_case(case)
             original=_fixture_frame(case)
-            input_bytes=original.to_csv(index=False,na_rep=specification["na_token"]).encode("utf-8")
+            input_bytes=(output/"inputs"/(name+".csv")).read_bytes()
+            captured_input=_csv_frame(output/"inputs"/(name+".csv"),case,specification["na_token"])
+            exact_frame(captured_input,original.reset_index(drop=True),case["kinds"])
             assert hashlib.md5(input_bytes).hexdigest()==old["R"]["input_md5"],"Original R input changed"
             if case.get("expected_error"):
                 assert py_record["status"]=="EXPECTED REFUSAL" and old["R"]["status"]=="ERROR"
@@ -341,7 +358,7 @@ def verify_archive(path):
                 assert py_record["status"]=="EXECUTED",py_record
                 expected=_csv_frame(output/"R"/(name+".csv"),case,specification["na_token"])
                 exact_frame(frame.reset_index(drop=True),expected,case["kinds"])
-        extra=_prepare_extra(output,specification)
+        extra=_prepare_extra(output,specification,write_inputs=False)
         extra=_compare_extra(output,specification,extra)
         assert all(value["status"].startswith("PASS") for value in extra.values()),extra
     return dict(status="PASS",R_execution="ARCHIVED ACTUAL EXECUTION",new_R_executions=0,
