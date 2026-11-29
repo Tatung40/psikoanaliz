@@ -1159,6 +1159,16 @@ elif selected_page == "12. Kullanım Kılavuzu":
     4. **Sonuçları İnceleyin:** 'Madde Analizi' ve 'Güvenirlik' sekmelerinde tabloları ve pedagojik tanı bayraklarını değerlendirin.
     5. **Raporu İndirin:** 'Raporlama' sekmesinden APA 7 uyumlu Word belgenizi veya renkli Excel tablonuzu tek tıkla alın.
 
+    ### Kayıp veri analizi ve atama
+    Analiz ekranındaki **Kayıp Veri İşlemleri'ne git** bağlantısı aynı veriyle kayıp veri sayfasını açar.
+    Önce kimlik ve grup sütunlarını dışarıda bırakarak değişkenlerinizi seçin.
+    **Little MCAR** ve **EM ataması** yalnız sürekli değişken ve normal model beyanıyla çalışır;
+    Little sonucunun anlamsız olması MCAR'ın kanıtlandığı anlamına gelmez.
+    **Regresyon ataması** için sürekli hedefleri ve gözlenen yordayıcıları açıkça seçin.
+    Nominal/sıralı kategorilere sayı veya başarı sırası uydurulmaz; kategori koruyan en sık değer işlemi kullanılabilir.
+    Tamamen boş satırlar EM ile doldurulmaz. Sonuçları inceleyin; CSV/Excel/ZIP ve akademik raporda yöntem bilgileri korunur.
+    Tek atama belirsizliği aktarmaz; çoklu atama ve Rubin birleştirmesi bu kapsamda bulunmaz.
+
     ### Sonuç etiketleri
     Ekranlar sadeleştirilmiştir. Bağımsız sayısal doğrulaması tamamlanmamış sonuçlar kısa bir etiketle işaretlenir:
     **Deneysel**, **Sınırlı kanıt** veya **Doğrulanmamış (keşifsel)** — bu sonuçları betimsel yorumlayın. Etiket yoksa
