@@ -56,3 +56,25 @@ def test_fixed_extra_fixture_scope_has_no_random_sampling():
     regression=C._fixture_frame(SPEC["regression"])
     assert not regression[SPEC["regression"]["predictors"]].isna().any().any()
     assert len(SPEC["regression"]["targets"])==2
+
+
+def test_frozen_actual_evidence_audits_without_any_R_subprocess(monkeypatch):
+    import subprocess
+    from pathlib import Path
+    from validation.missing_data_completion import compare as C
+    def forbidden(*args,**kwargs):raise AssertionError("Archive must never execute R or fit a new reference")
+    monkeypatch.setattr(subprocess,"run",forbidden)
+    result=C.verify_archive(Path(__file__).resolve().parents[1]/"validation/missing_data_completion/EVIDENCE.json")
+    assert result["status"]=="PASS" and result["new_R_executions"]==0
+
+
+def test_modified_archived_reference_bytes_are_rejected(tmp_path):
+    import json
+    from pathlib import Path
+    from validation.missing_data_completion import compare as C
+    proof=json.loads((Path(__file__).resolve().parents[1]/"validation/missing_data_completion/EVIDENCE.json").read_text())
+    key=next(iter(proof["raw_reference"]))
+    proof["raw_reference"][key]+="corruption"
+    path=tmp_path/"changed.json";path.write_text(json.dumps(proof))
+    with pytest.raises(AssertionError,match="Archived bytes changed"):
+        C.verify_archive(path)
