@@ -1,0 +1,371 @@
+{
+ "versions": {
+  "R": "R version 4.6.1 (2026-06-24)",
+  "equateIRT": "2.5.2",
+  "equateMultiple": "1.2.0",
+  "kequate": "1.6.4",
+  "plink": "1.5.1"
+ },
+ "tolerances": {
+  "multi": 1e-06,
+  "h": 1e-06,
+  "eq": 1e-05,
+  "const": 1e-05,
+  "table": 0.0001
+ },
+ "simultaneous": {
+  "multi_3PL_mean-mean_base1": {
+   "status": "PASS",
+   "max_abs": 6.459973556083298e-08,
+   "tol": 1e-06,
+   "r_convergence": null,
+   "objective": null
+  },
+  "multi_3PL_mean-mean_base2": {
+   "status": "PASS",
+   "max_abs": 7.028509152462448e-08,
+   "tol": 1e-06,
+   "r_convergence": null,
+   "objective": null
+  },
+  "multi_3PL_mean-mean_base_invariance": {
+   "max_abs": 5.2735593669694936e-15
+  },
+  "multi_3PL_mean-gmean_base1": {
+   "status": "PASS",
+   "max_abs": 1.5543122344752192e-15,
+   "tol": 1e-06,
+   "r_convergence": null,
+   "objective": null
+  },
+  "multi_3PL_mean-gmean_base2": {
+   "status": "PASS",
+   "max_abs": 4.6629367034256575e-15,
+   "tol": 1e-06,
+   "r_convergence": null,
+   "objective": null
+  },
+  "multi_3PL_mean-gmean_base_invariance": {
+   "max_abs": 1.3322676295501878e-15
+  },
+  "multi_3PL_irf_base1": {
+   "status": "PASS",
+   "max_abs": 8.621929836749587e-10,
+   "tol": 1e-06,
+   "r_convergence": 0,
+   "objective": 0.0002292356231988299,
+   "objective_at_R": 0.00022923562319883067
+  },
+  "multi_3PL_irf_base2": {
+   "status": "PASS",
+   "max_abs": 3.705820095234458e-10,
+   "tol": 1e-06,
+   "r_convergence": 0,
+   "objective": 0.0002292356231988311,
+   "objective_at_R": 0.000229235623198831
+  },
+  "multi_3PL_irf_base_invariance": {
+   "max_abs": 8.672111917462644e-10
+  },
+  "multi_3PL_trf_base1": {
+   "status": "PASS",
+   "max_abs": 9.405676237861371e-11,
+   "tol": 1e-06,
+   "r_convergence": 0,
+   "objective": 3.4226613066501496e-05,
+   "objective_at_R": 3.422661306650325e-05
+  },
+  "multi_3PL_trf_base2": {
+   "status": "PASS",
+   "max_abs": 7.159162151992859e-10,
+   "tol": 1e-06,
+   "r_convergence": 0,
+   "objective": 3.422661306650225e-05,
+   "objective_at_R": 3.422661306650356e-05
+  },
+  "multi_3PL_trf_base_invariance": {
+   "max_abs": 7.681471014819863e-10
+  },
+  "multi_3PL_lik_without_covariance": {
+   "status": "R ERROR (requires item covariance)",
+   "r": {
+    "error": "attempt to set 'colnames' on an object with less than two dimensions"
+   }
+  },
+  "multi_2PL_mean-mean_base1": {
+   "status": "PASS",
+   "max_abs": 6.459973556083298e-08,
+   "tol": 1e-06,
+   "r_convergence": null,
+   "objective": null
+  },
+  "multi_2PL_mean-mean_base2": {
+   "status": "PASS",
+   "max_abs": 7.028509152462448e-08,
+   "tol": 1e-06,
+   "r_convergence": null,
+   "objective": null
+  },
+  "multi_2PL_mean-mean_base_invariance": {
+   "max_abs": 5.2735593669694936e-15
+  },
+  "multi_2PL_mean-gmean_base1": {
+   "status": "PASS",
+   "max_abs": 1.5543122344752192e-15,
+   "tol": 1e-06,
+   "r_convergence": null,
+   "objective": null
+  },
+  "multi_2PL_mean-gmean_base2": {
+   "status": "PASS",
+   "max_abs": 4.6629367034256575e-15,
+   "tol": 1e-06,
+   "r_convergence": null,
+   "objective": null
+  },
+  "multi_2PL_mean-gmean_base_invariance": {
+   "max_abs": 1.3322676295501878e-15
+  },
+  "multi_2PL_irf_base1": {
+   "status": "PASS",
+   "max_abs": 1.005269201215242e-10,
+   "tol": 1e-06,
+   "r_convergence": 0,
+   "objective": 0.0003270926444654505,
+   "objective_at_R": 0.00032709264446545124
+  },
+  "multi_2PL_irf_base2": {
+   "status": "PASS",
+   "max_abs": 5.155647020416154e-10,
+   "tol": 1e-06,
+   "r_convergence": 0,
+   "objective": 0.00032709264446545135,
+   "objective_at_R": 0.00032709264446545156
+  },
+  "multi_2PL_irf_base_invariance": {
+   "max_abs": 5.847118345059243e-10
+  },
+  "multi_2PL_trf_base1": {
+   "status": "PASS",
+   "max_abs": 1.2661260928581441e-10,
+   "tol": 1e-06,
+   "r_convergence": 0,
+   "objective": 4.8787929938630135e-05,
+   "objective_at_R": 4.87879299386322e-05
+  },
+  "multi_2PL_trf_base2": {
+   "status": "PASS",
+   "max_abs": 2.897453943440098e-10,
+   "tol": 1e-06,
+   "r_convergence": 0,
+   "objective": 4.878792993862728e-05,
+   "objective_at_R": 4.87879299386331e-05
+  },
+  "multi_2PL_trf_base_invariance": {
+   "max_abs": 3.2703534325051464e-10
+  },
+  "multi_2PL_lik_without_covariance": {
+   "status": "R ERROR (requires item covariance)",
+   "r": {
+    "error": "attempt to set 'colnames' on an object with less than two dimensions"
+   }
+  },
+  "multi_1PL_mean-mean_base1": {
+   "status": "PASS",
+   "max_abs": 1.1657341758564144e-15,
+   "tol": 1e-06,
+   "r_convergence": null,
+   "objective": null
+  },
+  "multi_1PL_mean-mean_base2": {
+   "status": "PASS",
+   "max_abs": 1.4988010832439613e-15,
+   "tol": 1e-06,
+   "r_convergence": null,
+   "objective": null
+  },
+  "multi_1PL_mean-mean_base_invariance": {
+   "max_abs": 1.5543122344752192e-15
+  },
+  "multi_1PL_mean-gmean_base1": {
+   "status": "PASS",
+   "max_abs": 1.1657341758564144e-15,
+   "tol": 1e-06,
+   "r_convergence": null,
+   "objective": null
+  },
+  "multi_1PL_mean-gmean_base2": {
+   "status": "PASS",
+   "max_abs": 1.4988010832439613e-15,
+   "tol": 1e-06,
+   "r_convergence": null,
+   "objective": null
+  },
+  "multi_1PL_mean-gmean_base_invariance": {
+   "max_abs": 1.5543122344752192e-15
+  },
+  "multi_1PL_irf_base1": {
+   "status": "LIMITED: R nlminb did not converge; Python objective lower",
+   "max_abs": 0.0038418867061908446,
+   "tol": 1e-06,
+   "r_convergence": 1,
+   "objective": 0.000990841089888997,
+   "objective_at_R": 0.000992182354485058
+  },
+  "multi_1PL_irf_base2": {
+   "status": "LIMITED: R nlminb did not converge; Python objective lower",
+   "max_abs": 0.0032244716895345193,
+   "tol": 1e-06,
+   "r_convergence": 1,
+   "objective": 0.0009908410898889974,
+   "objective_at_R": 0.0009923875117045628
+  },
+  "multi_1PL_irf_base_invariance": {
+   "max_abs": 2.8276402330718042e-09
+  },
+  "multi_1PL_trf_base1": {
+   "status": "LIMITED: R nlminb did not converge; Python objective lower",
+   "max_abs": 0.004108903866664626,
+   "tol": 1e-06,
+   "r_convergence": 1,
+   "objective": 0.0008544856100126976,
+   "objective_at_R": 0.0008657668034755951
+  },
+  "multi_1PL_trf_base2": {
+   "status": "LIMITED: R nlminb did not converge; Python objective lower",
+   "max_abs": 0.0017205963167560845,
+   "tol": 1e-06,
+   "r_convergence": 1,
+   "objective": 0.0008544856100127149,
+   "objective_at_R": 0.0008580759973363548
+  },
+  "multi_1PL_trf_base_invariance": {
+   "max_abs": 8.247454108545327e-10
+  },
+  "multi_1PL_lik_without_covariance": {
+   "status": "R ERROR (requires item covariance)",
+   "r": {
+    "error": "attempt to set 'colnames' on an object with less than two dimensions"
+   }
+  }
+ },
+ "kernel": {
+  "ke_EG_gaussian": {
+   "status": "PASS",
+   "eqYx_max_abs": 2.2756633555331973e-07,
+   "h_max_abs": 1.9773738202388813e-11
+  },
+  "ke_SG_gaussian": {
+   "status": "PASS",
+   "eqYx_max_abs": 2.239895627864641e-07,
+   "h_max_abs": 1.0986711540539318e-11
+  },
+  "ke_CB_gaussian": {
+   "status": "PASS",
+   "eqYx_max_abs": 2.485070531577094e-07,
+   "h_max_abs": 3.2175540010115355e-11
+  },
+  "ke_NEAT_PSE_gaussian": {
+   "status": "PASS",
+   "eqYx_max_abs": 1.7752601344511731e-07,
+   "h_max_abs": 3.1904090480594505e-11
+  },
+  "ke_NEAT_CE_gaussian": {
+   "status": "PASS",
+   "eqYx_max_abs": 4.395472101847986e-07,
+   "h_max_abs": 5.893441290538703e-11
+  },
+  "ke_EG_logistic": {
+   "status": "PASS",
+   "eqYx_max_abs": 2.2117590603443205e-07,
+   "h_max_abs": 6.381245531983382e-11
+  },
+  "ke_SG_logistic": {
+   "status": "PASS",
+   "eqYx_max_abs": 2.0550886414838487e-07,
+   "h_max_abs": 1.7304047084110152e-11
+  },
+  "ke_CB_logistic": {
+   "status": "PASS",
+   "eqYx_max_abs": 2.2162001012127064e-07,
+   "h_max_abs": 1.0360749758131504e-08
+  },
+  "ke_NEAT_PSE_logistic": {
+   "status": "PASS",
+   "eqYx_max_abs": 2.4500054607301536e-07,
+   "h_max_abs": 1.0260210292489802e-08
+  },
+  "ke_NEAT_CE_logistic": {
+   "status": "PASS",
+   "eqYx_max_abs": 4.4486967176737835e-07,
+   "h_max_abs": 1.052246961785741e-08
+  },
+  "ke_EG_uniform": {
+   "status": "PASS",
+   "eqYx_max_abs": 1.817893817701588e-07,
+   "h_max_abs": 6.661338147750939e-16
+  },
+  "ke_SG_uniform": {
+   "status": "PASS",
+   "eqYx_max_abs": 1.5859710877919042e-07,
+   "h_max_abs": 3.3306690738754696e-15
+  },
+  "ke_CB_uniform": {
+   "status": "PASS",
+   "eqYx_max_abs": 1.2373487123795712e-07,
+   "h_max_abs": 4.218847493575595e-15
+  },
+  "ke_NEAT_PSE_uniform": {
+   "status": "PASS",
+   "eqYx_max_abs": 1.1141152445048874e-07,
+   "h_max_abs": 3.552713678800501e-15
+  },
+  "ke_NEAT_CE_uniform": {
+   "status": "PASS",
+   "eqYx_max_abs": 2.3218541711500507e-07,
+   "h_max_abs": 4.6629367034256575e-15
+  }
+ },
+ "polytomous_chain": {
+  "plink_chain_GRM:Y/X*": {
+   "status": "PASS",
+   "max_abs": 7.480547504767898e-07
+  },
+  "plink_chain_GRM:Z/Y": {
+   "status": "PASS",
+   "max_abs": 5.583294432065511e-07
+  },
+  "plink_chain_GRM:TSE": {
+   "status": "PASS",
+   "table_max_abs": 4.804036338512674e-06,
+   "theta_max_abs": 4.924725411081798e-07,
+   "tcc_at_R_theta": 8.916116213342207e-06,
+   "rows": 30
+  },
+  "plink_chain_GRM:OSE": {
+   "status": "PASS",
+   "max_abs": 4.7493447246083065e-06,
+   "scope": "scores 1..max (score-0 boundary convention closed earlier)"
+  },
+  "plink_chain_GPCM:Y/X*": {
+   "status": "PASS",
+   "max_abs": 3.915462626902233e-07
+  },
+  "plink_chain_GPCM:Z/Y": {
+   "status": "PASS",
+   "max_abs": 1.87454258027131e-06
+  },
+  "plink_chain_GPCM:TSE": {
+   "status": "PASS",
+   "table_max_abs": 4.5554036240957885e-06,
+   "theta_max_abs": 4.966604651990281e-07,
+   "tcc_at_R_theta": 1.3144784569263379e-05,
+   "rows": 31
+  },
+  "plink_chain_GPCM:OSE": {
+   "status": "PASS",
+   "max_abs": 4.568085124390109e-06,
+   "scope": "scores 1..max (score-0 boundary convention closed earlier)"
+  }
+ }
+}

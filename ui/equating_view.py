@@ -15,16 +15,21 @@ import streamlit as st
 
 from core import equating_ctt as C
 from core import equating_irt as I
+from core import equating_kernel as KE
 from core.equating_scope import CTT_SCOPE, IRT_SCOPE, WITHHELD, scope_label
 
 ROOT = Path(__file__).resolve().parents[1]
 FIX = ROOT / "validation/equating/fixtures"
 KEY = "_equating_results"
 DESIGNS = {"Eşdeğer gruplar (EG)": "EG", "Tek grup (SG)": "SG", "Dengelenmiş tek grup (CB)": "CB", "Ortak test ile denk olmayan gruplar (NEAT)": "NEAT"}
-TYPES_TR = {"mean": "Ortalama", "linear": "Doğrusal", "equipercentile": "Eşit yüzdelikli", "circle-arc": "Dairesel yay"}
+TYPES_TR = {"mean": "Ortalama", "linear": "Doğrusal", "equipercentile": "Eşit yüzdelikli", "circle-arc": "Dairesel yay", "kernel": "Çekirdek (kernel)"}
 METHODS_TR = {"tucker": "Tucker", "levine": "Levine (gözlenen puan)", "levine true": "Levine (gerçek puan)",
               "braun/holland": "Braun–Holland", "frequency estimation": "Frekans kestirimi",
-              "chained": "Zincirleme", "nominal weights": "Nominal ağırlıklar"}
+              "chained": "Zincirleme", "nominal weights": "Nominal ağırlıklar",
+              "NEAT_PSE": "Çekirdek: art-tabakalama (PSE)", "NEAT_CE": "Çekirdek: zincirleme (CE)"}
+KERNELS_TR = {"gaussian": "Gauss", "logistic": "Lojistik", "uniform": "Tekdüze (uniform)"}
+SIM_TR = {"mean-mean": "Çoklu Ortalama/Ortalama (IPF)", "mean-gmean": "Çoklu Ortalama/Geometrik ortalama",
+          "irf": "Çoklu madde tepki fonksiyonu (IRF)", "trf": "Çoklu test tepki fonksiyonu (TRF)"}
 FAMILIES = {"İki kategorili 3PL": ("dich", "3PL"), "İki kategorili 2PL": ("dich", "2PL"),
             "İki kategorili 1PL/Rasch (A=1)": ("dich", "1PL"), "GRM": ("poly", "GRM"), "GPCM": ("poly", "GPCM"),
             "PCM (A=1)": ("poly", "PCM"), "Karma format (3PL + GPCM)": ("mixed", "MIXED"),
@@ -77,11 +82,13 @@ def _figure(kind, result):
         for name, tab in result["tables"].items():
             if "y_eşdeğeri" in tab:
                 ax.plot(tab["x_puanı"], tab["y_eşdeğeri"], marker="o", ms=3, label=name)
+                if "z_eşdeğeri" in tab:
+                    ax.plot(tab["x_puanı"], tab["z_eşdeğeri"], marker="s", ms=3, label=name + " (Z)")
         lo, hi = ax.get_xlim(); ax.plot([lo, hi], [lo, hi], "k--", lw=.8, label="Özdeşlik")
         ax.set_xlabel("X form puanı"); ax.set_ylabel("Y ölçeğinde eşdeğer puan")
     elif kind == "network":
         tab = result["tables"]["Bağlantılama ağı"]
-        ax.bar(range(len(tab)), tab["A"], color="#164877"); ax.set_xticks(range(len(tab))); ax.set_xticklabels(tab["Bağlantı"], rotation=45, ha="right", fontsize=7)
+        ax.bar(range(len(tab)), tab["A"], color="#164877"); ax.set_xticks(range(len(tab))); ax.set_xticklabels(tab["Bağlantı"] if "Bağlantı" in tab else tab["Dönüşüm"], rotation=45, ha="right", fontsize=7)
         ax.axhline(1, color="k", lw=.8, ls="--"); ax.set_ylabel("A (eğim sabiti)")
     else:
         tab = result["tables"]["Test karakteristik eğrileri"]
@@ -157,7 +164,42 @@ def _show(result):
 
 
 # ------------------------------------------------------------------ KTK eşitleme
-def ctt_compute(df, design, type_, method, w1, degree, kx, ky, kv, internal=True):
+def kernel_compute(df, design, method, kernel, kx, ky, kv):
+    if design == "EG":
+        if not {"form", "score"} <= set(df.columns):
+            raise ValueError("EG verisi 'form' (X/Y) ve 'score' sütunları gerektirir")
+        fx, fy = C.freq(df.score[df.form == "X"], kx), C.freq(df.score[df.form == "Y"], ky)
+        r = KE.kernel_equate("EG", kernel=kernel, r=fx / fx.sum(), s=fy / fy.sum(), N=fx.sum(), M=fy.sum())
+    elif design == "SG":
+        if not {"x", "y"} <= set(df.columns):
+            raise ValueError("SG verisi aynı kişilere ait 'x' ve 'y' sütunları gerektirir")
+        P = C.bifreq(df.x, df.y, kx, ky); r = KE.kernel_equate("SG", kernel=kernel, P=P / P.sum(), N=len(df))
+    elif design == "CB":
+        if not {"group", "x", "y"} <= set(df.columns):
+            raise ValueError("CB verisi 'group' (1: X sonra Y, 2: Y sonra X), 'x' ve 'y' sütunları gerektirir")
+        g1, g2 = df[df.group.astype(str) == "1"], df[df.group.astype(str) == "2"]
+        A, B = C.bifreq(g1.x, g1.y, kx, ky), C.bifreq(g2.x, g2.y, kx, ky)
+        r = KE.kernel_equate("CB", kernel=kernel, P12=A / A.sum(), P21=B / B.sum(), N=len(g1), M=len(g2))
+    else:
+        if not {"group", "total", "anchor"} <= set(df.columns):
+            raise ValueError("NEAT verisi 'group' (P/Q), 'total' ve 'anchor' sütunları gerektirir")
+        P, Q = df[df.group == "P"], df[df.group == "Q"]
+        A, B = C.bifreq(P.total, P.anchor, kx, kv), C.bifreq(Q.total, Q.anchor, ky, kv)
+        r = KE.kernel_equate(method, kernel=kernel, P=A / A.sum(), Q=B / B.sum(), N=len(P), M=len(Q))
+    des = method if design == "NEAT" else design
+    lbl = scope_label("kernel", des, kernel)
+    htab = pd.DataFrame([dict(Bant=k, h=v) for k, v in r["h"].items()])
+    return dict(meta={"Desen": des, "Tür": TYPES_TR["kernel"], "Çekirdek": KERNELS_TR[kernel], "Yöntem": METHODS_TR.get(method, "—"),
+                      "Bant genişliği seçimi": "PEN1 (KPEN=0), Brent; kequate 1.6.4 kuralları", "Bilimsel durum": lbl},
+                tables={"Puan dönüşüm tablosu": pd.DataFrame({"x_puanı": np.arange(len(r["eqYx"])), "y_eşdeğeri": r["eqYx"]}),
+                        "Bant genişlikleri": htab},
+                warnings=["Çekirdek eşitleme: puan olasılıkları ön düzgünleştirme olmadan (gözlenen oranlar) kullanılır; "
+                          "eşitlemenin standart hatası (SEE) ve güven aralıkları WITHHELD."])
+
+
+def ctt_compute(df, design, type_, method, w1, degree, kx, ky, kv, internal=True, kernel=None):
+    if type_ == "kernel":
+        return kernel_compute(df, design, method, kernel or "gaussian", kx, ky, kv)
     warnings = []
     if design == "EG":
         if not {"form", "score"} <= set(df.columns):
@@ -198,10 +240,14 @@ def render_ctt():
     design = DESIGNS[st.selectbox("Veri toplama deseni", list(DESIGNS), key="eq_ctt_design")]
     example = {"EG": "ctt_eg.csv", "SG": "ctt_sg.csv", "CB": "ctt_cb.csv", "NEAT": "ctt_neat.csv"}[design]
     df, src = _source("Puan verisi (CSV)", example, "EG: form,score · SG: x,y · CB: group(1/2),x,y · NEAT: group,total,anchor", f"eq_ctt_up_{design}")
-    types = ["mean", "linear"] if design == "CB" else list(C.TYPES)
+    types = (["mean", "linear"] if design == "CB" else list(C.TYPES)) + ["kernel"]
     type_ = st.selectbox("Eşitleme türü", types, index=min(2, len(types) - 1), format_func=TYPES_TR.get, key=f"eq_ctt_type_{design}")
-    method, w1, degree, internal = None, None, None, True
-    if design == "NEAT":
+    method, w1, degree, internal, kernel = None, None, None, True, None
+    if type_ == "kernel":
+        kernel = st.selectbox("Çekirdek", list(KERNELS_TR), format_func=KERNELS_TR.get, key="eq_ctt_kernel")
+        if design == "NEAT":
+            method = st.selectbox("NEAT çekirdek yöntemi", ["NEAT_PSE", "NEAT_CE"], format_func=METHODS_TR.get, key="eq_ctt_kmethod")
+    elif design == "NEAT":
         opts = list(C.NEAT_SUPPORT[type_]) + (["levine true"] if type_ == "linear" else [])
         method = st.selectbox("NEAT yöntemi", opts, format_func=METHODS_TR.get, key=f"eq_ctt_method_{type_}")
         w1 = st.slider("Sentetik popülasyon ağırlığı (P grubu)", 0., 1., .5, .05, key="eq_ctt_w1")
@@ -224,7 +270,7 @@ def render_ctt():
         st.session_state["eq_ctt_requested"] = True
     if not st.session_state.get("eq_ctt_requested"):
         return
-    args = (design, type_, method, w1, degree, kx, ky, kv, internal)
+    args = (design, type_, method, w1, degree, kx, ky, kv, internal, kernel)
     try:
         entry = _cached(page, _hash(df, args), lambda: ctt_compute(df, *args))
     except (ValueError, RuntimeError) as e:
@@ -303,6 +349,39 @@ def irt_compute(forms, family, equate, method, w1, symmetric):
     return dict(meta=meta, tables=tables, warnings=warnings)
 
 
+def poly_chain_compute(df, family):
+    model = FAMILIES[family][1]
+    if not {"form", "item", "ncat", "a"} <= set(df.columns):
+        raise ValueError("Parametre tablosu 'form', 'item', 'ncat', 'a', 'b1..' sütunları gerektirir")
+    if "model" in df:
+        df = df[df.model == model]
+    names = sorted(df.form.astype(str).unique())
+    if names != ["X", "Y", "Z"]:
+        raise ValueError("Zincir puan eşitleme üç form gerektirir: X (temel), Y, Z; zincir X–Y–Z ortak maddelerle bağlanmalı")
+    m = model.lower()
+    forms = {f: [I.Item(m, [float(r.a)] + [float(r[f"b{j+1}"]) for j in range(int(r.ncat) - 1)], str(r["item"])) for _, r in df[df.form == f].iterrows()]
+             for f in names}
+    yx = I.link(forms["Y"], forms["X"], THETA, WEIGHTS)["stocking-lord"]
+    zy = I.link(forms["Z"], forms["Y"], THETA, WEIGHTS)["stocking-lord"]
+    zx = I.compose(zy, yx)
+    on_x = dict(X=forms["X"], Y=[i.to_base(yx["A"], yx["B"]) for i in forms["Y"]], Z=[i.to_base(zx["A"], zx["B"]) for i in forms["Z"]])
+    tse = {f: I.true_score(on_x["X"], on_x[f]) for f in "YZ"}
+    ose = {f: I.observed_score(on_x["X"], on_x[f], (THETA, WEIGHTS), (THETA, WEIGHTS), w1=.5) for f in "YZ"}
+    const = pd.DataFrame([dict(Bağlantı="Y→X (doğrudan)", A=yx["A"], B=yx["B"]), dict(Bağlantı="Z→Y (doğrudan)", A=zy["A"], B=zy["B"]),
+                          dict(Bağlantı="Z→Y→X (zincir bileşimi)", A=zx["A"], B=zx["B"])])
+    cats = pd.DataFrame([dict(Form=f, Madde=len(forms[f]), En_yüksek_puan=sum(i.ncat - 1 for i in forms[f])) for f in names])
+    lbl = scope_label("chain", family)
+    return dict(meta={"Model ailesi": family, "Bağlantılama": "Stocking–Lord (Q1), ardışık çok gruplu (plink)", "Temel form": "X",
+                      "Zincir": "Z→Y→X", "D": 1.7, "Bilimsel durum": lbl},
+                tables={"Zincir bağlantılama sabitleri": const, "Form yapısı": cats,
+                        "Gerçek puan eşitleme": pd.DataFrame({"x_puanı": tse["Y"]["score"], "theta": tse["Y"]["theta"],
+                                                              "y_eşdeğeri": tse["Y"]["y_equivalent"], "z_eşdeğeri": tse["Z"]["y_equivalent"]}),
+                        "Gözlenen puan eşitleme": pd.DataFrame({"x_puanı": ose["Y"]["score"], "y_eşdeğeri": ose["Y"]["y_equivalent"],
+                                                                "z_eşdeğeri": ose["Z"]["y_equivalent"], "f(x)": ose["Y"]["fx"]})},
+                warnings=["Zincir: Z, Y üzerinden X ölçeğine bileşik dönüşümle taşınır (A_ZX = A_YX·A_ZY, B_ZX = A_YX·B_ZY + B_YX); hata zincir boyunca birikir.",
+                          "Gözlenen puan eşitlemede en düşük puan Kolen–Brennan sürekleştirmesini izler (plink 0'a sabitler). Çok kategorili bisektör, SE ve GA WITHHELD."])
+
+
 def render_irt(equate):
     page = "Test Eşitleme: MTK Puan Eşitleme" if equate else "Test Eşitleme: MTK Bağlantılama"
     st.subheader("🔄 MTK Puan Eşitleme" if equate else "🔄 MTK Ölçek Bağlantılama")
@@ -311,6 +390,19 @@ def render_irt(equate):
     kind = FAMILIES[family][0]
     if kind == "nrm" and equate:
         st.error("NRM için puan eşitleme reddedilir: kategoriler sıralı değildir ve R'de belgelenmiş anlamlı bir puanlama yoktur."); return
+    if equate and family in ("GRM", "GPCM") and st.checkbox("Üç form zincir puan eşitleme (X temel; Y→X, Z→Y→X; plink)", key="eq_irt_chain"):
+        page = "Test Eşitleme: MTK Puan Eşitleme (zincir)"
+        df, _ = _source("Üç form parametre tablosu (CSV)", "irt_grm3.csv" if family == "GRM" else "irt_gpcm3.csv",
+                        "form (X/Y/Z), item, model, ncat, a, b1..b(k-1)", f"eq_chain_up_{family}")
+        if st.button("Zincir eşitlemeyi çalıştır", key="eq_chain_run", type="primary"):
+            st.session_state["eq_chain_requested"] = True
+        if not st.session_state.get("eq_chain_requested"):
+            return
+        try:
+            entry = _cached(page, _hash(df, (family,)), lambda: poly_chain_compute(df, family))
+        except (ValueError, RuntimeError, KeyError) as e:
+            st.error(f"Analiz reddedildi: {e}"); return
+        _show(entry["result"]); _exports(page, "MTK Çok Kategorili Zincir Puan Eşitleme Raporu", entry, "equating"); return
     if not equate and kind == "dich" and st.checkbox("Çoklu form / grup ağı (3+ form: doğrudan, zincir, bisektör)", key="eq_irt_network"):
         return render_network(family)
     if kind == "mixed":
@@ -344,13 +436,9 @@ def render_irt(equate):
 
 def network_compute(df, family, method, start, end, via):
     model = FAMILIES[family][1]; rasch = model == "1PL"
-    names = sorted(df.form.astype(str).unique())
+    names, forms = _multi_forms(df, model)
     if len(names) < 3:
         raise ValueError("Çoklu form ağı en az üç form gerektirir")
-    forms = {}
-    for f in names:
-        z = df[df.form.astype(str) == f]
-        forms[f] = [I.Item("drm", [1. if rasch else float(r.a), float(r.b), float(r.c) if model == "3PL" else 0.], str(r["item"])) for _, r in z.iterrows()]
     direct = I.network(forms, method, THETA, WEIGHTS, rasch=rasch)
     path = [start] + ([via] if via else []) + [end]
     if len(set(path)) != len(path):
@@ -369,11 +457,55 @@ def network_compute(df, family, method, start, end, via):
                 warnings=["Zincir bağlantılama hatayı biriktirir ve tek yönlü ölçütlerle yön bağımlıdır (ileri∘ters ≠ özdeşlik); bisektör yol ortalamasıdır. Ağırlıklı bisektör ve SE WITHHELD."])
 
 
+def _multi_forms(df, model):
+    names = sorted(df.form.astype(str).unique())
+    rasch = model == "1PL"
+    return names, {f: [I.Item("drm", [1. if rasch else float(r.a), float(r.b), float(r.c) if model == "3PL" else 0.], str(r["item"]))
+                       for _, r in df[df.form.astype(str) == f].iterrows()] for f in names}
+
+
+def simultaneous_compute(df, family, method, base):
+    model = FAMILIES[family][1]
+    if not {"form", "item", "b"} <= set(df.columns):
+        raise ValueError("Parametre tablosu 'form', 'item', 'a', 'b', 'c' sütunları gerektirir")
+    names, forms = _multi_forms(df, model)
+    if base not in names:
+        raise ValueError("Referans form tabloda yok")
+    r = I.simultaneous([forms[f] for f in names], names.index(base), method)
+    lbl = scope_label("simultaneous", family, method)
+    tab = pd.DataFrame([dict(Form=f, Dönüşüm=f"{f}→{base}", A=r["A"][i], B=r["B"][i], Referans="evet" if f == base else "")
+                        for i, f in enumerate(names)])
+    common = pd.DataFrame([dict(Madde=k, Formlar=", ".join(f for f in names if k in {i.id for i in forms[f]}))
+                           for k in sorted({i.id for f in names for i in forms[f]})])
+    common = common[common.Formlar.str.count(",") >= 1]
+    meta = {"Model ailesi": family, "Yöntem": SIM_TR[method], "Referans (temel) form": base, "Bağlama türü": "eşzamanlı (tüm formlar birlikte)",
+            "Ortak madde sayısı (≥2 form)": int(r["n_common"]), "Amaç fonksiyonu": r["objective"] if r["objective"] is not None else "— (moment yöntemi)",
+            "Bilimsel durum": lbl}
+    warnings = ["Eşzamanlı bağlama tüm formları tek bir en küçük kareler/amaç fonksiyonu ile ortak ölçeğe taşır; ikili ağ (doğrudan/zincir/bisektör) "
+                "sonuçlarından farklıdır. θ_temel = A·θ_form + B. Olabilirlik tabanlı yöntem (lik) madde parametre kovaryansı gerektirir: WITHHELD. SE WITHHELD."]
+    if lbl.startswith("LIMITED"):
+        warnings.append("1PL için IRF/TRF: R equateMultiple nlminb bu fixture'da yakınsamadı; Python daha düşük amaç değerine ulaştı. Sertifikasız (LIMITED EVIDENCE).")
+    return dict(meta=meta, tables={"Bağlantılama ağı": tab, "Ortak maddeler": common.reset_index(drop=True)}, warnings=warnings)
+
+
 def render_network(family):
     page = "Test Eşitleme: MTK Bağlantılama (ağ)"
     df, _ = _source("Çoklu form parametre tablosu (CSV)", "irt_multi.csv", "form, item, a, b, c (ortak maddeler aynı kimlikle)", "eq_net_up")
     names = sorted(df.form.astype(str).unique()) if "form" in df else []
     rasch = FAMILIES[family][1] == "1PL"
+    if st.radio("Bağlama türü", ["İkili ağ (doğrudan/zincir/bisektör)", "Eşzamanlı çoklu form (equateMultiple)"], key="eq_net_kind", horizontal=True).startswith("Eşzamanlı"):
+        page = "Test Eşitleme: MTK Bağlantılama (eşzamanlı)"
+        method = st.selectbox("Eşzamanlı yöntem", list(SIM_TR), format_func=SIM_TR.get, key="eq_sim_method")
+        base = st.selectbox("Referans (temel) form", names, key="eq_sim_base")
+        if st.button("Eşzamanlı bağlamayı çalıştır", key="eq_sim_run", type="primary"):
+            st.session_state["eq_sim_requested"] = True
+        if not st.session_state.get("eq_sim_requested"):
+            return
+        try:
+            entry = _cached(page, _hash(df, (family, method, base)), lambda: simultaneous_compute(df, family, method, base))
+        except (ValueError, RuntimeError, KeyError) as e:
+            st.error(f"Analiz reddedildi: {e}"); return
+        _show(entry["result"]); _exports(page, "MTK Eşzamanlı Çoklu Form Bağlantılama Raporu", entry, "network"); return
     opts = ["mean (A=1)", "haebara (A=1)", "stocking-lord (A=1)"] if rasch else ["stocking-lord", "haebara", "mean/sigma", "mean/mean", "mean/gmean"]
     method = st.selectbox("Bağlantılama yöntemi", opts, format_func=LINK_TR.get, key="eq_net_method")
     c1, c2, c3 = st.columns(3)
