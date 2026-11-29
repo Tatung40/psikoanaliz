@@ -120,7 +120,8 @@ def test_ui_refusals_and_scope():
     cb = pd.read_csv(EQ / "fixtures/ctt_cb.csv")
     with pytest.raises(ValueError): C.counterbalanced(np.ones((3, 3)), np.ones((3, 3)), "equipercentile")
     assert V.ctt_compute(cb, "CB", "linear", None, None, None, 20, 20, None)["meta"]["Bilimsel durum"].startswith("NUMERICALLY CERTIFIED")
-    for key in ("Ağırlıklı bisektör, standart hatalar, güven aralıkları, bootstrap", "CB eşit yüzdelikli", "Çekirdek (kernel) eşitleme"):
+    for key in ("Ağırlıklı bisektör, standart hatalar, güven aralıkları, bootstrap", "CB eşit yüzdelikli", "Çekirdek eşitleme NEC (ortak değişkenli) deseni",
+                "Eşzamanlı olabilirlik tabanlı bağlama (lik, indlik)", "Çok kategorili bisektör"):
         assert key in V.WITHHELD
     net = pd.read_csv(EQ / "fixtures/irt_multi.csv")
     r = V.network_compute(net, "İki kategorili 3PL", "stocking-lord", "A", "C", "B")
@@ -211,3 +212,71 @@ def test_actual_network_and_nrm_ui():
     at = _app("Test Eşitleme: MTK Puan Eşitleme")
     at.selectbox(key="eq_irt_family_True").set_value("NRM (yalnız Haebara bağlantılama)").run()
     assert any("reddedilir" in e.value for e in at.error)
+
+
+def test_final_cycle_matches_archived_r_reference():
+    import subprocess
+    run = EQ / "r_reference_final_run_46220574239.txt"
+    out = json.loads(subprocess.run([sys.executable, "-W", "ignore", str(EQ / "compare_final.py"), str(run)], capture_output=True, text=True, check=True).stdout)
+    same_evidence(json.loads((EQ / "evidence_final.json").read_text()), out)
+    st = {k: v["status"] for s in ("simultaneous", "kernel", "polytomous_chain") for k, v in out[s].items() if "status" in v}
+    limited = {k for k, v in st.items() if v.startswith("LIMITED")}
+    assert limited == {f"multi_1PL_{m}_base{b}" for m in ("irf", "trf") for b in (1, 2)}   # R nlminb non-convergence; not certified
+    assert all(v == "PASS" for k, v in st.items() if k not in limited and "lik" not in k), st
+    assert all(out["simultaneous"][k]["max_abs"] < 1e-8 for k in out["simultaneous"] if k.endswith("invariance"))
+    assert len([k for k in st if k.startswith("ke_")]) == 15
+
+
+def test_final_cycle_refusals_and_identity():
+    from core import equating_kernel as K
+    d = pd.read_csv(EQ / "fixtures/irt_multi.csv")
+    forms = [[I.Item("drm", [r.a, r.b, r.c], r.item) for r in d[d.form == f].itertuples()] for f in "ABC"]
+    with pytest.raises(ValueError, match="en az üç"): I.simultaneous(forms[:2], 0)
+    with pytest.raises(ValueError, match="yöntem"): I.simultaneous(forms, 0, "lik")
+    with pytest.raises(ValueError, match="Referans"): I.simultaneous(forms, 3)
+    iso = [[I.Item("drm", [1, 0, 0], f"{f}{k}") for k in range(4)] for f in "ABC"]
+    with pytest.raises(ValueError, match="bağlantılı"): I.simultaneous(iso, 0)
+    with pytest.raises(ValueError, match="iki kategorili"): I.simultaneous([[I.Item("grm", [1, -1, 1], "g")]] * 3, 0)
+    # identical forms: identity constants; known transformation recovered exactly by moment methods
+    same = [forms[0]] * 3
+    for m in I.SIMULTANEOUS:
+        r = I.simultaneous(same, 1, m); assert np.allclose(r["A"], 1, atol=1e-7) and np.allclose(r["B"], 0, atol=1e-7)
+    shifted = [forms[0], [i.to_base(1 / 1.2, -.3 / 1.2) for i in forms[0]], forms[0]]
+    r = I.simultaneous(shifted, 0, "mean-gmean"); assert abs(r["A"][1] - 1.2) < 1e-12 and abs(r["B"][1] - .3) < 1e-12
+    p = np.ones(11) / 11
+    for kern in K.KERNELS:
+        e = K.kernel_equate("EG", kernel=kern, r=p, s=p, N=100, M=100)["eqYx"]
+        assert np.allclose(e, np.arange(11), atol=1e-5)   # same distribution: identity
+    with pytest.raises(ValueError): K.kernel_equate("EG", r=p, s=p * 2, N=100, M=100)
+    with pytest.raises(ValueError): K.kernel_equate("NEC", r=p, s=p, N=100, M=100)
+    with pytest.raises(ValueError, match="iki grupta"):
+        P = np.zeros((3, 3)); P[:, :2] = 1 / 6; K.kernel_equate("NEAT_CE", P=P, Q=np.ones((3, 3)) / 9, N=50, M=50)
+
+
+def test_final_cycle_ui_flows():
+    from ui import equating_view as V
+    net = pd.read_csv(EQ / "fixtures/irt_multi.csv")
+    assert V.simultaneous_compute(net, "İki kategorili 3PL", "irf", "A")["meta"]["Bilimsel durum"].startswith("NUMERICALLY CERTIFIED")
+    assert V.simultaneous_compute(net, "İki kategorili 1PL/Rasch (A=1)", "trf", "B")["meta"]["Bilimsel durum"].startswith("LIMITED")
+    ne = pd.read_csv(EQ / "fixtures/ctt_neat.csv")
+    r = V.ctt_compute(ne, "NEAT", "kernel", "NEAT_CE", .5, None, 20, 20, 8, kernel="logistic")
+    assert r["meta"]["Bilimsel durum"].startswith("NUMERICALLY CERTIFIED") and len(r["tables"]["Bant genişlikleri"]) == 4
+    g = pd.read_csv(EQ / "fixtures/irt_gpcm3.csv")
+    c = V.poly_chain_compute(g, "GPCM")
+    assert c["tables"]["Form yapısı"].En_yüksek_puan.nunique() > 1 and "z_eşdeğeri" in c["tables"]["Gerçek puan eşitleme"]
+    with pytest.raises(ValueError, match="üç form"): V.poly_chain_compute(g[g.form != "Z"], "GPCM")
+    at = _app("Test Eşitleme: MTK Bağlantılama")
+    at.checkbox(key="eq_irt_network").check().run()
+    at.radio(key="eq_net_kind").set_value("Eşzamanlı çoklu form (equateMultiple)").run()
+    at.button(key="eq_sim_run").click().run()
+    assert not at.exception and not at.error and any("equateMultiple" in s.value for s in at.success)
+    assert len(at.get("download_button")) >= 6
+    at = _app("Test Eşitleme: KTK")
+    at.selectbox(key="eq_ctt_type_EG").set_value("kernel").run()
+    at.button(key="eq_ctt_run").click().run()
+    assert not at.exception and not at.error and any("kequate" in s.value for s in at.success)
+    at = _app("Test Eşitleme: MTK Puan Eşitleme")
+    at.selectbox(key="eq_irt_family_True").set_value("GRM").run()
+    at.checkbox(key="eq_irt_chain").check().run()
+    at.button(key="eq_chain_run").click().run()
+    assert not at.exception and not at.error and any("zincir" in s.value for s in at.success)

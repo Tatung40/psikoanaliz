@@ -294,3 +294,132 @@ def observed_score(form_x, form_y, quad_1, quad_2, *, w1=.5, D=1.7):
     f = w1 * score_distribution(form_x, *quad_1, D) + (1 - w1) * score_distribution(form_x, *quad_2, D)
     g = w1 * score_distribution(form_y, *quad_1, D) + (1 - w1) * score_distribution(form_y, *quad_2, D)
     return dict(score=np.arange(len(f)), fx=f, gy=g, y_equivalent=equipercentile(f, g))
+
+
+# ---- Simultaneous multiple-form linking (equateMultiple 1.2.0 multiec; Haberman 2009; Battauz 2017)
+SIMULTANEOUS = ("mean-mean", "mean-gmean", "irf", "trf")
+
+
+def gauss_normal(nq=30):
+    """Gauss-Hermite nodes and weights for N(0, 1) (statmod::gauss.quad.prob(nq, 'normal'))."""
+    x, w = np.polynomial.hermite_e.hermegauss(nq)
+    return x, w / w.sum()
+
+
+def _ols_form_effects(y, item_idx, form_idx, n_items, T, base):
+    """lm(y ~ factor(item) + t - 1) with t releveled to base: returns the T form effects (0 at base)."""
+    others = [t for t in range(T) if t != base]
+    X = np.zeros((len(y), n_items + T - 1))
+    X[np.arange(len(y)), item_idx] = 1
+    for k, t in enumerate(others):
+        X[form_idx == t, n_items + k] = 1
+    if np.linalg.matrix_rank(X) < X.shape[1]:
+        raise ValueError("Formlar ortak maddelerle tek bir bağlantılı ağ oluşturmuyor")
+    coef = np.linalg.lstsq(X, y, rcond=None)[0]
+    eff = np.zeros(T)
+    eff[others] = coef[n_items:]
+    return eff
+
+
+def _ipf(aT, base, eps=1e-7):
+    """equateMultiple ipfRcpp: multiple mean-mean A constants from the items x forms slope table (NaN = absent)."""
+    delta = ~np.isnan(aT)
+    a = np.where(delta, aT, 0.)
+    hpi, hpj, cd = a.sum(1), a.sum(0), delta.sum(0)
+    bj1 = hpj / cd
+    while True:
+        ai = hpi / (delta * bj1).sum(1)
+        bj2 = hpj / (delta.T * ai).sum(1)
+        value = np.max(np.abs(bj2 - bj1))
+        bj1 = bj2
+        if not value > eps:
+            break
+    return bj2 / bj2[base]
+
+
+def simultaneous(forms, base=0, method="mean-mean", *, nq=30, D=1.7, at=None):
+    """Simultaneous A/B constants placing every form on the base form's scale (theta_base = A theta_t + B).
+
+    forms: list of lists of dichotomous Items (identifier = common item). All forms are linked at once by
+    least squares over all common items (moment methods) or by joint minimization over all forms (irf/trf),
+    not by composing pairwise links."""
+    if method not in SIMULTANEOUS:
+        raise ValueError("Eşzamanlı bağlama yöntemi mean-mean, mean-gmean, irf veya trf olmalı")
+    T = len(forms)
+    if T < 3:
+        raise ValueError("Eşzamanlı çoklu form bağlama en az üç form gerektirir")
+    if not 0 <= base < T:
+        raise ValueError("Referans form geçersiz")
+    for f in forms:
+        if any(it.model != "drm" for it in f):
+            raise ValueError("Eşzamanlı bağlama (equateMultiple) yalnızca iki kategorili (1PL/2PL/3PL) maddeler içindir")
+        if len({it.id for it in f}) != len(f):
+            raise ValueError("Madde kimlikleri form içinde benzersiz olmalı")
+    ids = sorted({it.id for f in forms for it in f})
+    pos = {k: i for i, k in enumerate(ids)}
+    a, b, c = (np.full((len(ids), T), np.nan) for _ in range(3))
+    for t, f in enumerate(forms):
+        for it in f:
+            a[pos[it.id], t], b[pos[it.id], t], c[pos[it.id], t] = it.p
+    shared = (~np.isnan(b)).sum(1) >= 2
+    adj = np.zeros((T, T), bool)
+    for row in ~np.isnan(b[shared]):
+        adj |= np.outer(row, row)
+    seen, stack = {base}, [base]
+    while stack:
+        u = stack.pop()
+        for v in np.flatnonzero(adj[u]):
+            if v not in seen:
+                seen.add(v); stack.append(v)
+    if len(seen) < T:
+        raise ValueError("Formlar ortak maddelerle tek bir bağlantılı ağ oluşturmuyor")
+    rasch = bool(np.allclose(a[~np.isnan(a)], np.nanmean(a)) and np.all(np.nan_to_num(c) == 0))
+    if method in ("mean-mean", "mean-gmean"):
+        m = ~np.isnan(b)
+        ii, tt = np.nonzero(m)
+        if rasch:
+            A = np.ones(T)
+        elif method == "mean-gmean":
+            A = np.exp(_ols_form_effects(np.log(a[ii, tt]), ii, tt, len(ids), T, base))
+        else:
+            A = _ipf(a, base)
+        B = -_ols_form_effects(b[ii, tt] * A[tt], ii, tt, len(ids), T, base)
+        objective = None
+    else:
+        from scipy.optimize import least_squares
+        a_r, b_r, c_r = a[shared], b[shared], np.nan_to_num(c[shared])
+        th, wt = gauss_normal(nq)
+        sw = np.sqrt(.5 * wt)
+        others = [t for t in range(T) if t != base]
+
+        def unpack(par):
+            A, B = np.ones(T), np.zeros(T)
+            if not rasch:
+                A[others] = par[:T - 1]
+            B[others] = par[T - 1:]
+            return A, B
+
+        def P(aa, bb, cc):
+            return cc + (1 - cc) / (1 + np.exp(-D * aa * (th[:, None] - bb)))
+
+        def resid(par):
+            A, B = unpack(par)
+            bj = np.nanmean(b_r * A + B, 1)
+            aj = np.nanmean(a_r / A, 1)
+            out = []
+            for t in range(T):
+                pres = ~np.isnan(b_r[:, t])
+                Pt = P(a_r[pres, t], b_r[pres, t], c_r[pres, t])
+                Ps = P(aj[pres] * A[t], (bj[pres] - B[t]) / A[t], c_r[pres, t])
+                out.append((sw[:, None] * (Pt - Ps)).ravel() if method == "irf" else sw * (Pt.sum(1) - Ps.sum(1)))
+            return np.concatenate(out)
+
+        if at is not None:  # objective at externally supplied constants (diagnostic only)
+            A0, B0 = map(np.asarray, at)
+            x0 = np.r_[[A0[t] for t in others], [B0[t] for t in others]] if not rasch else np.r_[np.ones(T - 1), [B0[t] for t in others]]
+            return float(np.sum(resid(x0) ** 2))
+        res = least_squares(resid, np.r_[np.ones(T - 1), np.zeros(T - 1)], xtol=1e-15, ftol=1e-15, gtol=1e-15, max_nfev=20000)
+        A, B = unpack(res.x)
+        objective = float(np.sum(res.fun ** 2))
+    return dict(method=method, base=base, A=A, B=B, rasch=rasch, objective=objective,
+                n_common=int(shared.sum()), D=D)

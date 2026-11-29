@@ -71,3 +71,32 @@ The original runs and their failures stay unchanged above. Tolerances are unchan
 **Notes:**
 - For equateIRT's `bisectorec`, explicit diagonal covariance matrices were supplied only to satisfy the API. Unweighted coefficients do not depend on them; the weighted bisector and SEs are WITHHELD.
 - Chain linking with non-symmetric criteria is direction-dependent (forward∘reverse ≠ identity). The UI reports this.
+
+## Final cycle (separately registered R reference `reference_final.R`; run 46220574239)
+
+R 4.6.1; equateMultiple 1.2.0, kequate 1.6.4, plink 1.5.1, equateIRT 2.5.2. Archive: `r_reference_final_run_46220574239.txt`. Comparison script: `compare_final.py`, which writes `evidence_final.json`.
+
+Tolerances were predeclared before comparison:
+- multiec A/B: 1e-6;
+- kernel bandwidth: 1e-6;
+- kernel equated scores: 1e-5 (R `uniroot` tol 1e-6);
+- plink constants: 1e-5;
+- TSE/OSE tables: 1e-4.
+
+No corrective iteration was needed. This entry supersedes the earlier "NOT IMPLEMENTED" row for kernel and simultaneous linking.
+
+| Scope | Method | Result |
+|---|---|---|
+| Simultaneous multiple-form linking, 3PL/2PL (3 forms; reference form 1 and 2) | multiple mean-mean (exact `ipfRcpp` port), mean-geometric mean (Haberman OLS), IRF, TRF (≥2-form items, 30-point normal GH, joint minimization) | PASS, ≤ 7.0e-8 |
+| Simultaneous, 1PL (A=1) | mean-mean / mean-gmean (B by OLS) | PASS, ≤ 1.5e-15 |
+| Simultaneous, 1PL IRF/TRF | R `nlminb` convergence = 1 (did not converge); R's objective at its own solution is higher than Python's; Python is base-invariant | **LIMITED EVIDENCE** (≤ 4.1e-3; not certified, label shown in UI) |
+| Common-scale invariance | base-2 constants = base-1 constants ∘ (A→B) | ≤ 2.9e-9 |
+| Likelihood-based simultaneous linking (`lik`, `indlik`) | requires item-parameter covariance; R errors without it | WITHHELD |
+| Polytomous simultaneous linking | equateMultiple is dichotomous-only | OUT OF SCOPE |
+| Kernel equating EG, SG, CB, NEAT-PSE, NEAT-CE × Gaussian, logistic, uniform (15 cases) | `smoothed=FALSE`; PEN1 bandwidth (Brent; ulimit 4 for EG, 10 otherwise, uniform 1/(2·bunif·(1−0.61803))); N/(N−1) variance; CE through the continuized anchor | PASS: equated scores ≤ 4.4e-7, h ≤ 1.1e-8 |
+| Kernel NEC (covariates) | no covariate input infrastructure | R-SUPPORTED BUT NOT IMPLEMENTED |
+| Kernel SEE / SE / presmoothed kernel | — | WITHHELD |
+| Polytomous chain GRM, GPCM (X, Y, Z; GPCM forms have unequal length and category counts) | plink multi-group SL; Z→Y→X composition; TSE and OSE (single population) | constants ≤ 1.9e-6; TSE ≤ 4.8e-6; OSE (scores 1..max) ≤ 4.6e-6 — PASS |
+| Polytomous bisector | no R reference | OUT OF SCOPE |
+
+All earlier certificates and negative evidence are unchanged.

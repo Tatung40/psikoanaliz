@@ -1,8 +1,9 @@
 """Scientific scope of the equating & linking module (Policy D), derived from archived independent R evidence.
 
 Evidence: validation/equating/r_reference_run_46173192602.txt, r_reference_run_46173780153.txt and the
-separately registered gap-closure run r_reference_gap_run_46183580176.txt (R 4.6.1; equate 2.0.9; plink 1.5.1;
-equateIRT 2.5.2). Numerical agreement on recorded deterministic
+separately registered gap-closure run r_reference_gap_run_46183580176.txt and final-cycle run
+r_reference_final_run_46220574239.txt (R 4.6.1; equate 2.0.9; plink 1.5.1; equateIRT 2.5.2; equateMultiple 1.2.0;
+kequate 1.6.4). Numerical agreement on recorded deterministic
 fixtures is not inferential validity; standard errors and confidence intervals are WITHHELD.
 """
 CERT = "NUMERICALLY CERTIFIED / SCOPED"
@@ -29,6 +30,13 @@ IRT_SCOPE = [
     dict(Model="3PL, 1PL (≥3 form)", Yöntem="Doğrudan, zincir, ters zincir, ağırlıksız bisektör; zincir gerçek puan eşitleme",
          Durum=CERT, Referans="equateIRT 2.5.2 alldirec/chainec/bisectorec/score", Maks_fark="2.4e-8", Tolerans="1e-6"),
     dict(Model="3PL, GRM (3 grup)", Yöntem="Çok gruplu ardışık bağlantılama (çift sabitleri)", Durum=CERT, Referans="plink 1.5.1", Maks_fark="1.2e-6", Tolerans="1e-5"),
+    dict(Model="3PL, 2PL, 1PL (≥3 form)", Yöntem="Eşzamanlı çoklu form: Ortalama/Ortalama (IPF), Ortalama/Geometrik ortalama; 3PL/2PL: IRF, TRF",
+         Durum=CERT, Referans="equateMultiple 1.2.0 multiec", Maks_fark="7.0e-8", Tolerans="1e-6",
+         Not="Referans form 1 ve 2; ortak ölçek değişmezliği 8.7e-10"),
+    dict(Model="1PL (≥3 form)", Yöntem="Eşzamanlı IRF, TRF (A=1)", Durum=LIMITED, Referans="equateMultiple 1.2.0 multiec",
+         Maks_fark="4.1e-3", Tolerans="1e-6", Not="R nlminb yakınsamadı (convergence=1); Python amaç değeri daha düşük; sertifikasız"),
+    dict(Model="GRM, GPCM (3 form; farklı uzunluk/kategori)", Yöntem="Zincir puan eşitleme: Stocking–Lord bileşimi Z→Y→X; gerçek ve gözlenen puan",
+         Durum=CERT + " (gözlenen puan: iç puanlar)", Referans="plink 1.5.1 equate (çok gruplu)", Maks_fark="sabit 1.9e-6; tablo 4.8e-6", Tolerans="1e-5 / 1e-4"),
     dict(Model="NRM", Yöntem="Haebara (Q1 ve simetrik)", Durum=CERT + " (yalnız plink belgelenmiş act.nrm örneği)", Referans="plink 1.5.1",
          Maks_fark="4.6e-7", Tolerans="1e-5", Not="Üretimde EXPERIMENTAL: az çapalı sentetik veride plink dejenere A üretti"),
     dict(Model="3PL, 2PL, GRM, GPCM, karma; 1PL/PCM (A=1)", Yöntem="MTK gerçek puan eşitleme", Durum=CERT, Referans="plink 1.5.1",
@@ -43,15 +51,27 @@ WITHHELD = {
     "Ağırlıklı bisektör, standart hatalar, güven aralıkları, bootstrap": "Kovaryans/kapsama kanıtı yok; WITHHELD.",
     "CB eşit yüzdelikli": "equate bu yolda iki grubun yalnız X marjinallerini eşler (X→Y değil); belgelenmiş geçerli yöntem değil; KAPSAM DIŞI.",
     "Son düzgünleştirme (kübik spline)": "equate/plink/equateIRT'de yok (yalnız Equating Recipes, C); KAPSAM DIŞI.",
-    "Çekirdek (kernel) eşitleme": "R desteği var (kequate) ancak bu sürümde uygulanmadı; UYGULANMADI.",
-    "Eşzamanlı çoklu form bağlantılama (equateMultiple)": "R desteği var (equateMultiple) ancak bu sürümde uygulanmadı; UYGULANMADI.",
-    "Çok kategorili zincir/bisektör (equateIRT)": "equateIRT yalnız iki kategorili; çok kategorili için yalnız plink çift sabitleri doğrulandı.",
+    "Çekirdek eşitleme NEC (ortak değişkenli) deseni": "R desteği var (kequate NEC) ancak ortak değişken veri girişi yok; R DESTEKLİ, UYGULANMADI.",
+    "Çekirdek eşitleme SEE / standart hata / ön düzgünleştirmeli model": "SEE ve GA WITHHELD; loglinear ön düzgünleştirmeli kernel yolu bu sürümde sunulmaz.",
+    "Eşzamanlı olabilirlik tabanlı bağlama (lik, indlik)": "Madde parametre kovaryansı gerektirir (R kovaryanssız çağrıda hata verir); WITHHELD.",
+    "Çok kategorili eşzamanlı bağlama": "equateMultiple yalnız iki kategorili; KAPSAM DIŞI.",
+    "Çok kategorili bisektör": "R referansı yok (equateIRT yalnız iki kategorili); KAPSAM DIŞI.",
     "RSM": "plink/equateIRT'de ayrı model yok; R referansı yok; KAPSAM DIŞI.",
     "Çok boyutlu eşitleme": "KAPSAM DIŞI.",
 }
 
 
 def scope_label(kind, *args):
+    if kind == "kernel":
+        design, kernel = args
+        return CERT + f" — çekirdek eşitleme {design}, {kernel}; R kequate 1.6.4 (smoothed=FALSE); SEE WITHHELD"
+    if kind == "simultaneous":
+        family, method = args
+        if "1PL" in family and method in ("irf", "trf"):
+            return LIMITED + " — 1PL eşzamanlı " + method.upper() + "; R nlminb yakınsamadı, sertifikasız"
+        return CERT + f" — eşzamanlı çoklu form {method}; {family}; R equateMultiple 1.2.0"
+    if kind == "chain":
+        return CERT + f" — {args[0]} üç form zincir (Stocking–Lord); gerçek/gözlenen puan; R plink 1.5.1 çok gruplu equate"
     if kind == "ctt":
         design, type_, method, degree = args
         if degree:

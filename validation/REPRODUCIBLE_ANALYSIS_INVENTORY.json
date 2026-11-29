@@ -117,6 +117,7 @@
     "core_imports": [
       "core.equating_ctt",
       "core.equating_irt",
+      "core.equating_kernel",
       "core.equating_scope.CTT_SCOPE",
       "core.equating_scope.IRT_SCOPE",
       "core.equating_scope.WITHHELD",
