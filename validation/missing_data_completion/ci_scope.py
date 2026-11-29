@@ -15,6 +15,7 @@ import subprocess
 
 MISSING_ONLY = (
     "core/missing_*.py",
+    "validation/REPRODUCIBLE_ANALYSIS_INVENTORY.json",
     "ui/missing_completion_view.py",
     "reports/missing_data_report.py",
     "tests/test_missing_*.py",

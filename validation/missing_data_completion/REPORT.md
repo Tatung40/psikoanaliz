@@ -31,3 +31,6 @@ Canonical focused suite128 passed; retained missing-data/IRT numerical gates72 p
 
 ## Remaining limitations
 Normality/ignorability/linearity are assumptions, not observable guarantees. Single imputation understates uncertainty; no pooled/inferential validity is asserted. Gaussian EM/Little require admissible full covariance and stationarity; missing/unidentified variables, singularity, nonconvergence and unsupported declarations refuse. Completely blank rows remain unfilled. MICE, PMM, missForest, multilevel imputation, Rubin pooling and generic analysis-level FIML remain out of scope.
+
+## Final integration inventory correction
+The final-head standard shard detected exactly one stale generated inventory entry for the new missing_completion_view screen (544 other tests passed). Add only its five source-verified core imports; preserve every clean-UI record. Run the unchanged exact inventory regression before missing-data tests. This metadata correction changes no engine, numerical threshold or frozen reference source; actual R evidence is reused without refitting.

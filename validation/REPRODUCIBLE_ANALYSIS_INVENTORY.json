@@ -278,6 +278,17 @@
     "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
   },
   {
+    "screen": "ui/missing_completion_view.py",
+    "core_imports": [
+      "core.missing_gaussian",
+      "core.missing_gaussian.analyze_gaussian",
+      "core.missing_imputation",
+      "core.missing_regression",
+      "core.missing_regression.regression_impute"
+    ],
+    "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
+  },
+  {
     "screen": "ui/p_display.py",
     "core_imports": [],
     "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
