@@ -92,6 +92,8 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="auto"
 )
+from ui.presentation import install as _install_presentation
+_install_presentation()  # clean user-facing screens; technical notes: docs/UI_TECHNICAL_NOTES.md
 
 
 def download_table_pair(frame, basename, label, key):
@@ -222,7 +224,7 @@ with _ribbon:
         ]:
             st.button(label, key=f"nav_{page}", use_container_width=True,
                       on_click=navigate_to, args=(page,))
-        st.button("📄 Alfa ve Madde Karşılaştırması (Pingouin)",
+        st.button("📄 Alfa ve Madde Karşılaştırması",
                   key="nav_ctt_dual",use_container_width=True,
                   on_click=navigate_to,args=("KTK: Çift Motor Rapor",))
     with st.popover("📐 MTK", key=_ribbon_key("📐 MTK"), on_change="rerun"):
@@ -247,7 +249,7 @@ with _ribbon:
             st.button(f"📐 {m} Modeli",key=f"python_irt_{m}",
                       use_container_width=True,on_click=navigate_to,
                       args=(f"MTK: Python mirt {m}",))
-        st.button("🧬 B14 Python mirt Çok Kategorili Rapor",
+        st.button("🧬 Çok Kategorili Rapor",
                   key="nav_irt_b14",use_container_width=True,
                   on_click=navigate_to,args=("MTK: Çok Kategorili B14",))
         st.caption("RSM ayrı model sayfasındadır; Python mirt fit_mirt API'sinde yoktur.")
@@ -265,7 +267,7 @@ with _ribbon:
                   use_container_width=True,on_click=navigate_to,args=("MTK: Gözlenen Puan DIF",))
         st.button("⚖️ 3PL/4PL DIF — Bootstrap LR",key="nav_dif34_boot",
                   use_container_width=True,on_click=navigate_to,args=("MTK: 3PL/4PL Bootstrap DIF",))
-        st.button("⚖️ Python mirt — DIF Analizleri",key="nav_python_mirt_dif",
+        st.button("⚖️ Model Temelli DIF Analizleri",key="nav_python_mirt_dif",
                   use_container_width=True,on_click=navigate_to,args=("MTK: Python mirt DIF",))
     with st.popover("🧬 MIRT", key=_ribbon_key("🧬 MIRT"), on_change="rerun"):
         st.button("🧬 Çok Boyutlu MTK (MIRT)", key="nav_multidim", use_container_width=True,
@@ -273,8 +275,7 @@ with _ribbon:
     with st.popover("🔄 Test Eşitleme", key=_ribbon_key("🔄 Test Eşitleme"), on_change="rerun"):
         for _label, _page in (("🔄 KTK Eşitleme", "Test Eşitleme: KTK"),
                               ("🔄 MTK Bağlantılama", "Test Eşitleme: MTK Bağlantılama"),
-                              ("🔄 MTK Puan Eşitleme", "Test Eşitleme: MTK Puan Eşitleme"),
-                              ("🔄 Eşitleme Kapsamı ve Sertifika", "Test Eşitleme: Kapsam ve Sertifika")):
+                              ("🔄 MTK Puan Eşitleme", "Test Eşitleme: MTK Puan Eşitleme")):
             st.button(_label, key=f"nav_{_page}", use_container_width=True, on_click=navigate_to, args=(_page,))
     with st.popover("📊 G Kuramı", key=_ribbon_key("📊 G Kuramı"), on_change="rerun"):
         st.button("📊 G ve D Çalışmaları", key="nav_generalizability", use_container_width=True,
@@ -325,7 +326,7 @@ from ui.missing_advisor_view import banner as missing_banner, global_panel as mi
 missing_banner()                    # applied missing-data method (original data kept, revertible)
 _missing_rule_ok = missing_global_panel(selected_page)  # advice; False while a scoring/sample-changing engine rule awaits approval
 from ui.validation_details import begin as begin_validation_details, end as end_validation_details
-begin_validation_details(selected_page)  # routine IRT notices -> one collapsed section; risks/failures stay visible
+begin_validation_details(selected_page)  # global clean presentation (ui.presentation); technical notes in docs/UI_TECHNICAL_NOTES.md
 
 
 def end_page_code_capture():
@@ -1184,6 +1185,13 @@ elif selected_page == "12. Kullanım Kılavuzu":
     3. **Puanlama:** Çoktan seçmeli bir test ise 'Puanlama' sekmesinden cevap anahtarını tanımlayın ve puanlama butonuna basın.
     4. **Sonuçları İnceleyin:** 'Madde Analizi' ve 'Güvenirlik' sekmelerinde tabloları ve pedagojik tanı bayraklarını değerlendirin.
     5. **Raporu İndirin:** 'Raporlama' sekmesinden APA 7 uyumlu Word belgenizi veya renkli Excel tablonuzu tek tıkla alın.
+
+    ### Sonuç etiketleri
+    Ekranlar sadeleştirilmiştir. Bağımsız sayısal doğrulaması tamamlanmamış sonuçlar kısa bir etiketle işaretlenir:
+    **Deneysel**, **Sınırlı kanıt** veya **Doğrulanmamış (keşifsel)** — bu sonuçları betimsel yorumlayın. Etiket yoksa
+    sonuç kayıtlı kapsamda doğrulanmıştır. Doğrulanmamış çıkarımlar (ör. p değeri, güven aralığı) üretilmez.
+    Tam kapsam, sınırlılıklar ve köken bilgisi teknik dışa aktarımlarda (Word/Excel/manifest/ZIP) ve depo
+    belgelerinde (`docs/UI_TECHNICAL_NOTES.md` ve doğrulama defterleri) yer alır.
 
     ---
     ### 👨‍🏫 Hazırlayan ve İletişim

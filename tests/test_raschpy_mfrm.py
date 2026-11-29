@@ -222,7 +222,8 @@ def test_page_all_models_render_with_consistent_status(model):
     at.button(key="rpm_run").click().run(); assert not at.exception
     metric = {m.label: m.value for m in at.metric}["Parametre durumu"]
     assert metric == RP.status(model, "parameters")
-    assert any(w for w in at.warning if "NOT CERTIFIED" in w.value) == (metric == "NOT CERTIFIED")
+    labelled = any("Doğrulanmamış" in x.value for x in list(at.warning) + list(at.caption))   # short uncertified label
+    assert labelled == (metric == "NOT CERTIFIED") and not any("NOT CERTIFIED" in w.value for w in at.warning)
     assert not any("AIC" in b.label for b in at.button)
 
 

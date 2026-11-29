@@ -208,7 +208,7 @@ def flow_polytomous(browser, outdir, log, models=("GRM", "PCM", "GPCM", "NRM")):
             with Server(log) as srv:
                 page = browser.new_page(accept_downloads=True)
                 upload(page, srv.port, src)
-                nav(page, "🧬 B14 Python mirt Çok Kategorili Rapor")
+                nav(page, "🧬 Çok Kategorili Rapor")
                 page.get_by_text(model, exact=True).first.click(); wait_idle(page)
                 if model == "NRM":
                     box = page.get_by_label("Nominal seçenekler (virgülle)")

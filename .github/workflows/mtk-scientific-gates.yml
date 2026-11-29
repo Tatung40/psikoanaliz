@@ -59,12 +59,15 @@ jobs:
       - name: Real app SPSS solver and Rasch integration (73 + 75)
         timeout-minutes: 6
         run: python validation/browser_e2e_integration_73_75.py --output /tmp/integration-73-75-browser
-      - name: Real app IRT single click on a mobile viewport (results, bundle, Word, code; collapsed details)
+      - name: Real app IRT single click on a mobile viewport (results, bundle, Word, code; no technical section)
         timeout-minutes: 5
         run: python validation/browser_e2e_irt_single_click_mobile.py --output /tmp/irt-single-click-mobile
       - name: Real browser top-ribbon audit (all routes at 1440/390 px; 7 widths; overflow, data, settings, privacy)
         timeout-minutes: 25
         run: python validation/browser_e2e_ribbon_routes.py --output /tmp/ribbon-routes
+      - name: Real browser clean UI (desktop 1440 / mobile 390; pre- and post-analysis; no certification or technical text)
+        timeout-minutes: 15
+        run: python validation/browser_e2e_clean_ui.py --output /tmp/clean-ui
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -1,5 +1,5 @@
 """Real-browser, mobile viewport (390x844): one "Python mirt ile hesapla" click on 2PL yields results, report bundle,
-academic Word and Python code; routine notices sit in one collapsed technical section; no horizontal overflow.
+academic Word and Python code; no technical/certification text on screen; no horizontal overflow.
 python validation/browser_e2e_irt_single_click_mobile.py --output /tmp/irt-single-click-mobile   -> result.json
 """
 import argparse, json, sys, traceback, zipfile
@@ -42,15 +42,13 @@ def run(out):
             step("bundle, Word and exports present without a second click")
             with zipfile.ZipFile(download(page, "ZIP — rapor paketi", out)) as archive:
                 assert any(n.endswith(".png") for n in archive.namelist()), archive.namelist()
-            section = page.locator("[data-testid=stExpander]").filter(has_text=TITLE)
-            expect(section).to_have_count(1)
-            assert section.locator("details").get_attribute("open") is None, "technical section must start collapsed"
+            expect(page.locator("[data-testid=stExpander]").filter(has_text=TITLE)).to_have_count(0)
             body = page.evaluate("""() => { const m = document.querySelector('[data-testid=stMain]').cloneNode(true);
                 m.querySelectorAll('[data-testid=stCode], [data-testid=stJson]').forEach(e => e.remove()); return m.innerText; }""")
-            hits = [w for w in ("UNSUPPORTED", "PythonMirtResult", "eski Word ve Python kodu") if w in body]
+            hits = [w for w in ("UNSUPPORTED", "PythonMirtResult", "eski Word ve Python kodu", "CERTIFIED", "validation/", "GENERATED") if w in body]
             res["visible_hits"] = [body[max(0, body.find(w) - 200): body.find(w) + 120] for w in hits]
-            assert "UNSUPPORTED" not in body and "PythonMirtResult" not in body and "eski Word ve Python kodu" not in body
-            step("routine notices collapsed; no internal class names or stale-code notice")
+            assert not hits, res["visible_hits"]
+            step("no technical section, certification text, internal class names or stale-code notice")
             page.get_by_role("tab", name="</> Python Kodları").click(); wait_idle(page)
             code = download(page, ".py indir", out).read_text()
             assert "fit_python_mirt" in code and "library_fit_diagnostics" in code

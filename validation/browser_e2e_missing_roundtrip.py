@@ -35,7 +35,7 @@ def run(out):
             page.get_by_text("İşlem tamamlandı").wait_for(timeout=60_000); step("listwise applied")
             page.get_by_role("button", name="Sonucu analizde kullan ve analiz ekranına dön").click()
             page.get_by_text("Kayıp veri işlemi uygulandı").wait_for(timeout=60_000)
-            page.get_by_text("Python mirt Kütüphanesi — 2PL").wait_for(timeout=60_000); wait_idle(page); step("returned to 2PL with banner")
+            page.get_by_role("button", name="Python mirt ile hesapla").wait_for(timeout=60_000); wait_idle(page); step("returned to 2PL with banner")
             page.get_by_role("button", name="Python mirt ile hesapla").click(); wait_idle(page)
             page.get_by_text("Kestirim yakınsadı").wait_for(timeout=180_000); step("2PL ran")
             xlsx = download(page, "Birey yetenekleri — Excel", out); sheets = pd.read_excel(xlsx, sheet_name=None)

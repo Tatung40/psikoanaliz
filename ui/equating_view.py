@@ -154,7 +154,10 @@ def _exports(page, title, entry, kind):
 
 
 def _show(result):
-    st.success(result["meta"]["Bilimsel durum"])
+    from ui.presentation import UNCERTIFIED_LABEL, short_status
+    status = short_status(result["meta"]["Bilimsel durum"])   # full status stays in the exports and manifest
+    if status:
+        st.caption(f"{status} — {UNCERTIFIED_LABEL}")
     for w in result["warnings"]:
         st.warning(w)
     st.caption(NOTE)

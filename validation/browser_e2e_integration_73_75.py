@@ -37,7 +37,7 @@ def run(output,app_python=None,browser_path=None):
                         'Madde uyumu: Infit, Outfit, S-X² (kütüphane API)']
                     for label in names:expect(page.get_by_role('checkbox',name=label,exact=True)).to_be_checked()
                     page.get_by_role('button',name='Python mirt ile hesapla',exact=True).click()
-                    page.get_by_text('Kestirim yakınsadı; bilimsel sertifika anlamına gelmez.',exact=True).wait_for(timeout=180000)
+                    page.get_by_text('Kestirim yakınsadı.',exact=True).wait_for(timeout=180000)
                     wait_idle(page)
                     summary=pd.read_csv(download(page,'Model özeti — CSV',out))
                     assert summary['n_quadpts'].iloc[0]==61 and summary['max_iter'].iloc[0]==500 and summary['tol'].iloc[0]==1e-4
@@ -56,7 +56,7 @@ def run(output,app_python=None,browser_path=None):
                     ep=pd.DataFrame({'θ':np.asarray(eap.theta).reshape(-1),'Posterior SD':np.asarray(eap.standard_error).reshape(-1)})
                     ei=pd.DataFrame({'Madde':list(xr.columns),'b':ref.coef().difficulty.to_numpy(float)})
                     assert len(people)==2000 and len(params)==20
-                    page.get_by_text('CERTIFIED',exact=False).first.wait_for(state='attached',timeout=30000)   # in-scope: certified label (D3; in the collapsed details)
+                    assert page.get_by_text('CERTIFIED',exact=False).count()==0   # clean UI: certification status lives in exports/docs, not on screen
                     np.testing.assert_allclose(people['Yetenek (θ)'],ep['θ'],rtol=1e-12,atol=1e-12)
                     np.testing.assert_allclose(people['SH (θ)'],ep['Posterior SD'],rtol=1e-12,atol=1e-12)
                     np.testing.assert_allclose(params.set_index('Madde').loc[ei.Madde,'b'],ei.b,rtol=1e-12,atol=1e-12)
@@ -71,7 +71,7 @@ def run(output,app_python=None,browser_path=None):
                     pd.testing.assert_frame_equal(after,params)
                     set_checkbox('Madde/kategori tepki eğrileri',True)
                     set_checkbox('Madde ve test bilgisi, koşullu SEM',True)
-                    click_text('Wright Map — Rasch (Python mirt)')
+                    click_text('Wright Map — Rasch')
                     page.locator('[data-testid=stPlotlyChart] .js-plotly-plot').wait_for(timeout=60000)
                     wp=pd.read_csv(download(page,'Wright persons — CSV',out))
                     wi=pd.read_csv(download(page,'Wright items — CSV',out))
@@ -86,7 +86,7 @@ def run(output,app_python=None,browser_path=None):
                     assert -sum(chart['counts'])==2000
                     page.locator('[data-testid=stPlotlyChart]').evaluate("el => el.scrollIntoView({block:'center'})")
                     page.screenshot(path=str(out/'rasch_wright_app.png'),full_page=True)
-                    click_text('Python mirt — sayısal çözücü')
+                    click_text('Sayısal çözücü')
                     expect(page.get_by_role('checkbox',name='Gelişmiş sayısal ayarları etkinleştir',exact=True)).not_to_be_checked()
                     set_checkbox('Gelişmiş sayısal ayarları etkinleştir',True)
                     for label,value in [('Maksimum EM iterasyonu','700'),('Mutlak EM amaç fonksiyonu toleransı','0.000001'),('Gauss–Hermite düğüm sayısı','31')]:
@@ -94,7 +94,7 @@ def run(output,app_python=None,browser_path=None):
                         widget.fill(value);widget.press('Tab')
                     expect(page.get_by_role('button',name='Model özeti — CSV',exact=True)).to_have_count(0)
                     page.get_by_role('button',name='Python mirt ile hesapla',exact=True).click()
-                    page.get_by_text('Kestirim yakınsadı; bilimsel sertifika anlamına gelmez.',exact=True).wait_for(timeout=180000)
+                    page.get_by_text('Kestirim yakınsadı.',exact=True).wait_for(timeout=180000)
                     advanced=pd.read_csv(download(page,'Model özeti — CSV',out))
                     assert advanced['n_quadpts'].iloc[0]==31 and advanced['max_iter'].iloc[0]==700 and advanced['tol'].iloc[0]==1e-6
                     page.screenshot(path=str(out/'advanced_solver_app.png'),full_page=True)

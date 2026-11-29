@@ -1,0 +1,9 @@
+{
+  "model": "GRM",
+  "N": 100,
+  "dimensions": 2,
+  "fit_seconds": 0.5741737479997937,
+  "report_seconds": 0.5731552570000531,
+  "converged": true,
+  "note": "One software fixture timing only; no P95 or independent scientific evidence"
+}
