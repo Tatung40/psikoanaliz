@@ -102,7 +102,7 @@ for (i in seq_len(nrow(manifest))) {
 # Independent observed-data Gaussian likelihood (not the Python EM algorithm).
 gaussian_reference <- function() {
   raw <- read.csv(file.path(root,"inputs/gaussian.csv"),check.names=FALSE,
-                  stringsAsFactors=FALSE,na.strings=token)
+                  stringsAsFactors=FALSE,na.strings=token,colClasses=c("character",rep("numeric",3)))
   X <- as.matrix(raw[,c("G1","G2","G3")]);storage.mode(X)<-"double"
   keep <- rowSums(!is.na(X))>0; X <- X[keep,,drop=FALSE];p<-ncol(X)
   observed <- !is.na(X)
