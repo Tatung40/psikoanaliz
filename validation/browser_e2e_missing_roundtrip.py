@@ -27,7 +27,7 @@ def run(out):
         b = p.chromium.launch(args=["--no-sandbox"]); page = b.new_page(accept_downloads=True)
         try:
             upload(page, srv.port, csv); step("uploaded")
-            nav(page, "📐 2PL Modeli"); wait_idle(page)
+            nav(page, "İki Kategorili Modeller › 2PL"); wait_idle(page)
             page.get_by_text("Kayıp veri danışmanı").first.wait_for(timeout=60_000); step("advice shown on 2PL")
             page.get_by_role("button", name="Kayıp Veri İşlemleri'ne git").first.click()
             page.get_by_text("analizinden yönlendirildiniz").wait_for(timeout=60_000); wait_idle(page); step("missing page reached")

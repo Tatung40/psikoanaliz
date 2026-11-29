@@ -11,8 +11,9 @@ from validation.browser_e2e_polytomous_dif import Server, nav, upload, wait_idle
 
 FORBIDDEN = re.compile(r"CERTIFIED|WITHHELD|GENERATED / UNVERIFIED|NOT EXECUTED|validation/|PythonMirtResult|Python mirt 1\.\d|"
                        r"Teknik ve Bilimsel Doğrulama|tol ≤|\bcore\.\w+")
-ROUTES = ["📊 Test İstatistikleri", "🧭 Boyutluluk ve Faktör Analizi", "📐 GRM Modeli", "⚖️ DIF Analiz Merkezi", "🧬 Çok Boyutlu MTK (MIRT)",
-          "🔄 MTK Puan Eşitleme", "📊 G ve D Çalışmaları", "🤝 Puanlayıcı Güvenirliği ve Uyum", "📐 2PL Modeli"]
+ROUTES = ["Test ve Madde Analizi", "Boyutluluk ve Model Varsayımları", "Çok Kategorili Modeller", "İki Kategorili MTK DIF",
+          "Çok Boyutlu MTK", "MTK Bağlantılama ve Eşitleme › Puan Eşitleme", "G ve D Çalışmaları", "Puanlayıcı Güvenirliği ve Uyum",
+          "İki Kategorili Modeller › 2PL"]
 
 
 def body(page):

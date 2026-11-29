@@ -30,7 +30,7 @@ def run(out):
         errors = []; page.on("pageerror", lambda e: errors.append(str(e)))
         try:
             upload(page, srv.port, csv); step("uploaded")
-            nav(page, "📐 2PL Modeli"); wait_idle(page)
+            nav(page, "İki Kategorili Modeller › 2PL"); wait_idle(page)
             if page.locator("[data-testid=stSidebar][aria-expanded=true], [data-testid=stSidebar][data-collapsed=false]").count():
                 page.locator("[data-testid=stSidebarCollapseButton] button, [data-testid=stSidebarHeader] button").first.click()
                 wait_idle(page); step("sidebar closed as on a phone")

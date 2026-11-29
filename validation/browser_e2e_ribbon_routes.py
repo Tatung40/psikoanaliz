@@ -58,8 +58,17 @@ def main(out):
                         res["routes"].setdefault(w, {})[label] = ok
                         if errs or ok["popover_open"] or ok["overflow"] > 1 or not ok["active_label"]:
                             rec["failures"].append({label: ok})
+                        group = page.locator('[data-testid="stButtonGroup"]')
+                        if w in FULL and group.count():          # every method in the family selector is a reachable route
+                            for opt in group.first.locator("button").all_inner_texts()[1:]:
+                                group.first.get_by_text(opt.strip(), exact=True).click(); page.wait_for_timeout(600); wait_idle(page)
+                                sub = dict(exception=page.locator('[data-testid="stException"]').count(), overflow=overflow(page))
+                                res["routes"].setdefault(w, {})[f"{label} › {opt.strip()}"] = sub
+                                if sub["exception"] or sub["overflow"] > 1:
+                                    rec["failures"].append({f"{label} › {opt.strip()}": sub})
+                                group = page.locator('[data-testid="stButtonGroup"]')
                 if w in (1440, 390):
-                    nav(page, "📐 2PL Modeli"); page.screenshot(path=str(out / f"ribbon_{w}_2pl.png"), full_page=False)
+                    nav(page, "İki Kategorili Modeller › 2PL"); page.screenshot(path=str(out / f"ribbon_{w}_2pl.png"), full_page=False)
                     page.get_by_role("button", name="📐 MTK", exact=True).click(); page.wait_for_timeout(500)
                     page.screenshot(path=str(out / f"ribbon_{w}_menu_open.png")); page.keyboard.press("Escape")
                 else:
@@ -69,7 +78,7 @@ def main(out):
             # Data persistence, mobile settings and privacy clearing (phone viewport).
             page = browser.new_page(viewport=dict(width=390, height=844), is_mobile=True, has_touch=True)
             upload(page, srv.port, ROOT / "validation/mirt_phase3/fixtures/2PL_2D.csv")
-            for label in ("📋 Betimsel İstatistikler", "🧬 Çok Boyutlu MTK (MIRT)", "📐 2PL Modeli"):
+            for label in ("Veri Hazırlama ve Betimleme › Betimsel İstatistikler", "Çok Boyutlu MTK", "İki Kategorili Modeller › 2PL"):
                 nav(page, label)
             def visible(loc, timeout=20_000):
                 try:

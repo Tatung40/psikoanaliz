@@ -196,101 +196,61 @@ if "horizontal" in _nav_inspect.signature(st.container).parameters:
     _ribbon = st.container(horizontal=True, gap="small")
 else:
     _ribbon = st.container()
-with _ribbon:
-    with st.popover("📁 Veri", key=_ribbon_key("📁 Veri"), on_change="rerun"):
-        st.button("🏠 Ana Sayfa", use_container_width=True,
-                  on_click=navigate_to, args=("1. Ana Sayfa",))
-        st.button("📁 Veri Yükleme", use_container_width=True,
-                  on_click=navigate_to, args=("2. Veri Yükleme",))
-        st.button("⚙️ Puanlama ve Veri Hazırlama", use_container_width=True,
-                  on_click=navigate_to, args=("3. Puanlama & Veri Hazırlama",))
+# Researcher-oriented navigation: each entry is one analysis family; related screens share a family
+# selector at the top of the page (existing routes and views are reused unchanged).
+NAV_GROUPS = {
+    "📁 Veri": [("Ana Sayfa", [("Ana Sayfa", "1. Ana Sayfa")]),
+               ("Veri Yükleme", [("Veri Yükleme", "2. Veri Yükleme")]),
+               ("Veri Hazırlama ve Betimleme", [("Puanlama ve Kayıp Veri", "3. Puanlama & Veri Hazırlama"),
+                                                ("Betimsel İstatistikler", "3B. Betimsel İstatistikler")]),
+               ("Boyutluluk ve Model Varsayımları", [("Boyutluluk ve Faktör Analizi", "Boyutluluk ve Faktör Analizi"),
+                                                    ("Yerel Bağımsızlık ve Madde Uyumu", "Yerel Bağımsızlık ve Madde Uyumu"),
+                                                    ("MTK Varsayım Denetimi", "MTK: Varsayım Denetimi")])],
+    "🧮 KTK": [("Test ve Madde Analizi", [("Test İstatistikleri", "4. Test İstatistikleri"), ("Madde Analizi", "5. Madde Analizi"),
+                                          ("Çeldirici Analizi", "6. Çeldirici Analizi"),
+                                          ("Alfa ve Madde Karşılaştırması", "KTK: Çift Motor Rapor")]),
+              ("Güvenirlik ve Ölçme Hatası", [("Güvenirlik ve Ölçme Hatası", "7. Güvenirlik & Ölçme Hatası")]),
+              ("Grup Karşılaştırmaları ve Grafikler", [("Grup Karşılaştırmaları", "8. Grup Bazlı Analizler"),
+                                                       ("Grafikler", "9. Bilimsel Grafikler")])],
+    "📐 MTK": [("İki Kategorili Modeller", [(m, f"MTK: Python mirt {m}") for m in ("Rasch", "1PL", "2PL", "3PL", "4PL")]
+                + [("Model Karşılaştırması", "MTK: Karşılaştırma")]),
+              ("Çok Kategorili Modeller", [(m, f"MTK: Python mirt {m}") for m in ("GRM", "PCM", "GPCM", "NRM")]
+                + [("RSM", "MTK: RSM"), ("Model Karşılaştırması", "MTK: Çok Kategorili B14")]),
+              ("Çok Yüzeyli Rasch (MFRM)", [("MML kestirimi", "MTK: Çok Yüzeyli Rasch (MFRM)"),
+                                            ("Bileşik olabilirlik kestirimi", "MTK: RaschPy MFRM (Deneysel)")])],
+    "⚖️ DIF": [("Klasik DIF Analizleri", [("Mantel–Haenszel ve Lojistik Regresyon", "MTK: Gözlenen Puan DIF")]),
+              ("İki Kategorili MTK DIF", [("DIF Analiz Merkezi", "MTK: DIF Analiz Merkezi"),
+                                          ("Olabilirlik Oranı DIF", "MTK: Python mirt DIF"),
+                                          ("3PL/4PL Bootstrap LR", "MTK: 3PL/4PL Bootstrap DIF"),
+                                          ("Çok Modelli Ön Tarama", "MTK: Çok Modelli DIF Taraması")]),
+              ("Çok Kategorili MTK DIF", [("GRM DIF", "MTK: GRM Formel DIF"),
+                                          ("PCM/GPCM/RSM/NRM DIF", "MTK: Çok Kategorili Formel DIF")])],
+    "🧬 MIRT": [("Çok Boyutlu MTK", [("Çok Boyutlu MTK", "Çok Boyutlu MTK (MIRT)")])],
+    "🔄 Test Eşitleme": [("KTK Eşitleme", [("KTK Eşitleme", "Test Eşitleme: KTK")]),
+                        ("MTK Bağlantılama ve Eşitleme", [("Bağlantılama", "Test Eşitleme: MTK Bağlantılama"),
+                                                          ("Puan Eşitleme", "Test Eşitleme: MTK Puan Eşitleme")])],
+    "📊 G Kuramı": [("G ve D Çalışmaları", [("G ve D Çalışmaları", "Genellenebilirlik Kuramı (G ve D Çalışmaları)")])],
+    "🤝 Puanlayıcı": [("Puanlayıcı Güvenirliği ve Uyum", [("Puanlayıcı Güvenirliği ve Uyum", "Puanlayıcı Güvenirliği ve Uyum")])],
+    "📄 Raporlar": [("Raporlama", [("Raporlama", "10. Raporlama")]),
+                   ("Formüller ve Yöntemler", [("Formüller ve Yöntemler", "11. Formüller ve Yöntemler")]),
+                   ("Kullanım Kılavuzu", [("Kullanım Kılavuzu", "12. Kullanım Kılavuzu")])],
+}
 
-        st.button("📋 Betimsel İstatistikler", use_container_width=True,
-                  on_click=navigate_to, args=("3B. Betimsel İstatistikler",))
-        st.button("❓ Kayıp Veri Atama", use_container_width=True,
-                  on_click=navigate_to, args=("3. Puanlama & Veri Hazırlama",))
-        st.button("🧭 Boyutluluk ve Faktör Analizi", key="nav_dimensionality", use_container_width=True,
-                  on_click=navigate_to, args=("Boyutluluk ve Faktör Analizi",))
-        st.button("🔗 Yerel Bağımsızlık ve Madde Uyumu", key="nav_local_fit", use_container_width=True,
-                  on_click=navigate_to, args=("Yerel Bağımsızlık ve Madde Uyumu",))
-    with st.popover("🧮 KTK", key=_ribbon_key("🧮 KTK"), on_change="rerun"):
-        for label, page in [
-            ("📊 Test İstatistikleri", "4. Test İstatistikleri"),
-            ("🔍 Madde Analizi", "5. Madde Analizi"),
-            ("🎯 Çeldirici Analizi", "6. Çeldirici Analizi"),
-            ("📐 Güvenirlik ve Ölçme Hatası", "7. Güvenirlik & Ölçme Hatası"),
-            ("👥 Grup Bazlı Analizler", "8. Grup Bazlı Analizler"),
-            ("📈 Bilimsel Grafikler", "9. Bilimsel Grafikler"),
-        ]:
-            st.button(label, key=f"nav_{page}", use_container_width=True,
-                      on_click=navigate_to, args=(page,))
-        st.button("📄 Alfa ve Madde Karşılaştırması",
-                  key="nav_ctt_dual",use_container_width=True,
-                  on_click=navigate_to,args=("KTK: Çift Motor Rapor",))
-    with st.popover("📐 MTK", key=_ribbon_key("📐 MTK"), on_change="rerun"):
-        st.caption("Python mirt: gelişmiş analiz ayarları, parametreler, grafikler ve indirmeler.")
-        for m in ("Rasch","1PL","2PL","3PL","4PL"):
-            st.button(f"📐 {m} Modeli",key=f"irt_nav_{m}",
-                      use_container_width=True,on_click=navigate_to,args=(f"MTK: Python mirt {m}",))
-        for label,page in [
-            ("📊 Model Karşılaştırması","MTK: Karşılaştırma"),
-            ("🔍 MTK Varsayım Denetimi","MTK: Varsayım Denetimi"),
-        ]:
-            st.button(label,key=f"irt_nav_{page}",use_container_width=True,
-                      on_click=navigate_to,args=(page,))
-        st.button("📏 RSM — Derecelendirme Ölçeği Modeli",key="nav_irt_rsm",
-                  use_container_width=True,on_click=navigate_to,args=("MTK: RSM",))
-        st.button("🧩 Çok Yüzeyli Rasch (MFRM)",key="nav_mfrm",
-                  use_container_width=True,on_click=navigate_to,args=("MTK: Çok Yüzeyli Rasch (MFRM)",))
-        st.button("🧪 RaschPy MFRM (Deneysel)",key="nav_raschpy_mfrm",
-                  use_container_width=True,on_click=navigate_to,args=("MTK: RaschPy MFRM (Deneysel)",))
-        st.caption("Çok kategorili MTK modelleri")
-        for m in ("GRM","PCM","GPCM","NRM"):
-            st.button(f"📐 {m} Modeli",key=f"python_irt_{m}",
-                      use_container_width=True,on_click=navigate_to,
-                      args=(f"MTK: Python mirt {m}",))
-        st.button("🧬 Çok Kategorili Rapor",
-                  key="nav_irt_b14",use_container_width=True,
-                  on_click=navigate_to,args=("MTK: Çok Kategorili B14",))
-        st.caption("RSM ayrı model sayfasındadır; Python mirt fit_mirt API'sinde yoktur.")
-    with st.popover("⚖️ DIF", key=_ribbon_key("⚖️ DIF"), on_change="rerun"):
-        st.button("⚖️ MTK DIF Ön Taraması", key="irt_nav_MTK: Çok Modelli DIF Taraması",
-                  use_container_width=True, on_click=navigate_to, args=("MTK: Çok Modelli DIF Taraması",))
-        st.caption("Formel DIF sayfalarında doğrulama durumu ayrıca belirtilir.")
-        st.button("⚖️ DIF Analiz Merkezi",key="nav_dif_center",
-                  use_container_width=True,on_click=navigate_to,args=("MTK: DIF Analiz Merkezi",))
-        st.button("⚖️ GRM Formel DIF (Deneysel)",key="nav_grm_dif",
-                  use_container_width=True,on_click=navigate_to,args=("MTK: GRM Formel DIF",))
-        st.button("⚖️ PCM/GPCM/RSM/NRM DIF (Deneysel)",key="nav_poly_dif",
-                  use_container_width=True,on_click=navigate_to,args=("MTK: Çok Kategorili Formel DIF",))
-        st.button("⚖️ Gözlenen Puan DIF (MH / Lojistik)",key="nav_classical_dif",
-                  use_container_width=True,on_click=navigate_to,args=("MTK: Gözlenen Puan DIF",))
-        st.button("⚖️ 3PL/4PL DIF — Bootstrap LR",key="nav_dif34_boot",
-                  use_container_width=True,on_click=navigate_to,args=("MTK: 3PL/4PL Bootstrap DIF",))
-        st.button("⚖️ Model Temelli DIF Analizleri",key="nav_python_mirt_dif",
-                  use_container_width=True,on_click=navigate_to,args=("MTK: Python mirt DIF",))
-    with st.popover("🧬 MIRT", key=_ribbon_key("🧬 MIRT"), on_change="rerun"):
-        st.button("🧬 Çok Boyutlu MTK (MIRT)", key="nav_multidim", use_container_width=True,
-                  on_click=navigate_to, args=("Çok Boyutlu MTK (MIRT)",))
-    with st.popover("🔄 Test Eşitleme", key=_ribbon_key("🔄 Test Eşitleme"), on_change="rerun"):
-        for _label, _page in (("🔄 KTK Eşitleme", "Test Eşitleme: KTK"),
-                              ("🔄 MTK Bağlantılama", "Test Eşitleme: MTK Bağlantılama"),
-                              ("🔄 MTK Puan Eşitleme", "Test Eşitleme: MTK Puan Eşitleme")):
-            st.button(_label, key=f"nav_{_page}", use_container_width=True, on_click=navigate_to, args=(_page,))
-    with st.popover("📊 G Kuramı", key=_ribbon_key("📊 G Kuramı"), on_change="rerun"):
-        st.button("📊 G ve D Çalışmaları", key="nav_generalizability", use_container_width=True,
-                  on_click=navigate_to, args=("Genellenebilirlik Kuramı (G ve D Çalışmaları)",))
-    with st.popover("🤝 Puanlayıcı", key=_ribbon_key("🤝 Puanlayıcı"), on_change="rerun"):
-        st.button("🤝 Puanlayıcı Güvenirliği ve Uyum", key="nav_rater_reliability", use_container_width=True,
-                  on_click=navigate_to, args=("Puanlayıcı Güvenirliği ve Uyum",))
-    with st.popover("📄 Raporlar", key=_ribbon_key("📄 Raporlar"), on_change="rerun"):
-        for label, page in [
-            ("📄 Raporlama", "10. Raporlama"),
-            ("📚 Formüller ve Yöntemler", "11. Formüller ve Yöntemler"),
-            ("❔ Kullanım Kılavuzu", "12. Kullanım Kılavuzu"),
-        ]:
-            st.button(label, key=f"nav_{page}", use_container_width=True,
-                      on_click=navigate_to, args=(page,))
+
+def _nav_family(page):
+    for menu, entries in NAV_GROUPS.items():
+        for label, members in entries:
+            if any(p == page for _, p in members):
+                return menu, label, members
+    return None
+
+
+with _ribbon:
+    for _menu, _entries in NAV_GROUPS.items():
+        with st.popover(_menu, key=_ribbon_key(_menu), on_change="rerun"):
+            for _label, _members in _entries:
+                st.button(_label, key=f"nav_{_members[0][1]}", use_container_width=True,
+                          on_click=navigate_to, args=(_members[0][1],))
     with st.popover("🔐 Oturum", key=_ribbon_key("🔐 Oturum"), on_change="rerun"):
         st.caption(PRIVACY_DISCLOSURE)
         if st.button("🗑️ Oturum Verilerini Temizle", key="clear_privacy_session", use_container_width=True):
@@ -308,9 +268,22 @@ with _ribbon:
 selected_page = st.session_state.nav_page
 # Active-page indication below the ribbon (visible on every width without opening a menu).
 import re as _nav_re
-st.caption("📍 Etkin sayfa: **" + _nav_re.sub(r"^\d+[A-Z]?\.\s*", "", selected_page) + "**")
+_fam = _nav_family(selected_page)
+_active = (_fam[1] if len(_fam[2]) == 1 else f"{_fam[1]} › " + next(m for m, p in _fam[2] if p == selected_page)) if _fam \
+    else _nav_re.sub(r"^\d+[A-Z]?\.\s*", "", selected_page)
+st.caption("📍 Etkin sayfa: **" + _active + "**")
 if st.query_params.get("sayfa") != selected_page:
     st.query_params["sayfa"] = selected_page
+_family = _nav_family(selected_page)
+if _family and len(_family[2]) > 1:
+    _labels = [m for m, _ in _family[2]]
+    _current = next(m for m, p in _family[2] if p == selected_page)
+    _fkey = f"nav_family_{_family[1]}_{st.session_state.get('_ribbon_generation', 0)}"
+    _on = lambda: navigate_to(dict(_family[2])[st.session_state[_fkey]]) if st.session_state.get(_fkey) else None
+    if hasattr(st, "segmented_control"):
+        st.segmented_control(_family[1], _labels, default=_current, key=_fkey, on_change=_on)
+    else:
+        st.radio(_family[1], _labels, index=_labels.index(_current), key=_fkey, horizontal=True, on_change=_on)
 
 # =============================================================================
 # SAYFA 1: ANA SAYFA

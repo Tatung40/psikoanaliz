@@ -52,7 +52,7 @@ class Server:
 
 def upload(page, port, csv):
     page.goto(f"http://127.0.0.1:{port}")
-    nav(page, "📁 Veri Yükleme")
+    nav(page, "Veri Yükleme")
     page.locator("input[type=file]").first.set_input_files(str(csv))
     page.get_by_text("başarıyla yüklendi").wait_for(timeout=60_000)
 
@@ -65,7 +65,17 @@ def ribbon_menus():
 
 
 def nav(page, label):
-    """Navigate through the visible ribbon as a real user would: open menus until the route is found."""
+    """Navigate through the visible ribbon as a real user would: open menus until the route is found.
+    "Entry › Method" opens the menu entry, then picks the method in the shared family selector."""
+    label, _, method = label.partition(" › ")
+    menu = _nav(page, label)
+    if method:
+        page.locator('[data-testid="stButtonGroup"]').first.get_by_text(method, exact=True).click()
+        page.wait_for_timeout(800); wait_idle(page)
+    return menu
+
+
+def _nav(page, label):
     target = page.locator('[data-testid="stPopoverBody"]').get_by_role("button", name=label, exact=True)
     wait_idle(page)
     for menu in ribbon_menus():
@@ -208,7 +218,7 @@ def flow_polytomous(browser, outdir, log, models=("GRM", "PCM", "GPCM", "NRM")):
             with Server(log) as srv:
                 page = browser.new_page(accept_downloads=True)
                 upload(page, srv.port, src)
-                nav(page, "🧬 Çok Kategorili Rapor")
+                nav(page, "Çok Kategorili Modeller › Model Karşılaştırması")
                 page.get_by_text(model, exact=True).first.click(); wait_idle(page)
                 if model == "NRM":
                     box = page.get_by_label("Nominal seçenekler (virgülle)")
@@ -256,7 +266,7 @@ def flow_rsm(browser, outdir, log):
         with Server(log) as srv:
             page = browser.new_page(accept_downloads=True)
             upload(page, srv.port, csv)
-            nav(page, "📏 RSM — Derecelendirme Ölçeği Modeli")
+            nav(page, "Çok Kategorili Modeller › RSM")
             page.get_by_role("button", name="▶️ RSM analizini başlat").click(); wait_idle(page)
             page.get_by_role("tab", name="📈 Grafikler").click()
             rec['panels']=verify_result_panels(page,outdir/'RSM_panel_dom.html')
@@ -295,7 +305,7 @@ def flow_dif(browser, outdir, log):
             with Server(log) as srv:
                 page = browser.new_page(accept_downloads=True)
                 upload(page, srv.port, csv)
-                nav(page, "⚖️ Gözlenen Puan DIF (MH / Lojistik)")
+                nav(page, "Klasik DIF Analizleri")
                 page.get_by_text(label, exact=True).click(); wait_idle(page)
                 page.get_by_role("button", name="▶️ DIF analizini çalıştır").click(); wait_idle(page)
                 rec['panels']=verify_result_panels(page,outdir/f'{method}_panel_dom.html')

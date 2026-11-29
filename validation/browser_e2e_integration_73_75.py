@@ -29,7 +29,7 @@ def run(output,app_python=None,browser_path=None):
                         wait_idle(page)
                     errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
                     upload(page,server.port,ROOT/'tests/fixtures/rasch/data_rasch_inscope.csv')
-                    nav(page,'📐 Rasch Modeli')
+                    nav(page,'İki Kategorili Modeller')
                     click_text('Çıktılar ve Raporlama Seçenekleri')
                     names=['Model özeti, LogLik, AIC/BIC ve yakınsama','Madde parametreleri',
                         'Birey EAP yetenekleri ve posterior SH','Madde/kategori tepki eğrileri',

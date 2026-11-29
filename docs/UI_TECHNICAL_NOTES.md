@@ -15,8 +15,6 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 
 ## app.py
 
-- Python mirt fit_mirt API'sinde yoktur.
-- Formel DIF sayfalarında doğrulama durumu ayrıca belirtilir.
 - Bu kısmi toplamlar tam test puanlarıyla doğrudan karşılaştırılabilir değildir;
 - <div class="success-card"> <b>🧪 Matematiksel Doğrulama ve Eşdeğerlik Kanıtı:</b><br> İkili veri setinde örneklem varyansı (ddof=1) tutarlılığı sağlandığından: <br><b>Cronbach Alfa (α)</b> = {…} | <b>KR-20</b> = {…} <br>Mutlak Fark: <b>{…}</b> (Virgülden sonra 12+ basamak birebir özdeşlik sağlanmıştır). </div>
 - RaschPy) daha farklı değer verebilir.
