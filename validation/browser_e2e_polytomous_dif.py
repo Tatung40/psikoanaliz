@@ -219,7 +219,7 @@ def flow_polytomous(browser, outdir, log, models=("GRM", "PCM", "GPCM", "NRM")):
                 page = browser.new_page(accept_downloads=True)
                 upload(page, srv.port, src)
                 nav(page, "Çok Kategorili Modeller › Model Karşılaştırması")
-                page.get_by_text(model, exact=True).first.click(); wait_idle(page)
+                page.locator("[data-testid=stRadio]").get_by_text(model, exact=True).first.click(); wait_idle(page)
                 if model == "NRM":
                     box = page.get_by_label("Nominal seçenekler (virgülle)")
                     box.fill("A,B,C,D"); box.press("Enter"); wait_idle(page)
