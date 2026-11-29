@@ -1,0 +1,9 @@
+{
+  "model": "Rasch",
+  "N": 100,
+  "dimensions": 2,
+  "fit_seconds": 0.07332113800021034,
+  "report_seconds": 0.7990670049998698,
+  "converged": true,
+  "note": "One software fixture timing only; no P95 or independent scientific evidence"
+}

@@ -45,7 +45,7 @@ def test_library_4pl_default_solver_label_and_output_identity():
 
 def test_binary_route_4pl_default_solver_and_banner():
     x, at = _app("4PL", "MTK: 4PL")
-    assert any("4PL: CERTIFIED" in str(i.value) and "tol ≤ 1e-10" in str(i.value) for i in at.info)
+    assert not any("CERTIFIED" in str(i.value) or "tol ≤" in str(i.value) for i in list(at.info) + list(at.caption))  # banner kept off screen (docs/UI_TECHNICAL_NOTES.md)
     assert at.radio(key="py_mirt_estimation_4PL").value == "MAP"
     at.button(key="py_mirt_run_4PL").click().run()
     assert not at.exception

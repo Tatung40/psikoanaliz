@@ -1,0 +1,243 @@
+"""Global presentation layer: clean user-facing screens, technical content kept in documentation and exports.
+
+Installed once per script run (app.py). Wraps st.info / st.success / st.warning / st.caption / st.markdown,
+st.expander and st.dataframe / st.table at the presentation boundary only:
+- sentences that carry certification narratives, validation paths, engine/solver/tolerance internals, withholding
+  explanations or provenance are not rendered (the full text is listed in docs/UI_TECHNICAL_NOTES.md, generated
+  from the sources by tools/ui_technical_notes.py);
+- data, state and convergence messages are always kept; st.error is never touched;
+- a result that is not certified keeps one short label (UNCERTIFIED_LABEL), so uncertified inference is never shown
+  as validated;
+- headings are shortened (engine names, θ suffixes);
+- status/certification columns are replaced by a short "Durum" label column (blank when certified).
+Statistical engines, gates, withholding and exports are unchanged; a withheld output is still never produced.
+"""
+import re
+import sys
+from contextlib import contextmanager
+from functools import wraps
+
+import pandas as pd
+import streamlit as st
+
+UNCERTIFIED_LABEL = "Doğrulanmamış (keşifsel) sonuç — betimsel yorumlayın."
+LABEL = re.compile(r"NOT CERTIFIED|EXPERIMENTAL|LIMITED EVIDENCE|PARTIAL\b|UNVERIFIED|\bDeneysel\b|keşifsel|doğrulanmamış")
+TECH = re.compile(
+    r"(?i:sertifik|certif|withheld|generated|unverified|unsupported|not executed|kanıt durumu|kanıt denetim|eşdeğerlik|"
+    r"iddia(sı)? (edilmez|yok)|sayısal kanıt|doğrulanmadı|kanıta dayanır|\bKanıt:|protokol|simülasyon|bilimsel kullanım sınır|PDF bu oturumda|RaschPy|doğrulama (kapısı|durumu|kapsamı)|doğrulanmış api|bağımsız (bilimsel )?(doğrula|referans|eşleştirme)|"
+    r"doğrulama:|doğrulaması|sayısal (uyum|uygulama doğrulaması|olarak başarısız)|monte carlo|geri kazanım|kapsama kanıtı|fikstür|fixture|"
+    r"validation/|github|\bcommit\b|\.py\b|\.json\b|\.md\b|Dockerfile|packages\.txt|requirements-repro|\bPR ?#?\d|\b[0-9a-f]{12,40}\b|"
+    r"R mirt|\bR TAM\b|\bTAM\b|FACETS|equateMultiple|kequate|\bplink\b|lavaan|GeneralizIT|Pingouin|Plotly|fit_mirt|public .*API|"
+    r"\bAPI\b|kütüphane|\bmotor(u|lar|ları)?\b|\bv\d+(\.\d+)+|\b\d+\.\d+\.\d+\b|sonuç ekranı sürümü|nine-model|"
+    r"\btol\b|tol=|tolerans|max_iter|n_quadpts|düğüm|quadrature|gauss.hermite|\bGH\d+|çözücü|nlminb|BFGS|"
+    r"\bP\d-C\d\b|\bN\d{3,}/J\d+|\bB\d{1,2}\b|yerel R|derlenecek|"
+    r"(verilmez|sunulmaz|gösterilmez|üretilmez|eklenmez|kapalı(dır)?)\s*[.;]?\s*$)")
+KEEP = re.compile(
+    r"(?i:yükle|seçin|seçilmemiş|sütun|eksik|kayıp|katılımcı|yakınsa(ma(d|yan|ölçüt| ölçüt|yı)|madı|mıyor|dı)|değişti|yeniden (hesapla|başlat|çalıştır)|"
+    r"başarısız|üretilemedi|hesaplanamadı|hesaplanmadı|alınamadı|yapılamadı|oluşturulamadı|gösterilemiyor|hazırlanamadı|seyrek|sınırında|"
+    r"sınır dışı|tamamlandı|uygulandı|geçersiz|tekil|negatif|pozitif tanımlı|bulunamadı|gerekli|dışarıda|dışlan|redded|"
+    r"rapor hatası|hata nedeniyle|kesin sonuç olarak|döndürmedi|hesaplayamadı|kontrol ediliyor|onaylanan|gizlilik)")
+INTERNAL = re.compile(r"(\b(?:core|ui|reports)\.\w+|\b[A-Z]\w*(?:Result|Error|Exception)\b|\bpython_mirt\b|"
+                      r"serializ|no faithful public|@attr|Traceback|\bspec_model\b|Teknik ayrıntı)")
+STRONG = re.compile(r"(?i:sertifik|sayısal kanıt|certif|withheld|not executed|generated|unverified|validation/|github|requirements-repro|eşdeğerlik)")
+FAIL = re.compile(r"(?i:yakınsa|başarısız|üretilemedi|oluşturulamadı|hata)")
+PRE = [(re.compile(p), r) for p, r in (
+    (r"\s*—\s*gerçek araştırma verisi veya bilimsel sertifika değildir", " — gerçek araştırma verisi değildir"),
+    (r"Kütüphane bu model için madde uyum tablosu döndürmedi", "Bu model için madde uyum tablosu alınamadı"),
+    (r"Kütüphane madde uyumu hesaplayamadı", "Madde uyumu hesaplanamadı"))]
+SCRUB = [(re.compile(p), r) for p, r in (
+    (r"\b(UNSUPPORTED|NOT CERTIFIED|EXPERIMENTAL|LIMITED EVIDENCE|GENERATED / UNVERIFIED)\s*[—:-]\s*", ""),
+    (r"\bPython mirt\s+analizi\b", "Analiz"), (r"\bPython mirt\s+(Wright Map|kestirimi?)\b", r"\1"), (r"(?i)\bkütüphane(si)?\s+", ""),
+    (r"\bPython mirt katsayılarından", "model katsayılarından"), (r"\bPython mirt itemfit:\s*", ""), (r"\s*\((Python mirt )?fscores\)", ""),
+    (r"(?i)\bkütüphanenin\s+", ""), (r"\bmotor kuralı", "kural"),
+    (r"\s*\((Python mirt|Plotly|Pingouin)\)", ""), (r"\bPython mirt\s*[—-]?\s*", ""), (r"^\s*:\s*", ""))]
+HEADINGS = [(re.compile(p), r) for p, r in (
+    (r"\s*\((θ|Python mirt|Plotly|Pingouin|R mirt[^)]*)\)", ""),
+    (r"Python mirt Kütüphanesi\s*[—-]\s*(.+?)\s*$", r"\1 Modeli"), (r"\bPython model\b", "Model"),
+    (r"Akademik MTK:\s*Python mirt\s+(\S+)\s+Raporu", r"Akademik Rapor (\1)"), (r"Madde uyumu\s*[—-]\s*Python mirt itemfit", "Madde Uyumu"),
+    (r"\s*[—-]\s*Python mirt\b[^#\n]*$", ""), (r"\bPython mirt( Kütüphanesi)?\s*[—-]?\s*", ""), (r"\bB1[0-9]\s+", ""),
+(r":\s*Çift Motor ve ", ": "), (r"\s+Motoru\b", ""))]
+STATUS_COLS = ("Bilimsel durum", "Kanıt durumu", "Kanıt", "Sertifika", "Sertifika durumu", "Doğrulama", "Doğrulama durumu")
+TECH_EXPANDERS = re.compile(r"(?i)(bilimsel kapsam|doğrulama kapsamı|kanıt durumu|destek matrisi|teknik ayrıntı|kestirim özeti|quadrature|"
+                            r"gerçek destek)")
+_FLAG = "__presentation__"
+
+
+_PROTECTED = None
+
+
+def protected():
+    """Policy-mandated notices (string constants of core/*policy*.py) are scientific gates: always shown verbatim."""
+    global _PROTECTED
+    if _PROTECTED is None:
+        import importlib
+        from pathlib import Path
+        found = set()
+        for f in (Path(__file__).resolve().parents[1] / "core").glob("*policy*.py"):
+            try:
+                mod = importlib.import_module(f"core.{f.stem}")
+            except Exception:
+                continue
+            found |= {v for k, v in vars(mod).items() if k.isupper() and isinstance(v, str) and len(v) > 30}
+        _PROTECTED = frozenset(found)
+    return _PROTECTED
+
+
+def short_status(value):
+    s = str(value)
+    if re.search(r"WITHHELD|KAPSAM DIŞI|OUT OF SCOPE", s):
+        return "Sunulmaz"
+    if re.search(r"EXPERIMENTAL|Deneysel", s):
+        return "Deneysel"
+    if re.search(r"LIMITED", s):
+        return "Sınırlı kanıt"
+    if re.search(r"NOT CERTIFIED|PARTIAL|UNVERIFIED|GENERATED|NOT EXECUTED|doğrulanmamış", s, re.I):
+        return "Doğrulanmamış"
+    return ""
+
+
+def _sentences(text):
+    return [p for p in re.split(r"(?<=[.!?])\s+(?=[A-ZÇĞİÖŞÜ0-9*•⛔✅'\"])|(?<=;)\s+", text) if p.strip()]
+
+
+def clean(text, kind="info"):
+    """Return (rendered text or None, needs_uncertified_label)."""
+    s = str(text)
+    if s.strip() in protected():
+        return s, False
+    if kind == "markdown":
+        if s.lstrip().startswith("#"):
+            return heading(s), False
+        strong = re.search(r"(?i)sertifik|certif|withheld|eşdeğerlik kanıtı|validation/|NOT EXECUTED|UNVERIFIED", s)
+        if strong and not KEEP.search(s):
+            return None, bool(LABEL.search(s))
+        if not (strong or INTERNAL.search(s)):
+            return s, False
+        lines, label = [], False
+        for line in s.split("\n"):
+            if STRONG.search(line) or INTERNAL.search(line) or LABEL.search(line):
+                kept, lab = clean(line, "line")
+                label = label or lab
+                if kept is None:
+                    continue
+                line = re.match(r"\s*", line).group(0) + kept
+            lines.append(line)
+        out = "\n".join(lines)
+        return (out if out.strip() else None), label
+    if " | " in s:   # metadata strips: filter each segment
+        parts = [clean(p, kind) for p in s.split(" | ")]
+        out = " | ".join(p for p, _ in parts if p)
+        return (out or None), any(l for _, l in parts)
+    for pat, rep in PRE:
+        s = pat.sub(rep, s)
+    label, kept, dropped_first = False, [], False
+    for i, sent in enumerate(_sentences(s)):
+        if LABEL.search(sent):
+            label = True
+        if INTERNAL.search(sent) and KEEP.search(sent):   # essential data rule with an internal identifier: scrub it
+            sent = re.sub(r"\s*\([^()]*\b(?:core|ui|reports)\.\w+[^()]*\)|\s*\(doğrulandı\)", "", sent)
+            sent = re.sub(r"\b(\w+ )?motoru(?=[:\s])", lambda m: (m.group(1) or "").rstrip(), sent)
+        if INTERNAL.search(sent) or TECH.search(sent) and (not KEEP.search(sent) or (STRONG.search(sent) and not FAIL.search(sent))):
+            dropped_first = dropped_first or not kept
+            continue
+        for pat, rep in SCRUB:
+            sent = pat.sub(rep, sent)
+        if sent.strip(" .;:—-"):
+            kept.append(sent)
+    out = re.sub(r";$", ".", " ".join(kept).strip())
+    if (dropped_first or out[:1] != s.lstrip()[:1]) and out[:1].islower():
+        out = out[0].upper() + out[1:]
+    out = re.sub(r"([.!?]\s+)([a-zçğıöşü])", lambda m: m.group(1) + m.group(2).upper(), out) if out != s.strip() else out
+    if kind in ("caption", "info") and len(out) > 320 and not KEEP.search(out):
+        out = ""   # long methodological paragraph -> documentation
+    return (out or None), label
+
+
+def heading(text):
+    s = str(text)
+    for pat, rep in HEADINGS:
+        s = pat.sub(rep, s)
+    return re.sub(r"^(\s*#*\s*(?:[^\w\s]\s*)?)([a-zçğıöşü])", lambda m: m.group(1) + m.group(2).upper(), s)
+
+
+def _wrap_message(fn, kind):
+    @wraps(fn)
+    def call(self, body="", *args, **kwargs):
+        if not isinstance(body, str):
+            return fn(self, body, *args, **kwargs)
+        out, label = clean(body, kind)
+        if out is None:
+            return self.caption(UNCERTIFIED_LABEL) if label else None
+        if label and not LABEL.search(out):
+            out = f"{out} ({UNCERTIFIED_LABEL.rstrip('.')})"
+        return fn(self, out, *args, **kwargs)
+    setattr(call, _FLAG, True)
+    return call
+
+
+def _wrap_heading(fn):
+    @wraps(fn)
+    def call(self, body="", *args, **kwargs):
+        return fn(self, heading(body) if isinstance(body, str) else body, *args, **kwargs)
+    setattr(call, _FLAG, True)
+    return call
+
+
+def clean_frame(data):
+    if not isinstance(data, pd.DataFrame):
+        return data
+    df = data
+    cols = [c for c in df.columns if str(c) in STATUS_COLS]
+    if cols:
+        df = df.copy()
+        lab = df[cols].astype(str).agg(" ".join, axis=1).map(short_status)
+        df = df.drop(columns=cols)
+        if lab.ne("").any():
+            df["Durum"] = lab
+    if df.shape[1] == 2 and df.iloc[:, 0].astype(str).isin(STATUS_COLS).any():   # key/value metadata tables
+        key = df.iloc[:, 0].astype(str).isin(STATUS_COLS)
+        df = df.copy() if df is data else df
+        lab = df.loc[key].iloc[:, 1].map(short_status)
+        df = df.loc[~key] if not lab.ne("").any() else df.assign(**{df.columns[1]: df.iloc[:, 1].where(~key, lab)})
+    return df
+
+
+def _wrap_frame(fn):
+    @wraps(fn)
+    def call(self, data=None, *args, **kwargs):
+        return fn(self, clean_frame(data), *args, **kwargs)
+    setattr(call, _FLAG, True)
+    return call
+
+
+@contextmanager
+def _discard(dg):
+    holder = dg.empty()
+    with holder.container():
+        yield None
+    holder.empty()
+
+
+def _wrap_expander(fn):
+    @wraps(fn)
+    def call(self, label, *args, **kwargs):
+        if isinstance(label, str) and TECH_EXPANDERS.search(label):
+            return _discard(self)
+        return fn(self, heading(label) if isinstance(label, str) else label, *args, **kwargs)
+    setattr(call, _FLAG, True)
+    return call
+
+
+WRAPPERS = dict(info=_wrap_message, success=_wrap_message, warning=_wrap_message, caption=_wrap_message, markdown=_wrap_message,
+                title=_wrap_heading, header=_wrap_heading, subheader=_wrap_heading, dataframe=_wrap_frame, table=_wrap_frame,
+                expander=_wrap_expander)
+
+
+def install():
+    """Idempotent; patches DeltaGenerator (columns, containers, sidebar) and the st.* shortcuts."""
+    from streamlit.delta_generator import DeltaGenerator
+    for name, wrap in WRAPPERS.items():
+        orig = getattr(DeltaGenerator, name)
+        if not getattr(orig, _FLAG, False):
+            setattr(DeltaGenerator, name, wrap(orig, name) if wrap is _wrap_message else wrap(orig))
+        setattr(st, name, getattr(st._main, name))
