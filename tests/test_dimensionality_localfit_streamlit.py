@@ -29,7 +29,7 @@ def _data(n=500, k=8, seed=2):
 def _run(page, run_key):
     at = _app(_data(), page)
     at.run(); assert not at.exception
-    assert any(b.key in ("nav_dimensionality", "nav_local_fit") for b in at.button)
+    assert any(b.key == "nav_Boyutluluk ve Faktör Analizi" for b in at.button)   # menu entry: Boyutluluk ve Model Varsayımları
     next(b for b in at.button if b.key == run_key).click()
     if run_key == "dim_run":
         at.number_input(key="dim_reps").set_value(10)
