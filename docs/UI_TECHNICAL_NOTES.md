@@ -101,6 +101,10 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 - Nominal kategoriler için ordinal Infit/Outfit/S-X² sunulmaz.
 - MAP: kütüphane varsayılan önselleri; mevcut bilimsel kullanım sınırları geçerlidir.
 - 4PL çoklu başlangıç: standart hassasiyet (tol 1e-4, max_iter 500); seçilen çözüm sertifikalı 4PL çözücü ayarının (tol ≤ 1e-10) dışındadır.
+- 4PL ML: kütüphane EM d ≥ .5 sınırı kaldırıldı;
+- EM SH'leri bu noktaya ait olmadığından SH/GA üretilmez.
+- aynı olabilirlik d ∈ [0,1] ile L-BFGS-B yöntemiyle iyileştirildi (ΔLogLik +{…}).
+- eşik uyumu tam sertifika değildir.
 - MAP için klasik AIC/BIC karşılaştırması sunulmaz.
 - MAP veya c=0/d=1 sınırlarında Wilks p kapalıdır.
 - bilimsel sertifika anlamına gelmez.

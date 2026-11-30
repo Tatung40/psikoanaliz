@@ -41,6 +41,20 @@
         ],
         "evidence_impact": "3PL/4PL behaviour unchanged; item calibration unchanged; P4-C1 polytomous SE/CI certificates concern item inference, not person scores. Same-parameter EAP vs independent [-6,6] quadrature <= 1e-6 for all six models; real data (707x25) vs R mirt 1.48 fscores 7.3e-7 (1PL), 2.0e-6 (2PL); archived polytomous R fixtures (r_polytomous.json) end-to-end 7.8e-4 (GRM), 2.7e-4 (PCM), 4.4e-3 (GPCM), 2.1e-3 (NRM, sign-aligned)."
       }
+    ],
+    "ui/irt_python_library_view.py": [
+      {
+        "from_sha256": "47aee795fc19903c02480b24b100ad7ddb686007",
+        "to_sha256": "c2cc472fb12d5672578226214b61d74bc0596212",
+        "digest": "git blob (sha1)",
+        "branch": "fix/4pl-ml-upper-bound",
+        "changes": [
+          "4PL ML single-fit library screen: post-EM L-BFGS-B refinement of the same GH marginal likelihood with d in [0,1] (core/irt_4pl_ml_refine.py), only when an item sits on the library d=.5 bound; library a/b/c boxes kept; accepted only if a>0, 0<=c<d<=1 and logLik does not decrease",
+          "EM SEs are not reused after a move (NaN): 4PL ML SE/CI withheld; no new SE/CI/p-values",
+          "MAP, multistart diagnostic table, 1PL-3PL, polytomous, Rasch/RSM/MIRT and the adapter (NON_DIF_IRT lock) unchanged"
+        ],
+        "evidence_impact": "validation/evidence/p4_4pl_ml_bound: vs tight R mirt 1.48 (TOL 1e-8, 20000 cycles, NOT converged - disclosed): a/b .025, c/d .008, |dLL| .026, EAP .007 within registered .05/.02/.5/.02; threshold agreement is not certification. 4PL MAP global-fit, P4-C1 and GH241/GH481 person-scoring certificates untouched."
+      }
     ]
   }
 }
