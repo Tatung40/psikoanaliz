@@ -1,0 +1,70 @@
+{
+ "purpose": "Reconcile person-EAP quadrature settings for GRM/PCM/GPCM/NRM: B14 native mirt.fscores default GH49, archived Python reference GH61, library GH241 (GH121/GH481-verified); archived R mirt 1.48 fscores (101 regular nodes on [-6,6]).",
+ "data": "validation/evidence/r_polytomous.json archived fixtures (synthetic, 300 persons each); no participant data; no new R fit; no Monte Carlo.",
+ "tolerances_declared_before": {
+  "same_fit_EAP": 0.001,
+  "same_fit_posterior_SD": 0.001,
+  "end_to_end_EAP_vs_R": 0.02
+ },
+ "calibration": "fit_python_mirt default GH21 (both production screens); archived GH61 calibration gave EAP<=3.0e-5, SD<=4.0e-5 vs R (registered 1e-3).",
+ "notes": "NRM: identical across GH49/61/241 in this Python mirt build; accuracy separately confirmed by the independent 2401-node quadrature test (<=1e-3). NRM sign aligned to R.",
+ "results": {
+  "GRM": {
+   "n": 300,
+   "order_equal": true,
+   "gh49_vs_gh241_theta": 2.5998365463519857e-06,
+   "gh49_vs_gh241_sd": 5.995847007445043e-06,
+   "gh61_vs_gh241_theta": 1.3280741203991475e-07,
+   "gh61_vs_gh241_sd": 3.7104532041309923e-07,
+   "b14_vs_R_theta": 0.0007795266988975258,
+   "b14_vs_R_sd": 8.128906688553705e-05,
+   "lib_vs_R_theta": 0.0007795504447482005,
+   "lib_vs_R_sd": 8.127412885716723e-05,
+   "mean_diff_lib_R": 0.00045239433350161267,
+   "sd_diff_lib_R": 5.314209274187576e-06
+  },
+  "PCM": {
+   "n": 300,
+   "order_equal": true,
+   "gh49_vs_gh241_theta": 4.822377445479198e-06,
+   "gh49_vs_gh241_sd": 1.129178233039152e-05,
+   "gh61_vs_gh241_theta": 2.9933764619100023e-07,
+   "gh61_vs_gh241_sd": 7.868119815679364e-07,
+   "b14_vs_R_theta": 0.00027254698955764267,
+   "b14_vs_R_sd": 4.347114565866894e-05,
+   "lib_vs_R_theta": 0.0002702004753534215,
+   "lib_vs_R_sd": 4.3478601592483734e-05,
+   "mean_diff_lib_R": 0.0001969526055659069,
+   "sd_diff_lib_R": 4.3391738074882724e-05
+  },
+  "GPCM": {
+   "n": 300,
+   "order_equal": true,
+   "gh49_vs_gh241_theta": 0.00013684354897769424,
+   "gh49_vs_gh241_sd": 0.00027318458062219886,
+   "gh61_vs_gh241_theta": 1.9479402157740466e-05,
+   "gh61_vs_gh241_sd": 3.900096192754887e-05,
+   "b14_vs_R_theta": 0.004360331577649257,
+   "b14_vs_R_sd": 0.0012818538049305106,
+   "lib_vs_R_theta": 0.004360606590318783,
+   "lib_vs_R_sd": 0.0012808112630679491,
+   "mean_diff_lib_R": 0.0004978493381053007,
+   "sd_diff_lib_R": 0.0014100690831758689
+  },
+  "NRM": {
+   "n": 300,
+   "order_equal": true,
+   "gh49_vs_gh241_theta": 1.690782092111931e-08,
+   "gh49_vs_gh241_sd": 3.745327115112218e-08,
+   "gh61_vs_gh241_theta": 5.559923632603159e-10,
+   "gh61_vs_gh241_sd": 1.1517012898920598e-09,
+   "b14_vs_R_theta": 0.0021030196022999714,
+   "b14_vs_R_sd": 0.0004624182696963963,
+   "lib_vs_R_theta": 0.0021030169090168194,
+   "lib_vs_R_sd": 0.0004624179694082686,
+   "mean_diff_lib_R": 8.372885538918609e-05,
+   "sd_diff_lib_R": 9.763741192148068e-05
+  }
+ },
+ "conclusion": "GH49 vs GH241 on the same fit <=2.8e-4 (EAP and SD) for all four models: B14 and library screens agree within 1e-3. Residual end-to-end difference vs R is calibration (GH21) not scoring; max EAP 4.4e-3 (GPCM) <=0.02. B14 code unchanged."
+}
