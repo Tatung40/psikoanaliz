@@ -5,6 +5,7 @@ import pytest
 
 import core.missing_advisor as A
 from core.missing_imputation import METHODS, apply
+from tests._ui_text import notes
 
 ROOT = __import__("pathlib").Path(__file__).resolve().parents[1]
 
@@ -109,9 +110,9 @@ def test_irt_screen_keeps_missing_item_and_shows_advice():
     at.session_state["raw_df"] = x; at.session_state["scored_df"] = x; at.session_state["item_cols"] = list(x)
     at.session_state["nav_page"] = "MTK: 2PL"; at.run()
     assert not at.exception
-    text = " ".join(w.value for w in at.warning)
+    text = " ".join(w.value for w in notes(at))
     assert "Kayıp veri danışmanı" in text and "önerilen birincil yöntem yoktur" in text
-    assert not any("dışarıda bırakılacak" in i.value for i in at.info)               # V4 is not silently excluded
+    assert not any("dışarıda bırakılacak" in i.value for i in notes(at))               # V4 is not silently excluded
     assert any("Kayıp Veri İşlemleri'ne git" in b.label for b in at.button)
     assert at.session_state["scored_df"].isna().sum().sum() == 2                       # nothing imputed or deleted
 
@@ -122,7 +123,7 @@ def test_complete_data_has_no_advisor_and_no_banner():
     at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=300)
     at.session_state["raw_df"] = x; at.session_state["scored_df"] = x; at.session_state["item_cols"] = list(x)
     at.session_state["nav_page"] = "MTK: 2PL"; at.run()
-    assert not at.exception and not any("Kayıp veri" in w.value for w in list(at.warning) + list(at.info))
+    assert not at.exception and not any("Kayıp veri" in w.value for w in notes(at) + notes(at))
 
 
 def test_handoff_applies_on_missing_page_keeps_original_and_returns():
@@ -152,8 +153,8 @@ def test_other_analyses_get_the_shared_advice_without_data_change():
     at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=300)
     at.session_state["raw_df"] = x; at.session_state["scored_df"] = x; at.session_state["item_cols"] = list(x)
     at.session_state["nav_page"] = "4. Test İstatistikleri"; at.run()
-    assert not at.exception and any("Kayıp veri danışmanı" in w.value and "%80" in w.value for w in at.warning)
+    assert not at.exception and any("Kayıp veri danışmanı" in w.value and "%80" in w.value for w in notes(at))
     assert at.session_state["scored_df"].isna().sum().sum() == 2
-    assert not at.dataframe and any("onaylamanızı" in i.value for i in at.info)       # analysis waits for approval
+    assert not at.dataframe and any("onaylamanızı" in i.value for i in notes(at))       # analysis waits for approval
     at.checkbox[0].check().run()
     assert not at.exception and at.session_state["missing_rule_approved"] and at.session_state["scored_df"].isna().sum().sum() == 2

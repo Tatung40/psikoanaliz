@@ -9,6 +9,7 @@ import pytest
 pytest.importorskip("raschpy")
 import core.raschpy_mfrm as RP
 from core.mfrm import MFRMError
+from tests._ui_text import notes
 
 ROOT = Path(__file__).resolve().parents[1]; EX = ROOT / "examples/mfrm"
 EV = json.loads((ROOT / "validation/raschpy_mfrm/evidence.json").read_text())
@@ -159,7 +160,7 @@ def test_page_runs_example_and_isolates_sessions():
     at.run(); assert not at.exception
     at.button(key="rpm_load").click().run(); at.selectbox(key="rpm_model").set_value("matrix").run()
     at.button(key="rpm_run").click().run(); assert not at.exception
-    assert len(at.session_state["rpm_results"]) == 1 and any("Kestirim tamamlandı" in s.value for s in at.success)
+    assert len(at.session_state["rpm_results"]) == 1 and any("Kestirim tamamlandı" in s.value for s in notes(at))
     assert [t.label for t in at.tabs] == ["Genel Bakış", "Parametreler", "Bireyler", "Grafikler", "Tanılar", "İndir"]
     assert not any(e.label == "İleri Düzey / Teknik Ayrıntılar" for e in at.expander)   # technical details: exports/docs only
     assert not at.json and any("Puanlayıcı Katılıkları" in m.value for m in at.markdown)
@@ -222,8 +223,9 @@ def test_page_all_models_render_with_consistent_status(model):
     at.button(key="rpm_run").click().run(); assert not at.exception
     metric = {m.label: m.value for m in at.metric}["Parametre durumu"]
     assert metric == RP.status(model, "parameters")
-    labelled = any("Doğrulanmamış" in x.value for x in at.warning)   # short uncertified parameter label
-    assert labelled == (metric == "NOT CERTIFIED") and not any("NOT CERTIFIED" in w.value for w in at.warning)
+    labelled = any("Sonuçları doğrulanmış bulgu olarak yorumlamayın" in x.value and "Doğrulanmamış" in x.value
+                   for x in notes(at))                              # parameter-level limitation, plain text
+    assert labelled == (metric == "NOT CERTIFIED") and not any("NOT CERTIFIED" in w.value for w in notes(at))
     assert not any("AIC" in b.label for b in at.button)
 
 

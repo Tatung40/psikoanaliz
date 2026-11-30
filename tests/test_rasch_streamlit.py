@@ -4,6 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 from ui import rasch_view as ui
+from tests._ui_text import notes
 
 FIX = Path(__file__).parent / "fixtures" / "rasch"
 APP = str(Path(__file__).resolve().parents[1] / "app.py")
@@ -61,13 +62,13 @@ def test_apptest_rasch_page_runs_and_shows_results():
     at.session_state["nav_page"] = "MTK: Rasch"
     at.run()
     assert not at.exception
-    assert any("MAR" in i.value for i in at.info)                         # missing-data notice
+    assert any("MAR" in i.value for i in notes(at))                         # missing-data notice
     next(b for b in at.button if "Rasch Analizini Başlat" in b.label).click().run()
     assert not at.exception
-    assert any("Rasch analizi tamamlandı" in s.value for s in at.success)
+    assert any("Rasch analizi tamamlandı" in s.value for s in notes(at))
     stored = at.session_state["rasch_result"]["result"]
     assert stored["fit"]["converged"] and stored["ui_settings"]["points"] == 41
     assert any(m.label == "Örtük SS (σ)" for m in at.metric)
     assert any("Infit MNSQ" in df_el.value.columns for df_el in at.dataframe)
     at.selectbox(key="rasch_mnsq").select("0,5–1,5 (ölçme için üretken aralık)").run()
-    assert any("farklı ayarlarla üretildi" in i.value for i in at.info)
+    assert any("farklı ayarlarla üretildi" in i.value for i in notes(at))

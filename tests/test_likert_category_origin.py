@@ -6,6 +6,7 @@ import mirt
 from core.irt_b14 import prepare_polytomous,fit_b14
 from core.irt_python_mirt_report import build_report
 from core.irt_python_mirt_adapter import fit_python_mirt
+from tests._ui_text import notes
 
 @pytest.fixture(scope='module')
 def zero():
@@ -61,7 +62,7 @@ def test_ui_infers_five_not_six_and_retains_original_curve_labels(zero,monkeypat
     at.run()
     assert not at.exception and at.number_input(key='python_mirt_categories_GRM').value==5
     at.button(key='python_mirt_start_GRM').click().run()
-    assert not at.exception and any('Kestirim yakınsadı' in e.value for e in at.success)
+    assert not at.exception and any('Kestirim yakınsadı' in e.value for e in notes(at))
     np.testing.assert_array_equal(calls[0],zero)
     outcome=at.session_state['python_mirt_fit_GRM']['outcome']
     report=build_report(outcome,model='GRM',items=zero.columns,labels=('1','2','3','4','5'))

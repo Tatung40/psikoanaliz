@@ -4,6 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 from ui import rasch_view as ui
+from tests._ui_text import notes
 
 FIX = Path(__file__).parent / "fixtures" / "rasch_b9"
 APP = str(Path(__file__).resolve().parents[1] / "app.py")
@@ -101,7 +102,7 @@ def test_apptest_b9_tabs_fit_q3_and_dif():
     import zipfile
     assert {f"tablolar/{n}.csv" for n in names} <= set(zipfile.ZipFile(io.BytesIO(archive)).namelist())
     at.checkbox(key="rasch_dif_purify").uncheck().run()
-    assert any("farklı grup veya ayarlarla" in i.value for i in at.info)
+    assert any("farklı grup veya ayarlarla" in i.value for i in notes(at))
     # A new B8 run with other settings invalidates the B9 results (session isolation by key).
     at.select_slider(key="rasch_points").set_value(31).run()
     next(b for b in at.button if "Rasch Analizini Başlat" in b.label).click().run()

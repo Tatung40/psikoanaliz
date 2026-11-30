@@ -10,6 +10,7 @@ import pandas as pd
 import pytest
 
 from core.reproducible import begin, decode, finish, python_code, recorded
+from tests._ui_text import notes
 
 
 def _replay(manifest):
@@ -65,7 +66,7 @@ def test_binary_irt_page_code_survives_rerun_and_replays_the_real_fit(model, tmp
     at.button(key=f"py_mirt_run_{model}").click().run()
     at.run()                                         # an ordinary rerun (widget change, tab switch)
     assert not at.exception
-    assert not any("UNSUPPORTED" in i.value for i in at.info)
+    assert not any("UNSUPPORTED" in i.value for i in notes(at))
     manifest = at.session_state["_repro_history"].manifest()
     functions = [c["function"] for c in manifest["calls"]]
     assert manifest["status"] == "GENERATED / UNVERIFIED" and functions[0] == "fit_python_mirt"

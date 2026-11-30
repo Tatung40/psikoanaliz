@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import pytest
+from tests._ui_text import notes
 
 APP = str(Path(__file__).resolve().parents[1] / "app.py")
 
@@ -55,5 +56,5 @@ def test_binary_irt_real_fit_and_download_buttons():
     run.click().run()
     assert not at.exception, [str(e) for e in at.exception]
     assert "1PL" in at.session_state.get("python_mirt_experimental_results", {})
-    assert len(at.success) >= 1
-    assert len(at.info) >= 1
+    assert len(notes(at)) >= 1
+    assert len(notes(at)) >= 1

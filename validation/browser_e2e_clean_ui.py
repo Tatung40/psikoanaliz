@@ -42,6 +42,8 @@ def run(out):
                         assert ov <= 1, (route, f"horizontal overflow {ov}px")
                 page.get_by_role("button", name="Python mirt ile hesapla").click(); wait_idle(page)
                 page.get_by_text("Kestirim yakınsadı").first.wait_for(timeout=180_000); wait_idle(page)
+                boxes = page.locator("[data-testid=stAlertContentInfo], [data-testid=stAlertContentSuccess]").count()
+                assert boxes == 0, (name, f"{boxes} info/success boxes after analysis")
                 hits = FORBIDDEN.findall(body(page)); res["checks"][f"{name}:2PL:post"] = hits or "clean"
                 assert not hits, (name, "2PL post", hits)
                 page.get_by_role("button", name="Excel — tüm tablolar", exact=True).first.wait_for(state="attached", timeout=60_000)   # exports intact

@@ -6,6 +6,7 @@ import pytest
 pytest.importorskip("mirt")
 from streamlit.testing.v1 import AppTest
 from core import example_datasets as ex
+from tests._ui_text import notes
 
 
 def test_bifactor_bound_estimate_is_warned_on_screen():
@@ -24,4 +25,4 @@ def test_bifactor_bound_estimate_is_warned_on_screen():
     import ui.irt_multidim_view as view
     result = at.session_state[view.KEY]["result"]
     assert result["metadata"]["Converged"] and result["metadata"]["At_box_bound"]
-    assert any("Kutu sınırında parametre var" in w.value for w in at.warning)
+    assert any("Kutu sınırında parametre var" in w.value for w in notes(at))

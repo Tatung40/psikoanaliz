@@ -11,6 +11,7 @@ from core import grm_dif as G
 from reports.grm_dif_report import report_tables, bundle
 from scripts.grm_dif_validation import generate
 from ui.grm_dif_view import result_key
+from tests._ui_text import notes
 
 
 def test_research_bundle_has_safe_tables_curves_uncertainty_and_no_responses():
@@ -80,7 +81,7 @@ def test_app_separates_experimental_grm_from_screens_and_invalidates_stale_data(
     assert out["inputs"]["names"] == list(x.columns[:6])
     assert "EXPERIMENTAL" in out["status"]
     at.multiselect(key="grm_anchors").set_value(list(x.columns[:3])).run()
-    assert any("eski sonuç gösterilmiyor" in info.value for info in at.info)
+    assert any("eski sonuç gösterilmiyor" in info.value for info in notes(at))
     bad = x.copy()
     for col in x.columns[:6]:
         bad[col] = bad[col].astype(str).replace({"0": "A", "1": "B", "2": "C"})
