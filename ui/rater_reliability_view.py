@@ -20,6 +20,11 @@ PANELS = [("kategorik", "5. Kategorik Uyum"), ("sirali_surekli", "6. Sıralı ve
           ("sistematik", "7. Sistematik Puanlayıcı Farklılıkları")]
 
 
+def eligible(ids, status):
+    """Method ids whose eligibility (R.applicable, unchanged) is 'Evet'."""
+    return [m for m in ids if status[m][0]]
+
+
 def _csv(df):
     return df.to_csv(index=False).encode("utf-8-sig")
 
@@ -246,17 +251,23 @@ def render():
                                     "Bilimsel sertifika (kapsamlı)": R.certification(m)}
                                    for m, (ok, why) in status.items()]), hide_index=True, use_container_width=True)
     chosen = []
+    if not any(ok for ok, _ in status.values()):
+        st.warning("Bu veri ve ayarlar için uygun yöntem yok; sütun eşleştirmesini ve ölçek düzeyini kontrol edin.")
     for key, title in PANELS:
         groups = {"kategorik": {"kategorik"}, "sirali_surekli": {"sirali", "surekli"}, "sistematik": {"sistematik"}}[key]
         ids = [m for m, meta in R.METHODS.items() if meta["group"] in groups]
         with st.expander(title, expanded=any(m in st.session_state.get("rr_methods", []) for m in ids)):
-            ok_ids = [m for m in ids if status[m][0]]
-            sel = st.multiselect("Yöntemler", ok_ids, default=[m for m in st.session_state.get("rr_methods", []) if m in ok_ids],
-                                 format_func=lambda m: f"{R.METHODS[m]['name']} ({R.METHODS[m]['abbr']})", key=f"rr_sel_{key}")
-            chosen += sel
-            for m in ids:
-                if not status[m][0]:
-                    st.caption(f"⛔ {R.METHODS[m]['name']}: {status[m][1]}")
+            ok_ids = eligible(ids, status)          # only methods marked "Evet" in the Uygun column
+            wkey = f"rr_sel_{key}"
+            if wkey in st.session_state:          # data/settings changed: drop selections that are no longer eligible
+                st.session_state[wkey] = [m for m in st.session_state[wkey] if m in ok_ids]
+            else:
+                st.session_state[wkey] = [m for m in st.session_state.get("rr_methods", []) if m in ok_ids]
+            if ok_ids:
+                chosen += st.multiselect("Yöntemler", ok_ids, format_func=lambda m: f"{R.METHODS[m]['name']} ({R.METHODS[m]['abbr']})",
+                                         key=wkey)
+            else:
+                st.caption("Bu veri ve ayarlar için bu grupta uygun yöntem yok; puanlayıcı/birim sütunlarını veya ölçek düzeyini kontrol edin.")
     fp = hashlib.sha256(json.dumps([st.session_state.get("rr_source"), cfg, sorted(chosen)], default=str).encode()).hexdigest()
     if st.button("Seçili analizleri çalıştır", key="rr_run", type="primary", disabled=not chosen):
         st.session_state["rr_results"] = {"fp": fp, "out": {m: R.run(m, data) for m in chosen}}

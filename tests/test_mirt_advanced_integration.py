@@ -105,7 +105,7 @@ def test_actual_ui_gpcm_bifactor_flow():
     at.selectbox(key='md_model').set_value(list(advr.BIFACTOR_MODELS)[1]).run(); assert not at.exception
     at.text_input(key='md_groups_4').set_value(','.join(map(str, g))).run(); assert not at.exception
     at.button(key='md_run').click().run(); assert not at.exception
-    assert any('Doğrulanmamış' in i.value for i in notes(at))   # uncertified result keeps a short label
+    assert any('betimsel olarak yorumlanmalıdır' in i.value for i in notes(at))   # uncertified result keeps a short label
     assert at.get('download_button')
 
 
@@ -125,8 +125,10 @@ def test_grm_bifactor_default_profile_never_claims_agreement_and_actual_docx(mon
     raw = at.session_state['_academic_history'][page]['docx']; doc = Document(io.BytesIO(raw))
     text = '\n'.join([p.text for p in doc.paragraphs] + [c.text for t in doc.tables for r in t.rows for c in r.cells])
     OUT.mkdir(parents=True, exist_ok=True); (OUT / 'grm_bifactor_default_academic.docx').write_bytes(raw)
-    for needed in ('EXPERIMENTAL / NOT CERTIFIED', 'WITHHELD', 'Item SE/CI', 'core.mirt_advanced.fit_polytomous_bifactor', 'PCM bifactor WITHHELD', 'NOT VALIDATED'):
-        assert needed in text, needed
+    # Academic body: results only; status/engine/withholding narratives stay in the manifest and technical exports.
+    for banned in ('NOT CERTIFIED', 'WITHHELD', 'core.mirt_advanced.fit_polytomous_bifactor', 'NOT VALIDATED'):
+        assert banned not in text, banned
+    assert doc.tables and 'Yöntem ve kestirim ayarları' in text
     assert 'single-fixture R agreement' not in text
 
 

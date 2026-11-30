@@ -217,7 +217,7 @@ def test_actual_network_and_nrm_ui():
     at.selectbox(key="eq_irt_family_False").set_value("NRM (yalnız Haebara bağlantılama)").run()
     at.button(key="eq_irt_run_False").click().run()
     assert not at.exception and not at.error and "EXPERIMENTAL" in _statuses(at)
-    assert any(c.value.startswith("Deneysel") for c in at.caption)   # uncertified result keeps a short label
+    assert any("betimsel olarak yorumlanmalıdır" in c.value for c in at.caption)   # uncertified result keeps a short label
     at = _app("Test Eşitleme: MTK Puan Eşitleme")
     at.selectbox(key="eq_irt_family_True").set_value("NRM (yalnız Haebara bağlantılama)").run()
     assert any("reddedilir" in e.value for e in at.error)

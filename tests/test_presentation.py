@@ -12,7 +12,7 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 from core import example_datasets as E
-from ui.presentation import BLOCKING, INTERNAL, STRONG, UNCERTIFIED_LABEL, clean, clean_frame, heading, route, short_status
+from ui.presentation import BLOCKING, INTERNAL, STRONG, UNCERTIFIED_LABEL, clean, clean_frame, frame_note, heading, route, short_status
 
 ROOT = Path(__file__).resolve().parents[1]
 APP = str(ROOT / "app.py")
@@ -77,8 +77,9 @@ def test_classifier_keeps_data_messages_and_labels_uncertified():
     assert short_status("NUMERICALLY CERTIFIED — x") == "" and short_status("EXPERIMENTAL — NRM") == "Deneysel"
     assert short_status("LIMITED EVIDENCE — 1PL") == "Sınırlı kanıt" and short_status("NOT CERTIFIED") == "Doğrulanmamış"
     df = pd.DataFrame({"Madde": ["a", "b"], "b": [0.1, 0.2], "Kanıt durumu": ["NUMERICALLY CERTIFIED", "EXPERIMENTAL"]})
-    assert list(clean_frame(df).columns) == ["Madde", "b", "Durum"] and list(clean_frame(df).Durum) == ["", "Deneysel"]
-    assert "Kanıt durumu" not in clean_frame(df.iloc[:1]).columns and "Durum" not in clean_frame(df.iloc[:1]).columns
+    assert list(clean_frame(df).columns) == ["Madde", "b"] and frame_note(df) and not frame_note(df.iloc[:1])   # no badge column
+    odd = pd.DataFrame({"Yöntem": ["EAP — NOT CERTIFIED", "MML (CERTIFIED)"]})
+    assert list(clean_frame(odd).Yöntem) == ["EAP", "MML"]
     assert STRONG.search(UNCERTIFIED_LABEL) is None
 
 

@@ -15,7 +15,6 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 
 ## app.py
 
-- Bu kısmi toplamlar tam test puanlarıyla doğrudan karşılaştırılabilir değildir;
 - <div class="success-card"> <b>🧪 Matematiksel Doğrulama ve Eşdeğerlik Kanıtı:</b><br> İkili veri setinde örneklem varyansı (ddof=1) tutarlılığı sağlandığından: <br><b>Cronbach Alfa (α)</b> = {…} | <b>KR-20</b> = {…} <br>Mutlak Fark: <b>{…}</b> (Virgülden sonra 12+ basamak birebir özdeşlik sağlanmıştır). </div>
 - RaschPy) daha farklı değer verebilir.
 - Genel uyum B8 kestirimleri (b, σ, WLE θ) üzerinden yeniden kestirim yapmadan hesaplanır.
@@ -40,7 +39,6 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 - Yedi yöntem — gerçek destek ve kanıt durumu
 - Uysal ve ark. (2019), DOI 10.21031/epod.534312: PDF bu oturumda sağlanmadı; makaleyle eşdeğerlik iddiası yok.
 - Genel FWER sertifikası yok.
-- tam gözlenen bilgi ve çapa belirsizliği.
 - Tek havuzlanmış ML kalibrasyonu, GH61 EAP.
 
 ## ui/dif_classical_view.py
@@ -71,7 +69,6 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 ## ui/generalizability_view.py
 
 - GeneralizIT ANOVA / isteğe bağlı R lme4 REML · Rastgele yüzeyler · Genel sertifika değildir
-- ANOVA dengeli/tam veriyi kullanır.
 - Sabit yüzeyler ve (p:r) × i kapalıdır.
 - G/Phi/D çıkarımları kapalı.
 - Çalıştırılan veri ve ayarları taşıyan .py/ZIP: ortak </> Python Kodları sekmesinde.
@@ -88,7 +85,7 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 - genel sertifika değildir.
 - validation/r_mirt_polytomous) ve Monte Carlo geri kazanımı (validation/POLYTOMOUS_MC_VALIDATION.md);
 - Doğru anahtarına göre 0/1 yapmak istiyorsanız B13 ikili MTK kullanın.
-- RSM, Python mirt fit_mirt API'sinde bulunmadığı için bu pilot sayfada kestirilmez. Tam RSM analizi (ortak adımlar, SH, bilgi, kişi kestirimleri, uyum, RSM–PCM testi) için kenar çubuğundaki 'RSM — Derecelendirme Ölçeği Modeli' sayfasını kullanın.
+- RSM, Python mirt fit_mirt API'sinde bulunmadığı için bu pilot sayfada kestirilmez.
 - Motor çıktılarının varlığı tek başına bilimsel geçerliği kanıtlamaz; model, veri ve bağımsız referans incelemesi gerekir.
 - Kişi kimlikleri eklenmez.
 - Parametre SH, model uyumu ve karşılaştırma yorumları bağımsız doğrulama tamamlanmadan kesin bilimsel kanıt olarak sunulmaz.
@@ -155,7 +152,6 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 - Bu modelin ({…}) parametreleri NOT CERTIFIED: önceden kaydedilmiş geri kazanım ölçütü örnek veri setlerinde karşılanmadı.
 - Standart hatalar: kapsama kanıtı olmayan madde, eşik ve puanlayıcı SE'leri gösterilmez.
 - Bu tablo için bağımsız doğrulama yoktur (NOT CERTIFIED); RaschPy çıktısı olarak betimsel yorumlayın.
-- tüm bireylerin tam tablosu Excel/CSV dosyasındadır.
 - İleri Düzey / Teknik Ayrıntılar
 
 ## ui/rater_reliability_view.py

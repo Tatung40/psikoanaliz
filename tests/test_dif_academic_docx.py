@@ -29,7 +29,7 @@ def test_dif_word_contains_source_tables_and_four_panel_image():
         raw = dif_academic_docx(_result(), "M1")
     doc = Document(BytesIO(raw))
     assert len(doc.inline_shapes) == 1
-    assert any("NOT CERTIFIED" in p.text for p in doc.paragraphs)
+    assert not any("CERTIFIED" in p.text for p in doc.paragraphs)
     assert any("M1" in cell.text for table in doc.tables for row in table.rows for cell in row.cells)
 
 

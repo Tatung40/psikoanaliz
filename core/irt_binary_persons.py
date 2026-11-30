@@ -6,7 +6,7 @@ The posterior SD conditions on fitted items; it is not a frequentist SE/CI.
 import numpy as np
 import pandas as pd
 
-SCORING_VERSION = "binary34-gh121-241-v1"
+SCORING_VERSION = "binary34-gh121-241-481-v2"
 QUADRATURE_TOL = 1e-6
 
 
@@ -29,8 +29,7 @@ def binary_person_abilities(outcome, responses, identifiers=None):
     ids = pd.Series(list(identifiers) if identifiers is not None else np.arange(1, len(x)+1))
     if len(ids) != len(x) or ids.isna().any() or ids.duplicated().any():
         raise ValueError("Kişi kimlikleri aynı satır sırasıyla eksiksiz ve benzersiz olmalıdır.")
-    results = []
-    for nodes in (121, 241):
+    def score(nodes):
         scored = mirt.fscores(fit, x.astype(int), method="EAP", n_quadpts=nodes, person_ids=ids.tolist())
         theta = np.asarray(scored.theta, float).reshape(-1)
         sd = np.asarray(scored.standard_error, float).reshape(-1)
@@ -38,15 +37,25 @@ def binary_person_abilities(outcome, responses, identifiers=None):
             raise ValueError("Kütüphane kişi sırası/boyutu uyuşmuyor.")
         if not np.isfinite(np.r_[theta, sd]).all() or np.any(sd <= 0):
             raise ValueError("Sonlu EAP ve pozitif koşullu posterior SS gerekir.")
-        results.append((theta, sd))
-    delta = max(float(np.max(abs(a-b))) for a,b in zip(results[0], results[1]))
+        return theta, sd
+
+    def gap(a, b):
+        return max(float(np.max(abs(u - v))) for u, v in zip(a, b))
+
+    # Reported values are GH241. Their accuracy is verified against a finer grid under the unchanged tolerance:
+    # GH121 first (registered pair); only if GH121 itself is too coarse, GH241 is checked against GH481.
+    # The tolerance is never relaxed and nothing is shown when GH241 is not within it.
+    g121, g241 = score(121), score(241)
+    results, delta, check = [g121, g241], gap(g121, g241), "GH121"
     if delta > QUADRATURE_TOL:
-        raise ValueError(f"Kişi quadrature denetimi geçmedi: GH121/GH241 farkı {delta:.3g}; çıktı kapalı, otomatik tekrar yok.")
+        delta, check = gap(g241, score(481)), "GH481"
+    if delta > QUADRATURE_TOL:
+        raise ValueError(f"Kişi quadrature denetimi geçmedi: GH241/GH481 farkı {delta:.3g}; çıktı kapalı.")
     theta, sd = results[-1]
     return pd.DataFrame({
         "Birey": ids, "Ham puan": x.sum(axis=1).astype(int),
         "Yetenek (θ)": theta, "SH (θ)": sd, "Posterior SS (θ)": sd,
-        "Yöntem": "EAP (mirt.fscores GH241; GH121 denetimli)",
+        "Yöntem": f"EAP (mirt.fscores GH241; {check} denetimli)",
         "Model": outcome.model,
         "Belirsizlik türü": "Madde kestirimlerine koşullu posterior SS; örnekleme SH/GA değil",
         "Bilimsel durum": "NOT CERTIFIED — kişi geri kazanımı/kapsaması doğrulanmadı",

@@ -9,7 +9,7 @@ st.expander and st.dataframe / st.table at the presentation boundary only:
 - a result that is not certified keeps one short label (UNCERTIFIED_LABEL), so uncertified inference is never shown
   as validated;
 - headings are shortened (engine names, θ suffixes);
-- status/certification columns are replaced by a short "Durum" label column (blank when certified).
+- status/certification columns are dropped; an uncertified row adds one substantive note below the table.
 Statistical engines, gates, withholding and exports are unchanged; a withheld output is still never produced.
 """
 import re
@@ -20,14 +20,14 @@ from functools import wraps
 import pandas as pd
 import streamlit as st
 
-UNCERTIFIED_LABEL = "Doğrulanmamış (keşifsel) sonuç — betimsel yorumlayın."
+UNCERTIFIED_LABEL = "Bu sonuç betimsel olarak yorumlanmalıdır; çıkarımsal karar için kullanılmamalıdır."
 LABEL = re.compile(r"NOT CERTIFIED|EXPERIMENTAL|LIMITED EVIDENCE|PARTIAL\b|UNVERIFIED|\bDeneysel\b|keşifsel|doğrulanmamış")
 TECH = re.compile(
     r"(?i:sertifik|certif|withheld|generated|unverified|unsupported|not executed|kanıt durumu|kanıt denetim|eşdeğerlik|"
     r"iddia(sı)? (edilmez|yok)|sayısal kanıt|doğrulanmadı|kanıta dayanır|\bKanıt:|protokol|simülasyon|bilimsel kullanım sınır|PDF bu oturumda|RaschPy|doğrulama (kapısı|durumu|kapsamı)|doğrulanmış api|bağımsız (bilimsel )?(doğrula|referans|eşleştirme)|"
     r"doğrulama:|doğrulaması|sayısal (uyum|uygulama doğrulaması|olarak başarısız)|monte carlo|geri kazanım|kapsama kanıtı|fikstür|fixture|"
     r"validation/|github|\bcommit\b|\.py\b|\.json\b|\.md\b|Dockerfile|packages\.txt|requirements-repro|\bPR ?#?\d|\b[0-9a-f]{12,40}\b|"
-    r"R mirt|\bR TAM\b|\bTAM\b|FACETS|equateMultiple|kequate|\bplink\b|lavaan|GeneralizIT|Pingouin|Plotly|fit_mirt|public .*API|"
+    r"R mirt|(?-i:\bR TAM\b|\bTAM\b|FACETS)|FACETS|equateMultiple|kequate|\bplink\b|lavaan|GeneralizIT|Pingouin|Plotly|fit_mirt|public .*API|"
     r"\bAPI\b|kütüphane|\bmotor(u|lar|ları)?\b|\bv\d+(\.\d+)+|\b\d+\.\d+\.\d+\b|sonuç ekranı sürümü|nine-model|"
     r"\btol\b|tol=|tolerans|max_iter|n_quadpts|düğüm|quadrature|gauss.hermite|\bGH\d+|çözücü|nlminb|BFGS|"
     r"\bP\d-C\d\b|\bN\d{3,}/J\d+|\bB\d{1,2}\b|yerel R|derlenecek|"
@@ -39,7 +39,7 @@ KEEP = re.compile(
     r"rapor hatası|hata nedeniyle|kesin sonuç olarak|döndürmedi|hesaplayamadı|kontrol ediliyor|onaylanan|gizlilik)")
 INTERNAL = re.compile(r"(\b(?:core|ui|reports)\.\w+|\b[A-Z]\w*(?:Result|Error|Exception)\b|\bpython_mirt\b|"
                       r"serializ|no faithful public|@attr|Traceback|\bspec_model\b|Teknik ayrıntı)")
-STRONG = re.compile(r"(?i:sertifik|sayısal kanıt|certif|withheld|not executed|generated|unverified|validation/|github|requirements-repro|eşdeğerlik)")
+STRONG = re.compile(r"(?i:sertifik|not validated|sayısal kanıt|iddiası? yok|doğrulama kanıtı|bağımsız bilimsel doğrulama|not certified|certif|withheld|not executed|generated|unverified|validation/|github|requirements-repro|eşdeğerlik)")
 FAIL = re.compile(r"(?i:yakınsa|başarısız|üretilemedi|oluşturulamadı|hata)")
 PRE = [(re.compile(p), r) for p, r in (
     (r"\s*—\s*gerçek araştırma verisi veya bilimsel sertifika değildir", " — gerçek araştırma verisi değildir"),
@@ -57,7 +57,8 @@ HEADINGS = [(re.compile(p), r) for p, r in (
     (r"Akademik MTK:\s*Python mirt\s+(\S+)\s+Raporu", r"Akademik Rapor (\1)"), (r"Madde uyumu\s*[—-]\s*Python mirt itemfit", "Madde Uyumu"),
     (r"\s*[—-]\s*Python mirt\b[^#\n]*$", ""), (r"\bPython mirt( Kütüphanesi)?\s*[—-]?\s*", ""), (r"\bB1[0-9]\s+", ""),
 (r":\s*Çift Motor ve ", ": "), (r"\s+Motoru\b", ""))]
-STATUS_COLS = ("Bilimsel durum", "Kanıt durumu", "Kanıt", "Sertifika", "Sertifika durumu", "Doğrulama", "Doğrulama durumu")
+STATUS_COLS = ("Bilimsel durum", "Kanıt durumu", "Kanıt", "Sertifika", "Sertifika durumu", "Doğrulama", "Doğrulama durumu",
+               "Kullanım durumu", "Bilimsel sertifika (kapsamlı)")
 TECH_EXPANDERS = re.compile(r"(?i)(bilimsel kapsam|doğrulama kapsamı|kanıt durumu|destek matrisi|teknik ayrıntı|kestirim özeti|quadrature|"
                             r"gerçek destek)")
 _FLAG = "__presentation__"
@@ -192,8 +193,8 @@ def _wrap_message(fn, kind):
         out, label = clean(body, kind)
         if out is None:
             return _ORIG["caption"](self, UNCERTIFIED_LABEL) if label else None
-        if label and not LABEL.search(out):
-            out = f"{out} ({UNCERTIFIED_LABEL.rstrip('.')})"
+        if label and UNCERTIFIED_LABEL not in out:
+            out = f"{out} {UNCERTIFIED_LABEL}"
         target = route(kind, out)
         if target is None:
             return None
@@ -212,29 +213,48 @@ def _wrap_heading(fn):
     return call
 
 
+def frame_note(data):
+    """True when a status column marks any displayed row as not certified (note rendered below the table)."""
+    if not isinstance(data, pd.DataFrame):
+        return False
+    cols = [c for c in data.columns if str(c) in STATUS_COLS]
+    vals = data[cols].astype(str).agg(" ".join, axis=1) if cols else pd.Series(dtype=str)
+    if data.shape[1] == 2 and data.iloc[:, 0].astype(str).isin(STATUS_COLS).any():
+        vals = pd.concat([vals, data.loc[data.iloc[:, 0].astype(str).isin(STATUS_COLS)].iloc[:, 1].astype(str)])
+    return bool(vals.map(short_status).ne("").any())
+
+
 def clean_frame(data):
+    """Internal status/certification columns (and key/value status rows) are not displayed; nothing replaces them."""
     if not isinstance(data, pd.DataFrame):
         return data
-    df = data
-    cols = [c for c in df.columns if str(c) in STATUS_COLS]
-    if cols:
-        df = df.copy()
-        lab = df[cols].astype(str).agg(" ".join, axis=1).map(short_status)
-        df = df.drop(columns=cols)
-        if lab.ne("").any():
-            df["Durum"] = lab
-    if df.shape[1] == 2 and df.iloc[:, 0].astype(str).isin(STATUS_COLS).any():   # key/value metadata tables
-        key = df.iloc[:, 0].astype(str).isin(STATUS_COLS)
-        df = df.copy() if df is data else df
-        lab = df.loc[key].iloc[:, 1].map(short_status)
-        df = df.loc[~key] if not lab.ne("").any() else df.assign(**{df.columns[1]: df.iloc[:, 1].where(~key, lab)})
+    df = data.drop(columns=[c for c in data.columns if str(c) in STATUS_COLS])
+    if df.shape[1] == 2 and df.iloc[:, 0].astype(str).isin(STATUS_COLS).any():
+        df = df.loc[~df.iloc[:, 0].astype(str).isin(STATUS_COLS)]
+    for c in df.columns:                                  # status words inside other cells
+        if pd.api.types.is_object_dtype(df[c]) or pd.api.types.is_string_dtype(df[c]):
+            df = df.assign(**{c: df[c].map(lambda v: _strip_status(v) if isinstance(v, str) else v)})
+            if data[c].astype(str).str.strip().ne("").any() and df[c].astype(str).str.strip().eq("").all():
+                df = df.drop(columns=[c])                 # column held only internal status labels
     return df
+
+
+STATUS_WORDS = re.compile(r"\s*(?:—|-|:|\()?\s*\b(?:NUMERICALLY |SCOPED )?(?:NOT CERTIFIED|CERTIFIED|UNVERIFIED|APPROVED|"
+                          r"PARTIAL|EXPERIMENTAL|LIMITED EVIDENCE|WITHHELD|GENERATED / UNVERIFIED|NOT EXECUTED|UNSUPPORTED)\b\)?")
+
+
+def _strip_status(v):
+    out = STATUS_WORDS.sub("", v)
+    return v if out == v else out.strip(" —-:;")
 
 
 def _wrap_frame(fn):
     @wraps(fn)
     def call(self, data=None, *args, **kwargs):
-        return fn(self, clean_frame(data), *args, **kwargs)
+        out = fn(self, clean_frame(data), *args, **kwargs)
+        if frame_note(data):
+            _ORIG["caption"](self, UNCERTIFIED_LABEL)
+        return out
     setattr(call, _FLAG, True)
     return call
 

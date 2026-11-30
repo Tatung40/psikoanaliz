@@ -19,7 +19,7 @@ def test_offline_docx_preserves_observed_values_and_embeds_figure():
     doc = Document(BytesIO(raw))
     text = "\n".join(p.text for p in doc.paragraphs)
     assert "123.456" in text
-    assert "Inference not certified" in text
+    assert "not certified" not in text.casefold()   # certification wording stays in the manifest, not the academic body
     assert "Şekil 1" in text
     assert len(doc.inline_shapes) == 1
     assert doc.tables[0].rows[1].cells[1].text == "0.2"

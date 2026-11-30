@@ -65,6 +65,9 @@ jobs:
       - name: Real browser top-ribbon audit (all routes at 1440/390 px; 7 widths; overflow, data, settings, privacy)
         timeout-minutes: 25
         run: python validation/browser_e2e_ribbon_routes.py --output /tmp/ribbon-routes
+      - name: Real browser answer-key workflow (synthetic upload -> raw MC -> key -> score -> 2PL/3PL; desktop and mobile)
+        timeout-minutes: 20
+        run: python validation/browser_e2e_answer_key.py --output /tmp/answer-key
       - name: Real browser clean UI (desktop 1440 / mobile 390; pre- and post-analysis; no certification or technical text)
         timeout-minutes: 15
         run: python validation/browser_e2e_clean_ui.py --output /tmp/clean-ui
