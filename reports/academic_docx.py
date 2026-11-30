@@ -136,6 +136,8 @@ def standardize_document(doc, *, method=None, warnings=(), provenance=None):
     from docx.oxml import OxmlElement
     from docx.oxml.ns import qn
     from core.reproducible import source_commit
+    from reports.itemfit_presentation import format_itemfit_docx
+    format_itemfit_docx(doc)
     body=doc.element.body
     groups={name:[] for name in SECTION_ORDER+(TECHNICAL_SECTION,)};current=SECTION_ORDER[0]
     explicit=set(map(str,warnings));existing={p.text for p in doc.paragraphs}

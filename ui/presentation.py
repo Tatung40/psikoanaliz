@@ -228,6 +228,8 @@ def clean_frame(data):
     """Internal status/certification columns (and key/value status rows) are not displayed; nothing replaces them."""
     if not isinstance(data, pd.DataFrame):
         return data
+    from reports.itemfit_presentation import itemfit_frame
+    data = itemfit_frame(data)
     df = data.drop(columns=[c for c in data.columns if str(c) in STATUS_COLS])
     if df.shape[1] == 2 and df.iloc[:, 0].astype(str).isin(STATUS_COLS).any():
         df = df.loc[~df.iloc[:, 0].astype(str).isin(STATUS_COLS)]
@@ -251,7 +253,10 @@ def _strip_status(v):
 def _wrap_frame(fn):
     @wraps(fn)
     def call(self, data=None, *args, **kwargs):
-        out = fn(self, clean_frame(data), *args, **kwargs)
+        shown = clean_frame(data)
+        out = fn(self, shown, *args, **kwargs)
+        if isinstance(shown, pd.DataFrame) and shown.attrs.get("itemfit_presentation_note"):
+            _ORIG["caption"](self, shown.attrs["itemfit_presentation_note"])
         if frame_note(data):
             _ORIG["caption"](self, UNCERTIFIED_LABEL)
         return out

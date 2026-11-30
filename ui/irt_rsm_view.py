@@ -38,7 +38,8 @@ def _analyse(frame, identification, points, with_lr):
 
 
 def _safe(frame):
-    out = frame.copy()
+    from reports.itemfit_presentation import itemfit_frame
+    out = itemfit_frame(frame).copy()
     for c in out.columns:
         if pd.api.types.is_object_dtype(out[c]) or pd.api.types.is_string_dtype(out[c]):
             out[c] = out[c].map(sanitize_excel_cell)
