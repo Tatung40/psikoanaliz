@@ -2,6 +2,7 @@
 from pathlib import Path
 import pandas as pd
 from streamlit.testing.v1 import AppTest
+from tests._ui_text import has_scripts, scripts
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -41,7 +42,7 @@ def test_optional_multistart_records_the_actual_selected_producer():
         assert manifest['status']=='GENERATED / UNVERIFIED',manifest['unsupported']
         assert len([c for c in manifest['calls'] if c['function']=='multistart'])==1
         assert len(at.session_state['python_mirt_fit_3PL']['multistart'][0])==8
-        compile(next(c.value for c in at.code if c.value.startswith('# PsikoAnaliz reproducible analysis')),'analysis.py','exec')
+        compile(next(c for c in scripts(at) if c.startswith('# PsikoAnaliz reproducible analysis')),'analysis.py','exec')
         at.run()
 
 

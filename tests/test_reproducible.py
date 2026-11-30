@@ -15,6 +15,7 @@ import pytest
 from core import descriptives
 from core.reproducible import (Recorder, Unsupported, begin, bundle, decode, encode,
                                finish, public_call, python_code, recorded)
+from tests._ui_text import has_scripts, scripts
 
 
 def sample():
@@ -157,14 +158,14 @@ render(finish())
 '''
     at = AppTest.from_string(script).run(timeout=30)
     assert not at.exception
-    assert any(t.label == '</> Python Kodları' for t in at.tabs)
-    before = at.code[0].value
+    assert has_scripts(at) and not at.code          # scripts stay in the closed dialog
+    before = scripts(at)[0]
     assert 'GENERATED / UNVERIFIED' in before
     at.number_input[0].set_value(8).run(timeout=30)
-    assert not at.exception and at.code[0].value != before
+    assert not at.exception and scripts(at)[0] != before
     buttons = at.get('download_button')
     assert {b.key for b in buttons} == {'repro_py', 'repro_zip'}
-    assert len(at.code) == 1
+    assert len(scripts(at)) == 1
     assert not any(t.label == 'R' for t in at.tabs)
     assert all('analysis' in b.proto.url or b.proto.url for b in buttons)
 
@@ -225,20 +226,20 @@ def test_real_app_descriptives_current_settings_and_input_change():
         at.session_state[key] = value
     at.run()
     assert not at.exception, [str(e) for e in at.exception]
-    assert any(t.label == '</> Python Kodları' for t in at.tabs)
-    code = next(c.value for c in at.code if 'MANIFEST = ' in c.value)
+    assert has_scripts(at) and not at.code
+    code = next(c for c in scripts(at) if 'MANIFEST = ' in c)
     assert 'describe_items' in code and 'describe_total' in code
     changed = frame.copy()
     changed.iloc[0, 0] = 9.
     at.session_state['scored_df'] = changed
     at.run()
     assert not at.exception, [str(e) for e in at.exception]
-    assert next(c.value for c in at.code if 'MANIFEST = ' in c.value) != code
+    assert next(c for c in scripts(at) if 'MANIFEST = ' in c) != code
     at.session_state['scored_df'] = None
     at.session_state['raw_df'] = None
     at.run()
     assert not at.exception
-    assert not at.code  # No stale downloadable script after data removal.
+    assert not scripts(at) and not at.code  # No stale downloadable script after data removal.
 
 
 def test_preflight_only_never_exports_an_analysis_or_stale_download():
@@ -343,6 +344,6 @@ dimensionality.data_type(pd.DataFrame({'M1': [0, 1], 'M2': [1, 0]}))
 render(finish())
 """).run(timeout=30)
     assert not app.exception
-    assert any(tab.label == '</> Python Kodları' for tab in app.tabs)
+    assert not has_scripts(app)                     # preflight only: no script button, nothing fabricated
     assert not app.info and not app.warning and not app.code
     assert not app.get('download_button')

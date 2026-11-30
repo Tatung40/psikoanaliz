@@ -10,6 +10,7 @@ from docx import Document
 from streamlit.testing.v1 import AppTest
 
 from core import example_datasets as E
+from tests._ui_text import has_scripts, scripts
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -32,7 +33,7 @@ def _assert_python_code_panel(at):
     assert manifest["status"] == "GENERATED / UNVERIFIED", manifest["unsupported"]
     calls = [c["function"] for c in manifest["calls"]]
     assert calls[0] == "fit_python_mirt" and dict(manifest["calls"][0]["arguments"]["values"])["model"] == "2PL"
-    code = [c.value for c in at.code if c.value.startswith("# PsikoAnaliz reproducible analysis")]
+    code = [c for c in scripts(at) if c.startswith("# PsikoAnaliz reproducible analysis")]
     assert len(code) == 1 and '"fit_python_mirt"' in code[0]
     assert any(d.proto.id and "repro_py" in d.proto.id for d in at.get("download_button"))
 

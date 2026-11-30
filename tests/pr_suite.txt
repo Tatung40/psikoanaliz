@@ -112,3 +112,5 @@ tests/test_fit_indices_certification.py
 tests/test_rater_icc2k_ci.py
 tests/test_presentation.py::test_technical_notes_documentation_is_current
 tests/test_presentation.py::test_box_policy_two_exceptions
+tests/test_presentation.py::test_analysis_scripts_dialog_closed_by_default_and_no_refit
+tests/test_presentation.py::test_r_tab_only_for_real_engine_r_scripts

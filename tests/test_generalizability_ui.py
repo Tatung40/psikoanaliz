@@ -2,6 +2,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 from streamlit.testing.v1 import AppTest
+from tests._ui_text import has_scripts, scripts
 
 ROOT=Path(__file__).resolve().parents[1]
 PAGE='Genellenebilirlik Kuramı (G ve D Çalışmaları)'
@@ -43,7 +44,7 @@ def test_stale_all_downloads_and_results_suppressed(change):
 def test_unchanged_results_persist_navigation_and_python_export():
     at=app()
     assert any(b.key=='nav_Genellenebilirlik Kuramı (G ve D Çalışmaları)' for b in at.button)
-    assert any(t.label=='</> Python Kodları' for t in at.tabs)
+    assert has_scripts(at)
     assert {b.key for b in at.get('download_button')} >= {'gt_xlsx','gt_zip','gt_csv','gt_png','repro_py','repro_zip'}
     result=at.session_state['gt_result']
     at.run()

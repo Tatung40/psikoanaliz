@@ -114,3 +114,31 @@ st.error("Analiz başarısız: kestirim yapılamadı.")
     assert route("warning", "Kutu sınırında parametre var.") == "caption" and route("success", "Rapor hazır.") is None
     from core.dif_lord_policy import WARNING
     assert route("warning", WARNING) == "caption" and clean(WARNING, "warning")[0] == WARNING   # policy limitation verbatim
+
+
+def test_analysis_scripts_dialog_closed_by_default_and_no_refit():
+    """Shared 'Analiz Betikleri': no code below results; the dialog shows the same .py bytes; opening it refits nothing."""
+    pytest.importorskip("mirt")
+    from tests._ui_text import has_scripts, scripts
+    page = "MTK: Python mirt 2PL"
+    at = AppTest.from_file(APP, default_timeout=300)
+    for k, v in _state(page).items():
+        at.session_state[k] = v
+    at.run()
+    next(b for b in at.button if b.key and b.key.startswith("python_mirt_start_2PL")).click().run()
+    assert not at.exception and has_scripts(at) and not at.code            # closed by default, nothing below results
+    fit = at.session_state["python_mirt_fit_2PL"]["outcome"]
+    assert any(b.key == "repro_py" for b in at.get("download_button"))
+    code = scripts(at)                                                       # worst case: AppTest reruns the whole script
+    assert not at.exception and at.session_state["python_mirt_fit_2PL"]["outcome"] is fit   # no refit, same result object
+    assert code and "fit_python_mirt" in code[0] and not any(t.label == "R" for t in at.tabs)
+    at.run()                                                                 # closing: dialog not re-rendered, results kept
+    assert not at.code and at.session_state["python_mirt_fit_2PL"]["outcome"] is fit
+    assert_box_policy(at)
+
+
+def test_r_tab_only_for_real_engine_r_scripts():
+    from ui.reproducible_view import r_scripts
+    assert r_scripts({"runtime_sha256": {"core/x.py": "0"}}) == []
+    got = r_scripts({"runtime_sha256": {"scripts/gtheory_reml.R": "0", "missing/none.R": "0"}})
+    assert [p for p, _ in got] == ["scripts/gtheory_reml.R"] and got[0][1] == (ROOT / "scripts/gtheory_reml.R").read_text(encoding="utf-8")

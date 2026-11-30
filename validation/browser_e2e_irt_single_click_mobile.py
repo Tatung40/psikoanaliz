@@ -49,10 +49,18 @@ def run(out):
             res["visible_hits"] = [body[max(0, body.find(w) - 200): body.find(w) + 120] for w in hits]
             assert not hits, res["visible_hits"]
             step("no technical section, certification text, internal class names or stale-code notice")
-            page.get_by_role("tab", name="</> Python Kodları").click(); wait_idle(page)
+            assert page.locator("[data-testid=stMain] [data-testid=stCode]").count() == 0, "no script block below results"
             code = download(page, ".py indir", out).read_text()
             assert "fit_python_mirt" in code and "library_fit_diagnostics" in code
-            step("python code downloadable")
+            page.get_by_role("button", name="Analiz Betikleri").click()
+            dialog = page.get_by_role("dialog"); dialog.wait_for(timeout=30_000)
+            shown = dialog.locator("[data-testid=stCode]").first.inner_text()
+            assert "fit_python_mirt" in shown, "dialog shows the same replay script"
+            ov = page.evaluate("document.documentElement.scrollWidth - window.innerWidth"); assert ov <= 1, f"dialog overflow {ov}px"
+            page.screenshot(path=str(out / "mobile_scripts_dialog.png"))
+            page.keyboard.press("Escape"); dialog.wait_for(state="hidden", timeout=10_000); wait_idle(page)
+            assert page.get_by_text("Kestirim yakınsadı").count() >= 1, "results unchanged after closing the dialog"
+            step("scripts in modal dialog (closed by default); .py downloadable")
             overflow = page.evaluate("document.documentElement.scrollWidth - window.innerWidth")
             assert overflow <= 1, f"horizontal overflow {overflow}px"
             assert not errors, errors
