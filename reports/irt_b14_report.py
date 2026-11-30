@@ -11,7 +11,8 @@ def _safe(v):
     return v
 
 def safe_frame(frame):
-    out=frame.copy()
+    from reports.itemfit_presentation import itemfit_frame
+    out=itemfit_frame(frame).copy()
     for col in out:
         if pd.api.types.is_object_dtype(out[col]) or pd.api.types.is_string_dtype(out[col]):
             out[col]=out[col].map(_safe)

@@ -22,7 +22,8 @@ PAGE_LOCAL = "Yerel Bağımsızlık ve Madde Uyumu"
 
 
 def _safe(df):
-    out = df.map(sanitize_excel_cell)
+    from reports.itemfit_presentation import itemfit_frame
+    out = itemfit_frame(df).map(sanitize_excel_cell)
     out.columns = out.columns.map(sanitize_excel_cell)
     out.index = out.index.map(lambda v: tuple(map(sanitize_excel_cell, v)) if isinstance(v, tuple) else sanitize_excel_cell(v))
     out.index.names = [sanitize_excel_cell(n) for n in out.index.names]
