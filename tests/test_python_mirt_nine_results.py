@@ -9,6 +9,7 @@ import pytest
 from core.irt_python_mirt_adapter import fit_python_mirt
 from core.irt_python_mirt_report import MODELS, BINARY, build_report
 from ui.irt_python_library_view import _csv
+from tests._ui_text import notes
 
 
 @pytest.mark.parametrize('model',['1PL','2PL'])
@@ -156,7 +157,7 @@ def test_actual_streamlit_tables_plots_downloads_and_invalidation(calibrated,mon
         assert cached['key']==(at.session_state[f'python_mirt_fit_{model}']['key'],SCORING_VERSION)
 
     assert {'repro_py','repro_zip'} <= {d.key for d in at.get('download_button')}
-    assert sum('Kestirim yakınsadı' in e.value for e in at.success)==int(bool(outcome.fit.converged))
+    assert sum('Kestirim yakınsadı' in e.value for e in notes(at))==int(bool(outcome.fit.converged))
     parameter_index=1 if model=='NRM' else 2
     pd.testing.assert_frame_equal(at.dataframe[parameter_index].value,report.parameters)
     if model in ('1PL','2PL'):
@@ -175,7 +176,7 @@ def test_actual_streamlit_tables_plots_downloads_and_invalidation(calibrated,mon
     at.session_state[f'python_mirt_fit_{model}']['outcome']=replace(outcome,fit=failed)
     at.run()
     assert any('Kestirim yakınsamadı' in e.value for e in at.error)
-    assert not any('Kestirim yakınsadı' in e.value for e in at.success)
+    assert not any('Kestirim yakınsadı' in e.value for e in notes(at))
     assert len(at.dataframe)==2 and not at.dataframe[1].value.Yakınsama.any()
     at.session_state[f'python_mirt_fit_{model}']['outcome']=outcome
     changed=data.copy();changed.iloc[0,0]=labels[(frame.iloc[0,0]+1)%4] if model=='NRM' else (frame.iloc[0,0]+1)%(2 if model in BINARY else 4)

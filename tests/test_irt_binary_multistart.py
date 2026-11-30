@@ -6,6 +6,7 @@ pytest.importorskip("mirt")
 from core import example_datasets as ex
 from core.irt_binary_multistart import REPLACE_GAP, STARTS, multistart, objective
 from core.irt_python_mirt_adapter import fit_python_mirt
+from tests._ui_text import notes
 
 
 def _x(case):
@@ -61,10 +62,10 @@ def test_screen_multistart_is_opt_in_and_shows_table_and_selected_fit():
     at.checkbox(key="python_mirt_multistart_4PL").check().run()
     at.button(key="python_mirt_start_4PL").click().run()
     assert not at.exception
-    table, notes = at.session_state["python_mirt_fit_4PL"]["multistart"]
+    table, ms_notes = at.session_state["python_mirt_fit_4PL"]["multistart"]
     assert any("Çoklu başlangıç denetimi" in m.value for m in at.markdown)
-    shown = [w.value for w in at.warning]
-    assert all(note in shown for note in notes)               # every multi-start note reaches the screen
-    assert any("Varsayılan başlangıç" in n for n in notes) == (float(table.iloc[0]["En iyiden fark"]) > REPLACE_GAP)
+    shown = [w.value for w in notes(at)]
+    assert all(note in shown for note in ms_notes)            # every multi-start note reaches the screen
+    assert any("Varsayılan başlangıç" in n for n in ms_notes) == (float(table.iloc[0]["En iyiden fark"]) > REPLACE_GAP)
     chosen = at.session_state["python_mirt_fit_4PL"]["outcome"].fit
     assert objective(chosen, "ML") == pytest.approx(table.loc[table["Seçildi"], "Amaç"].item(), abs=1e-9)

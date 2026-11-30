@@ -12,7 +12,7 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 from core import example_datasets as E
-from ui.presentation import INTERNAL, STRONG, UNCERTIFIED_LABEL, clean, clean_frame, heading, short_status
+from ui.presentation import BLOCKING, INTERNAL, STRONG, UNCERTIFIED_LABEL, clean, clean_frame, heading, route, short_status
 
 ROOT = Path(__file__).resolve().parents[1]
 APP = str(ROOT / "app.py")
@@ -55,6 +55,13 @@ def test_rendered_pages_are_clean(page):
         texts = [t.replace("https://github.com/Tatung40/psikoanaliz", "") for t in texts]
     bad = [t for t in texts if FORBIDDEN.search(t) or INTERNAL.search(t)]
     assert not bad, bad
+    assert_box_policy(at)
+
+
+def assert_box_policy(at):
+    """No info/success boxes at all; the only coloured boxes left are actionable blocking warnings (and errors)."""
+    assert not at.info and not at.success, [x.value for x in list(at.info) + list(at.success)]
+    assert all(BLOCKING.search(str(w.value)) for w in at.warning), [w.value for w in at.warning]
 
 
 def test_classifier_keeps_data_messages_and_labels_uncertified():
@@ -80,3 +87,30 @@ def test_technical_notes_documentation_is_current():
     assert r.returncode == 0, r.stderr
     doc = (ROOT / "docs/UI_TECHNICAL_NOTES.md").read_text(encoding="utf-8")
     assert "SCIENTIFIC_CERTIFICATION_POLICY.md" in doc and doc.count("\n- ") > 50
+
+
+def test_box_policy_two_exceptions():
+    script = """
+import streamlit as st
+import ui
+st.dataframe({"b": [0.1]})
+st.info("Her istatistiğin sınıfı tabloda belirtilir.")
+st.success("Rapor hazır.")
+st.success("Kestirim yakınsadı.")
+st.warning("Ham puan karşılaştırması yalnızca eksiksiz yanıtlı 120 kişiyi içerir.")
+st.warning("MML kestirimi yakınsama ölçütünü sağlamadı; sonuçlar geçicidir.")
+st.info("Önce veri yükleyin.")
+st.warning("Python mirt 1.2.0 ile bağımsız R eşdeğerliği doğrulandı (CERTIFIED, tol ≤ 1e-6).")
+st.error("Analiz başarısız: kestirim yapılamadı.")
+"""
+    at = AppTest.from_string(script, default_timeout=30).run()
+    assert not at.exception
+    assert not at.info and not at.success                                    # no blue/green boxes
+    assert [w.value for w in at.warning] == ["MML kestirimi yakınsama ölçütünü sağlamadı; sonuçlar geçicidir.", "Önce veri yükleyin."]
+    caps = [c.value for c in at.caption]                                     # limitation: plain text below the result
+    assert "Ham puan karşılaştırması yalnızca eksiksiz yanıtlı 120 kişiyi içerir." in caps and "Kestirim yakınsadı." in caps
+    assert not any("CERTIFIED" in c or "Rapor hazır" in c for c in caps)
+    assert [e.value for e in at.error] == ["Analiz başarısız: kestirim yapılamadı."]
+    assert route("warning", "Kutu sınırında parametre var.") == "caption" and route("success", "Rapor hazır.") is None
+    from core.dif_lord_policy import WARNING
+    assert route("warning", WARNING) == "caption" and clean(WARNING, "warning")[0] == WARNING   # policy limitation verbatim

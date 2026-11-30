@@ -7,6 +7,7 @@ import pytest
 
 pytest.importorskip("mirt")
 from streamlit.testing.v1 import AppTest
+from tests._ui_text import notes
 
 APP = str(Path(__file__).resolve().parents[1] / "app.py")
 
@@ -27,7 +28,7 @@ def test_comparison_page_fits_all_four_models_on_identical_data():
         at.session_state[key] = value
     at.run()
     assert not at.exception
-    assert any("düğmeye basın" in i.value for i in at.info)
+    assert any("düğmeye basın" in i.value for i in notes(at))
     at.button(key="irt_compare_run").click().run()
     assert not at.exception
     rows = {r["Model"]: r for r in at.session_state["irt_model_comparison"]["rows"]}
@@ -42,4 +43,4 @@ def test_comparison_page_fits_all_four_models_on_identical_data():
     changed = df.copy(); changed.iloc[0, 0] = 1 - changed.iloc[0, 0]
     at.session_state["scored_df"] = changed
     at.run()
-    assert any("geçersizleştirildi" in i.value for i in at.info) and not at.dataframe
+    assert any("geçersizleştirildi" in i.value for i in notes(at)) and not at.dataframe

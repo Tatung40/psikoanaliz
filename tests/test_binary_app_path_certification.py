@@ -11,6 +11,7 @@ from streamlit.testing.v1 import AppTest
 
 from validation.binary_certification.common import simulate
 from validation.binary_certification.g5_identity import closed_form
+from tests._ui_text import notes
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -45,7 +46,7 @@ def test_library_4pl_default_solver_label_and_output_identity():
 
 def test_binary_route_4pl_default_solver_and_banner():
     x, at = _app("4PL", "MTK: 4PL")
-    assert not any("CERTIFIED" in str(i.value) or "tol ≤" in str(i.value) for i in list(at.info) + list(at.caption))  # banner kept off screen (docs/UI_TECHNICAL_NOTES.md)
+    assert not any("CERTIFIED" in str(i.value) or "tol ≤" in str(i.value) for i in notes(at))  # banner kept off screen (docs/UI_TECHNICAL_NOTES.md)
     assert at.radio(key="py_mirt_estimation_4PL").value == "MAP"
     at.button(key="py_mirt_run_4PL").click().run()
     assert not at.exception

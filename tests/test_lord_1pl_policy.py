@@ -9,6 +9,7 @@ import pytest
 from core.dif_lord_policy import protect_result,STATUS,WARNING,DESCRIPTIVE_NOTE
 from core.dif_center import observed,LIMITATIONS
 from reports.dif_center_report import downloads,figure
+from tests._ui_text import notes
 
 ROOT=Path('validation/dif_wald_lord/results')
 
@@ -99,7 +100,7 @@ def test_actual_ui_uses_same_descriptive_status_and_warning(monkeypatch):
     for key,value in values.items():at.session_state[key]=value
     at.run();at.button(key='dc_run').click().run()
     assert not at.exception and not at.error
-    assert any(w.value==WARNING for w in at.warning)
+    assert any(w.value==WARNING for w in notes(at))
     table=next(d.value for d in at.dataframe if {'Method','Statistic','p_adj'}<=set(d.value))
     lord=table.Method.eq('Lord χ²')
     assert table.loc[lord,['p','p_adj']].isna().all().all()

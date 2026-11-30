@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 from core.dif_policy import OBSERVED_SCORE_NOTICE, SCREENING_STATUS, SIBTEST_NOTE
+from tests._ui_text import notes
 
 
 def test_notice_content():
@@ -27,4 +28,4 @@ def test_policy_d_on_actual_screen_and_exports():
         from ui.dif_classical_view import render
         render(st.session_state["d"])
     at = AppTest.from_function(app, default_timeout=120); at.session_state["d"] = d; at.run()
-    assert not at.exception and any(OBSERVED_SCORE_NOTICE == w.value for w in at.warning)
+    assert not at.exception and any(OBSERVED_SCORE_NOTICE == w.value for w in notes(at))

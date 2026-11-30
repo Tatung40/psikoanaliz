@@ -72,6 +72,8 @@ def test_single_click_yields_complete_outputs_and_replayable_code(page, dataset,
     assert not [w for w in at.warning if "eski Word ve Python kodu kapatıldı" in str(w.value)]
     # Clean screens: no technical/validation section, no certification narrative, no internal identifiers.
     assert not [e for e in at.expander if "Doğrulama Ayrıntıları" in str(e.label)]
+    from tests.test_presentation import assert_box_policy
+    assert_box_policy(at)                                   # post-analysis: no info/success boxes; warnings only if blocking
     for element in list(at.info) + list(at.success) + list(at.caption) + list(at.warning):
         assert not INTERNAL.search(str(element.value)) and not STRONG.search(str(element.value)), element.value
     if view:                                                  # display-only change: no refit, code stays valid

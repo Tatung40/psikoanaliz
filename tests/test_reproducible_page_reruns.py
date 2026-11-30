@@ -10,6 +10,7 @@ from core.reproducible import begin, displayed, finish, recorded
 
 pytest.importorskip("mirt")
 from streamlit.testing.v1 import AppTest
+from tests._ui_text import notes
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = [  # page, example dataset, consent checkbox, run button, expected recorded producer
@@ -62,7 +63,7 @@ def test_code_panel_keeps_the_calculation_after_reruns(page, dataset, ack, butto
         assert not at.exception
         assert manifest["status"] == "GENERATED / UNVERIFIED", manifest["unsupported"]
         assert producer in [c["function"] for c in manifest["calls"]]
-        assert not any("UNSUPPORTED" in i.value for i in at.info)
+        assert not any("UNSUPPORTED" in i.value for i in notes(at))
 
 
 def test_bootstrap_dif_stays_explicitly_unsupported_after_rerun():

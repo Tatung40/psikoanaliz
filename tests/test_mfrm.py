@@ -7,6 +7,7 @@ import pandas as pd
 import pytest
 
 import core.mfrm as M
+from tests._ui_text import notes
 
 ROOT = Path(__file__).resolve().parents[1]; EX = ROOT / "examples/mfrm"; ARCH = ROOT / "validation/mfrm/tam_output"
 EVID = json.loads((ROOT / "validation/mfrm/evidence.json").read_text())["outputs"]
@@ -144,7 +145,7 @@ def test_run_button_always_visible_disabled_without_engine(monkeypatch):
     at = AppTest.from_string("from ui.mfrm_view import render\nrender()", default_timeout=120)
     at.run(); at.button(key="mfrm_load").click().run(); assert not at.exception
     btn = at.button(key="mfrm_run"); assert btn.disabled
-    assert any("MFRM motoru kullanılamıyor" in e.value for e in at.error) and not any("Dockerfile" in i.value for i in at.info)   # deployment note: docs/UI_TECHNICAL_NOTES.md
+    assert any("MFRM motoru kullanılamıyor" in e.value for e in at.error) and not any("Dockerfile" in i.value for i in notes(at))   # deployment note: docs/UI_TECHNICAL_NOTES.md
     assert "mfrm_result" not in at.session_state                                    # disabled: no estimate, no fake result
     at.selectbox(key="mfrm_example").set_value("disconnected").run(); at.button(key="mfrm_load").click().run()
     assert at.button(key="mfrm_run").disabled and any("bağlantılı değil" in e.value for e in at.error)

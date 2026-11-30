@@ -8,6 +8,7 @@ import numpy as np, pandas as pd, pytest
 from streamlit.testing.v1 import AppTest
 from core import mirt_advanced_report as advr, mirt_r_backend as rb
 from reports.irt_multidim_report import downloads
+from tests._ui_text import notes
 
 OUT = Path(os.environ.get('MIRT_ADV_ARTIFACTS', '/tmp/mirt_adv_artifacts'))
 
@@ -104,7 +105,7 @@ def test_actual_ui_gpcm_bifactor_flow():
     at.selectbox(key='md_model').set_value(list(advr.BIFACTOR_MODELS)[1]).run(); assert not at.exception
     at.text_input(key='md_groups_4').set_value(','.join(map(str, g))).run(); assert not at.exception
     at.button(key='md_run').click().run(); assert not at.exception
-    assert any('Doğrulanmamış' in i.value for i in list(at.info) + list(at.caption))   # uncertified result keeps a short label
+    assert any('Doğrulanmamış' in i.value for i in notes(at))   # uncertified result keeps a short label
     assert at.get('download_button')
 
 

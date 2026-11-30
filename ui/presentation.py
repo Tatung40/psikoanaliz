@@ -160,6 +160,30 @@ def heading(text):
     return re.sub(r"^(\s*#*\s*(?:[^\w\s]\s*)?)([a-zçğıöşü])", lambda m: m.group(1) + m.group(2).upper(), s)
 
 
+# Box policy (post-analysis screens show results, tables, charts, interpretations and downloads only):
+# - BLOCKING (non-convergence, failed/refused analysis, missing input) -> one actionable st.warning;
+# - other kept info/warning text is a result limitation or data state -> plain-text caption, no coloured box;
+# - st.success -> plain caption only for convergence/data-operation state, otherwise not rendered;
+# - st.error is never touched.
+BLOCKING = re.compile(
+    r"(?i:yakınsa(ma(dı|yan|mış| ölçütünü sağlamadı)|madı|mıyor)|başarısız|(?<!standart )\bhata(sı|lar)?\b|üretilemedi|hesaplanamadı|"
+    r"hesaplanmadı|alınamadı|yapılamadı|oluşturulamadı|hazırlanamadı|bulunamadı|geçersiz|redded|tekil|yükleyin|seçin|seçilmemiş|"
+    r"gerekli|en az|değişti|yeniden (hesapla|başlat|çalıştır)|kullanılamıyor|durduruldu|çalıştırılamadı|kesin sonuç olarak sunulmaz)")
+STATE = re.compile(r"(?i:yakınsadı|tamamlandı|uygulandı|kaydedildi|yüklendi)")
+_ORIG = {}
+
+
+def route(kind, text):
+    """'warning' | 'caption' | None: how a cleaned message is shown."""
+    if kind == "success":
+        return "caption" if STATE.search(text) and not BLOCKING.search(text) else None
+    if kind in ("info", "warning"):
+        if text.strip() in protected():
+            return "caption"            # policy-mandated limitation: verbatim, plain text below the result
+        return "warning" if BLOCKING.search(text) else "caption"
+    return kind
+
+
 def _wrap_message(fn, kind):
     @wraps(fn)
     def call(self, body="", *args, **kwargs):
@@ -167,10 +191,15 @@ def _wrap_message(fn, kind):
             return fn(self, body, *args, **kwargs)
         out, label = clean(body, kind)
         if out is None:
-            return self.caption(UNCERTIFIED_LABEL) if label else None
+            return _ORIG["caption"](self, UNCERTIFIED_LABEL) if label else None
         if label and not LABEL.search(out):
             out = f"{out} ({UNCERTIFIED_LABEL.rstrip('.')})"
-        return fn(self, out, *args, **kwargs)
+        target = route(kind, out)
+        if target is None:
+            return None
+        if target == kind:
+            return fn(self, out, *args, **kwargs)
+        return _ORIG[target](self, out)
     setattr(call, _FLAG, True)
     return call
 
@@ -236,6 +265,8 @@ WRAPPERS = dict(info=_wrap_message, success=_wrap_message, warning=_wrap_message
 def install():
     """Idempotent; patches DeltaGenerator (columns, containers, sidebar) and the st.* shortcuts."""
     from streamlit.delta_generator import DeltaGenerator
+    for name in ("caption", "warning"):
+        _ORIG.setdefault(name, getattr(getattr(DeltaGenerator, name), "__wrapped__", getattr(DeltaGenerator, name)))
     for name, wrap in WRAPPERS.items():
         orig = getattr(DeltaGenerator, name)
         if not getattr(orig, _FLAG, False):

@@ -10,6 +10,7 @@ from core import polytomous_dif as P
 from reports.polytomous_dif_report import report_tables, bundle
 from scripts.polytomous_dif_validation import generate, ANCHORS
 from ui.polytomous_dif_view import result_key
+from tests._ui_text import notes
 
 
 @pytest.mark.parametrize("model", P.MODELS)
@@ -83,7 +84,7 @@ def test_app_model_switch_nominal_labels_stale_results_and_invalid_data():
     at.button(key="poly_run").click().run()
     assert not at.exception and at.session_state["poly_dif_result"]["out"]["model"] == "PCM"
     at.selectbox(key="poly_model").set_value("GPCM").run()
-    assert any("eski sonuç gösterilmiyor" in info.value for info in at.info)
+    assert any("eski sonuç gösterilmiyor" in info.value for info in notes(at))
     at.selectbox(key="poly_model").set_value("RSM").run()
     assert any("yalnız madde konumu" in caption.value for caption in at.caption)
     at.selectbox(key="poly_model").set_value("NRM").run()

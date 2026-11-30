@@ -4,6 +4,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import pytest
+from tests._ui_text import notes
 
 st_testing = pytest.importorskip("streamlit.testing.v1")
 APP = str(Path(__file__).resolve().parents[1] / "app.py")
@@ -44,7 +45,7 @@ def test_new_session_restores_page_from_url_and_warns():
     at.query_params["sayfa"] = "MTK: 1PL"
     at.run()
     assert not at.exception and at.session_state["nav_page"] == "MTK: 1PL"
-    assert any("Sunucu oturumu yenilendi" in w.value for w in at.warning)
+    assert any("Sunucu oturumu yenilendi" in w.value for w in notes(at))
 
 
 def test_manual_navigation_clear_data_and_unknown_page():
