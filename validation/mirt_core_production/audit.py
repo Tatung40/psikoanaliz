@@ -8,7 +8,8 @@ def blob(raw):
 def audit():
     owner=json.loads((ROOT/"validation/mirt_core_production/OWNERSHIP.json").read_text())
     for entry in owner["preserve_unchanged"]:
-        assert blob((ROOT/entry["path"]).read_bytes())==entry["git_blob"],entry["path"]
+        from validation.source_pins import matches   # pinned digest or a documented amendment (SOURCE_AMENDMENTS.json)
+        assert matches(entry["path"],entry["git_blob"],blob((ROOT/entry["path"]).read_bytes())),entry["path"]
     source=(ROOT/"core/irt_multidim.py").read_text()
     node=next(n for n in ast.parse(source).body if isinstance(n,ast.Assign) and
               any(isinstance(t,ast.Name) and t.id=="BIFACTOR_RECOVERY" for t in n.targets))

@@ -15,7 +15,10 @@ from core.academic_visual_catalog import build_visual_catalog
 
 REPORT_STANDARD_VERSION = "2pl-academic-v2"
 SECTION_ORDER = ("Yöntem ve kestirim ayarları", "Bulgular", "Model uyumu", "Tablolar",
-                 "Şekiller", "Bilimsel sınırlılıklar ve uyarılar", "Kaynaklar", "Tekrarlanabilirlik bilgisi")
+                 "Şekiller", "Notlar", "Kaynaklar")
+# Legacy technical content (provenance, package versions) is routed here and not written into the academic report;
+# it stays in the reproducibility manifest and technical exports.
+TECHNICAL_SECTION = "Tekrarlanabilirlik bilgisi"
 
 
 def _section(text):
@@ -26,7 +29,7 @@ def _section(text):
     low=clean.casefold()
     if 'kaynak' in low:return 'Kaynaklar'
     if any(s in low for s in ('sınırl','sınır','uyarı','karar ve')):return SECTION_ORDER[5]
-    if any(s in low for s in ('tekrarlan','yazılım','sürüm')):return SECTION_ORDER[7]
+    if any(s in low for s in ('tekrarlan','yazılım','sürüm')):return TECHNICAL_SECTION
     if any(s in low for s in ('karakteristik','bilgi fonksiyon','grafi','şekil')):return 'Şekiller'
     if any(s in low for s in ('yöntem','yontem','giriş','test özellik')):return SECTION_ORDER[0]
     if 'model uyum' in low:return 'Model uyumu'
@@ -50,6 +53,75 @@ def _number(paragraph, label, value):
     paragraph.paragraph_format.keep_with_next=True
 
 
+TECHNICAL_KEYS = {"motor","engine","max_iter","tol","n_quadpts","iterasyon","serbest_parametre","kullanım durumu","bilimsel durum",
+                  "kanıt durumu","sertifika","rapor standardı","ortam paket sürümleri","kaynak commit","python","üretici",
+                  "sonuç ekranı sürümü","çözücü","quadrature max fark","belirsizlik türü","numerical_status","inferential_status",
+                  "scientific_status","status","engine_version","validation"}
+
+
+def _academic_method(method):
+    """Readable estimation description without engine/solver/certification keys (they stay in technical exports)."""
+    import ast
+    if method is None:return None
+    try:value=ast.literal_eval(str(method))
+    except (ValueError,SyntaxError):value=None
+    if isinstance(value,dict):
+        parts=[f"{k}: {v}" for k,v in value.items() if str(k).strip().casefold() not in TECHNICAL_KEYS and not isinstance(v,(dict,list))]
+        text="; ".join(parts)
+    else:text=str(method)
+    from ui.presentation import clean
+    return clean(text,"caption")[0]
+
+
+def _academic_clean(doc,groups):
+    import re
+    """Remove technical/certification paragraphs and status labels from the academic body (presentation rules of #225)."""
+    from docx.text.paragraph import Paragraph
+    from docx.oxml.ns import qn
+    from ui.presentation import STATUS_COLS, _strip_status, clean
+    for name in list(groups):
+        kept=[]
+        for element in groups[name]:
+            if element.tag==qn('w:p') and not element.xpath('.//w:drawing'):
+                p=Paragraph(element,doc);text=p.text.strip()
+                if text and not p.style.name.startswith('Heading'):
+                    if name==SECTION_ORDER[5] and ('bölümü atlandı' in text or 'Rapor biçimlendirmesi' in text):continue
+                    out,_=clean(text,'warning' if name==SECTION_ORDER[5] else 'caption')
+                    if out is None:continue
+                    out=_strip_status(out)
+                    if not out:continue
+                    if out!=text:
+                        for run in p.runs[1:]:run._r.getparent().remove(run._r)
+                        if p.runs:p.runs[0].text=out
+                        else:p.add_run(out)
+            elif element.tag==qn('w:tbl'):
+                from docx.table import Table
+                table=Table(element,doc)
+                header=[c.text.strip() for c in table.rows[0].cells] if table.rows else []
+                drop=[i for i,h in enumerate(header) if h in STATUS_COLS or h.casefold() in TECHNICAL_KEYS
+                      or re.search(r'(?i)kanıt|doğrulama|sertifika|kapsam durumu',h)]
+                for row in list(table.rows)[1:]:
+                    first=row.cells[0].text.strip().casefold() if row.cells else ''
+                    if first in TECHNICAL_KEYS:row._tr.getparent().remove(row._tr)
+                for row in table.rows:
+                    cells=row._tr.findall(qn('w:tc'))
+                    for i in sorted(drop,reverse=True):
+                        if i<len(cells):row._tr.remove(cells[i])
+                for row in table.rows:
+                    for cell in row.cells:
+                        t=cell.text
+                        new=_strip_status(t) if t else t
+                        if new and len(new)>40:new=clean(new,'caption')[0] or ''
+                        if new!=t:cell.text=new
+                grid=element.find(qn('w:tblGrid'))
+                if grid is not None and drop:
+                    cols=grid.findall(qn('w:gridCol'))
+                    for i in sorted(drop,reverse=True):
+                        if i<len(cols):grid.remove(cols[i])
+            kept.append(element)
+        groups[name]=kept
+
+
 def standardize_document(doc, *, method=None, warnings=(), provenance=None):
     """Apply the reference 2PL hierarchy to an existing document without changing results.
 
@@ -65,11 +137,11 @@ def standardize_document(doc, *, method=None, warnings=(), provenance=None):
     from docx.oxml.ns import qn
     from core.reproducible import source_commit
     body=doc.element.body
-    groups={name:[] for name in SECTION_ORDER};current=SECTION_ORDER[0]
+    groups={name:[] for name in SECTION_ORDER+(TECHNICAL_SECTION,)};current=SECTION_ORDER[0]
     explicit=set(map(str,warnings));existing={p.text for p in doc.paragraphs}
     # A legacy Heading 1 keeps its explanation and its tables/figures together: the whole
     # block moves as one unit, so a table never lands under another section's heading.
-    fixed=set(SECTION_ORDER[5:])|{'Kaynaklar'}
+    fixed=set(SECTION_ORDER[5:])|{'Kaynaklar',TECHNICAL_SECTION}
     block=None
     def flush():
         if block is None:return
@@ -89,7 +161,7 @@ def standardize_document(doc, *, method=None, warnings=(), provenance=None):
             if p.style.name=='Heading 1':
                 flush();current=_section(text)
                 block=dict(section=current,exact=text in SECTION_ORDER,table=False,figure=False,items=[])
-                if text in SECTION_ORDER:continue
+                if text in SECTION_ORDER or current in (SECTION_ORDER[5],TECHNICAL_SECTION):continue   # generic sub-headings dropped
                 p.style='Heading 2'
             if text in explicit:groups[SECTION_ORDER[5]].append(element);continue
             if block is None:
@@ -103,35 +175,24 @@ def standardize_document(doc, *, method=None, warnings=(), provenance=None):
         else:block['items'].append(element)
     flush()
     def paragraph(text,style=None):return doc.add_paragraph(str(text),style)._p
-    if method is not None and str(method) not in existing:groups[SECTION_ORDER[0]].append(paragraph(method))
+    method=_academic_method(method)
+    if method and str(method) not in existing:groups[SECTION_ORDER[0]].append(paragraph(method))
     if not groups[SECTION_ORDER[0]]:
         groups[SECTION_ORDER[0]].append(paragraph('Yöntem ayrıntıları kaynak rapor girdisinde bulunmuyor; kestirim ayarı varsayılmadı.'))
     for note in warnings:
         if str(note) not in existing:groups[SECTION_ORDER[5]].append(paragraph(note))
-    for section,available,reason in (
-        ('Model uyumu',bool(groups['Model uyumu']),'kaynak çıktıda model-uyum istatistiği sağlanmadı'),
-        ('Tablolar',bool(doc.tables),'kaynak çıktıda tablo sağlanmadı'),
-        ('Şekiller',bool(doc.inline_shapes),'kaynak çıktıda gömülebilir grafik sağlanmadı')):
-        if not available:
-            groups[SECTION_ORDER[5]].extend(groups[section]);groups[section]=[]
-            note=section+' bölümü atlandı: '+reason+'; yeni istatistik veya görsel üretilmedi.'
-            if note not in existing:groups[SECTION_ORDER[5]].append(paragraph(note))
-    caution='Rapor biçimlendirmesi bağımsız bilimsel doğrulama veya ek çıkarım yetkisi sağlamaz; kaynak analizdeki bilimsel kapılar korunur.'
-    if caution not in existing:groups[SECTION_ORDER[5]].append(paragraph(caution))
-    packages={}
-    for name in ('python-docx','numpy','pandas','scipy','mirt','pingouin','generalizit'):
-        try:packages[name]=importlib.metadata.version(name)
-        except importlib.metadata.PackageNotFoundError:pass
-    runtime={'Rapor standardı':REPORT_STANDARD_VERSION,'Python':sys.version.split()[0],
-             'Ortam paket sürümleri':packages,'Kaynak commit':source_commit(),**(provenance or {})}
-    for key,value in runtime.items():
-        text=f'{key}: {_value(value)}'
-        if text not in existing:groups[SECTION_ORDER[7]].append(paragraph(text))
+    for section in ('Model uyumu','Tablolar','Şekiller'):
+        if section=='Model uyumu' and not groups[section]:continue
+        if section=='Tablolar' and not doc.tables:groups[SECTION_ORDER[5]].extend(groups[section]);groups[section]=[]
+        if section=='Şekiller' and not doc.inline_shapes:groups[SECTION_ORDER[5]].extend(groups[section]);groups[section]=[]
+    # Academic content only: provenance, package versions, certification narratives and generic cautions stay in the
+    # reproducibility manifest and technical exports (runtime/provenance are not written into the Word report).
+    _academic_clean(doc,groups)
     section_properties=body.find(qn('w:sectPr'))
     for element in list(body):body.remove(element)
     doc.add_heading('Bulgular ve Yorumlar — Sayısal Rapor',0)
     for name,elements in groups.items():
-        if not elements:continue
+        if not elements or name==TECHNICAL_SECTION:continue
         doc.add_heading(name,1)
         for element in elements:body.append(element)
     if section_properties is not None:body.append(section_properties)
@@ -263,7 +324,6 @@ def build_academic_docx(result, *, max_rows_per_table=100, validator=None, title
     doc.add_heading(title or "Bulgular ve Yorumlar — Sayısal Rapor", 0)
     doc.add_paragraph(f"Alan: {source['family']} | Model: {source['model']}")
     doc.add_paragraph(f"N = {source['sample']['n']} | Madde sayısı: {_value(source['sample']['k'])}")
-    doc.add_paragraph("Bu belge hesaplanan sonuçları sunar; kaynak temelli yorum ve istatistiksel çıkarım üretmez.")
     if source.get('metadata',{}).get('sample_basis'):
         doc.add_paragraph('Örneklem kapsamı: '+source['metadata']['sample_basis'])
         doc.add_heading('Yöntem ve kestirim ayarları',level=1)
@@ -324,7 +384,7 @@ def build_academic_docx(result, *, max_rows_per_table=100, validator=None, title
         doc.add_paragraph(f"Not. Kaynak: {spec['source_table']}; x={spec['x']}, y={spec['y']}.")
     warnings = list(source["warnings"]) + manifest["warnings"]
     if warnings:
-        doc.add_heading("Bilimsel sınırlılıklar ve uyarılar", level=1)
+        doc.add_heading("Notlar", level=1)
         for warning in warnings:
             doc.add_paragraph(str(warning), style="List Bullet")
     doc.add_heading("Tekrarlanabilirlik bilgisi", level=1)

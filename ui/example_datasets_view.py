@@ -11,7 +11,7 @@ def discard_results(state,drop_scored=True):
     keep={'raw_df','item_cols','answer_key','id_col','group_col','_example_metadata','_example_active'}
     if not drop_scored:keep.add('scored_df')
     for key in list(state):
-        if key in keep:continue
+        if key in keep or str(key).startswith(('private_file_upload_','ak2_','ak3_','answer_key_file')):continue  # input widgets
         value=state[key]
         if key=='scored_df' or not isinstance(value,(str,int,float,bool,type(None),list,tuple)):
             del state[key]

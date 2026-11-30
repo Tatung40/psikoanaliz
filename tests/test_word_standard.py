@@ -15,8 +15,8 @@ def assert_word_standard(doc):
     headings=[p.text for p in doc.paragraphs if p.style.name=='Heading 1']
     assert headings==[s for s in SECTION_ORDER if s in headings]
     assert len(headings)==len(set(headings))
-    assert headings[0]==SECTION_ORDER[0] and headings[-1]==SECTION_ORDER[-1]
-    assert SECTION_ORDER[5] in headings
+    assert headings[0]==SECTION_ORDER[0]
+    assert not {'Tekrarlanabilirlik bilgisi','Bilimsel sınırlılıklar ve uyarılar'}&set(headings)   # academic body only
     for label,count in [('Tablo',len(doc.tables)),('Şekil',len(doc.inline_shapes))]:
         numbers=[int(m.group(1)) for p in doc.paragraphs if (m:=re.fullmatch(label+r' (\d+)',p.text))]
         assert numbers==list(range(1,count+1)),(label,numbers,count)
@@ -33,8 +33,9 @@ def assert_word_standard(doc):
         assert table.rows[0]._tr.xpath('./w:trPr/w:tblHeader')
         assert table._tbl.xpath('./w:tblPr/w:tblBorders/w:insideV')[0].get(qn('w:val'))=='nil'
     text='\n'.join(p.text for p in doc.paragraphs)
-    assert 'Rapor standardı: 2pl-academic-v2' in text and 'Ortam paket sürümleri:' in text
-    assert 'Bilimsel sınırlılıklar ve uyarılar' in text
+    # Academic body only: provenance/package versions stay in the manifest and technical exports.
+    assert 'Rapor standardı:' not in text and 'Ortam paket sürümleri:' not in text and 'Tekrarlanabilirlik bilgisi' not in text
+    assert 'Bilimsel sınırlılıklar ve uyarılar' not in text and not re.search(r'CERTIFIED|UNVERIFIED|PARTIAL', text)
 
 
 def test_existing_2pl_document_keeps_curves_and_moves_them_before_reproducibility():
@@ -47,7 +48,7 @@ def test_existing_2pl_document_keeps_curves_and_moves_them_before_reproducibilit
     text='\n'.join(p.text for p in doc.paragraphs)
     assert len(doc.inline_shapes)==3 and len(doc.tables)==3
     assert 'M1 ICC' in text and 'M2 ICC' in text
-    assert text.index('Madde karakteristik eğrileri (ICC)')<text.index(SECTION_ORDER[5])<text.index(SECTION_ORDER[7])
+    assert 'Madde karakteristik eğrileri (ICC)' in text and 'Tekrarlanabilirlik bilgisi' not in text
     assert '120' in text
 
 
@@ -75,9 +76,9 @@ def test_legacy_formatting_keeps_actual_cells_images_and_scientific_warnings():
     doc=Document(io.BytesIO(_save(doc)));assert_word_standard(doc)
     assert before==[[c.text for c in r.cells] for r in doc.tables[0].rows]
     text='\n'.join(p.text for p in doc.paragraphs)
-    assert 'NOT CERTIFIED; p/q raporlanmaz.' in text and 'SAĞLANMADI' in text
+    assert 'P/q raporlanmaz.' in text and 'NOT CERTIFIED' not in text and 'SAĞLANMADI' not in text   # note kept; label and provenance (manifest) removed
     assert 'Model uyumu' not in [p.text for p in doc.paragraphs if p.style.name=='Heading 1']
-    assert 'Şekiller bölümü atlandı' in text
+    assert 'bölümü atlandı' not in text and 'Şekiller' not in [p.text for p in doc.paragraphs if p.style.name=='Heading 1']   # generic notes removed
 
 
 def _save(doc):

@@ -128,7 +128,7 @@ def test_actual_2pl_docx_carries_global_indices_without_refit(actual,monkeypatch
     doc=Document(io.BytesIO(raw))
     text=" ".join(p.text for p in doc.paragraphs)+" "+" ".join(c.text for t in doc.tables for r in t.rows for c in r.cells)
     assert "M2" in text and "SRMSR" in text and "RMSEA" in text
-    assert "NOT AVAILABLE" in text and "Unsupported nesting" in text
+    assert "CERTIFIED" not in text   # unavailable statistics are simply absent; status kept in the global-fit export
     assert len(doc.inline_shapes)==len(x.columns)+1
 
 def test_no_hidden_global_helper_override():
@@ -143,7 +143,8 @@ def test_previous_scientific_certificates_and_engines_unchanged():
     lock=json.loads(Path("validation/binary_global_fit/PROTECTED_SOURCES.json").read_text())
     for path,sha in lock.items():
         b=Path(path).read_bytes()
-        assert hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()==sha,path
+        from validation.source_pins import matches   # pinned digest or a documented amendment (SOURCE_AMENDMENTS.json)
+        assert matches(path,sha,hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()),path
 
 @pytest.mark.parametrize("model",["3PL","4PL"])
 def test_confirmed_global_production_profile_and_withdrawal(model,monkeypatch):

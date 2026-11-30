@@ -1,4 +1,5 @@
 """Actual screen outputs, DOCX numbers and fail-closed input changes; no R or Monte Carlo."""
+import re
 import io
 from pathlib import Path
 import pandas as pd
@@ -36,15 +37,20 @@ def _assert_word(at,page):
     from tests.test_word_standard import assert_word_standard
     assert_word_standard(doc)
     assert doc.tables or doc.inline_shapes
-    assert 'NOT IMPLIED' in text or 'legacy_docx' in history[page]
+    assert not re.search(r'CERTIFIED|NOT IMPLIED|Tekrarlanabilirlik bilgisi',text)   # academic body only (manifest keeps provenance)
     if 'result' in history[page]:
         result=history[page]['result']
         cells=' '.join(c.text for t in doc.tables for row in t.rows for c in row.cells)
         # Actual captured numeric cells, using the report engine's declared precision.
-        from reports.academic_docx import _value
-        numbers=[v for rows in result['tables'].values() for row in rows[:100] for v in row.values()
-                 if isinstance(v,(float,int)) and not isinstance(v,bool)]
-        assert all(_value(n) in cells for n in numbers)
+        from reports.academic_docx import _value,TECHNICAL_KEYS
+        from ui.presentation import STATUS_COLS
+        def academic(row):   # solver/engine/status rows and columns are technical (manifest/exports), not academic
+            first=str(next(iter(row.values()),'')).strip().casefold()
+            return first not in TECHNICAL_KEYS
+        numbers=[v for rows in result['tables'].values() for row in rows[:100] if academic(row) for k,v in row.items()
+                 if str(k) not in STATUS_COLS and str(k).casefold() not in TECHNICAL_KEYS
+                 and isinstance(v,(float,int)) and not isinstance(v,bool)]
+        assert all(_value(n) in cells for n in numbers),[n for n in numbers if _value(n) not in cells][:5]
         assert result['sample']['n']>0 and result['model']==page
 
 

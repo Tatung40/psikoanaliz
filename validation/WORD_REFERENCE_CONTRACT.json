@@ -36,9 +36,8 @@
     "Model uyumu",
     "Tablolar",
     "Şekiller",
-    "Bilimsel sınırlılıklar ve uyarılar",
-    "Kaynaklar",
-    "Tekrarlanabilirlik bilgisi"
+    "Notlar",
+    "Kaynaklar"
   ],
   "changes": "Preserve actual content/images; consolidate appended ICC/IIF under Figures before limitations/reproducibility; sequential Word SEQ captions; APA horizontal table rules.",
   "executed_reference_checks": {

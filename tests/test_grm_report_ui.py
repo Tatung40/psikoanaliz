@@ -38,8 +38,8 @@ def test_research_bundle_has_safe_tables_curves_uncertainty_and_no_responses():
         assert cells and all(cell.data_type == "s" for cell in cells)
         doc = Document(io.BytesIO(z.read("GRM_DIF.docx")))
         text = " ".join(p.text for p in doc.paragraphs)
-        assert "R mirt bu doğrulamada çalıştırılmadı" in text
-        assert "EXPERIMENTAL" in text and "PRIVATE_PERSON_123" not in text
+        assert "R mirt bu doğrulamada çalıştırılmadı" not in text   # validation narrative stays out of the academic body
+        assert "EXPERIMENTAL" not in text and "PRIVATE_PERSON_123" not in text
         for name in ("item_1_300dpi.png", "item_2_300dpi.png"):
             picture = Image.open(io.BytesIO(z.read(name)))
             assert picture.size == (2100, 2400)

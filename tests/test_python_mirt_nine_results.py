@@ -10,6 +10,7 @@ from core.irt_python_mirt_adapter import fit_python_mirt
 from core.irt_python_mirt_report import MODELS, BINARY, build_report
 from ui.irt_python_library_view import _csv
 from tests._ui_text import notes
+from ui.presentation import clean_frame
 
 
 @pytest.mark.parametrize('model',['1PL','2PL'])
@@ -132,9 +133,9 @@ def test_actual_streamlit_tables_plots_downloads_and_invalidation(calibrated,mon
     tables={'Rasch':7,'1PL':5,'2PL':5,'3PL':5,'4PL':5,'NRM':4}.get(model,5)  # +1 polytomous P4-C1 SE/CI table (GRM/PCM/GPCM/NRM)
     assert len(at.dataframe)==tables and len(rendered_figures)==4
     if model in ('GRM','PCM','GPCM','NRM'):
-        poly=[d.value for d in at.dataframe if 'Bilimsel durum (GA)' in getattr(d.value,'columns',[])]
+        poly=[d.value for d in at.dataframe if {'SH','%95 GA alt'}<=set(getattr(d.value,'columns',[]))]
         assert len(poly)==1 and {'SH','%95 GA alt','%95 GA üst','SH yöntemi'}<=set(poly[0].columns)
-        assert poly[0]['Bilimsel durum (GA)'].isin(['NOT CERTIFIED']).all() or poly[0]['Bilimsel durum (GA)'].str.startswith('SCOPED CERTIFIED').all()
+        assert 'Bilimsel durum (GA)' not in poly[0].columns   # internal status kept in the SE/CI export, not on screen
         assert {f'python_mirt_poly_ci_{k}_{model}' for k in ('csv','xlsx','zip')}<={b.key for b in at.get('download_button')}
     from tests.reproducible_ui import scientific_downloads
     download_keys={d.key for d in scientific_downloads(at)}
@@ -159,7 +160,7 @@ def test_actual_streamlit_tables_plots_downloads_and_invalidation(calibrated,mon
     assert {'repro_py','repro_zip'} <= {d.key for d in at.get('download_button')}
     assert sum('Kestirim yakınsadı' in e.value for e in notes(at))==int(bool(outcome.fit.converged))
     parameter_index=1 if model=='NRM' else 2
-    pd.testing.assert_frame_equal(at.dataframe[parameter_index].value,report.parameters)
+    pd.testing.assert_frame_equal(at.dataframe[parameter_index].value,clean_frame(report.parameters))
     if model in ('1PL','2PL'):
         label=report.metadata['Kullanım durumu']
         assert 'EXPERIMENTAL' not in label and 'Deneysel' not in label

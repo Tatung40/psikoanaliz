@@ -424,15 +424,6 @@ elif selected_page == "2. Veri Yükleme":
             sel_grp = st.selectbox("Grup / Alt Grup Değişkeni (Cinsiyet, Şube vb.)", grp_opts, index=default_grp_idx)
             st.session_state.group_col = None if sel_grp == "(Yok)" else sel_grp
 
-        with col_type:
-            data_nature = st.radio(
-                "Veri Formatı ve Puanlama Durumu",
-                ["Çoktan Seçmeli Ham Yanıtlar (Cevap anahtarı ile puanlanacak)", 
-                 "Önceden Puanlanmış İkili Veri (0 ve 1)", 
-                 "Çok Kategorili Derecelendirme (Likert 1-5, Rubrik vb.)"],
-                index=0 if len(st.session_state.answer_key) > 0 else (1 if st.session_state.is_dichotomous else 2)
-            )
-
         # Madde Sütunlarını Seçme
         excluded = [c for c in [st.session_state.id_col, st.session_state.group_col] if c is not None]
         suggested_items = [c for c in cols_all if c not in excluded]
@@ -440,9 +431,17 @@ elif selected_page == "2. Veri Yükleme":
         sel_items = st.multiselect(
             "Analiz Edilecek Madde Sütunlarını Seçin",
             options=cols_all,
-            default=st.session_state.item_cols if st.session_state.item_cols else suggested_items
+            default=[c for c in st.session_state.item_cols if c in cols_all] or suggested_items
         )
         st.session_state.item_cols = sel_items
+
+        from ui.answer_key_view import FORMATS, MC, render_answer_key, sync_state
+        sync_state(df, sel_items)   # format follows detection only when data/items change; user choice persists
+        with col_type:
+            st.radio("Veri Formatı ve Puanlama Durumu", FORMATS, key="data_format")
+        if st.session_state.data_format == MC:
+            st.markdown("#### Cevap Anahtarı")
+            render_answer_key(df, sel_items, prefix="ak2")
 
         st.dataframe(df.head(10), use_container_width=True)
 
@@ -474,72 +473,8 @@ elif selected_page == "3. Puanlama & Veri Hazırlama":
         ])
 
         with tab_key:
-            st.markdown("#### Cevap Anahtarı Girişi (0/1 İkili Puanlama)")
-            st.write("Her bir madde için doğru seçeneği belirleyin veya toplu olarak girin:")
-
-            # Hızlı anahtar doldurma
-            col_k1, col_k2 = st.columns([2, 1])
-            with col_k1:
-                batch_key_input = st.text_input("Toplu Anahtar Girişi (Virgülle ayrılmış, örn: A,B,C,D,A,...)", "")
-                if st.button("Toplu Anahtarı Uygula") and batch_key_input:
-                    tokens = [t.strip().upper() for t in batch_key_input.split(",") if t.strip()]
-                    if len(tokens) == len(item_cols):
-                        try:
-                            parsed_key = validate_key(dict(zip(item_cols, tokens)),item_cols,df)
-                            discard_results(st.session_state)
-                            st.session_state.answer_key = parsed_key
-                            for item,value in parsed_key.items():st.session_state["key_"+item]=value
-                        except ValueError as exc:
-                            st.error(str(exc))
-                        else:st.success("Tüm maddelerin cevap anahtarı başarıyla güncellendi!")
-                    else:
-                        st.error(f"Girdiğiniz anahtar sayısı ({len(tokens)}) madde sayısına ({len(item_cols)}) eşit değil.")
-
-            key_file = st.file_uploader("Ayrı cevap anahtarı (CSV/XLSX: madde, dogru_cevap)", type=["csv","xlsx"], key="answer_key_file")
-            if st.button("Anahtar dosyasını uygula", key="answer_key_import") and key_file is not None:
-                try:
-                    parsed_key = read_key(key_file.getvalue(), key_file.name.rsplit(".",1)[-1].lower(), item_cols, df)
-                    discard_results(st.session_state)
-                    st.session_state.answer_key = parsed_key
-                    for item,value in parsed_key.items():st.session_state["key_"+item]=value
-                    st.success("Cevap anahtarı madde adlarıyla eşleştirildi.")
-                except (ValueError,TypeError) as exc:st.error(str(exc))
-
-            # Madde bazında anahtarlar
-            st.markdown("##### Madde Bazında Doğru Cevaplar:")
-            k_cols_ui = st.columns(min(6, len(item_cols)))
-            updated_key = dict(st.session_state.answer_key)
-
-            for idx, item in enumerate(item_cols):
-                with k_cols_ui[idx % len(k_cols_ui)]:
-                    cur_val = str(updated_key.get(item, ""))
-                    new_val = st.text_input(f"{item}", value=cur_val, key=f"key_{item}", max_chars=5, on_change=key_changed).strip().upper()
-                    updated_key[item] = new_val
-
-            st.session_state.answer_key = updated_key
-
-            col_sc1, col_sc2 = st.columns(2)
-            with col_sc1:
-                missing_zero = st.checkbox("Boş bırakılan / cevapsız maddeleri 0 olarak puanla (Başarı testleri için standart)", value=True)
-            with col_sc2:
-                if st.button("🎯 Veriyi Cevap Anahtarına Göre Puanla", type="primary"):
-                    try:
-                        validate_key(st.session_state.answer_key,item_cols,df)
-                    except ValueError as exc:
-                        st.error(str(exc))
-                        stop_page()
-                    scored, diag = score_dichotomous(
-                        df,
-                        item_columns=item_cols,
-                        answer_key=st.session_state.answer_key,
-                        missing_as_zero=missing_zero,
-                        id_column=st.session_state.id_col
-                    )
-                    if st.session_state.group_col in df.columns:
-                        scored[st.session_state.group_col] = df[st.session_state.group_col]
-                    st.session_state.scored_df = scored
-                    st.session_state.is_dichotomous = True
-                    st.success(f"Puanlama başarıyla tamamlandı! ({len(item_cols)} madde puanlandı)")
+            from ui.answer_key_view import render_answer_key
+            render_answer_key(df, item_cols, prefix="ak3")
 
         with tab_rev:
             st.markdown("#### Kuramsal Sınırlara Dayalı Ters Kodlama")

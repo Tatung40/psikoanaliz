@@ -98,5 +98,5 @@ def test_risks_and_failures_stay_visible():
     assert clean("Ön kontrol: 300 kişi × 8 madde; eksik yanıt: 0.", "caption")[0] == "Ön kontrol: 300 kişi × 8 madde; eksik yanıt: 0."
     out, label = clean("NOT CERTIFIED — p/q ve kararlar kapalı; betimsel LR ve kütüphane eğrileri.", "info")
     assert label and (out is None or "NOT CERTIFIED" not in out)   # uncertified result keeps UNCERTIFIED_LABEL
-    assert UNCERTIFIED_LABEL.startswith("Doğrulanmamış")
+    assert UNCERTIFIED_LABEL.startswith("Bu sonuç betimsel")
     assert getattr(st.error, "__presentation__", False) is False   # errors are never filtered

@@ -46,7 +46,7 @@ Marginal ML, normal latent distribution, declared fixed zero loadings; no local 
   "Posterior_covariance_status": "DESCRIPTIVE IDENTITY",
   "Posterior_covariance_reason": "Public mirt posterior moment özdeşliği; sabit maddelere koşullu. Bağımsız R/çıkarımsal sertifika yok.",
   "Posterior_covariance_independent_R_certification": "NOT CERTIFIED",
-  "Derived_diagnostics_seconds": 0.18719021000015346,
+  "Derived_diagnostics_seconds": 0.19810621499982517,
   "Numerical_status": "EXPERIMENTAL / NOT CERTIFIED",
   "Inferential_status": "WITHHELD",
   "Certification_layer": "NUMERICAL IMPLEMENTATION PROFILE, not independent certification of the current data/calibration",
