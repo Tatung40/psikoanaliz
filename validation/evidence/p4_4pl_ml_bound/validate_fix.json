@@ -1,0 +1,41 @@
+{
+ "refinement": {
+  "method": "4pl-ml-dbox01-lbfgsb-v1",
+  "accepted": true,
+  "logLik_em": -8797.477684756046,
+  "logLik": -8795.872927989247,
+  "projected_gradient": 8.559590594075889e-05,
+  "optimizer_success": true,
+  "iterations": 542,
+  "logLik_gain": 1.6047567667992553,
+  "n_d_below_half": 1
+ },
+ "LL_py": -8795.872927989247,
+ "dLL_matched_rect61": 0.026045295053336304,
+ "cmp_vs_Rtight": {
+  "dab": 0.0251978239378583,
+  "dcd": 0.007754108785569036,
+  "icc": 0.005926312820372259,
+  "iif_rel": 0.008510116665497036,
+  "tif_rel": 0.0032902628921983802,
+  "eap": 0.0070944801347021524
+ },
+ "valid": {
+  "a_pos": true,
+  "c_lt_d": true,
+  "c_ge0": true,
+  "d_le1": true,
+  "monotone": true
+ },
+ "R_reference": {
+  "converged": false,
+  "iterations": 20000,
+  "TOL": 1e-08
+ },
+ "pass": {
+  "ab": true,
+  "cd": true,
+  "dLL": true,
+  "EAP": true
+ }
+}

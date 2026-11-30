@@ -124,13 +124,23 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
                     outcome,ms_table,ms_notes=public_call('core.irt_binary_multistart','multistart',x.to_numpy(),model,estimation,**ms_solver)
                     multistart_result=(ms_table,ms_notes)
                 else:outcome=fit_python_mirt(x.to_numpy(),**fit_kwargs)
-            saved=dict(key=key,outcome=outcome,multistart=multistart_result,
+                refinement=None
+                if model=='4PL' and estimation=='ML' and not multi:
+                    # Library EM boxes d to [.5,1]; same likelihood refined with d in [0,1] (core/irt_4pl_ml_refine.py).
+                    # The opt-in multistart diagnostic keeps its documented EM-start table unchanged.
+                    from core.reproducible import public_call
+                    outcome,refinement=public_call('core.irt_4pl_ml_refine','refine_outcome',outcome,x.to_numpy())
+            saved=dict(key=key,outcome=outcome,multistart=multistart_result,refinement_4pl_ml=refinement,
                        global_calibration_profile={"start":"native default","acceleration":"none","selection":"single fit"} if not multi else None)
             st.session_state[f'python_mirt_fit_{model}']=saved
         except Exception as e:
             saved=None;st.error(f'Kestirim yapılamadı: {e}')
     if saved is None:return
     record_displayed(saved['outcome'])
+    if (saved.get('refinement_4pl_ml') or {}).get('accepted'):
+        st.caption('4PL ML: kütüphane EM d ≥ .5 sınırı kaldırıldı; aynı olabilirlik d ∈ [0,1] ile L-BFGS-B yöntemiyle iyileştirildi '
+                   f"(ΔLogLik +{saved['refinement_4pl_ml']['logLik_gain']:.3f}). EM SH'leri bu noktaya ait olmadığından SH/GA üretilmez. "
+                   'R mirt 1.48 sıkı referansı yakınsamadı; eşik uyumu tam sertifika değildir.')
     if saved.get('multistart') is not None:
         ms_table,ms_notes=saved['multistart']
         st.markdown('#### Çoklu başlangıç denetimi')
