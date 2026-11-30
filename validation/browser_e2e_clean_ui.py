@@ -48,6 +48,15 @@ def run(out):
                 assert not hits, (name, "2PL post", hits)
                 page.get_by_role("button", name="Excel — tüm tablolar", exact=True).first.wait_for(state="attached", timeout=60_000)   # exports intact
                 page.screenshot(path=str(out / f"{name}_2pl_result.png"), full_page=True)
+                assert page.locator("[data-testid=stMain] [data-testid=stCode]").count() == 0, "script block below results"
+                page.get_by_role("button", name="Analiz Betikleri").click()
+                dialog = page.get_by_role("dialog"); dialog.wait_for(timeout=30_000)
+                assert "fit_python_mirt" in dialog.locator("[data-testid=stCode]").first.inner_text()
+                if mobile:
+                    assert page.evaluate("document.documentElement.scrollWidth - window.innerWidth") <= 1
+                page.screenshot(path=str(out / f"{name}_scripts_dialog.png"))
+                page.keyboard.press("Escape"); dialog.wait_for(state="hidden", timeout=10_000)
+                res["checks"][f"{name}:scripts_dialog"] = "modal, closed by default"
                 assert not errors, errors
                 page.close()
             res["status"] = "PASS"

@@ -6,6 +6,7 @@ import pytest
 from docx import Document
 from streamlit.testing.v1 import AppTest
 from tests.test_reproducible_page_reruns import _state,CASES
+from tests._ui_text import has_scripts, scripts
 
 ROOT=Path(__file__).resolve().parents[1]
 CTT=['3B. Betimsel İstatistikler','4. Test İstatistikleri','5. Madde Analizi',
@@ -60,7 +61,7 @@ def test_actual_family_word_and_python(page,dataset,ack,button):
     _assert_word(at,page)
     manifest=at.session_state['_repro_history'].manifest()
     assert manifest['status']=='GENERATED / UNVERIFIED',manifest['unsupported']
-    code=[c.value for c in at.code if c.value.startswith('# PsikoAnaliz reproducible analysis')]
+    code=[c for c in scripts(at) if c.startswith('# PsikoAnaliz reproducible analysis')]
     assert len(code)==1;compile(code[0],'analysis.py','exec')
     at.run();_assert_word(at,page)
 
