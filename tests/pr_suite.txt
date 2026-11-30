@@ -128,3 +128,4 @@ tests/test_rater_reliability.py
 tests/test_universal_academic_word.py::test_center_word_and_comparison_word
 tests/test_academic_docx.py
 tests/test_dif_academic_docx.py
+tests/test_grm_report_ui.py
