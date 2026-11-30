@@ -11,5 +11,6 @@ def test_word_export_unexpected_errors_are_visible():
 
 def test_python_panel_reports_missing_or_unsupported_capture():
     view = Path("ui/reproducible_view.py").read_text(encoding="utf-8")
-    assert "kaydedilmiş bir hesaplama çağrısı bulunamadı" in view
-    assert "manifest.get('unsupported', [])" in view
+    # No recorded call -> no script button (nothing fabricated); recorded but unreplayable -> one plain note.
+    assert "if recorder is None or not recorder.calls:\n        return" in view
+    assert "yeniden üretim betiği oluşturulamadı" in view and "PREFLIGHT_ONLY" in view
