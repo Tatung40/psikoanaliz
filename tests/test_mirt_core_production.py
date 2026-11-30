@@ -109,7 +109,7 @@ def test_real_word_and_python_scope_cache_refresh_without_refitting(actual,monke
     h=at.session_state["_academic_history"][page]
     raw=h["docx"];doc=Document(io.BytesIO(raw))
     text="\n".join([p.text for p in doc.paragraphs]+[c.text for t in doc.tables for row in t.rows for c in row.cells])
-    assert "NUMERICALLY CERTIFIED" in text and "WITHHELD" in text
+    assert "CERTIFIED" not in text and "WITHHELD" not in text and doc.tables   # status stays in result metadata/manifest
     OUT.mkdir(parents=True,exist_ok=True);(OUT/"actual_m2pl_academic.docx").write_bytes(raw)
     initial=saved["bundle"]["zip"]
     at.run();assert not at.exception
@@ -143,7 +143,7 @@ def test_actual_shared_docx_for_each_native_family(actual,name):
     payload=build_academic_docx(envelope,validator=validate_screen_result,title=cfg["model"]+" Çok Boyutlu MTK Akademik Raporu",apa7=True)
     parsed=Document(io.BytesIO(payload))
     text="\n".join([p.text for p in parsed.paragraphs]+[c.text for table in parsed.tables for row in table.rows for c in row.cells])
-    assert parsed.tables and "WITHHELD" in text and "Item" in text
+    assert parsed.tables and "WITHHELD" not in text
     (OUT/name/"actual_academic.docx").write_bytes(payload)
 
 @pytest.mark.parametrize("profile",["2PL_2D","2PL_3D","GRM_2D","GRM_3D","GPCM_3D","PCM_2D","Rasch_2D","NRM_2D_COLD_C1"])

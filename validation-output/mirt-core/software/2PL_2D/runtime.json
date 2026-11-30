@@ -2,8 +2,8 @@
   "model": "2PL",
   "N": 400,
   "dimensions": 2,
-  "fit_seconds": 0.23907479399986187,
-  "report_seconds": 0.7497901970000385,
+  "fit_seconds": 0.26908884099975694,
+  "report_seconds": 0.5518735310006377,
   "converged": true,
   "note": "One software fixture timing only; no P95 or independent scientific evidence"
 }

@@ -2,8 +2,8 @@
   "model": "PCM",
   "N": 100,
   "dimensions": 2,
-  "fit_seconds": 0.2191685919997326,
-  "report_seconds": 0.5901400830002785,
+  "fit_seconds": 0.18209198499971535,
+  "report_seconds": 0.6933110489999308,
   "converged": true,
   "note": "One software fixture timing only; no P95 or independent scientific evidence"
 }

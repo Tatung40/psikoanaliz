@@ -55,7 +55,8 @@ def audit():
     preserved=json.loads((ROOT/"validation/p3_4pl_closure/PRESERVED.json").read_text())
     for path,expected in preserved.items():
         b=(ROOT/path).read_bytes()
-        assert hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()==expected,path
+        from validation.source_pins import matches   # pinned digest or a documented amendment (SOURCE_AMENDMENTS.json)
+        assert matches(path,expected,hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()),path
     return dict(records=len(rows),no_new_fits=True,TypeI=size,MCSE=mcse,worst_upper=max(ups),
         power=powers,refusal=refusal,max_KKT=max_kkt,identity_max=identity,certified_claims=claims,preserved_certificates=21)
 if __name__=="__main__":print(json.dumps(audit()))

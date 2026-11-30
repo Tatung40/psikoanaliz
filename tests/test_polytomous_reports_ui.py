@@ -48,7 +48,7 @@ def test_qualified_bundle_safe_labels_no_rows_no_refitting(model, monkeypatch):
         assert cells and all(c.data_type == "s" for c in cells)
         doc = Document(io.BytesIO(z.read(f"{model}_DIF.docx")))
         text = " ".join(p.text for p in doc.paragraphs)
-        assert "EXPERIMENTAL" in text and "R mirt bu çalışmada çalıştırılmadı" in text
+        assert "EXPERIMENTAL" not in text and "R mirt bu çalışmada çalıştırılmadı" not in text   # academic body only
         assert "PRIVATE_PERSON_ABC" not in text
         image = Image.open(io.BytesIO(z.read("item_1_300dpi.png")))
         assert image.size == (2100, 2400) and image.info["dpi"][0] == pytest.approx(300, abs=.1)

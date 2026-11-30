@@ -2,8 +2,8 @@
   "model": "GPCM",
   "N": 100,
   "dimensions": 3,
-  "fit_seconds": 0.41528668099999777,
-  "report_seconds": 1.713584444999924,
+  "fit_seconds": 0.3635599209992506,
+  "report_seconds": 1.3950307630002499,
   "converged": true,
   "note": "One software fixture timing only; no P95 or independent scientific evidence"
 }

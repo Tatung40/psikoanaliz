@@ -58,7 +58,7 @@ HEADINGS = [(re.compile(p), r) for p, r in (
     (r"\s*[—-]\s*Python mirt\b[^#\n]*$", ""), (r"\bPython mirt( Kütüphanesi)?\s*[—-]?\s*", ""), (r"\bB1[0-9]\s+", ""),
 (r":\s*Çift Motor ve ", ": "), (r"\s+Motoru\b", ""))]
 STATUS_COLS = ("Bilimsel durum", "Kanıt durumu", "Kanıt", "Sertifika", "Sertifika durumu", "Doğrulama", "Doğrulama durumu",
-               "Kullanım durumu", "Bilimsel sertifika (kapsamlı)")
+               "Bilimsel sertifika (kapsamlı)")
 TECH_EXPANDERS = re.compile(r"(?i)(bilimsel kapsam|doğrulama kapsamı|kanıt durumu|destek matrisi|teknik ayrıntı|kestirim özeti|quadrature|"
                             r"gerçek destek)")
 _FLAG = "__presentation__"

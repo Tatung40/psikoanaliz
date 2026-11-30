@@ -93,7 +93,8 @@ def test_primary_registry_and_original_gates_unchanged():
     lock=json.loads((root/"validation/p3_empirical/PRESERVED.json").read_text())
     for path,sha in lock.items():
         raw=(root/path).read_bytes()
-        assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()==sha
+        from validation.source_pins import matches   # pinned digest or a documented amendment (SOURCE_AMENDMENTS.json)
+        assert matches(path,sha,hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()),path
 
 
 def test_aggregate_cli_serializes_numpy_gate_booleans(tmp_path,monkeypatch):

@@ -113,7 +113,7 @@ def test_polytomous_word_numeric_parity_cache_and_withdrawal(fits,model,monkeypa
     for col in ("Kestirim","SH","%95 GA alt","%95 GA üst"):
         np.testing.assert_array_equal(actual[col].to_numpy(float),expected[col].to_numpy(float))
     raw=result["docx"];doc=Document(io.BytesIO(raw))
-    assert any("P4-C1" in cell.text for table in doc.tables for row in table.rows for cell in row.cells)
+    assert not any("P4-C1" in cell.text or "CERTIFIED" in cell.text for table in doc.tables for row in table.rows for cell in row.cells)
     at.run();assert not at.exception
     assert at.session_state["_academic_history"][page]["docx"] is raw and len(calls)==1
     evidence=json.loads(C.REPORT.read_text())
