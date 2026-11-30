@@ -1,4 +1,4 @@
-"""3PL/4PL conditional EAP from the supported Python mirt scoring API.
+"""1PL-4PL and GRM/PCM/GPCM/NRM conditional EAP from the supported Python mirt scoring API (mirt.fscores).
 
 No recalibration, finite plotting-grid substitution, or inference certification.
 The posterior SD conditions on fitted items; it is not a frequentist SE/CI.
@@ -6,20 +6,22 @@ The posterior SD conditions on fitted items; it is not a frequentist SE/CI.
 import numpy as np
 import pandas as pd
 
-SCORING_VERSION = "binary34-gh121-241-481-v2"
+SCORING_VERSION = "library-gh121-241-481-v4"
 QUADRATURE_TOL = 1e-6
 
 
 def binary_person_abilities(outcome, responses, identifiers=None):
     import mirt
-    if outcome.model not in ("3PL", "4PL"):
-        raise ValueError("Bu yol yalnız 3PL/4PL içindir; diğer modellerin yolu değiştirilmedi.")
+    poly = outcome.model in ("GRM", "PCM", "GPCM", "NRM")
+    if outcome.model not in ("1PL", "2PL", "3PL", "4PL") and not poly:
+        raise ValueError("Bu yol 1PL-4PL ve GRM/PCM/GPCM/NRM içindir; Rasch, RSM ve çok boyutlu modellerin yolu değiştirilmedi.")
     fit = outcome.fit
     if not bool(getattr(fit, "converged", False)):
         raise ValueError("Yakınsamayan kalibrasyondan kişi kestirimi üretilmez.")
     x = np.asarray(responses, float)
-    if x.ndim != 2 or x.shape[1] != outcome.n_items or not len(x) or not np.isfinite(x).all() or not np.isin(x, [0, 1]).all():
-        raise ValueError("3PL/4PL için aynı madde sırasıyla sonlu 0/1 yanıtları gerekir.")
+    codes = np.arange(int(outcome.n_categories)) if poly and outcome.n_categories else np.array([0, 1])
+    if x.ndim != 2 or x.shape[1] != outcome.n_items or not len(x) or not np.isfinite(x).all() or not np.isin(x, codes).all():
+        raise ValueError("Aynı madde sırasıyla, eksiksiz ve modelin kategori kodlarıyla (0, 1, ...) yanıtlar gerekir.")
     for name, expected in (("latent_mean", [0.]), ("latent_covariance", [[1.]])):
         value = getattr(fit, name, None)
         if value is not None and not np.array_equal(np.asarray(value, float), expected):

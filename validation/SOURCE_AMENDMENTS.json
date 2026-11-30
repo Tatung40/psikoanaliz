@@ -29,6 +29,17 @@
           "reported values remain mirt.fscores EAP GH241; tolerance unchanged; SCORING_VERSION binary34-gh121-241-481-v2"
         ],
         "evidence_impact": "none for registered evidence: archived holdout/synthetic cases pass the original GH121/GH241 check (max 2.7e-14), so their outputs are byte-identical; only data where GH121 is too coarse now receive GH481-verified scores instead of withholding. Real-data check (707x25): GH241/GH481 3.8e-11 (3PL), 1.4e-9 (4PL); R fscores agreement with identical item parameters <= 1.9e-6."
+      },
+      {
+        "from_sha256": "3810387fcdf7e773d04d6abe83a2758245c5c0c9",
+        "to_sha256": "667fa7bc969e2cd458395dbae9890d5964981091",
+        "digest": "git blob (sha1)",
+        "branch": "fix/final-micro-closure",
+        "changes": [
+          "1PL/2PL and GRM/PCM/GPCM/NRM person EAP use the same mirt.fscores GH241 path (GH121/GH481-verified) as 3PL/4PL instead of the 161-point [-4,4] plotting grid; plotting grids, Rasch, RSM, B14 and multidimensional paths unchanged",
+          "SCORING_VERSION library-gh121-241-481-v4; tolerance 1e-6 unchanged"
+        ],
+        "evidence_impact": "3PL/4PL behaviour unchanged; item calibration unchanged; P4-C1 polytomous SE/CI certificates concern item inference, not person scores. Same-parameter EAP vs independent [-6,6] quadrature <= 1e-6 for all six models; real data (707x25) vs R mirt 1.48 fscores 7.3e-7 (1PL), 2.0e-6 (2PL); archived polytomous R fixtures (r_polytomous.json) end-to-end 7.8e-4 (GRM), 2.7e-4 (PCM), 4.4e-3 (GPCM), 2.1e-3 (NRM, sign-aligned)."
       }
     ]
   }

@@ -227,7 +227,7 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
         st.download_button('Madde parametreleri — CSV',_csv(report.parameters),f'{model}_parameters.csv','text/csv',key=f'python_mirt_parameters_csv_{model}',on_click='ignore')
         st.caption('a: ayırt edicilik; b: güçlük/eşik/adım. c/d: alt/üst asimptot. NRM A/D: kategori eğimi/kesişimi; kategori0 referans. SH/GA bu ortak tabloda üretilmez.')
     if outputs['persons']:st.markdown('### Birey Yetenek Kestirimleri (θ)')
-    if outputs['persons']:st.caption('N(0,1) EAP; SH(θ) posterior SS’dir, bilgi SEM’i değildir. '+('Rasch: desteklenen mirt.fscores GH61 API.' if model=='Rasch' else '3PL/4PL: GH121/GH241 denetimli koşullu posterior; kişi kapsaması NOT CERTIFIED.' if model in ('3PL','4PL') else '161 noktalı [-4,4] ızgara.'))
+    if outputs['persons']:st.caption('N(0,1) EAP; SH(θ) posterior SS’dir, bilgi SEM’i değildir. '+('Rasch: desteklenen mirt.fscores GH61 API.' if model=='Rasch' else 'GH241 koşullu posterior (GH121/GH481 denetimli); kişi kapsaması NOT CERTIFIED.' if model in ('1PL','2PL','3PL','4PL','GRM','PCM','GPCM','NRM') else '161 noktalı [-4,4] ızgara.'))
     if outputs['persons'] and (report.metadata.get('Yakınsama') is not True or report.errors):
         st.warning('Yakınsama veya rapor hatası nedeniyle kişi kestirimleri kesin sonuç olarak sunulmaz.')
     elif outputs['persons'] and not report.curves.empty:
@@ -238,7 +238,11 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
                 raw_people=rasch_tables['persons']
                 people=pd.DataFrame({'Birey':raw_people.Birey,'Ham puan':x.to_numpy().sum(1),
                     'Yetenek (θ)':raw_people['θ'],'SH (θ)':raw_people['Posterior SD'],'Yöntem':'EAP','Model':model})
-            elif model in ('3PL','4PL'):people=binary_person_abilities(saved['outcome'],x.to_numpy(),identifiers=ids)
+            elif model in ('1PL','2PL','3PL','4PL','GRM','PCM','GPCM','NRM'):
+                # Same fit + same scoring version -> reuse the scored table so a plain rerun keeps the Word cache.
+                pkey=(saved['key'],SCORING_VERSION,model);pcache=st.session_state.setdefault('python_mirt_person_scores',{})
+                if pkey in pcache:people=pcache[pkey];record_displayed(people)
+                else:people=pcache[pkey]=binary_person_abilities(saved['outcome'],x.to_numpy(),identifiers=ids)
             else:people=person_abilities(x.to_numpy(),report.curves,model=model,identifiers=ids)
             st.dataframe(safe_frame(people).round(4),hide_index=True,use_container_width=True)
             st.download_button('Birey yetenekleri — CSV',_csv(people),
@@ -329,7 +333,7 @@ def _binary_extras(saved,report,data,x,cols,id_col,model,rasch_tables):
     with st.expander('Ek bilimsel çıktılar — parametre SH/GA, grafikler (300 dpi PNG) ve rapor paketi',expanded=False):
         store=st.session_state.setdefault('python_mirt_bundle',{})
         entry=store.get(model)
-        bundle_key=(saved['key'],SCORING_VERSION) if model in ('3PL','4PL') else saved['key']
+        bundle_key=(saved['key'],SCORING_VERSION) if model in ('1PL','2PL','3PL','4PL','GRM','PCM','GPCM','NRM') else saved['key']
         global_proof=(st.session_state.get('python_mirt_global_fit',{}).get(model,{}).get('key'),
                       _data_fingerprint(report.global_fit['comparisons']) if 'comparisons' in report.global_fit else None)
         itemfit_proof=None
@@ -352,7 +356,7 @@ def _binary_extras(saved,report,data,x,cols,id_col,model,rasch_tables):
                 tables=rasch_tables or rasch_wright_tables(saved['outcome'],x,item_names=cols,identifiers=ids)
                 persons=pd.DataFrame({'Birey':tables['persons'].Birey,'Ham puan':x.to_numpy().sum(1),
                     'Yetenek (θ)':tables['persons']['θ'],'SH (θ)':tables['persons']['Posterior SD']})
-            elif model in ('3PL','4PL'):persons=binary_person_abilities(saved['outcome'],x.to_numpy(),identifiers=ids)
+            elif model in ('1PL','2PL','3PL','4PL','GRM','PCM','GPCM','NRM'):persons=binary_person_abilities(saved['outcome'],x.to_numpy(),identifiers=ids)
             else:persons=person_abilities(x.to_numpy(),report.curves,model=model,identifiers=ids)
             inference,reason=parameter_inference(saved['outcome'].fit,model,cols,getattr(saved['outcome'],'estimation',None))
             onestep,onestep_reason=None,None

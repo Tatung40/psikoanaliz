@@ -76,15 +76,21 @@ def nav(page, label):
 
 
 def _nav(page, label):
-    target = page.locator('[data-testid="stPopoverBody"]').get_by_role("button", name=label, exact=True)
+    """Open each menu like a user and act on its settled popover.
+
+    Same readiness contract as the ribbon audit's menu listing (menu_routes): the opened popover body must be visible
+    (bounded 10 s; opening a keyed menu reruns the script), then the route is looked up inside that body. Previously a
+    fixed 1.5 s window could expire while the popover was still being rendered (measured 4-5 s locally from click to
+    visible target), so a present route was reported as unreachable."""
     wait_idle(page)
     for menu in ribbon_menus():
         page.get_by_role("button", name=menu, exact=True).click()
-        wait_idle(page)  # opening a keyed menu reruns the script; act only on the settled menu
-        try:
-            target.wait_for(state="visible", timeout=1_500)
-        except Exception:
-            page.keyboard.press("Escape"); page.wait_for_timeout(150)
+        body = page.locator('[data-testid="stPopoverBody"]').filter(has=page.locator("button")).last
+        body.wait_for(state="visible", timeout=10_000)
+        wait_idle(page)
+        target = body.get_by_role("button", name=label, exact=True)
+        if not target.count():
+            page.keyboard.press("Escape"); page.wait_for_timeout(200); wait_idle(page)
             continue
         target.click()
         page.wait_for_timeout(800)

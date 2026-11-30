@@ -97,7 +97,7 @@ def test_rater_selector_lists_only_eligible_methods_and_drops_stale_selection():
 
 def test_person_gate_checks_reported_grid_without_relaxing_tolerance():
     from core import irt_binary_persons as B
-    assert B.QUADRATURE_TOL == 1e-6 and B.SCORING_VERSION.endswith("v2")
+    assert B.QUADRATURE_TOL == 1e-6 and B.SCORING_VERSION.endswith("v4")
     src = Path(B.__file__).read_text(encoding="utf-8")
     assert "score(481)" in src and "delta > QUADRATURE_TOL" in src
 
@@ -115,3 +115,47 @@ def test_academic_docx_has_no_certification_or_technical_sections():
     text = "\n".join(p.text for p in doc.paragraphs) + "\n".join(c.text for tb in doc.tables for r in tb.rows for c in r.cells)
     assert "Ortalama güçlük 0.42" in text and "12 kişi tam puan aldı" in text and "Model: 2PL; Kestirim: ML" in text
     assert not re.search(r"CERTIFIED|sertifika|Python mirt|python_mirt|max_iter|Tekrarlanabilirlik|Rapor standardı|Bilimsel durum", text)
+
+
+@pytest.mark.parametrize("model", ["1PL", "2PL"])
+def test_1pl_2pl_person_eap_uses_verified_fscores_and_matches_independent_quadrature(model):
+    """1PL/2PL persons use the same mirt.fscores GH241 path as 3PL/4PL (not the [-4,4] plotting grid);
+    same-parameter EAP agrees with an independent fine rectangular N(0,1) quadrature on [-6,6] within 1e-3."""
+    pytest.importorskip("mirt")
+    from core.irt_python_mirt_adapter import fit_python_mirt
+    from core.irt_python_mirt_report import build_report
+    from core.irt_binary_persons import binary_person_abilities
+    rng = np.random.default_rng(7); n, k = 400, 10
+    th = rng.normal(size=n); a = rng.uniform(.7, 2, k) if model == "2PL" else np.full(k, 1.2); b = np.linspace(-1.5, 1.5, k)
+    x = (rng.random((n, k)) < 1 / (1 + np.exp(-a * (th[:, None] - b)))).astype(int)
+    x[0] = 0; x[1] = 1                                                     # extreme response patterns
+    o = fit_python_mirt(x, model=model, n_quadpts=61, common_discrimination=(model == "1PL"))
+    p = build_report(o, model=model, items=[f"m{j}" for j in range(k)], theta=np.linspace(-4, 4, 161)).parameters
+    people = binary_person_abilities(o, x)
+    assert len(people) == n and list(people["Birey"]) == list(range(1, n + 1)) and "mirt.fscores" in people["Yöntem"][0]
+    grid = np.linspace(-6, 6, 2401)
+    P = 1 / (1 + np.exp(-p.a.to_numpy() * (grid[:, None] - p.b.to_numpy())))
+    L = np.exp(x @ np.log(P).T + (1 - x) @ np.log(1 - P).T - grid ** 2 / 2); w = L / L.sum(1, keepdims=True)
+    t = w @ grid; s = np.sqrt(w @ grid ** 2 - t ** 2)
+    assert np.max(abs(people["Yetenek (θ)"].to_numpy(float) - t)) <= 1e-3
+    assert np.max(abs(people["SH (θ)"].to_numpy(float) - s)) <= 1e-3
+
+
+@pytest.mark.parametrize("model", ["GRM", "PCM", "GPCM", "NRM"])
+def test_polytomous_person_eap_uses_verified_fscores_and_matches_independent_quadrature(model):
+    pytest.importorskip("mirt")
+    from core.irt_python_mirt_adapter import fit_python_mirt
+    from core.irt_binary_persons import binary_person_abilities
+    rng = np.random.default_rng(5); n, k = 300, 6
+    th = rng.normal(size=n)[:, None]
+    x = np.clip(np.round(1.5 + 1.1 * th + rng.normal(scale=.9, size=(n, k))), 0, 3).astype(int)
+    x[0] = 0; x[1] = 3                                                     # extreme category patterns
+    o = fit_python_mirt(x, model=model, n_categories=4, n_quadpts=21)
+    people = binary_person_abilities(o, x)
+    assert len(people) == n and list(people["Birey"]) == list(range(1, n + 1)) and "mirt.fscores" in people["Yöntem"][0]
+    grid = np.linspace(-6, 6, 2401); probs = np.asarray(o.fit.model.probability(grid.reshape(-1, 1)))
+    lp = -grid ** 2 / 2 + sum(np.log(np.clip(probs[:, j, x[:, j]], 1e-300, 1)).T for j in range(k))
+    w = np.exp(lp - lp.max(1, keepdims=True)); w /= w.sum(1, keepdims=True); t = w @ grid; s = np.sqrt(w @ grid ** 2 - t ** 2)
+    assert np.max(abs(people["Yetenek (θ)"].to_numpy(float) - t)) <= 1e-3 and np.max(abs(people["SH (θ)"].to_numpy(float) - s)) <= 1e-3
+    with pytest.raises(ValueError):                                         # missing responses: explicit refusal, never imputed here
+        binary_person_abilities(o, np.where(np.eye(n, k, dtype=bool), np.nan, x))
