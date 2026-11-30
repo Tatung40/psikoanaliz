@@ -70,11 +70,20 @@ def test_native_scoring_matches_independent_integrals_and_exports(model,tmp_path
     excel,bundle=reporting.bundle(report,people,None,"SE/CI NOT CERTIFIED",itemfit)
     sheets=pd.read_excel(io.BytesIO(excel),sheet_name=None)
     assert sheets["Kisi_Yetenekleri"].Birey.tolist()==ids
-    assert sheets["Madde_Uyumu"].p_value.isna().all()
+    exported=sheets["Madde_Uyumu"]
+    assert {"p_value","p_value_adjusted"}.isdisjoint(exported.columns)
+    np.testing.assert_array_equal(exported["S_X2"],itemfit["S_X2"])
+    assert exported["Bilimsel durum"].tolist()==itemfit["Bilimsel durum"].tolist()
+    # Human presentation must not mutate the closed raw inference gate.
+    assert itemfit.p_value.isna().all() and itemfit.p_value_adjusted.isna().all()
     assert "MAP" in sheets["Model_Ozeti"]["Uyum ölçütü yorumu"].iloc[0]
     with zipfile.ZipFile(io.BytesIO(bundle)) as z:
         method=z.read(f"{model}_yontem.txt").decode()
         assert "klasik ML" in method and "kapsaması NOT CERTIFIED" in method
+        csv=pd.read_csv(io.BytesIO(z.read("tablolar/Madde_Uyumu.csv")))
+        assert {"p_value","p_value_adjusted"}.isdisjoint(csv.columns)
+        np.testing.assert_array_equal(csv["S_X2"],itemfit["S_X2"])
+        assert csv["Bilimsel durum"].tolist()==itemfit["Bilimsel durum"].tolist()
     evidence={"model":model,"fit_converged":True,"native_engine":"Python mirt 1.2.0 fscores",
               "max_difference":max(diffs),"conditional_scores":people.to_dict("records"),
               "scope":"Conditional posterior numerical moments only; NOT recovery/coverage certification",
