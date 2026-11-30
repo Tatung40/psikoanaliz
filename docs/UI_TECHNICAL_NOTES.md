@@ -136,6 +136,7 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 
 ## ui/missing_completion_view.py
 
+- artık varyansı veya çoklu atama belirsizliği eklenmez.
 - SH/GA/p üretilmez.
 
 ## ui/python_mirt_dif_view.py
