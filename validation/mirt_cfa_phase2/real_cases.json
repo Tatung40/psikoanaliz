@@ -1,0 +1,4 @@
+{"M255_2F": {"csv": "<local complete-case CSV, not committed>/M255_items.csv", "items": ["ITEM13","ITEM14","ITEM15","ITEM16","ITEM17","ITEM18","ITEM19","ITEM20","ITEM21","ITEM22"],
+  "pattern": [[1,0],[1,0],[1,0],[1,0],[1,0],[0,1],[0,1],[0,1],[0,1],[0,1]], "status": "CONFIRMATORY (pre-declared candidate minus 2-indicator F3)"},
+ "Nihai_2F": {"csv": "<local complete-case CSV, not committed>/Nihai_items.csv", "items": ["analitik1","analitik3","analitik9","analitik11","analitik14","analitik21","analitik24","analitik25","analitik28","analitik29","analitik31","analitik35","analitik38","analitik39","analitik40","analitik41","analitik46","analitik47"],
+  "pattern": [[0,1],[0,1],[1,0],[1,0],[0,1],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[1,0],[0,1],[0,1]], "status": "EXPLORATORY-DERIVED (registered EFA rule; no verified published mapping)"}}
