@@ -86,7 +86,15 @@ def fixed_case(folder,family,exploratory,index,criteria):
     trace=pd.read_csv(folder/"trace.csv").to_numpy();rp,rI=H.arrays(actual,cfg);pp,pI=H.native_outputs(engine,trace)
     rr=json.loads((actual/"metadata.json").read_text())
     ll=observed_ll(x,np.asarray(engine.probability(grid.nodes)),grid.weights)
-    E=mirt.fscores(engine,x,method="EAP",n_quadpts=15,person_ids=list(range(80)))
+    # Public native calibration API probe, two EM steps only (not a convergence claim).
+    probe_engine=engine_for(family,pattern)
+    fit=mirt.EMEstimator(n_quadpts=9,max_iter=2,tol=1e-7,compute_standard_errors=False,accelerate="none").fit(probe_engine,x)
+    g=GaussHermiteQuadrature(9,2)
+    np.testing.assert_allclose(observed_ll(x,np.asarray(fit.model.probability(g.nodes)),g.weights),fit.log_likelihood,atol=1e-6,rtol=0)
+    # Restore preregistered fixed parameters on the fitted API result; no extra fit.
+    fit.model.set_parameters(**engine.parameters)
+    engine=fit.model
+    E=mirt.fscores(fit,x,method="EAP",n_quadpts=15,person_ids=list(range(80)))
     reap=pd.read_csv(actual/"eap.csv")
     checks=dict(probabilities=H.discrepancies(pp,rp,criteria["mapping_probability"]),
                 information=H.discrepancies(pI,rI,criteria["mapping_information"]),
@@ -94,7 +102,7 @@ def fixed_case(folder,family,exploratory,index,criteria):
                 EAP=H.discrepancies(E.theta,reap[["F1","F2"]].to_numpy(),criteria["calibration_EAP"]),
                 SD=H.discrepancies(E.standard_error,reap[["SD1","SD2"]].to_numpy(),criteria["calibration_posterior_SD"]))
     # Same fixed likelihood/prior, independent continuous posterior-mode calculation.
-    M=mirt.fscores(engine,x,method="MAP",person_ids=list(range(80)))
+    M=mirt.fscores(fit,x,method="MAP",person_ids=list(range(80)))
     mode_error=objective_error=0.
     for n in range(1,9):
         valid=np.isfinite(x[n])
@@ -106,11 +114,6 @@ def fixed_case(folder,family,exploratory,index,criteria):
         mode_error=max(mode_error,float(np.max(abs(np.asarray(M.theta)[n]-ref.x))))
         objective_error=max(objective_error,abs(objective(np.asarray(M.theta)[n])-ref.fun))
     if mode_error>1e-3 or objective_error>1e-6:raise ValueError("MAP diagnostic failed")
-    # Public native calibration API probe, two EM steps only (not a convergence claim).
-    probe_engine=engine_for(family,pattern)
-    fit=mirt.EMEstimator(n_quadpts=9,max_iter=2,tol=1e-7,compute_standard_errors=False,accelerate="none").fit(probe_engine,x)
-    g=GaussHermiteQuadrature(9,2)
-    np.testing.assert_allclose(observed_ll(x,np.asarray(fit.model.probability(g.nodes)),g.weights),fit.log_likelihood,atol=1e-6,rtol=0)
     if not all(c["status"]=="PASS" for c in checks.values()):raise ValueError("Fixed native/R comparison failed: "+str(checks))
     result=dict(family=family,exploratory=exploratory,status="PASS / FIXED-PARAMETER NUMERICAL ONLY",checks=checks,MAP_max_parameter_error=mode_error,MAP_max_objective_error=objective_error,api_probe_iterations=fit.n_iterations,api_probe_converged=bool(fit.converged),prior_only_person=0,missing_cells=int(np.isnan(x).sum()))
     dump(folder/"report.json",result);return result
