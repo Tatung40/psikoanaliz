@@ -22,7 +22,7 @@ def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def dump(path,obj):
  Path(path).parent.mkdir(parents=True,exist_ok=True)
  Path(path).write_text(json.dumps(obj,indent=2,allow_nan=False,default=lambda v:v.tolist() if isinstance(v,np.ndarray) else v.item() if isinstance(v,np.generic) else str(v))+"\n")
-def key(cfg):return (cfg["family"],int(cfg["q"]),bool(cfg["within"]),bool(cfg["free_c"]),bool(cfg["free_u"]))
+def key(cfg):return (cfg["family"],int(cfg["q"]),bool(cfg.get("within",(np.asarray(cfg["pattern"]).sum(1)>1).any())),bool(cfg["free_c"]),bool(cfg["free_u"]))
 def historical():
  records=[]
  records+=json.loads((PHASE/"fixed_3PL_initial_evidence.json").read_text())["cases"]

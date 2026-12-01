@@ -1,1 +1,1 @@
-{"request":1,"protocol_commit":"c0383c7ff44a5477a8a815680aa4b0ff89e20516","recover_only_two_missing_Python_caches":true,"new_R_fits":0,"Monte_Carlo":0}
+{"request":2,"protocol_commit":"c0383c7ff44a5477a8a815680aa4b0ff89e20516","change":"Legacy within-item flag derived from actual Q matrix; no fit had executed","new_R_fits":0}

@@ -60,3 +60,9 @@ def test_scientific_status_does_not_promote_closeness_to_inference():
  from core import irt_multidim_general_report as report
  assert "SE/GA/p" in report.LIMITATION and "MAP" in report.LIMITATION
  assert len(report.CONFIG)==4
+
+def test_legacy_structure_is_derived_from_actual_loading_pattern():
+ cfg=dict(family="3PL",q=2,pattern=pat().tolist(),free_c=False,free_u=False)
+ assert A.key(cfg)[2] is False
+ cfg["pattern"][-1]=[1,1]
+ assert A.key(cfg)[2] is True
