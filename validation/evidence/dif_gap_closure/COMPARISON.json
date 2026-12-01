@@ -90,7 +90,8 @@
   "max_abs_beta": 0.008908420516074614,
   "max_abs_chi2": 0.7916917996940356,
   "status": "FAIL",
-  "label": "same-algorithm implementation equivalence attempted; M7 differs. Not an independent algorithm. Not certified."
+  "label": "EXPERIMENTAL. Same-algorithm family only. Region split differs by 1-significant-digit rounding of the crossing location (R mirt). Not certified.",
+  "root_cause": "R mirt 1.48 rounds the estimated crossing location to 1 significant digit (signif(ks, 1L) in SIBTEST.R find_intersection) before the region split. Python mirt uses the unrounded location. On M7 the raw crossing is 5.7126; R rounds to 6, moving one stratum and changing beta_cross from 0.0981 to 0.1070. Stratum means, regression-corrected differences, and original SIBTEST match exactly. Not a production defect; convention difference between the two mirt implementations."
  },
  "ordinal": {
   "reference": "difNLR 1.5.2.2 difORD(model='cumulative', type='both', match='score', purify=FALSE)",
