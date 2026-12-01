@@ -24,7 +24,8 @@ def test_real_data_person_rows_and_responses_are_never_archived(archive):
     real = {c for c in archive["report"]["cases"] if c.startswith(("M255", "Nihai"))}
     banned = {"data.csv", "raw.csv", "ids.csv", "eap.csv", "map.csv", "posterior_covariance.csv"}
     for name in archive["files"]:
-        top, *_, leaf = Path(name).parts
+        parts = Path(name).parts
+        top, leaf = parts[0], parts[-1]
         assert not (top in real and (leaf in banned or leaf.endswith(".log"))), name
     dim = json.loads((HERE / "dimensionality.json").read_text())
     assert set(dim) >= {"M255", "Nihai"} and all("rows" not in dim[k] for k in ("M255", "Nihai"))
