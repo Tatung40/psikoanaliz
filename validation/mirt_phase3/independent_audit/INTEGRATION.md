@@ -1,11 +1,11 @@
 # Phase 2 → Phase 3 integration handoff
 
-MERGE BLOCKED until Claude's Phase2 integration is on main. Observed branch mirt/phase2-3d at5bd416ce9d9ccff8007d665913b64244a6ac6372; Phase2 PR #242 is open and unmerged; its browser check was failing at this audit. Do not alter that branch.
+Phase2 PR #242 is merged at 9cc43c14024c56e7fc8bdc4240fc87a4646f4319. This branch preserves its files byte-for-byte and combines both PR-suite additions. INTEGRATION_STATUS.json records every imported file blob; a focused no-fit compatibility regression verifies them.
 
-Phase3 shared changes: core/irt_multidim_general.py adds validated explicit c/u bound fields and refuses unsupported overlapping boxes. Documented source amendment retains original ownership pins and an exact frozen-kernel proof. Default tight-bound objective, fitting algorithm, EAP and exports remain unchanged. No core/irt_multidim.py, native adapter or UI change. Scope registry updates are confined to existing Phase3 entries; preserve any subsequent Claude updates when synchronizing.
+Phase3 changes: optional c/u bound configuration and pre-fit safety refusals in core/irt_multidim_general.py; both changed protected configuration sources use the existing documented SOURCE_AMENDMENTS mechanism. Original ownership pins remain unchanged. Immutable baseline tests prove the full Python calculation/optimizer/EAP suffix and the entire R reference after reversing only optional-bound reads are identical to their protected originals. No native Phase2 engine/UI source changed.
 
-Stable contract: Specification(...,c_bounds=None,u_bounds=None); default c=[0,.5],u=[.5,1]; existing fixed and2D-between free routes unchanged. Wide free-c with fixedu=1 is a validation-only numerical scope. Wide joint-free c/u raises a clear unsupported-domain error before calibration. Do not catch it and invent successful inference.
+Stable contract: Specification(...,c_bounds=None,u_bounds=None); original defaults c=[0,.5],u=[.5,1]. Wide joint-free c/u refuses before fitting; wide free-c/fixedu1 has only its tested validation scope. Four original failures remain withheld. No MAP/SE/CI/p, TIF or full posterior-covariance certification is added.
 
-After Phase2 merges: synchronize main without rewriting frozen evidence, run the scoped Phase3 tests and Phase2 compatibility tests, verify exact-head mandatory CI, remove draft only when the merge gate is satisfied, then squash-merge and verify main CI. No scientific recalibration is required solely for a conflict-free integration. If relevant objective/constraints/scoring actually change, reassess only affected scopes under PolicyD.
+The frozen scientific EVIDENCE.json was produced before Phase2 integration and retains that original execution status/provenance. It is not rewritten as a later run. Current integration is recorded separately here and in INTEGRATION_STATUS.json.
 
-No UI scope promotion, itemSE/CI/p, MAP, TIF/posterior-covariance certification or broad inferential certificate. Four original failed profiles stay withheld. Preserve all first-attempt failures and raw R histories.
+Run Phase2 and Phase3 no-fit compatibility tests and all exact-head mandatory CI. Remove draft and squash-merge only when they all pass; then verify main CI. No scientific fit/campaign is rerun for this integration.

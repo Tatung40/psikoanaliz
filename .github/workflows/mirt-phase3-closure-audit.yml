@@ -37,7 +37,7 @@ jobs:
       - name: Targeted no-fit safeguards before numerical audit
         run: |
           python -m compileall -q validation/mirt_phase3/independent_audit core/irt_multidim_general.py
-          python -m pytest -q tests/test_mirt_phase3_closure.py tests/test_mirt_phase3.py tests/test_mirt_phase3_eligibility.py
+          python -m pytest -q tests/test_mirt_phase3_closure.py tests/test_mirt_phase3.py tests/test_mirt_phase3_eligibility.py tests/test_mirt_cfa_phase2.py
       - name: Audit saved R evidence; recover exactly two missing Python caches; no R calibration
         run: python -m validation.mirt_phase3.independent_audit.audit --execute validation-output/mirt-phase3-independent
       - uses: actions/upload-artifact@v4
@@ -57,5 +57,5 @@ jobs:
       - run: python -m pip install -r requirements.txt 'mirt==1.2.0' 'scipy==1.17.1'
       - name: Verify permanent evidence and safeguards (ZERO fits)
         run: |
-          python -m pytest -q tests/test_mirt_phase3_closure.py tests/test_mirt_phase3.py tests/test_mirt_phase3_eligibility.py
+          python -m pytest -q tests/test_mirt_phase3_closure.py tests/test_mirt_phase3.py tests/test_mirt_phase3_eligibility.py tests/test_mirt_cfa_phase2.py
           python -m validation.mirt_phase3.independent_audit.audit --verify validation/mirt_phase3/independent_audit/EVIDENCE.json

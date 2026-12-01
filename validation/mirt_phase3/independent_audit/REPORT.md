@@ -59,3 +59,6 @@ Bibliographic details verified from primary publisher/author pages; see independ
 
 ### Replay qualification
 The four failed rows retain originally REPORTED Python convergence and cross-engine gaps: their original Python vectors were not archived, so these particular claims cannot be fully replayed. The saved R native convergence, probabilities, likelihood and geometry were independently verified. Withholding does not depend on pretending those Python vectors are available. Historical accepted rows are record/hash/workflow verified, not a new raw-fit replay. No broader R-default feasible region is certified; decisions use actual configured bounds only.
+
+## Phase 2 integration update
+PR #242 merged at 9cc43c14024c56e7fc8bdc4240fc87a4646f4319. Its exact file blobs are preserved and both PR-suite entries combined; INTEGRATION_STATUS.json and the focused Phase2/Phase3 test contract verify compatibility without recalibration. The earlier integration status above and in frozen EVIDENCE.json is an execution-time snapshot, not a current merge claim. Exact-head CI and post-merge main CI remain required.

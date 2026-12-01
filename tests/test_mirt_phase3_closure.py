@@ -127,3 +127,13 @@ def test_reference_configuration_amendment_reverses_exactly_and_all_pins_pass():
  assert not matches("validation/mirt_phase3/reference.R",blob(baseline),"0"*40)
  proof=audit_all()
  assert proof["status"]=="PASS" and proof["new_calibrations"]==proof["new_R_calibrations"]==0
+
+def test_phase2_integration_preserves_all_frozen_files_and_both_test_suites():
+ import hashlib
+ status=json.loads((A.HERE/"INTEGRATION_STATUS.json").read_text())
+ assert status["phase2_merged"] and status["phase2_pr"]==242
+ for row in status["phase2_paths"]:
+  raw=(A.ROOT/row["path"]).read_bytes()
+  assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==row["blob"],row["path"]
+ entries=(A.ROOT/"tests/pr_suite.txt").read_text().splitlines()
+ for entry in status["combined_suite_entries"]:assert entries.count(entry)==1
