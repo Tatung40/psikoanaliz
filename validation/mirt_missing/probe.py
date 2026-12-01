@@ -48,6 +48,7 @@ def r_source(folder):
     original=ROOT/"validation/mirt_stage1/reference.R"
     source=original.read_text()
     replacements={
+      "if(mode=='fit'){\n allp":"{\n allp",
       "sc<-matrix(NA,16,2*Q)":"sc<-matrix(NA,nrow(dat),2*Q)",
       "for(n in seq_len(16))":"for(n in seq_len(nrow(dat)))",
       "for(i in seq_len(J))ell<-ell+log(pmax(p[[i]][,dat[n,i]+1],1e-300))":

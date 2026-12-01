@@ -196,9 +196,10 @@ def _posterior_covariance(outcome, tables, person_ids):
     np.testing.assert_allclose(weights.sum(1), 1, atol=IDENTITY_ATOL, rtol=0)
     mean = np.asarray(posterior.mean).reshape(len(x), q)
     sd = np.asarray(posterior.standard_error).reshape(len(x), q)
-    np.testing.assert_allclose(mean, eap[[f"F{j+1}" for j in range(q)]],
+    informative=(x.to_numpy()>=0).any(axis=1)
+    np.testing.assert_allclose(np.where(informative[:,None],mean,np.nan), eap[[f"F{j+1}" for j in range(q)]],
                                atol=IDENTITY_ATOL, rtol=0)
-    np.testing.assert_allclose(sd, eap[[f"Posterior_SD_F{j+1}" for j in range(q)]],
+    np.testing.assert_allclose(np.where(informative[:,None],sd,np.nan), eap[[f"Posterior_SD_F{j+1}" for j in range(q)]],
                                atol=IDENTITY_ATOL, rtol=0)
     batch = max(1, min(128, 250_000 // max(1, len(points) * q)))
     rows = []
@@ -215,7 +216,7 @@ def _posterior_covariance(outcome, tables, person_ids):
             for r in range(q):
                 for c in range(q):
                     rows.append(dict(ID=ids[n], Row=r+1, Column=c+1,
-                                     Covariance=covariance[n-start, r, c]))
+                                     Covariance=covariance[n-start, r, c] if informative[n] else np.nan))
     return pd.DataFrame(rows)
 
 

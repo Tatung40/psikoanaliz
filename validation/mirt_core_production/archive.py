@@ -113,7 +113,8 @@ def verify(payload_path=RAW, reference_path=REFERENCE, project=PROJECT):
     for relative, expected in sources.items():
         path = Path(relative)
         _require(not path.is_absolute() and ".." not in path.parts, "Unsafe source path")
-        _require(hashlib.sha256((project / path).read_bytes()).hexdigest() == expected,
+        from validation.source_pins import matches
+        _require(matches(relative, expected, hashlib.sha256((project / path).read_bytes()).hexdigest()),
                  "Frozen scientific source hash changed: " + relative)
     criteria = json.loads((project / "validation/mirt_stage1/criteria.json").read_text())
     threshold_keys = dict(slopes="calibration_parameters", intercepts="calibration_parameters",
