@@ -1,16 +1,13 @@
 {
-  "request": 1,
-  "campaign": "NEW_CFA_N500",
-  "baseline": "c1b2ebced1974b9f3bebb5db779551ade84f2a09",
-  "models": [
-    "Rasch",
-    "2PL",
-    "GRM",
-    "PCM",
-    "GPCM",
-    "NRM"
-  ],
+  "request": 2,
+  "original_protocol_commit": "0ca28bb3746e8348ac440210670556729e8561cb",
   "protocol_sha256": "402ee0a010da96074a83c6c3dd2683495c5172e81160f8f9d6822dba553fd5dc",
-  "automatic_retries": false,
+  "amendment": "R_SEED_AMENDMENT.md",
+  "reason": "R integer seed compatibility; zero previous calibrations; no seed/data/statistical changes",
+  "data_sha256": {
+    "binary": "46b5c6003589a79414c5d49b5b8171e2c1aec6151628e51c6a32d0c20c6ab55a",
+    "ordinal": "216ef0b1b0ca09e15841ce7230a5cc171123df5f9b5a499380c8128cd24cca06",
+    "nominal": "1f4a953198b5e3d25b1b42c471f8e4e2badea3480b23515edc7cb68c719d6065"
+  },
   "maximum_calibrations_per_engine": 6
 }

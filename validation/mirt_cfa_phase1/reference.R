@@ -3,7 +3,7 @@ args<-if(exists('phase1_args',inherits=FALSE))phase1_args else commandArgs(TRUE)
 suppressPackageStartupMessages(library(mirt));stopifnot(as.character(packageVersion('mirt'))=='1.48')
 root<-args[1];mode<-args[2];stopifnot(mode %in% c('preflight','fit','evaluate_saved'))
 cfg<-jsonlite::fromJSON(file.path(root,'settings.json'));out<-file.path(root,mode)
-dir.create(out,recursive=TRUE,showWarnings=FALSE);set.seed(cfg$seed)
+dir.create(out,recursive=TRUE,showWarnings=FALSE);set.seed(as.integer(cfg$seed %% .Machine$integer.max))
 dat<-read.csv(file.path(root,'data.csv'),check.names=FALSE);J<-ncol(dat);Q<-cfg$q
 binary<-cfg$model %in% c('2PL','Rasch','Bifactor');nominal<-cfg$model=='NRM';unit<-cfg$model %in% c('Rasch','PCM')
 graded<-cfg$model=='GRM';partial<-cfg$model %in% c('PCM','GPCM')

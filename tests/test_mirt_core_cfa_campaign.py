@@ -46,3 +46,8 @@ def test_unregistered_outputs_are_not_certified_and_failures_preserved(tmp_path)
     assert C.audit(path)["scientific_status"]=="FAIL"
     proof["files"]["original.txt"]="changed";C.dump(path,proof)
     with pytest.raises(AssertionError):C.audit(path)
+
+def test_r_seed_mapping_preserves_original_fixture_seeds():
+    source=(C.HERE/"reference.R").read_text()
+    assert "set.seed(as.integer(cfg$seed %% .Machine$integer.max))" in source
+    assert all(0<int(v%2147483647)<2147483647 for v in C.SEEDS.values())

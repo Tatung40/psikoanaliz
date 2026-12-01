@@ -224,6 +224,8 @@ def execute(out):
         while not (out/"R_PREFLIGHT_DONE.json").exists():
             if process.poll() is not None or time.monotonic()-started>1200:raise RuntimeError("R preflight did not complete")
             time.sleep(.25)
+        preflight=json.loads((out/"R_PREFLIGHT_DONE.json").read_text())
+        if any(case["status"]!="EXECUTED" for case in preflight.values()):raise RuntimeError("Independent R preflight failed: "+json.dumps(preflight))
         for model in MODELS:
             report["fixed"][model]=compare(out/model,"fixed_python","preflight",True)
         if not all(x["status"].startswith("PASS") for x in report["fixed"].values()):
