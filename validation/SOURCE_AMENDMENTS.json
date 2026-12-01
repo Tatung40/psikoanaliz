@@ -120,6 +120,23 @@
           "review": "See validation/mirt_phase3/independent_audit/SOURCE_AMENDMENT_IMPACT.md and tests/test_mirt_phase3_closure.py. This is an explicit configuration/safety amendment, not a presentation amendment or a blind replacement of a pinned hash."
         }
       }
+    ],
+    "validation/mirt_phase3/reference.R": [
+      {
+        "from_sha256": "5154074500f3a96d7fbf06cf7bcc533475c600b9",
+        "to_sha256": "13eafc53010e8bf0b530dcf25a1f5dd145fa2a13",
+        "digest": "git blob (sha1)",
+        "branch": "mirt-phase3-free-asymptote",
+        "changes": [
+          "Read optional explicit c_bounds/u_bounds from declared configuration; absent fields preserve original c=[0,.5],u=[.5,1] reference bounds exactly.",
+          "No model, likelihood/density, parameter transform, quadrature, prior, optimizer, convergence criterion or export calculation changes."
+        ],
+        "evidence_impact": {
+          "source_equivalence": "BASELINE_REFERENCE.R.txt retains exact protected blob5154074500f3a96d7fbf06cf7bcc533475c600b9. Regression reverses only the two optional declarations and two bound assignments, reproducing the entire original source byte-for-byte.",
+          "retained_evidence": "All ten historical accepted configurations have the original bound semantics; old pins and reports remain unchanged. New widened R solutions were independently checked at cached points (mapping, masses, covariance and common/native likelihood). No original R fit was repeated and no widened4PL certificate is inherited.",
+          "guardrail": "No coupling implementation is implied by separate boxes; all widened joint-free4PL paths remain withheld. SOURCE_AMENDMENTS is the existing explicit exact-digest governance mechanism, not a statistical tolerance change. Full source/evidence audit is exercised in the focused regression."
+        }
+      }
     ]
   }
 }

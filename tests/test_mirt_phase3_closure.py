@@ -110,3 +110,20 @@ def test_scoped_source_amendment_preserves_frozen_kernel_and_rejects_unapproved_
  assert matches("core/irt_multidim_general.py",blob(baseline),blob(current))
  assert not matches("core/irt_multidim_general.py",blob(baseline),"0"*40)
  assert not matches("core/irt_multidim_general.py",blob(baseline),blob(current+b"\n# unapproved"))
+
+def test_reference_configuration_amendment_reverses_exactly_and_all_pins_pass():
+ import hashlib
+ from validation.source_pins import matches
+ from validation.mirt_core_production.audit import audit as audit_all
+ baseline=(A.HERE/"BASELINE_REFERENCE.R.txt").read_bytes()
+ current=(A.PHASE/"reference.R").read_bytes()
+ restored=current.replace(b" cb<-if(is.null(cfg$c_bounds))c(0,.5) else cfg$c_bounds\n ub<-if(is.null(cfg$u_bounds))c(.5,1) else cfg$u_bounds\n",b"")
+ restored=restored.replace(b"sv$lbound[idx & sv$name=='g']<-cb[1];sv$ubound[idx & sv$name=='g']<-cb[2]",b"sv$lbound[idx & sv$name=='g']<-0;sv$ubound[idx & sv$name=='g']<-.5")
+ restored=restored.replace(b"sv$lbound[idx & sv$name=='u']<-ub[1];sv$ubound[idx & sv$name=='u']<-ub[2]",b"sv$lbound[idx & sv$name=='u']<-.5;sv$ubound[idx & sv$name=='u']<-1")
+ assert restored==baseline
+ blob=lambda raw:hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
+ assert blob(baseline)=="5154074500f3a96d7fbf06cf7bcc533475c600b9"
+ assert matches("validation/mirt_phase3/reference.R",blob(baseline),blob(current))
+ assert not matches("validation/mirt_phase3/reference.R",blob(baseline),"0"*40)
+ proof=audit_all()
+ assert proof["status"]=="PASS" and proof["new_calibrations"]==proof["new_R_calibrations"]==0
