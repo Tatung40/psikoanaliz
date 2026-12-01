@@ -74,6 +74,11 @@ jobs:
           cache-version: 2
       - name: Python dependencies (existing environment specification)
         run: python -m pip install -r requirements.txt 'mirt==1.2.0'
+      - name: Canonical technical documentation and targeted missing UI exports (no calibration)
+        run: |
+          python tools/ui_technical_notes.py
+          git diff --exit-code -- docs/UI_TECHNICAL_NOTES.md
+          python -m pytest -q tests/test_presentation.py::test_technical_notes_documentation_is_current tests/test_mirt_missing.py
       - name: Compile changed MIRT production sources before any numerical work
         run: python -m compileall -q core/irt_mirt_policy.py core/irt_mirt_diagnostics.py core/irt_mirt_production.py ui/irt_multidim_view.py reports/irt_multidim_report.py validation/mirt_core_production tests/test_mirt_core_policy.py tests/test_mirt_core_production.py
       - name: Reproduce exact structural-zero refusal regression first (no fitting)

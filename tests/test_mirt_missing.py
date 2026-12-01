@@ -74,3 +74,91 @@ def test_unarchived_profiles_are_refused(monkeypatch):
         return original(p,*a,**k)
     monkeypatch.setattr(Path,"read_text",absent)
     with pytest.raises(ValueError,match="kanıtı"):require_verified("2PL")
+
+
+def test_archived_missing_ui_upload_results_xlsx_zip_docx_without_recalibration(monkeypatch):
+    """Production UI/preparation/export contract replay of an archived R fit.
+    The native API receives the real observed rows; its cache returns the saved
+    reference result. This is a software test, never new calibration evidence.
+    """
+    import json,zipfile
+    from pathlib import Path
+    from functools import wraps
+    import mirt
+    from mirt.results.fit_result import FitResult
+    from docx import Document
+    from streamlit.testing.v1 import AppTest
+    import streamlit as st
+    import ui.irt_multidim_view as view
+    from validation.mirt_stage1 import compare as H
+    root=Path(__file__).resolve().parents[1]
+    evidence=json.loads((root/"validation/mirt_missing/EVIDENCE.json").read_text())
+    files=evidence["files"];cal=evidence["report"]["calibration"];cfg=cal["settings"]
+    assert cal["status"]=="PASS" and cal["Python_converged"] and cal["R"]["converged"]
+    data=pd.read_csv(io.StringIO(files["M2PL_MCAR/data.csv"]),na_values=["NA"])
+    pars=pd.read_csv(io.StringIO(files["M2PL_MCAR/fit/parameters.csv"]))
+    meta=cal["R"]
+    cached=FitResult.from_dict(dict(model=dict(name="MIRT",n_items=cfg["k"],n_factors=2,
+        item_names=list(data),n_categories=None,loading_pattern=cfg["pattern"]),
+        parameters=dict(slopes=pars[["a1","a2"]].to_numpy().tolist(),intercepts=pars.d.tolist()),
+        log_likelihood=meta["logLik"],aic=meta["AIC"],bic=meta["BIC"],n_observations=len(data),
+        n_parameters=21,n_iterations=meta["iterations"],converged=meta["converged"],
+        latent_covariance=meta["covariance"],latent_mean=[0.,0.]))
+    observed=pd.concat([pd.DataFrame([[np.nan]*len(data.columns)],columns=data.columns),data],ignore_index=True)
+    ids=["FULLY-MISSING"]+[f"ID-{len(data)-i:04d}" for i in range(len(data))]
+    uploaded=observed.copy();uploaded.insert(0,"PersonID",ids)
+    raw=io.BytesIO(uploaded.to_csv(index=False).encode());raw.name="actual_missing.csv"
+    uploader=st.file_uploader;uploads=[];fits=[]
+    @wraps(uploader)
+    def upload(*a,**k):
+        if k.get("key")=="md_file":uploads.append(1);return raw
+        return uploader(*a,**k)
+    monkeypatch.setattr(st,"file_uploader",upload)
+    original=mirt.fit_mirt
+    @wraps(original)
+    def saved_fit(x,*a,**k):
+        pd.testing.assert_frame_equal(pd.DataFrame(x).reset_index(drop=True),data.reset_index(drop=True))
+        fits.append(1);return cached
+    monkeypatch.setattr(mirt,"fit_mirt",saved_fit)
+    # Any accidental real EM is forbidden: this test reuses the existing fit only.
+    def no_estimation(*a,**k):raise AssertionError("No recalibration authorized")
+    monkeypatch.setattr(mirt.EMEstimator,"fit",no_estimation)
+    page="Çok Boyutlu MTK (MIRT)"
+    at=AppTest.from_file(str(root/"app.py"),default_timeout=240)
+    for k,v in dict(raw_df=uploaded.copy(),scored_df=None,item_cols=list(data),id_col="PersonID",nav_page=page).items():
+        at.session_state[k]=v
+    at.run();assert not at.exception
+    at.selectbox(key="md_profile").select("2PL_2D").run();assert not at.exception
+    at.button(key="md_run").click().run();assert not at.exception
+    assert uploads and len(fits)==1
+    saved=at.session_state[view.KEY];outcome=saved["outcome"];result=saved["result"]
+    np.testing.assert_array_equal(outcome["coded"].to_numpy()<0,observed.isna().to_numpy())
+    assert result["metadata"]["Missing_cells"]==int(observed.isna().sum().sum())
+    assert result["metadata"]["Fully_missing_persons"]==1
+    assert result["metadata"]["Item_parameter_CI"]==result["metadata"]["Item_parameter_SE"]=="WITHHELD"
+    for method in ("EAP","MAP"):
+        t=result["tables"][method]
+        assert t.ID.tolist()==ids and t.loc[0,["F1","F2"]].isna().all()
+        assert np.isfinite(t.loc[1:,["F1","F2"]]).all().all()
+    eap=result["tables"]["EAP"];reference=pd.read_csv(io.StringIO(files["M2PL_MCAR/fit/eap.csv"]))
+    np.testing.assert_allclose(eap.loc[1:,["F1","F2"]],reference[["F1","F2"]],atol=.001,rtol=0)
+    book=pd.read_excel(io.BytesIO(saved["bundle"]["xlsx"]),sheet_name=None)
+    assert book["EAP"].ID.tolist()==ids and book["EAP"].loc[0,["F1","F2"]].isna().all()
+    assert book["Responses"].Response.isna().sum()==int(observed.isna().sum().sum())
+    assert book["Responses"].groupby("ID",sort=False).size().index.tolist()==ids
+    with zipfile.ZipFile(io.BytesIO(saved["bundle"]["zip"])) as z:
+        zrows=pd.read_csv(z.open("Responses.csv"))
+        assert zrows.Response.isna().sum()==int(observed.isna().sum().sum())
+        assert pd.read_csv(z.open("EAP.csv")).loc[0,["F1","F2"]].isna().all()
+    payload=at.session_state["_academic_history"][page]["docx"]
+    word=Document(io.BytesIO(payload))
+    text="\n".join([p.text for p in word.paragraphs]+[c.text for t in word.tables for r in t.rows for c in r.cells])
+    assert word.tables and "FULLY-MISSING" in text
+    assert "Yanıt yok" in text or "puan sunulmaz" in text
+    at.run();assert not at.exception and len(fits)==1
+    assert at.session_state["_academic_history"][page]["docx"] is payload
+    # Same-shape change of the uploaded bytes must invalidate the previous report.
+    changed=uploaded.copy();row,col=np.argwhere(observed.notna().to_numpy())[0]
+    changed.iloc[row,col+1]=1-changed.iloc[row,col+1]
+    raw.seek(0);raw.truncate(0);raw.write(changed.to_csv(index=False).encode())
+    at.run();assert not at.exception and view.KEY not in at.session_state
