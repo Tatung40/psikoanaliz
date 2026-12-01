@@ -65,16 +65,22 @@ def posterior(data,p,w,nodes):
  return float(norm.sum()),mu,cov
 def names(s):
  return [f"a[{i+1},{d+1}]" for i,d in zip(*np.where(s.pattern))]+[f"delta[{i+1}]" for i in range(s.j)]+([f"c[{i+1}]" for i in range(s.j)] if s.free_c else [])+([f"u[{i+1}]" for i in range(s.j)] if s.free_u else [])+[f"eta[{r+1},{c+1}]" for r,c in zip(*s.pairs)]
+def box_stationarity(x,g,bounds):
+ x=np.asarray(x,float);g=np.asarray(g,float);box=np.asarray(bounds,float)
+ exact=g.copy();exact[(x<=box[:,0])&(g>0)]=0;exact[(x>=box[:,1])&(g<0)]=0
+ scale=np.sqrt(np.finfo(float).eps)*np.maximum(1,abs(x))
+ active=g.copy();active[(x-box[:,0]<=scale)&(g>0)]=0;active[(box[:,1]-x<=scale)&(g<0)]=0
+ # A standard unit-step projected-gradient mapping; estimates are NEVER clipped/changed.
+ mapping=x-np.minimum(np.maximum(x-g,box[:,0]),box[:,1])
+ return dict(raw=g,exact=exact,numerical_active=active,mapping=mapping)
 def derivative_audit(obj,x,bounds):
- value,g=obj.evaluate(x);box=np.asarray(bounds,float);projected=g.copy()
- projected[(x<=box[:,0])&(g>0)]=0
- projected[(x>=box[:,1])&(g<0)]=0
+ value,g=obj.evaluate(x);metrics=box_stationarity(x,g,bounds);projected=metrics["mapping"]
  checks=[]
- for step in (1e-4,5e-5):
+ for step in (1e-5,5e-6):
   numerical=approx_derivative(lambda v:obj.evaluate(v)[0],x,method="3-point",abs_step=step,bounds=(box[:,0],box[:,1])).ravel()
   checks.append(dict(step=step,max_absolute=float(np.max(abs(g-numerical))),existing_derivative_contract=bool(np.allclose(g,numerical,atol=2e-6,rtol=2e-5))))
  idx=int(np.argmax(abs(projected)))
- return dict(logLik=-value,physical_gradient=g.tolist(),projected_gradient=projected.tolist(),max_projected_score=float(np.max(abs(projected))),max_normalized_projected_score=float(np.max(abs(projected))/len(obj.data)),max_projected_coordinate=names(obj.spec)[idx],finite_difference=checks,
+ return dict(logLik=-value,physical_gradient=g.tolist(),strict_equality_projected_gradient=metrics["exact"].tolist(),numerically_active_projected_gradient=metrics["numerical_active"].tolist(),unit_step_gradient_mapping=projected.tolist(),projection_definition="x - projection_box(x - gradient); no parameter/output clipping",strict_equality_score_max=float(np.max(abs(metrics["exact"]))),numerically_active_score_max=float(np.max(abs(metrics["numerical_active"]))),max_projected_score=float(np.max(abs(projected))),max_normalized_projected_score=float(np.max(abs(projected))/len(obj.data)),max_projected_coordinate=names(obj.spec)[idx],finite_difference=checks,
  interpretation="Stationarity diagnostic, not convergence certification; small LL gaps do not exclude optimizer stopping error, flat curvature or weak practical identification.")
 def audit_free(name):
  folder=PHASE/"free_closure"/name;record=json.loads((folder/"report.json").read_text());cfg=json.loads((folder/"settings.json").read_text())
@@ -102,8 +108,8 @@ def cache_fit(name,out):
  frozen=HERE/"CACHED_PYTHON_FITS.json"
  if frozen.exists():
   records=json.loads(frozen.read_text())
-  if name in records:
-   saved=records[name];assert saved["settings_sha256"]==sha(folder/"settings.json");dump(dest,saved);return saved,0
+  if name not in records:raise RuntimeError("Frozen cache missing; no refit fallback")
+  saved=records[name];assert saved["settings_sha256"]==sha(folder/"settings.json");dump(dest,saved);return saved,0
  assert not (folder/"python_parameters.npy").exists(),"Use existing original cache instead"
  spec=E.Specification(np.asarray(cfg["pattern"]),cfg["family"],True,cfg["free_c"],cfg["free_u"],c=cfg["c"],u=cfg["u"],c_bounds=tuple(cfg["c_bounds"]),u_bounds=tuple(cfg["u_bounds"]))
  start,bounds=spec.start_bounds();np.testing.assert_array_equal(start,cfg["start"]);np.testing.assert_array_equal(bounds,cfg["bounds"])

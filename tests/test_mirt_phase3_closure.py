@@ -66,3 +66,17 @@ def test_legacy_structure_is_derived_from_actual_loading_pattern():
  assert A.key(cfg)[2] is False
  cfg["pattern"][-1]=[1,1]
  assert A.key(cfg)[2] is True
+
+def test_projected_gradient_mapping_distinguishes_roundoff_from_stationarity():
+ x=np.array([np.nextafter(1.,0.)]);before=x.copy();box=[(0.,1.)]
+ outward=A.box_stationarity(x,np.array([-5.]),box)
+ assert abs(outward["exact"][0])==5 and abs(outward["mapping"][0])<np.finfo(float).eps
+ assert outward["numerical_active"][0]==0
+ inward=A.box_stationarity(x,np.array([5.]),box)
+ assert inward["mapping"][0]>.9
+ np.testing.assert_array_equal(x,before)
+def test_missing_frozen_cache_never_falls_back_to_a_new_fit(tmp_path,monkeypatch):
+ folder=tmp_path/"archive";folder.mkdir();A.dump(folder/"CACHED_PYTHON_FITS.json",{})
+ monkeypatch.setattr(A,"HERE",folder)
+ monkeypatch.setattr(E,"fit",lambda *a,**k:pytest.fail("No refit fallback"))
+ with pytest.raises(RuntimeError,match="no refit fallback"):A.cache_fit(A.RECOVERY_NAMES[0],tmp_path/"output")
