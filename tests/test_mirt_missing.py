@@ -62,7 +62,7 @@ def test_no_prior_only_covariance_or_historical_scope_promotion():
     from pathlib import Path
     source=Path("core/irt_multidim.py").read_text()
     assert "if data.isna().any().any():" in source
-    assert "fit_x=x if missing is None else x.loc[missing['informative']]" in source
+    assert "fit_x=x if missing is None else x.loc[missing['informative']].replace(-1,np.nan)" in source
     assert "withhold_prior_only" in source
 
 def test_unarchived_profiles_are_refused(monkeypatch):

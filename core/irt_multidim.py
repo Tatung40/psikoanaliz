@@ -128,7 +128,7 @@ def fit(data,model,pattern,*,correlated=False,n_quadpts=15,max_iter=1000,tol=1e-
  if n_quadpts<5 or n_quadpts**q>4000 or len(x)*x.shape[1]*n_quadpts**q>20_000_000:
   raise ValueError('GH düğüm/bellek sınırı: ≥5/eksen, toplam ≤4000, N×J×düğüm ≤20 milyon')
  covariance=np.eye(q)
- fit_x=x if missing is None else x.loc[missing['informative']]
+ fit_x=x if missing is None else x.loc[missing['informative']].replace(-1,np.nan)
  if model=='Bifactor':
   result=mirt.bfactor(fit_x,groups,n_quadpts=n_quadpts,max_iter=max_iter,tol=tol,compute_standard_errors=False,
    start_values=start_values if start_values is not None else dict(general_loadings=np.full(len(x.columns),.7),specific_loadings=np.full(len(x.columns),.5),intercepts=np.zeros(len(x.columns))))
@@ -222,7 +222,7 @@ def report(outcome,person_ids=None):
  if not f.converged:return dict(metadata=metadata,tables=frames)
  ids=list(x.index) if person_ids is None else list(person_ids)
  for method in ('EAP','MAP'):
-  score=mirt.fscores(f,x.to_numpy(),method=method,n_quadpts=outcome['settings']['n_quadpts'],person_ids=ids)
+  score=mirt.fscores(f,x.to_numpy() if outcome.get('missing') is None else x.where(x>=0).to_numpy(),method=method,n_quadpts=outcome['settings']['n_quadpts'],person_ids=ids)
   rows=pd.DataFrame(np.asarray(score.theta),columns=[f'F{j+1}' for j in range(q)]);rows.insert(0,'ID',ids)
   if method=='EAP':
    for j in range(q):rows[f'Posterior_SD_F{j+1}']=np.asarray(score.standard_error)[:,j]
