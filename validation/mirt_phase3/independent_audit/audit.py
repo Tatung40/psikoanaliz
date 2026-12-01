@@ -74,7 +74,7 @@ def box_stationarity(x,g,bounds):
  mapping=x-np.minimum(np.maximum(x-g,box[:,0]),box[:,1])
  return dict(raw=g,exact=exact,numerical_active=active,mapping=mapping)
 def derivative_audit(obj,x,bounds):
- value,g=obj.evaluate(x);metrics=box_stationarity(x,g,bounds);projected=metrics["mapping"]
+ value,g=obj.evaluate(x);box=np.asarray(bounds,float);metrics=box_stationarity(x,g,bounds);projected=metrics["mapping"]
  checks=[]
  for step in (1e-5,5e-6):
   numerical=approx_derivative(lambda v:obj.evaluate(v)[0],x,method="3-point",abs_step=step,bounds=(box[:,0],box[:,1])).ravel()

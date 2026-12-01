@@ -80,3 +80,13 @@ def test_missing_frozen_cache_never_falls_back_to_a_new_fit(tmp_path,monkeypatch
  monkeypatch.setattr(A,"HERE",folder)
  monkeypatch.setattr(E,"fit",lambda *a,**k:pytest.fail("No refit fallback"))
  with pytest.raises(RuntimeError,match="no refit fallback"):A.cache_fit(A.RECOVERY_NAMES[0],tmp_path/"output")
+
+def test_actual_derivative_audit_uses_bounds_without_any_fitting():
+ import pandas as pd
+ spec=E.Specification(pat(),"3PL",True,True,False,c=.2)
+ data=pd.read_csv("tests/fixtures/irt_b11/data_irt3pl_ok.csv").iloc[:30,:len(pat())].to_numpy()
+ obj=E.Objective(data,spec,5);x,bounds=spec.start_bounds()
+ result=A.derivative_audit(obj,x,bounds)
+ assert len(result["finite_difference"])==2
+ assert all(v["existing_derivative_contract"] for v in result["finite_difference"])
+ assert len(result["unit_step_gradient_mapping"])==len(x)
