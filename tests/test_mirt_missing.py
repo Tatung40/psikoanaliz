@@ -140,6 +140,9 @@ def test_archived_missing_ui_upload_results_xlsx_zip_docx_without_recalibration(
         t=result["tables"][method]
         assert t.ID.tolist()==ids and t.loc[0,["F1","F2"]].isna().all()
         assert np.isfinite(t.loc[1:,["F1","F2"]]).all().all()
+    covariance=result["tables"]["PosteriorCovariance"]
+    assert covariance.loc[covariance.ID==ids[0],"Covariance"].isna().all()
+    assert np.isfinite(covariance.loc[covariance.ID!=ids[0],"Covariance"]).all()
     eap=result["tables"]["EAP"];reference=pd.read_csv(io.StringIO(files["M2PL_MCAR/fit/eap.csv"]))
     np.testing.assert_allclose(eap.loc[1:,["F1","F2"]],reference[["F1","F2"]],atol=.001,rtol=0)
     book=pd.read_excel(io.BytesIO(saved["bundle"]["xlsx"]),sheet_name=None)
@@ -164,3 +167,39 @@ def test_archived_missing_ui_upload_results_xlsx_zip_docx_without_recalibration(
     changed.iloc[row,col+1]=1-changed.iloc[row,col+1]
     raw.seek(0);raw.truncate(0);raw.write(changed.to_csv(index=False).encode())
     at.run();assert not at.exception and view.KEY not in at.session_state
+
+
+@pytest.mark.parametrize("family,free_c,free_u",[("3PL",False,False),("3PL",True,False),("4PL",False,False),("4PL",True,True)])
+def test_scipy_asymptote_missing_responses_still_refused_before_optimization(monkeypatch,family,free_c,free_u):
+    from core import irt_multidim_general as general
+    def forbidden(*a,**k):raise AssertionError("Missing responses reached SciPy optimizer")
+    monkeypatch.setattr(general,"minimize",forbidden)
+    pattern=np.array([[1,0]]*3+[[0,1]]*3)
+    spec=general.Specification(pattern,family=family,free_c=free_c,free_u=free_u,u=.95)
+    with pytest.raises(ValueError,match="Complete binary data"):
+        general.fit(fixture(),spec,n_quadpts=5)
+
+@pytest.mark.parametrize("family",["3PL","4PL","RSM"])
+def test_unsupported_native_missing_family_remains_refused(family):
+    from core.irt_multidim import fit
+    with pytest.raises(ValueError,match="Desteklenmeyen MIRT ailesi"):
+        fit(fixture(),family,[[1,0]]*3+[[0,1]]*3,n_quadpts=5)
+
+@pytest.mark.parametrize("family",["Rasch","PCM","NRM"])
+def test_unverified_missing_exploratory_configuration_remains_refused(family):
+    from core.irt_multidim import fit
+    d=fixture(2 if family=="Rasch" else 4,family=="NRM")
+    with pytest.raises(ValueError,match="keşfedici profil doğrulanmadı"):
+        fit(d,family,[[1,0]]*3+[[0,1]]*3,exploratory=True,n_quadpts=5)
+
+def test_missing_bifactor_still_requires_complete_data():
+    from core.irt_multidim import fit
+    d=pd.DataFrame((np.arange(40)[:,None]+np.arange(9)[None,:])%2,dtype=float)
+    d.iloc[0,0]=np.nan
+    with pytest.raises(ValueError,match="eksiksiz"):
+        fit(d,"Bifactor",np.repeat(np.arange(3),3),n_quadpts=5)
+
+@pytest.mark.parametrize("value",[2.,np.inf,-np.inf,.5])
+def test_invalid_observed_binary_value_is_not_missing(value):
+    d=fixture();d.iloc[2,2]=value
+    with pytest.raises(ValueError):prepare(d,"2PL")

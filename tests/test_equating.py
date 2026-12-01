@@ -13,28 +13,38 @@ RUN = EQ / "r_reference_run_46173780153.txt"
 KNOWN_NOT_CERTIFIED = {"ctt_eg_equipercentile_loglinear3"}  # R-default glm stopping; see high-precision reference
 
 
-# Haebara / Stocking-Lord constants come from core.equating_irt.characteristic_curve (Nelder-Mead then BFGS):
-# iterative, so they use the existing 1e-8 cross-CPU reproducibility bound; closed forms keep 1e-12.
-CHARACTERISTIC_CURVE = ("haebara", "stocking-lord", "Haebara", "Stocking-Lord")
-iterative_link = lambda path: 1e-8 if any(m in path for m in CHARACTERISTIC_CURVE) else 1e-12
+# Iterative-solver-dependent archived-evidence leaves (verified by solver perturbation, see
+# validation/equating/build_iterative_manifest.py) use the existing 1e-8 cross-CPU reproducibility bound; every other
+# float leaf is closed-form and keeps 1e-12. Scientific acceptance tolerances are applied elsewhere.
+ITERATIVE_MANIFEST = json.loads((EQ / "iterative_evidence_paths.json").read_text())
+ITERATIVE_PATHS = frozenset(p for paths in ITERATIVE_MANIFEST["paths"].values() for p in paths)
+iterative_link = lambda path: 1e-8 if path in ITERATIVE_PATHS else 1e-12
 
 
-def same_evidence(a, b, path="evidence", atol=1e-12):
+def same_evidence(a, b, path="evidence", atol=1e-12, _errors=None):
     """Archived evidence must regenerate with identical structure, keys and statuses; floats may differ only by
-    cross-CPU rounding (<= 1e-12 absolute or 1e-9 relative). Scientific acceptance tolerances are applied elsewhere."""
+    cross-CPU rounding (<= atol absolute or 1e-9 relative). All mismatches are collected before failing."""
+    errors = [] if _errors is None else _errors
     if isinstance(a, dict):
-        assert isinstance(b, dict) and a.keys() == b.keys(), path
-        for k in a:
-            same_evidence(a[k], b[k], f"{path}.{k}", atol)
+        if not (isinstance(b, dict) and a.keys() == b.keys()):
+            errors.append((path, "keys"))
+        else:
+            for k in a:
+                same_evidence(a[k], b[k], f"{path}.{k}", atol, errors)
     elif isinstance(a, list):
-        assert isinstance(b, list) and len(a) == len(b), path
-        for i, (x, y) in enumerate(zip(a, b)):
-            same_evidence(x, y, f"{path}[{i}]", atol)
+        if not (isinstance(b, list) and len(a) == len(b)):
+            errors.append((path, "length"))
+        else:
+            for i, (x, y) in enumerate(zip(a, b)):
+                same_evidence(x, y, f"{path}[{i}]", atol, errors)
     elif isinstance(a, float) or isinstance(b, float):
         tol = atol(path) if callable(atol) else atol
-        assert abs(a - b) <= tol + 1e-9 * max(abs(a), abs(b)), (path, a, b)
-    else:
-        assert a == b, (path, a, b)
+        if not abs(a - b) <= tol + 1e-9 * max(abs(a), abs(b)):
+            errors.append((path, a, b))
+    elif a != b:
+        errors.append((path, a, b))
+    if _errors is None:
+        assert not errors, errors
 
 
 def test_ctt_matches_archived_r_equate():
@@ -326,18 +336,39 @@ def test_iterative_reproducibility_includes_plink_chains():
     assert ast.literal_eval(tolerance.orelse) == 1e-12
 
 
-def test_characteristic_curve_links_use_iterative_bound_and_closed_forms_stay_strict():
-    """Regression: plink_dich_3PL.haebara (1.1e-9) and eirt_3PL_direct_Haebara (1.3e-10) cross-CPU differences are
-    optimizer noise from characteristic_curve (Nelder-Mead/BFGS); they use the existing 1e-8 bound, mean/sigma stays 1e-12."""
+def test_iterative_manifest_is_solver_verified_and_closed_forms_stay_strict():
+    """Regression for the observed cross-CPU mismatches: plink_dich_3PL.haebara (1.1e-9), eirt_3PL_direct_Haebara
+    (1.3e-10) and downstream plink_dich_2PL_equate.TSE (4.7e-9) are solver-dependent leaves (1e-8); mean/sigma, CTT and
+    the theta_inverts_C checks stay closed-form (1e-12)."""
     import inspect
-    from core import equating_irt as I
-    src = inspect.getsource(I.characteristic_curve)
-    assert 'method="Nelder-Mead"' in src and 'method="BFGS"' in src
-    assert iterative_link("evidence.plink_dich_3PL.haebara.max_abs") == 1e-8
-    assert iterative_link("evidence.irt.eirt_3PL_direct_Haebara.max_abs") == 1e-8
-    assert iterative_link("evidence.plink_dich_3PL.mean/sigma.max_abs") == 1e-12
-    same_evidence({"haebara": {"max_abs": 4.663793784498438e-07}}, {"haebara": {"max_abs": 4.652661524939816e-07}}, atol=iterative_link)
-    with pytest.raises(AssertionError):
-        same_evidence({"mean/sigma": {"max_abs": 4.663793784498438e-07}}, {"mean/sigma": {"max_abs": 4.652661524939816e-07}}, atol=iterative_link)
+    m = ITERATIVE_MANIFEST
+    assert m["bounds"] == {"iterative": 1e-8, "closed_form": 1e-12}
+    for path in ("evidence.plink_dich_3PL.haebara.max_abs", "evidence.irt.eirt_3PL_direct_Haebara.max_abs",
+                 "evidence.plink_dich_2PL_equate.TSE.max_abs", "evidence.plink_dich_2PL_equate.OSE.max_abs"):
+        assert iterative_link(path) == 1e-8, path
+    for path in ("evidence.plink_dich_3PL.mean/sigma.max_abs", "evidence.irt.eirt_3PL_direct_mean-sigma.max_abs",
+                 "evidence.irt.eirt_3PL_chain_bisector_Haebara.tse.theta_inverts_C", "evidence.ctt.ctt_egu_linear.max_abs"):
+        assert iterative_link(path) == 1e-12, path
+    for name, archived in (("irt", "evidence_irt.json"), ("gap", "evidence_gap.json")):   # every path is a real archived leaf
+        flat = {}
+        def walk(o, p="evidence"):
+            if isinstance(o, dict): [walk(v, f"{p}.{k}") for k, v in o.items()]
+            elif isinstance(o, list): [walk(v, f"{p}[{i}]") for i, v in enumerate(o)]
+            else: flat[p] = o
+        walk(json.loads((EQ / archived).read_text()))
+        assert set(m["paths"][name]) <= {p for p, v in flat.items() if isinstance(v, float)}
+    same_evidence({"plink_dich_3PL": {"haebara": {"max_abs": 4.663793784498438e-07}}},
+                  {"plink_dich_3PL": {"haebara": {"max_abs": 4.652661524939816e-07}}}, atol=iterative_link)
+    with pytest.raises(AssertionError):     # the same difference on a closed-form leaf still fails
+        same_evidence({"plink_dich_3PL": {"mean/sigma": {"max_abs": 4.663793784498438e-07}}},
+                      {"plink_dich_3PL": {"mean/sigma": {"max_abs": 4.652661524939816e-07}}}, atol=iterative_link)
     for name in ("test_irt_matches_archived_r_plink", "test_gap_closure_matches_archived_r_reference"):
         assert "atol=iterative_link" in inspect.getsource(globals()[name])
+
+
+def test_evidence_comparator_reports_all_mismatches_and_status_changes():
+    with pytest.raises(AssertionError) as exc:
+        same_evidence({"a": 1.0, "b": {"status": "PASS", "x": [2.0]}, "c": 3.0},
+                      {"a": 1.1, "b": {"status": "FAIL", "x": [2.5]}, "c": 3.0})
+    msg = str(exc.value)
+    assert "evidence.a" in msg and "evidence.b.status" in msg and "evidence.b.x[0]" in msg and "evidence.c" not in msg
