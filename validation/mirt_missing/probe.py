@@ -14,7 +14,7 @@ from validation.mirt_stage1 import compare as H
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
-def dump(path,value): path.write_text(json.dumps(value,indent=2,ensure_ascii=False,allow_nan=False,default=lambda x:x.item() if hasattr(x,"item") else str(x))+"\n")
+def dump(path,value): path.write_text(json.dumps(value,indent=2,ensure_ascii=False,allow_nan=False,default=lambda x:x.tolist() if isinstance(x,np.ndarray) else x.item() if hasattr(x,"item") else str(x))+"\n")
 def observed_ll(x,p,w):
     if p.ndim==2:p=np.stack((1-p,p),-1)
     ell=np.zeros((len(x),len(w)))
@@ -150,6 +150,9 @@ def main(out):
     except Exception:
         report["error"]=traceback.format_exc();(out/"error.log").write_text(report["error"])
     dump(out/"report.json",report);print(json.dumps({k:v for k,v in report.items() if k not in ("fixed","calibration")},ensure_ascii=False))
+    keep={"data.csv","complete.csv","settings.json","report.json","mask.json","parameters.csv","raw_parameters.csv","eap.csv","metadata.json","python_parameters.json","reference_adaptation.json","trace.csv","integration.csv","stderr.log","stdout.log","error.log"}
+    payload={str(p.relative_to(out)):p.read_text() for p in out.rglob("*") if p.is_file() and p.name in keep}
+    print("MIRT_MISSING_ARCHIVE="+json.dumps(dict(report=report,files=payload),ensure_ascii=False))
     return 0 if report["status"].startswith("PASS") else 1
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--output",type=Path,required=True);a=p.parse_args();sys.exit(main(a.output))
