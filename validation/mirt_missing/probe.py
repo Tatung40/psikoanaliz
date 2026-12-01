@@ -32,7 +32,7 @@ def engine_for(family,pattern):
         if family=="Rasch":engine.set_free_parameter_masks(dict(slopes=np.zeros_like(pattern,bool),intercepts=np.ones(k,bool)))
     elif family=="NRM":
         engine=NominalResponseModel(k,4,n_factors=q)
-        mask=np.broadcast_to(pattern[:,None,:],(k,4,q)).copy();mask[:,0,:]=False
+        mask=np.broadcast_to(pattern[:,None,:],(k,4,q)).astype(bool).copy();mask[:,0,:]=False
         im=np.ones((k,4),bool);im[:,0]=False
         engine.set_parameters(slopes=nominal_start(pattern,4),intercepts=np.zeros((k,4)))
         engine.set_free_parameter_masks(dict(slopes=mask,intercepts=im))
@@ -146,7 +146,11 @@ def main(out):
     try:
         assert mirt.__version__=="1.2.0"
         criteria=json.loads((ROOT/"validation/mirt_stage1/criteria.json").read_text())
+        retained=json.loads((HERE/"EVIDENCE.json").read_text())
+        report["fixed"]=list(retained["report"]["fixed"])
+        report["retained_run"]=retained["provenance"]["run"]
         for i,(family,efa) in enumerate([(m,False) for m in ("Rasch","2PL","GRM","PCM","GPCM","NRM")]+[(m,True) for m in ("2PL","GRM","GPCM")]):
+            if any(r["family"]==family and bool(r["exploratory"])==efa and r["status"].startswith("PASS") for r in report["fixed"]):continue
             report["fixed"].append(fixed_case(out/(family+("_EFA" if efa else "")),family,efa,i,criteria))
             dump(out/"report.json",report)
         report["calibration"]=calibration(out/"M2PL_MCAR",criteria)
