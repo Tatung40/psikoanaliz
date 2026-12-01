@@ -246,12 +246,14 @@ def _nav_family(page):
 
 
 with _ribbon:
+    # Popovers are frontend-only (default on_change="ignore"): opening a menu must not rerun the script, or a route
+    # click can race that rerun and be dropped. Closing after navigation comes from the generation key (fresh widget).
     for _menu, _entries in NAV_GROUPS.items():
-        with st.popover(_menu, key=_ribbon_key(_menu), on_change="rerun"):
+        with st.popover(_menu, key=_ribbon_key(_menu)):
             for _label, _members in _entries:
                 st.button(_label, key=f"nav_{_members[0][1]}", use_container_width=True,
                           on_click=navigate_to, args=(_members[0][1],))
-    with st.popover("🔐 Oturum", key=_ribbon_key("🔐 Oturum"), on_change="rerun"):
+    with st.popover("🔐 Oturum", key=_ribbon_key("🔐 Oturum")):
         st.caption(PRIVACY_DISCLOSURE)
         if st.button("🗑️ Oturum Verilerini Temizle", key="clear_privacy_session", use_container_width=True):
             clear_active_analysis_session()
