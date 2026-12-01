@@ -13,6 +13,12 @@ RUN = EQ / "r_reference_run_46173780153.txt"
 KNOWN_NOT_CERTIFIED = {"ctt_eg_equipercentile_loglinear3"}  # R-default glm stopping; see high-precision reference
 
 
+# Haebara / Stocking-Lord constants come from core.equating_irt.characteristic_curve (Nelder-Mead then BFGS):
+# iterative, so they use the existing 1e-8 cross-CPU reproducibility bound; closed forms keep 1e-12.
+CHARACTERISTIC_CURVE = ("haebara", "stocking-lord", "Haebara", "Stocking-Lord")
+iterative_link = lambda path: 1e-8 if any(m in path for m in CHARACTERISTIC_CURVE) else 1e-12
+
+
 def same_evidence(a, b, path="evidence", atol=1e-12):
     """Archived evidence must regenerate with identical structure, keys and statuses; floats may differ only by
     cross-CPU rounding (<= 1e-12 absolute or 1e-9 relative). Scientific acceptance tolerances are applied elsewhere."""
@@ -25,7 +31,8 @@ def same_evidence(a, b, path="evidence", atol=1e-12):
         for i, (x, y) in enumerate(zip(a, b)):
             same_evidence(x, y, f"{path}[{i}]", atol)
     elif isinstance(a, float) or isinstance(b, float):
-        assert abs(a - b) <= atol + 1e-9 * max(abs(a), abs(b)), (path, a, b)
+        tol = atol(path) if callable(atol) else atol
+        assert abs(a - b) <= tol + 1e-9 * max(abs(a), abs(b)), (path, a, b)
     else:
         assert a == b, (path, a, b)
 
@@ -53,7 +60,7 @@ def test_irt_matches_archived_r_plink():
                 assert v["status"] == "FAIL"
             else:
                 assert v["status"] == "PASS", (key, part, v)
-    same_evidence(json.loads((EQ / "evidence_irt.json").read_text()), out)  # archived evidence regenerates
+    same_evidence(json.loads((EQ / "evidence_irt.json").read_text()), out, atol=iterative_link)  # archived evidence regenerates
 
 
 def test_identity_and_known_transformation():
@@ -94,7 +101,7 @@ def test_gap_closure_matches_archived_r_reference():
     import subprocess
     run = EQ / "r_reference_gap_run_46183580176.txt"
     out = json.loads(subprocess.run([sys.executable, str(EQ / "compare_gap.py"), str(run)], capture_output=True, text=True, check=True).stdout)
-    same_evidence(json.loads((EQ / "evidence_gap.json").read_text()), out)  # archived evidence regenerates
+    same_evidence(json.loads((EQ / "evidence_gap.json").read_text()), out, atol=iterative_link)  # archived evidence regenerates
     def walk(d):
         for k, v in d.items():
             if isinstance(v, dict) and "status" in v:
@@ -317,3 +324,20 @@ def test_iterative_reproducibility_includes_plink_chains():
     assert isinstance(tolerance.test, ast.Call) and tolerance.test.func.id == "iterative"
     assert ast.literal_eval(tolerance.body) == 1e-8
     assert ast.literal_eval(tolerance.orelse) == 1e-12
+
+
+def test_characteristic_curve_links_use_iterative_bound_and_closed_forms_stay_strict():
+    """Regression: plink_dich_3PL.haebara (1.1e-9) and eirt_3PL_direct_Haebara (1.3e-10) cross-CPU differences are
+    optimizer noise from characteristic_curve (Nelder-Mead/BFGS); they use the existing 1e-8 bound, mean/sigma stays 1e-12."""
+    import inspect
+    from core import equating_irt as I
+    src = inspect.getsource(I.characteristic_curve)
+    assert 'method="Nelder-Mead"' in src and 'method="BFGS"' in src
+    assert iterative_link("evidence.plink_dich_3PL.haebara.max_abs") == 1e-8
+    assert iterative_link("evidence.irt.eirt_3PL_direct_Haebara.max_abs") == 1e-8
+    assert iterative_link("evidence.plink_dich_3PL.mean/sigma.max_abs") == 1e-12
+    same_evidence({"haebara": {"max_abs": 4.663793784498438e-07}}, {"haebara": {"max_abs": 4.652661524939816e-07}}, atol=iterative_link)
+    with pytest.raises(AssertionError):
+        same_evidence({"mean/sigma": {"max_abs": 4.663793784498438e-07}}, {"mean/sigma": {"max_abs": 4.652661524939816e-07}}, atol=iterative_link)
+    for name in ("test_irt_matches_archived_r_plink", "test_gap_closure_matches_archived_r_reference"):
+        assert "atol=iterative_link" in inspect.getsource(globals()[name])
