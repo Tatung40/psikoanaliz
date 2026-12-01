@@ -184,11 +184,9 @@ def navigate_to(page):
     # (native keyed popovers; no DOM manipulation).
     st.session_state["_ribbon_generation"] = st.session_state.get("_ribbon_generation", 0) + 1
 
-st.markdown("""
-<div style="background:#164877;color:white;padding:0.65rem 1rem;border-radius:8px;font-size:1.15rem;font-weight:700;">
-EserPsychometrics · PsikoAnaliz
-</div>
-""", unsafe_allow_html=True)
+# Home page: the large hero opens the page, above the ribbon (navigation callbacks have already set nav_page).
+if st.session_state.nav_page == "1. Ana Sayfa":
+    render_academic_header()
 # Native Streamlit widgets keep callbacks, session state and keyboard navigation.
 # Horizontal flex wraps on narrow screens instead of hiding analysis routes.
 import inspect as _nav_inspect
@@ -330,8 +328,6 @@ if st.session_state.pop("_session_restored", False) and st.session_state.raw_df 
                "saklanmadığı için veriyi yeniden yükleyip analizi tekrar çalıştırın.")
 
 if selected_page == "1. Ana Sayfa":
-    render_academic_header()
-
     st.markdown("""
     ### 🎯 Platform Hakkında ve Amaç
 
