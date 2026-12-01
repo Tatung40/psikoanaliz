@@ -1,0 +1,16 @@
+{
+  "request": 1,
+  "campaign": "NEW_CFA_N500",
+  "baseline": "c1b2ebced1974b9f3bebb5db779551ade84f2a09",
+  "models": [
+    "Rasch",
+    "2PL",
+    "GRM",
+    "PCM",
+    "GPCM",
+    "NRM"
+  ],
+  "protocol_sha256": "402ee0a010da96074a83c6c3dd2683495c5172e81160f8f9d6822dba553fd5dc",
+  "automatic_retries": false,
+  "maximum_calibrations_per_engine": 6
+}
