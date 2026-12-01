@@ -51,3 +51,23 @@ def test_r_seed_mapping_preserves_original_fixture_seeds():
     source=(C.HERE/"reference.R").read_text()
     assert "set.seed(as.integer(cfg$seed %% .Machine$integer.max))" in source
     assert all(0<int(v%2147483647)<2147483647 for v in C.SEEDS.values())
+
+@pytest.mark.parametrize("model",["Rasch","2PL","NRM"])
+def test_saved_r_intercepts_public_loader_shape_and_scoring(model,monkeypatch):
+    import mirt
+    from mirt.results import FitResult
+    monkeypatch.setattr(mirt.EMEstimator,"fit",lambda *a,**k:pytest.fail("Cross-scoring must not refit"))
+    Cn=4 if model=="NRM" else 2
+    f=C.fixed_result(C.initial(model,10,Cn),[[1.,.25],[.25,1.]],3)
+    p=f.model.parameters
+    slopes=p["slopes"]
+    raw=p["intercepts"] if model=="NRM" else p["intercepts"][:,None]
+    values=C.reference_parameter_payload(model,slopes,raw)
+    assert np.asarray(values["intercepts"]).shape==((10,4) if model=="NRM" else (10,))
+    payload=f.to_dict(include_standard_errors=False);payload["parameters"]=values
+    restored=FitResult.from_dict(payload)
+    np.testing.assert_array_equal(restored.model.parameters["intercepts"],p["intercepts"])
+    responses=np.zeros((3,10),dtype=int)
+    np.testing.assert_allclose(mirt.fscores(restored,responses,n_quadpts=15).theta,mirt.fscores(f,responses,n_quadpts=15).theta,atol=0,rtol=0)
+    if model!="NRM":
+        with pytest.raises(ValueError):C.reference_parameter_payload(model,slopes,np.zeros((10,2)))

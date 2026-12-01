@@ -155,6 +155,13 @@ def load_r(folder,cfg):
     p=pd.read_csv(folder/"probabilities.csv").sort_values(["Node","Item","Category"]).Probability.to_numpy().reshape(-1,cfg["k"],cfg["n_categories"])
     I=pd.read_csv(folder/"information.csv").sort_values(["Node","Item","Row","Column"]).Information.to_numpy().reshape(-1,cfg["k"],2,2)
     return p,I
+def reference_parameter_payload(model,slopes,intercepts):
+    a=np.asarray(slopes);d=np.asarray(intercepts)
+    if model in ("Rasch","2PL"):
+        if d.ndim!=2 or d.shape[1]!=1:raise ValueError("Binary R intercepts require exactly one coefficient per item")
+        return {"slopes":a.tolist(),"intercepts":d[:,0].tolist()}
+    if model=="NRM":return {"slopes":a.tolist(),"intercepts":d.tolist()}
+    return {"discrimination":a.tolist(),"thresholds" if model=="GRM" else "steps":(-d/a.sum(1)[:,None]).tolist()}
 def compare(folder,py="Python",r="fit",fixed=False):
     cfg=read(folder);criteria=json.loads((ROOT/"validation/mirt_stage1/criteria.json").read_text())
     pdest=folder/py;rdest=folder/r
@@ -198,7 +205,7 @@ def compare(folder,py="Python",r="fit",fixed=False):
             np.testing.assert_allclose(m["BIC"],-2*m["logLik"]+np.log(500)*expected,atol=1e-6,rtol=0)
         # Cross-score saved independent R coefficients with Python, never recalibrate.
         payload=f.to_dict(include_standard_errors=False)
-        payload["parameters"]={"slopes":ra.tolist(),"intercepts":rd.tolist()} if model in ("Rasch","2PL","NRM") else {"discrimination":ra.tolist(),"thresholds" if model=="GRM" else "steps":(-rd/ra.sum(1)[:,None]).tolist()}
+        payload["parameters"]=reference_parameter_payload(model,ra,rd)
         payload["latent_covariance"]=rm["covariance"]
         reference=FitResult.from_dict(payload)
         same=mirt.fscores(reference,pd.read_csv(folder/"data.csv").to_numpy(),method="EAP",n_quadpts=15)
