@@ -55,6 +55,52 @@
         ],
         "evidence_impact": "validation/evidence/p4_4pl_ml_bound: vs tight R mirt 1.48 (TOL 1e-8, 20000 cycles, NOT converged - disclosed): a/b .025, c/d .008, |dLL| .026, EAP .007 within registered .05/.02/.5/.02; threshold agreement is not certification. 4PL MAP global-fit, P4-C1 and GH241/GH481 person-scoring certificates untouched."
       }
+    ],
+    "core/irt_multidim.py": [
+      {
+        "from_sha256": "52be05ee838db5468e68ee3f0d00562ce63caa83",
+        "to_sha256": "87ce16f9f52ae54f764eb47dcd8919bc49be9b4f",
+        "digest": "git blob (sha1)",
+        "branch": "feature/mirt-missing-data-support",
+        "changes": [
+          "Missing-response-only preparation, observed likelihood and explicit prior-only person suppression; complete inputs keep the original estimator route."
+        ],
+        "evidence_impact": "Complete-data estimator branch, starts, priors, solver settings and numerical values are preserved. New missing-only branch uses native observed-response APIs, excludes only entirely unanswered rows from calibration, preserves partial rows and suppresses prior-only person scores. Archived complete-data records remain historical evidence only; no missing-data or inferential certificate is inherited. Exact-current-source regression and independent missing-data evidence are required before production promotion; historical raw hashes remain unchanged."
+      },
+      {
+        "from_sha256": "6df747577e09901322fc3a720c42a1dc3b59526b3109f8a7a9c338d3082504c7",
+        "to_sha256": "555b1adf66f1a920402296f9cc2a7f188863940c2f2486616dbc7c7828444408",
+        "digest": "sha256 bytes",
+        "branch": "feature/mirt-missing-data-support",
+        "changes": [
+          "Missing-response-only preparation, observed likelihood and explicit prior-only person suppression; complete inputs keep the original estimator route."
+        ],
+        "evidence_impact": "Complete-data estimator branch, starts, priors, solver settings and numerical values are preserved. New missing-only branch uses native observed-response APIs, excludes only entirely unanswered rows from calibration, preserves partial rows and suppresses prior-only person scores. Archived complete-data records remain historical evidence only; no missing-data or inferential certificate is inherited. Exact-current-source regression and independent missing-data evidence are required before production promotion; historical raw hashes remain unchanged."
+      }
+    ],
+    "core/missing_advisor.py": [
+      {
+        "from_sha256": "317cdbff8e6e1aaf51f91b3ae2b149f7a7f2807e355a895ac15635ed14a18b6a",
+        "to_sha256": "0ffffb42a2f0baa066cbd8adc416c165a38c74977ac6b43f2e13e8ab4a043b3f",
+        "digest": "sha256 bytes",
+        "branch": "feature/mirt-missing-data-support",
+        "changes": [
+          "Correct only the generic MIRT support descriptor; retain profile-specific evidence gates and all unsupported-engine refusals."
+        ],
+        "evidence_impact": "Only the generic multidimensional route descriptor changes native=False to native=None with a conditional-scope note. No statistical method, input processing, recommendation algorithm, thresholds or R reference changes. Original deterministic R imputation/EM/regression evidence is unchanged; archived source digest remains recorded. This does not certify missing-data calibration outside the registered M2PL fixture."
+      }
+    ],
+    "validation/missing_data_completion/compare.py": [
+      {
+        "from_sha256": "ca2ec822154aea9dd27b78d3b904e0ab1513e323b70db5caa996a7d51257e945",
+        "to_sha256": "9ad81dcbe969266805e6e8ed4ca36b8d93b794423e0f973a11724f4734a3800b",
+        "digest": "sha256 bytes",
+        "branch": "feature/mirt-missing-data-support",
+        "changes": [
+          "Honor documented scoped amendments while preserving original frozen hashes and every archive integrity/numerical check."
+        ],
+        "evidence_impact": "Only archive-source verification delegates to the existing project-wide exact-digest amendment checker. Source-family, protocol, captured R/Python/input byte hashes, exact deterministic output comparison and all original refusal checks remain mandatory. R execution, python_case and comparison tolerances are unchanged; no R/reference rerun or new certificate. New tests reject unapproved modifications to both amended source files."
+      }
     ]
   }
 }

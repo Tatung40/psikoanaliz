@@ -78,3 +78,14 @@ def test_modified_archived_reference_bytes_are_rejected(tmp_path):
     path=tmp_path/"changed.json";path.write_text(json.dumps(proof))
     with pytest.raises(AssertionError,match="Archived bytes changed"):
         C.verify_archive(path)
+
+
+@pytest.mark.parametrize("relative",["core/missing_advisor.py","validation/missing_data_completion/compare.py"])
+def test_unapproved_amended_source_changes_are_rejected(relative,monkeypatch):
+    original=C._hash
+    def tampered(path):
+        if Path(path)==C.ROOT/relative:return "0"*64
+        return original(path)
+    monkeypatch.setattr(C,"_hash",tampered)
+    with pytest.raises(AssertionError,match="Frozen reference/source changed: "+relative):
+        C.verify_archive(C.HERE/"EVIDENCE.json")

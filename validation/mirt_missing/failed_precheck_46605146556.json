@@ -1,0 +1,18 @@
+{
+  "report": {
+    "status": "FAIL",
+    "fixed": [],
+    "calibration": null,
+    "versions": {
+      "Python": "3.11.18",
+      "mirt": "1.2.0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1"
+    },
+    "protocol_sha256": "adc7a09d07ab1b5b423a93665acce1af7dfc370aca1633eb6faff9edad9f1845",
+    "criteria_sha256": "5b666c899ee9cc53e3683b99fe6d192816fdcc0731ca0a32b61607f612910d44",
+    "error": "Traceback (most recent call last):\n  File \"/home/runner/work/psikoanaliz/psikoanaliz/validation/mirt_missing/probe.py\", line 146, in main\n    report[\"fixed\"].append(fixed_case(out/(family+(\"_EFA\" if efa else \"\")),family,efa,i,criteria))\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/psikoanaliz/psikoanaliz/validation/mirt_missing/probe.py\", line 89, in fixed_case\n    E=mirt.fscores(engine,x,method=\"EAP\",n_quadpts=15,person_ids=list(range(80)))\n      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/mirt/scoring/__init__.py\", line 131, in fscores\n    raise ValueError(\"Model must be fitted before scoring\")\nValueError: Model must be fitted before scoring\n"
+  },
+  "run": "https://github.com/Tatung40/psikoanaliz/actions/runs/46605146556",
+  "reason": "Fixed-parameter object had not passed the public estimator initialization required by fscores; zero independent calibrations."
+}

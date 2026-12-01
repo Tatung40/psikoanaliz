@@ -32,3 +32,40 @@ def test_cached_mirt_report_cannot_add_null_producer_to_word_settings():
     # Exact output changes still invalidate the academic envelope.
     changed=frame.copy();changed.loc[0,"d"]+=.01
     assert after!=adapt_screen(page,cached,[("Parameters",changed)],{},[],data)
+
+
+def test_fresh_identical_word_reuses_content_cache_and_changes_invalidate(monkeypatch):
+    """Fresh producer classification cannot defeat exact session/content caching."""
+    from copy import deepcopy
+    from types import SimpleNamespace
+    import ui.academic_word as word
+    import reports.academic_docx as docx
+    session={};built=[];current={"tables":{"Parameters":[{"a":1.0}]},"provenance":{}}
+    monkeypatch.setattr(word.st,"session_state",session)
+    monkeypatch.setattr(word.st,"markdown",lambda *a,**k:None)
+    monkeypatch.setattr(word.st,"download_button",lambda *a,**k:None)
+    monkeypatch.setattr(word,"adapt_screen",lambda *a,**k:deepcopy(current))
+    monkeypatch.setattr(word,"convergence",lambda recorder:True)
+    def build(result,**kwargs):
+        built.append(deepcopy(result))
+        return ("DOCX-"+str(len(built))).encode()
+    monkeypatch.setattr(docx,"build_academic_docx",build)
+    recorder=SimpleNamespace(calls=[{"module":"core.irt_multidim","function":"fit"}],imported={},errors=[])
+    page="Çok Boyutlu MTK (MIRT)"
+    def render(data="dataset-1",model="2PL"):
+        word.CTX.set(dict(page=page,source=None,data_key=data,widgets={"model":model},
+            view_widgets={"model":model},tables=[],metrics={},notes=[],figures=[],plotly=[],existing=[]))
+        word.finish(recorder)
+        return word.st.session_state["_academic_history"][page]["docx"]
+    first=render()
+    assert render() is first and len(built)==1
+    current["tables"]["Parameters"][0]["a"]=1.1
+    changed=render()
+    assert changed is not first and len(built)==2
+    assert render() is changed and len(built)==2
+    assert render(model="GRM") is not changed and len(built)==3
+    assert render(data="dataset-2",model="GRM")!=changed and len(built)==4
+    # Identical content in another session must not use the first session's bytes.
+    monkeypatch.setattr(word.st,"session_state",{})
+    assert render(data="dataset-2",model="GRM")!=session["_academic_history"][page]["docx"]
+    assert len(built)==5

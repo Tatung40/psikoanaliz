@@ -61,10 +61,10 @@
       "limits": "2D/3D, positive CFA, >=3 pure anchors per dimension, c known; no item SE/CI/p"
     },
     "M3PL_free_asymptote": {
-      "decision": "NO",
-      "level": "WITHHELD",
-      "evidence": "phase3 B_free_c FAIL / BLOCKED",
-      "limits": "free-c not enabled because R returns estimates"
+      "decision": "YES (existing numerical scope only)",
+      "level": "EXPERIMENTAL",
+      "evidence": "validation/mirt_phase3/expansion_evidence.json: B_free_c, 2D between-item; original blocked 3D evidence retained. Production core/irt_multidim_general_report.py enforces q=2 and between-item.",
+      "limits": "Complete responses only; no new missing-data support, item SE/CI/p or inferential certificate."
     },
     "M4PL_fixed_asymptotes": {
       "decision": "YES (numerical scope)",
@@ -79,13 +79,14 @@
       "limits": "not tested"
     },
     "M4PL_free_asymptotes": {
-      "decision": "NO",
-      "level": "WITHHELD",
-      "evidence": "phase3 C_free BLOCKED; free4 precision agreement in a subset is numerical only",
-      "limits": "no inferential claim"
+      "decision": "YES (existing numerical scope only)",
+      "level": "EXPERIMENTAL",
+      "evidence": "validation/mirt_phase3/free4_precision_evidence.json, C_free_2D_precision, run40499970808. Original failed C_free evidence retained.",
+      "limits": "Complete-response 2D between-item only; high-precision registered profile. No new missing-data, asymptote CI or inferential certificate."
     }
   },
   "iteration_1_run": 45938013141,
   "phase2_run": 45943641718,
-  "correction_phase1": "Phase I wrongly stated M3PL/M4PL fixed were absent from production; the SciPy route core.irt_multidim_general_report exists (Codex-owned)."
+  "correction_phase1": "Phase I wrongly stated M3PL/M4PL fixed were absent from production; the SciPy route core.irt_multidim_general_report exists (Codex-owned).",
+  "missing_data_status": "Native missing support requires validation/mirt_missing/EVIDENCE.json and a successful exact-family fixed-parameter comparison plus registered M2PL missing calibration. SciPy 3PL/4PL missing path remains withheld. No bifactor changes."
 }

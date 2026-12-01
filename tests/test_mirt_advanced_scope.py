@@ -29,8 +29,19 @@ def test_production_rejects_asymptote_families_and_unvalidated_exploratory():
 def test_no_scope_claims_certification_or_unavailable_r_backend():
     assert all('CERTIFIED' not in v.get('level', '') for v in MATRIX.values())
     assert MATRIX['R_backend']['available_to_users'] == 'NO'
-    for k in ('M3PL_free_asymptote', 'M4PL_free_asymptotes', 'M4PL_mixed_asymptotes'):
-        assert MATRIX[k]['level'] == 'WITHHELD'
+    assert MATRIX['M4PL_mixed_asymptotes']['level'] == 'WITHHELD'
+    # Existing complete-data 2D between-item numerical evidence is experimental,
+    # not an inferential or missing-data certificate. Historical failures remain.
+    for key,filename,stage in (
+        ('M3PL_free_asymptote','expansion_evidence.json','B_free_c'),
+        ('M4PL_free_asymptotes','free4_precision_evidence.json','C_free_2D_precision')):
+        assert MATRIX[key]['level'] == 'EXPERIMENTAL'
+        evidence=json.loads((ROOT/'validation/mirt_phase3'/filename).read_text())
+        registered=next(s for s in evidence['stages'] if s['name']==stage)
+        cases=[c for c in registered['cases'] if c['settings']['q']==2]
+        assert cases and all(c['status']=='NUMERICALLY VALIDATED / NOT CERTIFIED' for c in cases)
+        assert all(c['settings']['free_c'] and not c['settings']['within'] for c in cases)
+        assert 'Complete' in MATRIX[key]['limits']
 
 def test_stage1_criteria_unchanged():
     text = (ROOT / 'validation/mirt_stage1/criteria.json').read_bytes()

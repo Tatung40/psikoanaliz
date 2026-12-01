@@ -13,6 +13,8 @@ on:
       - 'tests/test_mirt_multidim_ui.py'
       - 'tests/test_mirt_phase2_capabilities.py'
       - 'tests/test_mirt_factorized.py'
+      - 'validation/mirt_missing/**'
+      - 'tests/test_mirt_missing.py'
       - 'validation/mirt_phase2/**'
       - 'validation/mirt_phase3/**'
       - 'tests/test_mirt_phase3.py'
@@ -28,6 +30,10 @@ on:
       - '.github/workflows/mirt-stage1.yml'
   workflow_dispatch:
     inputs:
+      run_missing_data_probe:
+        description: 'Bounded native missing-response API and independent R probe; no old fits repeated'
+        type: boolean
+        default: false
       run_advanced_calibrations:
         description: 'Explicit separate advanced-model campaigns; not part of core PR audit'
         type: boolean
@@ -68,6 +74,11 @@ jobs:
           cache-version: 2
       - name: Python dependencies (existing environment specification)
         run: python -m pip install -r requirements.txt 'mirt==1.2.0'
+      - name: Targeted missing-data compatibility, UI exports and canonical notes (archived R reused)
+        run: |
+          python tools/ui_technical_notes.py
+          git diff --exit-code -- docs/UI_TECHNICAL_NOTES.md
+          python -m pytest -q tests/test_presentation.py::test_technical_notes_documentation_is_current tests/test_missing_advisor.py tests/test_missing_nominal_advisor.py tests/test_mirt_missing.py tests/test_mirt_core_word_cache.py tests/test_mirt_advanced_scope.py
       - name: Compile changed MIRT production sources before any numerical work
         run: python -m compileall -q core/irt_mirt_policy.py core/irt_mirt_diagnostics.py core/irt_mirt_production.py ui/irt_multidim_view.py reports/irt_multidim_report.py validation/mirt_core_production tests/test_mirt_core_policy.py tests/test_mirt_core_production.py
       - name: Reproduce exact structural-zero refusal regression first (no fitting)
@@ -120,5 +131,42 @@ jobs:
         with:
           name: mirt-stage1-${{ github.sha }}-${{ github.run_id }}
           path: validation-output/
+          if-no-files-found: error
+          retention-days: 30
+
+  missing-data-probe:
+    if: (github.event_name == 'workflow_dispatch' && inputs.run_missing_data_probe) || (github.event_name == 'pull_request' && contains(github.event.pull_request.title, '[MIRT-PROBE]'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      RAYON_NUM_THREADS: '1'
+      PYTHONPATH: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.6.1'
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            any::mirt@1.48
+            any::nloptr
+            any::jsonlite
+          cache-version: 2
+      - run: python -m pip install -r requirements.txt 'mirt==1.2.0'
+      - name: Bounded observed-response native/R execution
+        run: python -m validation.mirt_missing.probe --output validation-output/mirt-missing
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mirt-missing-${{ github.sha }}-${{ github.run_id }}
+          path: validation-output/mirt-missing/
           if-no-files-found: error
           retention-days: 30

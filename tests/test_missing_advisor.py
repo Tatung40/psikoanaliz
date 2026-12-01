@@ -59,7 +59,6 @@ def test_listwise_text_states_mcar_sufficient_not_necessary():
 def test_registered_engine_probes():
     """Small probes behind each registry entry: native engines run with NaN; refusing engines refuse."""
     import core.irt_rsm as R, core.grm_dif as G, core.dimensionality as D, core.dif_classical as C
-    import core.irt_multidim as M
     rng = np.random.default_rng(7)
     x = pd.DataFrame(R.simulate(np.linspace(-1, 1, 4), np.array([-.8, .8]), 300, seed=5), columns=list("abcd")).astype(float)
     x.iloc[:20, 1] = np.nan; g = np.r_[np.zeros(150), np.ones(150)]
@@ -70,9 +69,18 @@ def test_registered_engine_probes():
     assert A.engine("Boyutluluk ve Faktör Analizi")["approval"]
     with pytest.raises(ValueError, match="eksiksiz"):
         C.dif_screen(b, g, 0, 1)
-    with pytest.raises(ValueError, match="eksiksiz"):
-        M.fit(pd.concat([b, b.add_prefix("z")], axis=1).iloc[:, :6], "2PL", np.c_[np.r_[1, 1, 1, 0, 0, 0], np.r_[0, 0, 0, 1, 1, 1]])
-    for page in ("MTK: Gözlenen Puan DIF", "Çok Boyutlu MTK (MIRT)", "Yerel Bağımsızlık ve Madde Uyumu"):
+    # Native M2PL missing responses are now independently verified; no new calibration here.
+    from core.irt_mirt_missing import prepare, require_verified
+    observed = pd.concat([b, b.add_prefix("z")], axis=1).iloc[:, :6]
+    coded, labels, missing = prepare(observed, "2PL")
+    require_verified("2PL")
+    np.testing.assert_array_equal(coded.to_numpy() < 0, observed.isna().to_numpy())
+    assert coded.index.tolist() == observed.index.tolist() and len(coded) == len(observed)
+    assert missing["informative"].all() and labels == ("0", "1")
+    # A generic route also exposes refusing SciPy/factorized/bifactor profiles.
+    # It must never advertise blanket native support or blanket rejection.
+    assert A.engine("Çok Boyutlu MTK (MIRT)")["native"] is None
+    for page in ("MTK: Gözlenen Puan DIF", "Yerel Bağımsızlık ve Madde Uyumu"):
         assert A.engine(page)["native"] is False
 
 

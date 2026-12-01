@@ -35,8 +35,10 @@ ENGINES = tuple((p, _TOTAL) for p in ("4. Test İstatistikleri", "5. Madde Anali
     ("Yerel Bağımsızlık ve Madde Uyumu", dict(native=False, estimator="Yerel uyum motoru (Python mirt + S-X²)", data="binary",
                                               note=_REFUSE)),
     ("MTK: Gözlenen Puan DIF", dict(native=False, estimator="Gözlenen puan DIF (core.dif_classical)", data="any", note=_REFUSE)),
-    ("Çok Boyutlu MTK (MIRT)", dict(native=False, estimator="Çok boyutlu MTK (core.irt_multidim)", data="binary/polytomous",
-                                    note=_REFUSE)),
+    ("Çok Boyutlu MTK (MIRT)", dict(native=None, estimator="Çok boyutlu MTK (seçilen profile bağlı)", data="binary/polytomous",
+                                    note="Eksik yanıt desteği seçilen native profilin arşivlenmiş kanıt kapısına bağlıdır; "
+                                         "bütün MIRT modellerine genellenmez. SciPy M3PL/M4PL ve eksiksiz veri gerektiren "
+                                         "diğer yolların ret kuralları korunur.")),
     ("Puanlayıcı Güvenirliği ve Uyum", dict(native=False, estimator="Puanlayıcı güvenirliği (core.rater_reliability)", data="any",
                                             note="Krippendorff alfa dışındaki tahminciler eksik puanı reddeder (doğrulandı).")),
 )

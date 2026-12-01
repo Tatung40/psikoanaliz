@@ -1,0 +1,18 @@
+{
+  "report": {
+    "status": "FAIL",
+    "fixed": [],
+    "calibration": null,
+    "versions": {
+      "Python": "3.11.18",
+      "mirt": "1.2.0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1"
+    },
+    "protocol_sha256": "adc7a09d07ab1b5b423a93665acce1af7dfc370aca1633eb6faff9edad9f1845",
+    "criteria_sha256": "5b666c899ee9cc53e3683b99fe6d192816fdcc0731ca0a32b61607f612910d44",
+    "error": "Traceback (most recent call last):\n  File \"/home/runner/work/psikoanaliz/psikoanaliz/validation/mirt_missing/probe.py\", line 149, in main\n    report[\"fixed\"].append(fixed_case(out/(family+(\"_EFA\" if efa else \"\")),family,efa,i,criteria))\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/psikoanaliz/psikoanaliz/validation/mirt_missing/probe.py\", line 98, in fixed_case\n    reap=pd.read_csv(actual/\"eap.csv\")\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/io/parsers/readers.py\", line 1876, in read_csv\n    return _read(filepath_or_buffer, kwds)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/io/parsers/readers.py\", line 425, in _read\n    parser = TextFileReader(filepath_or_buffer, **kwds)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/io/parsers/readers.py\", line 2731, in __init__\n    self._engine = self._make_engine(f, self.engine)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/io/parsers/readers.py\", line 2998, in _make_engine\n    self.handles = get_handle(\n                   ^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/io/common.py\", line 954, in get_handle\n    handle = open(handle, ioargs.mode)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'validation-output/mirt-missing/Rasch/preflight/eap.csv'\n"
+  },
+  "run": "https://github.com/Tatung40/psikoanaliz/actions/runs/46605916060",
+  "reason": "R fixed-parameter preflight did not export person scores because the retained reference limits that output to fit mode; native masked calibration API and likelihood identity already executed."
+}

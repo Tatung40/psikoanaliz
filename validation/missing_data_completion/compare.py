@@ -328,8 +328,9 @@ def verify_archive(path):
     assert archived["protocol"]["sha256"]==_hash(PROTOCOL),"Prospective protocol changed"
     sources={str(source.relative_to(ROOT)):source for source in _sources()}
     assert set(archived["sha256"])==set(sources),"Reference source family changed"
+    from validation.source_pins import matches
     for name,source in sources.items():
-        assert _hash(source)==archived["sha256"][name],"Frozen reference/source changed: "+name
+        assert matches(name,archived["sha256"][name],_hash(source)),"Frozen reference/source changed: "+name
     for container in ("raw_reference","raw_python","raw_inputs"):
         for name,text in archived[container].items():
             assert hashlib.sha256(text.encode("utf-8")).hexdigest()==archived["files_sha256"][name],"Archived bytes changed: "+name

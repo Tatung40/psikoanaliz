@@ -111,20 +111,26 @@ def fit(data,model,pattern,*,correlated=False,n_quadpts=15,max_iter=1000,tol=1e-
  else:
   syntax=structure(pattern,correlated,exploratory);pattern=np.asarray(pattern,bool);q=pattern.shape[1]
  if len(data.columns)!=len(pattern) or not data.columns.is_unique:raise ValueError('Madde-boyut matrisi veriyle uyuşmuyor')
- if len(data)<30 or data.isna().any().any():raise ValueError('En az 30 eksiksiz satır gerekli; otomatik atama/silme yok')
- if model in ('GRM','GPCM','PCM','NRM'):
+ missing=None
+ if len(data)<30 or (model=='Bifactor' and data.isna().any().any()):raise ValueError('En az 30 eksiksiz satır gerekli; otomatik atama/silme yok')
+ if data.isna().any().any():
+  from core.irt_mirt_missing import prepare,require_verified
+  require_verified(model,exploratory)
+  x,labels,missing=prepare(data,model,labels)
+ elif model in ('GRM','GPCM','PCM','NRM'):
   x,labels=prepare_polytomous(data,'GPCM' if model=='PCM' else model,categories=labels if model=='NRM' else None)
  else:
   x=data.apply(pd.to_numeric,errors='raise');labels=('0','1')
   if not np.isfinite(x.to_numpy(float)).all() or not x.isin([0,1]).all().all():raise ValueError('İkili model için eksiksiz 0/1 veri')
   x=x.astype(int)
- if any(set(x[c])!=set(range(len(labels))) for c in x):raise ValueError('Her maddede bütün kategoriler gözlenmeli')
+ if any(set(x.loc[x[c]>=0,c])!=set(range(len(labels))) for c in x):raise ValueError('Her maddede bütün kategoriler gözlenmeli')
  settings=normalize_solver_settings(max_iter=max_iter,tol=tol,n_quadpts=n_quadpts)
  if n_quadpts<5 or n_quadpts**q>4000 or len(x)*x.shape[1]*n_quadpts**q>20_000_000:
   raise ValueError('GH düğüm/bellek sınırı: ≥5/eksen, toplam ≤4000, N×J×düğüm ≤20 milyon')
  covariance=np.eye(q)
+ fit_x=x if missing is None else x.loc[missing['informative']].replace(-1,np.nan)
  if model=='Bifactor':
-  result=mirt.bfactor(x,groups,n_quadpts=n_quadpts,max_iter=max_iter,tol=tol,compute_standard_errors=False,
+  result=mirt.bfactor(fit_x,groups,n_quadpts=n_quadpts,max_iter=max_iter,tol=tol,compute_standard_errors=False,
    start_values=start_values if start_values is not None else dict(general_loadings=np.full(len(x.columns),.7),specific_loadings=np.full(len(x.columns),.5),intercepts=np.zeros(len(x.columns))))
  elif model=='NRM':
   from mirt.models.polytomous import NominalResponseModel
@@ -140,7 +146,7 @@ def fit(data,model,pattern,*,correlated=False,n_quadpts=15,max_iter=1000,tol=1e-
    density=FactorCovarianceDensity(q,free=free)
   estimator=mirt.EMEstimator(**settings,latent_density=density,compute_standard_errors=False,
    item_optim_ftol=1e-10,item_optim_maxiter=200)
-  result=estimator.fit(engine,x.to_numpy(),start=start_values if start_values is not None else dict(slopes=nominal_start(pattern,len(labels)),intercepts=np.zeros((x.shape[1],len(labels)))))
+  result=estimator.fit(engine,fit_x.to_numpy(),start=start_values if start_values is not None else dict(slopes=nominal_start(pattern,len(labels)),intercepts=np.zeros((x.shape[1],len(labels)))))
  else:
   unit=model in ('Rasch','1PL (a=1)','PCM');binary=model in ('2PL','Rasch','1PL (a=1)')
   family='2PL' if binary else 'GRM' if model=='GRM' else 'GPCM'
@@ -148,7 +154,7 @@ def fit(data,model,pattern,*,correlated=False,n_quadpts=15,max_iter=1000,tol=1e-
   key='slopes' if binary else 'discrimination'
   start={key:slopes,'intercepts':np.zeros(len(pattern))} if binary else {
    key:slopes,'thresholds' if model=='GRM' else 'steps':np.tile(np.linspace(-1,1,len(labels)-1),(len(pattern),1))}
-  result=mirt.fit_mirt(x,model=family,spec=mirt.mirt_model(syntax,item_names=list(x.columns)),
+  result=mirt.fit_mirt(fit_x,model=family,spec=mirt.mirt_model(syntax,item_names=list(x.columns)),
    n_factors=q,n_categories=len(labels) if not binary else None,start_values=start_values if start_values is not None else start,
    fixed={key:True} if unit else None,priors=None,compute_standard_errors=False,accelerate='none',**settings)
   actual=np.asarray(result.model.parameters[key])
@@ -159,8 +165,10 @@ def fit(data,model,pattern,*,correlated=False,n_quadpts=15,max_iter=1000,tol=1e-
  if not np.allclose(np.diag(covariance),1,atol=1e-12) or np.linalg.eigvalsh(covariance).min()<=0:
   raise ValueError('Birim varyans/pozitif tanımlı korelasyon kısıtı bozuldu')
  result,covariance,signs=_canonical(result,covariance,pattern,model)
- return dict(fit=result,raw_fit=raw,coded=x,labels=labels,pattern=pattern,covariance=covariance,
+ outcome=dict(fit=result,raw_fit=raw,coded=x,labels=labels,pattern=pattern,covariance=covariance,
   model=model,syntax=syntax,status=STATUS,settings=settings,correlated=correlated,orientation=signs.tolist(),exploratory=exploratory)
+ if missing is not None:outcome['missing']=missing
+ return outcome
 
 
 def report(outcome,person_ids=None):
@@ -205,14 +213,22 @@ def report(outcome,person_ids=None):
  frames['Boundaries']=pd.DataFrame(boundary)
  frames['Categories']=pd.DataFrame([dict(Item=item,Code=c,Label=str(label),Frequency=int((x[item]==c).sum())) for item in x for c,label in enumerate(outcome['labels'])])
  metadata['At_box_bound']=any(row['At_bound'] for row in boundary)
+ ids=list(x.index) if person_ids is None else list(person_ids)
+ if len(ids)!=len(x) or pd.Series(ids).isna().any() or not pd.Index(ids).is_unique:raise ValueError('Kimlikler eksiksiz, benzersiz ve satır sırasıyla eşleşmeli')
+ if outcome.get('missing') is not None:
+  from core.irt_mirt_missing import add_report
+  add_report(outcome,metadata,frames,ids)
  frames['Summary']=pd.DataFrame([dict(Setting=n,Value=str(v)) for n,v in metadata.items()])
  if not f.converged:return dict(metadata=metadata,tables=frames)
  ids=list(x.index) if person_ids is None else list(person_ids)
  for method in ('EAP','MAP'):
-  score=mirt.fscores(f,x.to_numpy(),method=method,n_quadpts=outcome['settings']['n_quadpts'],person_ids=ids)
+  score=mirt.fscores(f,x.to_numpy() if outcome.get('missing') is None else x.where(x>=0).to_numpy(),method=method,n_quadpts=outcome['settings']['n_quadpts'],person_ids=ids)
   rows=pd.DataFrame(np.asarray(score.theta),columns=[f'F{j+1}' for j in range(q)]);rows.insert(0,'ID',ids)
   if method=='EAP':
    for j in range(q):rows[f'Posterior_SD_F{j+1}']=np.asarray(score.standard_error)[:,j]
+  if outcome.get('missing') is not None:
+   from core.irt_mirt_missing import withhold_prior_only
+   rows=withhold_prior_only(rows,x)
   frames[method]=rows
  frames.update(surface_tables(f.model,list(x.columns),outcome['labels'],q))
  return dict(metadata=metadata,tables=frames)

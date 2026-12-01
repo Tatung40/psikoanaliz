@@ -85,7 +85,7 @@ def render(data=None,item_cols=(),id_col=None):
   if high_precision:st.caption(advr.HP_LIMITATION)
  labels=None
  if model=='NRM':
-  observed=list(dict.fromkeys(str(v).strip().upper() for v in data[items].to_numpy().ravel())) if items else []
+  observed=list(dict.fromkeys(str(v).strip().upper() for v in data[items].to_numpy().ravel() if pd.notna(v))) if items else []
   # Canonical numeric codes keep their explicit 0..3 reference order; this is not an achievement ordering.
   if set(observed)=={'0','1','2','3'}:observed=['0','1','2','3']
   labels=tuple(v.strip().upper() for v in st.text_input('Nominal etiketler: kod sırası, başarı sırası değil',','.join(observed),key='md_labels').split(','))
@@ -141,6 +141,7 @@ def render(data=None,item_cols=(),id_col=None):
   saved['result']=refresh_policy(saved['outcome'],saved['result']);saved['policy_proof']=evidence_fingerprint()
   saved.pop('bundle_key',None)
  result=saved['result'];tables=result['tables'];displayed(result)
+ if result['metadata'].get('Missing_cells',0):st.caption('Eksik yanıtlar atanmadan kullanıldı. Tamamen yanıtsız kişilere puan verilmez; kişi tablosunda yanıt sayısı gösterilir.')
  st.info(str(result['metadata'].get('Status','EXPERIMENTAL / NOT CERTIFIED')))
  st.caption(str(result['metadata'].get('Limitations','')))
  if not result['metadata']['Converged']:st.error('NOT CONVERGED — yalnız geçici parametreler; puanlar ve eğriler kapalı.')

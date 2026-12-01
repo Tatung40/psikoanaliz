@@ -1,0 +1,14 @@
+# MIRT observed-response validation (prospective)
+Policy D. Baseline 731c712923ae4d7884510e08a39a91c2dc79e5d3. No Monte Carlo, inference promotion or EM rewrite.
+Before independent execution: native Python mirt 1.2.0; R mirt exactly 1.48.
+Nine bounded API/fixed-parameter cases: Rasch, 2PL, GRM, PCM, GPCM, NRM and positive triangular exploratory 2PL/GRM/GPCM.
+Fixed cases: deterministic 80x10 binary/C4 arrays, seed 2026120101+case index; exactly 5% sampled positions missing, plus one deliberately blank person for scoring diagnostics. Bare-model normal N(0,I) scale, GH15 per axis. Native API calibration probe is limited to TWO EM steps; no convergence/certification claim from that probe.
+One independent 2D M2PL missing-data calibration pair only: reuse stage1 inputs 2PL_2D (N400/J10, existing truth, identification and seed); save original complete fixture, mask exactly 200/4000 cells using seed 2026120102, independent of values. No masking adjustment, seed replacement or retry. No complete-data refit.
+Both calibrations: GH15/axis, starts a=1.2 on active cells, d=0, latent means0/unit variances, F1-F2 covariance free; ML/no priors, same physical constraints; max1000/tol1e-7 as existing profile. Different native stopping definitions recorded, both convergence flags mandatory.
+Reuse unchanged validation/mirt_stage1/criteria.json: parameter/covariance/EAP/SD/IIF=1e-3, probabilities1e-4, common LL1e-3, native/common LL1e-6. Mapping probability1e-10, IIF1e-8, prior1e-12. TIF tolerance follows sum of J item matrix tolerances (J*IIF tolerance), not a new scientific criterion.
+All-person EAP/SD R reference: explicit posterior summation from independent R mirt probabilities on shared prior-transformed GH nodes. This is NOT a claim of R fscores execution or frequentist coverage.
+Fixed cases independently verify observed-only common logLik (1e-6), category probabilities/information mapping; blank person's raw library prior moments are checked but production MUST withhold prior-only scores.
+MAP diagnostic: first eight informative fixed-case persons versus independent continuous posterior-mode optimization; coordinate error<=1e-3 (existing trait-scale engineering bound), objective error<=1e-6. These are numerical identities, not a MAP uncertainty/coverage certificate.
+Native masked EAP also checked against independent explicit posterior moments at1e-10; likelihood patterns include minimum/maximum/mixed/partial and fully missing responses. Nonfinite, unknown nominal labels, absent categories, all-empty items and too few informative persons refuse.
+Complete-data branch must remain unchanged; no evidence hashes, old failed evidence or inference gates altered.
+All raw stdout/stderr, estimates, masks, hashes, settings, versions and errors retained. No retry on numerical failure. Unsupported families remain disabled or explicitly limited.

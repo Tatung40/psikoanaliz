@@ -226,7 +226,9 @@ def finish(recorder):
         for caption,fig in ctx['plotly']:visual.update(caption.encode());visual.update(fig.to_json().encode())
         from reports.academic_docx import REPORT_STANDARD_VERSION
         result['provenance'].update(input_fingerprint=ctx['data_key'],view_fingerprint=visual.hexdigest(),report_standard=REPORT_STANDARD_VERSION)
-        if not fresh and old and old.get('result')==result:
+        # Freshness authorizes the result above; cache reuse follows exact content,
+        # input/settings signature and rendered figures, even after a fresh call.
+        if old and old.get('signature')==signature and old.get('result')==result:
             payload=old['docx']
         else:
             from reports.academic_docx import build_academic_docx
