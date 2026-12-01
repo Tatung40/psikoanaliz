@@ -90,3 +90,10 @@ def test_actual_derivative_audit_uses_bounds_without_any_fitting():
  assert len(result["finite_difference"])==2
  assert all(v["existing_derivative_contract"] for v in result["finite_difference"])
  assert len(result["unit_step_gradient_mapping"])==len(x)
+
+def test_frozen_cache_and_first_audit_bytes_are_not_rewritten():
+ import hashlib
+ expected={"CACHED_PYTHON_FITS.json":"6b2ad9cc550526c014b0a12f58e34e1f5eef8127","FIRST_AUDIT.json":"9c5ea28ebc07f4b75b3fcba7e9687840d000921f"}
+ for name,blob in expected.items():
+  raw=(A.HERE/name).read_bytes()
+  assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==blob

@@ -82,35 +82,64 @@
       "decision": "YES (existing numerical scope only)",
       "level": "EXPERIMENTAL",
       "evidence": "validation/mirt_phase3/free4_precision_evidence.json, C_free_2D_precision, run40499970808. Original failed C_free evidence retained.",
-      "limits": "Complete-response 2D between-item only; high-precision registered profile. No new missing-data, asymptote CI or inferential certificate."
+      "limits": "Complete-response 2D between-item only; high-precision registered profile. No new missing-data, asymptote CI or inferential certificate. Explicitly restricted to original c∈[0,.5],u∈[.5,1] bounds; not full R default or widened free-asymptote validation."
     },
     "M3PL_free_asymptote_2D_within": {
-      "decision": "YES (numerical scope only)",
+      "decision": "YES (scoped numerical only)",
       "level": "EXPERIMENTAL",
-      "evidence": "validation/mirt_phase3/free_closure/free_c_3PL_2D_within: R mirt 1.48 vs SciPy GH15, max |d\u03b8| 1.68e-4, |dP| 3.13e-5, |dLL| 2e-8. Bounds c in [0,0.999], u=1 fixed.",
-      "limits": "2D within-item only. No SE/CI/p. Not a recovery study."
+      "production_enabled": false,
+      "evidence": "independent_audit/EVIDENCE.json: original R mirt1.48 fit reused; missing Python cache reconstructed once from original start. Parameter max gap1.67997e-4, P3.13191e-5; all registered numerical outputs pass.",
+      "limits": "N400/J10/GH15, positive CFA, c in[0,.999], fixedu1. Common-grid posterior from native R probabilities; not Rfscores/inference. No UI promotion, SE/CI/p, MAP, TIF/full posterior covariance certification."
     },
     "M4PL_free_2D_within": {
       "decision": "NO",
-      "level": "FAIL",
-      "evidence": "free_closure/free_4PL_2D_within: both converged, |dLL| 4.6e-7 but |d\u03b8| 1.64e-3 and |dP| 3.65e-4 exceed registered thresholds. Flat ridge / weak identification.",
-      "limits": "Not promoted. Existing free-4PL 2D between remains the only accepted free-4PL profile."
+      "level": "WITHHELD",
+      "production_enabled": false,
+      "evidence": "Original parameter gap.00164246 and Pgap.000365242 fail. Standard box gradient mapping.00193523; tangent min eigenvalue.0796545, condition16081.9. Near LL agreement does not exclude optimizer limitations.",
+      "limits": "Widened overlapping c/u boxes do not enforcec<u; box-only route now refuses them. Existing tight-bound2D-between scope is not transferred."
     },
     "M3PL_free_3D_within": {
       "decision": "NO",
-      "level": "FAIL",
-      "evidence": "R not converged at 3000 cycles. max |d\u03b8| 0.021, |dP| 8.8e-4.",
-      "limits": "Not promoted."
+      "level": "WITHHELD",
+      "production_enabled": false,
+      "evidence": "Original R NCYCLES3000 not converged; exact last-pair change3.919591e-7 exceeds1e-8; parameter/probability gates fail. Stable tangent curvature and small gradient mapping do not override nonconvergence.",
+      "limits": "Failure retained; no refit, inference or production promotion."
     },
     "M4PL_free_3D_between": {
       "decision": "NO",
-      "level": "FAIL",
-      "evidence": "Both converged. |dLL| 5.6e-8 but |d\u03b8| 1.73e-3 exceeds threshold. Same ridge pattern as 2D within.",
-      "limits": "Weak identification. Not promoted."
+      "level": "WITHHELD",
+      "production_enabled": false,
+      "evidence": "Original parameter gap.00173110 fails despite tiny LL/P gaps. Standard gradient mapping.00131174; stable tangent curvature does not prove an exclusive weak-identification cause.",
+      "limits": "Widened coupled-domain optimizer unsupported; no production/inference promotion."
+    },
+    "M3PL_free_3D_between": {
+      "decision": "YES (scoped numerical only)",
+      "level": "EXPERIMENTAL",
+      "production_enabled": false,
+      "evidence": "independent_audit/EVIDENCE.json: cached original R fit and one necessary original-start Python cache reconstruction; parameter gap1.11046e-4, P2.21198e-5; registered numerical outputs pass.",
+      "limits": "N400/J14/GH15^3, widefreec/fixedu1, between only; no UI promotion or inferential certificate. Original reported Python fit was not archived; reconstruction is separately identified."
+    },
+    "M4PL_free_3D_within": {
+      "decision": "NO",
+      "level": "WITHHELD",
+      "production_enabled": false,
+      "evidence": "R NCYCLES3000 not converged; exact last-pair change4.859268e-7>1e-8; parameter and probability gates fail. Original completed result retained.",
+      "limits": "Widened coupled-domain optimizer unsupported; no promotion, SE/CI/p or MAP."
     }
   },
   "iteration_1_run": 45938013141,
   "phase2_run": 45943641718,
   "correction_phase1": "Phase I wrongly stated M3PL/M4PL fixed were absent from production; the SciPy route core.irt_multidim_general_report exists (Codex-owned).",
-  "missing_data_status": "Native missing support requires validation/mirt_missing/EVIDENCE.json and a successful exact-family fixed-parameter comparison plus registered M2PL missing calibration. SciPy 3PL/4PL missing path remains withheld. No bifactor changes."
+  "missing_data_status": "Native missing support requires validation/mirt_missing/EVIDENCE.json and a successful exact-family fixed-parameter comparison plus registered M2PL missing calibration. SciPy 3PL/4PL missing path remains withheld. No bifactor changes.",
+  "phase3_independent_audit": {
+    "baseline": "769310870a577609eb2b2dfcda4ef6f3da9d1da9",
+    "matrix": "validation/mirt_phase3/free_closure/FINAL_MATRIX.md",
+    "evidence": "validation/mirt_phase3/independent_audit/EVIDENCE.json",
+    "historical_numerical_pass": 10,
+    "reconstructed_cache_numerical_pass": 2,
+    "withheld": 4,
+    "inferential_certificates_added": 0,
+    "TIF_and_full_posterior_covariance": "MEASURED / NOT CERTIFIED",
+    "merge_gate": "AFTER PHASE2 INTEGRATION + COMPATIBILITY + EXACT-HEAD CI"
+  }
 }

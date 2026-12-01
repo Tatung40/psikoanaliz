@@ -1,0 +1,120 @@
+{
+  "runs": [
+    {
+      "file": "fixed_3PL_initial_evidence.json",
+      "actual_run": 40491591755,
+      "actual_head": "2d214324467479636dafab3d24cff08fcca829a9",
+      "actual_conclusion": "success",
+      "recorded_commit": "2d214324467479636dafab3d24cff08fcca829a9",
+      "artifacts_currently_listed": 0
+    },
+    {
+      "file": "expansion_evidence.json",
+      "actual_run": 40493446306,
+      "actual_head": "6e399062a3e5d42f6e858c9d01fd0ed8d645b0a6",
+      "actual_conclusion": "failure",
+      "recorded_commit": "6e399062a3e5d42f6e858c9d01fd0ed8d645b0a6",
+      "artifacts_currently_listed": 0
+    },
+    {
+      "file": "free4_precision_evidence.json",
+      "actual_run": 40499970808,
+      "actual_head": "ca46f8c59b4db8ab787ef92a16212c5566e02407",
+      "actual_conclusion": "success",
+      "recorded_commit": "ca46f8c59b4db8ab787ef92a16212c5566e02407",
+      "artifacts_currently_listed": 0
+    }
+  ],
+  "data_hash_checks": [
+    {
+      "family": "3PL",
+      "q": 2,
+      "within": false,
+      "free_c": false,
+      "free_u": false,
+      "data_sha256": "6881cfd01256a9c35c67b42f0a479e4922c19c637e026e2a973a59a55cb5c35a",
+      "matches_verified_R_input": true
+    },
+    {
+      "family": "3PL",
+      "q": 3,
+      "within": true,
+      "free_c": false,
+      "free_u": false,
+      "data_sha256": "c84e92e941514950b7ddcb4f17e60be105d740ba5abeaf12deb9d98c6f5d5906",
+      "matches_verified_R_input": true
+    },
+    {
+      "family": "3PL",
+      "q": 2,
+      "within": true,
+      "free_c": false,
+      "free_u": false,
+      "data_sha256": "6881cfd01256a9c35c67b42f0a479e4922c19c637e026e2a973a59a55cb5c35a",
+      "matches_verified_R_input": true
+    },
+    {
+      "family": "3PL",
+      "q": 3,
+      "within": false,
+      "free_c": false,
+      "free_u": false,
+      "data_sha256": "c84e92e941514950b7ddcb4f17e60be105d740ba5abeaf12deb9d98c6f5d5906",
+      "matches_verified_R_input": true
+    },
+    {
+      "family": "3PL",
+      "q": 2,
+      "within": false,
+      "free_c": true,
+      "free_u": false,
+      "data_sha256": "6881cfd01256a9c35c67b42f0a479e4922c19c637e026e2a973a59a55cb5c35a",
+      "matches_verified_R_input": true
+    },
+    {
+      "family": "4PL",
+      "q": 2,
+      "within": false,
+      "free_c": false,
+      "free_u": false,
+      "data_sha256": "6881cfd01256a9c35c67b42f0a479e4922c19c637e026e2a973a59a55cb5c35a",
+      "matches_verified_R_input": true
+    },
+    {
+      "family": "4PL",
+      "q": 2,
+      "within": true,
+      "free_c": false,
+      "free_u": false,
+      "data_sha256": "6881cfd01256a9c35c67b42f0a479e4922c19c637e026e2a973a59a55cb5c35a",
+      "matches_verified_R_input": true
+    },
+    {
+      "family": "4PL",
+      "q": 3,
+      "within": false,
+      "free_c": false,
+      "free_u": false,
+      "data_sha256": "c84e92e941514950b7ddcb4f17e60be105d740ba5abeaf12deb9d98c6f5d5906",
+      "matches_verified_R_input": true
+    },
+    {
+      "family": "4PL",
+      "q": 3,
+      "within": true,
+      "free_c": false,
+      "free_u": false,
+      "data_sha256": "c84e92e941514950b7ddcb4f17e60be105d740ba5abeaf12deb9d98c6f5d5906",
+      "matches_verified_R_input": true
+    },
+    {
+      "family": "4PL",
+      "q": 2,
+      "within": false,
+      "free_c": true,
+      "free_u": true,
+      "data_sha256": "6881cfd01256a9c35c67b42f0a479e4922c19c637e026e2a973a59a55cb5c35a",
+      "matches_verified_R_input": true
+    }
+  ]
+}

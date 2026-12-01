@@ -1,0 +1,13 @@
+{
+  "protocol_commit": "c0383c7ff44a5477a8a815680aa4b0ff89e20516",
+  "actual_python_recovery_run": 46718549571,
+  "actual_python_recovery_head": "2244bf332ed1dfbdc8ec3eb23398bf7a99f23109",
+  "Python_calibrations_total": 2,
+  "R_calibrations_total": 0,
+  "Monte_Carlo_campaigns": 0,
+  "final_cached_only_run": 46729289616,
+  "final_cached_only_head": "a3f970cafe75e2b4d9915369ad6ab5ded16318a0",
+  "final_execution_new_Python_calibrations": 0,
+  "final_execution_new_R_calibrations": 0,
+  "note": "Only two missing successful Python caches reconstructed; no historical accepted archived fit or failed profile refitted. Ordinary CI regression tests are distinct from scientific calibration campaigns."
+}
