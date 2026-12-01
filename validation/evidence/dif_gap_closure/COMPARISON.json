@@ -1,0 +1,130 @@
+{
+ "versions": {
+  "difR": "6.1.0",
+  "mirt": "1.48",
+  "difNLR": "1.5.2.2",
+  "coin": "1.4.6"
+ },
+ "policy": "numerical agreement only; no Monte Carlo; no inferential certification",
+ "raju": {
+  "reference": "difR 6.1.0 RajuZ, fixed identical [a,b], c=0,u=1",
+  "sign_convention": "production signed = (u-c)*(b_R-b_F) = -difR signed (b_F-b_R); production unsigned = abs(difR unsigned)",
+  "cases": {
+   "equal_slope": {
+    "signed": 0.8,
+    "unsigned": -0.8
+   },
+   "unequal_slope": {
+    "signed": 1,
+    "unsigned": -1.36319163140639
+   },
+   "note": "signed H = bF - bR (2PL, c=0). unsigned H from RajuZ non-signed branch. p/Z withheld."
+  },
+  "aligned_max_abs": 3.3306690738754696e-15,
+  "status": "PASS",
+  "p_withheld": true
+ },
+ "lr_nonuniform": {
+  "reference": "difR 6.1.0 difLogistic(type='nudif', criterion='LRT', purify=FALSE)",
+  "fixtures": [
+   "dif2pl_mixed",
+   "dif2pl_none"
+  ],
+  "r_statistic": {
+   "dif2pl_mixed": [
+    0.851991203299349,
+    0.60082466281915,
+    0.00256520983339215,
+    0.229877318159197,
+    0.0880490516351529,
+    0.750076120421454,
+    39.192190056121,
+    0.0213127209046888,
+    0.0919418258934002,
+    3.44524218559491,
+    0.00220931852913964,
+    0.251633888350625
+   ],
+   "dif2pl_none": [
+    0.982936407962143,
+    0.368147037961762,
+    4.82957877137437,
+    0.257139298576931,
+    0.000579673491074573,
+    2.83362200919032,
+    0.271864183910566,
+    0.913779140528277,
+    1.48737530146968,
+    0.826441468233952,
+    0.000250008114562661,
+    2.12239542027305
+   ]
+  },
+  "max_abs": 4.550249066426204e-13,
+  "status": "PASS",
+  "note": "statistic only; Jodoin-Gierl class is not an R estimand"
+ },
+ "crossing": {
+  "reference": "difR 6.1.0 difSIBTEST(type='nudif') wraps mirt 1.48 SIBTEST beta[2]/X2[2]",
+  "fixture": "dif2pl_mixed",
+  "studied": [
+   "M3",
+   "M7"
+  ],
+  "r_beta": [
+   0.13288375200471,
+   0.107007954434013
+  ],
+  "r_chi2": [
+   50.4341994756921,
+   21.9389103195615
+  ],
+  "py_beta": [
+   0.13288375200470956,
+   0.09809953391793838
+  ],
+  "py_chi2": [
+   50.4341994756921,
+   21.147218519867465
+  ],
+  "max_abs_beta": 0.008908420516074614,
+  "max_abs_chi2": 0.7916917996940356,
+  "status": "FAIL",
+  "label": "same-algorithm implementation equivalence attempted; M7 differs. Not an independent algorithm. Not certified."
+ },
+ "ordinal": {
+  "reference": "difNLR 1.5.2.2 difORD(model='cumulative', type='both', match='score', purify=FALSE)",
+  "fixture": "validation/dif_classical_r/ordinal_dif078.csv",
+  "r_statistic": [
+   0.183962444247072,
+   0.14070121589657,
+   0.174054281053941,
+   0.284838592543565,
+   1.83416445061607,
+   3.85895209357159,
+   4.13521434817039,
+   0.140713907646159
+  ],
+  "max_abs": 2.3746942190427944e-09,
+  "status": "PASS",
+  "note": "omnibus LR only; adjacent default and lordif IRT matching not used"
+ },
+ "mantel": {
+  "mh_test": "NOT COMPARABLE: coin::mh_test requires an unreplicated complete block design",
+  "comparable_function": "coin 1.4.6 independence_test(y ~ group | match, teststat='quadratic')",
+  "fixture": "validation/dif_classical_r/ordinal_dif078.csv",
+  "r_chi2": [
+   0.002009429842,
+   0.347524388443,
+   0.282166755347,
+   0.406888307483,
+   1.342730023656,
+   0.679539638301,
+   2.689074634587,
+   0.000589005958
+  ],
+  "max_abs": 3.8469227803261674e-13,
+  "status": "PASS",
+  "note": "chi2 only. SMD and purification not claimed."
+ }
+}
