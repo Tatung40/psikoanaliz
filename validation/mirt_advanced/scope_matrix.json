@@ -83,6 +83,18 @@
       "level": "EXPERIMENTAL",
       "evidence": "validation/mirt_phase3/free4_precision_evidence.json, C_free_2D_precision, run40499970808. Original failed C_free evidence retained.",
       "limits": "Complete-response 2D between-item only; high-precision registered profile. No new missing-data, asymptote CI or inferential certificate."
+    },
+    "M3PL_free_asymptote_2D_within": {
+      "decision": "YES (numerical scope only)",
+      "level": "EXPERIMENTAL",
+      "evidence": "validation/mirt_phase3/free_closure/free_c_3PL_2D_within: R mirt 1.48 vs SciPy GH15, max |d\u03b8| 1.68e-4, |dP| 3.13e-5, |dLL| 2e-8. Bounds c in [0,0.999], u=1 fixed.",
+      "limits": "2D within-item only. No SE/CI/p. Not a recovery study."
+    },
+    "M4PL_free_2D_within": {
+      "decision": "NO",
+      "level": "FAIL",
+      "evidence": "free_closure/free_4PL_2D_within: both converged, |dLL| 4.6e-7 but |d\u03b8| 1.64e-3 and |dP| 3.65e-4 exceed registered thresholds. Flat ridge / weak identification.",
+      "limits": "Not promoted. Existing free-4PL 2D between remains the only accepted free-4PL profile."
     }
   },
   "iteration_1_run": 45938013141,
