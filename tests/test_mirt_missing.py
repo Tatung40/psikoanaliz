@@ -155,8 +155,10 @@ def test_archived_missing_ui_upload_results_xlsx_zip_docx_without_recalibration(
     text="\n".join([p.text for p in word.paragraphs]+[c.text for t in word.tables for r in t.rows for c in r.cells])
     assert word.tables and "FULLY-MISSING" in text
     assert "Yanıt yok" in text or "puan sunulmaz" in text
+    prior_envelope=at.session_state["_academic_history"][page]["result"]
     at.run();assert not at.exception and len(fits)==1
-    assert at.session_state["_academic_history"][page]["docx"] is payload
+    next_envelope=at.session_state["_academic_history"][page]["result"]
+    assert at.session_state["_academic_history"][page]["docx"] is payload, json.dumps({k:[prior_envelope[k],next_envelope[k]] for k in prior_envelope if prior_envelope[k]!=next_envelope[k]},ensure_ascii=False,default=str)
     # Same-shape change of the uploaded bytes must invalidate the previous report.
     changed=uploaded.copy();row,col=np.argwhere(observed.notna().to_numpy())[0]
     changed.iloc[row,col+1]=1-changed.iloc[row,col+1]
