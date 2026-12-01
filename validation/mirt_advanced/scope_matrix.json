@@ -95,6 +95,18 @@
       "level": "FAIL",
       "evidence": "free_closure/free_4PL_2D_within: both converged, |dLL| 4.6e-7 but |d\u03b8| 1.64e-3 and |dP| 3.65e-4 exceed registered thresholds. Flat ridge / weak identification.",
       "limits": "Not promoted. Existing free-4PL 2D between remains the only accepted free-4PL profile."
+    },
+    "M3PL_free_3D_within": {
+      "decision": "NO",
+      "level": "FAIL",
+      "evidence": "R not converged at 3000 cycles. max |d\u03b8| 0.021, |dP| 8.8e-4.",
+      "limits": "Not promoted."
+    },
+    "M4PL_free_3D_between": {
+      "decision": "NO",
+      "level": "FAIL",
+      "evidence": "Both converged. |dLL| 5.6e-8 but |d\u03b8| 1.73e-3 exceeds threshold. Same ridge pattern as 2D within.",
+      "limits": "Weak identification. Not promoted."
     }
   },
   "iteration_1_run": 45938013141,

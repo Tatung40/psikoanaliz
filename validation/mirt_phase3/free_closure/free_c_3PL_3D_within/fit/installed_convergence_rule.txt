@@ -12,5 +12,5 @@ function (p0, p1, TOL)
     }
     all(abs(p0 - p1) < TOL)
 }
-<bytecode: 0x560b88846a00>
+<bytecode: 0x563c982e1a00>
 <environment: namespace:mirt>

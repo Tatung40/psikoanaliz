@@ -72,5 +72,5 @@ function (p, est, longpars, pars, ngroups, J, Theta, PrepList,
     }
     LL
 }
-<bytecode: 0x560b88868178>
+<bytecode: 0x563c98303178>
 <environment: namespace:mirt>

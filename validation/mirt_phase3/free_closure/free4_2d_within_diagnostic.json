@@ -1,0 +1,13 @@
+{
+  "profile": "free_4PL_2D_within",
+  "common_objective_dLL": 3.18e-12,
+  "max_abs_gradient_at_R": 5.36,
+  "max_abs_projected_gradient": 0.00194,
+  "active_constraints": 14,
+  "total_parameters": 43,
+  "hessian_free_dim": 29,
+  "hessian_min_eigenvalue": 0.0797,
+  "hessian_max_eigenvalue": 1281.0,
+  "hessian_condition": 16082,
+  "interpretation": "Common objective matches to 1e-12. Hessian positive definite but ill-conditioned (condition ~16k). 14 active bounds. Projected gradient 0.0019. Parameter drift of 1.6e-3 is consistent with a flat ridge and active constraints, not an optimizer implementation error. No mathematically justified correction beyond documenting the weak identification. Registered thresholds not met. FAIL stands."
+}
