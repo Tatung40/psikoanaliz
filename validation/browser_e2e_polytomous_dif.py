@@ -75,22 +75,50 @@ def nav(page, label):
     return menu
 
 
-def _nav(page, label):
-    """Open each menu like a user and act on its settled popover.
+def wait_ready(page, timeout=60_000):
+    """Positive app readiness: websocket CONNECTED, script notRunning, no status widget. wait_idle alone also passes in
+    the 'initial'/'CONNECTING' state before the first render, so a click there can be swallowed by the first run."""
+    page.wait_for_function("""() => { const a = document.querySelector('[data-testid=stApp]');
+        return a && a.getAttribute('data-test-connection-state') === 'CONNECTED'
+            && a.getAttribute('data-test-script-state') === 'notRunning'
+            && !document.querySelector('[data-testid=stStatusWidget]'); }""", timeout=timeout)
 
-    Same readiness contract as the ribbon audit's menu listing (menu_routes): the opened popover body must be visible
-    (bounded 10 s; opening a keyed menu reruns the script), then the route is looked up inside that body. Previously a
-    fixed 1.5 s window could expire while the popover was still being rendered (measured 4-5 s locally from click to
-    visible target), so a present route was reported as unreachable."""
-    wait_idle(page)
+
+def open_menu(page, menu, timeout=10_000, render_timeout=60_000):
+    """Shared ribbon contract (used by _nav and the ribbon audit's menu_routes).
+
+    Positive readiness of the rendered menu button, one real click, the clicked button reports aria-expanded="true",
+    then exactly one *visible* popover body is resolved (Streamlit sets no aria-controls on the popover button, so the
+    scoped locator is the visible-only body; stale hidden bodies are excluded, never picked by position)."""
+    from playwright.sync_api import expect
+    wait_ready(page, render_timeout)
+    button = page.get_by_role("button", name=menu, exact=True)
+    button.wait_for(state="visible", timeout=render_timeout)     # initial render: the ribbon must exist before clicking
+    expect(button).to_be_enabled(timeout=timeout)
+    button.click()
+    expect(button).to_have_attribute("aria-expanded", "true", timeout=timeout)
+    body = page.locator('[data-testid="stPopoverBody"]:visible').filter(has=page.get_by_role("button"))
+    expect(body).to_have_count(1, timeout=timeout)
+    wait_ready(page, render_timeout)
+    return button, body
+
+
+def close_menu(page, button, timeout=10_000):
+    """Escape as before. Closure is not asserted here: Streamlit does not always deliver Escape once focus left the
+    popover; the next open_menu requires its own aria-expanded=true and exactly one visible popover body instead."""
+    page.keyboard.press("Escape")
+    wait_ready(page)
+
+
+def _nav(page, label):
+    """Open each menu like a user (open_menu) and act on its single visible popover.
+
+    Previously a fixed wait, then a positionally chosen (last) body, could act before the popover rendered or on a stale one."""
     for menu in ribbon_menus():
-        page.get_by_role("button", name=menu, exact=True).click()
-        body = page.locator('[data-testid="stPopoverBody"]').filter(has=page.locator("button")).last
-        body.wait_for(state="visible", timeout=10_000)
-        wait_idle(page)
+        button, body = open_menu(page, menu)
         target = body.get_by_role("button", name=label, exact=True)
         if not target.count():
-            page.keyboard.press("Escape"); page.wait_for_timeout(200); wait_idle(page)
+            close_menu(page, button)
             continue
         target.click()
         page.wait_for_timeout(800)

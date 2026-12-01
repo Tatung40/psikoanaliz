@@ -7,7 +7,7 @@ reachable on a phone; privacy clearing works. Screenshots are written for deskto
 import argparse, json, os, sys, traceback
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from validation.browser_e2e_polytomous_dif import ROOT, Server, ribbon_menus, upload, nav, wait_idle
+from validation.browser_e2e_polytomous_dif import ROOT, Server, ribbon_menus, upload, nav, wait_idle, open_menu, close_menu
 
 WIDTHS = tuple(int(w) for w in os.environ.get("RIBBON_WIDTHS", "").split(",") if w) or (320, 375, 390, 430, 768, 1024, 1440)
 FULL = (1440, 390)
@@ -24,11 +24,9 @@ def open_count(page):
 
 
 def menu_routes(page, menu):
-    page.get_by_role("button", name=menu, exact=True).click()
-    body = page.locator('[data-testid="stPopoverBody"]').filter(has=page.locator("button")).last
-    body.wait_for(state="visible", timeout=10_000)
+    button, body = open_menu(page, menu)          # shared readiness contract with nav()
     labels = [t.strip() for t in body.get_by_role("button").all_inner_texts()]
-    page.keyboard.press("Escape"); page.wait_for_timeout(200)
+    close_menu(page, button)
     return [l for l in labels if l and l not in SKIP]
 
 
