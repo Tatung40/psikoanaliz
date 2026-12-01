@@ -231,7 +231,7 @@ def test_final_cycle_matches_archived_r_reference():
     # Iterative-optimizer outputs (IRF/TRF: least_squares; kernel bandwidths: Brent) differ across CPUs/BLAS at the 1e-10
     # level, so their reproducibility bound is 1e-8 absolute; closed-form results keep the 1e-12 bound. Scientific
     # acceptance is the separate predeclared tolerance carried in each status.
-    iterative = lambda k: k.startswith("ke_") or "_irf_" in k or "_trf_" in k
+    iterative = lambda k: k.startswith("ke_") or k.startswith("plink_chain_") or "_irf_" in k or "_trf_" in k
     for sec in ("simultaneous", "kernel", "polytomous_chain"):
         assert ref[sec].keys() == out[sec].keys()
         for k in ref[sec]:
@@ -298,3 +298,22 @@ def test_final_cycle_ui_flows():
     at.checkbox(key="eq_irt_chain").check().run()
     at.button(key="eq_chain_run").click().run()
     assert not at.exception and not at.error and "zincir" in _statuses(at)
+
+
+def test_iterative_reproducibility_includes_plink_chains():
+    """Exercise the actual archived-evidence classifier without running any estimator."""
+    import ast
+    import inspect
+    tree = ast.parse(inspect.getsource(test_final_cycle_matches_archived_r_reference))
+    assignment = next(node for node in ast.walk(tree) if isinstance(node, ast.Assign)
+                      and any(isinstance(target, ast.Name) and target.id == "iterative" for target in node.targets))
+    classify = eval(compile(ast.Expression(assignment.value), "<evidence-classifier>", "eval"))
+    for key in ("plink_chain_GRM:constants", "plink_chain_PCM:TSE", "plink_chain_GPCM:OSE",
+                "ke_EG_gaussian", "multi_3PL_irf_base1", "multi_2PL_trf_base2"):
+        assert classify(key), key
+    for key in ("multi_3PL_mean-mean_base1", "multi_3PL_mean-gmean_base2", "versions", "tolerances"):
+        assert not classify(key), key
+    tolerance = next(node for node in ast.walk(tree) if isinstance(node, ast.IfExp))
+    assert isinstance(tolerance.test, ast.Call) and tolerance.test.func.id == "iterative"
+    assert ast.literal_eval(tolerance.body) == 1e-8
+    assert ast.literal_eval(tolerance.orelse) == 1e-12

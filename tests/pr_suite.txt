@@ -134,3 +134,5 @@ tests/test_user_acceptance_fixes.py::test_polytomous_person_eap_uses_verified_fs
 tests/test_itemfit_presentation.py
 tests/test_binary34_uncertainty_contract.py::test_native_scoring_matches_independent_integrals_and_exports
 tests/test_4pl_ml_upper_bound.py
+tests/test_equating.py::test_final_cycle_matches_archived_r_reference
+tests/test_equating.py::test_iterative_reproducibility_includes_plink_chains
