@@ -14,6 +14,9 @@ The historical 12 PASS / 4 FAIL count is not a certificate for 16 common feasibl
 4. The runner previously called a successful R preflight process “OK” without comparing its numerical outputs. Future uncached runs now require the existing fixed-probability/information/prior gates before either calibration. The independent audit reevaluated all six saved preflights and actual R solutions without refitting: every mapping/common-objective gate passed.
 5. The claim that a near-identical likelihood and a positive tangent Hessian exclude optimizer error was unsupported. Preserve the original diagnostic and replace that exclusive interpretation. Both slow/stagnating optimization and weak local curvature can contribute; no global-optimum or structural-identifiability claim is established.
 
+## Protected-source governance
+The existing MIRT ownership gate correctly rejected the changed configuration source at headf03c29f8. The original pin is retained; the existing SOURCE_AMENDMENTS mechanism now records a scoped configuration/safety amendment with an immutable baseline and exact calculation-kernel equivalence test. No physics, gradient, optimizer or EAP byte changed; no source-audit check or scientific tolerance was weakened. See SOURCE_AMENDMENT_IMPACT.md.
+
 ## Matched mathematical scope
 Complete binary N400/J10 (2D) or J14 (3D), original retained 2PL fixtures, positive CFA with four pure items per axis and the recorded within-item cross-loadings. No new responses were generated. Fixed tensor GH15 gives 225/3375 nodes; mean0/unit variances and normalized-Cholesky eta∈[-3,3] match the actual R customGroup density. D=1, marginal ML, no item priors. Raw data and all registered criteria hashes match.
 All six R preflight/solution probability, information, mass, covariance and native/common-LL checks passed. Maximum common-objective mismatch at the actual saved R points is below 5.1e-12. This proves pointwise objective agreement on valid solutions; it does NOT prove identical globally constrained feasible regions for widened joint-free 4PL.
@@ -53,3 +56,6 @@ Phase2 branch mirt/phase2-3d is not integrated into main at this audit. Do not m
 
 ## Scientific references
 Bibliographic details verified from primary publisher/author pages; see independent_audit/REFERENCES.md. Chalmers2012 DOI10.18637/jss.v048.i06; Bock&Aitkin1981 DOI10.1007/BF02293801; Reckase2009 DOI10.1007/978-0-387-89976-3. These references do not certify these fixtures or prove the exclusive cause of their numerical failures.
+
+### Replay qualification
+The four failed rows retain originally REPORTED Python convergence and cross-engine gaps: their original Python vectors were not archived, so these particular claims cannot be fully replayed. The saved R native convergence, probabilities, likelihood and geometry were independently verified. Withholding does not depend on pretending those Python vectors are available. Historical accepted rows are record/hash/workflow verified, not a new raw-fit replay. No broader R-default feasible region is certified; decisions use actual configured bounds only.

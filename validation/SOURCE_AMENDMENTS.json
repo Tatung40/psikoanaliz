@@ -101,6 +101,25 @@
         ],
         "evidence_impact": "Only archive-source verification delegates to the existing project-wide exact-digest amendment checker. Source-family, protocol, captured R/Python/input byte hashes, exact deterministic output comparison and all original refusal checks remain mandatory. R execution, python_case and comparison tolerances are unchanged; no R/reference rerun or new certificate. New tests reject unapproved modifications to both amended source files."
       }
+    ],
+    "core/irt_multidim_general.py": [
+      {
+        "from_sha256": "8a506ce0650f4891ad7425f8e63f0035d6eeab99",
+        "to_sha256": "6a7c8d4a4d5a01a4b7dee14fe4493f0ada38e167",
+        "digest": "git blob (sha1)",
+        "branch": "mirt-phase3-free-asymptote",
+        "changes": [
+          "Optional explicit c_bounds/u_bounds configuration fields for validation-only widened profiles; original tight defaults remain unchanged.",
+          "Finite ordered probability-box validation and pre-fit refusal of unsupported overlapping/crossing asymptote domains; no coupled optimizer is claimed.",
+          "No changes whatsoever from Specification.unpack through covariance, likelihood/gradient, optimizer, information and EAP functions."
+        ],
+        "evidence_impact": {
+          "frozen_sources": "OWNERSHIP.json and all historical digests remain unchanged. Exact original source is archived in independent_audit/BASELINE_GENERAL.py.txt with pinned git blob8a506ce0650f4891ad7425f8e63f0035d6eeab99. A regression proves the entire calculation/optimization/scoring suffix is byte-identical, preserves default starts/bounds/curves/info, and rejects unapproved digests.",
+          "retained_scopes": "Existing certified tight-domain/default configurations and computations are unchanged. Newly rejected touching/crossing fixed-counterpart configurations were not accepted numerical scopes. Wider 3PL cases remain validation-only, experimental and noninferential; widened joint-free4PL refuses before fitting.",
+          "new_evidence": "Independent audit actual run46718549571 and frozen-only run46729289616: all six R mappings/common objectives pass; two necessary missing Python caches pass original registered criteria. No old accepted calibration was repeated. This amendment grants no new inferential/TIF/posterior-covariance/MAP certificate.",
+          "review": "See validation/mirt_phase3/independent_audit/SOURCE_AMENDMENT_IMPACT.md and tests/test_mirt_phase3_closure.py. This is an explicit configuration/safety amendment, not a presentation amendment or a blind replacement of a pinned hash."
+        }
+      }
     ]
   }
 }
