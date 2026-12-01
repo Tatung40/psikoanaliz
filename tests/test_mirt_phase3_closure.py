@@ -1,0 +1,62 @@
+"""No-fit safeguards; scientific failures remain visible."""
+import json
+from pathlib import Path
+import numpy as np
+import pytest
+from core import irt_multidim_general as E
+from validation.mirt_phase3.independent_audit import audit as A
+
+def pat():return np.repeat(np.eye(2,dtype=int),4,axis=0)
+@pytest.mark.parametrize("bounds",[(-.1,.5),(0,1.1),(.4,.1),(0,float("nan")),(0,.5,1),(0,0)])
+def test_invalid_asymptote_boxes_fail_before_calibration(bounds,monkeypatch):
+ monkeypatch.setattr(E,"minimize",lambda *a,**k:pytest.fail("invalid domain must fail before optimizer"))
+ with pytest.raises(ValueError):E.Specification(pat(),"4PL",True,True,True,c=.15,u=.85,c_bounds=bounds)
+def test_overlapping_boxes_do_not_enforce_physical_order_and_are_withheld(monkeypatch):
+ monkeypatch.setattr(E,"minimize",lambda *a,**k:pytest.fail("unsupported coupled domain must not reach optimizer"))
+ assert 0<=.8<=.999 and .001<=.2<=1 and not .8<.2
+ with pytest.raises(ValueError,match="coupled"):E.Specification(pat(),"4PL",True,True,True,c=.15,u=.85,c_bounds=(0,.999),u_bounds=(.001,1))
+ with pytest.raises(ValueError,match="below fixed"):E.Specification(pat(),"4PL",True,True,False,c=.15,u=.85,c_bounds=(0,.999))
+ with pytest.raises(ValueError,match="above fixed"):E.Specification(pat(),"4PL",True,False,True,c=.15,u=.85,u_bounds=(.001,1))
+@pytest.mark.parametrize("family,fc,fu",[("3PL",False,False),("3PL",True,False),("4PL",False,False),("4PL",True,True)])
+def test_existing_tight_scopes_are_bitwise_unchanged(family,fc,fu):
+ kw=dict(c=.2,u=.85 if family=="4PL" else 1.)
+ old=E.Specification(pat(),family,True,fc,fu,**kw)
+ explicit=E.Specification(pat(),family,True,fc,fu,c_bounds=(0,.5),u_bounds=(.5,1),**kw)
+ x,b=old.start_bounds();y,c=explicit.start_bounds()
+ np.testing.assert_array_equal(x,y);np.testing.assert_array_equal(b,c)
+ theta=np.array([[0.,0.],[1.,-.5],[-2.,2.]])
+ np.testing.assert_array_equal(E.probabilities(old,x,theta),E.probabilities(explicit,y,theta))
+ np.testing.assert_array_equal(E.information(old,x,theta),E.information(explicit,y,theta))
+def test_wide_free_c_with_fixed_unit_upper_remains_available():
+ s=E.Specification(pat(),"3PL",True,True,False,c=.15,c_bounds=(0,.999),u_bounds=(.001,1))
+ x,b=s.start_bounds();x[len(s.active)+s.j:len(s.active)+2*s.j]=.8
+ assert np.isfinite(E.probabilities(s,x,np.zeros((1,2)))).all()
+def test_all_six_original_reports_are_loaded_and_negative_evidence_retained():
+ records=A.original_summary()
+ assert len(records)==6 and len({r["name"] for r in records})==6
+ assert sum(r["status"]=="FAIL" for r in records)==4
+ assert sum(not r["R"]["converged"] for r in records)==2
+ assert len(A.historical())==10
+ assert A.sha(A.CRITERIA)==A.EXPECTED_CRITERIA
+def test_only_two_missing_successful_caches_can_be_reconstructed(tmp_path,monkeypatch):
+ monkeypatch.setattr(E,"fit",lambda *a,**k:pytest.fail("tests must never calibrate"))
+ for name in A.FREE_NAMES[2:]:
+  with pytest.raises(ValueError,match="two preregistered"):A.cache_fit(name,tmp_path)
+ name=A.RECOVERY_NAMES[0];folder=A.PHASE/"free_closure"/name
+ saved=dict(settings_sha256=A.sha(folder/"settings.json"),converged=False,parameters=[1.])
+ A.dump(tmp_path/name/"PYTHON_FIT.json",saved)
+ result,count=A.cache_fit(name,tmp_path)
+ assert result==saved and count==0 and not result["converged"]
+def test_posterior_handles_impossible_nodes_without_clipping_or_missing_imputation():
+ y=np.array([[0,0],[1,1]])
+ p=np.array([[0.,0.],[.5,.5],[1.,1.]])
+ w=np.array([.2,.6,.2]);nodes=np.array([[-1.,0.],[0.,0.],[1.,0.]])
+ ll,mean,cov=A.posterior(y,p,w,nodes)
+ np.testing.assert_allclose(np.exp(ll),.35**2,atol=1e-16)
+ np.testing.assert_allclose(mean[:,0],[-.2/.35,.2/.35],atol=1e-15)
+ assert np.isfinite(cov).all()
+def test_scientific_status_does_not_promote_closeness_to_inference():
+ assert "No SE/CI" in (A.ROOT/"core/irt_multidim_general.py").read_text()
+ from core import irt_multidim_general_report as report
+ assert "SE/GA/p" in report.LIMITATION and "MAP" in report.LIMITATION
+ assert len(report.CONFIG)==4

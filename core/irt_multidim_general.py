@@ -35,6 +35,11 @@ class Specification:
   if (self.free_u and self.family!='4PL') or (self.free_c and self.family=='2PL'):raise ValueError('Invalid free asymptote')
   cb=self.c_bounds if self.c_bounds is not None else (0.,.5)
   ub=self.u_bounds if self.u_bounds is not None else (.5,1.)
+  for label,box in (('c',cb),('u',ub)):
+   if np.asarray(box).shape!=(2,) or not np.isfinite(box).all() or not 0<=box[0]<box[1]<=1:raise ValueError(label+' bounds must be finite ordered probabilities in [0,1]')
+  if self.free_c and self.free_u and cb[1]>ub[0]:raise ValueError('Overlapping free c/u boxes require a coupled c<u optimizer; this profile is unsupported')
+  if self.free_c and not self.free_u and cb[1]>=self.u:raise ValueError('Free c bounds must stay below fixed u')
+  if self.free_u and not self.free_c and ub[0]<=self.c:raise ValueError('Free u bounds must stay above fixed c')
   if not (cb[0]<=self.c<=cb[1] and ub[0]<=self.u<=ub[1] and self.c<self.u):raise ValueError('c/u must lie in declared bounds with c<u')
   self.j=len(self.pattern);self.active=np.flatnonzero(self.pattern);self.pairs=np.tril_indices(self.q,-1)
   self.n_cov=len(self.pairs[0]) if self.correlated else 0

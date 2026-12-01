@@ -12,7 +12,7 @@ ROOT = Path("validation/mirt_phase3")
 CRITERIA = json.loads((ROOT.parent / "mirt_stage1/criteria.json").read_text())
 OUT = Path("validation/mirt_phase3/free_closure")
 C_BOUNDS = (0.0, 0.999)
-U_BOUNDS = (0.001, 1.0)  # enforces c<u; not the arbitrary 0.5 split
+U_BOUNDS = (0.001, 1.0)  # Separate boxes do NOT enforce c<u; wide joint-free 4PL is withheld.
 
 def r_run(root, mode):
     target = root / mode
@@ -39,6 +39,8 @@ def pack(spec, folder):
 
 def run_one(family, q, within, free_c, free_u, name):
     out = OUT / name
+    if (out / "report.json").exists():
+        return json.loads((out / "report.json").read_text())  # Never refit/overwrite archived cases.
     out.mkdir(parents=True, exist_ok=True)
     data = pd.read_csv(ROOT / f"fixtures/2PL_{q}D.csv")
     J = len(data.columns)
@@ -74,7 +76,14 @@ def run_one(family, q, within, free_c, free_u, name):
     try:
         print(f"[{name}] preflight", flush=True)
         pre = r_run(out, "preflight")
-        result["preflight"] = "OK"
+        pre_x, _ = pack(spec, pre)
+        rp0=pd.read_csv(pre/"probabilities.csv").sort_values(["Node","Item"]).Probability.to_numpy().reshape(len(theta),J)
+        ri0=pd.read_csv(pre/"information.csv").sort_values(["Node","Item","Row","Column"]).Information.to_numpy().reshape(len(theta),J,q,q)
+        pre_checks=dict(probability=discrepancies(engine.probabilities(spec,pre_x,theta),rp0,CRITERIA["mapping_probability"]),
+                        information=discrepancies(engine.information(spec,pre_x,theta),ri0,CRITERIA["mapping_information"]),
+                        prior=discrepancies(obj.masses(spec.unpack(pre_x)[-1]),pd.read_csv(pre/"prior.csv").weight.to_numpy(),CRITERIA["mapping_prior_mass"]))
+        result["preflight"] = pre_checks
+        if any(v["status"]!="PASS" for v in pre_checks.values()):raise ValueError("Fixed-parameter mismatch; no calibrations authorized")
         print(f"[{name}] R fit", flush=True)
         fitdir = r_run(out, "fit")
         meta = json.loads((fitdir / "metadata.json").read_text())
@@ -87,6 +96,8 @@ def run_one(family, q, within, free_c, free_u, name):
         result["Python"] = dict(converged=bool(py.get("converged")), iterations=int(py.get("iterations",-1)),
                                 logLik=float(py.get("logLik", float("nan"))))
         px = py["parameters"]
+        np.save(out/"python_parameters.npy",px)
+        (out/"python_fit.json").write_text(json.dumps({k:v for k,v in py.items() if k not in ("objective","specification")},indent=2,default=lambda v:v.tolist() if isinstance(v,np.ndarray) else v.item() if isinstance(v,np.generic) else str(v))+"\n")
         # comparisons
         A_r = rx  # packed
         # use existing discrepancy helper on key quantities
@@ -123,5 +134,6 @@ if __name__ == "__main__":
         if name not in sel:
             continue
         summary.append(run_one(fam, q, within, fc, fu, name))
-    (OUT / "SUMMARY.json").write_text(json.dumps(summary, indent=2, default=str) + "\n")
+    complete=[json.loads(p.read_text()) for p in sorted(OUT.glob("*/report.json"))]
+    (OUT / "SUMMARY.json").write_text(json.dumps(complete, indent=2, default=str) + "\n")
     print("DONE")
