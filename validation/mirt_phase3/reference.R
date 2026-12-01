@@ -29,10 +29,12 @@ for(i in seq_len(J)){
  sv$value[ai]<-pattern[i,]*1.2;sv$est[ai]<-pattern[i,]!=0
  sv$lbound[ai]<-ifelse(pattern[i,]!=0,.1,0);sv$ubound[ai]<-ifelse(pattern[i,]!=0,5,0)
  sv$value[idx & sv$name=='d']<-0;sv$lbound[idx & sv$name=='d']<- -6;sv$ubound[idx & sv$name=='d']<-6
+ cb<-if(is.null(cfg$c_bounds))c(0,.5) else cfg$c_bounds
+ ub<-if(is.null(cfg$u_bounds))c(.5,1) else cfg$u_bounds
  sv$value[idx & sv$name=='g']<-cfg$c;sv$est[idx & sv$name=='g']<-cfg$free_c
- sv$lbound[idx & sv$name=='g']<-0;sv$ubound[idx & sv$name=='g']<-.5
+ sv$lbound[idx & sv$name=='g']<-cb[1];sv$ubound[idx & sv$name=='g']<-cb[2]
  sv$value[idx & sv$name=='u']<-cfg$u;sv$est[idx & sv$name=='u']<-cfg$free_u
- sv$lbound[idx & sv$name=='u']<-.5;sv$ubound[idx & sv$name=='u']<-1
+ sv$lbound[idx & sv$name=='u']<-ub[1];sv$ubound[idx & sv$name=='u']<-ub[2]
 }
 sv$lbound[grepl('^eta',sv$name)]<- -3;sv$ubound[grepl('^eta',sv$name)]<-3
 if(mode=='fit' && !is.null(cfg$R_initialization)){

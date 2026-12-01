@@ -1,0 +1,16 @@
+function (p0, p1, TOL) 
+{
+    pick <- names(p0) %in% c("g", "u")
+    if (any(pick)) {
+        p0[pick] <- plogis(p0[pick])
+        p1[pick] <- plogis(p1[pick])
+    }
+    pick <- names(p0) == c("PI")
+    if (any(pick)) {
+        p0[pick] <- psumexp(p0[pick])
+        p1[pick] <- psumexp(p1[pick])
+    }
+    all(abs(p0 - p1) < TOL)
+}
+<bytecode: 0x55d8cc2a35d0>
+<environment: namespace:mirt>

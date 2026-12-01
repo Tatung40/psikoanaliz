@@ -1,0 +1,68 @@
+{
+  "phase2_pr": 242,
+  "phase2_merged": true,
+  "phase2_main_sha": "9cc43c14024c56e7fc8bdc4240fc87a4646f4319",
+  "phase3_previous_head": "9c0b5fd1713276d4c12a529a218bcd4f3c69d397",
+  "phase2_paths": [
+    {
+      "path": "tests/test_mirt_cfa_phase2.py",
+      "blob": "ccd9c3389ffba9565d5598a4e8c1efda91b5f409"
+    },
+    {
+      "path": "validation/mirt_cfa_phase2/AMENDMENT_1.md",
+      "blob": "e32db686e0a9638ca74f2b010184cad365a3fdd3"
+    },
+    {
+      "path": "validation/mirt_cfa_phase2/EVIDENCE.json",
+      "blob": "1496d42691dcdc64cebb51453009dbc5432e497e"
+    },
+    {
+      "path": "validation/mirt_cfa_phase2/PROTOCOL.md",
+      "blob": "cf03c9721acd4272fa830d78f9dec090e1361d79"
+    },
+    {
+      "path": "validation/mirt_cfa_phase2/REPORT.md",
+      "blob": "499bde8055e6805e1f4913a2578953c3f7b39208"
+    },
+    {
+      "path": "validation/mirt_cfa_phase2/batch.R",
+      "blob": "4281ea7dda24d27ae0f4b28f27d6e70dc3730ab1"
+    },
+    {
+      "path": "validation/mirt_cfa_phase2/batch_parallel_cases.R",
+      "blob": "24d2a497ff38dc187ad30c3d0f6c8ad7ec39a074"
+    },
+    {
+      "path": "validation/mirt_cfa_phase2/continuation.py",
+      "blob": "5a6e76317d0c9747c1878c4acfd7d570affe463d"
+    },
+    {
+      "path": "validation/mirt_cfa_phase2/dimensionality.R",
+      "blob": "b3a3a4bbe9bd7f44b4bec5ff6d5ddea37635d822"
+    },
+    {
+      "path": "validation/mirt_cfa_phase2/dimensionality.json",
+      "blob": "8dfa4b021ed31f49e6ee606280dab4542073ed64"
+    },
+    {
+      "path": "validation/mirt_cfa_phase2/real_cases.json",
+      "blob": "160875f82ca1d48890183f52e1b5bb36ed6d9f30"
+    },
+    {
+      "path": "validation/mirt_cfa_phase2/record_native_ll_failure.py",
+      "blob": "3145df5fd7f56f1feb383dc0da2335ddaf4b67b9"
+    },
+    {
+      "path": "validation/mirt_cfa_phase2/runner.py",
+      "blob": "9545aa158384f98f9b93adc127f7815a51645888"
+    }
+  ],
+  "phase2_original_pr_suite_blob": "d1e001c8544a3e5ca81ceba371c0d1d4c9f54636",
+  "combined_suite_entries": [
+    "tests/test_mirt_cfa_phase2.py",
+    "tests/test_mirt_phase3_closure.py",
+    "tests/test_mirt_core_cfa_campaign.py"
+  ],
+  "new_scientific_calibrations": 0,
+  "note": "Exact Phase2 blobs preserved; only suite entries combined. Frozen scientific evidence snapshot predates integration and is not rewritten."
+}

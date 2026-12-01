@@ -20,6 +20,8 @@ class Specification:
  free_u: bool=False
  c: float=.2
  u: float=1.
+ c_bounds: tuple=None
+ u_bounds: tuple=None
 
  def __post_init__(self):
   raw=np.asarray(self.pattern)
@@ -31,15 +33,24 @@ class Specification:
   if self.family=='2PL':self.c=0.;self.u=1.
   if self.family=='3PL':self.u=1.
   if (self.free_u and self.family!='4PL') or (self.free_c and self.family=='2PL'):raise ValueError('Invalid free asymptote')
-  if not (0<=self.c<=.5 and .5<=self.u<=1 and self.c<self.u):raise ValueError('0<=c<d<=1 required')
+  cb=self.c_bounds if self.c_bounds is not None else (0.,.5)
+  ub=self.u_bounds if self.u_bounds is not None else (.5,1.)
+  for label,box in (('c',cb),('u',ub)):
+   if np.asarray(box).shape!=(2,) or not np.isfinite(box).all() or not 0<=box[0]<box[1]<=1:raise ValueError(label+' bounds must be finite ordered probabilities in [0,1]')
+  if self.free_c and self.free_u and cb[1]>ub[0]:raise ValueError('Overlapping free c/u boxes require a coupled c<u optimizer; this profile is unsupported')
+  if self.free_c and not self.free_u and cb[1]>=self.u:raise ValueError('Free c bounds must stay below fixed u')
+  if self.free_u and not self.free_c and ub[0]<=self.c:raise ValueError('Free u bounds must stay above fixed c')
+  if not (cb[0]<=self.c<=cb[1] and ub[0]<=self.u<=ub[1] and self.c<self.u):raise ValueError('c/u must lie in declared bounds with c<u')
   self.j=len(self.pattern);self.active=np.flatnonzero(self.pattern);self.pairs=np.tril_indices(self.q,-1)
   self.n_cov=len(self.pairs[0]) if self.correlated else 0
   self.n_parameters=len(self.active)+self.j+self.j*self.free_c+self.j*self.free_u+self.n_cov
 
  def start_bounds(self):
   start=list(np.full(len(self.active),1.2))+[0.]*self.j;bounds=[(.1,5.)]*len(self.active)+[(-6.,6.)]*self.j
-  if self.free_c:start+=list(np.full(self.j,self.c));bounds +=[(0.,.5)]*self.j
-  if self.free_u:start+=list(np.full(self.j,self.u));bounds +=[(.5,1.)]*self.j
+  cb=self.c_bounds if self.c_bounds is not None else (0.,.5)
+  ub=self.u_bounds if self.u_bounds is not None else (.5,1.)
+  if self.free_c:start+=list(np.full(self.j,self.c));bounds +=[cb]*self.j
+  if self.free_u:start+=list(np.full(self.j,self.u));bounds +=[ub]*self.j
   if self.correlated:start +=[0.]*self.n_cov;bounds +=[(-3.,3.)]*self.n_cov
   return np.array(start),bounds
 

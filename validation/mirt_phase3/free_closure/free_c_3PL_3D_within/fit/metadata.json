@@ -1,0 +1,21 @@
+{
+  "R": "R version 4.4.3 (2025-02-28)",
+  "mirt": "1.48",
+  "family": "3PL",
+  "converged": false,
+  "iterations": 3000,
+  "logLik": -3573.05977959801,
+  "AIC": 7244.11955919603,
+  "BIC": 7439.70132200432,
+  "logPrior": 0,
+  "covariance": [
+    [1, 0.114991448804664, -0.0521991159558335],
+    [0.114991448804664, 1, 0.169201768399522],
+    [-0.0521991159558335, 0.169201768399522, 1]
+  ],
+  "eta": [0.115759340523762, -0.0531051890916655, 0.179435708262266],
+  "mapping": "P=g+(u-g)*logistic(A theta+delta), D=1; normalized fixed GH density ratio",
+  "mean": [0, 0, 0],
+  "identification": "Unit factor variances, positive pure anchors, named CFA axes",
+  "constraints_valid": true
+}

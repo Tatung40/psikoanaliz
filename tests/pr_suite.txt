@@ -145,3 +145,4 @@ tests/test_mirt_missing.py
 tests/test_mirt_advanced_scope.py
 tests/test_mirt_core_cfa_campaign.py
 tests/test_mirt_cfa_phase2.py
+tests/test_mirt_phase3_closure.py
