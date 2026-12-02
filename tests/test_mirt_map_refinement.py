@@ -96,3 +96,37 @@ def test_nan_and_negative_missing_are_equivalent_and_infinity_rejected():
     invalid=x.copy();invalid[0,1]=np.inf
     with pytest.raises(ValueError):
         M.refine_map_scores(f,invalid,raw)
+
+def test_frozen_actual_production_and_independent_r_map_evidence():
+    import hashlib
+    root=Path(__file__).resolve().parents[1];here=root/"validation/mirt_numerical_closure"
+    archive=json.loads((here/"MAP_KKT_EVIDENCE.json").read_text());r=archive["report"]
+    assert r["status"]=="PASS / SCOPED CONDITIONAL MAP NUMERICAL"
+    assert r["item_calibrations"]==r["Monte_Carlo"]==0
+    assert r["N"]==32 and r["R_all_converged"]
+    assert r["raw_python_max_gradient"]>1e-5
+    assert r["Python_max_projected_gradient"]<=1e-5 and r["R_max_projected_gradient"]<=1e-5
+    assert r["coordinate"]["tolerance"]==.001 and r["coordinate"]["max_absolute"]<=.001
+    assert r["objective"]["tolerance"]==1e-8 and r["objective"]["max_absolute"]<=1e-8
+    assert r["protocol_sha256"]==hashlib.sha256((here/"MAP_KKT_PROTOCOL.md").read_bytes()).hexdigest()
+    assert r["original_negative_evidence_sha256"]==hashlib.sha256((here/"MICRO_EVIDENCE.json").read_bytes()).hexdigest()
+    for name,value in r["source_sha256"].items():
+        assert value==hashlib.sha256((root/name).read_bytes()).hexdigest()
+    for name,text in archive["files"].items():
+        assert hashlib.sha256(text.encode()).hexdigest()==archive["sha256"][name]
+    p=pd.read_csv(io.StringIO(archive["files"]["production_MAP.csv"]))
+    rd=pd.read_csv(io.StringIO(archive["files"]["analytic_MAP/map.csv"]))
+    dg=pd.read_csv(io.StringIO(archive["files"]["production_MAP_diagnostics.csv"]))
+    assert p.ID.tolist()==rd.ID.tolist()==dg.ID.tolist()
+    assert (rd.Convergence==0).all() and dg.Refinement_success.all()
+    np.testing.assert_allclose(p[["F1","F2"]],rd[["F1","F2"]],atol=.001,rtol=0)
+    assert (dg.Refinement_steps>0).sum()==7 and dg.Refinement_steps.max()==1
+    traces=json.loads(archive["files"]["native_optimizer_trace.json"])
+    data=pd.read_csv(io.StringIO(archive["files"]["data.csv"])).to_numpy()
+    worst=next(t for t in traces if np.array_equal(t["pattern"][0],data[3]))
+    assert worst["status"]==0 and "RELATIVE REDUCTION" in worst["message"]
+    old=json.loads((here/"MICRO_EVIDENCE.json").read_text())["report"]["reports"]
+    assert "WITHHELD" in old["M255_fixed"]["checks"]["MAP"]["status"]
+    for case in old.values():
+        assert case["checks"]["TIF"]["status"]==case["checks"]["posterior_covariance"]["status"]=="PASS"
+    assert old["EFA_fixed"]["checks"]["MAP"]["status"]=="PASS"

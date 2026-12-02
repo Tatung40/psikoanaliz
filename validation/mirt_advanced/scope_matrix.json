@@ -178,6 +178,23 @@
       "historical_end_to_end_MAP_TIF_covariance": "MEASURED / NOT CERTIFIED; no retrospective threshold",
       "new_calibrations": 0,
       "inferential_certificates_added": 0
+    },
+    "map_kkt_refinement": {
+      "evidence": "validation/mirt_numerical_closure/MAP_KKT_EVIDENCE.json",
+      "report": "validation/mirt_numerical_closure/MAP_KKT_REPORT.md",
+      "run": 46854005806,
+      "decision": "PASS / SCOPED CONDITIONAL MAP NUMERICAL",
+      "scope": "Actual production MAP at cached M255 R GPCM coefficients on same32 diagnostic rows; no private cohort/item calibration, inference coverage or arbitrary-user-data certificate.",
+      "Python_max_projected_gradient": 0.00000867426197714849,
+      "R_max_projected_gradient": 5.66943308522028e-7,
+      "all_R_refined_codes_zero": true,
+      "coordinate_max_gap": 6.73095408076918e-7,
+      "original_KKT_limit": 0.00001,
+      "raw_native_failure": "UNCHANGED in MICRO_EVIDENCE; old fixed-score method remains NOT CERTIFIED. New explicit production refinement is a separate numerical-method record.",
+      "existing_five_certificates": "PRESERVED",
+      "private_M255_calibration": "PARTIAL / DATA UNAVAILABLE",
+      "new_item_calibrations": 0,
+      "inferential_certificates_added": 0
     }
   }
 }
