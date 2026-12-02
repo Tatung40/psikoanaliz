@@ -17,7 +17,21 @@ fit<-mirt(dat,1,itemtype="rsm",pars=sv,quadpts=101,theta_lim=c(-6,6),
           TOL=NaN,SE=TRUE,SE.type="Richardson",verbose=FALSE,
           technical=list(info_if_converged=FALSE))
 stopifnot(is(extract.item(fit,1),"gpcmIRT"))
-v<-mod2values(fit);stopifnot(max(abs(v$value-sv$value))<1e-12);V<-extract.mirt(fit,"vcov")
+sefit<-fit
+postSE<-mod2values(sefit)
+write.csv(sv,file.path(root,"R_supplied_values.csv"),row.names=FALSE)
+write.csv(postSE,file.path(root,"R_post_SE_values.csv"),row.names=FALSE)
+drift<-postSE$value-sv$value
+# Source-predicted last Richardson perturbation: 2*(1e-5*1000/2^3).
+expected_drift<-rep(0,nrow(sv));expected_drift[sv$name=="COV_11"]<- -.0025
+stopifnot(max(abs(drift-expected_drift))<1e-10)
+V<-extract.mirt(sefit,"vcov")
+center<-extract.mirt(sefit,"parvec")
+# Fresh public no-SE fixed evaluation; never use post-derivative parameters for scoring.
+fit<-mirt(dat,1,itemtype="rsm",pars=sv,quadpts=101,theta_lim=c(-6,6),
+          TOL=NaN,SE=FALSE,verbose=FALSE)
+v<-mod2values(fit)
+stopifnot(max(abs(v$value-sv$value))<1e-12)
 stopifnot(all(is.finite(V)),nrow(V)==K+m,min(eigen(V,symmetric=TRUE)$values)>0)
 groups<-lapply(strsplit(rownames(V),".",fixed=TRUE),function(x)as.integer(x[-1]))
 stopifnot(all(vapply(groups,function(x)length(x)>0 && all(!is.na(x)),TRUE)))
@@ -27,6 +41,7 @@ expand<-function(p){
  vv
 }
 point<-vapply(groups,function(g)v$value[match(g[1],v$parnum)],0.)
+stopifnot(length(center)==length(point),max(abs(center-point))<1e-12)
 map<-function(p){
  vv<-expand(p);bb<-vapply(seq_len(m),function(s)vv[v$item==colnames(dat)[1] & v$name==paste0("b",s)],0.)
  cc<-vapply(colnames(dat),function(it)vv[v$item==it & v$name=="c"],0.)
@@ -61,5 +76,8 @@ write_json(list(R=R.version.string,mirt=as.character(packageVersion("mirt")),
  native_covariance_names=rownames(V),native_class=class(extract.item(fit,1)),
  logLik=extract.mirt(fit,"logLik"),iterations=extract.mirt(fit,"iterations"),
  nest=extract.mirt(fit,"nest"),probability=trace,transformed_parameters=map(point),
- jacobian_two_step_error=max(abs(J-J2)),new_calibrations=0),
+ jacobian_two_step_error=max(abs(J-J2)),new_calibrations=0,
+ SE_state_drift=drift,SE_expected_state_drift=expected_drift,
+ original_center_max_difference=max(abs(center-point)),
+ restored_parameter_max_difference=max(abs(v$value-sv$value))),
  file.path(root,"R_report.json"),auto_unbox=TRUE,digits=NA,pretty=TRUE)

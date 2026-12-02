@@ -35,7 +35,7 @@ def execute(out):
  pd.DataFrame(dict(theta=theta,model_information_SE=person_se)).to_csv(out/"Python_persons.csv",index=False,float_format="%.17g")
  pd.DataFrame(C).to_csv(out/"Python_covariance.csv",index=False,float_format="%.17g")
  with (out/"R_stdout.log").open("w") as so,(out/"R_stderr.log").open("w") as er:
-  result=subprocess.run(["Rscript",str(HERE/"reference.R"),str(out)],stdout=so,stderr=er,timeout=600)
+  result=subprocess.run(["Rscript",str(HERE/"reference.R"),str(out)],stdout=so,stderr=er,timeout=300)
  assert result.returncode==0,"R failed: "+(out/"R_stderr.log").read_text()[-2000:]
  rr=json.loads((out/"R_report.json").read_text());RC=pd.read_csv(out/"R_covariance.csv").to_numpy()
  rse=np.sqrt(np.diag(RC));standardized=(C-RC)/np.outer(rse,rse)

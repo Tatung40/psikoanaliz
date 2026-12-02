@@ -43,3 +43,20 @@ No assumption that either is a frequentist CI coverage certificate.
 One batch only; no optimizer retry, altered scientific gates or UI changes.
 Stop/withhold on API/mapping/grid/identification failure. Existing production
 withholding/certificates/negative evidence remain unchanged.
+
+## One prospective bounded recovery (before new numerical execution)
+R mirt1.48 SE.Numerical evaluates numerical_deriv at original longpars[est].
+BL.LL calls reloadPars; src/Misc.cpp reloadPars replaces shared S4 par slots.
+Richardson2 ends at the last free coordinate minus2*(delta*1000/2^3):
+with defaultdelta1e-5, predict only COV_11 drifts by-.0025 in returned objects.
+EMstep.group breaks on is.nan(TOL) BEFORE Mstep: no optimization is requested.
+One recovery attempt will archive supplied/post-SE parameters, require the
+predicted drift (diagnostic1e-10), verify original internal parvec matches the
+covariance coordinate point exactly1e-12, and construct a separate SE=FALSE,
+TOL=NaN object that MUST pass the original1e-12 unchanged-point gate for all
+probabilities/person scores. V comes from the observed-Hessian API at its
+verified original center; no covariance or threshold is adjusted.
+Stop if source prediction/center/restoration fails. No alternative attempt.
+Original failure retained. Existing parameter, SE, covariance, likelihood and
+WLE acceptance gates remain unchanged. Maximum new R computation300seconds.
+No R refit is needed if this supported fixed-estimate state isolation passes.
