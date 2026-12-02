@@ -98,3 +98,25 @@ def test_native_nominal_scoring_identity_is_preserved():
  from mirt.models.polytomous import NominalResponseModel
  proxy=SimpleNamespace(model=NominalResponseModel(2,4,n_factors=2))
  assert scoring_fit(proxy) is proxy
+
+def test_other_family_report_metadata_matches_original_contract_exactly():
+ from pathlib import Path
+ import io
+ from mirt.results.fit_result import FitResult
+ root=Path(__file__).resolve().parents[1]
+ reference={}
+ exec(compile((root/"validation/mirt_numerical_closure/BASELINE_IRT_MULTIDIM.py.txt").read_text(),"<baseline MIRT>","exec"),reference)
+ old=json.loads((root/"validation/mirt_cfa_phase2/EVIDENCE.json").read_text())
+ for model in ("2PL","GRM"):
+  f=FitResult.from_dict(json.loads(old["files"][model+"/Python/fit.json"]))
+  f.converged=False  # metadata/parameter contract only: no scoring or calibration
+  cfg=json.loads(old["files"][model+"/settings.json"])
+  coded=pd.read_csv(io.StringIO(old["files"][model+"/data.csv"]))
+  outcome=dict(fit=f,coded=coded,model=model,pattern=np.asarray(cfg["pattern"],bool),
+    covariance=np.asarray(old["report"]["models"][model]["Python"]["covariance"]),
+    labels=cfg["category_labels"],syntax=cfg["syntax"],
+    settings=dict(n_quadpts=15,max_iter=1000,tol=1e-7),correlated="full")
+  before=reference["report"](outcome);after=irt_multidim.report(outcome)
+  assert before["metadata"]==after["metadata"]
+  assert "Scoring_likelihood" not in after["metadata"] and "Scoring_scope" not in after["metadata"]
+  for name in before["tables"]:pd.testing.assert_frame_equal(before["tables"][name],after["tables"][name])

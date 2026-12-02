@@ -106,6 +106,24 @@
           "SHA-256 counterpart of the exact Git-blob source amendment; the native NRM calibration/probability/information/EAP branch is unchanged. scoring_fit returns the original NRM fit; only PCM/GPCM post-fit likelihood is corrected."
         ],
         "evidence_impact": "The existing cold-NRM offline archive pins SHA-256, whereas the ownership audit pins Git blob IDs. Preserve both original pins and add exact approved reachability for both digest families. No checker, expected archive hash or numerical tolerance changed. Baseline native-calibration prefix identity and model-family dispatch tests establish NRM non-impact; tests/test_mirt_core_archive.py must pass unchanged."
+      },
+      {
+        "from_sha256": "e0527b28e2785e1d6534ac967adb57645402ad5b",
+        "to_sha256": "33419b6b211ff851c09b1423298cdf64765358ae",
+        "branch": "fix/mirt-numerical-closure",
+        "changes": [
+          "Restrict new exact-scoring metadata to actual PCM/GPCM scoring copies. Preserve the original metadata/Summary contract of all unaffected model families."
+        ],
+        "evidence_impact": "No numeric calculation, estimator or scientific gate changes. Golden baseline and golden comparison exceptions remain untouched. New regression compares the complete original2PL/GRM report metadata and parameter/Summary tables against the frozen baseline; NRM scoring remains the original object. Both digest families preserve exact source integrity."
+      },
+      {
+        "from_sha256": "ca0ba9f9c415da308c33840d544bc6b45677082e7db764ee9fd74c3fa58e55b8",
+        "to_sha256": "099b7d8c297234e2496645c32ffae9512bbaafa2b017b4460153c562835381ae",
+        "branch": "fix/mirt-numerical-closure",
+        "changes": [
+          "Restrict new exact-scoring metadata to actual PCM/GPCM scoring copies. Preserve the original metadata/Summary contract of all unaffected model families."
+        ],
+        "evidence_impact": "No numeric calculation, estimator or scientific gate changes. Golden baseline and golden comparison exceptions remain untouched. New regression compares the complete original2PL/GRM report metadata and parameter/Summary tables against the frozen baseline; NRM scoring remains the original object. Both digest families preserve exact source integrity."
       }
     ],
     "core/missing_advisor.py": [
