@@ -97,6 +97,15 @@
           "Shared report/UI carries explicit experimental scope and native-calibration vs exact-scoring distinction; unsupported inference stays withheld."
         ],
         "evidence_impact": "validation/mirt_numerical_closure/EVIDENCE.json records unchanged R criteria and actual independent fits. API-contract/cached-report tests verify the production continuation's identical engine/settings/start/masks/data without repeating successful calibrations. Existing bifactor and ordinary calibration bodies unchanged, except the isolated GRM prepared-data correction. No historical source digest or negative result is replaced."
+      },
+      {
+        "from_sha256": "555b1adf66f1a920402296f9cc2a7f188863940c2f2486616dbc7c7828444408",
+        "to_sha256": "ca0ba9f9c415da308c33840d544bc6b45677082e7db764ee9fd74c3fa58e55b8",
+        "branch": "fix/mirt-numerical-closure",
+        "changes": [
+          "SHA-256 counterpart of the exact Git-blob source amendment; the native NRM calibration/probability/information/EAP branch is unchanged. scoring_fit returns the original NRM fit; only PCM/GPCM post-fit likelihood is corrected."
+        ],
+        "evidence_impact": "The existing cold-NRM offline archive pins SHA-256, whereas the ownership audit pins Git blob IDs. Preserve both original pins and add exact approved reachability for both digest families. No checker, expected archive hash or numerical tolerance changed. Baseline native-calibration prefix identity and model-family dispatch tests establish NRM non-impact; tests/test_mirt_core_archive.py must pass unchanged."
       }
     ],
     "core/missing_advisor.py": [

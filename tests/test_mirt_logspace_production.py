@@ -81,3 +81,20 @@ def test_calibration_source_and_reproducibility_are_preserved():
  assert current.split(b"\ndef report(")[0]==baseline.split(b"\ndef report(")[0]
  hashes=R.runtime_hashes([dict(module="core.irt_multidim",function="fit")])
  assert "core/irt_mirt_scoring.py" in hashes
+
+def test_native_source_amendment_supports_both_digest_families():
+ from pathlib import Path
+ import hashlib
+ from validation.source_pins import matches
+ root=Path(__file__).resolve().parents[1]
+ before=(root/"validation/mirt_numerical_closure/BASELINE_IRT_MULTIDIM.py.txt").read_bytes()
+ after=(root/"core/irt_multidim.py").read_bytes()
+ blob=lambda raw:hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
+ for digest in (blob,lambda raw:hashlib.sha256(raw).hexdigest()):
+  assert matches("core/irt_multidim.py",digest(before),digest(after))
+
+def test_native_nominal_scoring_identity_is_preserved():
+ from types import SimpleNamespace
+ from mirt.models.polytomous import NominalResponseModel
+ proxy=SimpleNamespace(model=NominalResponseModel(2,4,n_factors=2))
+ assert scoring_fit(proxy) is proxy
