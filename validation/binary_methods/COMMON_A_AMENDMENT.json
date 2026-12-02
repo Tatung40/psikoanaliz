@@ -1,0 +1,25 @@
+{
+  "prospective": true,
+  "failed_run": 46876313044,
+  "failed_case": "1PL_common",
+  "reason": "Actual R constrained PRIOR contributes a single shared-coordinate LogNormal density, while native Python contributes J per-item densities. Confirmed native logPrior mismatch1.5327019; not optimizer failure.",
+  "registered_objective": "Sum of J LogNormal(mu=0,sigma=.5) densities evaluated at one equality-constrained a; unchanged Python MAP.",
+  "exact_mapping": {
+    "R_mu": "mu - sigma²*(J-1)/J",
+    "R_sigma": "sigma/sqrt(J)",
+    "J": 10,
+    "R_mu_value": -0.225,
+    "R_sigma_value": 0.15811388300841897,
+    "constant": "C=J*dlnorm(1,mu,sigma,log=TRUE)-dlnorm(1,R_mu,R_sigma,log=TRUE). Native R logPrior+C equals registered sum exactly."
+  },
+  "verification": "Before fit, compare log density, first derivative and second derivative across a={.1,.2,.5,1,2,5}; absolute agreement<=1e-10. This is an exact density-product identity, not calibration-derived scaling.",
+  "new_fits": {
+    "R_common_a": 1,
+    "Python": 0,
+    "other_R": 0
+  },
+  "starting_values": "Unchanged cold a1,d0",
+  "gates": "All ITEM_MAP_PROTOCOL.json gates unchanged; raw R logPrior and explicit known normalization conversion both retained; no thresholds chosen from results.",
+  "prior_and_estimand_changed": false,
+  "old_failure": "Retain complete raw wrong-objective comparison and its FAIL, never overwrite as PASS."
+}

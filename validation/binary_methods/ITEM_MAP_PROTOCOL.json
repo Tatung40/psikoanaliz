@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "prospective": true,
+  "parent_scoring_protocol": "57a7ea35166fdaae7647e67e6f4188728809fbec",
+  "scope": "New 1PL fixed-a MAP, 1PL common-a MAP and 2PL MAP item profiles; existing ML/3PL/4PL priors and defaults untouched.",
+  "cases": [
+    "1PL_fixed",
+    "1PL_common",
+    "2PL"
+  ],
+  "fixtures": {
+    "1PL_fixed": "tests/fixtures/irt_b10/data_irt1pl_ok.csv",
+    "1PL_common": "tests/fixtures/irt_b10/data_irt1pl_ok.csv",
+    "2PL": "tests/fixtures/irt_b10/data_irt2pl_ok.csv"
+  },
+  "priors": {
+    "fixed_a": "b_i ~ Normal(0,2); a=1 fixed, no a prior contribution",
+    "free_a": "a_i ~ LogNormal(logmean=0,logsd=.5); b_i flat within unchanged [-6,6]. Common-a equality retains per-item prior multiplicity; verify objective rather than assume."
+  },
+  "r_reference": "Native mirt 1.48 2PL PRIOR facilities. Fixed-a: d=-b Normal(0,2). Free-a: a1 LogNormal(0,.5); no prior on d, no transformed-prior Jacobian. No custom item probability or estimating function.",
+  "identification": "D1, mean0 variance1 fixed",
+  "bounds": {
+    "a": [
+      0.1,
+      5
+    ],
+    "b": [
+      -6,
+      6
+    ]
+  },
+  "constraints": "R nloptr SLSQP physical b coupled constraints and exact equality expansion via actual longpars_constrain source; check feasibility and derivatives before fitting. Stop if unsupported.",
+  "integration": "Same GH61 nodes and normalized weights via native Python quadrature / R customTheta+customPriorFun.",
+  "optimization": "One cold fit each engine/case max1000 tol1e-8; no alternative starts or retries without demonstrated defect. R EM none acceleration/nloptr equivalent M-step constraints; objective and stationarity separately audited.",
+  "criteria": {
+    "ab_max": 0.001,
+    "common_loglik": 0.001,
+    "penalized_objective": 0.001,
+    "prior_objective": 0.000001,
+    "probability": 0.0001,
+    "information": 0.001,
+    "EAP": 0.001,
+    "posterior_SD": 0.001,
+    "normalized_projected_score": 0.00001,
+    "converged": "both required",
+    "feasibility": "same physical box, exact equality"
+  },
+  "rationale": "Reuse registered existing parameter/EAP/logLik engineering criteria; normalized score per respondent1e-5. Numerical evidence only, no parameter SE/CI validity, MAP AIC/BIC/classical LRT withheld.",
+  "calibrations": {
+    "R": 3,
+    "Python": 3
+  },
+  "MC": 0,
+  "technical_budget_seconds": 300
+}

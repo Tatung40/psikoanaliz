@@ -159,3 +159,5 @@ tests/test_mirt_map_refinement.py
 tests/test_rsm_se.py
 tests/test_presentation_narratives.py
 tests/test_equating_replay_lifecycle.py
+tests/test_binary_methods.py
+tests/test_binary_methods_ui.py

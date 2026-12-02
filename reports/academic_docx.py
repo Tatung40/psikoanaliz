@@ -98,17 +98,33 @@ def _academic_clean(doc,groups):
                 from docx.table import Table
                 table=Table(element,doc)
                 header=[c.text.strip() for c in table.rows[0].cells] if table.rows else []
-                drop=[i for i,h in enumerate(header) if h in STATUS_COLS or h.casefold() in TECHNICAL_KEYS
-                      or re.search(r'(?i)kanıt|doğrulama|sertifika|kapsam durumu',h)]
+                # Actual person-score methods are results, not generic engine narratives.
+                # Keep concise labels before the existing long-text presentation cleanup.
+                person_results={'Birey','Yetenek (θ)','Yöntem'}.issubset(header)
+                if person_results:
+                    method_col=header.index('Yöntem')
+                    uncertainty_col=header.index('Belirsizlik türü') if 'Belirsizlik türü' in header else None
+                    terms={'EAP':'Koşullu posterior SS','MAP':'Posterior eğriliğine dayalı SH',
+                           'MLE':'Koşullu beklenen Fisher SH','WLE':'Koşullu beklenen Fisher SH',
+                           'EAPsum':'Toplam puan posterior SS'}
+                    for row in table.rows[1:]:
+                        match=re.match(r'^(EAPsum|EAP|MAP|MLE|WLE)\b',row.cells[method_col].text.strip())
+                        if match:
+                            method=match.group(1);row.cells[method_col].text=method
+                            if uncertainty_col is not None:row.cells[uncertainty_col].text=terms[method]
+                essential_person={'Birey','Ham puan','Yetenek (θ)','SH (θ)','Posterior SS (θ)','Yöntem','Belirsizlik türü','Durum'}
+                drop=[i for i,h in enumerate(header) if not (person_results and h in essential_person) and
+                      (h in STATUS_COLS or h.casefold() in TECHNICAL_KEYS or re.search(r'(?i)kanıt|doğrulama|sertifika|kapsam durumu',h))]
                 for row in list(table.rows)[1:]:
                     first=row.cells[0].text.strip().casefold() if row.cells else ''
-                    if first in TECHNICAL_KEYS:row._tr.getparent().remove(row._tr)
+                    if not person_results and first in TECHNICAL_KEYS:row._tr.getparent().remove(row._tr)
                 for row in table.rows:
                     cells=row._tr.findall(qn('w:tc'))
                     for i in sorted(drop,reverse=True):
                         if i<len(cells):row._tr.remove(cells[i])
                 for row in table.rows:
                     for cell in row.cells:
+                        if person_results:continue  # IDs, refusal reasons and computed results are data, not prose.
                         t=cell.text
                         new=_strip_status(t) if t else t
                         if new and len(new)>40:new=clean(new,'caption')[0] or ''

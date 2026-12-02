@@ -1,0 +1,11 @@
+[
+  {
+    "run": 46873837081,
+    "head": "57a7ea35166fdaae7647e67e6f4188728809fbec",
+    "job": 143434725592,
+    "artifact": 15599536874,
+    "status": "FAILED",
+    "reason": "Validation reconstruction passed discrimination to fixed-a OneParameterLogistic.set_parameters, which forbids that field even for all ones. Actual R fscores batch already completed and is reused without R scoring or calibration repeats.",
+    "fix": "Set only difficulty for fixed-a1PL; verify cached slopes exactly1."
+  }
+]

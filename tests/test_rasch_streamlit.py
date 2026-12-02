@@ -65,7 +65,10 @@ def test_apptest_rasch_page_runs_and_shows_results():
     assert any("MAR" in i.value for i in notes(at))                         # missing-data notice
     next(b for b in at.button if "Rasch Analizini Başlat" in b.label).click().run()
     assert not at.exception
-    assert any("Rasch analizi tamamlandı" in s.value for s in notes(at))
+    # #248 presentation policy hides the generic completion banner; completion is
+    # asserted on the stored converged result below.
+    assert not any("Rasch analizi tamamlandı" in s.value for s in notes(at))
+    assert "rasch_result" in at.session_state
     stored = at.session_state["rasch_result"]["result"]
     assert stored["fit"]["converged"] and stored["ui_settings"]["points"] == 41
     assert any(m.label == "Örtük SS (σ)" for m in at.metric)

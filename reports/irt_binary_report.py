@@ -26,6 +26,25 @@ def _theta(persons):
     return theta[np.isfinite(theta)]
 
 
+def person_method(persons):
+    if persons is not None and len(persons) and "Yöntem" in persons:
+        return str(persons["Yöntem"].iloc[0]).split()[0]
+    return "EAP"
+
+
+def descriptive_map_itemfit(outcome, responses):
+    """Keep computed statistics but withhold inference for the new item-MAP profiles."""
+    if outcome.model not in ("1PL","2PL") or outcome.estimation!="MAP":
+        raise ValueError("Bu kapı yalnız yeni 1PL/2PL MAP profilleri içindir.")
+    from core.irt_library_diagnostics import library_itemfit
+    frame=library_itemfit(outcome.fit,responses,model=outcome.model)
+    for name in ("p_value","p_value_adjusted"):
+        if name in frame:frame[name]=np.nan
+    frame["Bilimsel durum"]="DESCRIPTIVE / NOT CERTIFIED"
+    frame["Not"]="Bu MAP profilinde çıkarımsal madde uyumu doğrulanmadığından p değeri gösterilmez."
+    return frame
+
+
 def png_bytes(report, persons, kind, selected=None):
     """Deterministic 300 dpi PNG of one chart; raises for a chart the model does not define."""
     import matplotlib
@@ -65,10 +84,10 @@ def png_bytes(report, persons, kind, selected=None):
     elif kind == "SEM":
         ax.plot(info["θ"], info["SEM(θ)"]); ax.set_xlabel("Theta"); ax.set_ylabel("SEM(θ) = 1/√I(θ)")
     elif kind == "Theta dağılımı":
-        ax.hist(_theta(persons), bins=30); ax.set_xlabel("θ (EAP)"); ax.set_ylabel("Kişi sayısı")
+        ax.hist(_theta(persons), bins=30); ax.set_xlabel(f"θ ({person_method(persons)})"); ax.set_ylabel("Kişi sayısı")
     elif kind == "Wright haritası":
         ax.hist(_theta(persons), bins=30, orientation="horizontal", color="#4C78A8")
-        ax.set_xlabel("Kişi sayısı"); ax.set_ylabel("θ (EAP) ve madde b")
+        ax.set_xlabel("Kişi sayısı"); ax.set_ylabel(f"θ ({person_method(persons)}) ve madde b")
         for i, (name, b) in enumerate(zip(names, items["b"])):
             ax.annotate(name, xy=(0, float(b)), xytext=(-8 - (i % 3) * 10, 0),
                         textcoords="offset points", fontsize=6, ha="right")
@@ -90,12 +109,18 @@ def png_bytes(report, persons, kind, selected=None):
 
 def method_text(report, inference_reason, persons=None, itemfit=None):
     meta = report.metadata
-    map_fit = report.model in ("3PL", "4PL") and meta.get("Kestirim") == "MAP"
+    map_fit = meta.get("Kestirim") == "MAP"
     uncertainty = ("Parametre SH: Oakes ters log-posterior eğriliği; MAP örnekleme SH/GA sertifikası değildir.\n" if map_fit else
                    "Parametre SH: kütüphane Oakes gözlenen bilgisi; sınırdaki parametrelerde Wald GA yok.\n")
     fit_note = "LogLik/AIC/BIC MAP noktasındadır; klasik ML model seçimi değildir.\n" if map_fit else ""
-    person_note = ("Kişi posterior SS: sabit madde kestirimlerine koşulludur; kalibrasyon belirsizliğini içermez; kişi GA kapsaması NOT CERTIFIED.\n"
-                   if report.model in ("3PL", "4PL") else "")
+    selected=person_method(persons)
+    terms={"EAP":"yanıt örüntüsüne koşullu posterior SS",
+           "MAP":"ters log-posterior eğriliği; posterior SS veya örnekleme SH değil",
+           "MLE":"gözlenen maddelerin beklenen Fisher bilgisine koşullu SH",
+           "WLE":"gözlenen maddelerin beklenen Fisher bilgisine koşullu SH; ağırlıklı amaç eğriliği değil",
+           "EAPsum":"toplam puana koşullu posterior SS"}
+    person_note=(f"Birey yöntemi: {selected}. Belirsizlik: {terms.get(selected,'tablodaki yöntem tanımı')}.\n"
+                 "Madde kalibrasyonu belirsizliği dahil değildir; kişi GA kapsaması NOT CERTIFIED.\n")
     if (persons is not None and "Posterior %95 alt" in persons.columns and "Bağımsızlık koşulu" in persons.columns
             and persons["Bilimsel durum"].astype(str).str.contains("SCOPED CERTIFIED").all()):
         person_note=("Bağımsız kişi aralıkları: referans N3000/J12 MAP/GH61 N(0,1) tasarımında bağımsız 300 kalibrasyonla SCOPED CERTIFIED.\n"
@@ -116,8 +141,10 @@ def method_text(report, inference_reason, persons=None, itemfit=None):
     return ("PsikoAnaliz — İkili MTK rapor paketi\n"
             f"Model: {report.model}\nMotor: Python mirt 1.2.0 (tek kestirim altyapısı)\n"
             f"N: {meta.get('N')} | Madde: {meta.get('Madde')} | Yakınsama: {meta.get('Yakınsama')}\n"
+            f"Madde kestirimi: {meta.get('Kestirim')}\n"
+            f"Önsel profili: {meta.get('Madde önseli','mevcut yöntem profili')}\n"
             "Ölçek: θ ~ N(0,1); P = c + (d − c)·logistic(a(θ − b))\n"
-            "Kişi puanları: EAP ve posterior SS; SEM(θ) = 1/√I_test(θ).\n"
+            f"Kişi puanları: {selected}; bilgi SEM(θ) = 1/√I_test(θ) ayrı bir çıktıdır.\n"
             ) + uncertainty + fit_note + person_note + p3_note + (f"SH durumu: {inference_reason}\n" if inference_reason else "") + (
             "Wright haritası (2PL–4PL): b her modelde aynı θ ölçeğindedir; yalnız 1PL/2PL'de P = .5 noktasıdır.\n")
 

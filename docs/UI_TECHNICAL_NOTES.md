@@ -126,7 +126,6 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 - Nominal kategoriler için ordinal Infit/Outfit/S-X² sunulmaz.
 - Varsayılan seçimler mevcut raporun bütün grafiklerini korur. Seçimler hesaplamayı değil yalnızca sunumu etkiler.
 - Rasch: a=1; θ~N(0,1). Yerel serbest-σ Rasch ekranından ayrıdır.
-- 1PL: ortak a serbest; 2PL üzerinde belgelenmiş eşitlik kısıtı. Rasch sekmesinde a=1 sabittir.
 - MAP: kütüphane varsayılan önselleri; mevcut bilimsel kullanım sınırları geçerlidir.
 - 4PL çoklu başlangıç: standart hassasiyet (tol 1e-4, max_iter 500); seçilen çözüm sertifikalı 4PL çözücü ayarının (tol ≤ 1e-10) dışındadır.
 - 4PL ML: kütüphane EM d ≥ .5 sınırı kaldırıldı; aynı olabilirlik d ∈ [0,1] ile L-BFGS-B yöntemiyle iyileştirildi (ΔLogLik +{…}). EM SH'leri bu noktaya ait olmadığından SH/GA üretilmez. R mirt 1.48 sıkı referansı yakınsamadı; eşik uyumu tam sertifika değildir.
@@ -134,7 +133,6 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 - MAP ve doğrulanmamış 4PL ML analizi klasik ML AIC/BIC karşılaştırmasına dahil edilmez.
 - Karşılaştırma için aynı veriyle en az iki ML modeli çalıştırın.
 - MAP veya c=0/d=1 sınırlarında Wilks p kapalıdır.
-- Kestirim yakınsadı; bilimsel sertifika anlamına gelmez.
 - 3PL MAP/N3000/J12 için ayrı etiketli kısıtlı Gauss referansı yalnız doğrulanmış çözücü kapsamında sunulur;
 - 3PL/4PL ve ortak-serbest-a 1PL için klasik χ² p/karar kapalı.
 - 4PL için ayrı standartlaştırılmış artık Q ve kısıtlı referans p yalnız N3000/J12, max_iter=500, tol=1e-4, GH61 profilinde doğrulandı.
