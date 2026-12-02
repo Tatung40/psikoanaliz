@@ -1,1 +1,1 @@
-{"revision":4,"purpose":"cache-inspection: original item-MAP stderr and diagnostics only; zero new fits"}
+{"revision":5,"purpose":"bounded-recovery: indispensable nloptr dependency, checkpoint lost Python metadata, and fixed observed-item R scoring subsets only"}

@@ -14,8 +14,12 @@ def evaluate(x,p,theta,weights):
  lp=-np.logaddexp(0,-z);lq=-np.logaddexp(0,z)
  patterns,counts=np.unique(x,axis=0,return_counts=True)
  return float(counts@logsumexp(patterns@lp.T+(1-patterns)@lq.T+np.log(weights),axis=1))
-def run(out):
+def run(out,cached_reference=None):
  out=Path(out);out.mkdir(parents=True,exist_ok=True)
+ if cached_reference:
+  import shutil
+  shutil.copytree(cached_reference,out,dirs_exist_ok=True)
+  for old in out.glob("*/Python_items.csv"):old.rename(old.with_name("Python_items_attempt1.csv"))
  q,w=roots_hermite(61);theta=q*np.sqrt(2);weights=w/np.sqrt(np.pi)
  pd.DataFrame(dict(theta=theta,weight=weights)).to_csv(out/"integration.csv",index=False)
  manifest=[];report=dict(protocol_sha256=hashlib.sha256(Path(__file__).with_name("ITEM_MAP_PROTOCOL.json").read_bytes()).hexdigest(),versions={p:version(p)for p in("mirt","numpy","scipy","pandas")},cases={},MC=0)
@@ -29,9 +33,11 @@ def run(out):
    rec["Python"]=dict(executed=True,converged=bool(fit.fit.converged),logLik=float(fit.fit.log_likelihood),logPosterior=getattr(fit.fit,"log_posterior",None),seconds=time.perf_counter()-t)
   except Exception as e:rec["Python"]=dict(executed=False,error=str(e));(folder/"Python_error.txt").write_text(traceback.format_exc())
  (out/"map_manifest.json").write_text(json.dumps(manifest))
- c=subprocess.run(["Rscript",str(Path(__file__).with_name("item_map.R")),str(out.resolve())],capture_output=True,text=True,timeout=300)
- (out/"R_stdout.txt").write_text(c.stdout);(out/"R_stderr.txt").write_text(c.stderr)
- if c.returncode:raise RuntimeError("R item MAP batch failed; original logs retained")
+ (out/"Python_checkpoint.json").write_text(json.dumps(report,indent=2))
+ if True:
+  c=subprocess.run(["Rscript",str(Path(__file__).with_name("item_map.R")),str(out.resolve())],capture_output=True,text=True,timeout=300)
+  (out/"R_stdout.txt").write_text(c.stdout);(out/"R_stderr.txt").write_text(c.stderr)
+  if c.returncode:raise RuntimeError("R item MAP batch failed; original logs retained")
  for case in report["cases"]:
   folder=out/case;rec=report["cases"][case];rec["R"]=json.loads((folder/"R_report.json").read_text())
   if not rec["Python"]["executed"] or not rec["R"]["executed"]:rec["status"]="BLOCKED";continue
@@ -65,4 +71,4 @@ def run(out):
  print("ITEM_MAP_REPORT="+json.dumps(report))
  archive={str(p.relative_to(out)):p.read_text()for p in out.rglob("*")if p.is_file()and p.suffix in(".json",".csv",".txt")and p.name!="data.csv"}
  print("ITEM_MAP_ARCHIVE="+json.dumps(archive))
-if __name__=="__main__":run(sys.argv[1])
+if __name__=="__main__":run(sys.argv[1],sys.argv[2]if len(sys.argv)>2 else None)
