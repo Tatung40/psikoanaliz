@@ -69,7 +69,7 @@ def test_method_exports_and_word_use_actual_selected_scores(monkeypatch):
     from docx import Document
     import reports.irt_binary_report as exports
     data,out=archived("2PL","MAP")
-    people=person_scores(out,data.to_numpy()[:8],method="WLE",identifiers=["Z"+str(i)for i in range(8)])
+    people=person_scores(out,data.to_numpy()[:8],method="WLE",identifiers=["PARTIAL","engine"]+["Z"+str(i)for i in range(6)])
     report=build_report(out,model="2PL",items=data.columns)
     assert not report.errors,report.errors
     report.metadata["Birey kestirimi"]="WLE"
@@ -89,7 +89,8 @@ def test_method_exports_and_word_use_actual_selected_scores(monkeypatch):
     doc=Document(io.BytesIO(export_2pl_docx(out,list(data.columns),persons=people,person_method="WLE")))
     tables=[t for t in doc.tables if "Yöntem"in [c.text for c in t.rows[0].cells]]
     assert tables and any("WLE"in [c.text for c in t.rows[1].cells]for t in tables)
-    assert any("Z0"in c.text for t in tables for row in t.rows for c in row.cells)
+    text=' '.join(c.text for t in tables for row in t.rows for c in row.cells)
+    assert "Z0"in text and "PARTIAL"in text and "engine"in text
 
 def test_actual_script_replay_uses_selected_method_and_frozen_dependency(tmp_path,monkeypatch):
     import mirt
@@ -155,7 +156,7 @@ def test_actual_map_controls_and_person_switch_do_not_refit(model,profile,tmp_pa
     app=AppTest.from_function(_settings_app,args=(model,)).run(timeout=30)
     assert not app.exception,app.exception
     assert app.radio(key=f"python_mirt_estimation_{model}").value=="ML"
-    assert app.selectbox(key=f"python_mirt_person_method_{model}").value=="EAP"
+    assert app.radio(key=f"python_mirt_person_method_{model}").value=="EAP"
     if profile is not None:app.radio(key="python_mirt_profile_1PL").set_value(profile).run(timeout=30)
     app.radio(key=f"python_mirt_estimation_{model}").set_value("MAP").run(timeout=30)
     app.button(key=f"python_mirt_start_{model}").click().run(timeout=60)
@@ -167,7 +168,7 @@ def test_actual_map_controls_and_person_switch_do_not_refit(model,profile,tmp_pa
     count=len(log.read_text().splitlines())
     assert count==1
     assert word_people[-1] is not None  # optional exports cannot erase valid person results
-    app.selectbox(key=f"python_mirt_person_method_{model}").set_value("WLE").run(timeout=60)
+    app.radio(key=f"python_mirt_person_method_{model}").set_value("WLE").run(timeout=60)
     assert not app.exception,app.exception
     assert app.session_state[f"python_mirt_fit_{model}"]["outcome"]is fitted
     assert len(log.read_text().splitlines())==count
@@ -191,7 +192,7 @@ def test_shared_word_and_script_follow_person_method_without_refitting(tmp_path,
     fitted=app.session_state["python_mirt_fit_1PL"]["outcome"]
     before=app.session_state["_academic_history"][page]["docx"]
     for method in ("WLE","EAP"):
-        app.selectbox(key="python_mirt_person_method_1PL").set_value(method).run()
+        app.radio(key="python_mirt_person_method_1PL").set_value(method).run()
         assert not app.exception,app.exception
         assert app.session_state["python_mirt_fit_1PL"]["outcome"]is fitted
         assert app.session_state["_repro_history"].manifest()["status"]=="GENERATED / UNVERIFIED"

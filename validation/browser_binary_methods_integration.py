@@ -35,11 +35,9 @@ def run(out):
                     assert len(calls.read_text().splitlines())==1
                     for method in ("EAP","MAP","MLE","WLE","EAPsum","WLE"):
                         wait_idle(page)
-                        widget=page.get_by_role("combobox",name="Birey Yetenek Kestirimi",exact=True)
+                        group=page.get_by_role("radiogroup",name="Birey Yetenek Kestirimi",exact=True)
                         if method!="EAP":
-                            widget.click()
-                            menu=page.get_by_test_id("stSelectboxVirtualDropdown")
-                            menu.get_by_text(method,exact=True).click()
+                            group.get_by_role("radio",name=method,exact=True).check()
                             page.get_by_role("heading",name="Birey Yetenek Kestirimleri (θ) — "+method,exact=True).wait_for(timeout=180000);wait_idle(page)
                         people=pd.read_csv(download(page,"Birey yetenekleri — CSV",out))
                         expected=person_scores(frozen,data.to_numpy(),method=method)
@@ -77,7 +75,7 @@ def run(out):
                         score_results=[r for r in namespace["results"]if isinstance(r,pd.DataFrame)and"Yetenek (θ)"in r]
                         assert any("Yöntem"in r and r["Yöntem"].eq("WLE").all()for r in score_results)
                     finally:mirt.fit_mirt=original
-                    page.get_by_role("radio",name="MAP",exact=True).check();wait_idle(page)
+                    page.get_by_role("radiogroup",name="Madde Parametresi Kestirimi",exact=True).get_by_role("radio",name="MAP",exact=True).check();wait_idle(page)
                     expect(page.get_by_role("button",name="Model özeti — CSV",exact=True)).to_have_count(0)
                     page.get_by_role("button",name="Python mirt ile hesapla",exact=True).click()
                     page.get_by_role("button",name="Birey yetenekleri — CSV",exact=True).wait_for(timeout=180000);wait_idle(page)

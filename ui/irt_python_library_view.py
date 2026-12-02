@@ -104,7 +104,7 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
     if model in ('1PL','2PL'):
         estimation=st.radio('Madde Parametresi Kestirimi',['ML','MAP'],key=f'python_mirt_estimation_{model}',horizontal=True)
     if model in ('1PL','2PL','3PL','4PL'):
-        person_method=st.selectbox('Birey Yetenek Kestirimi',['EAP','MAP','MLE','WLE','EAPsum'],key=f'python_mirt_person_method_{model}')
+        person_method=st.radio('Birey Yetenek Kestirimi',['EAP','MAP','MLE','WLE','EAPsum'],key=f'python_mirt_person_method_{model}',horizontal=True)
     if model=='Rasch':st.info('Rasch: a=1; θ~N(0,1). Yerel serbest-σ Rasch ekranından ayrıdır.')
     if model in BINARY:
         from core.irt_binary_usage_policy import evidence_note
