@@ -89,7 +89,7 @@ def test_risks_and_failures_stay_visible():
     from ui.presentation import UNCERTIFIED_LABEL, clean, install
     install()
     assert clean("Aşağıdaki özet, Python mirt kütüphanesinin doğrudan ürettiği çıktıdır.", "info")[0] is None
-    assert clean("Python mirt analizi tamamlandı.", "success")[0] == "Analiz tamamlandı."
+    assert clean("Python mirt analizi tamamlandı.", "success")[0] is None   # successful narratives are not rendered
     for text in ("Veri veya analiz ayarları değişti; yeniden başlatın.", "Kestirim yakınsamadı.",
                  "Kayıp veri işlemi uygulandı.", "MML kestirimi yakınsama ölçütünü sağlamadı; sonuçlar geçicidir."):
         assert clean(text, "warning")[0] == text

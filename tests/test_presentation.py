@@ -70,7 +70,7 @@ def test_classifier_keeps_data_messages_and_labels_uncertified():
         assert clean(text, "warning")[0] == text
     out, label = clean("Bu tablo için bağımsız doğrulama yoktur (NOT CERTIFIED); RaschPy çıktısı olarak betimsel yorumlayın.", "caption")
     assert out is None and label
-    assert clean("Kestirim yakınsadı; bilimsel sertifika anlamına gelmez.", "success")[0] == "Kestirim yakınsadı."
+    assert clean("Kestirim yakınsadı; bilimsel sertifika anlamına gelmez.", "success")[0] is None
     assert heading("Akademik MTK: Python mirt 4PL Raporu") == "Akademik Rapor (4PL)"
     assert heading("### Madde uyumu — Python mirt itemfit") == "### Madde Uyumu"
     assert heading("### Birey Yetenek Kestirimleri (θ)") == "### Birey Yetenek Kestirimleri"
@@ -109,7 +109,7 @@ st.error("Analiz başarısız: kestirim yapılamadı.")
     assert not at.info and not at.success                                    # no blue/green boxes
     assert [w.value for w in at.warning] == ["MML kestirimi yakınsama ölçütünü sağlamadı; sonuçlar geçicidir.", "Önce veri yükleyin."]
     caps = [c.value for c in at.caption]                                     # limitation: plain text below the result
-    assert "Ham puan karşılaştırması yalnızca eksiksiz yanıtlı 120 kişiyi içerir." in caps and "Kestirim yakınsadı." in caps
+    assert "Ham puan karşılaştırması yalnızca eksiksiz yanıtlı 120 kişiyi içerir." in caps and "Kestirim yakınsadı." not in caps
     assert not any("CERTIFIED" in c or "Rapor hazır" in c for c in caps)
     assert [e.value for e in at.error] == ["Analiz başarısız: kestirim yapılamadı."]
     assert route("warning", "Kutu sınırında parametre var.") == "caption" and route("success", "Rapor hazır.") is None

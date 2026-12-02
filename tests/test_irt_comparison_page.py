@@ -28,7 +28,8 @@ def test_comparison_page_fits_all_four_models_on_identical_data():
         at.session_state[key] = value
     at.run()
     assert not at.exception
-    assert any("düğmeye basın" in i.value for i in notes(at))
+    assert not at.button(key="irt_compare_run").disabled
+    assert not at.dataframe and "irt_model_comparison" not in at.session_state
     at.button(key="irt_compare_run").click().run()
     assert not at.exception
     rows = {r["Model"]: r for r in at.session_state["irt_model_comparison"]["rows"]}

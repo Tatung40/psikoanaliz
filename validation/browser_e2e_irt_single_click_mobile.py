@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT))
-from validation.browser_e2e_polytomous_dif import Server, download, nav, upload, wait_idle
+from validation.browser_e2e_polytomous_dif import Server, download, nav, upload, wait_idle, wait_converged
 
 TITLE = "Teknik ve Bilimsel Doğrulama Ayrıntıları"
 
@@ -35,7 +35,7 @@ def run(out):
                 page.locator("[data-testid=stSidebarCollapseButton] button, [data-testid=stSidebarHeader] button").first.click()
                 wait_idle(page); step("sidebar closed as on a phone")
             page.get_by_role("button", name="Python mirt ile hesapla").click(); wait_idle(page)   # the only click
-            page.get_by_text("Kestirim yakınsadı").wait_for(timeout=180_000); wait_idle(page); step("one click")
+            wait_converged(page, out); wait_idle(page); step("one click")
             for name in ("Excel — tüm tablolar", "ZIP — rapor paketi", "2PL Akademik Rapor",
                          "Birey yetenekleri — Excel"):
                 expect(page.get_by_role("button", name=name, exact=True)).to_have_count(1)
@@ -59,7 +59,7 @@ def run(out):
             ov = page.evaluate("document.documentElement.scrollWidth - window.innerWidth"); assert ov <= 1, f"dialog overflow {ov}px"
             page.screenshot(path=str(out / "mobile_scripts_dialog.png"))
             page.keyboard.press("Escape"); dialog.wait_for(state="hidden", timeout=10_000); wait_idle(page)
-            assert page.get_by_text("Kestirim yakınsadı").count() >= 1, "results unchanged after closing the dialog"
+            assert page.get_by_role("button", name="Model özeti — CSV", exact=True).count() >= 1, "results unchanged after closing the dialog"
             step("scripts in modal dialog (closed by default); .py downloadable")
             overflow = page.evaluate("document.documentElement.scrollWidth - window.innerWidth")
             assert overflow <= 1, f"horizontal overflow {overflow}px"

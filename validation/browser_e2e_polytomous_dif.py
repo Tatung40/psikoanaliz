@@ -161,6 +161,16 @@ def click_ready(page, name, timeout=60_000):
     raise TimeoutError(f"{name!r} not actionable: {last}")
 
 
+def wait_converged(page, outdir, timeout=180_000):
+    """Fresh result of the current run: the summary export appears only after estimation finishes; convergence is read
+    from that exported summary (not from a success banner, which the clean UI no longer shows)."""
+    import pandas as pd
+    page.get_by_role("button", name="Model özeti — CSV", exact=True).first.wait_for(timeout=timeout)
+    summary = pd.read_csv(download(page, "Model özeti — CSV", outdir))
+    assert str(summary["Yakınsama"].iloc[0]).strip().lower() == "true", f"not converged: {summary['Yakınsama'].iloc[0]}"
+    return summary
+
+
 def download(page, label, outdir):
     wait_idle(page)
     with page.expect_download(timeout=60_000) as d:

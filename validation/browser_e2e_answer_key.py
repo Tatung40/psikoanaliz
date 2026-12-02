@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT))
-from validation.browser_e2e_polytomous_dif import Server, nav, upload, wait_idle
+from validation.browser_e2e_polytomous_dif import Server, nav, upload, wait_idle, wait_converged
 
 MC = "Çoktan Seçmeli Ham Yanıtlar (Cevap anahtarı ile puanlanacak)"
 
@@ -61,7 +61,7 @@ def run(out, data=None, key=None, models=("2PL", "3PL")):
                 for m in models:
                     nav(page, f"İki Kategorili Modeller › {m}"); wait_idle(page)
                     page.get_by_role("button", name="Python mirt ile hesapla").click(); wait_idle(page)
-                    page.get_by_text("Kestirim yakınsadı").first.wait_for(timeout=600_000)
+                    wait_converged(page, out, timeout=600_000)
                     page.get_by_text("Birey Yetenek Kestirimleri").first.wait_for(timeout=60_000)
                     page.get_by_role("button", name="Analiz Betikleri").wait_for(timeout=120_000)
                     res["steps"].append(f"{name}: {m} converged, person abilities shown, scripts button present")
