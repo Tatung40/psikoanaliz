@@ -95,7 +95,7 @@ def test_actual_script_replay_uses_selected_method_and_frozen_dependency(tmp_pat
     import mirt
     from tests.binary_methods_frozen import install_cache
     from core import reproducible as base
-    from ui.reproducible_capture import begin,replay_manifest,python_code
+    from ui.reproducible_capture import begin,replay_manifest,python_code,bundle
     data,_=archived("2PL")
     log=tmp_path/"calls.jsonl"
     original=install_cache(log)
@@ -123,6 +123,7 @@ def test_actual_script_replay_uses_selected_method_and_frozen_dependency(tmp_pat
         assert len(calls)==1
         code=python_code(manifest)
         assert code and "person_scores"in code and "WLE"in code
+        with zipfile.ZipFile(io.BytesIO(bundle(manifest,code)))as archive:archive.extractall(tmp_path)
         script=tmp_path/"analysis.py";script.write_text(code)
         namespace={"__name__":"__main__","__file__":str(script)}
         monkeypatch.setattr(sys,"argv",[str(script)])

@@ -35,6 +35,9 @@ def export_2pl_docx(outcome, items, *, global_diagnostics=None, persons=None, pe
         result["metadata"]["Birey kestirimi"]=person_method
     if getattr(outcome,"estimation",None)=="MAP":
         result["metadata"]["Klasik ML model seçimi"]="KAPALI (MAP)"
+        for label in ("AIC","BIC"):
+            if label in result["fit_statistics"]:
+                result["fit_statistics"][label+" (MAP noktası; betimsel)"]=result["fit_statistics"].pop(label)
     if global_diagnostics:
         result["tables"]["global_fit"]=_clean(global_diagnostics["table"])
         if "comparisons" in global_diagnostics:result["tables"]["nested_ml_lrt"]=_clean(global_diagnostics["comparisons"])

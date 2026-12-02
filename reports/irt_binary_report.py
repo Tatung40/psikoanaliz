@@ -141,6 +141,8 @@ def method_text(report, inference_reason, persons=None, itemfit=None):
     return ("PsikoAnaliz — İkili MTK rapor paketi\n"
             f"Model: {report.model}\nMotor: Python mirt 1.2.0 (tek kestirim altyapısı)\n"
             f"N: {meta.get('N')} | Madde: {meta.get('Madde')} | Yakınsama: {meta.get('Yakınsama')}\n"
+            f"Madde kestirimi: {meta.get('Kestirim')}\n"
+            f"Önsel profili: {meta.get('Madde önseli','mevcut yöntem profili')}\n"
             "Ölçek: θ ~ N(0,1); P = c + (d − c)·logistic(a(θ − b))\n"
             f"Kişi puanları: {selected}; bilgi SEM(θ) = 1/√I_test(θ) ayrı bir çıktıdır.\n"
             ) + uncertainty + fit_note + person_note + p3_note + (f"SH durumu: {inference_reason}\n" if inference_reason else "") + (

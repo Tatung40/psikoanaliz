@@ -2,7 +2,7 @@
 
 This is an export/cache/routing check, not a calibration or scientific comparison.
 """
-import argparse,io,json,os,sys,tempfile,traceback,zipfile
+import argparse,io,json,os,re,sys,tempfile,traceback,zipfile
 from pathlib import Path
 import numpy as np,pandas as pd
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
@@ -54,10 +54,14 @@ def run(out):
                         result["methods"].append(method)
                     script=download(page,".py indir",out).read_text()
                     assert "person_scores"in script and "WLE"in script
+                    with page.expect_download(timeout=60000)as event:
+                        page.get_by_role("button",name=re.compile(r"Veri \\+ kod.*ZIP indir")).click()
+                    event.value.save_as(str(out/"replay.zip"))
+                    with zipfile.ZipFile(out/"replay.zip")as archive:archive.extractall(out/"offline")
                     import mirt
                     original=install_cache()
                     try:
-                        namespace={"__name__":"__main__","__file__":str(out/"replay.py")}
+                        namespace={"__name__":"__main__","__file__":str(out/"offline/analysis.py")}
                         argv=sys.argv;sys.argv=[str(out/"replay.py")]
                         try:exec(compile(script,str(out/"replay.py"),"exec"),namespace)
                         finally:sys.argv=argv
