@@ -39,12 +39,15 @@ KEEP = re.compile(
     r"rapor hatası|hata nedeniyle|kesin sonuç olarak|döndürmedi|hesaplayamadı|kontrol ediliyor|onaylanan|gizlilik)")
 INTERNAL = re.compile(r"(\b(?:core|ui|reports)\.\w+|\b[A-Z]\w*(?:Result|Error|Exception)\b|\bpython_mirt\b|"
                       r"serializ|no faithful public|@attr|Traceback|\bspec_model\b|Teknik ayrıntı)")
-STRONG = re.compile(r"(?i:sertifik|not validated|sayısal kanıt|iddiası? yok|doğrulama kanıtı|bağımsız bilimsel doğrulama|not certified|certif|withheld|not executed|generated|unverified|validation/|github|requirements-repro|eşdeğerlik)")
+STRONG = re.compile(r"(?i:sertifik|not validated|sayısal kanıt|iddiası? yok|doğrulama kanıtı|bağımsız bilimsel doğrulama|kanıt yalnız incelenen koşullar|not certified|certif|withheld|not executed|generated|unverified|validation/|github|requirements-repro|eşdeğerlik)")
 FAIL = re.compile(r"(?i:yakınsa|başarısız|üretilemedi|oluşturulamadı|hata)")
 PRE = [(re.compile(p), r) for p, r in (
     (r"\s*—\s*gerçek araştırma verisi veya bilimsel sertifika değildir", " — gerçek araştırma verisi değildir"),
     (r"Kütüphane bu model için madde uyum tablosu döndürmedi", "Bu model için madde uyum tablosu alınamadı"),
-    (r"Kütüphane madde uyumu hesaplayamadı", "Madde uyumu hesaplanamadı"))]
+    (r"Kütüphane madde uyumu hesaplayamadı", "Madde uyumu hesaplanamadı"),
+    (r"\s*bu sürümde desteklenmiyor:\s*dört yüzeyli doğrulama[^.]*\.", " desteklenmiyor."),
+    (r"\bRaschPy yalnız\b", "Bu analiz yalnız"), (r"Sınırlı SLSQP yalnız yerel optimumdur", "Bulunan tasarım yerel optimumdur"),
+    (r"\bR profil-olabilirlik\b", "profil-olabilirlik"), (r"\|\s*Motor:[^|\n]*\|\s*", "| "), (r"\s*\|\s*Motor:[^|\n]*$", ""), (r"\bMotorun\s+", ""))]
 SCRUB = [(re.compile(p), r) for p, r in (
     (r"\b(UNSUPPORTED|NOT CERTIFIED|EXPERIMENTAL|LIMITED EVIDENCE|GENERATED / UNVERIFIED)\s*[—:-]\s*", ""),
     (r"\bPython mirt\s+analizi\b", "Analiz"), (r"\bPython mirt\s+(Wright Map|kestirimi?)\b", r"\1"), (r"(?i)\bkütüphane(si)?\s+", ""),
@@ -71,7 +74,8 @@ NARRATIVE = re.compile(
     r"Dört modeli aynı veriyle kestirmek|klasik ML AIC/BIC karşılaştırmasına dahil edilmez|^\s*Tek boyutlu ikili MTK \||marjinal (ML|maksimum olabilirlik) \(EM\)|"
     r"^\s*Andrich \(1978\) RSM:|^\s*a: ayırt edicilik; b:|^\s*Wald: mevcut eşzamanlı|^\s*ML: marjinal logLik|^\s*Sıralı kategoriler: GRM|"
     r"sıkı referans|bağımsız bilimsel geçerli|doğrulanmış bulgu|bağımsız özdeşlik denetim|doğrulanmış ortak çok gruplu|dört yüzeyli doğrulama|"
-    r"doğrulama tamamlandı|formel DIF veya parametre GA üretmez|^\s*Düşük AIC/BIC göreli uyum|ortak-serbest-a 1PL desteklenmiyor|^\s*Ortak serbest a 1PL değildir)")
+    r"doğrulama tamamlandı|bağımsız bilimsel geçerliği|bağımsız bilimsel doğrulama|kanıt yalnız incelenen koşullar|θ\s*~\s*N\(0,\s*1\)|^\s*Bu eğriler doğrudan kestirilen modelin olasılık|^\s*Her istatistiğin sınıfı|"
+    r"^\s*İkili ve çok kategorili MTK analizleri öncesinde bilimsel ön kontrol|sayfanın üstündeki ortak Örnek Veri Setleri bölümündedir|formel DIF veya parametre GA üretmez|^\s*Düşük AIC/BIC göreli uyum|ortak-serbest-a 1PL desteklenmiyor|^\s*Ortak serbest a 1PL değildir)")
 NARRATIVE_FORCE = re.compile(   # provenance/parameterization notes even when they mention convergence
     r"(?i:\bR mirt\b|sıkı referans|Varsayılan D4 ayarları|^\s*1PL Lord: ayrı Rasch|^\s*2PL Lord: ML \+ Oakes|^\s*NRM yalnız Oakes SH|"
     r"^\s*MAP: logposterior değişimi|Küçük grid önerilmez|^\s*Bu sayfa PCM değildir|PCM yalnızca iç içe model karşılaştırmasında alternatif|"
@@ -126,6 +130,8 @@ def clean(text, kind="info"):
     if kind == "markdown":
         if s.lstrip().startswith("#"):
             return heading(s), False
+        for pat, rep in PRE:
+            s = pat.sub(rep, s)
         strong = re.search(r"(?i)sertifik|certif|withheld|eşdeğerlik kanıtı|validation/|NOT EXECUTED|UNVERIFIED", s)
         if strong and not KEEP.search(s):
             return None, bool(LABEL.search(s))
@@ -302,7 +308,71 @@ def _wrap_expander(fn):
     return call
 
 
-WRAPPERS = dict(info=_wrap_message, success=_wrap_message, warning=_wrap_message, caption=_wrap_message, markdown=_wrap_message,
+EXPORT_LABEL = re.compile(r"\b(?:NUMERICALLY |SCOPED )?(?:GENERATED / UNVERIFIED|NOT CERTIFIED|CERTIFIED|UNVERIFIED|APPROVED|PARTIAL|"
+                          r"EXPERIMENTAL|LIMITED EVIDENCE|WITHHELD|NOT EXECUTED)\b")
+
+
+def _export_text(v):
+    """Internal certification labels in exported cells -> the same short Turkish status the screen uses ('' if none)."""
+    if "Python mirt" in v:
+        for pat, rep in SCRUB[:-1]:
+            v = pat.sub(rep, v)
+    return EXPORT_LABEL.sub(lambda m: short_status(m.group(0)), v).strip(" —-:;") if EXPORT_LABEL.search(v) else v
+
+
+def clean_export(data, mime):
+    """Presentation-oriented CSV/XLSX downloads: values, columns and numbers are unchanged byte-for-byte except status label
+    text; ZIP/DOCX/PNG and other payloads (reproducibility packages) are returned untouched."""
+    try:
+        if mime == "text/csv" and isinstance(data, (bytes, str)):
+            raw = data.decode("utf-8-sig") if isinstance(data, bytes) else data
+            if not (EXPORT_LABEL.search(raw) or "Python mirt" in raw):
+                return data
+            bom = isinstance(data, bytes) and data.startswith(b"\xef\xbb\xbf")
+            out = "\n".join(_export_line(line) for line in raw.split("\n"))
+            return (("\ufeff" if bom else "") + out).encode("utf-8") if isinstance(data, bytes) else out
+        if mime and "spreadsheetml" in mime and isinstance(data, bytes):
+            import io as _io
+            from openpyxl import load_workbook
+            wb = load_workbook(_io.BytesIO(data))
+            changed = False
+            for ws in wb.worksheets:
+                for row in ws.iter_rows():
+                    for cell in row:
+                        if isinstance(cell.value, str) and (EXPORT_LABEL.search(cell.value) or "Python mirt" in cell.value):
+                            cell.value = _export_text(cell.value);changed = True
+            if not changed:
+                return data
+            buf = _io.BytesIO();wb.save(buf);return buf.getvalue()
+    except Exception:
+        return data
+    return data
+
+
+def _export_line(line):
+    if not (EXPORT_LABEL.search(line) or "Python mirt" in line):
+        return line
+    import csv as _csv, io as _io
+    rows = list(_csv.reader([line]))
+    if len(rows) != 1:
+        return line
+    buf = _io.StringIO();_csv.writer(buf, lineterminator="").writerow([_export_text(c) for c in rows[0]])
+    return buf.getvalue()
+
+
+def _wrap_download(fn):
+    @wraps(fn)
+    def call(self, label, data=None, *args, **kwargs):
+        mime = kwargs.get("mime") if "mime" in kwargs else (args[1] if len(args) > 1 else None)
+        name = str(kwargs.get("file_name") or (args[0] if args else "")).lower()
+        if not mime:
+            mime = "text/csv" if name.endswith(".csv") else "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" if name.endswith(".xlsx") else None
+        return fn(self, label, clean_export(data, mime), *args, **kwargs)
+    setattr(call, _FLAG, True)
+    return call
+
+
+WRAPPERS = dict(download_button=_wrap_download, info=_wrap_message, success=_wrap_message, warning=_wrap_message, caption=_wrap_message, markdown=_wrap_message,
                 title=_wrap_heading, header=_wrap_heading, subheader=_wrap_heading, dataframe=_wrap_frame, table=_wrap_frame,
                 expander=_wrap_expander)
 

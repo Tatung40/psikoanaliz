@@ -15,9 +15,10 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 
 ## app.py
 
+- Tüm analizlere uygun örnekler ve CSV/XLSX/TSV indirmeleri sayfanın üstündeki ortak Örnek Veri Setleri bölümündedir.
 - <div class="success-card"> <b>🧪 Matematiksel Doğrulama ve Eşdeğerlik Kanıtı:</b><br> İkili veri setinde örneklem varyansı (ddof=1) tutarlılığı sağlandığından: <br><b>Cronbach Alfa (α)</b> = {…} | <b>KR-20</b> = {…} <br>Mutlak Fark: <b>{…}</b> (Virgülden sonra 12+ basamak birebir özdeşlik sağlanmıştır). </div>
 - RaschPy) daha farklı değer verebilir.
-- Genel uyum B8 kestirimleri (b, σ, WLE θ) üzerinden yeniden kestirim yapmadan hesaplanır.
+- Genel uyum B8 kestirimleri (b, σ, WLE θ) üzerinden yeniden kestirim yapmadan hesaplanır. Her istatistiğin sınıfı (çıkarımsal/betimsel) tabloda belirtilir.
 - Bu bootstrap referansı B9'da yalnızca sınırlı bir simülasyonla incelenmiştir (deneysel).
 - 1PL: Sabit a=1 (Rasch benzeri).
 - 2PL: a,b;
@@ -88,6 +89,10 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 - Yöntem ve bilimsel kapsam
 - Yakınsama, bilgi matrisi ve quadrature denetimi
 
+## ui/irt_assumptions_view.py
+
+- İkili ve çok kategorili MTK analizleri öncesinde bilimsel ön kontrol.
+
 ## ui/irt_b14_view.py
 
 - Doğrulama: GRM/PCM/GPCM/NRM R mirt 1.48 ile sayısal uyum (tek veri seti;
@@ -96,7 +101,7 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 - Doğru anahtarına göre 0/1 yapmak istiyorsanız B13 ikili MTK kullanın.
 - RSM, Python mirt fit_mirt API'sinde bulunmadığı için bu pilot sayfada kestirilmez.
 - Motor çıktılarının varlığı tek başına bilimsel geçerliği kanıtlamaz; model, veri ve bağımsız referans incelemesi gerekir.
-- modelin bağımsız bilimsel geçerliği ayrıca doğrulanmalıdır.
+- Bu eğriler doğrudan kestirilen modelin olasılık fonksiyonundan hesaplanır; modelin bağımsız bilimsel geçerliği ayrıca doğrulanmalıdır.
 - Kişi kimlikleri eklenmez.
 - Parametre SH, model uyumu ve karşılaştırma yorumları bağımsız doğrulama tamamlanmadan kesin bilimsel kanıt olarak sunulmaz.
 
