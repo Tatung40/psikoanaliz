@@ -83,6 +83,9 @@ def render(data=None,item_cols=(),id_col=None):
  if model=='GRM' and not cfg and correlated is False:
   high_precision=st.checkbox('Yüksek hassasiyet profili (açık seçim; tol 1e-11, ftol 1e-14)',value=False,key='md_grm_hp')
   if high_precision:st.caption(advr.HP_LIMITATION)
+ if model=='GPCM' and efa and dims==2 and correlated is False and not cfg:
+  high_precision=st.checkbox('MGPCM 2D keşfedici yüksek hassasiyet (açık seçim)',value=False,key='md_gpcm_hp')
+  if high_precision:st.caption(advr.GPCM_HP_LIMITATION)
  labels=None
  if model=='NRM':
   observed=list(dict.fromkeys(str(v).strip().upper() for v in data[items].to_numpy().ravel() if pd.notna(v))) if items else []
@@ -122,6 +125,7 @@ def render(data=None,item_cols=(),id_col=None):
     if polybf:result=advr.bifactor_report(data[items],chosen,model,high_precision=high_precision,n_quadpts=nodes,max_iter=int(iterations),tol=tolerance,person_ids=ids)
     elif advanced and engine_choice!=advr.ENGINES[0]:result=advr.native_r_report(data[items],model,chosen,c=c,u=u,n_quadpts=nodes,max_iter=int(iterations),tol=max(tolerance,1e-12),person_ids=ids)
     elif model=='GRM' and high_precision:result=advr.grm_high_precision_report(data[items],chosen,exploratory=efa,n_quadpts=nodes,person_ids=ids)
+    elif model=='GPCM' and high_precision:result=advr.gpcm_high_precision_report(data[items],chosen,n_quadpts=nodes,max_iter=int(iterations),tol=tolerance,person_ids=ids)
     elif restricted:result=factorized.report(factorized.fit(data[items],model,chosen,correlated=correlated,exploratory=efa,c=c,u=u,n_quadpts=nodes,max_iter=int(iterations),tol=tolerance),ids)
     elif advanced:result=general.fit_report(data[items],model,chosen,correlated=correlated,exploratory=efa,c=c,u=u,n_quadpts=nodes,max_iter=int(iterations),tol=tolerance,person_ids=ids)
     elif stacked:result=rsm.report(rsm.fit(data[items],model,chosen,correlated=correlated,exploratory=efa,n_quadpts=nodes,max_iter=int(iterations),tol=tolerance),ids)

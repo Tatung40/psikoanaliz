@@ -50,7 +50,7 @@ def refresh_policy(outcome,result):
         ("Test/directional information","Native item-matrix sum; explicit direction e' I e"),
         ("EAP/posterior SD","R comparison first16 fixture persons; conditional posterior, not frequentist coverage"),
         ("logLik/AIC/BIC/count","Matched finite-grid ML; descriptive summaries only")):
-        rows.append(dict(Output=output,Numerical_status=status,Inferential_status="WITHHELD",Conditions=conditions,Qualification=qualification))
+        rows.append(dict(Output=output,Numerical_status="DESCRIPTIVE IDENTITY / NOT INDEPENDENTLY CERTIFIED" if output=="Test/directional information" else status,Inferential_status="WITHHELD",Conditions=conditions,Qualification=qualification))
     rows.append(dict(Output="MAP person mode",Numerical_status="EXPERIMENTAL / conditional calculation only",
                      Inferential_status="WITHHELD",Conditions="Native fscores posterior mode",
                      Qualification="No independent R MAP-person comparison or frequentist uncertainty certificate"))

@@ -1,0 +1,42 @@
+name: MIRT targeted numerical closure
+on:
+  push:
+    branches: [fix/mirt-numerical-closure]
+    paths: ['validation/mirt_numerical_closure/TARGET.json']
+  pull_request:
+    branches: [main]
+    paths:
+      - 'validation/mirt_numerical_closure/**'
+      - 'core/irt_mirt_scoring.py'
+      - 'core/mirt_advanced*.py'
+      - 'ui/irt_multidim_view.py'
+      - 'tests/test_mirt_*scoring.py'
+      - 'tests/test_mirt_*production.py'
+      - 'tests/test_mirt_precision_contract.py'
+      - 'tests/test_mirt_numerical_closure.py'
+      - '.github/workflows/mirt-numerical-closure.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  closure-contract:
+    runs-on: ubuntu-latest
+    env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: python -m pip install -r requirements.txt 'mirt==1.2.0'
+      - name: Canonical technical documentation (no fitting)
+        run: |
+          python tools/ui_technical_notes.py
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          print("MIRT_CANONICAL_DOC="+json.dumps(Path("docs/UI_TECHNICAL_NOTES.md").read_text(),ensure_ascii=False))
+          PY
+      - name: Targeted production, UI, exports and frozen evidence (ZERO calibrations)
+        run: |
+          python -m compileall -q core/mirt_advanced.py core/mirt_advanced_report.py ui/irt_multidim_view.py validation/mirt_numerical_closure
+          python -m pytest -q tests/test_mirt_logspace_production.py tests/test_mirt_precision_contract.py tests/test_mirt_numerical_closure.py tests/test_mirt_core_integrity.py tests/test_mirt_core_archive.py tests/test_mirt_cfa_phase2.py tests/test_mirt_phase3_closure.py tests/test_universal_academic_capture.py::test_graphic_selection_updates_word_without_refitting
+          python -m validation.mirt_numerical_closure.runner --audit validation/mirt_numerical_closure/EVIDENCE.json
