@@ -38,6 +38,9 @@ def run(out,cached_reference=None):
   c=subprocess.run(["Rscript",str(Path(__file__).with_name("item_map.R")),str(out.resolve())],capture_output=True,text=True,timeout=300)
   (out/"R_stdout.txt").write_text(c.stdout);(out/"R_stderr.txt").write_text(c.stderr)
   if c.returncode:raise RuntimeError("R item MAP batch failed; original logs retained")
+ analyze(out,report)
+
+def analyze(out,report):
  for case in report["cases"]:
   folder=out/case;rec=report["cases"][case];rec["R"]=json.loads((folder/"R_report.json").read_text())
   if not rec["Python"]["executed"] or not rec["R"]["executed"]:rec["status"]="BLOCKED";continue

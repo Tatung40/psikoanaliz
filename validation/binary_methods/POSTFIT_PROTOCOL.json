@@ -1,0 +1,20 @@
+{
+  "prospective": true,
+  "reason": "Separate transferred-coefficient diagnostics from actual R postfit APIs; no item recalibration.",
+  "reference": "R mirt1.48 native probtrace/iteminfo/testinfo/fscores(EAP), at saved R item-MAP coefficients",
+  "engines": "Python original fitted-point coefficients versus R original fitted-point coefficients",
+  "points": 81,
+  "theta_grid": [
+    -4,
+    4
+  ],
+  "person_cohort": "All rows of original item calibration fixture, exact order; no row exclusions",
+  "integration": {
+    "Python": "GH241",
+    "R": "2001 regular points [-10,10]"
+  },
+  "criteria": "Unchanged ITEM_MAP_PROTOCOL.json: probability<=1e-4, information<=.001 (both item and summed test arrays), EAP/posteriorSD<=.001. No additional tolerances or inference claim.",
+  "scientific_labels": "Transferred-R-coefficient Python scoring is a diagnostic, not independent R scoring evidence. Only actual R API outputs enter final end-to-end gates.",
+  "fit_count": 0,
+  "MC": 0
+}

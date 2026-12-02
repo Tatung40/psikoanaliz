@@ -56,3 +56,30 @@ def test_invalid_and_nonconverged_fail_closed():
 def test_native_fixed_a_initializer_preserves_unit_slope():
     fit=outcome("1PL")
     np.testing.assert_array_equal(fit.fit.model.parameters["discrimination"],np.ones(6))
+
+@pytest.mark.parametrize("model,common,prior_key",[("1PL",False,"difficulty"),("1PL",True,"discrimination"),("2PL",False,"discrimination")])
+def test_new_item_map_profiles_call_native_once_with_exact_prior(model,common,prior_key,monkeypatch):
+    import mirt
+    from core.irt_binary_item_map import fit_binary_item_map
+    calls=[]
+    sentinel=object()
+    def fit(x,**kw):calls.append((x,kw));return sentinel
+    monkeypatch.setattr(mirt,"fit_mirt",fit)
+    x=np.tile([[0,1,0,1],[1,0,1,0]],(5,1))
+    out=fit_binary_item_map(x,model=model,common_discrimination=common)
+    assert len(calls)==1 and out.fit is sentinel and out.estimation=="MAP"
+    kw=calls[0][1]
+    assert set(kw["priors"])=={prior_key}
+    assert kw["priors"][prior_key].mu==0
+    assert kw["priors"][prior_key].sigma==(2 if prior_key=="difficulty"else .5)
+    assert kw["n_quadpts"]==21 and kw["tol"]==1e-4 and kw["max_iter"]==500
+    if common:assert kw["constraints"]==[{"parameter":"discrimination","items":[0,1,2,3]}]
+    else:assert "constraints" not in kw
+
+def test_item_map_rejects_other_models_and_invalid_data(monkeypatch):
+    import mirt
+    from core.irt_binary_item_map import fit_binary_item_map
+    monkeypatch.setattr(mirt,"fit_mirt",lambda *a,**kw:pytest.fail("Must reject before native fit"))
+    for model in ("3PL","4PL","GRM"):
+        with pytest.raises(ValueError):fit_binary_item_map(np.ones((4,4)),model=model)
+    with pytest.raises(ValueError):fit_binary_item_map([[0,1,np.nan]]*4,model="2PL")
