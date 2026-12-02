@@ -1,0 +1,20 @@
+{
+  "status": "PROSPECTIVE CORRECTIVE CHECK / NO NEW R RUN",
+  "reference_run": 46995497793,
+  "cached_comparison_run": 46997057373,
+  "preserve_original_failures": true,
+  "demonstrated_causes": [
+    "PCM public API rejects even unit fixed-discrimination assignment",
+    "R expected.info=TRUE vs native generic ML/WLE curvature uncertainty definitions differ",
+    "GPCM MAP native scalar optimizer leaves maximum score 1.2337384e-5 versus unchanged1e-5 gate"
+  ],
+  "corrections": [
+    "Use public model.information summed only over observed items for the explicitly selected expected-Fisher ML/WLE SE; retain native raw uncertainty separately",
+    "For new unidimensional GPCM MAP path only: when native KKT fails, use at most three bounded analytic Newton steps with objective nonincrease, positive curvature, unchanged N(0,1) and [-6,6] bounds; target1e-8 is existing production refinement target",
+    "Audit exact categorical-posterior gradient and Hessian with independent central differences at h=1e-4 and5e-5; preserve original1e-5 final KKT gate",
+    "No adjustment to certified EAP or any item estimator. No covariance/CI-coverage claim."
+  ],
+  "comparison": "Reuse all original actual R CSVs and all original raw native CSVs; no R repeat or item calibration",
+  "criteria": "All PROTOCOL.json numerical tolerances and refusal rules unchanged",
+  "production_guard": "Baseline main CI green before production edits"
+}
