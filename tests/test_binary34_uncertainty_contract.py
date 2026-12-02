@@ -141,8 +141,10 @@ def test_prior_certification_registry_and_interval_policy_unchanged():
 
 def test_both_production_person_export_calls_use_public_scoring_path():
     source=(ROOT/"ui/irt_python_library_view.py").read_text()
-    assert source.count("binary_person_abilities(saved['outcome'],x.to_numpy(),identifiers=ids)")==2
-    assert "bundle_key=(saved['key'],SCORING_VERSION)" in source
+    # Both person exports route through the session scorer; EAP delegates to the public path.
+    assert source.count("_person_table(saved,x.to_numpy(),model,ids,person_method)")==2
+    assert "people=binary_person_abilities(saved['outcome'],responses,identifiers=identifiers)" in source
+    assert "bundle_key=(saved['key'],SCORING_VERSION,person_method)" in source
 
 
 def test_existing_registry_bytes_are_not_rewritten():

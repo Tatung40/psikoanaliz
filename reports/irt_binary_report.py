@@ -120,7 +120,7 @@ def method_text(report, inference_reason, persons=None, itemfit=None):
            "WLE":"gözlenen maddelerin beklenen Fisher bilgisine koşullu SH; ağırlıklı amaç eğriliği değil",
            "EAPsum":"toplam puana koşullu posterior SS"}
     person_note=(f"Birey yöntemi: {selected}. Belirsizlik: {terms.get(selected,'tablodaki yöntem tanımı')}.\n"
-                 "Madde kalibrasyonu belirsizliği dahil değildir; bu yöntem karşılaştırması GA kapsaması sertifikası değildir.\n")
+                 "Madde kalibrasyonu belirsizliği dahil değildir; kişi GA kapsaması NOT CERTIFIED.\n")
     if (persons is not None and "Posterior %95 alt" in persons.columns and "Bağımsızlık koşulu" in persons.columns
             and persons["Bilimsel durum"].astype(str).str.contains("SCOPED CERTIFIED").all()):
         person_note=("Bağımsız kişi aralıkları: referans N3000/J12 MAP/GH61 N(0,1) tasarımında bağımsız 300 kalibrasyonla SCOPED CERTIFIED.\n"
