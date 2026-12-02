@@ -46,3 +46,15 @@ RSM–PCM LR) and CSV; no respondent identifiers.
   step patterns deviate by ±.6.
 * Browser: real Chromium upload → fit → 4 charts → XLSX/CSV download; reopened δ and τ equal the
   direct fit to 4e-16 (`validation/browser_e2e_polytomous_dif.py`).
+
+## Supplemental independent SE numerical evidence
+See [RSM SE recovery](rsm_se/REPORT.md) and rsm_se/EVIDENCE.json:
+cached irt_027,N300/J8/C4, full joint observed information and delta method,
+R mirt1.48 Richardson versus production analytic-score Hessian.
+Maximum item/step/sigma SE difference2.59758e-8. Explicit expected.info=TRUE
+WLE information SE difference1.34517e-6; default R weighted-objective
+curvature SE is a different definition and remains NOT COMPARABLE.
+The post-Richardson R variance-slot side effect is isolated and recorded;
+covariance center and clean scoring parameters match exactly. No refits,
+new CI coverage claim, changed production gate or hidden failed evidence.
+This is a scoped numerical supplement, not an unconditional model certificate.
