@@ -146,3 +146,7 @@ tests/test_mirt_advanced_scope.py
 tests/test_mirt_core_cfa_campaign.py
 tests/test_mirt_cfa_phase2.py
 tests/test_mirt_phase3_closure.py
+
+tests/test_mirt_logspace_scoring.py
+
+tests/test_mirt_logspace_production.py

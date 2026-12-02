@@ -199,6 +199,10 @@ def report(outcome,person_ids=None):
   AIC=f.aic,BIC=f.bic,Parameters=f.n_parameters,Syntax=outcome['syntax'],Labels=outcome['labels'],
   Orientation=outcome.get('orientation'),Exploratory=outcome.get('exploratory',False),SE='disabled: multidimensional auto complete_data is not observed-information SE',
   Limitations=LIMITATION,**outcome['settings'])
+ from core.irt_mirt_scoring import scoring_fit
+ scoring=scoring_fit(f)
+ metadata['Scoring_likelihood']='Exact log-space PCM/GPCM at fixed estimates; native calibration likelihood unchanged' if scoring is not f else 'Native library likelihood'
+ metadata['Scoring_scope']='Conditional posterior on declared GH grid; no new frequentist uncertainty certificate'
  metadata['Gradient_diagnostics']='Not exposed by public FitResult; no stationarity/global-optimum claim'
  from mirt.estimation.base import _ITEM_PARAMETER_BOUNDS
  boundary=[]
@@ -222,7 +226,7 @@ def report(outcome,person_ids=None):
  if not f.converged:return dict(metadata=metadata,tables=frames)
  ids=list(x.index) if person_ids is None else list(person_ids)
  for method in ('EAP','MAP'):
-  score=mirt.fscores(f,x.to_numpy() if outcome.get('missing') is None else x.where(x>=0).to_numpy(),method=method,n_quadpts=outcome['settings']['n_quadpts'],person_ids=ids)
+  score=mirt.fscores(scoring,x.to_numpy() if outcome.get('missing') is None else x.where(x>=0).to_numpy(),method=method,n_quadpts=outcome['settings']['n_quadpts'],person_ids=ids)
   rows=pd.DataFrame(np.asarray(score.theta),columns=[f'F{j+1}' for j in range(q)]);rows.insert(0,'ID',ids)
   if method=='EAP':
    for j in range(q):rows[f'Posterior_SD_F{j+1}']=np.asarray(score.standard_error)[:,j]

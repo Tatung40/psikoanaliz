@@ -76,6 +76,16 @@
           "Missing-response-only preparation, observed likelihood and explicit prior-only person suppression; complete inputs keep the original estimator route."
         ],
         "evidence_impact": "Complete-data estimator branch, starts, priors, solver settings and numerical values are preserved. New missing-only branch uses native observed-response APIs, excludes only entirely unanswered rows from calibration, preserves partial rows and suppresses prior-only person scores. Archived complete-data records remain historical evidence only; no missing-data or inferential certificate is inherited. Exact-current-source regression and independent missing-data evidence are required before production promotion; historical raw hashes remain unchanged."
+      },
+      {
+        "from_sha256": "87ce16f9f52ae54f764eb47dcd8919bc49be9b4f",
+        "to_sha256": "417343b171b9e90adf61ccfe29ad7fbfc98de69f",
+        "branch": "fix/mirt-numerical-closure",
+        "changes": [
+          "Post-fit numerical correction only: exact cumulative-logit PCM/GPCM scoring uses copied model; native calibration, stored item estimates/logLik/AIC/BIC and other families are unchanged.",
+          "Posterior covariance follows the identical scoring model; report/cache/reproducibility freshness treats scoring as derived postprocessing."
+        ],
+        "evidence_impact": "validation/mirt_numerical_closure/PROTOCOL.md: actual independent R no-fit scoring and no-refit regression evidence required before release. Historical criteria, evidence files and original pins retained. This is a scientific scoring-source amendment, not a presentation-only waiver. No inference/SE/CI/p or broader model promotion."
       }
     ],
     "core/missing_advisor.py": [
@@ -136,6 +146,42 @@
           "retained_evidence": "All ten historical accepted configurations have the original bound semantics; old pins and reports remain unchanged. New widened R solutions were independently checked at cached points (mapping, masses, covariance and common/native likelihood). No original R fit was repeated and no widened4PL certificate is inherited.",
           "guardrail": "No coupling implementation is implied by separate boxes; all widened joint-free4PL paths remain withheld. SOURCE_AMENDMENTS is the existing explicit exact-digest governance mechanism, not a statistical tolerance change. Full source/evidence audit is exercised in the focused regression."
         }
+      }
+    ],
+    "core/irt_mirt_diagnostics.py": [
+      {
+        "from_sha256": "d1df9ceaf4e0adfe021562455a3ade49d90013df",
+        "to_sha256": "328e17794aa5d598eb55bbe0f307d0945f98df18",
+        "branch": "fix/mirt-numerical-closure",
+        "changes": [
+          "Post-fit numerical correction only: exact cumulative-logit PCM/GPCM scoring uses copied model; native calibration, stored item estimates/logLik/AIC/BIC and other families are unchanged.",
+          "Posterior covariance follows the identical scoring model; report/cache/reproducibility freshness treats scoring as derived postprocessing."
+        ],
+        "evidence_impact": "validation/mirt_numerical_closure/PROTOCOL.md: actual independent R no-fit scoring and no-refit regression evidence required before release. Historical criteria, evidence files and original pins retained. This is a scientific scoring-source amendment, not a presentation-only waiver. No inference/SE/CI/p or broader model promotion."
+      }
+    ],
+    "core/irt_mirt_policy.py": [
+      {
+        "from_sha256": "fb120c631a79529f0e3973f6bfebdff006ddda5a",
+        "to_sha256": "4f8c63cdb6ec81c1c15b1845b23b38e5d3fca914",
+        "branch": "fix/mirt-numerical-closure",
+        "changes": [
+          "Post-fit numerical correction only: exact cumulative-logit PCM/GPCM scoring uses copied model; native calibration, stored item estimates/logLik/AIC/BIC and other families are unchanged.",
+          "Posterior covariance follows the identical scoring model; report/cache/reproducibility freshness treats scoring as derived postprocessing."
+        ],
+        "evidence_impact": "validation/mirt_numerical_closure/PROTOCOL.md: actual independent R no-fit scoring and no-refit regression evidence required before release. Historical criteria, evidence files and original pins retained. This is a scientific scoring-source amendment, not a presentation-only waiver. No inference/SE/CI/p or broader model promotion."
+      }
+    ],
+    "core/academic_screen_results.py": [
+      {
+        "from_sha256": "b791f48582a3920680b427df3457f661d9fab829",
+        "to_sha256": "5f744a6ae7ec09ea8977c18487a58176e05d16a3",
+        "branch": "fix/mirt-numerical-closure",
+        "changes": [
+          "Post-fit numerical correction only: exact cumulative-logit PCM/GPCM scoring uses copied model; native calibration, stored item estimates/logLik/AIC/BIC and other families are unchanged.",
+          "Posterior covariance follows the identical scoring model; report/cache/reproducibility freshness treats scoring as derived postprocessing."
+        ],
+        "evidence_impact": "validation/mirt_numerical_closure/PROTOCOL.md: actual independent R no-fit scoring and no-refit regression evidence required before release. Historical criteria, evidence files and original pins retained. This is a scientific scoring-source amendment, not a presentation-only waiver. No inference/SE/CI/p or broader model promotion."
       }
     ]
   }

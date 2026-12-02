@@ -54,7 +54,7 @@ def _package_version():
 def evidence_fingerprint():
     """Changes to evidence, policy source or native package invalidate derived caches."""
     h = hashlib.sha256()
-    for path in [Path(__file__), ROOT/"core/irt_mirt_missing.py", ROOT/"validation/mirt_missing/EVIDENCE.json", *(ROOT / p for p in PINNED)]:
+    for path in [Path(__file__), ROOT/"core/irt_mirt_missing.py", ROOT/"core/irt_mirt_scoring.py", ROOT/"validation/mirt_missing/EVIDENCE.json", *(ROOT / p for p in PINNED)]:
         h.update(str(path.name).encode())
         try:
             raw = path.read_bytes()

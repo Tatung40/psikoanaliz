@@ -184,7 +184,8 @@ def _posterior_covariance(outcome, tables, person_ids):
     ids = eap["ID"].tolist() if person_ids is None else list(person_ids)
     if len(ids) != len(x) or ids != eap["ID"].tolist():
         raise ValueError("Kişi kimlikleri/sırası EAP ile uyuşmuyor")
-    posterior = posterior_api(outcome["fit"], x.to_numpy() if outcome.get("missing") is None else x.where(x>=0).to_numpy(), n_quadpts=n_quadpts,
+    from core.irt_mirt_scoring import scoring_fit
+    posterior = posterior_api(scoring_fit(outcome["fit"]), x.to_numpy() if outcome.get("missing") is None else x.where(x>=0).to_numpy(), n_quadpts=n_quadpts,
                               person_ids=ids, batch_size=128)
     points = np.asarray(posterior.points, float)
     weights = np.asarray(posterior.weights, float)
