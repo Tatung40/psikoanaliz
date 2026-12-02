@@ -1,8 +1,8 @@
 name: MIRT targeted numerical closure
 on:
   push:
-    branches: [fix/mirt-numerical-closure]
-    paths: ['validation/mirt_numerical_closure/TARGET.json']
+    branches: [fix/mirt-numerical-closure, validation/mirt-micro-closure]
+    paths: ['validation/mirt_numerical_closure/TARGET.json', 'validation/mirt_numerical_closure/MICRO_REQUEST.json']
   pull_request:
     branches: [main]
     paths:
@@ -40,3 +40,42 @@ jobs:
           python -m compileall -q core/mirt_advanced.py core/mirt_advanced_report.py ui/irt_multidim_view.py validation/mirt_numerical_closure
           python -m pytest -q tests/test_mirt_logspace_production.py tests/test_mirt_precision_contract.py tests/test_mirt_numerical_closure.py tests/test_mirt_core_integrity.py tests/test_mirt_core_archive.py tests/test_mirt_cfa_phase2.py tests/test_mirt_phase3_closure.py tests/test_universal_academic_capture.py::test_graphic_selection_updates_word_without_refitting
           python -m validation.mirt_numerical_closure.runner --audit validation/mirt_numerical_closure/EVIDENCE.json
+
+  micro-fixed-reference:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/validation/mirt-micro-closure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - uses: r-lib/actions/setup-r@v2
+        with: {r-version: '4.6.1', use-public-rspm: true}
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            any::mirt@1.48
+            any::nloptr
+            any::jsonlite
+          cache-version: 2
+      - run: python -m pip install -r requirements.txt 'mirt==1.2.0'
+      - name: Independent derivative checks (no item fits)
+        run: python -m pytest -q tests/test_mirt_micro_closure.py::test_new_patterns_and_full_joint_derivatives
+      - name: Two frozen parameter sets, new fixed patterns (ZERO calibrations)
+        run: python -m validation.mirt_numerical_closure.micro_fixed --execute validation-output/micro-fixed
+      - name: Compact machine-readable evidence
+        if: always()
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p=Path("validation-output/micro-fixed/MICRO_EVIDENCE.json")
+          if p.exists(): print("MICRO_ARCHIVE="+p.read_text())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mirt-micro-fixed-${{ github.sha }}
+          path: validation-output/micro-fixed/
+          if-no-files-found: error
+          retention-days: 90
