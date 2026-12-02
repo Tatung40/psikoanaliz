@@ -47,6 +47,12 @@ def run(out):
                         pd.testing.assert_frame_equal(sheet,people,check_dtype=False,check_exact=False,rtol=1e-12,atol=1e-12)
                         assert download(page,"Madde parametreleri — CSV",out).read_bytes()==before
                         assert len(calls.read_text().splitlines())==1,"Person switch called item estimation"
+                        with zipfile.ZipFile(download(page,"ZIP — rapor paketi",out))as report_zip:
+                            packed=pd.read_csv(report_zip.open("tablolar/Kisi_Yetenekleri.csv"))
+                        pd.testing.assert_frame_equal(packed[["Birey","Yetenek (θ)","SH (θ)"]],
+                                                      people[["Birey","Yetenek (θ)","SH (θ)"]],
+                                                      check_dtype=False,check_exact=False,rtol=1e-12,atol=1e-12)
+                        assert packed["Yöntem"].str.split().str[0].eq(method).all()
                         doc=Document(download(page,"2PL Akademik Rapor",out))
                         tables=[t for t in doc.tables if "Yöntem"in [c.text for c in t.rows[0].cells]]
                         assert tables,"Selected person table missing from DOCX"

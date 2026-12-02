@@ -98,6 +98,19 @@ def _academic_clean(doc,groups):
                 from docx.table import Table
                 table=Table(element,doc)
                 header=[c.text.strip() for c in table.rows[0].cells] if table.rows else []
+                # Actual person-score methods are results, not generic engine narratives.
+                # Keep concise labels before the existing long-text presentation cleanup.
+                if {'Birey','Yetenek (θ)','Yöntem'}.issubset(header):
+                    method_col=header.index('Yöntem')
+                    uncertainty_col=header.index('Belirsizlik türü') if 'Belirsizlik türü' in header else None
+                    terms={'EAP':'Koşullu posterior SS','MAP':'Posterior eğriliğine dayalı SH',
+                           'MLE':'Koşullu beklenen Fisher SH','WLE':'Koşullu beklenen Fisher SH',
+                           'EAPsum':'Toplam puan posterior SS'}
+                    for row in table.rows[1:]:
+                        match=re.match(r'^(EAPsum|EAP|MAP|MLE|WLE)\b',row.cells[method_col].text.strip())
+                        if match:
+                            method=match.group(1);row.cells[method_col].text=method
+                            if uncertainty_col is not None:row.cells[uncertainty_col].text=terms[method]
                 drop=[i for i,h in enumerate(header) if h in STATUS_COLS or h.casefold() in TECHNICAL_KEYS
                       or re.search(r'(?i)kanıt|doğrulama|sertifika|kapsam durumu',h)]
                 for row in list(table.rows)[1:]:

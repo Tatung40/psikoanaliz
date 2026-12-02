@@ -171,3 +171,32 @@ def test_actual_map_controls_and_person_switch_do_not_refit(model,profile,tmp_pa
     assert not app.exception,app.exception
     assert app.session_state[f"python_mirt_fit_{model}"]["outcome"]is fitted
     assert len(log.read_text().splitlines())==count
+
+def test_shared_word_and_script_follow_person_method_without_refitting(tmp_path,monkeypatch):
+    import mirt
+    from streamlit.testing.v1 import AppTest
+    from tests.binary_methods_frozen import install_cache
+    data,_=archived("1PL")
+    log=tmp_path/"lookups.jsonl"
+    original=install_cache(log);cached=mirt.fit_mirt;mirt.fit_mirt=original
+    monkeypatch.setattr(mirt,"fit_mirt",cached)
+    page="MTK: Python mirt 1PL"
+    app=AppTest.from_file(str(Path(__file__).resolve().parents[1]/"app.py"),default_timeout=120)
+    for k,v in dict(raw_df=data,scored_df=data.copy(),item_cols=list(data),id_col=None,
+                    group_col=None,is_dichotomous=True,nav_page=page).items():app.session_state[k]=v
+    app.run()
+    app.radio(key="python_mirt_estimation_1PL").set_value("MAP").run()
+    app.button(key="python_mirt_start_1PL").click().run()
+    assert not app.exception,app.exception
+    fitted=app.session_state["python_mirt_fit_1PL"]["outcome"]
+    before=app.session_state["_academic_history"][page]["docx"]
+    for method in ("WLE","EAP"):
+        app.selectbox(key="python_mirt_person_method_1PL").set_value(method).run()
+        assert not app.exception,app.exception
+        assert app.session_state["python_mirt_fit_1PL"]["outcome"]is fitted
+        assert app.session_state["_repro_history"].manifest()["status"]=="GENERATED / UNVERIFIED"
+        assert "docx"in app.session_state["_academic_history"][page]
+    assert len(log.read_text().splitlines())==1
+    app.radio(key="python_mirt_estimation_1PL").set_value("ML").run()
+    assert not app.exception,app.exception
+    assert not {d.key for d in app.get("download_button")}&{"academic_word","repro_py","repro_zip"}
