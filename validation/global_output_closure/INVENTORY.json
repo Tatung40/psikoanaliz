@@ -1,0 +1,110 @@
+{
+  "baseline": "45d5ab02e4a3dea9a69bea4ee0bb131fa6327f2e",
+  "policy": "validation/SCIENTIFIC_CERTIFICATION_POLICY.md",
+  "not_a_replacement_registry": true,
+  "existing_evidence_preserved": true,
+  "inventory": [
+    {
+      "family": "Binary Rasch / fixed-common 1PL / 2PL / 3PL / 4PL",
+      "evidence": [
+        "validation/binary_methods/EVIDENCE.json"
+      ],
+      "available": "Existing ML/MAP, five conditional person methods, P1/P2/P3 output-specific scopes unchanged",
+      "restriction": "Curvature SD, frequentist sampling SE, posterior SD and CI coverage are different targets; ordinary 4PL c/d Wald and unsupported MAP ML-inference remain closed"
+    },
+    {
+      "family": "GRM / PCM / GPCM / NRM",
+      "evidence": [
+        "validation/evidence/r_polytomous.json",
+        "core/polytomous_certification.py"
+      ],
+      "available": "Point parameters, EAP and information; seven P4-C1 inference records within recorded N2000/J10/C4 ML/GH21 settings",
+      "restriction": "New conditional MAP/ML/WLE checks prospective; no CI coverage extension. NRM category codes are not ordinal scores; NRM ordinary ordinal S-X2/Wright remain inapplicable"
+    },
+    {
+      "family": "RSM",
+      "evidence": [
+        "validation/rsm_se/REPORT.md"
+      ],
+      "available": "Joint item/shared-step/latent-SD SE and expected-information WLE SE already integrated",
+      "restriction": "Default R weighted-WLE objective curvature is not the same SE; numerical equivalence adds no interval-coverage certificate"
+    },
+    {
+      "family": "MIRT",
+      "evidence": [
+        "validation/mirt_numerical_closure/MICRO_EVIDENCE.json",
+        "validation/mirt_numerical_closure/MAP_KKT_EVIDENCE.json",
+        "validation/mirt_advanced/scope_matrix.json"
+      ],
+      "available": "Existing tested CFA/EFA/bifactor/independent-block numerical outputs; six fixed-coefficient MAP/TIF/full-posterior-covariance records in their exact coefficient/row/grid scopes",
+      "restriction": "Numerical rows do not validate new item calibration or item CI coverage; private M255 calibration remains partial, withheld free-asymptote profiles unchanged"
+    },
+    {
+      "family": "DIF",
+      "evidence": [
+        "validation/DIF_CERTIFICATION_MATRIX.md"
+      ],
+      "available": "Numerical statistics and explicitly limited screening inference",
+      "restriction": "No general DIF FWER certification; contrast/latent-null and score-conditioned nulls differ; Raju p/Z and unsupported covariance paths stay closed"
+    },
+    {
+      "family": "MFRM",
+      "evidence": [
+        "validation/mfrm/evidence.json"
+      ],
+      "available": "5 CERTIFIED and 10 PARTIAL output groups per current production registry",
+      "restriction": "5 NOT CERTIFIED groups: interaction LR, fit ZSTD, interaction estimates, interaction SE, four-facet model. Missing evidence or failed TAM convergence is not proof of mathematical impossibility"
+    },
+    {
+      "family": "G-Theory",
+      "evidence": [
+        "validation/gtheory_advanced/REPORT.md"
+      ],
+      "available": "Four REML designs on balanced/missing-cell fixtures, matrix MoM and D-study identities, scoped profile variance intervals",
+      "restriction": "Singular p×(i:r) fixture refuses; no profile-CI coverage claim; unexecuted PRMSE/VAR and general multivariate REML remain unvalidated"
+    },
+    {
+      "family": "Equating",
+      "evidence": [
+        "core/equating_scope.py"
+      ],
+      "available": "Existing CTT/IRT/kernel/multiple-link numerical records",
+      "restriction": "SEE/bootstrap covariance and coverage not independently established; likelihood linking requires actual item covariance. Free A for Rasch/PCM changes the model"
+    },
+    {
+      "family": "Rater reliability",
+      "evidence": [
+        "validation/rater_reliability/evidence.json"
+      ],
+      "available": "30 scoped certified methods; output-specific numerical masks preserved",
+      "restriction": "Historical failed ICC/kendall evidence preserved; no extension beyond registered assumptions"
+    },
+    {
+      "family": "Missing data",
+      "evidence": [
+        "validation/missing_data_completion/REPORT.md"
+      ],
+      "available": "16 deterministic R cases; regression, normal EM and Little diagnostic",
+      "restriction": "Single imputation has no pooling/inferential uncertainty; asymptotic Little p is not proof of MCAR. No numerical or inferential expansion"
+    },
+    {
+      "family": "CTT",
+      "evidence": [
+        "validation/evidence/ctt_reference/COMPARISON.json"
+      ],
+      "available": "Existing psych/lavaan coefficient comparisons",
+      "restriction": "Numerical coefficient agreement alone does not certify all interval scopes"
+    },
+    {
+      "family": "Dimensionality / local independence / remaining analysis routes",
+      "evidence": [
+        "validation/REPRODUCIBLE_ANALYSIS_INVENTORY.json"
+      ],
+      "available": "Existing methods and gates preserved",
+      "restriction": "Not exhaustively recertified in this initial cheap batch; no invented global equivalence count"
+    }
+  ],
+  "new_item_calibrations": 0,
+  "Monte_Carlo": 0,
+  "global_avoidable_withheld_count": "NOT ESTABLISHED: registry output groups and applicability domains are not interchangeable units; never report zero from partial inventory"
+}
