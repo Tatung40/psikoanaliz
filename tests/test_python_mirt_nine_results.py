@@ -158,7 +158,10 @@ def test_actual_streamlit_tables_plots_downloads_and_invalidation(calibrated,mon
         assert cached['key']==(at.session_state[f'python_mirt_fit_{model}']['key'],SCORING_VERSION)
 
     assert {'repro_py','repro_zip'} <= {d.key for d in at.get('download_button')}
-    assert sum('Kestirim yakınsadı' in e.value for e in notes(at))==int(bool(outcome.fit.converged))
+    # Clean UI: no success banner; convergence is verified from the fresh result's own summary/parameter records.
+    assert not any('Kestirim yakınsadı' in e.value for e in notes(at))
+    conv=[d.value for d in at.dataframe if 'Yakınsama' in getattr(d.value,'columns',[])]
+    assert conv and all(bool(c['Yakınsama'].all())==bool(outcome.fit.converged) for c in conv)
     parameter_index=1 if model=='NRM' else 2
     pd.testing.assert_frame_equal(at.dataframe[parameter_index].value,clean_frame(report.parameters))
     if model in ('1PL','2PL'):

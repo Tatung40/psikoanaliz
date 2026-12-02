@@ -294,7 +294,7 @@ def clean_frame(data):
         return data
     from reports.itemfit_presentation import itemfit_frame
     data = itemfit_frame(data)
-    df = data.drop(columns=[c for c in data.columns if str(c) in STATUS_COLS])
+    df = data.drop(columns=[c for c in data.columns if str(c) in STATUS_COLS or str(c).split(" (")[0] in STATUS_COLS])
     if df.shape[1] == 2 and df.iloc[:, 0].astype(str).isin(STATUS_COLS).any():
         df = df.loc[~df.iloc[:, 0].astype(str).isin(STATUS_COLS)]
     for c in df.columns:
