@@ -34,9 +34,12 @@ def run(out):
                     before=download(page,"Madde parametreleri — CSV",out).read_bytes()
                     assert len(calls.read_text().splitlines())==1
                     for method in ("EAP","MAP","MLE","WLE","EAPsum","WLE"):
+                        wait_idle(page)
                         widget=page.get_by_role("combobox",name="Birey Yetenek Kestirimi",exact=True)
                         if method!="EAP":
-                            widget.click();page.get_by_role("option",name=method,exact=True).click()
+                            widget.click()
+                            menu=page.get_by_test_id("stSelectboxVirtualDropdown")
+                            menu.get_by_text(method,exact=True).click()
                             page.get_by_role("heading",name="Birey Yetenek Kestirimleri (θ) — "+method,exact=True).wait_for(timeout=180000);wait_idle(page)
                         people=pd.read_csv(download(page,"Birey yetenekleri — CSV",out))
                         expected=person_scores(frozen,data.to_numpy(),method=method)
@@ -95,6 +98,7 @@ def run(out):
                                   word_selected_methods=True,script_replay=True,MAP_unvalidated_inference_withheld=True)
                 except Exception:
                     result["alerts"]=page.locator("[data-testid=stAlert]").all_inner_texts()[-8:]
+                    result["dropdown"]=page.locator('[data-testid="stSelectboxVirtualDropdown"],[data-baseweb="popover"]').evaluate_all("(els)=>els.map(e=>e.outerHTML)")
                     page.screenshot(path=str(out/"failure.png"),full_page=True);raise
                 finally:browser.close()
         except Exception:result["error"]=traceback.format_exc()
