@@ -203,6 +203,7 @@ def report(outcome,person_ids=None):
  scoring=scoring_fit(f)
  metadata['Scoring_likelihood']='Exact log-space PCM/GPCM at fixed estimates; native calibration likelihood unchanged' if scoring is not f else 'Native library likelihood'
  metadata['Scoring_scope']='Conditional posterior on declared GH grid; no new frequentist uncertainty certificate'
+ if scoring is not f:metadata['Calibration_scoring_distinction']='Native calibration and its probability floor are retained; exact post-fit scoring does not validate that calibration objective or replace native logLik/AIC/BIC.'
  metadata['Gradient_diagnostics']='Not exposed by public FitResult; no stationarity/global-optimum claim'
  from mirt.estimation.base import _ITEM_PARAMETER_BOUNDS
  boundary=[]

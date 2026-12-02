@@ -11,6 +11,8 @@ from validation.mirt_cfa_phase2 import runner as H
 from validation.mirt_stage1 import compare as S
 from core.irt_mirt_scoring import scoring_fit
 ROOT=Path(__file__).resolve().parents[2];HERE=Path(__file__).resolve().parent
+# Fixed in pre-execution code: float/CSV log-likelihood identity, not an IIF or inferential gate.
+LOG_LIKELIHOOD_IDENTITY_ATOL=1e-8
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def put(path,v):
  Path(path).parent.mkdir(parents=True,exist_ok=True)
@@ -65,7 +67,7 @@ def gpcm(out,a):
  rlog=pd.read_csv(folder/"evaluate_saved/log_likelihood_batch.csv").to_numpy()
  logdelta=np.max(np.abs(sf.model.log_likelihood_batch(x,scores)-rlog))
  # Reuse existing mapping numerical gate; this is conditional arithmetic only.
- checks["log_likelihood_batch"]=H.discrepancy(sf.model.log_likelihood_batch(x,scores),rlog,crit["mapping_information"])
+ checks["log_likelihood_batch"]=H.discrepancy(sf.model.log_likelihood_batch(x,scores),rlog,LOG_LIKELIHOOD_IDENTITY_ATOL)
  checks["probability_identity"]=H.discrepancy(sf.model.probability(scores),reference.model.probability(scores),crit["mapping_probability"])
  assert all(v["status"]=="PASS" for v in checks.values()),checks
  assert ids==re.ID.tolist()
@@ -122,12 +124,50 @@ def execute(out,run_nrm):
  put(out/"EVIDENCE.json",archive);print(json.dumps(report,default=str))
  return 0 if report["MGPCM"]["status"].startswith("PASS") else 1
 def audit(path):
- a=json.loads(Path(path).read_text())
- for p,t in a["files"].items():assert hashlib.sha256(t.encode()).hexdigest()==a["sha256"][p],p
- assert a["report"]["protocol_sha256"]==sha(HERE/"PROTOCOL.md")
- assert a["report"]["criteria_sha256"]==sha(ROOT/"validation/mirt_stage1/criteria.json")
- assert a["report"]["MGPCM"]["status"].startswith("PASS")
- return {"integrity":"PASS","new_calibrations":0,"scientific_status":a["report"]["status"]}
+    document=json.loads(Path(path).read_text())
+    a=document.get("primary",document)
+    def verified(block):
+        for name,value in block["files"].items():
+            assert hashlib.sha256(value.encode()).hexdigest()==block["sha256"][name],name
+    verified(a)
+    assert a["report"]["protocol_sha256"]==sha(HERE/"PROTOCOL.md")
+    criteria=json.loads((ROOT/"validation/mirt_stage1/criteria.json").read_text())
+    assert a["report"]["criteria_sha256"]==sha(ROOT/"validation/mirt_stage1/criteria.json")
+    assert a["report"]["source_sha256"]["core/irt_mirt_scoring.py"]==sha(ROOT/"core/irt_mirt_scoring.py")
+    g=a["report"]["MGPCM"];assert g["status"]=="PASS / FIXED-PARAMETER SCORING ONLY"
+    for name,key in (("fixed_parameter_EAP","calibration_EAP"),("fixed_parameter_SD","calibration_posterior_SD"),("probability_identity","mapping_probability")):
+        c=g["checks"][name];assert c["status"]=="PASS" and c["tolerance"]==criteria[key] and 0<=c["max_absolute"]<=criteria[key]
+    # Engineering log-likelihood identity1e-8 was fixed in pre-execution code;
+    # it is NOT an information-function or inferential certification threshold.
+    ll=g["checks"]["log_likelihood_batch"]
+    assert ll["tolerance"]==1e-8 and 0<=ll["max_absolute"]<=1e-8
+    if "efa" in document:
+        verified(document["efa"])
+        old=document["efa"]["report"];assert old["status"]=="FAIL"
+        c=old["checks"]["probability"];assert c["status"]=="FAIL" and c["tolerance"]==criteria["calibration_probability"] and c["max_absolute"]>c["tolerance"]
+    if "efa_precision" in document:
+        block=document["efa_precision"];verified(block);r=block["report"]
+        assert block["execution"]["protocol_sha256"]==sha(HERE/"EFA_PRECISION_AMENDMENT.md")
+        assert r["status"]=="PASS / SCOPED NUMERICAL ONLY" and r["Python"]["converged"] is True and r["R"]["converged"] is True
+        assert r["R"]["version"]=="1.48" and r["constraints"]=={"Python":True,"R":True}
+        assert r["parameter_count"]=={"Python":89,"R":89,"expected":89,"valid":True}
+        mapping={"probability":"calibration_probability","IIF":"calibration_information","EAP":"calibration_EAP","SD":"calibration_posterior_SD","covariance":"calibration_covariance","common_logLik":"common_logLik","Python_native_LL":"native_common_logLik","R_native_LL":"native_common_logLik","prior_mass":"mapping_prior_mass","slopes":"calibration_parameters","adjacent_intercepts":"calibration_parameters","centered_steps":"calibration_parameters","same_parameter_EAP":"calibration_EAP","same_parameter_SD":"calibration_posterior_SD"}
+        for name,key in mapping.items():
+            c=r["checks"][name];assert c["status"]=="PASS" and c["tolerance"]==criteria[key] and 0<=c["max_absolute"]<=criteria[key],name
+        for name in ("MAP","TIF","posterior_covariance"):
+            assert r["checks"][name]["status"]=="MEASURED / NOT CERTIFIED" and r["checks"][name]["tolerance"] is None
+    if "nrm_ramsay" in document:
+        verified(document["nrm_ramsay"])
+        nr=document["nrm_ramsay"]["report"]
+        assert nr["protocol_sha256"]==sha(HERE/"NRM_ACCELERATION_AMENDMENT.md")
+        assert nr["Python_calibrations"]==0 and nr["R_calibration_attempts"]<=1
+        if nr["status"].startswith("PASS"):
+            cr=nr["comparison"]
+            assert cr["Python"]["converged"] is True and cr["R"]["converged"] is True and cr["R"]["constraints_valid"] is True
+            assert all(v["status"] in ("PASS","MEASURED / NOT CERTIFIED") for v in cr["checks"].values())
+    return {"integrity":"PASS","new_calibrations":0,"scoring":g["status"],
+       "EFA_default":"FAIL / PRESERVED","EFA_precision":document.get("efa_precision",{}).get("report",{}).get("status","NOT EXECUTED"),
+       "MNRM":document.get("nrm_ramsay",{}).get("report",{}).get("status",a["report"]["MNRM"]["status"])}
 if __name__=="__main__":
  p=argparse.ArgumentParser();p.add_argument("--execute",type=Path);p.add_argument("--nrm",action="store_true");p.add_argument("--audit",type=Path);a=p.parse_args()
  if a.execute:sys.exit(execute(a.execute,a.nrm))

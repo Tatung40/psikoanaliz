@@ -113,7 +113,8 @@ def fit_grm_high_precision(data, pattern, *, exploratory=False, correlated=False
     t1 = time.perf_counter()
     if correlated:
         raise ValueError("High-precision profile validated only for orthogonal GRM fits")
-    x = pd.DataFrame(data).to_numpy()
+    coded = base["coded"]  # same coding and informative calibration rows as the default fit
+    x = np.asarray(coded if base.get("missing") is None else coded.loc[base["missing"]["informative"]])
     f0 = base["fit"]
     k, q = np.asarray(f0.model.parameters["discrimination"]).shape
     mask = np.asarray(f0.model.parameters["discrimination"]) != 0
@@ -140,3 +141,40 @@ def fit_grm_high_precision(data, pattern, *, exploratory=False, correlated=False
                        note="Descriptive internal diagnostics only; NOT validated as an automatic trigger or as equivalent to R agreement")
     outcome = dict(base, fit=f1, raw_fit=f1, orientation=[1] * q, status=STATUS)
     return dict(outcome, default=base, profile=dict(HIGH_PRECISION), diagnostics=diagnostics)
+
+def fit_gpcm_high_precision(data, pattern, *, n_quadpts=15, max_iter=1000, tol=1e-7):
+    """Explicit complete-data positive-triangular EFA2D own-start continuation.
+
+    Native estimation only. Numerical R evidence is restricted to the recorded
+    N350/J15/C5/GH15 fixture and default first-stage settings; no automatic
+    trigger, rotation, missing-data or inference certificate is introduced.
+    """
+    import mirt
+    from core.irt_multidim import fit
+    from mirt.models.polytomous import GeneralizedPartialCredit
+    frame=pd.DataFrame(data);pattern=np.asarray(pattern,bool)
+    if frame.isna().any().any() or pattern.ndim!=2 or pattern.shape[1]!=2:
+        raise ValueError("MGPCM yüksek hassasiyet: eksiksiz, ortogonal 2D keşfedici yapı gerekli")
+    t0=time.perf_counter()
+    base=fit(frame,"GPCM",pattern,exploratory=True,correlated=False,
+             n_quadpts=n_quadpts,max_iter=max_iter,tol=tol)
+    f0=base["fit"]
+    if not f0.converged:
+        raise ValueError("Varsayılan MGPCM çözümü yakınsamadı; yüksek hassasiyet devamı uygulanmadı")
+    t1=time.perf_counter();x=base["coded"].to_numpy();p=f0.model.parameters
+    engine=GeneralizedPartialCredit(len(frame.columns),len(base["labels"]),n_factors=2,item_names=list(frame.columns))
+    engine.set_free_parameter_masks(f0.model.free_parameter_masks)
+    est=mirt.EMEstimator(n_quadpts=n_quadpts,**HIGH_PRECISION,
+                         compute_standard_errors=False,accelerate="none")
+    f1=est.fit(engine,x,start=dict(p));t2=time.perf_counter()
+    a=f1.model.parameters["discrimination"];b=f1.model.parameters["steps"]
+    if not np.isfinite(a).all() or not np.isfinite(b).all() or not np.isfinite(f1.log_likelihood) or np.any(a[~pattern]!=0) or np.any(a[pattern]<.1) or np.any(a[pattern]>5) or np.any(np.abs(b)>6):
+        raise ValueError("Yüksek hassasiyet MGPCM kısıtları bozuldu")
+    diagnostic=dict(default_seconds=t1-t0,continuation_seconds=t2-t1,
+        default_logLik=float(f0.log_likelihood),high_precision_logLik=float(f1.log_likelihood),
+        logLik_improvement=float(f1.log_likelihood-f0.log_likelihood),
+        default_iterations=int(f0.n_iterations),continuation_iterations=int(f1.n_iterations),
+        converged=bool(f1.converged),note="Explicit own-start continuation; no stationarity/global-optimum or inference claim")
+    settings=dict(base["settings"],**HIGH_PRECISION)
+    return dict(base,fit=f1,raw_fit=f1,default=base,settings=settings,
+                profile=dict(HIGH_PRECISION),diagnostics=diagnostic,status=STATUS)

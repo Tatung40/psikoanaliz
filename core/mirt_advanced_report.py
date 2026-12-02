@@ -113,3 +113,18 @@ def native_r_report(data, model, pattern, *, c=.2, u=1., n_quadpts=15, max_iter=
         tables["EAP"] = scores
         tables.update(surface_tables(general.Curves(spec, values), items, meta["Labels"], spec.q))
     return _scope(meta, tables, R_LIMITATION, "EXPERIMENTAL (adapter fidelity + SciPy agreement on 6 recorded fixtures)")
+
+GPCM_HP_LIMITATION = (
+    "EXPERIMENTAL / NOT CERTIFIED. Açık seçim: MGPCM, ortogonal pozitif üçgensel 2D keşfedici yapı; "
+    "yalnız eksiksiz yanıtlar. Kayıtlı N350/J15/C5/GH15 verisinde varsayılan1000/tol1e-7 fit + kendi "
+    "çözümünden tol1e-11/ftol1e-14 devam profili R ile sayısal uyumludur. Yeni veri/ayarlar ve genel "
+    "rotasyon sertifikalanmaz. MAP/TIF/tam posterior kovaryans ve SH/GA/p çıkarımı sertifikalı değildir.")
+def gpcm_high_precision_report(data, pattern, *, n_quadpts=15, max_iter=1000, tol=1e-7, person_ids=None):
+    outcome=adv.fit_gpcm_high_precision(data,np.asarray(pattern,int),n_quadpts=n_quadpts,max_iter=max_iter,tol=tol)
+    result=report(outcome,person_ids)
+    meta,tables=dict(result["metadata"]),dict(result["tables"])
+    meta.update(Model="GPCM (2D keşfedici yüksek hassasiyet)",Precision_profile=outcome["profile"],
+                Evidence="validation/mirt_numerical_closure/EVIDENCE.json — efa_precision",
+                **{f"HP_{k}":v for k,v in outcome["diagnostics"].items()})
+    tables["Precision_diagnostics"]=pd.DataFrame([outcome["diagnostics"]])
+    return _scope(meta,tables,GPCM_HP_LIMITATION,"EXPERIMENTAL (scoped numerical R agreement; no inference certificate)")

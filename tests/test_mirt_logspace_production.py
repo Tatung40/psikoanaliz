@@ -69,3 +69,15 @@ def test_scoring_is_postprocess_and_part_of_report_cache_fingerprint(monkeypatch
   return value+b"\n# changed scoring source" if path==target else value
  monkeypatch.setattr(Path,"read_bytes",altered)
  assert P.evidence_fingerprint()!=before
+
+def test_calibration_source_and_reproducibility_are_preserved():
+ from pathlib import Path
+ import hashlib
+ from core import reproducible as R
+ root=Path(__file__).resolve().parents[1]
+ baseline=(root/"validation/mirt_numerical_closure/BASELINE_IRT_MULTIDIM.py.txt").read_bytes()
+ assert hashlib.sha1(b"blob "+str(len(baseline)).encode()+b"\0"+baseline).hexdigest()=="87ce16f9f52ae54f764eb47dcd8919bc49be9b4f"
+ current=(root/"core/irt_multidim.py").read_bytes()
+ assert current.split(b"\ndef report(")[0]==baseline.split(b"\ndef report(")[0]
+ hashes=R.runtime_hashes([dict(module="core.irt_multidim",function="fit")])
+ assert "core/irt_mirt_scoring.py" in hashes

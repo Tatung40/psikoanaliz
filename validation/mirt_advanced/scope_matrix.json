@@ -1,6 +1,6 @@
 {
   "policy": "Policy D (validation/SCIENTIFIC_CERTIFICATION_POLICY.md)",
-  "owner": "Claude (advanced MIRT); shared production code is Codex-owned and unchanged",
+  "owner": "Shared MIRT maintained by Codex; historical advanced evidence by Claude; current closure in validation/mirt_numerical_closure",
   "production_status_label": "EXPERIMENTAL / NOT CERTIFIED (core/irt_multidim.STATUS, unchanged)",
   "scopes": {
     "exploratory_M2PL": {
@@ -16,10 +16,10 @@
       "limits": "2D recorded fixture only; explicit profile, no validated automatic trigger; numerical only"
     },
     "exploratory_MGPCM": {
-      "decision": "NO",
+      "decision": "PARTIAL",
       "level": "EXPERIMENTAL",
-      "evidence": "no R comparison exists",
-      "limits": "production permits the fit but has no reference evidence; integration item for Codex-owned UI/status"
+      "evidence": "Default positive-triangular EFA2D both converged but Pgap1.06637e-4 fails1e-4. Explicit own-start HIGH_PRECISION passes all unchanged gates: P5.89271e-7, EAP1.22971e-6, SD2.00047e-7, commonLL8.64020e-11; actual run46811673559, mirt_numerical_closure/EVIDENCE.json efa_precision.",
+      "limits": "N350/J15/C5/GH15², fixedN(0,I),89parameters, positive triangular2D, complete responses. Default remains not certified; no general rotation, missing-data, itemSE/CI/p or frequentist coverage certification. New-user outcomes stay experimental."
     },
     "binary_bifactor": {
       "decision": "PARTIAL",
@@ -125,6 +125,19 @@
       "production_enabled": false,
       "evidence": "R NCYCLES3000 not converged; exact last-pair change4.859268e-7>1e-8; parameter and probability gates fail. Original completed result retained.",
       "limits": "Widened coupled-domain optimizer unsupported; no promotion, SE/CI/p or MAP."
+    },
+    "MGPCM_exact_postfit_scoring": {
+      "decision": "YES (scoped conditional numerical only)",
+      "level": "SCOPED NUMERICAL",
+      "evidence": "Actual independent R no-M-step evaluation at cached M255 coefficients:375 public diagnostic patterns, EAP1.02141e-14/SD1.21299e-13. Cached Python vs R EAP.000182075/SD.0000938768. Exact native log-space scoring model; no calibration rerun.",
+      "limits": "Not the original private1365-person cohort; native floored calibration objective/logLik/AIC/BIC preserved and remains PARTIAL there. No inference or universal model certificate."
+    },
+    "MNRM_3D_between": {
+      "decision": "NO (end-to-end calibration)",
+      "level": "EXPERIMENTAL",
+      "fixed_parameter_reference": "PASS: native nominal vs actual matrix-score R outputs identical;144 native derivative checks max2.84732e-10.",
+      "calibration_reference": "NOT COMPLETED: unaccelerated analytic SLSQP and prospectively registered native Ramsay each exceed600s before terminal parameters. No BOBYQA repeat.",
+      "limits": "Between-item only, a fixed1/structural0 and free nonreferenceak,d;75free including3correlations. No within-item transfer, inference or production promotion. Existing Python experimental path retained."
     }
   },
   "iteration_1_run": 45938013141,
@@ -141,5 +154,15 @@
     "inferential_certificates_added": 0,
     "TIF_and_full_posterior_covariance": "MEASURED / NOT CERTIFIED",
     "merge_gate": "AFTER PHASE2 INTEGRATION + COMPATIBILITY + EXACT-HEAD CI"
+  },
+  "targeted_numerical_closure": {
+    "evidence": "validation/mirt_numerical_closure/EVIDENCE.json",
+    "report": "validation/mirt_numerical_closure/REPORT.md",
+    "inferential_certificates_added": 0,
+    "default_EFA_failure_preserved": true,
+    "NRM_incomplete_attempts_preserved": 2,
+    "historical_first16_scores": "Historical EFA/bifactor R-derived common-grid EAP/SD concern first16 persons, not native Rfscores or person-inference coverage.",
+    "MAP_TIF_full_posterior_covariance": "MEASURED / NOT CERTIFIED; no new thresholds",
+    "four_Phase3_withheld_profiles": "UNCHANGED / NOT REOPENED"
   }
 }

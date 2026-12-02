@@ -86,6 +86,17 @@
           "Posterior covariance follows the identical scoring model; report/cache/reproducibility freshness treats scoring as derived postprocessing."
         ],
         "evidence_impact": "validation/mirt_numerical_closure/PROTOCOL.md: actual independent R no-fit scoring and no-refit regression evidence required before release. Historical criteria, evidence files and original pins retained. This is a scientific scoring-source amendment, not a presentation-only waiver. No inference/SE/CI/p or broader model promotion."
+      },
+      {
+        "from_sha256": "417343b171b9e90adf61ccfe29ad7fbfc98de69f",
+        "to_sha256": "e0527b28e2785e1d6534ac967adb57645402ad5b",
+        "branch": "fix/mirt-numerical-closure",
+        "changes": [
+          "Explicit validated own-start GPCM EFA2D precision profile; ordinary/default model routes and all old scientific criteria unchanged.",
+          "GRM continuation reuses the default fit's prepared category codes and informative rows, not raw1–5 labels.",
+          "Shared report/UI carries explicit experimental scope and native-calibration vs exact-scoring distinction; unsupported inference stays withheld."
+        ],
+        "evidence_impact": "validation/mirt_numerical_closure/EVIDENCE.json records unchanged R criteria and actual independent fits. API-contract/cached-report tests verify the production continuation's identical engine/settings/start/masks/data without repeating successful calibrations. Existing bifactor and ordinary calibration bodies unchanged, except the isolated GRM prepared-data correction. No historical source digest or negative result is replaced."
       }
     ],
     "core/missing_advisor.py": [
@@ -193,6 +204,45 @@
           "Prevent derived TIF/directional-information identities from inheriting a model's independent numerical certificate. Values and inferential withholding unchanged."
         ],
         "evidence_impact": "Existing criteria.json has no TIF acceptance gate. Scope presentation correction preserves certified item information and all scientific evidence; regression verifies exports retain explicit NOT INDEPENDENTLY CERTIFIED status."
+      }
+    ],
+    "core/mirt_advanced.py": [
+      {
+        "from_sha256": "42b38f6206bca2e66918b4d8134b2c62b92bc8d6",
+        "to_sha256": "25e2d4805057e825a2e63decb0c5215013ebb245",
+        "branch": "fix/mirt-numerical-closure",
+        "changes": [
+          "Explicit validated own-start GPCM EFA2D precision profile; ordinary/default model routes and all old scientific criteria unchanged.",
+          "GRM continuation reuses the default fit's prepared category codes and informative rows, not raw1–5 labels.",
+          "Shared report/UI carries explicit experimental scope and native-calibration vs exact-scoring distinction; unsupported inference stays withheld."
+        ],
+        "evidence_impact": "validation/mirt_numerical_closure/EVIDENCE.json records unchanged R criteria and actual independent fits. API-contract/cached-report tests verify the production continuation's identical engine/settings/start/masks/data without repeating successful calibrations. Existing bifactor and ordinary calibration bodies unchanged, except the isolated GRM prepared-data correction. No historical source digest or negative result is replaced."
+      }
+    ],
+    "core/mirt_advanced_report.py": [
+      {
+        "from_sha256": "07fe1e47f2dd3e7dd959a9085153129c02a86d32",
+        "to_sha256": "b47bacc7a364a09c408d0a422e799e2ebea6f1a1",
+        "branch": "fix/mirt-numerical-closure",
+        "changes": [
+          "Explicit validated own-start GPCM EFA2D precision profile; ordinary/default model routes and all old scientific criteria unchanged.",
+          "GRM continuation reuses the default fit's prepared category codes and informative rows, not raw1–5 labels.",
+          "Shared report/UI carries explicit experimental scope and native-calibration vs exact-scoring distinction; unsupported inference stays withheld."
+        ],
+        "evidence_impact": "validation/mirt_numerical_closure/EVIDENCE.json records unchanged R criteria and actual independent fits. API-contract/cached-report tests verify the production continuation's identical engine/settings/start/masks/data without repeating successful calibrations. Existing bifactor and ordinary calibration bodies unchanged, except the isolated GRM prepared-data correction. No historical source digest or negative result is replaced."
+      }
+    ],
+    "ui/irt_multidim_view.py": [
+      {
+        "from_sha256": "051f0edebd93cc5af70bbf2be7cad1441b7b45c5",
+        "to_sha256": "b562679e63b57bc6a649564f4fd469a3ac80a2d7",
+        "branch": "fix/mirt-numerical-closure",
+        "changes": [
+          "Explicit validated own-start GPCM EFA2D precision profile; ordinary/default model routes and all old scientific criteria unchanged.",
+          "GRM continuation reuses the default fit's prepared category codes and informative rows, not raw1–5 labels.",
+          "Shared report/UI carries explicit experimental scope and native-calibration vs exact-scoring distinction; unsupported inference stays withheld."
+        ],
+        "evidence_impact": "validation/mirt_numerical_closure/EVIDENCE.json records unchanged R criteria and actual independent fits. API-contract/cached-report tests verify the production continuation's identical engine/settings/start/masks/data without repeating successful calibrations. Existing bifactor and ordinary calibration bodies unchanged, except the isolated GRM prepared-data correction. No historical source digest or negative result is replaced."
       }
     ]
   }
