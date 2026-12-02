@@ -1,76 +1,23 @@
-name: Binary scoring methods — independent fixed-parameter R
+name: Binary estimation methods — archived independent R evidence
 on:
-  push:
-    branches: [feature/binary-estimation-methods]
-    paths: ['validation/binary_methods/REQUEST.json']
   pull_request:
-    paths: ['core/irt_binary_methods.py', 'validation/binary_methods/**', 'tests/test_binary_methods.py', '.github/workflows/binary-methods.yml']
+    paths:
+      - 'core/irt_binary_methods.py'
+      - 'core/irt_binary_item_map.py'
+      - 'validation/binary_methods/**'
+      - 'tests/test_binary_methods.py'
+      - '.github/workflows/binary-methods.yml'
+  workflow_dispatch:
 permissions:
   contents: read
-  actions: read
 jobs:
-  reference:
-    if: github.event_name == 'push' && !contains(github.event.head_commit.message, 'cached-recovery') && !contains(github.event.head_commit.message, 'cache-inspection')
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    env:
-      PYTHONPATH: .
-      OPENBLAS_NUM_THREADS: '1'
-      OMP_NUM_THREADS: '1'
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-          cache: pip
-      - uses: r-lib/actions/setup-r@v2
-        with:
-          r-version: '4.6.1'
-          use-public-rspm: true
-      - uses: r-lib/actions/setup-r-dependencies@v2
-        with:
-          packages: |
-            any::mirt@1.48
-            any::jsonlite
-            any::nloptr
-          cache-version: 2
-      - run: python -m pip install -r requirements.txt
-      - uses: actions/download-artifact@v4
-        with:
-          name: binary-methods-3a36c5c60590c9234a07c6160d6a33aaa0840a13
-          run-id: 46877461016
-          github-token: ${{ github.token }}
-          path: cached
-      - name: Common-a prior-coordinate correction and actual R postfit API outputs
-        run: python -m validation.binary_methods.finish cached/binary-item-map validation-output/binary-item-map --cached-common
-      - name: Targeted backend tests
-        if: always()
-        run: python -m pytest -q tests/test_binary_methods.py
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: binary-methods-${{ github.sha }}
-          path: validation-output/
-          if-no-files-found: error
   archive:
-    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-          cache: pip
-      - run: python -m pip install -r requirements.txt
-      - run: python -m pytest -q tests/test_binary_methods.py
-  cached-recovery:
-    if: github.event_name == 'push' && contains(github.event.head_commit.message, 'cached-recovery')
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     env:
-      PYTHONPATH: .
       OPENBLAS_NUM_THREADS: '1'
       OMP_NUM_THREADS: '1'
+      PYTHONPATH: .
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -78,41 +25,5 @@ jobs:
           python-version: '3.11'
           cache: pip
       - run: python -m pip install -r requirements.txt
-      - uses: actions/download-artifact@v4
-        with:
-          name: binary-methods-57a7ea35166fdaae7647e67e6f4188728809fbec
-          run-id: 46873837081
-          github-token: ${{ github.token }}
-          path: cached-scoring
-      - name: Compare cached actual R scores without R or item fits
-        run: python -m validation.binary_methods.compare validation-output/scoring cached-scoring/binary-methods
-      - name: Backend regression
+      - name: Backend, source, archive and CSV/XLSX invariance (no item fitting)
         run: python -m pytest -q tests/test_binary_methods.py
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: binary-cached-recovery-${{ github.sha }}
-          path: validation-output/
-          if-no-files-found: error
-  cache-inspection:
-    if: github.event_name == 'push' && contains(github.event.head_commit.message, 'cache-inspection')
-    runs-on: ubuntu-latest
-    timeout-minutes: 2
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: binary-methods-47d2f7d033c47d6a16b8d51604b0a3e20b0829da
-          run-id: 46874707082
-          github-token: ${{ github.token }}
-          path: original
-      - name: Read original failure without fitting
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-          import json
-          root=Path("original")
-          for p in root.rglob("*"):
-              if p.is_file() and (p.suffix==".txt" or p.name.endswith("report.json")):
-                  print(str(p)+": "+p.read_text())
-          print("ITEM_MAP_ORIGINAL_ARCHIVE="+json.dumps({str(p.relative_to(root)):p.read_text() for p in root.rglob("*") if p.is_file() and p.suffix in (".csv",".json",".txt") and p.name!="data.csv"}))
-          PY

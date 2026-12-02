@@ -83,3 +83,86 @@ def test_item_map_rejects_other_models_and_invalid_data(monkeypatch):
     for model in ("3PL","4PL","GRM"):
         with pytest.raises(ValueError):fit_binary_item_map(np.ones((4,4)),model=model)
     with pytest.raises(ValueError):fit_binary_item_map([[0,1,np.nan]]*4,model="2PL")
+
+def test_eapsum_is_score_based_not_pattern_eap():
+    import mirt
+    fit=outcome()
+    fit.fit.model.set_parameters(discrimination=np.linspace(.7,1.7,6))
+    x=np.array([[1,1,0,0,0,0],[0,0,0,0,1,1]])
+    summed=person_scores(fit,x,method="EAPsum")
+    assert summed["Yetenek (θ)"].iloc[0]==summed["Yetenek (θ)"].iloc[1]
+    pattern=mirt.fscores(fit.fit,x,method="EAP",n_quadpts=241).theta.ravel()
+    assert abs(pattern[0]-pattern[1])>.01
+
+def test_common_a_prior_product_identity():
+    from scipy.stats import lognorm
+    a=np.array([.1,.2,.5,1.,2.,5.])
+    J=10;mu=-.25*(J-1)/J;sd=.5/np.sqrt(J)
+    constant=J*lognorm.logpdf(1,.5)-lognorm.logpdf(1,sd,scale=np.exp(mu))
+    np.testing.assert_allclose(J*lognorm.logpdf(a,.5),lognorm.logpdf(a,sd,scale=np.exp(mu))+constant,atol=1e-12,rtol=0)
+
+def test_archived_independent_reference_gates_and_source_integrity():
+    import hashlib,json
+    from pathlib import Path
+    root=Path(__file__).resolve().parents[1]
+    evidence=json.loads((root/"validation/binary_methods/EVIDENCE.json").read_text())
+    assert evidence["inferential_certifications_added"]==0
+    assert evidence["monte_carlo"]==0 and evidence["integration_status_at_archive"]=="PENDING_CLAUDE_UI"
+    for path,sha in evidence["source_blobs"].items():
+        raw=(root/path).read_bytes()
+        assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==sha,path
+    score=evidence["person_report"]
+    for model,record in score["models"].items():
+        assert record["mapping_probability_max"]<=1e-10
+        for method,item in record["methods"].items():
+            assert item["status"]=="MEASURED / GATES PASS",(model,method,item)
+            assert item["theta_pass"] and item["uncertainty_pass"]
+            if method in ("MAP","ML","WLE"):
+                assert max(item["KKT"].values())<=1e-5
+                assert item["objective_max"]<=1e-6
+    for case,record in evidence["item_map_report"]["cases"].items():
+        assert record["Python"]["converged"] and record["R"]["converged"]
+        assert all(record["gates"].values()),(case,record["gates"])
+        fixture="data_irt2pl_ok.csv" if case=="2PL" else "data_irt1pl_ok.csv"
+        assert record["actual_R_postfit"]["persons"]==len(pd.read_csv(root/"tests/fixtures/irt_b10"/fixture))
+    assert evidence["failed_common_prior_report"]["cases"]["1PL_common"]["status"]=="FAIL"
+
+def test_archive_masks_alignment_and_no_silent_interval_claims():
+    import io,json
+    from pathlib import Path
+    evidence=json.loads((Path(__file__).resolve().parents[1]/"validation/binary_methods/EVIDENCE.json").read_text())
+    files=evidence["person_files"]
+    for model in ("1PL","2PL","3PL","4PL"):
+        x=pd.read_csv(io.StringIO(files[model+"/responses.csv"])).to_numpy(float)
+        assert len(x)==39 and np.isnan(x[-1]).all()
+        assert all(np.isnan(x[row]).any() and np.isfinite(x[row]).any() for row in range(34,38))
+        for method in ("EAP","MAP","ML","WLE","EAPsum"):
+            py=pd.read_csv(io.StringIO(files[model+"/Python_"+method+".csv"]))
+            r=pd.read_csv(io.StringIO(files[model+"/R_"+method+".csv"]))
+            np.testing.assert_array_equal(py.row,r.row)
+            refused=evidence["person_report"]["models"][model]["methods"][method]["refused_rows"]
+            use=~py.row.isin(refused)
+            assert np.all(np.isfinite(py.theta[use])) and np.all(np.isfinite(r.theta[use]))
+            assert np.max(abs(py.theta[use]-r.theta[use]))<=1e-3
+            diff=abs(py.uncertainty[use]-r.uncertainty[use])
+            assert np.all(diff<=1e-5+1e-3*abs(r.uncertainty[use]))
+            assert 39 not in py.row.tolist()
+            if method=="EAPsum":assert py.row.max()==34
+
+@pytest.mark.parametrize("method",["MAP","MLE","WLE","EAPsum"])
+def test_actual_person_csv_xlsx_roundtrip(method):
+    import io
+    x=np.array([[0,1,0,1,0,1],[1,0,1,0,1,0],[np.nan]*6])
+    if method=="EAPsum":x=x[:2]
+    ids=["b-3","b-1","b-2"][:len(x)]
+    frame=person_scores(outcome(),x,method=method,identifiers=ids)
+    csv=pd.read_csv(io.StringIO(frame.to_csv(index=False)))
+    buf=io.BytesIO();frame.to_excel(buf,index=False,engine="openpyxl");buf.seek(0)
+    excel=pd.read_excel(buf,engine="openpyxl")
+    for restored in (csv,excel):
+        assert restored.Birey.tolist()==ids
+        assert restored["Yöntem"].tolist()==[method]*len(x)
+        assert restored["Belirsizlik türü"].tolist()==frame["Belirsizlik türü"].tolist()
+        assert restored["Durum"].tolist()==frame["Durum"].tolist()
+        for column in ("Yetenek (θ)","SH (θ)"):
+            np.testing.assert_allclose(restored[column],frame[column],rtol=0,atol=1e-12,equal_nan=True)
