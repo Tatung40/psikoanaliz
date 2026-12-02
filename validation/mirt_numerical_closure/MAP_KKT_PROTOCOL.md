@@ -62,3 +62,8 @@ new theta-refinement adapter. Infinity remains invalid. No observed response,
 likelihood, prior, optimization gate, seed, row or parameter was changed.
 Original precheck failure remains in run46852733456. This correction is
 committed before the first actual R/Python comparison, not a scientific retry.
+
+A second precheck (run46853388509) found only a test fixture mutating a pandas3
+read-only to_numpy view. Request an explicit copy in that fixture; production
+code is unchanged. Four focused tests passed, reference batch was skipped.
+This fixture correction also precedes all independent comparison results.

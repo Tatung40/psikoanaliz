@@ -1,7 +1,10 @@
 {
   "baseline": "275dc3bdd168eb9cc6738283deba05c4ab8b3502",
-  "purpose": "Single MAP reference batch after no-fit NaN precheck correction",
+  "purpose": "Single MAP batch after no-fit NaN/runtime and pandas fixture corrections",
   "attempt": 1,
-  "precheck_revision": 2,
-  "failed_precheck_run": 46852733456
+  "precheck_revision": 3,
+  "failed_prechecks": [
+    46852733456,
+    46853388509
+  ]
 }

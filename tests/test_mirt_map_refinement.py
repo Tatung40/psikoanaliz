@@ -85,7 +85,7 @@ def test_active_theta_bound_and_prior_only_preserve_kkt_meaning():
     assert diag[["Raw_F1","Raw_F2","Refined_F1","Refined_F2"]].isna().all().all()
 
 def test_nan_and_negative_missing_are_equivalent_and_infinity_rejected():
-    o=example();f=scoring_fit(o["fit"]);x=o["coded"].to_numpy(float)
+    o=example();f=scoring_fit(o["fit"]);x=o["coded"].to_numpy(dtype=float,copy=True)
     x[0,0]=np.nan;x[1,:]=np.nan
     raw=mirt.fscores(f,x,method="MAP",person_ids=list(o["coded"].index))
     nan_result,nd=M.refine_map_scores(f,x,raw)
