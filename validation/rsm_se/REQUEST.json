@@ -2,5 +2,7 @@
   "baseline": "497ae85c7dba8dcccde8a484d1c5fac51a09773b",
   "item_SE_comparisons": 1,
   "fixture": "irt_027",
-  "calibrations": 0
+  "calibrations": 0,
+  "request_revision": 2,
+  "preexecution_workflow_parse_failure": 46865701190
 }
