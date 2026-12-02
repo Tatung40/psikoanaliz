@@ -2,7 +2,7 @@
 return -> run -> Excel export carries missing-data provenance.
 python validation/browser_e2e_missing_roundtrip.py --output /tmp/missing-roundtrip   -> result.json
 """
-import argparse, io, json, sys, traceback
+import argparse, io, json, re, sys, traceback
 from pathlib import Path
 
 import numpy as np
@@ -30,14 +30,24 @@ def run(out):
             nav(page, "İki Kategorili Modeller › 2PL"); wait_idle(page)
             page.get_by_text("Kayıp veri danışmanı").first.wait_for(timeout=60_000); step("advice shown on 2PL")
             page.get_by_role("button", name="Kayıp Veri İşlemleri'ne git").first.click()
-            page.get_by_text("analizinden yönlendirildiniz").wait_for(timeout=60_000); wait_idle(page); step("missing page reached")
+            page.get_by_role("heading", name="🧩 Kayıp Veri Analizi ve Atama", exact=True).wait_for(timeout=60_000)
+            page.get_by_role("radio", name=re.compile("^Tam kayıt")).check()
+            wait_idle(page); step("missing page reached with listwise selected")
             page.get_by_role("button", name="Seçili yöntemi uygula").click(); wait_idle(page)
-            page.get_by_text("İşlem tamamlandı").wait_for(timeout=60_000); step("listwise applied")
+            page.get_by_role("button", name="Sonucu analizde kullan ve analiz ekranına dön").wait_for(timeout=60_000)
+            processed = pd.read_csv(download(page, "İşlenmiş CSV indir", out))
+            pd.testing.assert_frame_equal(processed, data().dropna().reset_index(drop=True), check_dtype=False)
+            assert len(processed) == 398 and not processed.isna().any().any()
+            step("listwise output verified")
             page.get_by_role("button", name="Sonucu analizde kullan ve analiz ekranına dön").click()
-            page.get_by_text("Kayıp veri işlemi uygulandı").wait_for(timeout=60_000)
-            page.get_by_role("button", name="Python mirt ile hesapla").wait_for(timeout=60_000); wait_idle(page); step("returned to 2PL with banner")
+            page.get_by_role("button", name="Orijinal veriye dön").wait_for(timeout=60_000)
+            provenance = download(page, "Kayıp veri işlem kaydı", out).read_text(encoding="utf-8-sig")
+            assert "satır 400 -> 398" in provenance and "Tam kayıt" in provenance
+            page.get_by_role("button", name="Python mirt ile hesapla").wait_for(timeout=60_000); wait_idle(page); step("returned to 2PL with applied-data provenance")
             page.get_by_role("button", name="Python mirt ile hesapla").click(); wait_idle(page)
-            page.get_by_text("Kestirim yakınsadı").wait_for(timeout=180_000); step("2PL ran")
+            page.get_by_role("button", name="Birey yetenekleri — Excel", exact=True).wait_for(timeout=180_000)
+            assert not page.locator('[data-testid="stException"]').count()
+            step("2PL result export available")
             xlsx = download(page, "Birey yetenekleri — Excel", out); sheets = pd.read_excel(xlsx, sheet_name=None)
             persons = [v for k, v in sheets.items() if k != "Kayıp veri işlemi"][0]
             assert len(persons) == 398, len(persons)                                  # analysed N after listwise

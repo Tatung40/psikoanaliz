@@ -12,6 +12,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import streamlit as st
+from core.reproducible import recorded
 
 from core import equating_ctt as C
 from core import equating_irt as I
@@ -59,14 +60,28 @@ def _cached(page, key, compute):
     if store.get(page, {}).get("key") != key:
         store.pop(page, None)
         recorder = _ACTIVE.get();start = len(recorder.keep) if recorder is not None else 0
+        error_start = len(recorder.errors) if recorder is not None else 0
         result = compute()  # raises on refusal: nothing is stored
         produced = list(recorder.keep[start:]) if recorder is not None else []
         store = st.session_state.setdefault(KEY, {})
-        store[page] = dict(key=key, result=result, bundle=None, producers=produced)
+        store[page] = dict(key=key, result=result, bundle=None, producers=produced, producer_recorder=recorder,
+                           recording_errors=list(recorder.errors[error_start:]) if recorder is not None else [])
     else:
         # Cached result shown on a rerun/navigation: link the recorded producer outputs again (no recomputation), so
         # the Akademik Word and script lifecycle survive exactly as for other cached pages.
-        displayed(*store[page].get("producers", ()))
+        current = _ACTIVE.get(); source = store[page].get("producer_recorder")
+        previous_others = current.others if current is not None else ()
+        try:
+            if current is not None and source is not None and source is not current:
+                current.others = current.others + (source,)
+            displayed(*store[page].get("producers", ()))
+            if current is not None and source is None:
+                current.errors.append("Cached calculation has no original producer recording; faithful replay is unavailable.")
+            if current is not None:
+                current.errors.extend(e for e in store[page].get("recording_errors", ()) if e not in current.errors)
+        finally:
+            if current is not None:
+                current.others = previous_others
     return store[page]
 
 
@@ -457,6 +472,7 @@ def render_irt(equate):
     _show(entry["result"]); _exports(page, "MTK Eşitleme/Bağlantılama Raporu", entry, "equating" if equate else "tcc")
 
 
+@recorded
 def network_compute(df, family, method, start, end, via):
     model = FAMILIES[family][1]; rasch = model == "1PL"
     names, forms = _multi_forms(df, model)
@@ -487,6 +503,7 @@ def _multi_forms(df, model):
                        for _, r in df[df.form.astype(str) == f].iterrows()] for f in names}
 
 
+@recorded
 def simultaneous_compute(df, family, method, base):
     model = FAMILIES[family][1]
     if not {"form", "item", "b"} <= set(df.columns):

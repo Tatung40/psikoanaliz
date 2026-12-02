@@ -17,6 +17,7 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 
 - Tüm analizlere uygun örnekler ve CSV/XLSX/TSV indirmeleri sayfanın üstündeki ortak Örnek Veri Setleri bölümündedir.
 - <div class="success-card"> <b>🧪 Matematiksel Doğrulama ve Eşdeğerlik Kanıtı:</b><br> İkili veri setinde örneklem varyansı (ddof=1) tutarlılığı sağlandığından: <br><b>Cronbach Alfa (α)</b> = {…} | <b>KR-20</b> = {…} <br>Mutlak Fark: <b>{…}</b> (Virgülden sonra 12+ basamak birebir özdeşlik sağlanmıştır). </div>
+- Rasch analizi tamamlandı ({…} sn).
 - RaschPy) daha farklı değer verebilir.
 - Genel uyum B8 kestirimleri (b, σ, WLE θ) üzerinden yeniden kestirim yapmadan hesaplanır. Her istatistiğin sınıfı (çıkarımsal/betimsel) tabloda belirtilir.
 - Bu bootstrap referansı B9'da yalnızca sınırlı bir simülasyonla incelenmiştir (deneysel).
@@ -31,6 +32,7 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 - Kütüphane varsayılanıdır;
 - Bu kutucuklar yalnızca sağdaki rapor görünümünü değiştirir;
 - İkili MTK kestirimi Python mirt 1.2.0 ile yapılır; çıkarımsal raporlama bilimsel kullanım sınırlarıyla birlikte sunulur.
+- Python mirt analizi tamamlandı. Çıktılar ayrı kaydedildi.
 - Aşağıdaki özet, Python mirt kütüphanesinin doğrudan ürettiği çıktıdır.
 - ICC/IIF/TIF: Python mirt katsayılarından bağımsız analitik eğriler. Parametre kurtarma ve R mirt eşdeğerliği henüz sertifikalı değildir.
 - Python mirt — kütüphane kestirim özeti
@@ -64,6 +66,7 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 
 ## ui/equating_view.py
 
+- NRM: yalnız Haebara bağlantılama (EXPERIMENTAL);
 - **WITHHELD / KAPSAM DIŞI**
 
 ## ui/generalizability_advanced_view.py
@@ -131,7 +134,7 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 - MAP ve doğrulanmamış 4PL ML analizi klasik ML AIC/BIC karşılaştırmasına dahil edilmez.
 - Karşılaştırma için aynı veriyle en az iki ML modeli çalıştırın.
 - MAP veya c=0/d=1 sınırlarında Wilks p kapalıdır.
-- bilimsel sertifika anlamına gelmez.
+- Kestirim yakınsadı; bilimsel sertifika anlamına gelmez.
 - 3PL MAP/N3000/J12 için ayrı etiketli kısıtlı Gauss referansı yalnız doğrulanmış çözücü kapsamında sunulur;
 - 3PL/4PL ve ortak-serbest-a 1PL için klasik χ² p/karar kapalı.
 - 4PL için ayrı standartlaştırılmış artık Q ve kısıtlı referans p yalnız N3000/J12, max_iter=500, tol=1e-4, GH61 profilinde doğrulandı.
@@ -140,6 +143,9 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 - kullanıcı DGP’si sertifikalanmaz.
 - Çok kategorili S-X² kapalıdır.
 - SH/GA bu ortak tabloda üretilmez.
+- a: ayırt edicilik;
+- b: güçlük/eşik/adım. c/d: alt/üst asimptot.
+- N(0,1) EAP; SH(θ) posterior SS’dir, bilgi SEM’i değildir.
 - Wright Map: bu model için bağımsız bilimsel doğrulama kapısı henüz açılmadı.
 - Diğer tüm durumlar NOT CERTIFIED;
 - NRM yalnız Oakes SH.
@@ -188,6 +194,7 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 ## ui/raschpy_mfrm_view.py
 
 - Motor: RaschPy {…} (Apache-2.0), düzenlileştirilmiş ikili bileşik olabilirlik (RCL). R/TAM sayfasından bağımsızdır; TAM (MML) ile eşdeğer kestirim varsayılmaz. Durumlar modele ve çıktıya göre kanıta dayanır; kapsama kanıtı olmayan standart hatalar gösterilmez.
+- Kestirim tamamlandı ({…} sn).
 - Bu modelin ({…}) parametreleri NOT CERTIFIED: önceden kaydedilmiş geri kazanım ölçütü örnek veri setlerinde karşılanmadı. Sonuçları doğrulanmış bulgu olarak yorumlamayın.
 - Standart hatalar: kapsama kanıtı olmayan madde, eşik ve puanlayıcı SE'leri gösterilmez.
 - Bu tablo için bağımsız doğrulama yoktur (NOT CERTIFIED); RaschPy çıktısı olarak betimsel yorumlayın.
