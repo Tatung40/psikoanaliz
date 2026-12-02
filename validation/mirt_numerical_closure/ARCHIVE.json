@@ -1,7 +1,5 @@
 {
-  "revision": 2,
-  "mode": "own-start precision continuation only",
-  "source_run": 46810495426,
-  "protocol_commit": "aab72b284ef6f9b04955d6aca6d2f089f3b8d988",
-  "never_repeat_primary_or_cold_fits": true
+  "revision": 3,
+  "mode": "one registered native Ramsay attempt; no Python or other refits",
+  "protocol_commit": "d86caf70e4f249a77eea9f3ce3144644939cf661"
 }
