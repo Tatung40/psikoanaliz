@@ -154,3 +154,4 @@ tests/test_mirt_logspace_production.py
 tests/test_mirt_numerical_closure.py
 
 tests/test_mirt_precision_contract.py
+tests/test_mirt_micro_closure.py

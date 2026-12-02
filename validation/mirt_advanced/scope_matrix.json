@@ -163,6 +163,21 @@
     "NRM_incomplete_attempts_preserved": 2,
     "historical_first16_scores": "Historical EFA/bifactor R-derived common-grid EAP/SD concern first16 persons, not native Rfscores or person-inference coverage.",
     "MAP_TIF_full_posterior_covariance": "MEASURED / NOT CERTIFIED; no new thresholds",
-    "four_Phase3_withheld_profiles": "UNCHANGED / NOT REOPENED"
+    "four_Phase3_withheld_profiles": "UNCHANGED / NOT REOPENED",
+    "micro_fixed_outputs": {
+      "evidence": "validation/mirt_numerical_closure/MICRO_EVIDENCE.json",
+      "report": "validation/mirt_numerical_closure/MICRO_REPORT.md",
+      "protocol_commit": "1e9543bfae53428179456b104ad49c2f4260438a",
+      "actual_R_run": 46833633195,
+      "scope": "Two frozen R MGPCM coefficient sets;32 new complete diagnostic rows each(25 unique),49 trace nodes,GH15^2,N(0,S). Numerical kernels only, no user-data/calibration/inference promotion.",
+      "new_scoped_numerical_records": 5,
+      "TIF": "PASS both fixed sets; independent native R iteminfo matrices",
+      "full_posterior_covariance": "PASS both fixed sets; native R probabilities and explicit matched-grid moments",
+      "MAP_EFA_fixed": "PASS; both person-mode convergence/stationarity gates",
+      "MAP_M255_fixed": "NOT CERTIFIED; Python projected gradient2.41256e-5>1e-5, R person22 optimizer code52 retained despite coordinate gap2.20920e-6",
+      "historical_end_to_end_MAP_TIF_covariance": "MEASURED / NOT CERTIFIED; no retrospective threshold",
+      "new_calibrations": 0,
+      "inferential_certificates_added": 0
+    }
   }
 }
