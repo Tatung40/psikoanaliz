@@ -83,3 +83,16 @@ def test_active_theta_bound_and_prior_only_preserve_kkt_meaning():
     assert diag.Refinement_success.all()
     np.testing.assert_allclose(refined.theta,[[6,6]],atol=1e-8,rtol=0)
     assert diag[["Raw_F1","Raw_F2","Refined_F1","Refined_F2"]].isna().all().all()
+
+def test_nan_and_negative_missing_are_equivalent_and_infinity_rejected():
+    o=example();f=scoring_fit(o["fit"]);x=o["coded"].to_numpy(float)
+    x[0,0]=np.nan;x[1,:]=np.nan
+    raw=mirt.fscores(f,x,method="MAP",person_ids=list(o["coded"].index))
+    nan_result,nd=M.refine_map_scores(f,x,raw)
+    negative=np.where(np.isnan(x),-1,x)
+    neg_result,dd=M.refine_map_scores(f,negative,raw)
+    np.testing.assert_allclose(nan_result.theta,neg_result.theta,atol=0,rtol=0,equal_nan=True)
+    assert nd.Prior_only.tolist()==dd.Prior_only.tolist()==[False,True,False,False]
+    invalid=x.copy();invalid[0,1]=np.inf
+    with pytest.raises(ValueError):
+        M.refine_map_scores(f,invalid,raw)

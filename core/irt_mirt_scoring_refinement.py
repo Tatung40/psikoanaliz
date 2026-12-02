@@ -52,7 +52,11 @@ def refine_map_scores(fit, responses, raw_score, *, bounds=(-6.,6.)):
     model=fit.model
     if type(model) is not _LogSpacePartialCredit or model.n_factors<2:
         return raw_score,pd.DataFrame()
-    x=model._validate_polytomous_responses(responses)
+    x=np.asarray(model._validate_polytomous_responses(responses),float)
+    if np.isinf(x).any():
+        raise ValueError("Infinite responses are not missing")
+    # Native validation may retain NaN; normalize only the documented missing sentinel.
+    x=np.where(np.isnan(x),-1.,x)
     q=model.n_factors
     mean=np.zeros(q) if fit.latent_mean is None else np.asarray(fit.latent_mean,float)
     covariance=np.eye(q) if fit.latent_covariance is None else np.asarray(fit.latent_covariance,float)

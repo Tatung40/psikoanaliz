@@ -53,3 +53,12 @@ prior, forced-refinement refusal. Never claim a native Python optimizer flag
 the public result does not export; validation-only profile records raw flags.
 If either refined engine fails, retain M255 MAP WITHHELD. Preserve original
 MICRO_EVIDENCE and all historical statuses. One bounded execution only.
+
+## Pre-execution runtime correction
+The first focused production check failed on NaN-to-integer conversion before
+any independent MAP reference batch ran. Native category validation can retain
+NaN; normalize ONLY NaN to the documented negative missing sentinel in the
+new theta-refinement adapter. Infinity remains invalid. No observed response,
+likelihood, prior, optimization gate, seed, row or parameter was changed.
+Original precheck failure remains in run46852733456. This correction is
+committed before the first actual R/Python comparison, not a scientific retry.
