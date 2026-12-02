@@ -156,3 +156,4 @@ tests/test_mirt_numerical_closure.py
 tests/test_mirt_precision_contract.py
 tests/test_mirt_micro_closure.py
 tests/test_mirt_map_refinement.py
+tests/test_rsm_se.py
