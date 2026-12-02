@@ -1,0 +1,41 @@
+{
+  "status": "PROSPECTIVE / NOT EXECUTED",
+  "scope": "Initial cheap global output closure: conditional polytomous person scoring only",
+  "baseline": "45d5ab02e4a3dea9a69bea4ee0bb131fa6327f2e",
+  "reuse": "validation/evidence/r_polytomous.json: frozen R coefficients and response matrices; no item recalibration",
+  "models": [
+    "GRM",
+    "PCM",
+    "GPCM",
+    "NRM"
+  ],
+  "methods": [
+    "MAP",
+    "ML",
+    "WLE"
+  ],
+  "restrictions": [
+    "Keep existing EAP unchanged",
+    "No inference or interval-coverage certification",
+    "No nominal raw-sum interpretation or NRM EAPsum",
+    "Missing rows score only observed responses; fully missing persons withheld",
+    "Match N(0,1), item parameterization and bounds [-6,6]",
+    "Actual R mirt 1.48 fscores; expected.info=TRUE with observed-item subsets for missing cases",
+    "Retain original failures; at most two demonstrated-defect recoveries"
+  ],
+  "criteria": {
+    "theta_max_absolute": 0.001,
+    "uncertainty_absolute_plus_relative": [
+      0.00001,
+      0.001
+    ],
+    "projected_gradient": 0.00001,
+    "derivative_step_difference": 0.000001
+  },
+  "rationale": "Reuse existing binary person-method engineering tolerances; these concern conditional numerical calculations, not frequentist coverage. MAP inverse posterior curvature, ML/WLE expected Fisher SE must remain separately labelled.",
+  "counts": {
+    "item_calibrations": 0,
+    "Monte_Carlo": 0
+  },
+  "production_guard": "No production modification before baseline main CI green; no enabling until actual independent numerical comparison passes"
+}
