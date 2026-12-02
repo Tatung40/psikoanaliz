@@ -49,6 +49,11 @@ def test_report_posterior_and_exports_share_exact_scoring_without_refit(monkeypa
  for exported in (csv,excel):
   assert exported.ID.tolist()==ids
   np.testing.assert_allclose(exported[["F1","F2"]],expected.theta,atol=1e-12,rtol=0)
+ from core.irt_mirt_production import refresh_policy
+ scoped=refresh_policy(outcome,result)
+ row=scoped["tables"]["Output_scope"].set_index("Output").loc["Test/directional information"]
+ assert row.Numerical_status=="DESCRIPTIVE IDENTITY / NOT INDEPENDENTLY CERTIFIED"
+ assert row.Inferential_status=="WITHHELD"
  assert before==json.dumps(fit.to_dict(include_standard_errors=False),sort_keys=True)
 
 def test_scoring_is_postprocess_and_part_of_report_cache_fingerprint(monkeypatch):

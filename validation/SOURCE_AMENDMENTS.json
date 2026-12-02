@@ -183,6 +183,17 @@
         ],
         "evidence_impact": "validation/mirt_numerical_closure/PROTOCOL.md: actual independent R no-fit scoring and no-refit regression evidence required before release. Historical criteria, evidence files and original pins retained. This is a scientific scoring-source amendment, not a presentation-only waiver. No inference/SE/CI/p or broader model promotion."
       }
+    ],
+    "core/irt_mirt_production.py": [
+      {
+        "from_sha256": "e9dd8c88ce622d95c6bfa2e9b6b870eb06da000b",
+        "to_sha256": "4d92e54346ee16a7a31241ea8a037e3a7cdac842",
+        "branch": "fix/mirt-numerical-closure",
+        "changes": [
+          "Prevent derived TIF/directional-information identities from inheriting a model's independent numerical certificate. Values and inferential withholding unchanged."
+        ],
+        "evidence_impact": "Existing criteria.json has no TIF acceptance gate. Scope presentation correction preserves certified item information and all scientific evidence; regression verifies exports retain explicit NOT INDEPENDENTLY CERTIFIED status."
+      }
     ]
   }
 }

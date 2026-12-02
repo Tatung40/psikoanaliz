@@ -2,7 +2,7 @@ name: MIRT targeted numerical closure
 on:
   push:
     branches: [fix/mirt-numerical-closure]
-    paths: ['validation/mirt_numerical_closure/REQUEST.json']
+    paths: ['validation/mirt_numerical_closure/REQUEST.json', 'validation/mirt_numerical_closure/ARCHIVE.json']
   pull_request:
     branches: [main]
     paths:
@@ -15,7 +15,7 @@ permissions:
   contents: read
 jobs:
   numerical-probe:
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' && !contains(github.event.head_commit.message, '[archive-only]')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -65,3 +65,62 @@ jobs:
         run: |
           python -m pytest -q tests/test_mirt_logspace_scoring.py
           python -m validation.mirt_numerical_closure.runner --audit validation/mirt_numerical_closure/EVIDENCE.json
+
+  cached-closure:
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[archive-only]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+    env:
+      PYTHONPATH: .
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46808423800
+          github-token: ${{ github.token }}
+          name: mirt-numerical-closure-f2ab7de484e4f4c06419187d94ee26612cc10f69-46808423800
+          path: primary-cache
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - uses: r-lib/actions/setup-r@v2
+        with: {r-version: '4.6.1', use-public-rspm: true}
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            any::mirt@1.48
+            any::nloptr
+            any::jsonlite
+          cache-version: 2
+      - run: python -m pip install -r requirements.txt 'mirt==1.2.0'
+      - name: Targeted production, provenance and no-refit contracts
+        run: |
+          python -m compileall -q core/irt_mirt_scoring.py validation/mirt_numerical_closure tests/test_mirt_logspace_production.py
+          python -m pytest -q tests/test_mirt_logspace_production.py tests/test_mirt_core_integrity.py tests/test_mirt_cfa_phase2.py tests/test_mirt_phase3_closure.py tests/test_universal_academic_capture.py::test_graphic_selection_updates_word_without_refitting
+      - name: Restore registered public ordinal fixture only (ZERO fits)
+        run: |
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          a=json.loads(Path('validation/mirt_cfa_phase2/EVIDENCE.json').read_text())
+          for name in ('GPCM/data.csv','GPCM/ids.csv'):
+              t=a['files'][name]
+              assert hashlib.sha256(t.encode()).hexdigest()==a['sha256'][name]
+              p=Path('efa-input')/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(t)
+          PY
+      - name: One prospectively registered EFA MGPCM pair
+        run: python -m validation.mirt_numerical_closure.efa_gpcm --execute --cache efa-input --out validation-output/efa-gpcm --expected-data-sha256 a84377db0930a9b2664411fd098efd29e6939bfc78bfe9556f4f573db66e55a1
+      - name: Archive actual results without repeating primary calibrations
+        if: always()
+        run: python validation/mirt_numerical_closure/archive_emit.py --primary primary-cache --efa validation-output/efa-gpcm --out validation-output/EVIDENCE.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mirt-cached-closure-${{ github.sha }}-${{ github.run_id }}
+          path: validation-output/
+          if-no-files-found: error
+          retention-days: 90
