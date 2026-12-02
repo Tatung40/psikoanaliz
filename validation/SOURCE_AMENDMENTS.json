@@ -124,6 +124,26 @@
           "Restrict new exact-scoring metadata to actual PCM/GPCM scoring copies. Preserve the original metadata/Summary contract of all unaffected model families."
         ],
         "evidence_impact": "No numeric calculation, estimator or scientific gate changes. Golden baseline and golden comparison exceptions remain untouched. New regression compares the complete original2PL/GRM report metadata and parameter/Summary tables against the frozen baseline; NRM scoring remains the original object. Both digest families preserve exact source integrity."
+      },
+      {
+        "from_sha256": "33419b6b211ff851c09b1423298cdf64765358ae",
+        "to_sha256": "3500c13599e74c78e460fd9c05a012ccde64d5d0",
+        "branch": "fix/m255-map-kkt",
+        "changes": [
+          "Post-fit GPCM/PCM MAP only: full-joint analytic gradient/Hessian refinement is triggered solely when native theta fails the unchanged1e-5 KKT gate. Same objective, Gaussian prior, bounds and missing masks; raw and refined values retained; failures withheld.",
+          "Cache source fingerprint includes the new postprocess module; native calibration and other scoring/model families are unchanged."
+        ],
+        "evidence_impact": "Prospective validation/mirt_numerical_closure/MAP_KKT_PROTOCOL.md; actual production report + independent R1.48 optim(gr=...) numerical evidence required before promotion. Historical source pins, five successful fixed-output certificates, raw failure records and all scientific thresholds remain intact. No item recalibration or inference/coverage certificate. This is an explicit numerical source amendment, not a presentation waiver."
+      },
+      {
+        "from_sha256": "099b7d8c297234e2496645c32ffae9512bbaafa2b017b4460153c562835381ae",
+        "to_sha256": "77ff8dc7f74738dc8d18e3f7206daf3bc2882794243fff6f40c8e66e4e7d80da",
+        "branch": "fix/m255-map-kkt",
+        "changes": [
+          "Post-fit GPCM/PCM MAP only: full-joint analytic gradient/Hessian refinement is triggered solely when native theta fails the unchanged1e-5 KKT gate. Same objective, Gaussian prior, bounds and missing masks; raw and refined values retained; failures withheld.",
+          "Cache source fingerprint includes the new postprocess module; native calibration and other scoring/model families are unchanged."
+        ],
+        "evidence_impact": "Prospective validation/mirt_numerical_closure/MAP_KKT_PROTOCOL.md; actual production report + independent R1.48 optim(gr=...) numerical evidence required before promotion. Historical source pins, five successful fixed-output certificates, raw failure records and all scientific thresholds remain intact. No item recalibration or inference/coverage certificate. This is an explicit numerical source amendment, not a presentation waiver."
       }
     ],
     "core/missing_advisor.py": [
@@ -208,6 +228,26 @@
           "Posterior covariance follows the identical scoring model; report/cache/reproducibility freshness treats scoring as derived postprocessing."
         ],
         "evidence_impact": "validation/mirt_numerical_closure/PROTOCOL.md: actual independent R no-fit scoring and no-refit regression evidence required before release. Historical criteria, evidence files and original pins retained. This is a scientific scoring-source amendment, not a presentation-only waiver. No inference/SE/CI/p or broader model promotion."
+      },
+      {
+        "from_sha256": "4f8c63cdb6ec81c1c15b1845b23b38e5d3fca914",
+        "to_sha256": "20e2f688d0c3ecf628ce91b97ff705fccb95bc00",
+        "branch": "fix/m255-map-kkt",
+        "changes": [
+          "Post-fit GPCM/PCM MAP only: full-joint analytic gradient/Hessian refinement is triggered solely when native theta fails the unchanged1e-5 KKT gate. Same objective, Gaussian prior, bounds and missing masks; raw and refined values retained; failures withheld.",
+          "Cache source fingerprint includes the new postprocess module; native calibration and other scoring/model families are unchanged."
+        ],
+        "evidence_impact": "Prospective validation/mirt_numerical_closure/MAP_KKT_PROTOCOL.md; actual production report + independent R1.48 optim(gr=...) numerical evidence required before promotion. Historical source pins, five successful fixed-output certificates, raw failure records and all scientific thresholds remain intact. No item recalibration or inference/coverage certificate. This is an explicit numerical source amendment, not a presentation waiver."
+      },
+      {
+        "from_sha256": "1f4d9378762cfa0ca95bdd54ac98380acc23d7319a8c6293e28790ca3628bda9",
+        "to_sha256": "0f318a01b3dc8f73bbad4060303ca4c40338e32e729b2814420a8195cc0f3efe",
+        "branch": "fix/m255-map-kkt",
+        "changes": [
+          "Post-fit GPCM/PCM MAP only: full-joint analytic gradient/Hessian refinement is triggered solely when native theta fails the unchanged1e-5 KKT gate. Same objective, Gaussian prior, bounds and missing masks; raw and refined values retained; failures withheld.",
+          "Cache source fingerprint includes the new postprocess module; native calibration and other scoring/model families are unchanged."
+        ],
+        "evidence_impact": "Prospective validation/mirt_numerical_closure/MAP_KKT_PROTOCOL.md; actual production report + independent R1.48 optim(gr=...) numerical evidence required before promotion. Historical source pins, five successful fixed-output certificates, raw failure records and all scientific thresholds remain intact. No item recalibration or inference/coverage certificate. This is an explicit numerical source amendment, not a presentation waiver."
       }
     ],
     "core/academic_screen_results.py": [
