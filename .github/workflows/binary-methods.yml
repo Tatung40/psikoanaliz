@@ -37,12 +37,12 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - uses: actions/download-artifact@v4
         with:
-          name: binary-methods-351a4ddbc4980346ce3d87f543459da2c7453a30
-          run-id: 46876313044
+          name: binary-methods-3a36c5c60590c9234a07c6160d6a33aaa0840a13
+          run-id: 46877461016
           github-token: ${{ github.token }}
           path: cached
       - name: Common-a prior-coordinate correction and actual R postfit API outputs
-        run: python -m validation.binary_methods.finish cached/binary-item-map validation-output/binary-item-map
+        run: python -m validation.binary_methods.finish cached/binary-item-map validation-output/binary-item-map --cached-common
       - name: Targeted backend tests
         if: always()
         run: python -m pytest -q tests/test_binary_methods.py

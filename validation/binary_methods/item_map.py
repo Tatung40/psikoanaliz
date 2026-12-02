@@ -41,6 +41,7 @@ def run(out,cached_reference=None):
  analyze(out,report)
 
 def analyze(out,report):
+ grid=pd.read_csv(out/"integration.csv");theta=grid.theta.to_numpy();weights=grid.weight.to_numpy()
  for case in report["cases"]:
   folder=out/case;rec=report["cases"][case];rec["R"]=json.loads((folder/"R_report.json").read_text())
   if not rec["Python"]["executed"] or not rec["R"]["executed"]:rec["status"]="BLOCKED";continue

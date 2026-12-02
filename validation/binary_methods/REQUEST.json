@@ -1,1 +1,1 @@
-{"revision":6,"purpose":"one common-a R correction with exact density-product mapping; other fits cached; actual R postfit outputs only"}
+{"revision":7,"purpose":"reuse completed corrected R common-a fit; fix analysis grid scope; actual R postfit outputs, zero new calibrations"}
