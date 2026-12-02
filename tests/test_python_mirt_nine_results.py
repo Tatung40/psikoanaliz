@@ -155,7 +155,8 @@ def test_actual_streamlit_tables_plots_downloads_and_invalidation(calibrated,mon
         assert download_keys == required
         from core.irt_binary_persons import SCORING_VERSION
         cached=at.session_state['python_mirt_bundle'][model]
-        assert cached['key']==(at.session_state[f'python_mirt_fit_{model}']['key'],SCORING_VERSION)
+        # The bundle follows the selected person method (default EAP) without refitting items.
+        assert cached['key']==(at.session_state[f'python_mirt_fit_{model}']['key'],SCORING_VERSION,'EAP')
 
     assert {'repro_py','repro_zip'} <= {d.key for d in at.get('download_button')}
     # Clean UI: no success banner; convergence is verified from the fresh result's own summary/parameter records.

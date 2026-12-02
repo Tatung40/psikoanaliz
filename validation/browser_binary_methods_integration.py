@@ -9,6 +9,20 @@ ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from validation.browser_e2e_polytomous_dif import Server,upload,nav,wait_idle,download
 from tests.binary_methods_frozen import archived,install_cache
 
+def settle(page,quiet=4):
+    """Streamlit shows its running widget after a delay; require several idle polls in a row."""
+    seen=0
+    while seen<quiet:
+        wait_idle(page);page.wait_for_timeout(500)
+        seen=seen+1 if page.locator("[data-testid=stStatusWidget]").count()==0 else 0
+
+def pick(group,name):
+    """Click the visible Streamlit radio label; the hidden input is overlaid by its label."""
+    label=group.locator("label").filter(has=group.page.get_by_text(name,exact=True)).first
+    label.scroll_into_view_if_needed();label.click()
+    from playwright.sync_api import expect
+    expect(group.get_by_role("radio",name=name,exact=True)).to_be_checked()
+
 def run(out):
     from playwright.sync_api import sync_playwright,expect
     from core.irt_binary_methods import person_scores
@@ -37,8 +51,8 @@ def run(out):
                         wait_idle(page)
                         group=page.get_by_role("radiogroup",name="Birey Yetenek Kestirimi",exact=True)
                         if method!="EAP":
-                            group.get_by_role("radio",name=method,exact=True).check()
-                            page.get_by_role("heading",name="Birey Yetenek Kestirimleri (θ) — "+method,exact=True).wait_for(timeout=180000);wait_idle(page)
+                            pick(group,method)
+                            page.get_by_role("heading",name=re.compile(r"^Birey Yetenek Kestirimleri(?: \(θ\))? — "+re.escape(method)+"$")).wait_for(timeout=180000);settle(page)
                         people=pd.read_csv(download(page,"Birey yetenekleri — CSV",out))
                         expected=person_scores(frozen,data.to_numpy(),method=method)
                         assert len(people)==len(data) and people.Birey.tolist()==expected.Birey.tolist()
@@ -75,7 +89,7 @@ def run(out):
                         score_results=[r for r in namespace["results"]if isinstance(r,pd.DataFrame)and"Yetenek (θ)"in r]
                         assert any("Yöntem"in r and r["Yöntem"].eq("WLE").all()for r in score_results)
                     finally:mirt.fit_mirt=original
-                    page.get_by_role("radiogroup",name="Madde Parametresi Kestirimi",exact=True).get_by_role("radio",name="MAP",exact=True).check();wait_idle(page)
+                    pick(page.get_by_role("radiogroup",name="Madde Parametresi Kestirimi",exact=True),"MAP");settle(page)
                     expect(page.get_by_role("button",name="Model özeti — CSV",exact=True)).to_have_count(0)
                     page.get_by_role("button",name="Python mirt ile hesapla",exact=True).click()
                     page.get_by_role("button",name="Birey yetenekleri — CSV",exact=True).wait_for(timeout=180000);wait_idle(page)
@@ -96,6 +110,8 @@ def run(out):
                                   word_selected_methods=True,script_replay=True,MAP_unvalidated_inference_withheld=True)
                 except Exception:
                     result["alerts"]=page.locator("[data-testid=stAlert]").all_inner_texts()[-8:]
+                    result["headings"]=[h for h in page.locator("h1,h2,h3").all_inner_texts() if "Birey" in h or "Yetenek" in h]
+                    result["exceptions"]=page.locator("[data-testid=stException]").all_inner_texts()[:2]
                     result["dropdown"]=page.locator('[data-testid="stSelectboxVirtualDropdown"],[data-baseweb="popover"]').evaluate_all("(els)=>els.map(e=>e.outerHTML)")
                     page.screenshot(path=str(out/"failure.png"),full_page=True);raise
                 finally:browser.close()
