@@ -169,6 +169,7 @@ def clean(text, kind="info"):
             continue
         for pat, rep in SCRUB:
             sent = pat.sub(rep, sent)
+        sent = _inline_status(sent) or ""
         if sent.strip(" .;:—-"):
             kept.append(sent)
     out = re.sub(r";$", ".", " ".join(kept).strip())
@@ -178,6 +179,21 @@ def clean(text, kind="info"):
     if kind in ("caption", "info") and len(out) > 320 and not KEEP.search(out):
         out = ""   # long methodological paragraph -> documentation
     return (out or None), label
+
+
+STATUS_INLINE = re.compile(r"[🟢🟡🔴⚪]?\s*\b(?:NUMERICALLY |SCOPED )?(?:NOT CERTIFIED|CERTIFIED|UNVERIFIED|PARTIAL|APPROVED|"
+                           r"GENERATED / UNVERIFIED|EXPLORATORY)\b(?:\s*/\s*SCOPED\b)?")
+R_PROVENANCE = re.compile(r"\s*;?\s*\bR [A-Za-z][\w.]* \d[\w.]*")
+
+
+def _inline_status(sent):
+    if not STATUS_INLINE.search(sent):
+        return sent
+    out = STATUS_INLINE.sub(lambda m: _short(m.group(0).strip("🟢🟡🔴⚪ ").replace(" / SCOPED", "")), sent)
+    out = R_PROVENANCE.sub("", out)
+    out = re.sub(r"(:)\s*(?:—\s*)?", r"\1 ", out)
+    out = re.sub(r"\s{2,}", " ", out).strip()
+    return None if re.fullmatch(r"[\W\s]*(?:Bilimsel durum|Durum|Kapsam|DIF|DRF)?[\s:;.—-]*", out) else out
 
 
 def heading(text):
@@ -312,7 +328,7 @@ EXPORT_LABEL = re.compile(r"\b(?:NUMERICALLY |SCOPED )?(?:GENERATED / UNVERIFIED
                           r"EXPERIMENTAL|LIMITED EVIDENCE|WITHHELD|NOT EXECUTED)\b")
 
 
-_SHORT = {"EXPLORATORY": "Keşifsel"}
+_SHORT = {"EXPLORATORY": "Keşifsel", "SCOPED": ""}
 
 
 def _short(token):
@@ -328,7 +344,8 @@ def _export_text(v):
     parts = [p for p in re.split(r"\s*/\s*", head) if p]
     if parts and all(EXPORT_LABEL.fullmatch(p) or p in _SHORT or p in ("Doğrulanmamış", "Deneysel", "Sunulmaz", "Sınırlı kanıt") for p in parts):
         status = " / ".join(dict.fromkeys(x for x in (_short(p) for p in parts) if x))
-        if sep and not re.search(r"R mirt|Python mirt|eşlendi|doğrula|referans|fixture|fikstür", note):
+        note = "; ".join(x for x in (seg.strip() for seg in note.split(";")) if x and not R_PROVENANCE.fullmatch(" " + x)) if sep else ""
+        if note and not re.search(r"R mirt|Python mirt|eşlendi|doğrula|referans|fixture|fikstür", note):
             return f"{status} — {note}" if status else note
         return status
     if re.search(r"\(Python mirt [^()0-9]*\)", s):
@@ -347,6 +364,8 @@ def clean_export(data, mime):
             bom = isinstance(data, bytes) and data.startswith(b"\xef\xbb\xbf")
             out = "\n".join(_export_line(line) for line in raw.split("\n"))
             return (("\ufeff" if bom else "") + out).encode("utf-8") if isinstance(data, bytes) else out
+        if mime and "wordprocessingml" in mime and isinstance(data, bytes):
+            return _clean_docx(data)
         if mime and "spreadsheetml" in mime and isinstance(data, bytes):
             import io as _io
             from openpyxl import load_workbook
@@ -367,6 +386,33 @@ def clean_export(data, mime):
     return data
 
 
+def _clean_docx(data):
+    """Page-built Word downloads: internal status tokens in runs -> short Turkish status; a paragraph left with only a
+    status caption is removed. Tables, numbers, figures and all other text are untouched."""
+    import io as _io
+    from docx import Document
+    doc = Document(_io.BytesIO(data));changed = False
+    cells = [c for t in doc.tables for r in t.rows for c in r.cells]
+    for c in cells:   # internal English certification-basis notes (whole cell), never user text or numbers
+        if re.fullmatch(r"(?i)[a-z ,/-]*\bcertified\b[a-z ,/-]*", c.text.strip()) and not STATUS_INLINE.fullmatch(c.text.strip()):
+            for par in c.paragraphs:
+                for run in par.runs:
+                    run.text = ""
+            changed = True
+    for par in list(doc.paragraphs) + [p for c in cells for p in c.paragraphs]:
+        if not STATUS_INLINE.search(par.text):
+            continue
+        for run in par.runs:
+            if STATUS_INLINE.search(run.text):
+                run.text = STATUS_INLINE.sub(lambda m: _short(m.group(0).strip("🟢🟡🔴⚪ ").replace(" / SCOPED", "")), run.text);changed = True
+        if re.fullmatch(r"[\W\s]*(?:Bilimsel durum|Durum|Kapsam)?[\s:;.—-]*", par.text) and par._p.getparent() is not None \
+                and par not in [p for c in cells for p in c.paragraphs]:
+            par._p.getparent().remove(par._p)
+    if not changed:
+        return data
+    buf = _io.BytesIO();doc.save(buf);return buf.getvalue()
+
+
 def _export_line(line):
     if not (EXPORT_LABEL.search(line) or "Python mirt" in line):
         return line
@@ -383,6 +429,8 @@ def _wrap_download(fn):
     def call(self, label, data=None, *args, **kwargs):
         mime = kwargs.get("mime") if "mime" in kwargs else (args[1] if len(args) > 1 else None)
         name = str(kwargs.get("file_name") or (args[0] if args else "")).lower()
+        if not mime and name.endswith(".docx"):
+            mime = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
         if not mime:
             mime = "text/csv" if name.endswith(".csv") else "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" if name.endswith(".xlsx") else None
         return fn(self, label, clean_export(data, mime), *args, **kwargs)

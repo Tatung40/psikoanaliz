@@ -289,6 +289,19 @@ def render_ctt():
 
 
 # ------------------------------------------------------------------ MTK
+def _item(model, p, item_id):
+    """Item parameters enter the analysis through the public constructor, recorded like any producer call so that
+    link/tcc/equate calls on them are faithfully replayable (no reimplementation; values unchanged)."""
+    from core.reproducible import public_call
+    return public_call("core.equating_irt", "Item", model, np.asarray(p, float), item_id)
+
+
+def _to_base(item, A, B):
+    """Recorded public Item.to_base (same computation) so transformed items stay replayable."""
+    from core.reproducible import public_call
+    return public_call("core.equating_irt", "Item.to_base", item, A, B)
+
+
 def _forms(df, family):
     kind, model = FAMILIES[family]
     need = {"form", "item"}
@@ -299,17 +312,17 @@ def _forms(df, family):
         for _, r in z.iterrows():
             if m in ("3PL", "2PL", "1PL"):
                 a = 1. if m == "1PL" else float(r.a); c = float(r.c) if m == "3PL" and "c" in r and pd.notna(r.c) else 0.
-                items.append(I.Item("drm", [a, float(r.b), c], str(r["item"])))
+                items.append(_item("drm", [a, float(r.b), c], str(r["item"])))
             else:
                 k = int(r.ncat); p = [1. if m == "PCM" else float(r.a)] + [float(r[f"b{j+1}"]) for j in range(k - 1)]
-                items.append(I.Item("grm" if m == "GRM" else "gpcm", p, str(r["item"])))
+                items.append(_item("grm" if m == "GRM" else "gpcm", p, str(r["item"])))
         return items
     if kind == "dich":
         return {f: build(df[df.form == f], model) for f in ("X", "Y")}
     if kind == "nrm":
         def nrm(z):
             ac = sorted(c for c in z.columns if c[0] == "a" and c[1:].isdigit()); cc = sorted(c for c in z.columns if c[0] == "c" and c[1:].isdigit())
-            return [I.Item("nrm", [float(r[c]) for c in ac] + [float(r[c]) for c in cc], str(r["item"])) for _, r in z.iterrows()]
+            return [_item("nrm", [float(r[c]) for c in ac] + [float(r[c]) for c in cc], str(r["item"])) for _, r in z.iterrows()]
         return {f: nrm(df[df.form == f]) for f in ("X", "Y")}
     if kind == "poly":
         if "model" in df:
@@ -319,8 +332,8 @@ def _forms(df, family):
 
 
 def _mixed_forms(dich, poly):
-    d = {f: [I.Item(i.model, i.p, "D:" + i.id) for i in _forms(dich, "İki kategorili 3PL")[f]] for f in ("X", "Y")}
-    g = {f: [I.Item(i.model, i.p, "G:" + i.id) for i in _forms(poly, "GPCM")[f]] for f in ("X", "Y")}
+    d = {f: [_item(i.model, i.p, "D:" + i.id) for i in _forms(dich, "İki kategorili 3PL")[f]] for f in ("X", "Y")}
+    g = {f: [_item(i.model, i.p, "G:" + i.id) for i in _forms(poly, "GPCM")[f]] for f in ("X", "Y")}
     return {f: d[f] + g[f] for f in ("X", "Y")}
 
 
@@ -340,7 +353,7 @@ def irt_compute(forms, family, equate, method, w1, symmetric):
         warnings.append("NRM: yalnız Haebara; R eşdeğerliği plink'in belgelenmiş act.nrm örneğindedir. Az çapalı sentetik veride plink negatif/dejenere A üretti; sonuçları dikkatle yorumlayın.")
     chosen = method if method in links else ("mean (A=1)" if rasch else method)
     A, B = links[chosen]["A"], links[chosen]["B"]
-    X = [i.to_base(A, B) for i in forms["X"]]
+    X = [_to_base(i, A, B) for i in forms["X"]]
     tables = {"Bağlantılama sabitleri": ltab, "Çapa maddeleri": anchor,
               "Test karakteristik eğrileri": pd.DataFrame(dict(theta=THETA, **{"X (önce)": I.tcc(forms["X"], THETA), "X (Y ölçeğinde)": I.tcc(X, THETA), "Y": I.tcc(forms["Y"], THETA)}))
               if FAMILIES[family][0] != "nrm" else pd.DataFrame(dict(theta=THETA, **{f"X {i.id} kategori olasılığı (Y ölçeğinde) k={k}": i.probs(THETA)[:, k] for i in X[:1] for k in range(i.ncat)})),
@@ -369,12 +382,12 @@ def poly_chain_compute(df, family):
     if names != ["X", "Y", "Z"]:
         raise ValueError("Zincir puan eşitleme üç form gerektirir: X (temel), Y, Z; zincir X–Y–Z ortak maddelerle bağlanmalı")
     m = model.lower()
-    forms = {f: [I.Item(m, [float(r.a)] + [float(r[f"b{j+1}"]) for j in range(int(r.ncat) - 1)], str(r["item"])) for _, r in df[df.form == f].iterrows()]
+    forms = {f: [_item(m, [float(r.a)] + [float(r[f"b{j+1}"]) for j in range(int(r.ncat) - 1)], str(r["item"])) for _, r in df[df.form == f].iterrows()]
              for f in names}
     yx = I.link(forms["Y"], forms["X"], THETA, WEIGHTS)["stocking-lord"]
     zy = I.link(forms["Z"], forms["Y"], THETA, WEIGHTS)["stocking-lord"]
     zx = I.compose(zy, yx)
-    on_x = dict(X=forms["X"], Y=[i.to_base(yx["A"], yx["B"]) for i in forms["Y"]], Z=[i.to_base(zx["A"], zx["B"]) for i in forms["Z"]])
+    on_x = dict(X=forms["X"], Y=[_to_base(i, yx["A"], yx["B"]) for i in forms["Y"]], Z=[_to_base(i, zx["A"], zx["B"]) for i in forms["Z"]])
     tse = {f: I.true_score(on_x["X"], on_x[f]) for f in "YZ"}
     ose = {f: I.observed_score(on_x["X"], on_x[f], (THETA, WEIGHTS), (THETA, WEIGHTS), w1=.5) for f in "YZ"}
     const = pd.DataFrame([dict(Bağlantı="Y→X (doğrudan)", A=yx["A"], B=yx["B"]), dict(Bağlantı="Z→Y (doğrudan)", A=zy["A"], B=zy["B"]),
@@ -470,7 +483,7 @@ def network_compute(df, family, method, start, end, via):
 def _multi_forms(df, model):
     names = sorted(df.form.astype(str).unique())
     rasch = model == "1PL"
-    return names, {f: [I.Item("drm", [1. if rasch else float(r.a), float(r.b), float(r.c) if model == "3PL" else 0.], str(r["item"]))
+    return names, {f: [_item("drm", [1. if rasch else float(r.a), float(r.b), float(r.c) if model == "3PL" else 0.], str(r["item"]))
                        for _, r in df[df.form.astype(str) == f].iterrows()] for f in names}
 
 

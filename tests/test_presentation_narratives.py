@@ -78,3 +78,15 @@ def test_xlsx_cleaning_preserves_sheets_types_formulas_and_formats():
     a = out["Madde_Uyumu"]
     assert out.sheetnames == ["Madde_Uyumu", "İkinci"] and a["B2"].value == 0.0123 and a["B2"].number_format == "0.000"
     assert a["C2"].value == "=B2*2" and a["D2"].value == "Doğrulanmamış" and out["İkinci"]["A1"].value == 7
+
+
+def test_docx_downloads_replace_internal_status_only():
+    import io
+    from docx import Document
+    from ui.presentation import clean_export
+    d = Document(); d.add_paragraph("Bilimsel durum: NUMERICALLY CERTIFIED / SCOPED"); d.add_paragraph("DIF: 🟡 PARTIAL. Değer 0.123.")
+    t = d.add_table(1, 3); t.cell(0, 0).text = "0.5"; t.cell(0, 1).text = "PARTIAL"; t.cell(0, 2).text = "ranking of certified facet measures"
+    b = io.BytesIO(); d.save(b)
+    o = Document(io.BytesIO(clean_export(b.getvalue(), "application/vnd.openxmlformats-officedocument.wordprocessingml.document")))
+    assert [p.text for p in o.paragraphs] == ["DIF: Doğrulanmamış. Değer 0.123."]
+    assert [c.text for c in o.tables[0].rows[0].cells] == ["0.5", "Doğrulanmamış", ""]
