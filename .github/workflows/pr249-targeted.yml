@@ -7,7 +7,7 @@ permissions:
 jobs:
   targeted:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     env:
       OPENBLAS_NUM_THREADS: '1'
       OMP_NUM_THREADS: '1'
@@ -19,15 +19,34 @@ jobs:
         with:
           python-version: '3.11'
           cache: pip
-      - run: python -m compileall -q ui/irt_python_library_view.py reports/irt_binary_report.py reports/irt_2pl_academic_docx.py
+      - run: python -m compileall -q ui/irt_python_library_view.py reports/irt_binary_report.py reports/irt_2pl_academic_docx.py tests/binary_methods_frozen.py tests/test_binary_methods_ui.py validation/browser_binary_methods_integration.py
       - run: python -m pip install -r requirements.txt
-      - name: Actual frozen-fit public API (zero calibrations)
+      - name: Frozen Phase A source and evidence (no experiments)
         run: |
+          git fetch --no-tags --depth=1 origin 2270043368587a8b5e0259c2f165f634eb7b70ca
+          git diff --exit-code 2270043368587a8b5e0259c2f165f634eb7b70ca HEAD -- core/irt_binary_item_map.py core/irt_binary_methods.py validation/binary_methods/EVIDENCE.json validation/binary_methods/FAILURES.json validation/binary_methods/PROTOCOL.json validation/binary_methods/ITEM_MAP_PROTOCOL.json validation/binary_methods/POSTFIT_PROTOCOL.json validation/binary_methods/COMMON_A_AMENDMENT.json
+      - name: Canonical technical documentation
+        run: |
+          python tools/ui_technical_notes.py
+          python tools/ui_technical_notes.py --check
           python - <<'PY'
-          import inspect
-          from mirt.results.fit_result import FitResult
-          print("FITRESULT_API",inspect.signature(FitResult))
-          for name in ("n_observations","n_parameters","coef"):
-              member=getattr(FitResult,name,None)
-              if isinstance(member,property):print(name,inspect.getsource(member.fget))
+          import json
+          from pathlib import Path
+          print("PR249_NOTES="+json.dumps(Path("docs/UI_TECHNICAL_NOTES.md").read_text()))
           PY
+      - name: Focused production integration and unchanged scientific firewall
+        run: python -m pytest -q tests/test_binary_methods_ui.py tests/test_non_dif_irt_closure.py tests/test_universal_academic_capture.py::test_graphic_selection_updates_word_without_refitting --junitxml=/tmp/pr249-targeted.xml
+      - name: Existing Chromium dependency
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Actual app with archived fit cache (zero optimizations)
+        run: python validation/browser_binary_methods_integration.py --output /tmp/binary-methods-browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pr249-integration-${{ github.sha }}
+          path: |
+            /tmp/pr249-targeted.xml
+            /tmp/binary-methods-browser/
+            docs/UI_TECHNICAL_NOTES.md

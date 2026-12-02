@@ -30,9 +30,23 @@ def _person_table(saved, responses, model, identifiers=None, method='EAP'):
     """Session-local derived scores; person controls never enter the item-fit key."""
     key=(saved['key'],SCORING_VERSION,model,method)
     cache=st.session_state.setdefault('python_mirt_person_scores',{})
+    sources=st.session_state.setdefault('python_mirt_person_score_sources',{})
+    from core.reproducible import _ACTIVE
+    current=_ACTIVE.get()
     if key in cache:
-        record_displayed(cache[key])
+        source,errors=sources.get(key,(None,()))
+        others=current.others if current is not None else ()
+        try:
+            if current is not None and source is not None and source is not current:
+                current.others=(*others,source)
+            record_displayed(cache[key])
+            if current is not None:
+                for error in errors:
+                    if error not in current.errors:current.errors.append(error)
+        finally:
+            if current is not None:current.others=others
         return cache[key]
+    error_start=len(current.errors) if current is not None else 0
     if method=='EAP':
         people=binary_person_abilities(saved['outcome'],responses,identifiers=identifiers)
     else:
@@ -40,6 +54,7 @@ def _person_table(saved, responses, model, identifiers=None, method='EAP'):
         people=public_call('core.irt_binary_methods','person_scores',saved['outcome'],responses,
                           method=method,identifiers=identifiers)
     cache[key]=people
+    sources[key]=(current,tuple(current.errors[error_start:]) if current is not None else ())
     return people
 
 
@@ -59,13 +74,13 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
         output_names={
             'summary':'Model özeti, LogLik, AIC/BIC ve yakınsama',
             'parameters':'Madde parametreleri',
-            'persons':'Birey EAP yetenekleri ve posterior SH',
+            'persons':('Birey EAP yetenekleri ve posterior SH' if st.session_state.get(f'python_mirt_person_method_{model}','EAP')=='EAP' else 'Birey yetenekleri ve belirsizlik'),
             'curves':'Madde/kategori tepki eğrileri',
             'information':'Madde ve test bilgisi, koşullu SEM',
             'comparison':'Aynı veri üzerinde model karşılaştırması (ML AIC/BIC)',
             'itemfit':'Madde uyumu: Infit, Outfit, S-X² (kütüphane API)',
         }
-        outputs={name:st.checkbox(label,value=not (model=='NRM' and name=='itemfit'),disabled=model=='NRM' and name=='itemfit',key=f'python_mirt_output_{model}_{name}')
+        outputs={name:st.checkbox(label,value=st.session_state.get(f'python_mirt_output_{model}_{name}',not (model=='NRM' and name=='itemfit')),disabled=model=='NRM' and name=='itemfit',key=f'python_mirt_output_{model}_{name}')
                  for name,label in output_names.items()}
     solver_options=solver_controls(f"python_mirt_solver_{model}",advanced_key=f"python_mirt_solver_advanced_{model}",
                                    n_quadpts=61 if model in BINARY else 21,  # binary default 61 (amendments A2, C3)
@@ -241,6 +256,7 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
         if model=='1PL':report.metadata['1PL tanımlaması']='Ortak a' if common_discrimination else 'Sabit a = 1'
     if _additional_map(saved['outcome']):
         report.metadata['Klasik ML model seçimi']='KAPALI (MAP)'
+        report.metadata['Madde önseli']='b ~ N(0,2)' if model=='1PL' and not common_discrimination else 'a ~ LogNormal(0,.5); b düz kutu önseli'
         for label in ('AIC','BIC'):
             if label in report.metadata:report.metadata[label+' (MAP noktası; betimsel)']=report.metadata.pop(label)
     if report.metadata['Yakınsama'] is True:pass
@@ -277,8 +293,8 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
         st.markdown('### Madde parametreleri');st.dataframe(safe_frame(report.parameters),hide_index=True)
         st.download_button('Madde parametreleri — CSV',_csv(report.parameters),f'{model}_parameters.csv','text/csv',key=f'python_mirt_parameters_csv_{model}',on_click='ignore')
         st.caption('a: ayırt edicilik; b: güçlük/eşik/adım. c/d: alt/üst asimptot. NRM A/D: kategori eğimi/kesişimi; kategori0 referans. SH/GA bu ortak tabloda üretilmez.')
-    if outputs['persons']:st.markdown('### Birey Yetenek Kestirimleri (θ)')
-    if outputs['persons']:st.caption('N(0,1) EAP; SH(θ) posterior SS’dir, bilgi SEM’i değildir. '+('Rasch: desteklenen mirt.fscores GH61 API.' if model=='Rasch' else 'GH241 koşullu posterior (GH121/GH481 denetimli); kişi kapsaması NOT CERTIFIED.' if model in ('1PL','2PL','3PL','4PL','GRM','PCM','GPCM','NRM') else '161 noktalı [-4,4] ızgara.'))
+    if outputs['persons']:st.markdown('### Birey Yetenek Kestirimleri (θ)'+(' — '+person_method if person_method!='EAP' else ''))
+    if outputs['persons'] and person_method=='EAP':st.caption('N(0,1) EAP; SH(θ) posterior SS’dir, bilgi SEM’i değildir. '+('Rasch: desteklenen mirt.fscores GH61 API.' if model=='Rasch' else 'GH241 koşullu posterior (GH121/GH481 denetimli); kişi kapsaması NOT CERTIFIED.' if model in ('1PL','2PL','3PL','4PL','GRM','PCM','GPCM','NRM') else '161 noktalı [-4,4] ızgara.'))
     if outputs['persons'] and (report.metadata.get('Yakınsama') is not True or report.errors):
         st.warning('Yakınsama veya rapor hatası nedeniyle kişi kestirimleri kesin sonuç olarak sunulmaz.')
     elif outputs['persons'] and not report.curves.empty:
