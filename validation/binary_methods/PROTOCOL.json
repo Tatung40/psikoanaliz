@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "scope": "Fixed archived coefficients; unidimensional 1PL (fixed-a),2PL,3PL,4PL; no item recalibration, population inference or interval coverage claim.",
+  "reference": "Actual R mirt 1.48 fscores; python mirt1.2.0 public fscores",
+  "models": [
+    "1PL",
+    "2PL",
+    "3PL",
+    "4PL"
+  ],
+  "methods": [
+    "EAP",
+    "MAP",
+    "ML",
+    "WLE",
+    "EAPsum"
+  ],
+  "selection": "First 32 archived response rows, two extremes, four predetermined partial-missing rows, one all-missing row. Keep duplicates and stable row IDs. Original row cohort and coefficients hashed.",
+  "latent": {
+    "mean": 0,
+    "variance": 1
+  },
+  "integration": {
+    "python": "GH241; check GH481",
+    "R": "2001 equally-spaced points [-10,10]; check4001 for EAP/EAPsum. Both approximate same normal posterior; no plotting-grid reuse."
+  },
+  "modal": {
+    "bounds": [
+      -6,
+      6
+    ],
+    "stationarity": 0.00001,
+    "uncertainty": "MAP inverse observed posterior curvature; ML/WLE 1/sqrt(observed-item expected Fisher information); R expected.info=TRUE for ML/WLE. R default WLE curvature retained as noncomparable diagnostic.",
+    "extremes": "ML allzero/allone: infinite/unbounded optimum, refuse finite reporting. All-missing: suppress response-based theta and uncertainty. Boundary solutions withheld."
+  },
+  "criteria": {
+    "theta_max": 0.001,
+    "uncertainty_abs": 0.00001,
+    "uncertainty_relative": 0.001,
+    "objective_max": 0.000001,
+    "probability_mapping": 1e-10,
+    "quadrature_max": 0.000001,
+    "ids_masks_categories": "exact",
+    "R_modal_codes": [
+      1,
+      2
+    ]
+  },
+  "rationale": "Existing trait engineering agreement contract 0.001; tighter objective1e-6 and probability1e-10; SE arithmetic0.1% with1e-5 absolute floor for numerical observed derivatives. These are numerical reproducibility gates, not uncertainty calibration. Register before execution.",
+  "missing": "Observed likelihood for pattern methods; EAPsum missing NOT COMPARABLE (R restriction), not silently replaced with pattern EAP. Full missing suppressed.",
+  "recoveries": "At most two targeted recoveries per demonstrated defect; preserve every failed result; no unchanged retry.",
+  "item_MAP": "Pending separate prospective amendment after supported prior coordinates are verified; no MAP item activation through this scoring protocol.",
+  "no_MC": true,
+  "fit_count": 0
+}

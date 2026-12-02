@@ -1,0 +1,53 @@
+name: Binary scoring methods — independent fixed-parameter R
+on:
+  push:
+    branches: [feature/binary-estimation-methods]
+    paths: ['validation/binary_methods/REQUEST.json']
+  pull_request:
+    paths: ['core/irt_binary_methods.py', 'validation/binary_methods/**', 'tests/test_binary_methods.py', '.github/workflows/binary-methods.yml']
+permissions:
+  contents: read
+jobs:
+  reference:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONPATH: .
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.6.1'
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            any::mirt@1.48
+            any::jsonlite
+          cache-version: 2
+      - run: python -m pip install -r requirements.txt
+      - run: python -m validation.binary_methods.compare validation-output/binary-methods
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: binary-methods-${{ github.sha }}
+          path: validation-output/
+          if-no-files-found: error
+  archive:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pytest -q tests/test_binary_methods.py
