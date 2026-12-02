@@ -84,11 +84,13 @@ NARRATIVE_KEEP = re.compile(r"(?i:yakınsama(dı|yan|mış| ölçütünü sağla
                             r"hesaplanamadı|geçersiz|reddedil)")
 # Generic success and method definitions do not belong below analysis results.
 SUCCESS_NARRATIVE = re.compile(
-    r"(?i:^\s*(?:[#*✅\s]*)(?:Kestirim|Analiz|İşlem)(?: başarıyla)? yakınsadı[.;!]?|"
-    r"^\s*(?:Kestirim|Analiz)(?: başarıyla)? tamamlandı[.;!]?|^\s*Rapor hazır[.!]?$)")
+    r"(?i:^\s*(?:[#*✅\s]*)(?:Kestirim|Analiz|İşlem|Model)(?: başarıyla)? yakınsa(?:dı|mıştır)[.;!]?|"
+    r"^\s*(?:Kestirim|Analiz)(?: başarıyla)? tamamlandı[.;!]?|^\s*Rapor hazır[.!]?$|"
+    r"^\s*Yakınsama (?:sağlandı|başarılı)[.!]?$|^\s*(?:Rasch|Python mirt|[1-4]PL)?\s*analizi tamamlandı.*$)")
 OWNER_NARRATIVE = re.compile(
     r"(?i:^\s*[abcd]\s*:\s*(?:ayırt|ayır|güçlük|tahmin|alt asimptot|üst asimptot)|"
-    r"^\s*EAP\b.*(?:posterior ortalama|posterior mean|beklenen sonsal)|"
+    r"^\s*EAP\b.*(?:posterior ortalama|posterior mean|beklenen sonsal)|^\s*N\(0,\s*1\) EAP\b|"
+    r"^\s*Belirsizlik ölçüsüdür[.!]?$|"
     r"^\s*(?:Posterior (?:SD|SS)|SH\(θ\)).*(?:standart sapma|belirsizlik ölçüsü|posterior SS)|"
     r"^\s*SEM\(θ\)\s*=|^\s*(?:AIC/BIC|ML karşılaştırması).*(?:karşılaştır|küçük|düşük|aynı veri)|"
     r"^\s*(?:GRM|PCM|GPCM|RSM|NRM)\s*:\s|^\s*Çıktılar ayrı kaydedildi|"
@@ -235,7 +237,11 @@ _ORIG = {}
 def route(kind, text):
     """'warning' | 'caption' | None: how a cleaned message is shown."""
     if kind == "success":
-        return "warning" if BLOCKING.search(text) else None
+        if SUCCESS_NARRATIVE.search(text):
+            return None
+        if BLOCKING.search(text):
+            return "warning"
+        return "caption" if STATE.search(text) else None
     if kind in ("info", "warning"):
         if text.strip() in protected():
             return "caption"            # policy-mandated limitation: verbatim, plain text below the result

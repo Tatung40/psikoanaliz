@@ -3,13 +3,14 @@ import io,json,os,subprocess,sys,zipfile
 from pathlib import Path
 import numpy as np,pandas as pd
 import pytest
-from core.reproducible import begin,finish,public_call,python_code,bundle
+from core.reproducible import begin,finish,public_call
+from ui.reproducible_capture import replay_manifest,python_code,bundle
 import ui.equating_view as view
 
 ROOT=Path(__file__).resolve().parents[1]
 
 def replay(rec,tmp_path,tail):
-    manifest=rec.manifest()
+    manifest=replay_manifest(rec)
     assert not manifest["unsupported"],manifest["unsupported"]
     code=python_code(manifest)
     assert code is not None
@@ -52,25 +53,16 @@ def test_cached_network_simultaneous_restores_real_producers(restore,tmp_path,mo
     finally:finish()
     assert restored is entries[restore]
     assert rec.calls and not rec.errors
-    target="network"if restore=="network"else"simultaneous"
-    indices=[i for i,c in enumerate(rec.calls)if c["module"]=="core.equating_irt"and c["function"]==target]
+    target="network_compute"if restore=="network"else"simultaneous_compute"
+    indices=[i for i,c in enumerate(rec.calls)if c["module"]=="ui.equating_view"and c["function"]==target]
     assert len(indices)==1
     index=indices[0]
-    if restore=="network":
-        tail='import json\nr=results['+str(index)+']\njson.dump([[list(k),float(v["A"]),float(v["B"])] for k,v in sorted(r.items())],open("actual.json","w"))\n'
-        replay(rec,tmp_path,tail)
-        actual=json.loads((tmp_path/"actual.json").read_text())
-        table=restored["result"]["tables"]["Bağlantılama ağı"]
-        direct=table[table.Tür=="doğrudan"].sort_values("Bağlantı")
-        assert ["→".join(x[0])for x in actual]==direct.Bağlantı.tolist()
-        np.testing.assert_allclose(np.array([x[1:]for x in actual]),direct[["A","B"]],rtol=0,atol=1e-12)
-    else:
-        tail='import json\nr=results['+str(index)+']\njson.dump({"A":list(map(float,r["A"])),"B":list(map(float,r["B"]))},open("actual.json","w"))\n'
-        replay(rec,tmp_path,tail)
-        actual=json.loads((tmp_path/"actual.json").read_text())
-        table=restored["result"]["tables"]["Bağlantılama ağı"]
-        np.testing.assert_allclose(actual["A"],table.A,rtol=0,atol=1e-12)
-        np.testing.assert_allclose(actual["B"],table.B,rtol=0,atol=1e-12)
+    tail='r=results['+str(index)+']\\n'
+    tail+='import json\\njson.dump({key:frame.to_json(orient="split",double_precision=15)for key,frame in r["tables"].items()},open("actual.json","w"))\\n'
+    replay(rec,tmp_path,tail)
+    actual=json.loads((tmp_path/"actual.json").read_text())
+    for key,expected in restored["result"]["tables"].items():
+        pd.testing.assert_frame_equal(pd.read_json(io.StringIO(actual[key]),orient="split"),expected,check_dtype=False,check_exact=False,rtol=0,atol=1e-12)
 
 def test_cached_unsupported_recording_remains_unsupported(monkeypatch):
     from core.equating_irt import Item

@@ -5,6 +5,8 @@ from ui.presentation import clean
 REMOVED = [
     ("success", "Kestirim yakınsadı."),
     ("caption", "Kestirim yakınsadı."),
+    ("caption", "Yakınsama sağlandı."),
+    ("markdown", "Model başarıyla yakınsamıştır."),
     ("markdown", "**Kestirim yakınsadı.**"),
     ("caption", "a: ayırt edicilik; b: güçlük; c: tahmin; d: üst asimptot."),
     ("info", "EAP: posterior ortalamasıdır."),

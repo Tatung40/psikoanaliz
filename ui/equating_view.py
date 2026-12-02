@@ -12,6 +12,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import streamlit as st
+from core.reproducible import recorded
 
 from core import equating_ctt as C
 from core import equating_irt as I
@@ -471,6 +472,7 @@ def render_irt(equate):
     _show(entry["result"]); _exports(page, "MTK Eşitleme/Bağlantılama Raporu", entry, "equating" if equate else "tcc")
 
 
+@recorded
 def network_compute(df, family, method, start, end, via):
     model = FAMILIES[family][1]; rasch = model == "1PL"
     names, forms = _multi_forms(df, model)
@@ -501,6 +503,7 @@ def _multi_forms(df, model):
                        for _, r in df[df.form.astype(str) == f].iterrows()] for f in names}
 
 
+@recorded
 def simultaneous_compute(df, family, method, base):
     model = FAMILIES[family][1]
     if not {"form", "item", "b"} <= set(df.columns):
