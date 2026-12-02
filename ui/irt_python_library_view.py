@@ -343,7 +343,7 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
     elif model!='Rasch':
         st.caption('Wright Map: bu model için bağımsız bilimsel doğrulama kapısı henüz açılmadı.')
     if model in BINARY and report.metadata.get('Yakınsama') is True and not report.errors:
-        people=_binary_extras(saved,report,data,x,cols,id_col,model,rasch_tables,people=people,person_method=person_method)
+        _binary_extras(saved,report,data,x,cols,id_col,model,rasch_tables,people=people,person_method=person_method)
     elif model in ('GRM','PCM','GPCM','NRM') and report.metadata.get('Yakınsama') is True and not report.errors:
         _polytomous_inference(saved,report,cols,model)
     _charts(report,outputs,charts,cols,model)
@@ -425,6 +425,8 @@ def _binary_extras(saved,report,data,x,cols,id_col,model,rasch_tables,*,people=N
             else:persons=person_abilities(x.to_numpy(),report.curves,model=model,identifiers=ids)
             if _additional_map(saved['outcome']):
                 inference,reason=None,'Bu MAP profilinde madde SH/GA ve çıkarımsal uyum doğrulanmadığından gösterilmez.'
+            elif getattr(saved['outcome'].fit,'vcov',None) is None or getattr(saved['outcome'].fit,'vcov_labels',None) is None:
+                inference,reason=None,'Kovaryans bulunmadığından madde SH/GA gösterilmez.'
             else:inference,reason=parameter_inference(saved['outcome'].fit,model,cols,getattr(saved['outcome'],'estimation',None))
             onestep,onestep_reason=None,None
             if model in ('3PL','4PL'):

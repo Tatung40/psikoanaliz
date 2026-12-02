@@ -149,8 +149,9 @@ def test_actual_map_controls_and_person_switch_do_not_refit(model,profile,tmp_pa
     monkeypatch.setattr(mirt,"fit_mirt",cached)
     # Export correctness is tested with actual files above; keep this routing test small.
     monkeypatch.setattr(view,"_charts",lambda *a,**k:None)
-    monkeypatch.setattr(view,"_academic_word",lambda *a,**k:None)
-    monkeypatch.setattr(view,"_binary_extras",lambda *a,**k:k.get("people"))
+    word_people=[]
+    monkeypatch.setattr(view,"_academic_word",lambda *a,**k:word_people.append(k.get("people")))
+    monkeypatch.setattr(view,"_binary_extras",lambda *a,**k:None)
     app=AppTest.from_function(_settings_app,args=(model,)).run(timeout=30)
     assert not app.exception,app.exception
     assert app.radio(key=f"python_mirt_estimation_{model}").value=="ML"
@@ -165,6 +166,7 @@ def test_actual_map_controls_and_person_switch_do_not_refit(model,profile,tmp_pa
     fitted=saved["outcome"]
     count=len(log.read_text().splitlines())
     assert count==1
+    assert word_people[-1] is not None  # optional exports cannot erase valid person results
     app.selectbox(key=f"python_mirt_person_method_{model}").set_value("WLE").run(timeout=60)
     assert not app.exception,app.exception
     assert app.session_state[f"python_mirt_fit_{model}"]["outcome"]is fitted

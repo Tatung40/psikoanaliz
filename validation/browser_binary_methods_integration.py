@@ -55,7 +55,7 @@ def run(out):
                     script=download(page,".py indir",out).read_text()
                     assert "person_scores"in script and "WLE"in script
                     with page.expect_download(timeout=60000)as event:
-                        page.get_by_role("button",name=re.compile(r"Veri \\+ kod.*ZIP indir")).click()
+                        page.get_by_role("button",name=re.compile(r"Veri [+] kod.*ZIP indir")).click()
                     event.value.save_as(str(out/"replay.zip"))
                     with zipfile.ZipFile(out/"replay.zip")as archive:archive.extractall(out/"offline")
                     import mirt
@@ -88,6 +88,7 @@ def run(out):
                     result.update(status="PASS",persons=len(data),item_cache_lookups=2,no_person_switch_refit=True,
                                   word_selected_methods=True,script_replay=True,MAP_unvalidated_inference_withheld=True)
                 except Exception:
+                    result["alerts"]=page.locator("[data-testid=stAlert]").all_inner_texts()[-8:]
                     page.screenshot(path=str(out/"failure.png"),full_page=True);raise
                 finally:browser.close()
         except Exception:result["error"]=traceback.format_exc()
