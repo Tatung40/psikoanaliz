@@ -26,10 +26,15 @@ def _png(fig):
     return buffer
 
 
-def export_2pl_docx(outcome, items, *, global_diagnostics=None):
+def export_2pl_docx(outcome, items, *, global_diagnostics=None, persons=None, person_method='EAP'):
     """Produce DOCX bytes only for a converged, complete 2PL fit."""
     report = build_report(outcome, model="2PL", items=items, **({"global_diagnostics":global_diagnostics} if global_diagnostics else {}))
     result = irt_report_to_result(report)
+    if persons is not None:
+        result["tables"]["persons"]=_clean(persons)
+        result["metadata"]["Birey kestirimi"]=person_method
+    if getattr(outcome,"estimation",None)=="MAP":
+        result["metadata"]["Klasik ML model seçimi"]="KAPALI (MAP)"
     if global_diagnostics:
         result["tables"]["global_fit"]=_clean(global_diagnostics["table"])
         if "comparisons" in global_diagnostics:result["tables"]["nested_ml_lrt"]=_clean(global_diagnostics["comparisons"])

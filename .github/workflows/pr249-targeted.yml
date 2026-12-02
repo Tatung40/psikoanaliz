@@ -1,0 +1,33 @@
+name: PR249 targeted integration (temporary branch only)
+on:
+  push:
+    branches: [recovery/pr249-integration]
+permissions:
+  contents: read
+jobs:
+  targeted:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      RAYON_NUM_THREADS: '1'
+      PYTHONPATH: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: python -m compileall -q ui/irt_python_library_view.py reports/irt_binary_report.py reports/irt_2pl_academic_docx.py
+      - run: python -m pip install -r requirements.txt
+      - name: Actual frozen-fit public API (zero calibrations)
+        run: |
+          python - <<'PY'
+          import inspect
+          from mirt.results.fit_result import FitResult
+          print("FITRESULT_API",inspect.signature(FitResult))
+          for name in ("n_observations","n_parameters","coef"):
+              member=getattr(FitResult,name,None)
+              if isinstance(member,property):print(name,inspect.getsource(member.fget))
+          PY

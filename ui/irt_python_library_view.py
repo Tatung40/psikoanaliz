@@ -26,6 +26,27 @@ def _data_fingerprint(frame):
 def _csv(frame):return safe_frame(frame).to_csv(index=False).encode('utf-8-sig')
 
 
+def _person_table(saved, responses, model, identifiers=None, method='EAP'):
+    """Session-local derived scores; person controls never enter the item-fit key."""
+    key=(saved['key'],SCORING_VERSION,model,method)
+    cache=st.session_state.setdefault('python_mirt_person_scores',{})
+    if key in cache:
+        record_displayed(cache[key])
+        return cache[key]
+    if method=='EAP':
+        people=binary_person_abilities(saved['outcome'],responses,identifiers=identifiers)
+    else:
+        from core.reproducible import public_call
+        people=public_call('core.irt_binary_methods','person_scores',saved['outcome'],responses,
+                          method=method,identifiers=identifiers)
+    cache[key]=people
+    return people
+
+
+def _additional_map(outcome):
+    return outcome.model in ('1PL','2PL') and getattr(outcome,'estimation',None)=='MAP'
+
+
 def render(data,items=(),id_col=None,group_col=None,model='1PL'):
     if model not in MODELS:st.error('Desteklenmeyen model');return
     st.subheader(f'Python mirt Kütüphanesi — {model}')
@@ -60,14 +81,22 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
         charts={name:st.checkbox(label,value=True,key=f'python_mirt_chart_{model}_{name}')
                 for name,label in chart_options.items()}
     estimation='ML';categories=None;labels=();multi=False
+    common_discrimination=model=='1PL'
+    person_method='EAP'
+    if model=='1PL':
+        profile=st.radio('1PL tanımlaması',['Ortak a','Sabit a = 1'],key='python_mirt_profile_1PL',horizontal=True)
+        common_discrimination=profile=='Ortak a'
+    if model in ('1PL','2PL'):
+        estimation=st.radio('Madde Parametresi Kestirimi',['ML','MAP'],key=f'python_mirt_estimation_{model}',horizontal=True)
+    if model in ('1PL','2PL','3PL','4PL'):
+        person_method=st.selectbox('Birey Yetenek Kestirimi',['EAP','MAP','MLE','WLE','EAPsum'],key=f'python_mirt_person_method_{model}')
     if model=='Rasch':st.info('Rasch: a=1; θ~N(0,1). Yerel serbest-σ Rasch ekranından ayrıdır.')
-    if model=='1PL':st.info('1PL: ortak a serbest; 2PL üzerinde belgelenmiş eşitlik kısıtı. Rasch sekmesinde a=1 sabittir.')
     if model in BINARY:
         from core.irt_binary_usage_policy import evidence_note
-        _level,_note=evidence_note(model,common_discrimination=model=='1PL')
+        _level,_note=evidence_note(model,common_discrimination=common_discrimination)
         (st.info if _level=='info' else st.warning)(_note)
     if model in ('3PL','4PL'):
-        estimation=st.radio('Kestirim',['MAP','ML'],key=f'python_mirt_estimation_{model}',horizontal=True)
+        estimation=st.radio('Madde Parametresi Kestirimi',['MAP','ML'],key=f'python_mirt_estimation_{model}',horizontal=True)
         from ui.irt_solver_controls import effective_solver
         solver_options=effective_solver(model,estimation,solver_options)
         st.caption('MAP: kütüphane varsayılan önselleri; mevcut bilimsel kullanım sınırları geçerlidir.')
@@ -98,7 +127,7 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
         st.session_state.pop(f"python_mirt_fit_{model}", None)
         st.error(f'Veri ön kontrolü: {e}');return
     identity_hash=_data_fingerprint(data[[id_col]]) if id_col in data.columns else None
-    key=(identity_hash,tuple(cols),_data_fingerprint(x),categories,tuple(labels),estimation,tuple(sorted(solver_options.items())),'nine-model-report-v2')+(('multistart',) if multi else ())
+    key=(identity_hash,tuple(cols),_data_fingerprint(x),categories,tuple(labels),estimation,tuple(sorted(solver_options.items())),'nine-model-report-v2',common_discrimination)+(('multistart',) if multi else ())
     saved=st.session_state.get(f'python_mirt_fit_{model}')
     if saved is not None and (not isinstance(saved,dict) or saved.get('key')!=key):
         st.session_state.pop(f"python_mirt_fit_{model}", None)
@@ -112,7 +141,7 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
         try:
             with st.spinner('Python mirt kestirimi çalışıyor'):
                 fit_kwargs=dict(model=model,n_categories=categories,estimation=estimation,
-                                common_discrimination=model=='1PL')
+                                common_discrimination=common_discrimination)
                 fit_kwargs.update(solver_options)
                 multistart_result=None
                 if multi:
@@ -123,6 +152,10 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
                     if ms_solver is not solver_options:st.caption('4PL çoklu başlangıç: standart hassasiyet (tol 1e-4, max_iter 500); seçilen çözüm sertifikalı 4PL çözücü ayarının (tol ≤ 1e-10) dışındadır.')
                     outcome,ms_table,ms_notes=public_call('core.irt_binary_multistart','multistart',x.to_numpy(),model,estimation,**ms_solver)
                     multistart_result=(ms_table,ms_notes)
+                elif model in ('1PL','2PL') and estimation=='MAP':
+                    from core.reproducible import public_call
+                    outcome=public_call('core.irt_binary_item_map','fit_binary_item_map',x.to_numpy(),
+                                        model=model,common_discrimination=common_discrimination,**solver_options)
                 else:outcome=fit_python_mirt(x.to_numpy(),**fit_kwargs)
                 refinement=None
                 if model=='4PL' and estimation=='ML' and not multi:
@@ -198,12 +231,19 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
                                'text/csv',key=f'python_mirt_compare_csv_{model}',on_click='ignore')
     theta=np.linspace(-4,4,161)
     diagnostics=None
-    if model in BINARY and bool(getattr(saved['outcome'].fit,'converged',False)):
+    if model in BINARY and not _additional_map(saved['outcome']) and bool(getattr(saved['outcome'].fit,'converged',False)):
         try:diagnostics=_globalfit(saved,x,model)
         except (AttributeError,ValueError,TypeError,KeyError,ImportError,RuntimeError,np.linalg.LinAlgError) as exc:
             st.warning(f'Küresel uyum doğrulanamadı; p değeri üretilmedi: {exc}')
     report=build_report(saved['outcome'],model=model,items=cols,labels=labels,theta=theta,global_diagnostics=diagnostics)
-    if report.metadata['Yakınsama'] is True:st.success('Kestirim yakınsadı; bilimsel sertifika anlamına gelmez.')
+    if model in ('1PL','2PL','3PL','4PL'):
+        report.metadata['Birey kestirimi']=person_method
+        if model=='1PL':report.metadata['1PL tanımlaması']='Ortak a' if common_discrimination else 'Sabit a = 1'
+    if _additional_map(saved['outcome']):
+        report.metadata['Klasik ML model seçimi']='KAPALI (MAP)'
+        for label in ('AIC','BIC'):
+            if label in report.metadata:report.metadata[label+' (MAP noktası; betimsel)']=report.metadata.pop(label)
+    if report.metadata['Yakınsama'] is True:pass
     elif report.metadata['Yakınsama'] is False:st.error('Kestirim yakınsamadı. Gösterilen değerler geçicidir; başarılı analiz sayılmaz.')
     else:st.error('Yakınsama durumu doğrulanamadı; sonuç kesinleştirilemez.')
     if lrt_rows and report.global_fit:
@@ -228,6 +268,7 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
             except (AttributeError,ValueError,TypeError,KeyError,ImportError,RuntimeError) as exc:
                 st.warning(f'Kütüphane madde uyumu hesaplayamadı: {exc}')
     rasch_tables=None
+    people=None
     summary=pd.DataFrame([report.metadata])
     if outputs['summary']:
         st.markdown('### Model özeti');st.dataframe(summary,hide_index=True)
@@ -250,9 +291,7 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
                     'Yetenek (θ)':raw_people['θ'],'SH (θ)':raw_people['Posterior SD'],'Yöntem':'EAP','Model':model})
             elif model in ('1PL','2PL','3PL','4PL','GRM','PCM','GPCM','NRM'):
                 # Same fit + same scoring version -> reuse the scored table so a plain rerun keeps the Word cache.
-                pkey=(saved['key'],SCORING_VERSION,model);pcache=st.session_state.setdefault('python_mirt_person_scores',{})
-                if pkey in pcache:people=pcache[pkey];record_displayed(people)
-                else:people=pcache[pkey]=binary_person_abilities(saved['outcome'],x.to_numpy(),identifiers=ids)
+                people=_person_table(saved,x.to_numpy(),model,ids,person_method)
             else:people=person_abilities(x.to_numpy(),report.curves,model=model,identifiers=ids)
             st.dataframe(safe_frame(people).round(4),hide_index=True,use_container_width=True)
             st.download_button('Birey yetenekleri — CSV',_csv(people),
@@ -288,11 +327,11 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
     elif model!='Rasch':
         st.caption('Wright Map: bu model için bağımsız bilimsel doğrulama kapısı henüz açılmadı.')
     if model in BINARY and report.metadata.get('Yakınsama') is True and not report.errors:
-        _binary_extras(saved,report,data,x,cols,id_col,model,rasch_tables)
+        people=_binary_extras(saved,report,data,x,cols,id_col,model,rasch_tables,people=people,person_method=person_method)
     elif model in ('GRM','PCM','GPCM','NRM') and report.metadata.get('Yakınsama') is True and not report.errors:
         _polytomous_inference(saved,report,cols,model)
     _charts(report,outputs,charts,cols,model)
-    _academic_word(saved,model,cols,report.global_fit)
+    _academic_word(saved,model,cols,report.global_fit,people=people,person_method=person_method)
 
 
     if outputs['persons']:
@@ -336,14 +375,14 @@ def _polytomous_inference(saved,report,cols,model):
         st.download_button('Parametre SH/GA — ZIP',archive,f'{model}_parameter_se_ci.zip',key=f'python_mirt_poly_ci_zip_{model}',on_click='ignore')
 
 
-def _binary_extras(saved,report,data,x,cols,id_col,model,rasch_tables):
+def _binary_extras(saved,report,data,x,cols,id_col,model,rasch_tables,*,people=None,person_method='EAP'):
     """B13 output types on the library route: parameter SE/CI, eight charts as 300 dpi PNG, report bundle."""
     from core.irt_binary_inference import parameter_inference,STATUS
     from reports.irt_binary_report import kinds,png_bytes,bundle
     with st.expander('Ek bilimsel çıktılar — parametre SH/GA, grafikler (300 dpi PNG) ve rapor paketi',expanded=False):
         store=st.session_state.setdefault('python_mirt_bundle',{})
         entry=store.get(model)
-        bundle_key=(saved['key'],SCORING_VERSION) if model in ('1PL','2PL','3PL','4PL','GRM','PCM','GPCM','NRM') else saved['key']
+        bundle_key=(saved['key'],SCORING_VERSION,person_method) if model in ('1PL','2PL','3PL','4PL','GRM','PCM','GPCM','NRM') else saved['key']
         global_proof=(st.session_state.get('python_mirt_global_fit',{}).get(model,{}).get('key'),
                       _data_fingerprint(report.global_fit['comparisons']) if 'comparisons' in report.global_fit else None)
         itemfit_proof=None
@@ -366,9 +405,11 @@ def _binary_extras(saved,report,data,x,cols,id_col,model,rasch_tables):
                 tables=rasch_tables or rasch_wright_tables(saved['outcome'],x,item_names=cols,identifiers=ids)
                 persons=pd.DataFrame({'Birey':tables['persons'].Birey,'Ham puan':x.to_numpy().sum(1),
                     'Yetenek (θ)':tables['persons']['θ'],'SH (θ)':tables['persons']['Posterior SD']})
-            elif model in ('1PL','2PL','3PL','4PL','GRM','PCM','GPCM','NRM'):persons=binary_person_abilities(saved['outcome'],x.to_numpy(),identifiers=ids)
+            elif model in ('1PL','2PL','3PL','4PL','GRM','PCM','GPCM','NRM'):persons=people if people is not None else _person_table(saved,x.to_numpy(),model,ids,person_method)
             else:persons=person_abilities(x.to_numpy(),report.curves,model=model,identifiers=ids)
-            inference,reason=parameter_inference(saved['outcome'].fit,model,cols,getattr(saved['outcome'],'estimation',None))
+            if _additional_map(saved['outcome']):
+                inference,reason=None,'Bu MAP profilinde madde SH/GA ve çıkarımsal uyum doğrulanmadığından gösterilmez.'
+            else:inference,reason=parameter_inference(saved['outcome'].fit,model,cols,getattr(saved['outcome'],'estimation',None))
             onestep,onestep_reason=None,None
             if model in ('3PL','4PL'):
                 from core.irt_binary_onestep import onestep_intervals
@@ -441,6 +482,8 @@ def _binary_extras(saved,report,data,x,cols,id_col,model,rasch_tables):
             st.download_button('ZIP — rapor paketi',archive,f'{model}_rapor.zip','application/zip',
                                key=f'python_mirt_bundle_zip_{model}',on_click='ignore')
 
+    return persons
+
 
 def _charts(report,outputs,charts,cols,model):
     if report.curves.empty:return
@@ -479,7 +522,7 @@ def _charts(report,outputs,charts,cols,model):
     st.download_button('Madde/test bilgisi ve SEM — CSV',_csv(info),f'{model}_information.csv','text/csv',key=f'python_mirt_information_csv_{model}',on_click='ignore')
 
 
-def _academic_word(saved,model,cols,global_diagnostics=None):
+def _academic_word(saved,model,cols,global_diagnostics=None,*,people=None,person_method='EAP'):
     """2PL academic Word report after all results; built once per fit (reports.irt_2pl_academic_docx)."""
     if model!='2PL':return
     st.divider()
@@ -487,12 +530,13 @@ def _academic_word(saved,model,cols,global_diagnostics=None):
     store=st.session_state.setdefault('python_mirt_2pl_word',{})
     from reports.academic_docx import REPORT_STANDARD_VERSION
     global_key=(_data_fingerprint(global_diagnostics["table"]),_data_fingerprint(global_diagnostics["comparisons"]) if "comparisons" in global_diagnostics else None) if global_diagnostics else None
-    if store.get('key')!=saved['key'] or store.get('standard')!=REPORT_STANDARD_VERSION or store.get('global_key')!=global_key:
+    person_key=(person_method,_data_fingerprint(people) if people is not None else None)
+    if store.get('key')!=saved['key'] or store.get('standard')!=REPORT_STANDARD_VERSION or store.get('global_key')!=global_key or store.get('person_key')!=person_key:
         try:
             from reports.irt_2pl_academic_docx import export_2pl_docx
-            store.clear();store.update(key=saved['key'],standard=REPORT_STANDARD_VERSION,global_key=global_key,docx=export_2pl_docx(saved['outcome'],list(cols),**({'global_diagnostics':global_diagnostics} if global_diagnostics else {})),error=None)
+            store.clear();store.update(key=saved['key'],standard=REPORT_STANDARD_VERSION,global_key=global_key,person_key=person_key,docx=export_2pl_docx(saved['outcome'],list(cols),persons=people,person_method=person_method,**({'global_diagnostics':global_diagnostics} if global_diagnostics else {})),error=None)
         except Exception as exc:
-            store.clear();store.update(key=saved['key'],standard=REPORT_STANDARD_VERSION,global_key=global_key,docx=None,error=f'{type(exc).__name__}: {exc}')
+            store.clear();store.update(key=saved['key'],standard=REPORT_STANDARD_VERSION,global_key=global_key,person_key=person_key,docx=None,error=f'{type(exc).__name__}: {exc}')
     if store['docx'] is None:
         st.error('Akademik 2PL Word raporu hazırlanamadı.');st.caption(f"Teknik ayrıntı: {store['error']}");return
     st.download_button('📄 Akademik 2PL Raporu — Word İndir',store['docx'],'python_mirt_2pl_akademik_rapor.docx',
@@ -546,6 +590,9 @@ def _independent_person_view(saved,report,data,cols,id_col,model):
 def _itemfit(saved,x,model):
     """Session-local cache follows actual responses, fitted coefficients and method."""
     outcome=saved['outcome']
+    if _additional_map(outcome):
+        from core.reproducible import public_call
+        return public_call('reports.irt_binary_report','descriptive_map_itemfit',outcome,x.to_numpy(dtype=int))
     scoped=(model in ('3PL','4PL') and saved.get('multistart') is None and getattr(outcome,'estimation',None)=='MAP'
             and (getattr(outcome,'n_persons',None),getattr(outcome,'n_items',None))==(3000,12)
             and getattr(outcome,'solver_settings',{})==dict(max_iter=500,tol=1e-4,n_quadpts=61))

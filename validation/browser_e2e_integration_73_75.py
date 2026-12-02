@@ -3,7 +3,7 @@ import argparse,json,traceback
 from pathlib import Path
 import numpy as np
 import pandas as pd
-from validation.browser_e2e_polytomous_dif import ROOT,Server,upload,nav,wait_idle,download
+from validation.browser_e2e_polytomous_dif import ROOT,Server,upload,nav,wait_idle,download, wait_converged
 
 
 def run(output,app_python=None,browser_path=None):
@@ -37,9 +37,7 @@ def run(output,app_python=None,browser_path=None):
                         'Madde uyumu: Infit, Outfit, S-X² (kütüphane API)']
                     for label in names:expect(page.get_by_role('checkbox',name=label,exact=True)).to_be_checked()
                     page.get_by_role('button',name='Python mirt ile hesapla',exact=True).click()
-                    page.get_by_text('Kestirim yakınsadı.',exact=True).wait_for(timeout=180000)
-                    wait_idle(page)
-                    summary=pd.read_csv(download(page,'Model özeti — CSV',out))
+                    summary=wait_converged(page,out)
                     assert summary['n_quadpts'].iloc[0]==61 and summary['max_iter'].iloc[0]==500 and summary['tol'].iloc[0]==1e-4
                     assert str(summary['Yakınsama'].iloc[0]).lower()=='true'
                     params=pd.read_csv(download(page,'Madde parametreleri — CSV',out))
@@ -94,8 +92,7 @@ def run(output,app_python=None,browser_path=None):
                         widget.fill(value);widget.press('Tab')
                     expect(page.get_by_role('button',name='Model özeti — CSV',exact=True)).to_have_count(0)
                     page.get_by_role('button',name='Python mirt ile hesapla',exact=True).click()
-                    page.get_by_text('Kestirim yakınsadı.',exact=True).wait_for(timeout=180000)
-                    advanced=pd.read_csv(download(page,'Model özeti — CSV',out))
+                    advanced=wait_converged(page,out)
                     assert advanced['n_quadpts'].iloc[0]==31 and advanced['max_iter'].iloc[0]==700 and advanced['tol'].iloc[0]==1e-6
                     page.screenshot(path=str(out/'advanced_solver_app.png'),full_page=True)
                     tolerance=page.get_by_role('spinbutton',name='Mutlak EM amaç fonksiyonu toleransı',exact=True)

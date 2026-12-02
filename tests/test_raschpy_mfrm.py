@@ -160,7 +160,8 @@ def test_page_runs_example_and_isolates_sessions():
     at.run(); assert not at.exception
     at.button(key="rpm_load").click().run(); at.selectbox(key="rpm_model").set_value("matrix").run()
     at.button(key="rpm_run").click().run(); assert not at.exception
-    assert len(at.session_state["rpm_results"]) == 1 and any("Kestirim tamamlandı" in s.value for s in notes(at))
+    results = at.session_state["rpm_results"]; assert len(results) == 1                      # one fresh result, no banner
+    assert next(iter(results.values()))["result"] and not any("Kestirim tamamlandı" in s.value for s in notes(at))
     assert [t.label for t in at.tabs] == ["Genel Bakış", "Parametreler", "Bireyler", "Grafikler", "Tanılar", "İndir"]
     assert not any(e.label == "İleri Düzey / Teknik Ayrıntılar" for e in at.expander)   # technical details: exports/docs only
     assert not at.json and any("Puanlayıcı Katılıkları" in m.value for m in at.markdown)

@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT))
 from validation.browser_e2e_irt_single_click_mobile import data
-from validation.browser_e2e_polytomous_dif import Server, nav, upload, wait_idle
+from validation.browser_e2e_polytomous_dif import Server, nav, upload, wait_idle, wait_converged
 
 FORBIDDEN = re.compile(r"CERTIFIED|WITHHELD|GENERATED / UNVERIFIED|NOT EXECUTED|validation/|PythonMirtResult|Python mirt 1\.\d|"
                        r"Teknik ve Bilimsel Doğrulama|tol ≤|\bcore\.\w+")
@@ -41,7 +41,7 @@ def run(out):
                         ov = page.evaluate("document.documentElement.scrollWidth - window.innerWidth")
                         assert ov <= 1, (route, f"horizontal overflow {ov}px")
                 page.get_by_role("button", name="Python mirt ile hesapla").click(); wait_idle(page)
-                page.get_by_text("Kestirim yakınsadı").first.wait_for(timeout=180_000); wait_idle(page)
+                wait_converged(page, out); wait_idle(page)
                 boxes = page.locator("[data-testid=stAlertContentInfo], [data-testid=stAlertContentSuccess]").count()
                 assert boxes == 0, (name, f"{boxes} info/success boxes after analysis")
                 hits = FORBIDDEN.findall(body(page)); res["checks"][f"{name}:2PL:post"] = hits or "clean"

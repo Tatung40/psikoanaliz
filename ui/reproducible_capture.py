@@ -46,6 +46,9 @@ def replay_manifest(recorder):
     if 'ui.charts' in modules:
         for relative in ('ui/charts.py',):
             manifest['runtime_sha256'][relative]=hashlib.sha256((base.ROOT/relative).read_bytes()).hexdigest()
+    if 'ui.equating_view' in modules:
+        for relative in ('ui/__init__.py', 'ui/presentation.py', 'ui/equating_view.py'):
+            manifest['runtime_sha256'][relative]=hashlib.sha256((base.ROOT/relative).read_bytes()).hexdigest()
     # A raw-core replay must carry the very same reference gate as the UI.
     if modules & {'core.dif_center','core.dif_lord_rasch'}:
         for relative in ('validation/lord_rasch_free_scale/results/report.json',
