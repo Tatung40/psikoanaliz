@@ -1,5 +1,1 @@
-{
-  "stage": "frozen-evidence and production integration only",
-  "no_fits": true,
-  "revision": 1
-}
+{"revision":2,"reason":"Fix required native FitResult fields in regression fixtures; retain the full existing closure-contract","no_fits":true}

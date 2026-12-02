@@ -43,7 +43,7 @@ def test_GPCM_production_profile_matches_executed_native_continuation_contract(m
 @pytest.mark.parametrize("missing",[False,True])
 def test_GRM_continuation_reuses_prepared_codes_and_informative_rows(monkeypatch,missing):
  from mirt.models.polytomous import GradedResponseModel
- codes=pd.DataFrame(np.tile(np.arange(5)[:,None],(6,6)),columns=list("ABCDEF"))
+ codes=pd.DataFrame(np.tile(np.arange(5)[:,None],(7,6)),columns=list("ABCDEF"))
  raw=codes+1;info=np.ones(len(codes),bool)
  if missing:
   raw.iloc[0,:]=np.nan;codes.iloc[0,:]=-1;info[0]=False
@@ -52,7 +52,7 @@ def test_GRM_continuation_reuses_prepared_codes_and_informative_rows(monkeypatch
  model=GradedResponseModel(6,5,n_factors=2)
  model.set_parameters(discrimination=pattern*1.2,thresholds=np.tile(np.linspace(-1,1,4),(6,1)))
  model._is_fitted=True
- fit=FitResult(model=model,converged=True,n_iterations=1,log_likelihood=-10.,n_observations=int(info.sum()))
+ fit=FitResult(model=model,converged=True,n_iterations=1,log_likelihood=-10.,n_observations=int(info.sum()),standard_errors={},aic=20+2*model.n_parameters,bic=20+np.log(info.sum())*model.n_parameters)
  base=dict(fit=fit,coded=codes,model="GRM",pattern=pattern,settings=dict(n_quadpts=15))
  if missing:base["missing"]=dict(informative=info)
  monkeypatch.setattr(native,"fit",lambda *a,**kw:base)
