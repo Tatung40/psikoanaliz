@@ -5,7 +5,7 @@ st.expander and st.dataframe / st.table at the presentation boundary only:
 - sentences that carry certification narratives, validation paths, engine/solver/tolerance internals, withholding
   explanations or provenance are not rendered (the full text is listed in docs/UI_TECHNICAL_NOTES.md, generated
   from the sources by tools/ui_technical_notes.py);
-- data, state and convergence messages are always kept; st.error is never touched;
+- actual errors, nonconvergence and indispensable result-specific limitations are kept; generic success narratives are hidden; st.error is never touched;
 - a result that is not certified keeps one short label (UNCERTIFIED_LABEL), so uncertified inference is never shown
   as validated;
 - headings are shortened (engine names, θ suffixes);
@@ -33,14 +33,14 @@ TECH = re.compile(
     r"\bP\d-C\d\b|\bN\d{3,}/J\d+|\bB\d{1,2}\b|yerel R|derlenecek|"
     r"(verilmez|sunulmaz|gösterilmez|üretilmez|eklenmez|kapalı(dır)?)\s*[.;]?\s*$)")
 KEEP = re.compile(
-    r"(?i:yükle|seçin|seçilmemiş|sütun|eksik|kayıp|katılımcı|yakınsa(ma(d|yan|ölçüt| ölçüt|yı)|madı|mıyor|dı)|değişti|yeniden (hesapla|başlat|çalıştır)|"
+    r"(?i:yükle|seçin|seçilmemiş|sütun|eksik|kayıp|katılımcı|yakınsa(ma(d|yan|ölçüt| ölçüt|yı)|madı|mıyor)|değişti|yeniden (hesapla|başlat|çalıştır)|"
     r"başarısız|üretilemedi|hesaplanamadı|hesaplanmadı|alınamadı|yapılamadı|oluşturulamadı|gösterilemiyor|hazırlanamadı|seyrek|sınırında|"
     r"sınır dışı|tamamlandı|uygulandı|geçersiz|tekil|negatif|pozitif tanımlı|bulunamadı|gerekli|dışarıda|dışlan|redded|"
     r"rapor hatası|hata nedeniyle|kesin sonuç olarak|döndürmedi|hesaplayamadı|kontrol ediliyor|onaylanan|gizlilik)")
 INTERNAL = re.compile(r"(\b(?:core|ui|reports)\.\w+|\b[A-Z]\w*(?:Result|Error|Exception)\b|\bpython_mirt\b|"
                       r"serializ|no faithful public|@attr|Traceback|\bspec_model\b|Teknik ayrıntı)")
 STRONG = re.compile(r"(?i:sertifik|not validated|sayısal kanıt|iddiası? yok|doğrulama kanıtı|bağımsız bilimsel doğrulama|kanıt yalnız incelenen koşullar|not certified|certif|withheld|not executed|generated|unverified|validation/|github|requirements-repro|eşdeğerlik)")
-FAIL = re.compile(r"(?i:yakınsa|başarısız|üretilemedi|oluşturulamadı|hata)")
+FAIL = re.compile(r"(?i:yakınsamadı|yakınsamayan|yakınsamamış|yakınsama ölçütünü sağlamadı|başarısız|üretilemedi|oluşturulamadı|(?<!standart )\bhata)")
 PRE = [(re.compile(p), r) for p, r in (
     (r"\s*—\s*gerçek araştırma verisi veya bilimsel sertifika değildir", " — gerçek araştırma verisi değildir"),
     (r"Kütüphane bu model için madde uyum tablosu döndürmedi", "Bu model için madde uyum tablosu alınamadı"),
@@ -82,6 +82,17 @@ NARRATIVE_FORCE = re.compile(   # provenance/parameterization notes even when th
     r"belgelenmiş eşitlik kısıtı|sekmesinde a=1 sabittir|^\s*\*\*Kestirim:\*\* RaschPy|^\s*\*\*Desteklenmeyen özellikler\*\*)")
 NARRATIVE_KEEP = re.compile(r"(?i:yakınsama(dı|yan|mış| ölçütünü sağlamadı)|yakınsamadı|başarısız|\bhata|üretilemedi|oluşturulamadı|"
                             r"hesaplanamadı|geçersiz|reddedil)")
+# Generic success and method definitions do not belong below analysis results.
+SUCCESS_NARRATIVE = re.compile(
+    r"(?i:^\s*(?:[#*✅\s]*)(?:Kestirim|Analiz|İşlem)(?: başarıyla)? yakınsadı[.;!]?|"
+    r"^\s*(?:Kestirim|Analiz)(?: başarıyla)? tamamlandı[.;!]?|^\s*Rapor hazır[.!]?$)")
+OWNER_NARRATIVE = re.compile(
+    r"(?i:^\s*[abcd]\s*:\s*(?:ayırt|ayır|güçlük|tahmin|alt asimptot|üst asimptot)|"
+    r"^\s*EAP\b.*(?:posterior ortalama|posterior mean|beklenen sonsal)|"
+    r"^\s*(?:Posterior (?:SD|SS)|SH\(θ\)).*(?:standart sapma|belirsizlik ölçüsü|posterior SS)|"
+    r"^\s*SEM\(θ\)\s*=|^\s*(?:AIC/BIC|ML karşılaştırması).*(?:karşılaştır|küçük|düşük|aynı veri)|"
+    r"^\s*(?:GRM|PCM|GPCM|RSM|NRM)\s*:\s|^\s*Çıktılar ayrı kaydedildi|"
+    r"^\s*(?:Motor|Çözücü|Quadrature)\s*:|^\s*Python mirt\s+\d+\.\d)")
 _FLAG = "__presentation__"
 
 
@@ -125,6 +136,8 @@ def _sentences(text):
 def clean(text, kind="info"):
     """Return (rendered text or None, needs_uncertified_label)."""
     s = str(text)
+    if SUCCESS_NARRATIVE.fullmatch(s.strip().strip("*_# ")) and not NARRATIVE_KEEP.search(s):
+        return None, False
     if s.strip() in protected():
         return s, False
     if kind == "markdown":
@@ -135,11 +148,11 @@ def clean(text, kind="info"):
         strong = re.search(r"(?i)sertifik|certif|withheld|eşdeğerlik kanıtı|validation/|NOT EXECUTED|UNVERIFIED", s)
         if strong and not KEEP.search(s):
             return None, bool(LABEL.search(s))
-        if not (strong or INTERNAL.search(s) or NARRATIVE.search(s) or NARRATIVE_FORCE.search(s)):
+        if not (strong or INTERNAL.search(s) or NARRATIVE.search(s) or NARRATIVE_FORCE.search(s) or OWNER_NARRATIVE.search(s)):
             return s, False
         lines, label = [], False
         for line in s.split("\n"):
-            if STRONG.search(line) or INTERNAL.search(line) or LABEL.search(line) or NARRATIVE.search(line) or NARRATIVE_FORCE.search(line):
+            if STRONG.search(line) or INTERNAL.search(line) or LABEL.search(line) or NARRATIVE.search(line) or NARRATIVE_FORCE.search(line) or OWNER_NARRATIVE.search(line) or SUCCESS_NARRATIVE.search(line):
                 kept, lab = clean(line, "line")
                 label = label or lab
                 if kept is None:
@@ -156,6 +169,9 @@ def clean(text, kind="info"):
         s = pat.sub(rep, s)
     label, kept, dropped_first = False, [], False
     for i, sent in enumerate(_sentences(s)):
+        if SUCCESS_NARRATIVE.search(sent) or OWNER_NARRATIVE.search(sent) and not NARRATIVE_KEEP.search(sent):
+            dropped_first = dropped_first or not kept
+            continue
         if LABEL.search(sent):
             label = True
         if INTERNAL.search(sent) and KEEP.search(sent):   # essential data rule with an internal identifier: scrub it
@@ -212,14 +228,14 @@ BLOCKING = re.compile(
     r"(?i:yakınsa(ma(dı|yan|mış| ölçütünü sağlamadı)|madı|mıyor)|başarısız|(?<!standart )\bhata(sı|lar)?\b|üretilemedi|hesaplanamadı|"
     r"hesaplanmadı|alınamadı|yapılamadı|oluşturulamadı|hazırlanamadı|bulunamadı|geçersiz|redded|tekil|yükleyin|seçin|seçilmemiş|"
     r"gerekli|en az|değişti|yeniden (hesapla|başlat|çalıştır)|kullanılamıyor|durduruldu|çalıştırılamadı|kesin sonuç olarak sunulmaz)")
-STATE = re.compile(r"(?i:yakınsadı|tamamlandı|uygulandı|kaydedildi|yüklendi)")
+STATE = re.compile(r"(?i:tamamlandı|uygulandı|kaydedildi|yüklendi)")
 _ORIG = {}
 
 
 def route(kind, text):
     """'warning' | 'caption' | None: how a cleaned message is shown."""
     if kind == "success":
-        return "caption" if STATE.search(text) and not BLOCKING.search(text) else None
+        return "warning" if BLOCKING.search(text) else None
     if kind in ("info", "warning"):
         if text.strip() in protected():
             return "caption"            # policy-mandated limitation: verbatim, plain text below the result
@@ -275,16 +291,20 @@ def clean_frame(data):
     df = data.drop(columns=[c for c in data.columns if str(c) in STATUS_COLS])
     if df.shape[1] == 2 and df.iloc[:, 0].astype(str).isin(STATUS_COLS).any():
         df = df.loc[~df.iloc[:, 0].astype(str).isin(STATUS_COLS)]
-    for c in df.columns:                                  # status words inside other cells
-        if pd.api.types.is_object_dtype(df[c]) or pd.api.types.is_string_dtype(df[c]):
-            df = df.assign(**{c: df[c].map(lambda v: _strip_status(v) if isinstance(v, str) else v)})
-            if data[c].astype(str).str.strip().ne("").any() and df[c].astype(str).str.strip().eq("").all():
-                df = df.drop(columns=[c])                 # column held only internal status labels
+    for c in df.columns:
+        if str(c) in ("Yöntem", "Method") and (pd.api.types.is_object_dtype(df[c]) or pd.api.types.is_string_dtype(df[c])):
+            df = df.assign(**{c: df[c].map(_method_text)})
     return df
 
 
 STATUS_WORDS = re.compile(r"\s*(?:—|-|:|\()?\s*\b(?:NUMERICALLY |SCOPED )?(?:NOT CERTIFIED|CERTIFIED|UNVERIFIED|APPROVED|"
                           r"PARTIAL|EXPERIMENTAL|LIMITED EVIDENCE|WITHHELD|GENERATED / UNVERIFIED|NOT EXECUTED|UNSUPPORTED)\b\)?")
+
+
+def _method_text(value):
+    if not isinstance(value, str) or not re.match(r"^(?:EAP|EAPsum|MAP|MLE|ML|MML|WLE|EM)\b", value):
+        return value
+    return re.sub(r"\s*(?:—\s*|\()(?:(?:NOT )?CERTIFIED|PARTIAL|EXPERIMENTAL|UNVERIFIED)\)?$", "", value).strip()
 
 
 def _strip_status(v):
@@ -353,75 +373,139 @@ def _export_text(v):
     return v
 
 
+EXPORT_STATUS_FIELDS = frozenset(STATUS_COLS)
+EXPORT_METHOD_FIELDS = frozenset(("Yöntem", "Method"))
+
+def _export_record(row, header):
+    out = list(row)
+    for i, field in enumerate(header):
+        if i < len(out) and field in EXPORT_STATUS_FIELDS:
+            out[i] = _export_text(out[i])
+        elif i < len(out) and field in EXPORT_METHOD_FIELDS:
+            out[i] = _method_text(_export_text(out[i]))
+    # Explicit key/value metadata, never arbitrary cells or user category text.
+    if len(out) == 2 and out[0] in EXPORT_STATUS_FIELDS:
+        out[1] = _export_text(out[1])
+    return out
+
+
+def _clean_csv(data):
+    import csv
+    import io
+    binary = isinstance(data, bytes)
+    text = data.decode("utf-8") if binary else data
+    bom = text.startswith("\ufeff")
+    raw = text[1:] if bom else text
+    stream = io.StringIO(raw, newline="")
+    reader = csv.reader(stream, strict=True)
+    header, chunks, changed = None, [], False
+    while True:
+        start = stream.tell()
+        try:
+            row = next(reader)
+        except StopIteration:
+            break
+        original = raw[start:stream.tell()]
+        if header is None:
+            header = row
+            chunks.append(original)
+            continue
+        replacement = _export_record(row, header)
+        if replacement == row:
+            chunks.append(original)
+            continue
+        changed = True
+        ending = "\r\n" if original.endswith("\r\n") else "\n" if original.endswith("\n") else "\r" if original.endswith("\r") else ""
+        buf = io.StringIO(newline="")
+        # CRLF ensures both CR and LF inside fields remain properly quoted.
+        csv.writer(buf, lineterminator="\r\n").writerow(replacement)
+        chunks.append(buf.getvalue()[:-2] + ending)
+    if not changed:
+        return data
+    result = ("\ufeff" if bom else "") + "".join(chunks)
+    return result.encode("utf-8") if binary else result
+
+
 def clean_export(data, mime):
-    """Presentation-oriented CSV/XLSX downloads: values, columns and numbers are unchanged byte-for-byte except status label
-    text; ZIP/DOCX/PNG and other payloads (reproducibility packages) are returned untouched."""
+    """Human-readable status fields only; raw ZIP/scripts/manifests and user data stay intact."""
     try:
         if mime == "text/csv" and isinstance(data, (bytes, str)):
-            raw = data.decode("utf-8-sig") if isinstance(data, bytes) else data
-            if not (EXPORT_LABEL.search(raw) or "Python mirt" in raw):
-                return data
-            bom = isinstance(data, bytes) and data.startswith(b"\xef\xbb\xbf")
-            out = "\n".join(_export_line(line) for line in raw.split("\n"))
-            return (("\ufeff" if bom else "") + out).encode("utf-8") if isinstance(data, bytes) else out
+            return _clean_csv(data)
         if mime and "wordprocessingml" in mime and isinstance(data, bytes):
             return _clean_docx(data)
         if mime and "spreadsheetml" in mime and isinstance(data, bytes):
-            import io as _io
+            import io
             from openpyxl import load_workbook
-            wb = load_workbook(_io.BytesIO(data))
+            wb = load_workbook(io.BytesIO(data))
             if any(getattr(ws, "_images", None) or getattr(ws, "_charts", None) for ws in wb.worksheets):
                 return data
             changed = False
             for ws in wb.worksheets:
-                for row in ws.iter_rows():
-                    for cell in row:
-                        if isinstance(cell.value, str) and (EXPORT_LABEL.search(cell.value) or "Python mirt" in cell.value):
-                            cell.value = _export_text(cell.value);changed = True
+                header = [c.value for c in next(ws.iter_rows(), ())]
+                for row in ws.iter_rows(min_row=2):
+                    for i, cell in enumerate(row):
+                        if cell.data_type == "f" or not isinstance(cell.value, str):
+                            continue
+                        field = header[i] if i < len(header) else None
+                        metadata = len(row) == 2 and row[0].value in EXPORT_STATUS_FIELDS and i == 1
+                        value = cell.value
+                        if field in EXPORT_STATUS_FIELDS or metadata:
+                            value = _export_text(value)
+                        elif field in EXPORT_METHOD_FIELDS:
+                            value = _method_text(_export_text(value))
+                        if value != cell.value:
+                            cell.value = value
+                            changed = True
             if not changed:
                 return data
-            buf = _io.BytesIO();wb.save(buf);return buf.getvalue()
+            out = io.BytesIO(); wb.save(out); return out.getvalue()
     except Exception:
         return data
     return data
 
 
 def _clean_docx(data):
-    """Page-built Word downloads: internal status tokens in runs -> short Turkish status; a paragraph left with only a
-    status caption is removed. Tables, numbers, figures and all other text are untouched."""
-    import io as _io
+    """Only explicit generated status metadata; never reinterpret arbitrary paragraphs/cells."""
+    import io
     from docx import Document
-    doc = Document(_io.BytesIO(data));changed = False
-    cells = [c for t in doc.tables for r in t.rows for c in r.cells]
-    for c in cells:   # internal English certification-basis notes (whole cell), never user text or numbers
-        if re.fullmatch(r"(?i)[a-z ,/-]*\bcertified\b[a-z ,/-]*", c.text.strip()) and not STATUS_INLINE.fullmatch(c.text.strip()):
-            for par in c.paragraphs:
-                for run in par.runs:
-                    run.text = ""
-            changed = True
-    for par in list(doc.paragraphs) + [p for c in cells for p in c.paragraphs]:
-        if not STATUS_INLINE.search(par.text):
+    doc = Document(io.BytesIO(data))
+    selected = []
+    for par in doc.paragraphs:
+        if re.match(r"^\s*(?:Bilimsel durum|Sertifika durumu|Durum|Kapsam|DIF|DRF)\s*:", par.text):
+            selected.append(par)
+    for table in doc.tables:
+        if not table.rows:
             continue
-        for run in par.runs:
-            if STATUS_INLINE.search(run.text):
-                run.text = STATUS_INLINE.sub(lambda m: _short(m.group(0).strip("🟢🟡🔴⚪ ").replace(" / SCOPED", "")), run.text);changed = True
-        if re.fullmatch(r"[\W\s]*(?:Bilimsel durum|Durum|Kapsam)?[\s:;.—-]*", par.text) and par._p.getparent() is not None \
-                and par not in [p for c in cells for p in c.paragraphs]:
+        headers = [c.text for c in table.rows[0].cells]
+        for row in table.rows[1:]:
+            for i, cell in enumerate(row.cells):
+                if i < len(headers) and headers[i] in EXPORT_STATUS_FIELDS:
+                    selected.extend(cell.paragraphs)
+            if len(row.cells) == 2 and row.cells[0].text in EXPORT_STATUS_FIELDS:
+                selected.extend(row.cells[1].paragraphs)
+    changed = False
+    for par in selected:
+        text = par.text
+        matches = list(STATUS_INLINE.finditer(text))
+        if not matches:
+            continue
+        # Replace spans across runs without changing unrelated values or formatting.
+        for match in reversed(matches):
+            replacement = _short(match.group(0).strip("🟢🟡🔴⚪ ").replace(" / SCOPED", ""))
+            offset, inserted = 0, False
+            for run in par.runs:
+                end = offset + len(run.text)
+                if end > match.start() and offset < match.end():
+                    lo = max(0, match.start()-offset); hi = min(len(run.text), match.end()-offset)
+                    run.text = run.text[:lo] + (replacement if not inserted else "") + run.text[hi:]
+                    inserted = True
+                offset = end
+        changed = True
+        if par._p.getparent() is doc._element.body and re.fullmatch(r"[\W\s]*(?:Bilimsel durum|Sertifika durumu|Durum|Kapsam)?[\s:;.—-]*", par.text):
             par._p.getparent().remove(par._p)
     if not changed:
         return data
-    buf = _io.BytesIO();doc.save(buf);return buf.getvalue()
-
-
-def _export_line(line):
-    if not (EXPORT_LABEL.search(line) or "Python mirt" in line):
-        return line
-    import csv as _csv, io as _io
-    rows = list(_csv.reader([line]))
-    if len(rows) != 1:
-        return line
-    buf = _io.StringIO();_csv.writer(buf, lineterminator="").writerow([_export_text(c) for c in rows[0]])
-    return buf.getvalue()
+    out = io.BytesIO(); doc.save(out); return out.getvalue()
 
 
 def _wrap_download(fn):
@@ -433,7 +517,9 @@ def _wrap_download(fn):
             mime = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
         if not mime:
             mime = "text/csv" if name.endswith(".csv") else "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" if name.endswith(".xlsx") else None
-        return fn(self, label, clean_export(data, mime), *args, **kwargs)
+        key = str(kwargs.get("key") or "")
+        raw = name == "psikoanaliz_kayip_veri_islenmis.csv" or key.startswith(("repro_", "raw_"))
+        return fn(self, label, data if raw else clean_export(data, mime), *args, **kwargs)
     setattr(call, _FLAG, True)
     return call
 
@@ -452,4 +538,9 @@ def install():
         orig = getattr(DeltaGenerator, name)
         if not getattr(orig, _FLAG, False):
             setattr(DeltaGenerator, name, wrap(orig, name) if wrap is _wrap_message else wrap(orig))
-        setattr(st, name, getattr(st._main, name))
+        shortcut = getattr(st, name, None)
+        # Streamlit shortcuts are bound to _main. Preserve application/test wrappers
+        # rather than replacing an installed download/interception hook on reruns.
+        if (getattr(shortcut, "__self__", None) is st._main and
+                getattr(shortcut, "__func__", None) in (orig, getattr(DeltaGenerator, name))):
+            setattr(st, name, getattr(st._main, name))

@@ -1,0 +1,71 @@
+name: PR248 targeted recovery (temporary validation branch)
+on:
+  push:
+    branches: [recovery/pr248-targeted]
+permissions:
+  contents: read
+jobs:
+  targeted:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      RAYON_NUM_THREADS: '1'
+      PYTHONPATH: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Compile changed sources before installing dependencies
+        run: python -m compileall -q ui/presentation.py ui/equating_view.py tests/test_presentation_narratives.py tests/test_equating_replay_lifecycle.py validation/browser_e2e_missing_roundtrip.py
+      - run: python -m pip install -r requirements.txt
+      - name: Preserve computational sources and scientific contracts
+        run: |
+          git fetch --no-tags --depth=1 origin 244cfdb9bf31cc69393445b04b1eedcbc574f9e1
+          git diff --exit-code 244cfdb9bf31cc69393445b04b1eedcbc574f9e1 HEAD -- core requirements.txt validation/evidence validation/SCIENTIFIC_CERTIFICATION_POLICY.md validation/NON_DIF_IRT_PROTECTED_SOURCES.json
+      - name: Canonical technical notes
+        run: |
+          python tools/ui_technical_notes.py
+          python tools/ui_technical_notes.py --check
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          print("PR248_NOTES="+json.dumps(Path("docs/UI_TECHNICAL_NOTES.md").read_text(encoding="utf-8")))
+          PY
+      - name: Exact six failures and affected regression contracts
+        run: |
+          python -m pytest -q \
+            tests/test_irt_comparison_page.py::test_comparison_page_fits_all_four_models_on_identical_data \
+            tests/test_integration_73_75.py::test_spss_outputs_and_rasch_map_preserve_actual_values \
+            tests/test_integration_73_75.py::test_comparison_requires_matched_solver_and_bad_settings_fail_closed \
+            tests/test_phase2_wright.py::test_rasch_ui_settings_invalidation_and_downloads \
+            tests/test_rasch_61_wright.py::test_default_61_nodes_wright_outputs_are_the_fit_and_library_eap \
+            tests/test_rasch_61_wright.py::test_explicit_21_nodes_reproduce_frozen_phase2_evidence \
+            tests/test_presentation_narratives.py \
+            tests/test_equating_replay_lifecycle.py \
+            tests/test_presentation.py::test_classifier_keeps_data_messages_and_labels_uncertified \
+            tests/test_presentation.py::test_technical_notes_documentation_is_current \
+            tests/test_presentation.py::test_box_policy_two_exceptions \
+            tests/test_presentation.py::test_analysis_scripts_dialog_closed_by_default_and_no_refit \
+            tests/test_universal_academic_capture.py::test_graphic_selection_updates_word_without_refitting \
+            tests/test_missing_advisor.py tests/test_missing_completion_ui.py \
+            --junitxml=/tmp/pr248-targeted.xml
+      - name: Existing Chromium test dependency
+        if: always()
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Missing-data browser flow only
+        if: always()
+        run: python validation/browser_e2e_missing_roundtrip.py --output /tmp/missing-roundtrip
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pr248-targeted-${{ github.sha }}
+          path: |
+            /tmp/pr248-targeted.xml
+            /tmp/missing-roundtrip/
+            docs/UI_TECHNICAL_NOTES.md
