@@ -229,6 +229,10 @@ def report(outcome,person_ids=None):
  ids=list(x.index) if person_ids is None else list(person_ids)
  for method in ('EAP','MAP'):
   score=mirt.fscores(scoring,x.to_numpy() if outcome.get('missing') is None else x.where(x>=0).to_numpy(),method=method,n_quadpts=outcome['settings']['n_quadpts'],person_ids=ids)
+  if method=='MAP' and scoring is not f:
+   from core.irt_mirt_scoring_refinement import refine_map_scores
+   score,diagnostics=refine_map_scores(scoring,x.to_numpy() if outcome.get('missing') is None else x.where(x>=0).to_numpy(),score)
+   frames['MAPDiagnostics']=diagnostics
   rows=pd.DataFrame(np.asarray(score.theta),columns=[f'F{j+1}' for j in range(q)]);rows.insert(0,'ID',ids)
   if method=='EAP':
    for j in range(q):rows[f'Posterior_SD_F{j+1}']=np.asarray(score.standard_error)[:,j]
