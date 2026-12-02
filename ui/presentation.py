@@ -61,6 +61,23 @@ STATUS_COLS = ("Bilimsel durum", "Kanıt durumu", "Kanıt", "Sertifika", "Sertif
                "Bilimsel sertifika (kapsamlı)")
 TECH_EXPANDERS = re.compile(r"(?i)(bilimsel kapsam|doğrulama kapsamı|kanıt durumu|destek matrisi|teknik ayrıntı|kestirim özeti|quadrature|"
                             r"gerçek destek)")
+# Presentation narratives (model definitions, parameterization, output menus, generic comparison instructions,
+# verification/engine provenance). Dropped sentence-wise on screens and in academic DOCX; never applied to errors,
+# blocking/convergence messages or policy-protected notices. General method text lives in the user guide.
+NARRATIVE = re.compile(
+    r"(?i:^\s*(?:Rasch|1PL|2PL|3PL|4PL)\s*:\s|\ba\s*=\s*1\s*;|θ\s*~\s*N\(0,\s*1\)\.?$|serbest-σ Rasch|aynı ölçek değildir|"
+    r"^\s*Çıktılar\s*:|^\s*Varsayılan(:| seçimler)|Seçimler (yalnızca|hesaplamayı)|Bu kutucuklar yalnızca|^\s*ICC/IIF/TIF:|^\s*Kaynak:\s*v|"
+    r"^\s*\d+ yöntem\.$|Yalnızca bu oturumda aynı madde verisi|Karşılaştırma için aynı veriyle en az|AIC/BIC karşılaştırması .MTK: Karşılaştırma|"
+    r"Dört modeli aynı veriyle kestirmek|klasik ML AIC/BIC karşılaştırmasına dahil edilmez|^\s*Tek boyutlu ikili MTK \||marjinal (ML|maksimum olabilirlik) \(EM\)|"
+    r"^\s*Andrich \(1978\) RSM:|^\s*a: ayırt edicilik; b:|^\s*Wald: mevcut eşzamanlı|^\s*ML: marjinal logLik|^\s*Sıralı kategoriler: GRM|"
+    r"sıkı referans|bağımsız bilimsel geçerli|doğrulanmış bulgu|bağımsız özdeşlik denetim|doğrulanmış ortak çok gruplu|dört yüzeyli doğrulama|"
+    r"doğrulama tamamlandı|formel DIF veya parametre GA üretmez|^\s*Düşük AIC/BIC göreli uyum|ortak-serbest-a 1PL desteklenmiyor|^\s*Ortak serbest a 1PL değildir)")
+NARRATIVE_FORCE = re.compile(   # provenance/parameterization notes even when they mention convergence
+    r"(?i:\bR mirt\b|sıkı referans|Varsayılan D4 ayarları|^\s*1PL Lord: ayrı Rasch|^\s*2PL Lord: ML \+ Oakes|^\s*NRM yalnız Oakes SH|"
+    r"^\s*MAP: logposterior değişimi|Küçük grid önerilmez|^\s*Bu sayfa PCM değildir|PCM yalnızca iç içe model karşılaştırmasında alternatif|"
+    r"belgelenmiş eşitlik kısıtı|sekmesinde a=1 sabittir|^\s*\*\*Kestirim:\*\* RaschPy|^\s*\*\*Desteklenmeyen özellikler\*\*)")
+NARRATIVE_KEEP = re.compile(r"(?i:yakınsama(dı|yan|mış| ölçütünü sağlamadı)|yakınsamadı|başarısız|\bhata|üretilemedi|oluşturulamadı|"
+                            r"hesaplanamadı|geçersiz|reddedil)")
 _FLAG = "__presentation__"
 
 
@@ -112,11 +129,11 @@ def clean(text, kind="info"):
         strong = re.search(r"(?i)sertifik|certif|withheld|eşdeğerlik kanıtı|validation/|NOT EXECUTED|UNVERIFIED", s)
         if strong and not KEEP.search(s):
             return None, bool(LABEL.search(s))
-        if not (strong or INTERNAL.search(s)):
+        if not (strong or INTERNAL.search(s) or NARRATIVE.search(s) or NARRATIVE_FORCE.search(s)):
             return s, False
         lines, label = [], False
         for line in s.split("\n"):
-            if STRONG.search(line) or INTERNAL.search(line) or LABEL.search(line):
+            if STRONG.search(line) or INTERNAL.search(line) or LABEL.search(line) or NARRATIVE.search(line) or NARRATIVE_FORCE.search(line):
                 kept, lab = clean(line, "line")
                 label = label or lab
                 if kept is None:
@@ -138,6 +155,9 @@ def clean(text, kind="info"):
         if INTERNAL.search(sent) and KEEP.search(sent):   # essential data rule with an internal identifier: scrub it
             sent = re.sub(r"\s*\([^()]*\b(?:core|ui|reports)\.\w+[^()]*\)|\s*\(doğrulandı\)", "", sent)
             sent = re.sub(r"\b(\w+ )?motoru(?=[:\s])", lambda m: (m.group(1) or "").rstrip(), sent)
+        if NARRATIVE_FORCE.search(sent) or NARRATIVE.search(sent) and not NARRATIVE_KEEP.search(sent):
+            dropped_first = dropped_first or not kept
+            continue
         if INTERNAL.search(sent) or TECH.search(sent) and (not KEEP.search(sent) or (STRONG.search(sent) and not FAIL.search(sent))):
             dropped_first = dropped_first or not kept
             continue
