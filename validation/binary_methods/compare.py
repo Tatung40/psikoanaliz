@@ -12,13 +12,18 @@ MODELS=dict(zip(("1PL","2PL","3PL","4PL"),(OneParameterLogistic,TwoParameterLogi
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def native(model,p):
  obj=MODELS[model](len(p))
- params=dict(discrimination=p.a.to_numpy(),difficulty=p.b.to_numpy())
+ params=dict(difficulty=p.b.to_numpy())
+ if model!="1PL":params["discrimination"]=p.a.to_numpy()
+ elif not np.array_equal(p.a.to_numpy(),np.ones(len(p))):raise ValueError("fixed 1PL requires unit slopes")
  if model in ("3PL","4PL"):params["guessing"]=p.c.to_numpy()
  if model=="4PL":params["upper"]=p.d.to_numpy()
  obj.set_parameters(**params);obj._is_fitted=True
  return obj
-def run(out):
+def run(out,cached_reference=None):
  out=Path(out);out.mkdir(parents=True,exist_ok=True);started=time.perf_counter()
+ if cached_reference:
+  import shutil
+  shutil.copytree(Path(cached_reference),out,dirs_exist_ok=True)
  report=dict(versions={p:version(p) for p in ("mirt","numpy","scipy","pandas")},api=str(inspect.signature(mirt.fscores)),protocol_sha256=sha(Path(__file__).with_name("PROTOCOL.json")),models={},new_item_calibrations=0,monte_carlo=0)
  assert report["versions"]["mirt"]=="1.2.0"
  manifest=[]
@@ -38,9 +43,10 @@ def run(out):
   report["models"][model]=dict(data_sha256=sha(source),item_sha256=sha(coef),response_sha256=sha(folder/"responses.csv"),rows=len(x),methods={})
   manifest.append(dict(model=model))
  (out/"manifest.json").write_text(json.dumps(manifest))
- completed=subprocess.run(["Rscript",str(Path(__file__).with_name("reference.R")),str(out.resolve())],capture_output=True,text=True,timeout=180)
- (out/"R_stdout.txt").write_text(completed.stdout);(out/"R_stderr.txt").write_text(completed.stderr)
- if completed.returncode:raise RuntimeError("R batch failed; original stdout/stderr retained")
+ if not cached_reference:
+  completed=subprocess.run(["Rscript",str(Path(__file__).with_name("reference.R")),str(out.resolve())],capture_output=True,text=True,timeout=180)
+  (out/"R_stdout.txt").write_text(completed.stdout);(out/"R_stderr.txt").write_text(completed.stderr)
+  if completed.returncode:raise RuntimeError("R batch failed; original stdout/stderr retained")
  for model in MODELS:
   folder=out/model;p=pd.read_csv(folder/"items.csv");x=pd.read_csv(folder/"responses.csv").to_numpy(float);obj=native(model,p)
   rr=json.loads((folder/"R_report.json").read_text());record=report["models"][model];record["R"]=rr
@@ -67,10 +73,19 @@ def run(out):
      fine=mirt.fscores(obj,xx,method=method,n_quadpts=481)
      rec["python_quadrature_max"]=float(max(np.max(abs(np.asarray(fine.theta).ravel()-theta)),np.max(abs(np.asarray(fine.standard_error).ravel()-se))))
      rec["quadrature_pass"]=bool(rec["python_quadrature_max"]<=1e-6 and rr["methods"][method]["quadrature_delta"]<=1e-6)
+    if method in ("MAP","ML","WLE"):
+     from core.irt_binary_methods import modal_diagnostics
+     dp=modal_diagnostics(obj,xx[use],theta[use],method);dr=modal_diagnostics(obj,xx[use],ref.theta.to_numpy()[use],method)
+     rec["KKT"]={engine:float(np.max(abs(d["projected_score"])))for engine,d in (("Python",dp),("R",dr))}
+     rec["objective_max"]=float(np.max(abs(dp["objective"]-dr["objective"])))
+     rec["stationarity_pass"]=max(rec["KKT"].values())<=1e-5
+     rec["objective_pass"]=rec["objective_max"]<=1e-6
     rec["status"]="MEASURED / GATES PASS" if all(rec[k] for k in rec if k.endswith("_pass")) else "FAIL"
    except Exception as e:rec.update(status="FAIL",error=type(e).__name__+": "+str(e));(folder/("Python_"+method+"_error.txt")).write_text(traceback.format_exc())
  report["elapsed_seconds"]=time.perf_counter()-started
  report["status"]="MEASURED_NOT_CERTIFIED"
  (out/"report.json").write_text(json.dumps(report,indent=2,allow_nan=False))
  print("BINARY_METHOD_REPORT="+json.dumps(report))
-if __name__=="__main__":run(sys.argv[1])
+ archive={str(p.relative_to(out)):p.read_text()for p in out.rglob("*")if p.is_file()and p.suffix in(".json",".csv",".txt")and p.name!="calibration_data.csv"}
+ print("BINARY_METHOD_ARCHIVE="+json.dumps(archive))
+if __name__=="__main__":run(sys.argv[1],sys.argv[2]if len(sys.argv)>2 else None)

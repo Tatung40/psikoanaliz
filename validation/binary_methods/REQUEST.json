@@ -1,1 +1,1 @@
-{"revision":2,"purpose":"three independent native 1PL/2PL MAP calibration pairs, prospective new prior profiles","R_fits":3,"Python_fits":3}
+{"revision":3,"purpose":"cached scoring recovery: no R execution or item recalibration"}
