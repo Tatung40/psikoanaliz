@@ -10,7 +10,7 @@ permissions:
   actions: read
 jobs:
   reference:
-    if: github.event_name == 'push' && !contains(github.event.head_commit.message, 'cached-recovery')
+    if: github.event_name == 'push' && !contains(github.event.head_commit.message, 'cached-recovery') && !contains(github.event.head_commit.message, 'cache-inspection')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -83,3 +83,25 @@ jobs:
           name: binary-cached-recovery-${{ github.sha }}
           path: validation-output/
           if-no-files-found: error
+  cache-inspection:
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, 'cache-inspection')
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: binary-methods-47d2f7d033c47d6a16b8d51604b0a3e20b0829da
+          run-id: 46874707082
+          github-token: ${{ github.token }}
+          path: original
+      - name: Read original failure without fitting
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          root=Path("original")
+          for p in root.rglob("*"):
+              if p.is_file() and (p.suffix==".txt" or p.name.endswith("report.json")):
+                  print(str(p)+": "+p.read_text())
+          print("ITEM_MAP_ORIGINAL_ARCHIVE="+json.dumps({str(p.relative_to(root)):p.read_text() for p in root.rglob("*") if p.is_file() and p.suffix in (".csv",".json",".txt") and p.name!="data.csv"}))
+          PY
