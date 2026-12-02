@@ -33,6 +33,7 @@ def test_archive_and_output_specific_scientific_gates():
         assert report["calibration_count"]==0 and report["ID_order"]=="EXACT"
         assert report["N"]==32 and report["GH"]==15 and report["source_fit_converged"]
         assert report["R"]["version"]=="1.48"
+        assert report["R"]["constraints_valid"]
         assert report["R"]["execution"]=="SAVED ESTIMATES / NO M-STEP"
         c=report["checks"]
         assert c["IIF"]["tolerance"]==criteria["mapping_information"]
@@ -48,3 +49,10 @@ def test_archive_and_output_specific_scientific_gates():
             else:
                 assert key=="MAP" and "WITHHELD" in v["status"]
         assert all(z["score_error"]<=1e-5 and z["hessian_error"]<=1e-4 for z in report["derivative_audit"])
+
+    # Never promote the near-identical but unsuccessful M255 MAP result.
+    r0=r["reports"]["M255_fixed"]
+    assert "WITHHELD" in r0["checks"]["MAP"]["status"]
+    assert r0["physical_MAP"]["Python"]["max_projected_gradient"]>1e-5
+    assert r0["R"]["MAP_all_converged"] is False
+    assert r["reports"]["EFA_fixed"]["checks"]["MAP"]["status"]=="PASS"

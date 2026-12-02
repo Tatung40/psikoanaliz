@@ -38,7 +38,7 @@ jobs:
       - name: Targeted production, UI, exports and frozen evidence (ZERO calibrations)
         run: |
           python -m compileall -q core/mirt_advanced.py core/mirt_advanced_report.py ui/irt_multidim_view.py validation/mirt_numerical_closure
-          python -m pytest -q tests/test_mirt_logspace_production.py tests/test_mirt_precision_contract.py tests/test_mirt_numerical_closure.py tests/test_mirt_core_integrity.py tests/test_mirt_core_archive.py tests/test_mirt_cfa_phase2.py tests/test_mirt_phase3_closure.py tests/test_universal_academic_capture.py::test_graphic_selection_updates_word_without_refitting
+          python -m pytest -q tests/test_mirt_logspace_production.py tests/test_mirt_precision_contract.py tests/test_mirt_numerical_closure.py tests/test_mirt_micro_closure.py tests/test_mirt_core_integrity.py tests/test_mirt_core_archive.py tests/test_mirt_cfa_phase2.py tests/test_mirt_phase3_closure.py tests/test_universal_academic_capture.py::test_graphic_selection_updates_word_without_refitting
           python -m validation.mirt_numerical_closure.runner --audit validation/mirt_numerical_closure/EVIDENCE.json
 
   micro-fixed-reference:
