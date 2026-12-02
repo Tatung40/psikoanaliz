@@ -125,6 +125,7 @@ def test_actual_script_replay_uses_selected_method_and_frozen_dependency(tmp_pat
         assert code and "person_scores"in code and "WLE"in code
         script=tmp_path/"analysis.py";script.write_text(code)
         namespace={"__name__":"__main__","__file__":str(script)}
+        monkeypatch.setattr(sys,"argv",[str(script)])
         exec(compile(code,str(script),"exec"),namespace)
         pd.testing.assert_frame_equal(namespace["results"][-1],people)
         assert len(log.read_text().splitlines())==2  # initial cache lookup and replay; ZERO optimizations

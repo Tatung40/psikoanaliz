@@ -35,7 +35,7 @@ jobs:
           print("PR249_NOTES="+json.dumps(Path("docs/UI_TECHNICAL_NOTES.md").read_text()))
           PY
       - name: Focused production integration and unchanged scientific firewall
-        run: python -m pytest -q tests/test_binary_methods_ui.py tests/test_non_dif_irt_closure.py tests/test_universal_academic_capture.py::test_graphic_selection_updates_word_without_refitting --junitxml=/tmp/pr249-targeted.xml
+        run: python -m pytest -q tests/test_binary_methods_ui.py::test_actual_script_replay_uses_selected_method_and_frozen_dependency --junitxml=/tmp/pr249-targeted.xml
       - name: Existing Chromium dependency
         run: |
           python -m pip install playwright

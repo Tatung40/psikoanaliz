@@ -3,8 +3,8 @@
 ## Kapsam ve izolasyon
 
 Çalışma dalı: `feature/binary-estimation-methods`. Mevcut ML, 3PL/4PL MAP,
-EAP, DIF ve MIRT yolları değiştirilmez. Yeni modüller henüz ortak UI/raporlara
-bağlanmaz: Claude'un eşzamanlı UI temizliği birleşmeden entegrasyon veya merge yapılmaz.
+EAP, DIF ve MIRT yolları değiştirilmez. Phase A arşivinin ardından modüller ortak UI ve raporlara bağlanır;
+üretim sözleşmesi ve çıkarım sınırları PRODUCTION_INTEGRATION.md'dedir.
 Bu belge ayrı yöntem belgesidir; merkezi kullanıcı kılavuzu değiştirilmez.
 
 ## Birey yöntemleri

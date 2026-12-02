@@ -58,7 +58,9 @@ def run(out):
                     original=install_cache()
                     try:
                         namespace={"__name__":"__main__","__file__":str(out/"replay.py")}
-                        exec(compile(script,str(out/"replay.py"),"exec"),namespace)
+                        argv=sys.argv;sys.argv=[str(out/"replay.py")]
+                        try:exec(compile(script,str(out/"replay.py"),"exec"),namespace)
+                        finally:sys.argv=argv
                         score_results=[r for r in namespace["results"]if isinstance(r,pd.DataFrame)and"Yetenek (θ)"in r]
                         assert any("Yöntem"in r and r["Yöntem"].eq("WLE").all()for r in score_results)
                     finally:mirt.fit_mirt=original

@@ -347,7 +347,7 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
     elif model in ('GRM','PCM','GPCM','NRM') and report.metadata.get('Yakınsama') is True and not report.errors:
         _polytomous_inference(saved,report,cols,model)
     _charts(report,outputs,charts,cols,model)
-    _academic_word(saved,model,cols,report.global_fit,people=people,person_method=person_method)
+    _academic_word(saved,model,cols,report.global_fit,people=people if outputs['persons'] else None,person_method=person_method)
 
 
     if outputs['persons']:
