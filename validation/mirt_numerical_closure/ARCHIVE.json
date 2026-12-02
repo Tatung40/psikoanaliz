@@ -1,6 +1,7 @@
 {
-  "primary_run": 46808423800,
-  "primary_head": "f2ab7de484e4f4c06419187d94ee26612cc10f69",
-  "EFA_protocol": "141710a078bcaa0ebdc61246e942a11985c4a594",
-  "no_primary_refit": true
+  "revision": 2,
+  "mode": "own-start precision continuation only",
+  "source_run": 46810495426,
+  "protocol_commit": "aab72b284ef6f9b04955d6aca6d2f089f3b8d988",
+  "never_repeat_primary_or_cold_fits": true
 }
