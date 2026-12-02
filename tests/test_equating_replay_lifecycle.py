@@ -57,8 +57,8 @@ def test_cached_network_simultaneous_restores_real_producers(restore,tmp_path,mo
     indices=[i for i,c in enumerate(rec.calls)if c["module"]=="ui.equating_view"and c["function"]==target]
     assert len(indices)==1
     index=indices[0]
-    tail='r=results['+str(index)+']\\n'
-    tail+='import json\\njson.dump({key:frame.to_json(orient="split",double_precision=15)for key,frame in r["tables"].items()},open("actual.json","w"))\\n'
+    tail='r=results['+str(index)+']\n'
+    tail+='import json\njson.dump({key:frame.to_json(orient="split",double_precision=15)for key,frame in r["tables"].items()},open("actual.json","w"))\n'
     replay(rec,tmp_path,tail)
     actual=json.loads((tmp_path/"actual.json").read_text())
     for key,expected in restored["result"]["tables"].items():
