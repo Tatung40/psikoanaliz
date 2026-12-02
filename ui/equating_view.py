@@ -54,12 +54,19 @@ def _hash(*parts):
 
 def _cached(page, key, compute):
     """Session-local, one result per page; recomputed only when an input hash changes. Failures are never cached."""
+    from core.reproducible import _ACTIVE, displayed
     store = st.session_state.get(KEY, {})
     if store.get(page, {}).get("key") != key:
         store.pop(page, None)
+        recorder = _ACTIVE.get();start = len(recorder.keep) if recorder is not None else 0
         result = compute()  # raises on refusal: nothing is stored
+        produced = list(recorder.keep[start:]) if recorder is not None else []
         store = st.session_state.setdefault(KEY, {})
-        store[page] = dict(key=key, result=result, bundle=None)
+        store[page] = dict(key=key, result=result, bundle=None, producers=produced)
+    else:
+        # Cached result shown on a rerun/navigation: link the recorded producer outputs again (no recomputation), so
+        # the Akademik Word and script lifecycle survive exactly as for other cached pages.
+        displayed(*store[page].get("producers", ()))
     return store[page]
 
 

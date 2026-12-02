@@ -308,16 +308,32 @@ def _wrap_expander(fn):
     return call
 
 
-EXPORT_LABEL = re.compile(r"\b(?:NUMERICALLY |SCOPED )?(?:GENERATED / UNVERIFIED|NOT CERTIFIED|CERTIFIED|UNVERIFIED|APPROVED|PARTIAL|"
+EXPORT_LABEL = re.compile(r"\b(?:NUMERICALLY |SCOPED )?(?:GENERATED / UNVERIFIED|EXPLORATORY|NOT CERTIFIED|CERTIFIED|UNVERIFIED|APPROVED|PARTIAL|"
                           r"EXPERIMENTAL|LIMITED EVIDENCE|WITHHELD|NOT EXECUTED)\b")
 
 
+_SHORT = {"EXPLORATORY": "Keşifsel"}
+
+
+def _short(token):
+    t = token.strip()
+    return _SHORT.get(t) or short_status(t) if EXPORT_LABEL.fullmatch(t) or t in _SHORT else t
+
+
 def _export_text(v):
-    """Internal certification labels in exported cells -> the same short Turkish status the screen uses ('' if none)."""
-    if "Python mirt" in v:
-        for pat, rep in SCRUB[:-1]:
-            v = pat.sub(rep, v)
-    return EXPORT_LABEL.sub(lambda m: short_status(m.group(0)), v).strip(" —-:;") if EXPORT_LABEL.search(v) else v
+    """Only cells that ARE status labels (optionally 'LABEL — note') change; arbitrary text is left as is.
+    'LABEL — engine/validation note' keeps the status and drops the note; engine versions are never touched."""
+    s = v.strip()
+    head, sep, note = s.partition(" — ")
+    parts = [p for p in re.split(r"\s*/\s*", head) if p]
+    if parts and all(EXPORT_LABEL.fullmatch(p) or p in _SHORT or p in ("Doğrulanmamış", "Deneysel", "Sunulmaz", "Sınırlı kanıt") for p in parts):
+        status = " / ".join(dict.fromkeys(x for x in (_short(p) for p in parts) if x))
+        if sep and not re.search(r"R mirt|Python mirt|eşlendi|doğrula|referans|fixture|fikstür", note):
+            return f"{status} — {note}" if status else note
+        return status
+    if re.search(r"\(Python mirt [^()0-9]*\)", s):
+        return re.sub(r"\s*\(Python mirt [^()0-9]*\)", "", v)
+    return v
 
 
 def clean_export(data, mime):
@@ -335,6 +351,8 @@ def clean_export(data, mime):
             import io as _io
             from openpyxl import load_workbook
             wb = load_workbook(_io.BytesIO(data))
+            if any(getattr(ws, "_images", None) or getattr(ws, "_charts", None) for ws in wb.worksheets):
+                return data
             changed = False
             for ws in wb.worksheets:
                 for row in ws.iter_rows():

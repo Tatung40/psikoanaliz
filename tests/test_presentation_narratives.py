@@ -52,3 +52,29 @@ def test_csv_xlsx_exports_keep_values_and_replace_internal_labels_with_short_sta
     ws2 = load_workbook(io.BytesIO(clean_export(buf.getvalue(), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"))).active
     assert [c.value for c in ws2[2]] == ["M1", 0.5, "Sunulmaz"]                               # withholding stays visible
     assert clean_export(b"PK\x03\x04zip", "application/zip") == b"PK\x03\x04zip"              # packages untouched
+
+
+@pytest.mark.parametrize("cell,expected", [
+    ("EXPLORATORY / Doğrulanmamış — 2PL S-X² yalnız LSAT7 örneğinde R mirt ile eşlendi", "Keşifsel / Doğrulanmamış"),
+    ("WITHHELD — sınırda parametre", "Sunulmaz — sınırda parametre"),      # result-specific limitation kept
+    ("Python mirt 1.2.0", "Python mirt 1.2.0"),                           # no orphaned version values
+    ("EAP (Python mirt fscores)", "EAP"),
+    ("My PARTIAL item text", "My PARTIAL item text"),                     # user text never rewritten
+])
+def test_export_cells_change_only_when_they_are_status_labels(cell, expected):
+    from ui.presentation import _export_text
+    assert _export_text(cell) == expected
+
+
+def test_xlsx_cleaning_preserves_sheets_types_formulas_and_formats():
+    import io
+    from openpyxl import Workbook, load_workbook
+    from ui.presentation import clean_export
+    wb = Workbook(); ws = wb.active; ws.title = "Madde_Uyumu"
+    ws.append(["Madde", "p", "Toplam", "Durum"]); ws.append(["M1", 0.0123, "=B2*2", "NOT CERTIFIED"])
+    ws["B2"].number_format = "0.000"; wb.create_sheet("İkinci")["A1"] = 7
+    buf = io.BytesIO(); wb.save(buf)
+    out = load_workbook(io.BytesIO(clean_export(buf.getvalue(), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")))
+    a = out["Madde_Uyumu"]
+    assert out.sheetnames == ["Madde_Uyumu", "İkinci"] and a["B2"].value == 0.0123 and a["B2"].number_format == "0.000"
+    assert a["C2"].value == "=B2*2" and a["D2"].value == "Doğrulanmamış" and out["İkinci"]["A1"].value == 7
