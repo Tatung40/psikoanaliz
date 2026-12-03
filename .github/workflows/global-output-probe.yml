@@ -1,4 +1,4 @@
-name: Independent R expected-information recovery (no fits or rescoring)
+name: Ordinal EAPsum fixed-parameter reference (no item fits)
 on:
   push:
     branches: [validation/global-output-closure]
@@ -30,8 +30,8 @@ jobs:
               p.parent.mkdir(parents=True,exist_ok=True)
               p.write_text(content)
           PY
-      - run: Rscript validation/global_output_closure/reference_information.R validation-output/reference
-      - run: python -m validation.global_output_closure.matched validation-output/global-matched validation-output/reference
+      - run: Rscript validation/global_output_closure/reference_eapsum.R validation-output/reference
+      - run: python -m validation.global_output_closure.eapsum_compare validation-output/reference
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: expected-information, path: validation-output/}

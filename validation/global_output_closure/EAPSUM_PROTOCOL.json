@@ -1,0 +1,43 @@
+{
+  "status": "PROSPECTIVE / NO RESULTS EXAMINED",
+  "models": [
+    "GRM",
+    "PCM",
+    "GPCM"
+  ],
+  "method": "EAPsum",
+  "estimand": "Posterior mean and SD conditioned on the ordinal integer sum score, not the full response pattern; N(0,1) prior",
+  "source": "Same immutable R coefficients and complete rows1..34 from ORIGINAL_EVIDENCE.json",
+  "exclusions": [
+    "NRM automatic code sums have no category-relabeling invariant measurement meaning",
+    "Any missing response: refuse rather than substitute pattern EAP or impute"
+  ],
+  "R_API": "Actual mirt::fscores(method='EAPsum',full.scores=TRUE,full.scores.SE=TRUE), frozen coefficients, all calibration-data rows plus diagnostic rows to preserve category structure; no TOL iterations or covariance calculation",
+  "quadrature": {
+    "Python": [
+      241,
+      481
+    ],
+    "R": [
+      2001,
+      4001
+    ],
+    "R_theta_lim": [
+      -10,
+      10
+    ],
+    "max_absolute_refinement_difference": 0.000001
+  },
+  "criteria": {
+    "theta_max_absolute": 0.001,
+    "SD_absolute_plus_relative": [
+      0.00001,
+      0.001
+    ],
+    "row_score_mapping": "exact",
+    "same_sum_same_score": "exact numerical lookup identity"
+  },
+  "rationale": "Reuse existing #249 EAPsum numerical contract; no confidence/credible interval coverage claim. The Lord–Wingersky score-distribution recursion is not a response-pattern EAP substitute.",
+  "new_item_calibrations": 0,
+  "Monte_Carlo": 0
+}
