@@ -1,0 +1,33 @@
+name: Batch 2 cached browser artifact audit
+on:
+  push:
+    branches: [development/global-scientific-batch2]
+    paths: ['validation/global_output_batch2/BROWSER_AUDIT_REQUEST.json']
+permissions: {contents: read, actions: read}
+jobs:
+  cached-export-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: Tatung40/psikoanaliz
+          run-id: 47157063660
+          name: batch2-rsm-browser
+          path: cached-browser
+      - name: Inspect saved exports only; no fits or scoring
+        run: |
+          python - <<'PY'
+          import csv,json,zipfile
+          from pathlib import Path
+          from collections import Counter
+          for path in sorted(Path('cached-browser').rglob('*.csv')):
+              rows=list(csv.DictReader(path.open(encoding='utf-8-sig',newline='')))
+              print('CSV_AUDIT='+json.dumps(dict(file=str(path),rows=len(rows),method_counts=dict(Counter(r.get('Yöntem','<input>')for r in rows))),ensure_ascii=False))
+          for path in sorted(Path('cached-browser').rglob('*analysis.zip')):
+              with zipfile.ZipFile(path)as z:
+                  m=json.loads(z.read('analysis-input.json'))
+              calls=[dict(index=i,module=c['module'],function=c['function'],method=dict(c.get('arguments',{}).get('values',[])).get('method'))for i,c in enumerate(m['calls'])if c['function']in('fit','person_scores')]
+              print('REPLAY_AUDIT='+json.dumps(dict(file=str(path),calls=calls,unsupported=m['unsupported']),ensure_ascii=False))
+          PY
