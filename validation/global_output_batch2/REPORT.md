@@ -35,3 +35,6 @@ Unenumerated analysis routes, figures, formats and estimands are not implicitly 
 See REMAINING_PROTOCOLS.md for prerequisites, independent calibration-cluster precision and cost limitations. No prospective cost estimate is described as observed runtime. No large campaign is launched.
 
 GLOBAL SCIENTIFIC OUTPUT CLOSURE: NO.
+
+## Main regression checkpoint
+Main run47102583167 at4fca4f14ec4f7f86c70726116cfbc083c5bc9515 completed with2432passed/39skipped/2failed. The DIF failure was cross-session process-global duplicate-notice state; PR254 moves it to execution-local ContextVar state. The MIRT cache test assumed pre-PR253 missing live parent behavior; it now tests both genuine live-parent recovery and recipe-only histories without weakening report-content/cache assertions. PR254 target run47116675551 passed51tests in2.39s; mandatory CI remains required. No Batch2 production change is applied before green main. INTEGRATION_PENDING.json preserves prepared source and test changes only; it is not executed production code or a certificate.
