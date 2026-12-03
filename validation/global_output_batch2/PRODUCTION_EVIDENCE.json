@@ -1,0 +1,57 @@
+{
+  "scope": "RSM production acceptance only; no new scientific certification",
+  "main_before_integration": {
+    "sha": "f828c86ace7a2dac520ab8665c0e1df0a50b7427",
+    "run": 47121932654,
+    "passed": 2436,
+    "skipped": 39
+  },
+  "targeted_recovery": {
+    "run": 47157063660,
+    "source_head": "60e123a2db1ecd5d36d7e2787dcbfd9b4bbcedfe",
+    "passed": 3,
+    "failed": 0,
+    "seconds": 26.5
+  },
+  "browser": {
+    "run": 47160016482,
+    "source_head": "23505a3fbc0f96cfbd13920ef9c01c81f3271d51",
+    "job": 144444575932,
+    "report": {
+      "MAP": {
+        "rows": 300,
+        "CSV_XLSX": true,
+        "DOCX": true,
+        "script": true,
+        "ZIP": true,
+        "recorded_item_calibrations": 1
+      },
+      "MLE": {
+        "rows": 300,
+        "CSV_XLSX": true,
+        "DOCX": true,
+        "script": true,
+        "ZIP": true,
+        "recorded_item_calibrations": 1
+      },
+      "EAPsum": {
+        "rows": 300,
+        "CSV_XLSX": true,
+        "DOCX": true,
+        "script": true,
+        "ZIP": true,
+        "recorded_item_calibrations": 1
+      },
+      "seconds": 21.790529616,
+      "scientific_item_calibrations": 0,
+      "Monte_Carlo": 0
+    }
+  },
+  "new_scientific_item_calibrations": 0,
+  "Monte_Carlo": 0,
+  "original_failed_runs_preserved": [
+    47139215982,
+    47157063660
+  ],
+  "definition": "Browser diagnostic rows are not independent calibration replications or CI-coverage evidence."
+}

@@ -270,7 +270,10 @@
   {
     "screen": "ui/irt_rsm_view.py",
     "core_imports": [
-      "core.irt_rsm"
+      "core.irt_rsm",
+      "core.irt_rsm_person_methods.SCORING_VERSION",
+      "core.irt_rsm_person_methods.supported_methods",
+      "core.reproducible"
     ],
     "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
   },

@@ -17,19 +17,18 @@
     "AVAILABLE WITH LIMITED EVIDENCE": 41
   },
   "counts_after": {
-    "AVOIDABLE WITHHOLDING": 14,
+    "AVAILABLE AND VALIDATED": 308,
     "REQUIRES INFERENTIAL VALIDATION": 101,
     "NOT APPLICABLE": 22,
     "METHODOLOGICALLY UNDEFINED": 13,
     "UNSUPPORTED RUNTIME": 75,
-    "AVAILABLE AND VALIDATED": 294,
     "AVAILABLE WITH LIMITED EVIDENCE": 41,
     "REQUIRES NUMERICAL VALIDATION": 139
   },
   "total_cells": 699,
-  "avoidable_withholding_within_this_inventory": 14,
+  "avoidable_withholding_within_this_inventory": 0,
   "global_avoidable_withholding_count": null,
-  "rsm_runtime_enabled": false,
+  "rsm_runtime_enabled": true,
   "cells": [
     {
       "module": "IRT",
@@ -38,7 +37,7 @@
       "data_condition": "rsm_se_frozen_sigma_point/complete_nonextreme",
       "output": "posterior_mode",
       "before": "REQUIRES NUMERICAL VALIDATION",
-      "after": "AVOIDABLE WITHHOLDING",
+      "after": "AVAILABLE AND VALIDATED",
       "reason": "Actual R mirt1.48 fixed-point reference; free sigma=.978298816, J8/C4, only registered diagnostic patterns; no population coverage.",
       "evidence": "validation/global_output_batch2/RSM_EVIDENCE.json",
       "validation_layer": "numerical"
@@ -50,7 +49,7 @@
       "data_condition": "rsm_se_frozen_sigma_point/complete_nonextreme",
       "output": "inverse_logposterior_curvature_SD",
       "before": "REQUIRES NUMERICAL VALIDATION",
-      "after": "AVOIDABLE WITHHOLDING",
+      "after": "AVAILABLE AND VALIDATED",
       "reason": "Actual R mirt1.48 fixed-point reference; free sigma=.978298816, J8/C4, only registered diagnostic patterns; no population coverage.",
       "evidence": "validation/global_output_batch2/RSM_EVIDENCE.json",
       "validation_layer": "numerical"
@@ -74,7 +73,7 @@
       "data_condition": "rsm_se_frozen_sigma_point/complete_extreme",
       "output": "posterior_mode",
       "before": "REQUIRES NUMERICAL VALIDATION",
-      "after": "AVOIDABLE WITHHOLDING",
+      "after": "AVAILABLE AND VALIDATED",
       "reason": "Actual R mirt1.48 fixed-point reference; free sigma=.978298816, J8/C4, only registered diagnostic patterns; no population coverage.",
       "evidence": "validation/global_output_batch2/RSM_EVIDENCE.json",
       "validation_layer": "numerical"
@@ -86,7 +85,7 @@
       "data_condition": "rsm_se_frozen_sigma_point/complete_extreme",
       "output": "inverse_logposterior_curvature_SD",
       "before": "REQUIRES NUMERICAL VALIDATION",
-      "after": "AVOIDABLE WITHHOLDING",
+      "after": "AVAILABLE AND VALIDATED",
       "reason": "Actual R mirt1.48 fixed-point reference; free sigma=.978298816, J8/C4, only registered diagnostic patterns; no population coverage.",
       "evidence": "validation/global_output_batch2/RSM_EVIDENCE.json",
       "validation_layer": "numerical"
@@ -110,7 +109,7 @@
       "data_condition": "rsm_se_frozen_sigma_point/partial_observed",
       "output": "posterior_mode",
       "before": "REQUIRES NUMERICAL VALIDATION",
-      "after": "AVOIDABLE WITHHOLDING",
+      "after": "AVAILABLE AND VALIDATED",
       "reason": "Actual R mirt1.48 fixed-point reference; free sigma=.978298816, J8/C4, only registered diagnostic patterns; no population coverage.",
       "evidence": "validation/global_output_batch2/RSM_EVIDENCE.json",
       "validation_layer": "numerical"
@@ -122,7 +121,7 @@
       "data_condition": "rsm_se_frozen_sigma_point/partial_observed",
       "output": "inverse_logposterior_curvature_SD",
       "before": "REQUIRES NUMERICAL VALIDATION",
-      "after": "AVOIDABLE WITHHOLDING",
+      "after": "AVAILABLE AND VALIDATED",
       "reason": "Actual R mirt1.48 fixed-point reference; free sigma=.978298816, J8/C4, only registered diagnostic patterns; no population coverage.",
       "evidence": "validation/global_output_batch2/RSM_EVIDENCE.json",
       "validation_layer": "numerical"
@@ -170,7 +169,7 @@
       "data_condition": "rsm_se_frozen_sigma_point/complete_nonextreme",
       "output": "likelihood_mode",
       "before": "REQUIRES NUMERICAL VALIDATION",
-      "after": "AVOIDABLE WITHHOLDING",
+      "after": "AVAILABLE AND VALIDATED",
       "reason": "Actual R mirt1.48 fixed-point reference; free sigma=.978298816, J8/C4, only registered diagnostic patterns; no population coverage.",
       "evidence": "validation/global_output_batch2/RSM_EVIDENCE.json",
       "validation_layer": "numerical"
@@ -182,7 +181,7 @@
       "data_condition": "rsm_se_frozen_sigma_point/complete_nonextreme",
       "output": "expected_Fisher_SE",
       "before": "REQUIRES NUMERICAL VALIDATION",
-      "after": "AVOIDABLE WITHHOLDING",
+      "after": "AVAILABLE AND VALIDATED",
       "reason": "Actual R mirt1.48 fixed-point reference; free sigma=.978298816, J8/C4, only registered diagnostic patterns; no population coverage.",
       "evidence": "validation/global_output_batch2/RSM_EVIDENCE.json",
       "validation_layer": "numerical"
@@ -230,7 +229,7 @@
       "data_condition": "rsm_se_frozen_sigma_point/partial_observed",
       "output": "likelihood_mode",
       "before": "REQUIRES NUMERICAL VALIDATION",
-      "after": "AVOIDABLE WITHHOLDING",
+      "after": "AVAILABLE AND VALIDATED",
       "reason": "Actual R mirt1.48 fixed-point reference; free sigma=.978298816, J8/C4, only registered diagnostic patterns; no population coverage.",
       "evidence": "validation/global_output_batch2/RSM_EVIDENCE.json",
       "validation_layer": "numerical"
@@ -242,7 +241,7 @@
       "data_condition": "rsm_se_frozen_sigma_point/partial_observed",
       "output": "expected_Fisher_SE",
       "before": "REQUIRES NUMERICAL VALIDATION",
-      "after": "AVOIDABLE WITHHOLDING",
+      "after": "AVAILABLE AND VALIDATED",
       "reason": "Actual R mirt1.48 fixed-point reference; free sigma=.978298816, J8/C4, only registered diagnostic patterns; no population coverage.",
       "evidence": "validation/global_output_batch2/RSM_EVIDENCE.json",
       "validation_layer": "numerical"
@@ -290,7 +289,7 @@
       "data_condition": "rsm_se_frozen_sigma_point/complete_nonextreme",
       "output": "score_posterior_mean",
       "before": "REQUIRES NUMERICAL VALIDATION",
-      "after": "AVOIDABLE WITHHOLDING",
+      "after": "AVAILABLE AND VALIDATED",
       "reason": "Actual R mirt1.48 fixed-point reference; free sigma=.978298816, J8/C4, only registered diagnostic patterns; no population coverage.",
       "evidence": "validation/global_output_batch2/RSM_EVIDENCE.json",
       "validation_layer": "numerical"
@@ -302,7 +301,7 @@
       "data_condition": "rsm_se_frozen_sigma_point/complete_nonextreme",
       "output": "score_posterior_SD",
       "before": "REQUIRES NUMERICAL VALIDATION",
-      "after": "AVOIDABLE WITHHOLDING",
+      "after": "AVAILABLE AND VALIDATED",
       "reason": "Actual R mirt1.48 fixed-point reference; free sigma=.978298816, J8/C4, only registered diagnostic patterns; no population coverage.",
       "evidence": "validation/global_output_batch2/RSM_EVIDENCE.json",
       "validation_layer": "numerical"
@@ -326,7 +325,7 @@
       "data_condition": "rsm_se_frozen_sigma_point/complete_extreme",
       "output": "score_posterior_mean",
       "before": "REQUIRES NUMERICAL VALIDATION",
-      "after": "AVOIDABLE WITHHOLDING",
+      "after": "AVAILABLE AND VALIDATED",
       "reason": "Actual R mirt1.48 fixed-point reference; free sigma=.978298816, J8/C4, only registered diagnostic patterns; no population coverage.",
       "evidence": "validation/global_output_batch2/RSM_EVIDENCE.json",
       "validation_layer": "numerical"
@@ -338,7 +337,7 @@
       "data_condition": "rsm_se_frozen_sigma_point/complete_extreme",
       "output": "score_posterior_SD",
       "before": "REQUIRES NUMERICAL VALIDATION",
-      "after": "AVOIDABLE WITHHOLDING",
+      "after": "AVAILABLE AND VALIDATED",
       "reason": "Actual R mirt1.48 fixed-point reference; free sigma=.978298816, J8/C4, only registered diagnostic patterns; no population coverage.",
       "evidence": "validation/global_output_batch2/RSM_EVIDENCE.json",
       "validation_layer": "numerical"

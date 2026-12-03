@@ -1,5 +1,5 @@
 {
-  "phase": "PRODUCTION_CACHE_RECOVERY_DIAGNOSTIC_PENDING",
+  "phase": "SCIENTIFIC_PR_READY_REQUIRED_CI_NOT_YET_RUN",
   "p0": {
     "PR252": "7ad4b9c253af44fc4b7265e32c72bf3b43da05e9",
     "PR253": "4fca4f14ec4f7f86c70726116cfbc083c5bc9515",
@@ -30,18 +30,38 @@
   "pending_patch": "validation/global_output_batch2/INTEGRATION_PENDING.json",
   "synchronized_main": "f828c86ace7a2dac520ab8665c0e1df0a50b7427",
   "diagnostic": {
-    "run": 47139215982,
-    "source_head": "1d21bd7dc068c170fafd66e9f81e4f4ca37656e2",
-    "status": "CORRECTION_COMMITTED_NEW_DIAGNOSTIC_PENDING",
-    "scientific_R_batches": 0,
-    "scientific_item_calibrations": 0,
-    "Monte_Carlo": 0,
-    "previous_failure": {
+    "baseline": {
       "run": 47139215982,
-      "head": "1d21bd7dc068c170fafd66e9f81e4f4ca37656e2",
       "passed": 17,
-      "failed": 2,
-      "seconds": 25.48
-    }
+      "failed": 2
+    },
+    "recovery": {
+      "run": 47157063660,
+      "head": "60e123a2db1ecd5d36d7e2787dcbfd9b4bbcedfe",
+      "passed": 3,
+      "failed": 0,
+      "seconds": 26.5
+    },
+    "browser_recovery": {
+      "run": 47160016482,
+      "head": "23505a3fbc0f96cfbd13920ef9c01c81f3271d51",
+      "job": 144444575932,
+      "passed": true,
+      "seconds": 21.790529616
+    },
+    "cached_browser_audit_run": 47158758668
+  },
+  "scientific_PR": {
+    "status": "Ready to create once canonical archive commit is pushed",
+    "head_branch": "development/global-scientific-batch2",
+    "tracking": "Actual PR number/exact head will be retained in the automation checkpoint and GitHub PR, avoiding an extra metadata-only CI cycle."
+  },
+  "output_inventory": {
+    "total": 699,
+    "available_validated_before": 294,
+    "available_validated_after": 308,
+    "avoidable_withholding_in_declared_inventory": 0,
+    "platform_exhaustive": false,
+    "global_avoidable_withholding_count": null
   }
 }
