@@ -10,5 +10,20 @@
     "item_calibrations": 0,
     "Monte_Carlo": 0,
     "correction": "Use the actual documented BaseItemModel.probability API; no numerical gate or estimator change"
+  },
+  {
+    "attempt": 1,
+    "head": "f338cb55e1444b633b5f5b877b5530194731177a",
+    "run": 47099787671,
+    "job": 144230206683,
+    "phase": "MIRT full-information WLE independent reference",
+    "error": "R fscores::WLE nlm produced nonfinite scores/nonconvergence; comparison attempted to evaluate invalid modes",
+    "policy": "Preserve all rows; repair refusal accounting; recover saved results without repeating any person optimization or R execution",
+    "item_calibrations": 0,
+    "Monte_Carlo": 0,
+    "artifact": {
+      "id": 15714548556,
+      "digest": "sha256:9331eb6ca0ae28f3adbccb5b1e159f93b2fa8e6576fd64c6caa43d8f48e44f65"
+    }
   }
 ]
