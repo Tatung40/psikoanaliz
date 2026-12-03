@@ -1,0 +1,25 @@
+{
+  "status": "PROSPECTIVE BEFORE NEW EDGE-CASE REFERENCE",
+  "source": "https://github.com/philchalmers/mirt/blob/v1.48/R/fscores.internal.R#L402",
+  "finding": "Default R ML scoring unconditionally assigns +/-Inf to ordinal allzero/allmcat patterns. This is not valid for unrestricted nominal category slopes. Python has finite interior modes for the two frozen uniform-label patterns.",
+  "data": "Existing NRM frozen coefficients; original rows33/34 only",
+  "method": "Independent stats::optimize of actual mirt::probtrace likelihood, bounds[-6,6], tol1e-10; no item fit, no use of Python solution as start",
+  "uncertainty": "Actual mirt::testinfo expected-information SE",
+  "gates": {
+    "theta": 0.001,
+    "SE_absolute_plus_relative": [
+      0.00001,
+      0.001
+    ],
+    "objective": 1e-8,
+    "KKT": 0.00001,
+    "derivative_step_difference": 0.000001,
+    "positive_curvature": true,
+    "interior": true,
+    "endpoints_worse": true
+  },
+  "original_evidence_preserved": true,
+  "scope": "Conditional numerical reference only; no CI coverage claim",
+  "calibrations": 0,
+  "Monte_Carlo": 0
+}

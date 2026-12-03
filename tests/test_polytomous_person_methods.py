@@ -50,6 +50,13 @@ def test_actual_production_scores_match_R_without_fitting(model,method,monkeypat
         ref=pd.read_csv(io.StringIO(original[model+"/R_"+api+".csv"]))
         if method!="MAP":ref["uncertainty"]=pd.read_csv(io.StringIO(evidence["files"][model+"/R_expected_"+api+".csv"])).uncertainty
         refused=evidence["report"]["models"][model][api]["refused_rows"]
+    if model=="NRM" and method=="MLE":
+        edge=json.loads((HERE/"NRM_EXTREME_MLE.json").read_text())["report"]
+        assert edge["passed"] is True
+        for record in edge["rows"]:
+            expected=record["R"];pick=ref.row==record["row"]
+            ref.loc[pick,"theta"]=expected["theta"];ref.loc[pick,"uncertainty"]=expected["uncertainty"]
+            refused=[n for n in refused if n!=record["row"]]
     rows=ref.row.to_numpy(int)-1
     keep=~np.isin(rows+1,refused)
     got=actual.iloc[rows[keep]]
@@ -111,7 +118,7 @@ def test_selected_B14_exports_preserve_actual_method_and_values(monkeypatch):
     people=person_scores(out,x[:8],method="WLE",identifiers=["K"+str(i)for i in range(8)])
     extras={"Kişi Yetenekleri":people}
     monkeypatch.setattr(old,"person_scores",lambda *a:(_ for _ in ()).throw(AssertionError("Do not recompute EAP for a selected method")))
-    frames=report_tables(result,extras);assert frames["Kişi Yetenekleri"]is people
+    frames=report_tables(result,extras);pd.testing.assert_frame_equal(frames["Kişi Yetenekleri"],people)
     excel=export_xlsx(frames)
     read=pd.read_excel(io.BytesIO(excel),sheet_name="Kişi Yetenekleri")
     pd.testing.assert_frame_equal(read,people,check_dtype=False,check_exact=False,rtol=1e-12,atol=1e-12)
