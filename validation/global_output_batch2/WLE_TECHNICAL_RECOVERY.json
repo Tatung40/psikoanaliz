@@ -1,0 +1,25 @@
+{
+  "status": "PROSPECTIVE TECHNICAL RECOVERY; thresholds unchanged",
+  "failure_run": 47102342165,
+  "findings": [
+    {
+      "mechanism": "R covariance API forwarding",
+      "proof": "mirt1.48 fscores.internal.R WLE myApply call omits return.acov; returned 'matrices' equal theta/SE, not covariance",
+      "solution": "Observational base::trace on actual R WLE function captures its existing stats::nlm Hessian; invert that actual matrix; assert its diagonal SE equals unmodified fscores output; no custom objective or numerical replacement"
+    },
+    {
+      "mechanism": "Factor orientation",
+      "proof": "fscores default rotate='oblimin'; pinned source rotates when object@Options$exploratory. Record flag; explicitly rotate='none' to retain frozen canonical coordinates."
+    },
+    {
+      "mechanism": "Numerical forward derivative precision",
+      "proof": "M255 coordinates agree1.2e-6 but R KKT2.27e-5 >original1e-5; default nlm ndigit12 implies lower numerical derivative accuracy than double objective",
+      "solution": "Documented stats::nlm ndigit15, unchanged gradtol/steptol/objective/bounds; at most this one recovery"
+    }
+  ],
+  "reuse": "All Python modes retained; no item calibrations. One R scoring pass per coefficient set supplies both scores and captured Hessian; no second return.acov optimization.",
+  "reference_source": "https://github.com/philchalmers/mirt/blob/v1.48/R/fscores.internal.R",
+  "no_certification_if_any_original_gate_fails": true,
+  "item_calibrations": 0,
+  "Monte_Carlo": 0
+}

@@ -31,13 +31,34 @@ for(name in c("M255_fixed","EFA_fixed")){
  write.csv(grid,file.path(d,"R_grid.csv"),row.names=FALSE)
  traces<-lapply(seq_len(ncol(dat)),function(j)unname(probtrace(extract.item(fit,j),grid)))
  write_json(traces,file.path(d,"R_probability.json"),digits=NA)
- evaluate<-function(acov=FALSE)fscores(fit,method="WLE",full.scores=TRUE,full.scores.SE=TRUE,return.acov=acov,quadpts=15,max_theta=6,theta_lim=c(-6,6),mean=rep(0,2),cov=S,gradtol=1e-9,steptol=1e-10,iterlim=200,verbose=FALSE)
- ans<-evaluate();codes<-attr(ans,"converge_info_code");if(is.null(codes))codes<-rep(1,nrow(ans))
+ # Observational base::trace captures the Hessian returned by the actual
+ # stats::nlm call. No objective, estimate, return value or package math is replaced.
+ # mirt1.48's outer WLE branch does not forward return.acov to WLE.
+ .GlobalEnv$.b2_capture<-list()
+ trace("WLE",where=asNamespace("mirt"),print=FALSE,exit=quote({
+  if(exists("estimate",inherits=FALSE)&&is.list(estimate)&&!is.null(estimate$hessian)){
+   .GlobalEnv$.b2_capture[[length(.GlobalEnv$.b2_capture)+1L]]<-list(pattern=as.numeric(data[ID,]),theta=unname(estimate$estimate),hessian=unname(estimate$hessian),code=estimate$code)
+  }
+ }))
+ ans<-tryCatch(
+  fscores(fit,method="WLE",full.scores=TRUE,full.scores.SE=TRUE,rotate="none",quadpts=15,max_theta=6,theta_lim=c(-6,6),mean=rep(0,2),cov=S,gradtol=1e-9,steptol=1e-10,ndigit=15,iterlim=200,verbose=FALSE),
+  finally=untrace("WLE",where=asNamespace("mirt")))
+ codes<-attr(ans,"converge_info_code");if(is.null(codes))codes<-rep(1,nrow(ans))
  write.csv(as.data.frame(ans),file.path(d,"R_scores.csv"),row.names=FALSE)
- cv<-evaluate(TRUE);stopifnot(length(cv)==nrow(dat))
+ capture<-.GlobalEnv$.b2_capture
+ write_json(capture,file.path(d,"R_actual_nlm_Hessians.json"),auto_unbox=TRUE,digits=NA)
+ cv<-lapply(seq_len(nrow(dat)),function(i){
+  match<-which(vapply(capture,function(z)identical(as.numeric(z$pattern),as.numeric(dat[i,])),TRUE))
+  if(length(match)!=1L)return(matrix(NA_real_,2,2))
+  record<-capture[[match]];stopifnot(max(abs(record$theta-ans[i,1:2]))<1e-10)
+  value<-try(solve(record$hessian),silent=TRUE)
+  if(inherits(value,"try-error"))return(matrix(NA_real_,2,2))
+  stopifnot(max(abs(sqrt(diag(value))-ans[i,3:4]))<1e-8)
+  value
+ })
  tab<-do.call(rbind,lapply(seq_along(cv),function(i){
   g<-expand.grid(Row=1:2,Column=1:2);g$Person<-i;g$Value<-as.vector(cv[[i]]);g
  }))
  tab<-tab[order(tab$Person,tab$Row,tab$Column),];write.csv(tab,file.path(d,"R_covariance.csv"),row.names=FALSE)
- write_json(list(R=R.version.string,mirt=as.character(packageVersion("mirt")),API="mirt::fscores WLE and return.acov; no custom reference objective",convergence_codes=as.integer(codes),parameter_drift=max(abs(mod2values(fit)$value-sv$value)),new_item_calibrations=0,Monte_Carlo=0),file.path(d,"R_report.json"),auto_unbox=TRUE,digits=NA,pretty=TRUE)
+ write_json(list(R=R.version.string,mirt=as.character(packageVersion("mirt")),API="mirt::fscores WLE; base::trace reads actual stats::nlm Hessian without changing calculation",rotation="none",source_exploratory=fit@Options$exploratory,nlm_ndigit=15,convergence_codes=as.integer(codes),parameter_drift=max(abs(mod2values(fit)$value-sv$value)),new_item_calibrations=0,Monte_Carlo=0),file.path(d,"R_report.json"),auto_unbox=TRUE,digits=NA,pretty=TRUE)
 }

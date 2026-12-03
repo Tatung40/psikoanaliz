@@ -69,7 +69,7 @@ def run(out,cached=False,refresh_reference=False):
   td=maximum(pt[validrows]-rt[validrows]);sd=maximum(np.sqrt(np.diagonal(pc,axis1=1,axis2=2))[validrows]-rs[validrows])
   cd=maximum((pc[validrows]-rc[validrows])/(rs[validrows,:,None]*rs[validrows,None,:]))
   vd=maximum(np.array([r["objective"]for r in records])[validrows]-rvalue[validrows])
-  codes=np.asarray(rd["convergence_codes"])
+  codes=pd.to_numeric(pd.Series(rd["convergence_codes"]),errors="coerce").to_numpy(float)
   goodR=validrows&np.isin(codes,[1,2])&(np.where(np.isfinite(rgrad),rgrad,np.inf)<=1e-5)&(np.max(abs(np.where(np.isfinite(rt),rt,np.inf)),axis=1)<6-1e-4)
   for i in np.flatnonzero(goodR):
    eig=np.linalg.eigvalsh(rc[i]);goodR[i]=bool(eig[0]>0 and eig[-1]/eig[0]<=1e8)
@@ -79,7 +79,13 @@ def run(out,cached=False,refresh_reference=False):
  report["seconds"]=time.perf_counter()-start;report["passed"]=all(c["passed"]for c in report["cases"].values());dump(out/"REPORT.json",report)
  files={str(p.relative_to(out)):p.read_text()for p in out.rglob("*")if p.is_file()and p.suffix in(".json",".csv",".log")and p.stat().st_size<1000000}
  dump(out/"EVIDENCE.json",dict(report=report,files=files,sha256={k:hashlib.sha256(v.encode()).hexdigest()for k,v in files.items()}))
- print("B2_WLE_REPORT="+json.dumps(report,allow_nan=False))
+ safe=json.loads(json.dumps(report))
+ for c in safe["cases"].values():
+  c["R_refusal_count"]=len(c.pop("R_refusal_rows",[]))
+  codes=c["R"].pop("convergence_codes",[])
+  c["R"]["convergence_code_counts"]={str(v):codes.count(v)for v in set(codes)}
+ dump(out/"AGGREGATE.json",safe)
+ print("B2_WLE_REPORT="+json.dumps(safe,allow_nan=False))
  return 0 if report["passed"]else 1
 if __name__=="__main__":
  try:raise SystemExit(run(sys.argv[1],cached="--cached" in sys.argv,refresh_reference="--refresh-reference" in sys.argv))
