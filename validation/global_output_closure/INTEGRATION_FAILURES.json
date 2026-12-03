@@ -1,0 +1,22 @@
+{
+  "run": 47004781480,
+  "head": "083178b4716d3d9b055d64e5b638a1b9e879024c",
+  "passed": 23,
+  "failed": 2,
+  "fixes": [
+    {
+      "test": "NRM-MLE",
+      "cause": "R fscores ordinal all-min/all-max shortcut is invalid for these nominal coefficients; Python finite modes are correct",
+      "reference_protocol": "NOMINAL_EDGE_PROTOCOL.json",
+      "recovery_run": 47005751755
+    },
+    {
+      "test": "selected_B14_exports",
+      "cause": "New test asserted object identity, but the existing report API intentionally constructs an equal DataFrame copy",
+      "fix": "Exact pandas frame equality plus unchanged forbidden-EAP-call guard and actual Excel/CSV/ZIP checks",
+      "recovery_run": 47005751755
+    }
+  ],
+  "scientific_tolerances_changed": false,
+  "old_evidence_rewritten": false
+}

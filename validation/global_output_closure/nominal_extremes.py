@@ -15,7 +15,7 @@ def run(root):
   record["passed"]=bool(np.isfinite([t,se]).all()and record["theta_difference"]<=1e-3 and record["SE_difference"]<=1e-5+1e-3*abs(ref["uncertainty"]) and record["objective_difference"]<=1e-8 and record["Python_KKT"]<=1e-5 and abs(ref["gradient"])<=1e-5 and ref["derivative_step_difference"]<=1e-6 and ref["observed_curvature"]>0 and ref["expected_information"]>0 and ref["interior"] and ref["endpoints_worse"])
   rows.append(record)
  result=dict(report=dict(passed=all(z["passed"]for z in rows),rows=rows,R=r,item_calibrations=0,Monte_Carlo=0,scope="Two complete uniform-label NRM patterns at the same frozen coefficients; not ordinal extreme-score semantics",original_R_fscores="ORIGINAL_EVIDENCE.json retains incorrect ordinal-extreme +/-Inf shortcut outputs; not relabelled PASS"))
- path=Path(__file__).with_name("NRM_EXTREME_MLE.json");path.write_text(json.dumps(result,allow_nan=False))
+ path=Path(root)/"NRM_EXTREME_MLE.json";path.write_text(json.dumps(result,allow_nan=False))
  print("NOMINAL_ARCHIVE="+json.dumps(result,allow_nan=False))
  if not result["report"]["passed"]:raise SystemExit("NRM extreme-mode reference did not pass original gates")
 if __name__=="__main__":run(sys.argv[1])
