@@ -343,3 +343,19 @@ def test_display_only_cache_handoff_keeps_genuine_opaque_parent_fields(scored):
     finally:R.finish()
     assert len(actual)==len(data)
     assert len(log.read_text().splitlines())==1
+
+
+def test_imported_parent_does_not_revalidate_mutated_child_snapshots():
+    data=pd.DataFrame({"x":[1.0,2.0]})
+    def actual_producer(responses):
+        return {"table":responses.copy()}
+    source=R.Recorder("producer-lifecycle")
+    actual=source.invoke(actual_producer,(data,),{})
+    original_snapshot=source.references[id(actual["table"])]["snapshot"]
+    actual["table"].iloc[0,0]=99.0
+    target=R.Recorder("producer-lifecycle")
+    index=target._import_call(0,source)
+    assert index==0 and len(target.calls)==1
+    assert target.references[id(actual)]==[0]
+    assert id(actual["table"]) not in target.references
+    assert source.references[id(actual["table"])]["snapshot"]==original_snapshot

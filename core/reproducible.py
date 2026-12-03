@@ -253,15 +253,21 @@ class Recorder:
         index = len(self.calls)
         self.calls.append(call)
         self.imported[key] = index
-        # Import the actual recorded result as well as its recipe. A cached
-        # child may be the only displayed value in this run; its genuine opaque
-        # parents must remain resolvable after the previous history is released.
+        # Transfer only genuine, still-valid recorded paths. A display-only
+        # cache handoff must retain opaque parents without re-snapshotting
+        # edited child arrays or traversing arbitrary model internals.
         for actual in source.keep:
             entry = source.references.get(id(actual))
             path = entry.get('path') if isinstance(entry, dict) else entry
-            if path == [old_index] and _reference_path(actual, source.references) == path:
-                _remember(actual, [index], self.references, self.keep)
-                break
+            if (not path or path[0] != old_index or
+                    _reference_path(actual, source.references) != path or
+                    _reference_path(actual, self.references) is not None):
+                continue
+            translated = [index] + path[1:]
+            self.references[id(actual)] = (
+                {'path': translated, 'snapshot': entry['snapshot']}
+                if isinstance(entry, dict) else translated)
+            self.keep.append(actual)
         context = getattr(source, 'recovered_inputs', {}).get(old_index)
         if (context is None and not getattr(source, 'finished', True) and
                 old_index not in source.imported.values()):
