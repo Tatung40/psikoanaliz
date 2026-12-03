@@ -407,7 +407,7 @@ def _binary_extras(saved,report,data,x,cols,id_col,model,rasch_tables,*,people=N
         store=st.session_state.setdefault('python_mirt_bundle',{})
         entry=store.get(model)
         bundle_key=(saved['key'],SCORING_VERSION,person_method) if model in ('1PL','2PL','3PL','4PL','GRM','PCM','GPCM','NRM') else saved['key']
-        bundle_key=(bundle_key,id(saved['outcome'].fit))
+        fit_identity=id(saved['outcome'].fit)
         global_proof=(st.session_state.get('python_mirt_global_fit',{}).get(model,{}).get('key'),
                       _data_fingerprint(report.global_fit['comparisons']) if 'comparisons' in report.global_fit else None)
         itemfit_proof=None
@@ -420,7 +420,7 @@ def _binary_extras(saved,report,data,x,cols,id_col,model,rasch_tables,*,people=N
         try:
           if itemfit_proof is not None:
             itemfit_proof+=(_data_fingerprint(saved['outcome'].fit.coef()),tuple(saved.get('p3_reference_seed',[])))
-          if entry and entry['key']==bundle_key and entry.get('itemfit_proof')==itemfit_proof and entry.get('global_proof')==global_proof:
+          if entry and entry['key']==bundle_key and entry.get('fit_identity')==fit_identity and entry.get('itemfit_proof')==itemfit_proof and entry.get('global_proof')==global_proof:
             persons,inference,reason=entry['persons'],entry['inference'],entry['reason']
             onestep,onestep_reason=entry.get('onestep'),entry.get('onestep_reason')
             record_displayed(*[v for v in (persons,inference,onestep) if v is not None])  # link cached values to their producers
@@ -448,7 +448,7 @@ def _binary_extras(saved,report,data,x,cols,id_col,model,rasch_tables,*,people=N
                 itemfit=None
             if itemfit_proof is not None:
                 itemfit_proof=(*itemfit_proof[:-1],tuple(saved.get('p3_reference_seed',[])))
-            entry=store[model]={'key':bundle_key,'itemfit_proof':itemfit_proof,'global_proof':global_proof,'itemfit':itemfit,'persons':persons,'inference':inference,'reason':reason,
+            entry=store[model]={'key':bundle_key,'fit_identity':fit_identity,'itemfit_proof':itemfit_proof,'global_proof':global_proof,'itemfit':itemfit,'persons':persons,'inference':inference,'reason':reason,
                                 'onestep':onestep,'onestep_reason':onestep_reason,
                                 'files':bundle(report,persons,inference,reason,itemfit,onestep=onestep)}
         except (AttributeError,ValueError,TypeError,KeyError,ImportError,RuntimeError) as exc:
@@ -469,7 +469,7 @@ def _binary_extras(saved,report,data,x,cols,id_col,model,rasch_tables,*,people=N
                 st.download_button('Tek adımlı GA — CSV',_csv(onestep),f'{model}_parameter_onestep_ci.csv','text/csv',
                                    key=f'python_mirt_onestep_csv_{model}',on_click='ignore')
             if model=='4PL' and onestep is not None:
-                skey=('score_sets',bundle_key)
+                skey=('score_sets',bundle_key,fit_identity)
                 cache=st.session_state.setdefault('python_mirt_4pl_score_sets',{})
                 if skey not in cache and st.button('4PL c/d güven kümeleri — C(α) skor ters çevirme (gelişmiş, ~25 sn)',key='python_mirt_4pl_score_sets_btn'):
                     from core.irt_4pl_score_sets import score_set_table
@@ -501,7 +501,7 @@ def _binary_extras(saved,report,data,x,cols,id_col,model,rasch_tables,*,people=N
                            key=f'python_mirt_extra_png_{model}',on_click='ignore')
         if kind=='Wright haritası' and model not in ('Rasch','1PL','2PL'):
             st.caption('3PL/4PL: b ortak θ ölçeğindedir ancak P = .5 noktası değildir; harita betimseldir.')
-        if entry and entry['key']==bundle_key:
+        if entry and entry['key']==bundle_key and entry.get('fit_identity')==fit_identity:
             xlsx,archive=entry['files']
             st.download_button('Excel — tüm tablolar',xlsx,f'{model}_rapor.xlsx',
                                'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
