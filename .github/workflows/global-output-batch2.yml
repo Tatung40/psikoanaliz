@@ -18,18 +18,18 @@ jobs:
       - uses: r-lib/actions/setup-r-dependencies@v2
         with: {packages: "any::mirt@1.48\nany::jsonlite", cache-version: 2}
       - run: python -m pip install -r requirements.txt
-      - run: python validation/global_output_batch2/rsm_compare.py validation-output/batch2-rsm
+      - run: python validation/global_output_batch2/mirt_wle_compare.py validation-output/batch2-wle
       - name: Retain actual numerical evidence and failures
         if: always()
         run: |
           python - <<'PY'
           from pathlib import Path
           for name in ("REPORT.json","FAILURE.txt","R_stderr.log"):
-              p=Path("validation-output/batch2-rsm")/name
+              p=Path("validation-output/batch2-wle")/name
               if p.exists():print("B2_FILE="+name+"\n"+p.read_text())
-          p=Path("validation-output/batch2-rsm/EVIDENCE.json")
-          if p.exists():print("B2_RSM_ARCHIVE="+p.read_text())
+          p=Path("validation-output/batch2-wle/EVIDENCE.json")
+          if p.exists():print("B2_WLE_ARCHIVE="+p.read_text())
           PY
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: batch2-rsm, path: validation-output/batch2-rsm/}
+        with: {name: batch2-wle, path: validation-output/batch2-wle/}
