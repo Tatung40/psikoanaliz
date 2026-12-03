@@ -1,0 +1,32 @@
+{
+  "original_run": 47157063660,
+  "artifact": 15752161690,
+  "audit_run": 47158758668,
+  "observations": [
+    {
+      "file": "MAP/rsm_kisiler.csv",
+      "rows": 300,
+      "methods": {
+        "MAP": 300
+      }
+    },
+    {
+      "file": "MLE/rsm_kisiler.csv",
+      "rows": 300,
+      "methods": {
+        "MAP": 300
+      }
+    }
+  ],
+  "replay_manifest_methods": {
+    "MAP": "MAP",
+    "MLE": "MLE"
+  },
+  "item_fit_producer_count": 1,
+  "unsupported": [],
+  "diagnosis": "First CSV requested before the new method's full rerun completed; subsequent replay already correctly records MLE. Shared wait_idle can return before a queued rerun starts.",
+  "correction": "Observe actual script non-idle to notRunning transition before selecting downstream downloads; preserve all numerical/row/method assertions and original timeouts.",
+  "new_R": 0,
+  "new_scientific_calibrations": 0,
+  "Monte_Carlo": 0
+}
