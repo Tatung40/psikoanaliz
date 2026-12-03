@@ -93,8 +93,7 @@ def test_apptest_b9_tabs_fit_q3_and_dif():
     names, xlsx, archive = ui.report_bundle(b8, gf, at.session_state["rasch_q3"]["result"], dif)
     assert names == ["Maddeler", "Kisiler", "Guvenirlik", "Model_ozeti", "Global_uyum", "Siniflama", "Ham_puan",
                      "Tabakalar", "Artik_ozeti", "Q3_ciftleri", "DIF_ozeti", "DIF_tablosu", "DIF_arindirma"]
-    assert any(c.value == "İçerik: " + ", ".join(names) + ". Model uyumu, Q3 ve DIF yalnız ilgili sekmede "
-               "hesaplandıysa eklenir." for c in at.caption)
+    assert not any(c.value.startswith("İçerik: ") for c in at.caption)   # zero-theory: no generic bundle caption
     sheets = pd.read_excel(io.BytesIO(xlsx), sheet_name=None)
     np.testing.assert_allclose(sheets["DIF_tablosu"]["p"].to_numpy(float), dif["table"]["p"].to_numpy(float), equal_nan=True)
     np.testing.assert_allclose(sheets["Maddeler"]["b"].to_numpy(float), b8["items"]["b"].to_numpy(float))
@@ -107,4 +106,4 @@ def test_apptest_b9_tabs_fit_q3_and_dif():
     at.select_slider(key="rasch_points").set_value(31).run()
     next(b for b in at.button if "Rasch Analizini Başlat" in b.label).click().run()
     assert not any("F (odak) − R (referans)" in m.value for m in at.markdown)
-    assert any(c.value.startswith("İçerik: Maddeler, Kisiler, Guvenirlik, Model_ozeti. ") for c in at.caption)
+    assert not any(c.value.startswith("İçerik: ") for c in at.caption)

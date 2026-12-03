@@ -390,7 +390,6 @@ def build_academic_docx(result, *, max_rows_per_table=100, validator=None, title
     for number,(caption,png) in enumerate(figures,1):
         doc.add_paragraph(f'Şekil {number}');doc.add_paragraph(caption)
         doc.add_picture(BytesIO(png),width=Inches(5.8))
-        doc.add_paragraph('Not. Ekranda gösterilen aynı gözlemlerden; ek istatistik kestirilmedi.')
     for spec in manifest["figures"]:
         plot = _figure(source["tables"][spec["source_table"]], spec)
         if plot is None:

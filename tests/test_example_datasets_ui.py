@@ -69,11 +69,12 @@ def test_new_example_clears_previous_models_keys_and_downloads(page,label_key):
     assert not any(b.key=='python_mirt_parameters_csv_NRM' for b in at.get('download_button'))
 
 
-def test_guides_visible_without_loading_data_and_no_fake_calibration():
+def test_zero_theory_guides_removed_picker_kept_and_no_fake_calibration():
     for page in ('MTK: Python mirt GRM',E.M_PAGE,'MTK: Python mirt DIF','Boyutluluk ve Faktör Analizi'):
         at=app(page)
         assert not at.exception
-        assert any(e.label=='Kendi Veri Setimi Nasıl Hazırlamalıyım?' for e in at.expander)
+        assert not any(e.label=='Kendi Veri Setimi Nasıl Hazırlamalıyım?' for e in at.expander)   # tutorial text removed
+        assert any(s.key=='examples_pick_'+page for s in at.selectbox)                            # data selection kept
         assert at.session_state['raw_df'] is None
 
 

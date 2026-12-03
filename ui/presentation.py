@@ -42,6 +42,8 @@ INTERNAL = re.compile(r"(\b(?:core|ui|reports)\.\w+|\b[A-Z]\w*(?:Result|Error|Ex
 STRONG = re.compile(r"(?i:sertifik|not validated|sayısal kanıt|iddiası? yok|doğrulama kanıtı|bağımsız bilimsel doğrulama|kanıt yalnız incelenen koşullar|not certified|certif|withheld|not executed|generated|unverified|validation/|github|requirements-repro|eşdeğerlik)")
 FAIL = re.compile(r"(?i:yakınsamadı|yakınsamayan|yakınsamamış|yakınsama ölçütünü sağlamadı|başarısız|üretilemedi|oluşturulamadı|(?<!standart )\bhata)")
 PRE = [(re.compile(p), r) for p, r in (
+    (r"^Bilimsel kullanım sınırı:\s*", ""), (r"\s*\(mirt varsayılan önselleri\)", ""),
+    (r"\s*Kanıt:.*?\)\.(?=\s|$)", ""), (r"\s*Normal olmayan θ dağılımında hata belirgin biçimde artar\.", ""),
     (r"\s*—\s*gerçek araştırma verisi veya bilimsel sertifika değildir", " — gerçek araştırma verisi değildir"),
     (r"Kütüphane bu model için madde uyum tablosu döndürmedi", "Bu model için madde uyum tablosu alınamadı"),
     (r"Kütüphane madde uyumu hesaplayamadı", "Madde uyumu hesaplanamadı"),
@@ -63,7 +65,8 @@ HEADINGS = [(re.compile(p), r) for p, r in (
 STATUS_COLS = ("Bilimsel durum", "Kanıt durumu", "Kanıt", "Sertifika", "Sertifika durumu", "Doğrulama", "Doğrulama durumu",
                "Bilimsel sertifika (kapsamlı)")
 TECH_EXPANDERS = re.compile(r"(?i)(bilimsel kapsam|doğrulama kapsamı|kanıt durumu|destek matrisi|teknik ayrıntı|kestirim özeti|quadrature|"
-                            r"gerçek destek)")
+                            r"gerçek destek|nasıl hazırlamalı|ne demek|gerekçesi|"
+                            r"üretici parametreler|veri sözlüğü)")
 # Presentation narratives (model definitions, parameterization, output menus, generic comparison instructions,
 # verification/engine provenance). Dropped sentence-wise on screens and in academic DOCX; never applied to errors,
 # blocking/convergence messages or policy-protected notices. General method text lives in the user guide.
@@ -77,7 +80,7 @@ NARRATIVE = re.compile(
     r"doğrulama tamamlandı|bağımsız bilimsel geçerliği|bağımsız bilimsel doğrulama|kanıt yalnız incelenen koşullar|θ\s*~\s*N\(0,\s*1\)|^\s*Bu eğriler doğrudan kestirilen modelin olasılık|^\s*Her istatistiğin sınıfı|"
     r"^\s*İkili ve çok kategorili MTK analizleri öncesinde bilimsel ön kontrol|sayfanın üstündeki ortak Örnek Veri Setleri bölümündedir|formel DIF veya parametre GA üretmez|^\s*Düşük AIC/BIC göreli uyum|ortak-serbest-a 1PL desteklenmiyor|^\s*Ortak serbest a 1PL değildir)")
 NARRATIVE_FORCE = re.compile(   # provenance/parameterization notes even when they mention convergence
-    r"(?i:\bR mirt\b|sıkı referans|Varsayılan D4 ayarları|^\s*1PL Lord: ayrı Rasch|^\s*2PL Lord: ML \+ Oakes|^\s*NRM yalnız Oakes SH|"
+    r"(?i:^\s*Veri \*\*uzun biçimde\*\* olmalıdır|\bR mirt\b|sıkı referans|Varsayılan D4 ayarları|^\s*1PL Lord: ayrı Rasch|^\s*2PL Lord: ML \+ Oakes|^\s*NRM yalnız Oakes SH|"
     r"^\s*MAP: logposterior değişimi|Küçük grid önerilmez|^\s*Bu sayfa PCM değildir|PCM yalnızca iç içe model karşılaştırmasında alternatif|"
     r"belgelenmiş eşitlik kısıtı|sekmesinde a=1 sabittir|^\s*\*\*Kestirim:\*\* RaschPy|^\s*\*\*Desteklenmeyen özellikler\*\*)")
 NARRATIVE_KEEP = re.compile(r"(?i:yakınsama(dı|yan|mış| ölçütünü sağlamadı)|yakınsamadı|başarısız|\bhata|üretilemedi|oluşturulamadı|"
@@ -132,7 +135,7 @@ def short_status(value):
 
 
 def _sentences(text):
-    return [p for p in re.split(r"(?<=[.!?])\s+(?=[A-ZÇĞİÖŞÜ0-9*•⛔✅'\"])|(?<=;)\s+", text) if p.strip()]
+    return [p for p in re.split(r"(?<=[.!?])\s+(?=[A-ZÇĞİÖŞÜ0-9*•⛔✅'\"%\[])|(?<=;)\s+", text) if p.strip()]
 
 
 def clean(text, kind="info"):
@@ -214,6 +217,25 @@ def _inline_status(sent):
     return None if re.fullmatch(r"[\W\s]*(?:Bilimsel durum|Durum|Kapsam|DIF|DRF)?[\s:;.—-]*", out) else out
 
 
+def results_only(markdown):
+    """Generated narrative reports: keep headings, tables and data-specific sentences; drop generic method text."""
+    out = []
+    for line in str(markdown).split("\n"):
+        raw = line.strip()
+        if not raw or raw.startswith(("#", "|")):
+            out.append(line); continue
+        prefix = re.match(r"\s*(?:[-*]\s+|\d+\.\s+)?", line).group(0)
+        kept = [x for x in _sentences(raw[len(prefix.strip()):].strip() if prefix.strip() else raw)
+                if (keep(x) or (RESULT_NUMBER.search(x) and len(x) <= 220)) and not THEORY.search(x)
+                and clean(x, "caption")[0] is not None]
+        if kept:
+            out.append(prefix + " ".join(kept))
+    text = re.sub(r"\n{3,}", "\n\n", "\n".join(out))
+    # Headings left without content are dropped.
+    blocks = re.split(r"(?m)^(?=#)", text)
+    return "".join(b for b in blocks if not b.lstrip().startswith("#") or b.strip().count("\n") > 0).strip()
+
+
 def heading(text):
     s = str(text)
     for pat, rep in HEADINGS:
@@ -227,25 +249,57 @@ def heading(text):
 # - st.success -> plain caption only for convergence/data-operation state, otherwise not rendered;
 # - st.error is never touched.
 BLOCKING = re.compile(
-    r"(?i:yakınsa(ma(dı|yan|mış| ölçütünü sağlamadı)|madı|mıyor)|başarısız|(?<!standart )\bhata(sı|lar)?\b|üretilemedi|hesaplanamadı|"
+    r"(?i:yakınsa(ma(dı|yan|mış| ölçütünü sağlamadı)|madı|mıyor)|başarısız|(?<!standart )\bhata(sı|lar)\b|hata nedeniyle|hata oluştu|üretilemedi|hesaplanamadı|"
     r"hesaplanmadı|alınamadı|yapılamadı|oluşturulamadı|hazırlanamadı|bulunamadı|geçersiz|redded|tekil|yükleyin|seçin|seçilmemiş|"
     r"gerekli|en az|değişti|yeniden (hesapla|başlat|çalıştır)|kullanılamıyor|durduruldu|çalıştırılamadı|kesin sonuç olarak sunulmaz)")
 STATE = re.compile(r"(?i:tamamlandı|uygulandı|kaydedildi|yüklendi)")
+# Generic method statements that merely contain a blocking-looking word ("seçin", "geçersiz", "hata") are theory, not blocks.
+THEORY = re.compile(r"(?i:\bdeğildir\b|varsayıl(?:ır|maz)\b|test eder\b|sıklıkla|olduğunda|şişebilir|kestirilir\b|\bI\. Tip\b|"
+                    r"belirgin biçimde|anlamına gelir|\bmodeller\b|DIF'i değil|^\s*Amaç/model:|doğrulamaz\b|yansıtır\b|evrensel eşik)")
 _ORIG = {}
+
+# Zero-theory policy: a non-blocking box/caption survives only when it is (a) a withholding/validity statement
+# about the shown result, (b) a data-specific statement carrying actual result numbers, or (c) app chrome.
+WITHHOLD = re.compile(r"(?i:raporlanma(?:maktadır|z|dı)|raporlanmaz|yorumlanmamalı|gösterilmez|sunulmaz|üretilmez|üretilmedi|hesaplanmaz|kapalı(dır)?\b|withheld|yorumlanmalıdır|"
+                      r"kullanılmamalıdır|karar için kullanıl|dışlandı|dışarıda bırakıldı|atlandı|kaldırıldı)")
+RESULT_NUMBER = re.compile(r"(?<![\w(,.])[-−]?\d+[.,]\d+(?![\w)])|(?<![\w%])%\s?\d+[.,]\d+|\b\d+\s+(?:kişi|birey|madde|gözlem|katılımcı|satır|puanlayıcı|grup|kategori|hücre)\w*")
+GENERIC = re.compile(r"[=√∑~≈]|(?i:\bdeğildir\b|\btanım|\bformül|\byorumlanır\b|\banlamına gelir|\bölçer\b|\bvarsayar\b|"
+                     r"\bkullanılır\b|örnek seç|örnek veri|\bnasıl\b|ipucu|rehber|kılavuz)")
+CHROME = re.compile(r"^\s*📍 Etkin sayfa:")
+_SHOWN = set()   # (target, text) already rendered in the current script run
+_ESSENTIAL = set()
+
+
+def essential(text):
+    """Mark an indispensable, data-specific notice (actionable data state) so the zero-theory gate keeps it."""
+    _ESSENTIAL.add(str(text))
+    return text
+
+
+def keep(text):
+    """Zero-theory gate for non-blocking messages (captions, info, non-blocking warnings)."""
+    t = text.strip()
+    if CHROME.match(t) or t == UNCERTIFIED_LABEL:
+        return True
+    if THEORY.search(t):
+        return False
+    if len(t) <= 220 and WITHHOLD.search(t) and not re.search(r"(?i)\bnasıl\b|örnek", t):
+        return True
+    return bool(len(t) <= 220 and RESULT_NUMBER.search(t) and not GENERIC.search(t))
 
 
 def route(kind, text):
-    """'warning' | 'caption' | None: how a cleaned message is shown."""
+    """'warning' | 'caption' | None: how a cleaned message is shown (zero-theory policy)."""
     if kind == "success":
-        if SUCCESS_NARRATIVE.search(text):
-            return None
-        if BLOCKING.search(text):
+        return "warning" if BLOCKING.search(text) and not SUCCESS_NARRATIVE.search(text) else None
+    if kind in ("info", "warning", "caption"):
+        if (FAIL.search(text) or BLOCKING.search(text)) and not THEORY.search(text):
             return "warning"
-        return "caption" if STATE.search(text) else None
-    if kind in ("info", "warning"):
-        if text.strip() in protected():
-            return "caption"            # policy-mandated limitation: verbatim, plain text below the result
-        return "warning" if BLOCKING.search(text) else "caption"
+        if text.strip() in protected() and (WITHHOLD.search(text) or re.search(r"\bTARAMA\b", text)):
+            return "caption"     # policy-mandated withholding/screening risk; not generic theory
+        if kind == "warning" and len(text) <= 220 and KEEP.search(text) and not GENERIC.search(text) and not THEORY.search(text):
+            return "caption"     # result-state warning (boundary, sparse, excluded cases) stays, as plain text
+        return "caption" if keep(text) else None
     return kind
 
 
@@ -254,14 +308,27 @@ def _wrap_message(fn, kind):
     def call(self, body="", *args, **kwargs):
         if not isinstance(body, str):
             return fn(self, body, *args, **kwargs)
+        if body in _ESSENTIAL:
+            target = kind if kind in ("warning", "caption") else "caption"
+            if (target, body) in _SHOWN:
+                return None
+            _SHOWN.add((target, body))
+            return fn(self, body, *args, **kwargs) if target == kind else _ORIG[target](self, body)
         out, label = clean(body, kind)
         if out is None:
-            return _ORIG["caption"](self, UNCERTIFIED_LABEL) if label else None
-        if label and UNCERTIFIED_LABEL not in out:
-            out = f"{out} {UNCERTIFIED_LABEL}"
+            if not label or ("caption", UNCERTIFIED_LABEL) in _SHOWN:
+                return None
+            _SHOWN.add(("caption", UNCERTIFIED_LABEL))
+            return _ORIG["caption"](self, UNCERTIFIED_LABEL)
         target = route(kind, out)
-        if target is None:
-            return None
+        if label and UNCERTIFIED_LABEL not in out:
+            if target is None:            # generic sentence dropped; the validity label alone remains (once)
+                out, target = UNCERTIFIED_LABEL, "caption"
+            else:
+                out = f"{out} {UNCERTIFIED_LABEL}"
+        if target is None or (target, out) in _SHOWN:
+            return None              # zero-theory drop, or the same notice already shown in this run
+        _SHOWN.add((target, out))
         if target == kind:
             return fn(self, out, *args, **kwargs)
         return _ORIG[target](self, out)
@@ -439,6 +506,8 @@ def clean_export(data, mime):
             return _clean_csv(data)
         if mime and "wordprocessingml" in mime and isinstance(data, bytes):
             return _clean_docx(data)
+        if mime and "zip" in mime and isinstance(data, bytes):
+            return _clean_zip_docx(data)
         if mime and "spreadsheetml" in mime and isinstance(data, bytes):
             import io
             from openpyxl import load_workbook
@@ -470,11 +539,71 @@ def clean_export(data, mime):
     return data
 
 
+HTML_NOTE = re.compile(r"<\s*(?:div|b|br|p|span|em|h\d)\b|^\s*>\s*\[!|\$\\")
+KEY_VALUE = re.compile(r"^[^:.;]{1,60}:\s*\S")
+REFERENCE = re.compile(r"\(\d{4}[a-z]?\)\.")
+NUMBERED = re.compile(r"^\d+(?:\.\d+)*\.?\s+[A-ZÇĞİÖŞÜ][^.]{0,78}$")
+FUNCTIONAL_NOTE = re.compile(r"^Not\.\s*\d+ satır|^Ekranda raporlanan\b|^Tablo \d+|^Şekil \d+")
+
+
+def docx_zero_theory(doc):
+    """Academic Word: same zero-theory rule as the screens. Body sentences survive only when they are results
+    (key: value lines, data-specific numbers), functional notes, blocking/failure or withholding statements.
+    Headings left without content are removed. Tables, figures and their captions are untouched."""
+    body = doc._element.body
+    paragraphs = [p for p in doc.paragraphs if p._p.getparent() is body]
+    removed, front = 0, True
+    for i, par in enumerate(paragraphs):
+        text, style = par.text.strip(), (par.style.name if par.style is not None else "")
+        if style.startswith("Heading"):
+            front = False
+        if not text or style.startswith(("Heading", "Title", "Caption")) or par._p.xpath(".//w:drawing"):
+            continue
+        if front and len(text) <= 200 and not HTML_NOTE.search(text):
+            continue                                   # title block / byline before the first section
+        prev = paragraphs[i - 1] if i else None
+        if prev is not None and prev.style is not None and prev.style.name == "Caption":
+            continue                                   # table/figure title under "Tablo n"/"Şekil n"
+        bare = re.sub(r"^Not\.\s*", "", text)
+        if HTML_NOTE.search(text) or re.fullmatch(r"(?i)(?:Örneklem kapsamı ve dışlamalar|Kaynak analizdeki sınırlılıklar|Ekranda hesaplanmayan|"
+                                                  r"Not\. Ekranda gösterilen aynı|Sayısal çıktı uydurulmadı)[^\n]*", text):
+            drop = True
+        elif (i == 0 or FUNCTIONAL_NOTE.match(text) or REFERENCE.search(text) or NUMBERED.match(text)
+              or (len(text) <= 70 and not re.search(r"[.;!?]\s*$", text))
+              or (re.search(r"\d", bare) and re.search(r"[:=|]", bare) and len(text) <= 200 and clean(text, "caption")[0] is not None)
+              or (KEY_VALUE.match(bare) and len(bare) <= 160 and clean(bare, "caption")[0] is not None)):
+            drop = False
+        else:
+            cleaned, _ = clean(text, "caption")
+            drop = cleaned is None or (route("info", cleaned) is None)
+        if drop:
+            body.remove(par._p); removed += 1
+    # Drop headings whose section became empty (next body element is another heading of same/higher level or end).
+    children = list(body.iterchildren())
+    def heading_level(el):
+        if not el.tag.endswith("}p"):
+            return None
+        style = el.xpath("./w:pPr/w:pStyle/@w:val")
+        m = re.match(r"(?i)heading\s*(\d)|başlık\s*(\d)", style[0]) if style else None
+        return int(m.group(1) or m.group(2)) if m else None
+    for i, el in enumerate(children):
+        level = heading_level(el)
+        if level is None:
+            continue
+        nxt = next((c for c in children[i + 1:] if not (c.tag.endswith("}p") and not "".join(c.itertext()).strip()
+                                                         and not c.xpath(".//w:drawing"))), None)
+        nlevel = heading_level(nxt) if nxt is not None else 0
+        if nxt is None or nxt.tag.endswith("}sectPr") or (nlevel is not None and nlevel <= level):
+            body.remove(el); removed += 1
+    return removed
+
+
 def _clean_docx(data):
-    """Only explicit generated status metadata; never reinterpret arbitrary paragraphs/cells."""
+    """Status metadata shortening plus the zero-theory body rule; values, tables and figures are untouched."""
     import io
     from docx import Document
     doc = Document(io.BytesIO(data))
+    theory_removed = docx_zero_theory(doc)
     selected = []
     for par in doc.paragraphs:
         if re.match(r"^\s*(?:Bilimsel durum|Sertifika durumu|Durum|Kapsam|DIF|DRF)\s*:", par.text):
@@ -509,9 +638,26 @@ def _clean_docx(data):
         changed = True
         if par._p.getparent() is doc._element.body and re.fullmatch(r"[\W\s]*(?:Bilimsel durum|Sertifika durumu|Durum|Kapsam)?[\s:;.—-]*", par.text):
             par._p.getparent().remove(par._p)
-    if not changed:
+    if not changed and not theory_removed:
         return data
     out = io.BytesIO(); doc.save(out); return out.getvalue()
+
+
+def _clean_zip_docx(data):
+    """Report packages: the Word members follow the same rule; every other member is copied byte-for-byte."""
+    import io, zipfile
+    with zipfile.ZipFile(io.BytesIO(data)) as src:
+        names = src.namelist()
+        if not any(n.lower().endswith(".docx") for n in names):
+            return data
+        out = io.BytesIO()
+        with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as dst:
+            for info in src.infolist():
+                body = src.read(info.filename)
+                if info.filename.lower().endswith(".docx"):
+                    body = _clean_docx(body)
+                dst.writestr(info, body)
+    return out.getvalue()
 
 
 def _wrap_download(fn):
@@ -522,7 +668,8 @@ def _wrap_download(fn):
         if not mime and name.endswith(".docx"):
             mime = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
         if not mime:
-            mime = "text/csv" if name.endswith(".csv") else "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" if name.endswith(".xlsx") else None
+            mime = ("text/csv" if name.endswith(".csv") else "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                    if name.endswith(".xlsx") else "application/zip" if name.endswith(".zip") else None)
         key = str(kwargs.get("key") or "")
         raw = name == "psikoanaliz_kayip_veri_islenmis.csv" or key.startswith(("repro_", "raw_"))
         return fn(self, label, data if raw else clean_export(data, mime), *args, **kwargs)
@@ -530,13 +677,31 @@ def _wrap_download(fn):
     return call
 
 
-WRAPPERS = dict(download_button=_wrap_download, info=_wrap_message, success=_wrap_message, warning=_wrap_message, caption=_wrap_message, markdown=_wrap_message,
+# Engine-named calculation buttons are shown as the neutral "Hesapla" (keys and behaviour unchanged; source files,
+# some of which are frozen by certificates, are not edited).
+ENGINE_BUTTONS = re.compile(r"^(?:▶️\s*)?(?:Python mirt ile (?:hesapla|analiz|B14 pilot analizi)|Python mirt DIF çalıştır|"
+                            r"RaschPy MFRM kestirimini çalıştır)$")
+
+
+def _wrap_button(fn):
+    @wraps(fn)
+    def call(self, label, *args, **kwargs):
+        if isinstance(label, str) and ENGINE_BUTTONS.match(label.strip()):
+            label = "Hesapla"
+        return fn(self, label, *args, **kwargs)
+    setattr(call, _FLAG, True)
+    return call
+
+
+WRAPPERS = dict(button=_wrap_button, download_button=_wrap_download, info=_wrap_message, success=_wrap_message, warning=_wrap_message, caption=_wrap_message, markdown=_wrap_message,
                 title=_wrap_heading, header=_wrap_heading, subheader=_wrap_heading, dataframe=_wrap_frame, table=_wrap_frame,
                 expander=_wrap_expander)
 
 
 def install():
-    """Idempotent; patches DeltaGenerator (columns, containers, sidebar) and the st.* shortcuts."""
+    """Idempotent; patches DeltaGenerator (columns, containers, sidebar) and the st.* shortcuts.
+    Called at the top of every script run, which also starts a fresh duplicate-notice scope."""
+    _SHOWN.clear(); _ESSENTIAL.clear()
     from streamlit.delta_generator import DeltaGenerator
     for name in ("caption", "warning"):
         _ORIG.setdefault(name, getattr(getattr(DeltaGenerator, name), "__wrapped__", getattr(DeltaGenerator, name)))

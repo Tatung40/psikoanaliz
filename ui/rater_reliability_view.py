@@ -36,30 +36,21 @@ def _read(upload):
 
 
 def _guide():
-    st.markdown(
-        "**Varsayılan biçim: GENİŞ.** Her **satır bir puanlanan birimdir** (öğrenci, kompozisyon, sınav yanıtı, hasta, "
-        "görüşme, gözlem…). **Her sütun bir puanlayıcıdır.** İlk sütun birimin benzersiz kimliğidir; diğer sütunlar o "
-        "puanlayıcının verdiği puanlardır. **Satırlar puanlayıcı değildir**; puanlanan birim ile puanı veren kişiyi "
-        "karıştırmayın.")
+    st.markdown("**Geniş biçim**")
     st.dataframe(pd.DataFrame({"Birim_ID": ["B001", "B002", "B003", "B004"], "Puanlayici_1": [1, 2, 3, 1],
                                "Puanlayici_2": [1, 2, 2, 1], "Puanlayici_3": [2, 2, 3, 1]}), hide_index=True)
-    st.markdown("**Uzun biçim:** her satır tek bir birim–puanlayıcı gözlemidir. Aynı birim–puanlayıcı çifti iki kez "
-                "yazılırsa analiz durur; puanlar **asla sessizce ortalanmaz**.")
+    st.markdown("**Uzun biçim**")
     st.dataframe(pd.DataFrame({"Birim_ID": ["B001"] * 3 + ["B002"] * 3, "Puanlayici_ID": ["R1", "R2", "R3"] * 2,
                                "Puan": [1, 1, 2, 2, 2, 2]}), hide_index=True)
-    st.markdown("**Kategori-sıklık biçimi (Fleiss κ, Gwet AC1, Brennan–Prediger, yüzde uyum):** her satır bir birim, her "
-                "sütun bir kategori; hücre o kategoriyi seçen puanlayıcı sayısıdır ve satır toplamları eşit olmalıdır.")
+    st.markdown("**Kategori-sıklık biçimi**")
     st.dataframe(pd.read_csv(EX / "fleiss_kappa_counts.csv").head(4), hide_index=True)
-    st.markdown("**Hatalı veri örneği** (öğretim amaçlı): tekrarlanan kimlik, boş hücre ve metin olarak kodlanmış sayı.")
+    st.markdown("**Hatalı veri örneği**")
     bad = pd.read_csv(EX / "invalid_teaching.csv", dtype=object)
     st.dataframe(bad, hide_index=True)
-    st.caption("Sorunlar: " + "; ".join(REG["teaching"]["invalid"]["problems"]) + ". Platform bunları düzeltmez, raporlar.")
     rows = [{"Yöntem": f"{m['name']} ({m['abbr']})", "Ölçme düzeyi": m["level"], "Puanlayıcı": m["raters"],
              "Veri düzeni": m["layout"], "Eksik veri": m["missing"]} for m in R.METHODS.values()]
     st.markdown("**Yöntemlere göre veri gereksinimleri**")
     st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
-    st.caption("ICC tam çapraz, eksiksiz bir matris; ikili testler tam iki eşleşmiş sütun; Bland–Altman eşleşmiş nicel ölçüm; "
-               "ağırlıklı yöntemler sıralı (sayısal) kategoriler gerektirir. Krippendorff alfa eksik puana izin verir.")
     c1, c2, c3 = st.columns(3)
     ex = c1.selectbox("Örnek", list(EXAMPLES), format_func=lambda k: f"{R.METHODS[EXAMPLES[k]['method']]['name']} — {EXAMPLES[k]['file']}",
                       key="rr_example_choice")
@@ -184,7 +175,8 @@ def _docx(results, data, cfg):
     for out in results.values():
         m = R.METHODS[out["method"]]; doc.add_heading(f"{m['name']} ({m['abbr']})", 2)
         doc.add_paragraph(f"Ölçme düzeyi: {m['level']}; puanlayıcı: {m['raters']}; tahminci: {m['formula']}; motor: {m['engine']}.")
-        doc.add_paragraph(out["interpretation"])
+        from ui.presentation import results_only
+        doc.add_paragraph(results_only(out["interpretation"]))   # same zero-theory rule as the screen
         doc.add_paragraph(f"Bilimsel kanıt durumu: {out['status']} (bağımsız referans: {m['reference']}).")
         if out["method"] == "bland_altman" and {"bias", "loa"} <= set(out["shown"]):
             doc.add_picture(io.BytesIO(_ba_png(out)))
@@ -281,7 +273,8 @@ def render():
             st.dataframe(_results_table(saved["out"]), hide_index=True, use_container_width=True)
             for m, out in saved["out"].items():
                 meta = R.METHODS[m]
-                st.markdown(f"**{meta['name']} ({meta['abbr']})** — {out['interpretation']}")
+                from ui.presentation import results_only
+                st.markdown(f"**{meta['name']} ({meta['abbr']})** — {results_only(out['interpretation'])}")   # data statements only
                 st.caption(f"Amaç/model: {meta['formula']}. Düzey: {meta['level']}; puanlayıcı: {meta['raters']}; düzen: {meta['layout']}; "
                            f"eksik veri: {meta['missing']}. Motor: {meta['engine']}. Kanıt: {out['status']}.")
                 if m == "bland_altman" and {"bias", "loa"} <= set(out["shown"]):

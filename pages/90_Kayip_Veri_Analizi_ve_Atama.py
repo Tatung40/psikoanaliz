@@ -63,14 +63,8 @@ if source is not None or df is not None:
                 st.caption("Kaynaklar: " + "; ".join(decision["references"]))
                 if report["high_missing"]:
                     st.warning(">%30 kayıp madde: "+", ".join(report["high_missing"]))
-                details = {
-                    "keep":"Kayıpları koru — atama yapmaz; MTK motorunun eksikleri doğrudan işlemesi ayrıca gerekir.",
-                    "listwise":"Tam kayıt — eksik satırları çıkarır; seçilim yanlılığı riski.",
-                    "zero":"0 puan — yalnızca atlanan yanıtın gerçekten yanlış sayıldığı puanlama kuralında.",
-                    "mode":"En sık kategori — ikili/sıralı kategori değerlerini korur, varyansı azaltabilir.",
-                    "median":"Medyan — sayısal merkezi değer; kategorik madde için dikkat.",
-                    "knn":"KNN — yakın yanıt örüntülerine göre atama; ikili maddelerde yuvarlama gerekir."
-                }
+                details = {"keep":"Kayıpları koru","listwise":"Tam kayıt","zero":"0 puan",
+                           "mode":"En sık kategori","median":"Medyan","knn":"KNN"}
                 st.write("**Tanısal öneri:** "+("Atama yapmayın: eksik hücre yok." if report["missing"] == 0 else details[report["recommended"]]))
                 options = [m for m in METHODS if m in advice["allowed"]] if advice and source is None else list(METHODS)
                 preferred = advice["recommended"] if advice and source is None else report["recommended"]

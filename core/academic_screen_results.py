@@ -18,7 +18,7 @@ AUXILIARY={
  '11. Formüller ve Yöntemler':'Başvuru/yöntem metni; veri üzerinde analiz üretmez.',
  '12. Kullanım Kılavuzu':'Kullanım yardımı; veri üzerinde analiz üretmez.',
 }
-POSTPROCESS=('core.irt_polytomous_methods','core.irt_binary_methods','core.irt_mirt_scoring','core.irt_mirt_policy','core.irt_mirt_production','core.irt_mirt_diagnostics',  # derived scopes/moments never mark a new calibration
+POSTPROCESS=('core.irt_binary_persons','core.irt_polytomous_methods','core.irt_binary_methods','core.irt_mirt_scoring','core.irt_mirt_policy','core.irt_mirt_production','core.irt_mirt_diagnostics',  # derived scopes/moments never mark a new calibration
  'core.polytomous_certification','core.polytomous_inference','core.irt_global_fit',  # derived diagnostics/cache checks never represent a new calibration
  'core.irt_python_mirt_report','core.irt_library','core.irt_binary_inference',
  'core.irt_python_mirt_parameters','core.irt_person_abilities','core.irt_b14_persons_info',
@@ -139,11 +139,9 @@ def adapt_screen(page,recorder,tables,metrics,notices,source,*,figure_count=0):
         except (IndexError,KeyError,TypeError,AttributeError):continue
         settings.append({'API':call['module']+'.'+call['function'],
             'ayarlar':{name:_clean(value) for name,value in args.items() if value is None or isinstance(value,(str,bool,int,float))}})
+    # Zero-theory report: only the screen's own notices; no generic boilerplate sentences.
     warnings=list(dict.fromkeys(notices))
-    warnings+=['Ekranda hesaplanmayan veya bilimsel kapıyla bastırılan istatistikler üretilmemiştir.',
-        'Kod üretimi ve Word oluşturulması bağımsız bilimsel sertifika değildir. Kaynak analizdeki sınırlılıklar geçerlidir.']
-    findings=[f'{page} sonuçları aşağıdaki {len(observed)} hesaplanmış tabloda sunulmaktadır. '
-              'Örneklem kapsamı ve dışlamalar yöntem notlarıyla birlikte değerlendirilmelidir.']
+    findings=[]
     for label,value in metrics.items():
         if isinstance(value,(str,int,float,bool)):findings.append(f'Ekranda raporlanan {label}: {value}.')
     result=build_result(family=family if family in ('CTT','IRT','GT') else 'CTT',model=page,n=int(n),k=int(k) if k else None,

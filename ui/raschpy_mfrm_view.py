@@ -34,7 +34,6 @@ def render():
     st.caption(f"Motor: RaschPy {RP.RASCHPY_VERSION} (Apache-2.0), düzenlileştirilmiş ikili bileşik olabilirlik (RCL). "
                "R/TAM sayfasından bağımsızdır; TAM (MML) ile eşdeğer kestirim varsayılmaz. Durumlar modele ve çıktıya göre kanıta dayanır; kapsama kanıtı olmayan standart hatalar gösterilmez.")
     with st.expander("1. Veri ve örnekler", expanded="rpm_source" not in st.session_state):
-        st.markdown("Uzun biçim: her satır bir birey–madde–puanlayıcı puanı. RaschPy yalnız **bir** puanlayıcı yüzeyi destekler.")
         ex = st.selectbox("Örnek veri", list(EXAMPLES), format_func=EXAMPLES.get, key="rpm_example")
         if st.button("Örnek veriyi yükle", key="rpm_load"):
             st.session_state["rpm_source"] = dict(kind="example", id=ex, sha=FIX[ex]["sha256"])

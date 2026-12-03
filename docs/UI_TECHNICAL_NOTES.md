@@ -25,11 +25,13 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 - 2PL: a,b;
 - 3PL: a,b,c;
 - 4PL: a,b,c,d.
+- Neden dışlanıyor? Her uyarı ne demek ve nasıl düzeltilir?
 - 1PL (a = 1), 2PL, 3PL ve 4PL aynı 0/1 matris üzerinde Python mirt marjinal ML (EM) ile kestirilir;
 - N(0,1) örtük dağılım, {…} Gauss–Hermite düğümü, tol = {…}.
 - Dört modeli aynı veriyle kestirmek ve karşılaştırmak için düğmeye basın.
 - Etkin kestirim motoru: Python mirt 1.2.0. Sayısal çözücü ayarları doğrudan kütüphaneye aktarılır.
 - Kütüphane varsayılanıdır;
+- Bilimsel kullanım sınırı:
 - Bu kutucuklar yalnızca sağdaki rapor görünümünü değiştirir;
 - İkili MTK kestirimi Python mirt 1.2.0 ile yapılır; çıkarımsal raporlama bilimsel kullanım sınırlarıyla birlikte sunulur.
 - Python mirt analizi tamamlandı. Çıktılar ayrı kaydedildi.
@@ -68,6 +70,11 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 
 - NRM: yalnız Haebara bağlantılama (EXPERIMENTAL);
 - **WITHHELD / KAPSAM DIŞI**
+
+## ui/example_datasets_view.py
+
+- Kendi Veri Setimi Nasıl Hazırlamalıyım?
+- Üretici parametreler ve veri sözlüğü
 
 ## ui/generalizability_advanced_view.py
 
@@ -173,6 +180,10 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 - FACETS ile tam eşdeğerlik iddia edilmez.
 - Motor: R TAM {…} (MML).
 - TAM kaynak koddan derlenecektir.
+
+## ui/missing_advisor_view.py
+
+- Kayıp veri önerisinin gerekçesi
 
 ## ui/missing_completion_view.py
 
