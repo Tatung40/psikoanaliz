@@ -8,10 +8,17 @@ for(name in c("M255_fixed","EFA_fixed")){
  model<-mirt.model(cfg$syntax);sv<-mirt(dat,model,itemtype="gpcm",pars="values",verbose=FALSE)
  for(j in seq_len(ncol(dat))){
   idx<-which(sv$item==names(dat)[j])
-  for(key in c("a1","a2",grep("^d",names(pars),value=TRUE))){
-   dest<-idx[sv$name[idx]==key];stopifnot(length(dest)==1)
-   sv$value[dest]<-pars[j,key]
+  for(key in c("a1","a2")){
+   dest<-idx[sv$name[idx]==key];stopifnot(length(dest)==1);sv$value[dest]<-pars[j,key]
   }
+  # reference.R archives diff(d); native mirt needs cumulative category intercepts.
+  increments<-as.numeric(unlist(pars[j,grep("^d",names(pars)),drop=FALSE],use.names=FALSE))
+  cumulative<-c(0,cumsum(increments))
+  for(cc in 0:(length(cumulative)-1)){
+   dest<-idx[sv$name[idx]==paste0("d",cc)];stopifnot(length(dest)==1);sv$value[dest]<-cumulative[cc+1]
+  }
+  ak<-idx[grepl("^ak",sv$name[idx])];stopifnot(length(ak)==length(cumulative))
+  sv$value[ak]<-0:(length(cumulative)-1);sv$est[ak]<-FALSE
  }
  for(j in 1:2)sv$value[sv$name==paste0("MEAN_",j)]<-0
  for(j in 1:2)for(k in 1:j){
@@ -20,6 +27,10 @@ for(name in c("M255_fixed","EFA_fixed")){
  }
  fit<-mirt(dat,model,itemtype="gpcm",pars=sv,TOL=NaN,SE=FALSE,quadpts=15,verbose=FALSE)
  drift<-max(abs(mod2values(fit)$value-sv$value));stopifnot(drift<1e-12)
+ grid<-as.matrix(expand.grid(F1=c(-2,0,2),F2=c(-2,0,2)))
+ write.csv(grid,file.path(d,"R_grid.csv"),row.names=FALSE)
+ traces<-lapply(seq_len(ncol(dat)),function(j)unname(probtrace(extract.item(fit,j),grid)))
+ write_json(traces,file.path(d,"R_probability.json"),digits=NA)
  evaluate<-function(acov=FALSE)fscores(fit,method="WLE",full.scores=TRUE,full.scores.SE=TRUE,return.acov=acov,quadpts=15,max_theta=6,theta_lim=c(-6,6),mean=rep(0,2),cov=S,gradtol=1e-9,steptol=1e-10,iterlim=200,verbose=FALSE)
  ans<-evaluate();codes<-attr(ans,"converge_info_code");if(is.null(codes))codes<-rep(1,nrow(ans))
  write.csv(as.data.frame(ans),file.path(d,"R_scores.csv"),row.names=FALSE)

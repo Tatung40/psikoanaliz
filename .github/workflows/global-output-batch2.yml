@@ -6,13 +6,17 @@ on:
 permissions: {contents: read, actions: read}
 env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1'}
 jobs:
-  archive-audit:
+  corrected-reference:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.11', cache: pip}
+      - uses: r-lib/actions/setup-r@v2
+        with: {r-version: '4.6.1', use-public-rspm: true}
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with: {packages: "any::mirt@1.48\nany::jsonlite", cache-version: 2}
       - run: python -m pip install -r requirements.txt
       - uses: actions/download-artifact@v4
         with:
@@ -20,9 +24,8 @@ jobs:
           path: validation-output/batch2-wle
           run-id: 47099787671
           github-token: ${{ github.token }}
-      - name: Audit preserved failed reference without scoring or refitting
-        run: python validation/global_output_batch2/mirt_wle_compare.py validation-output/batch2-wle --cached
-        continue-on-error: true
+      - name: Correct documented R intercept coordinates; reuse all Python modes
+        run: python validation/global_output_batch2/mirt_wle_compare.py validation-output/batch2-wle --cached --refresh-reference
       - name: Archive actual numerical failures, not a certification PASS
         if: always()
         run: |
@@ -36,4 +39,4 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: batch2-wle-preserved, path: validation-output/batch2-wle/}
+        with: {name: batch2-wle-corrected, path: validation-output/batch2-wle/}

@@ -1,0 +1,11 @@
+{
+  "status": "PROSPECTIVE REFERENCE CORRECTION",
+  "original_run": 47099787671,
+  "source": "validation/mirt_cfa_phase1/reference.R: if(partial)d<-diff(d)",
+  "defect": "Archived d columns are increments; new reference incorrectly treated them as absolute category intercepts",
+  "exact_mapping": "native d0=0; dk=sum(increments1..k); ak0..C-1",
+  "reuse": "All64 successful Python modes; no Python rescoring or item refits",
+  "criteria": "Original gates unchanged; R probtrace mapping independently checked at1e-10",
+  "item_calibrations": 0,
+  "Monte_Carlo": 0
+}
