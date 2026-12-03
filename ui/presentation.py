@@ -42,6 +42,8 @@ INTERNAL = re.compile(r"(\b(?:core|ui|reports)\.\w+|\b[A-Z]\w*(?:Result|Error|Ex
 STRONG = re.compile(r"(?i:sertifik|not validated|sayısal kanıt|iddiası? yok|doğrulama kanıtı|bağımsız bilimsel doğrulama|kanıt yalnız incelenen koşullar|not certified|certif|withheld|not executed|generated|unverified|validation/|github|requirements-repro|eşdeğerlik)")
 FAIL = re.compile(r"(?i:yakınsamadı|yakınsamayan|yakınsamamış|yakınsama ölçütünü sağlamadı|başarısız|üretilemedi|oluşturulamadı|(?<!standart )\bhata)")
 PRE = [(re.compile(p), r) for p, r in (
+    (r"^Bilimsel kullanım sınırı:\s*", ""), (r"\s*\(mirt varsayılan önselleri\)", ""),
+    (r"\s*Kanıt:.*?\)\.(?=\s|$)", ""), (r"\s*Normal olmayan θ dağılımında hata belirgin biçimde artar\.", ""),
     (r"\s*—\s*gerçek araştırma verisi veya bilimsel sertifika değildir", " — gerçek araştırma verisi değildir"),
     (r"Kütüphane bu model için madde uyum tablosu döndürmedi", "Bu model için madde uyum tablosu alınamadı"),
     (r"Kütüphane madde uyumu hesaplayamadı", "Madde uyumu hesaplanamadı"),
@@ -215,6 +217,24 @@ def _inline_status(sent):
     return None if re.fullmatch(r"[\W\s]*(?:Bilimsel durum|Durum|Kapsam|DIF|DRF)?[\s:;.—-]*", out) else out
 
 
+def results_only(markdown):
+    """Generated narrative reports: keep headings, tables and data-specific sentences; drop generic method text."""
+    out = []
+    for line in str(markdown).split("\n"):
+        raw = line.strip()
+        if not raw or raw.startswith(("#", "|")):
+            out.append(line); continue
+        prefix = re.match(r"\s*(?:[-*]\s+|\d+\.\s+)?", line).group(0)
+        kept = [x for x in _sentences(raw[len(prefix.strip()):].strip() if prefix.strip() else raw)
+                if keep(x) and not THEORY.search(x) and clean(x, "caption")[0] is not None]
+        if kept:
+            out.append(prefix + " ".join(kept))
+    text = re.sub(r"\n{3,}", "\n\n", "\n".join(out))
+    # Headings left without content are dropped.
+    blocks = re.split(r"(?m)^(?=#)", text)
+    return "".join(b for b in blocks if not b.lstrip().startswith("#") or b.strip().count("\n") > 0).strip()
+
+
 def heading(text):
     s = str(text)
     for pat, rep in HEADINGS:
@@ -228,15 +248,18 @@ def heading(text):
 # - st.success -> plain caption only for convergence/data-operation state, otherwise not rendered;
 # - st.error is never touched.
 BLOCKING = re.compile(
-    r"(?i:yakınsa(ma(dı|yan|mış| ölçütünü sağlamadı)|madı|mıyor)|başarısız|(?<!standart )\bhata(sı|lar)?\b|üretilemedi|hesaplanamadı|"
+    r"(?i:yakınsa(ma(dı|yan|mış| ölçütünü sağlamadı)|madı|mıyor)|başarısız|(?<!standart )\bhata(sı|lar)\b|hata nedeniyle|hata oluştu|üretilemedi|hesaplanamadı|"
     r"hesaplanmadı|alınamadı|yapılamadı|oluşturulamadı|hazırlanamadı|bulunamadı|geçersiz|redded|tekil|yükleyin|seçin|seçilmemiş|"
     r"gerekli|en az|değişti|yeniden (hesapla|başlat|çalıştır)|kullanılamıyor|durduruldu|çalıştırılamadı|kesin sonuç olarak sunulmaz)")
 STATE = re.compile(r"(?i:tamamlandı|uygulandı|kaydedildi|yüklendi)")
+# Generic method statements that merely contain a blocking-looking word ("seçin", "geçersiz", "hata") are theory, not blocks.
+THEORY = re.compile(r"(?i:\bdeğildir\b|varsayıl(?:ır|maz)\b|test eder\b|sıklıkla|olduğunda|şişebilir|kestirilir\b|\bI\. Tip\b|"
+                    r"belirgin biçimde|anlamına gelir|\bmodeller\b|DIF'i değil)")
 _ORIG = {}
 
 # Zero-theory policy: a non-blocking box/caption survives only when it is (a) a withholding/validity statement
 # about the shown result, (b) a data-specific statement carrying actual result numbers, or (c) app chrome.
-WITHHOLD = re.compile(r"(?i:raporlanma(?:maktadır|z|dı)|raporlanmaz|gösterilmez|sunulmaz|üretilmez|üretilmedi|hesaplanmaz|kapalı(dır)?\b|withheld|yorumlanmalıdır|"
+WITHHOLD = re.compile(r"(?i:raporlanma(?:maktadır|z|dı)|raporlanmaz|yorumlanmamalı|gösterilmez|sunulmaz|üretilmez|üretilmedi|hesaplanmaz|kapalı(dır)?\b|withheld|yorumlanmalıdır|"
                       r"kullanılmamalıdır|karar için kullanıl|dışlandı|dışarıda bırakıldı|atlandı|kaldırıldı)")
 RESULT_NUMBER = re.compile(r"(?<![\w(,.])[-−]?\d+[.,]\d+(?![\w)])|(?<![\w%])%\s?\d+[.,]\d+|\b\d+\s+(?:kişi|birey|madde|gözlem|katılımcı|satır|puanlayıcı|grup|kategori|hücre)\w*")
 GENERIC = re.compile(r"[=√∑~≈]|(?i:\bdeğildir\b|\btanım|\bformül|\byorumlanır\b|\banlamına gelir|\bölçer\b|\bvarsayar\b|"
@@ -267,7 +290,7 @@ def route(kind, text):
     if kind == "success":
         return "warning" if BLOCKING.search(text) and not SUCCESS_NARRATIVE.search(text) else None
     if kind in ("info", "warning", "caption"):
-        if BLOCKING.search(text) or FAIL.search(text):
+        if (FAIL.search(text) or BLOCKING.search(text)) and not THEORY.search(text):
             return "warning"
         if text.strip() in protected() and WITHHOLD.search(text):
             return "caption"     # policy-mandated withholding statement for the shown result (scientific gate)
@@ -294,9 +317,12 @@ def _wrap_message(fn, kind):
                 return None
             _SHOWN.add(("caption", UNCERTIFIED_LABEL))
             return _ORIG["caption"](self, UNCERTIFIED_LABEL)
-        if label and UNCERTIFIED_LABEL not in out:
-            out = f"{out} {UNCERTIFIED_LABEL}"
         target = route(kind, out)
+        if label and UNCERTIFIED_LABEL not in out:
+            if target is None:            # generic sentence dropped; the validity label alone remains (once)
+                out, target = UNCERTIFIED_LABEL, "caption"
+            else:
+                out = f"{out} {UNCERTIFIED_LABEL}"
         if target is None or (target, out) in _SHOWN:
             return None              # zero-theory drop, or the same notice already shown in this run
         _SHOWN.add((target, out))

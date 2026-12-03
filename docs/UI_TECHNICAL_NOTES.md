@@ -31,6 +31,7 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 - Dört modeli aynı veriyle kestirmek ve karşılaştırmak için düğmeye basın.
 - Etkin kestirim motoru: Python mirt 1.2.0. Sayısal çözücü ayarları doğrudan kütüphaneye aktarılır.
 - Kütüphane varsayılanıdır;
+- Bilimsel kullanım sınırı:
 - Bu kutucuklar yalnızca sağdaki rapor görünümünü değiştirir;
 - İkili MTK kestirimi Python mirt 1.2.0 ile yapılır; çıkarımsal raporlama bilimsel kullanım sınırlarıyla birlikte sunulur.
 - Python mirt analizi tamamlandı. Çıktılar ayrı kaydedildi.

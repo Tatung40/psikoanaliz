@@ -977,10 +977,6 @@ elif selected_page == "10. Raporlama":
     if target_df is None or not item_cols:
         st.warning("Lütfen önce veri yükleyin ve analizleri tamamlayın.")
     else:
-        st.markdown("""
-        Tüm istatistiksel sonuçları, APA 7 standartlarında tablolar ve metodolojik açıklamalar içeren 
-        **Excel (.xlsx)** ve **Word (.docx)** belgeleri olarak anında indirebilirsiniz:
-        """)
 
         # Gerekli verileri hazırla
         total_scores = calculate_total_scores(target_df, item_cols)
@@ -1000,8 +996,6 @@ elif selected_page == "10. Raporlama":
 
         with col_r1:
             st.markdown("### 📗 Excel Çalışma Kitabı (.xlsx)")
-            st.markdown("- Çok sayfalı: Test Özeti, Madde Analizi, Çeldirici Analizi, Frekans Dağılımı")
-            st.markdown("- Formül enjeksiyonuna karşı tam korumalı ve renkli stillendirilmiş")
             excel_bytes = create_excel_report(
                 test_summary=st.session_state.test_summary,
                 item_summary_df=st.session_state.item_summary,
@@ -1019,8 +1013,6 @@ elif selected_page == "10. Raporlama":
 
         with col_r2:
             st.markdown("### 📘 Word Akademik Araştırma Raporu (.docx)")
-            st.markdown("- APA 7 uyumlu Tablo 1, Tablo 2 ve Tablo 3")
-            st.markdown("- Metodolojik açıklamalar, psikometrik yorumlar ve APA kaynakça")
             word_bytes = create_word_report(
                 test_summary=st.session_state.test_summary,
                 item_summary_df=st.session_state.item_summary,
@@ -1260,9 +1252,10 @@ elif selected_page == "MTK: Rasch":
         if len(usable) < 3:
             st.error("Rasch analizi için en az 3 uygun ikili madde gereklidir.")
         else:
-            if screen.loc[screen["Durum"] == "Uygun", "Eksik"].sum():
-                st.info("Eksik yanıtlar silinmez; olabilirlikten çıkarılır (MAR varsayımı). "
-                        "Eksikliğin nedeni sistematikse sonuçlar yanlı olabilir.")
+            _missing = int(screen.loc[screen["Durum"] == "Uygun", "Eksik"].sum())
+            if _missing:
+                from ui.presentation import essential
+                st.warning(essential(f"{_missing} eksik yanıt olabilirlikten çıkarıldı (MAR)."))   # data-specific validity condition
             c1, c2 = st.columns(2)
             with c1:
                 points = st.select_slider("Gauss–Hermite düğüm sayısı", options=[21, 31, 41, 61],
@@ -1796,8 +1789,9 @@ elif selected_page in ("MTK: 1PL", "MTK: 2PL", "MTK: 3PL", "MTK: 4PL", "MTK: Kar
             solver_options = effective_solver(model, estimation, solver_options)   # 4PL: D4 setting for MAP only
             from core.irt_binary_usage_policy import usage_status
             policy_status, policy_message = usage_status(model, estimation, len(target), len(irt_columns))
-            {"supported": st.success, "caution": st.warning}.get(policy_status, st.error)(
-                "Bilimsel kullanım sınırı: " + policy_message)
+            # Scope/validity limitation for the current design: a concise warning, not an application error.
+            if policy_status != "supported":
+                st.warning("Bilimsel kullanım sınırı: " + policy_message)
         # Library-backed binary IRT results remain separate from unvalidated
         # legacy research reports and their inferential diagnostics.
         # Library calibration controls live in the left settings panel; output stays right.

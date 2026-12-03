@@ -18,7 +18,8 @@ CALC = re.compile(r"^(?:[^\w\s]+\s*)?(?:Hesapla|Rasch Analizini Başlat|Model uy
                   r"G ve D çalışmalarını çalıştır|KTK raporu hesapla|DIF merkezini çalıştır|Eşitlemeyi çalıştır|Analizi çalıştır|"
                   r"GRM / PCM / GPCM model karşılaştırmasını çalıştır|Bootstrap DIF testini çalıştır|Boyutluluk analizini çalıştır|"
                   r"MFRM kestirimini çalıştır|Ağ bağlantılamasını çalıştır|Model sonrası tanıları çalıştır|Grup testini çalıştır|"
-                  r"Veriyi Cevap Anahtarına Göre Puanla|Seçili yöntemi uygula|MTK analizini çalıştır)$")
+                  r"Veriyi Cevap Anahtarına Göre Puanla|Seçili yöntemi uygula|MTK analizini çalıştır|Model Karşılaştırması|Varsayımları kontrol et|"
+                  r"MIRT kestir|Zincir eşitlemeyi çalıştır|Eşzamanlı bağlamayı çalıştır|Çok değişkenli G çalışmasını çalıştır)$")
 PRODUCER = re.compile(r"(?i)üretici (?:kayd|çağrı)|producer record|yeniden çalıştırınız|Analizi bu oturumda çalıştırınız")
 WORD = re.compile(r"(?i)akademik|word|docx")
 SCRIPT = re.compile(r"\.py indir|Python kodu|analiz betiği", re.I)
@@ -40,7 +41,8 @@ def routes():
 def texts(page):
     js = """() => [...document.querySelectorAll('[data-testid=stMain] [data-testid=stCaptionContainer], [data-testid=stMain] [data-testid=stAlert],'
                + '[data-testid=stMain] [data-testid=stMarkdownContainer] > p, [data-testid=stMain] [data-testid=stMarkdownContainer] li')]
-               .filter(e => e.offsetParent !== null && !e.closest('[data-testid=stExpander] details:not([open])'))
+               .filter(e => e.offsetParent !== null && !e.closest('[data-testid=stExpander] details:not([open])')
+                       && !(e.matches('p, li') && e.closest('[data-testid=stAlert], [data-testid=stCaptionContainer]')))
                .map(e => [e.closest('[data-testid=stAlert]') ? 'banner' : e.closest('[data-testid=stCaptionContainer]') ? 'caption' : 'text', e.innerText.trim()])
                .filter(x => x[1])"""
     return page.evaluate(js)
@@ -57,14 +59,27 @@ def pick_example(page, title):
 
 
 def prepare(page):
-    """Route preconditions a user must set explicitly: acknowledgement boxes and pre-specified anchors."""
+    """Route preconditions a user must set explicitly: page-level sample load, acknowledgement boxes and anchors."""
     main = page.locator('[data-testid=stMain]')
-    for box in main.locator('[data-testid=stCheckbox]').filter(has_text=re.compile(r"kabul ediyorum|onaylıyorum", re.I)).all():
+    for name in ("Örnek veriyi yükle", "Platformda yüklü veriyi kullan"):
+        load = main.get_by_role("button", name=name, exact=True)
+        flag = "__loaded_" + str(abs(hash(name)))
+        if load.count() and load.first.is_enabled() and not page.evaluate(f"window.{flag} === true"):
+            load.first.click(); page.evaluate(f"window.{flag} = true"); time.sleep(1); wait_idle(page, 300_000)
+    for box in main.locator('[data-testid=stCheckbox]').filter(has_text=re.compile(r"kabul ediyorum|onaylıyorum|Platformda yüklü veriyi kullan", re.I)).all():
         if box.locator('input').count() and not box.locator('input').first.is_checked():
             box.locator('label').first.click(); time.sleep(.6); wait_idle(page, 120_000)
+    items = main.locator('[data-testid=stMultiSelect]').filter(has_text=re.compile(r"madde", re.I)).filter(
+        has_not_text=re.compile(r"çapa", re.I)).first
+    n_items = items.locator('[data-tag]').count() if items.count() else 0
     for ms in main.locator('[data-testid=stMultiSelect]').filter(has_text=re.compile(r"çapa", re.I)).all():
-        if ms.locator('[data-baseweb=tag]').count() >= 2:
+        tags = ms.locator('[data-tag]').count()
+        if 2 <= tags < max(n_items, 3):
             continue
+        ms.locator('input').first.click(); time.sleep(.3)
+        for _ in range(tags):
+            page.keyboard.press("Backspace"); time.sleep(.15)
+        page.keyboard.press("Escape"); time.sleep(.6); wait_idle(page, 120_000)
         for _ in range(2):
             ms.locator('input').first.click(); time.sleep(.4)
             opt = page.locator('[role=option]').first
@@ -75,7 +90,13 @@ def prepare(page):
 
 
 def buttons(page):
-    return [t.strip() for t in page.locator('[data-testid=stMain] button').all_inner_texts() if t.strip()]
+    return [t.strip() for t in page.locator('[data-testid=stMain] button, [data-testid=stSidebar] button').all_inner_texts() if t.strip()]
+
+
+def open_sidebar(page):
+    ctl = page.locator('[data-testid=stExpandSidebarButton], [data-testid=stSidebarCollapsedControl] button').first
+    if ctl.count() and ctl.is_visible():
+        ctl.click(); time.sleep(.8)
 
 
 def save(page, name, out):
@@ -127,9 +148,22 @@ def run_route(browser, port, route, dataset, title, out, mobile, replay_timeout)
                 time.sleep(2)
         rec["calc_button"] = calc[0] if calc else None
         if calc:
-            target = page.locator('[data-testid=stMain] button').filter(has_text=re.compile("^" + re.escape(calc[0]) + "$")).first
+            label = re.compile("^" + re.escape(calc[0]) + "$")
+            target = page.locator('[data-testid=stMain] button').filter(has_text=label).filter(visible=True).first
+            if not target.count():
+                open_sidebar(page)
+                target = page.locator('[data-testid=stSidebar] button').filter(has_text=label).first
+                target.scroll_into_view_if_needed()
+            for _ in range(15):
+                if not target.is_disabled():
+                    break
+                time.sleep(1); wait_idle(page, 120_000); prepare(page)
             if target.is_disabled():
-                rec["blocked_reason"] = "calculation button disabled after required inputs"
+                engine = page.get_by_text(re.compile(r"motoru kullanılamıyor|paketi kurulu değil", re.I)).count()
+                rec["blocked_reason"] = ("runtime unavailable: " + page.get_by_text(re.compile(r"kurulu değil", re.I)).first.inner_text()[:120]
+                                         if engine else "calculation button disabled after required inputs")
+                if engine:
+                    rec["status"] = "BLOCKED"; return rec
             target.click(timeout=20_000)
             time.sleep(1.5); wait_idle(page, 900_000); time.sleep(2); wait_idle(page, 900_000)
         rec["exceptions"] = page.locator('[data-testid=stException]').all_inner_texts()[:3]

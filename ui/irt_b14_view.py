@@ -174,14 +174,14 @@ def render(data,existing_item_cols=(),id_col=None,group_col=None):
                            "GRM ile PCM/GPCM iç içe değildir; yalnızca AIC/BIC karşılaştırılır.")
         st.markdown("### Bilimsel Yorumlama ve Kanıt Denetimi")
         st.write("**Karar:** "+audit["decision"])
-        st.info(audit["explanation"])
         st.dataframe(audit["table"],hide_index=True,use_container_width=True)
         st.download_button("Kanıt denetimini CSV indir",
             audit["table"].to_csv(index=False).encode("utf-8-sig"),
             "B14_bilimsel_denetim.csv",mime="text/csv",key="b14_audit_csv")
         st.markdown("### Akademik Türkçe Açıklamalı Rapor")
-        narrative=guided_report(result)
-        st.markdown(narrative)
+        from ui.presentation import results_only
+        narrative=results_only(guided_report(result))   # zero-theory: data-specific statements only
+        if narrative:st.markdown(narrative)
         st.download_button("Açıklamalı raporu Markdown indir",narrative.encode("utf-8"),
                            "B14_Aciklamali_Rapor.md",mime="text/markdown",key="b14_narrative_dl")
         extras={}
