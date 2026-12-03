@@ -217,12 +217,17 @@ def test_first_click_survives_rerun_after_fit_before_page_finish(model,estimatio
     if model=="4PL":
         assert app.session_state["python_mirt_fit_4PL"]["refinement_4pl_ml"] is not None
 
-def test_resumed_primary_cannot_authorize_changed_inputs_or_model_settings(scored):
+def test_resumed_primary_cannot_authorize_changed_inputs_or_model_settings(monkeypatch):
     from ui.academic_word import _resumed_current
-    data,out,parent,log=scored
+    data,_=archived("2PL")
+    original=install_cache();cached=mirt.fit_mirt;mirt.fit_mirt=original
+    monkeypatch.setattr(mirt,"fit_mirt",cached)
+    parent=begin("producer-lifecycle")
     parent.input_context={"page":"producer-lifecycle","data_key":"actual-data","widgets":{"estimator":"ML","items":["A","B"]}}
-    parent.finished=False
-    current=begin("producer-lifecycle",previous=parent)
+    out=R.public_call("core.irt_python_mirt_adapter","fit_python_mirt",data.to_numpy(),model="2PL",n_quadpts=61)
+    # Simulate next-run UI emitted before academic begin, after the real call.
+    parent.input_context["widgets"]["examples_pick_outside_analysis"]=None
+    current=begin("producer-lifecycle",previous=parent)  # no finish for interrupted parent
     try:R.displayed(out)
     finally:R.finish()
     material=[(i,c)for i,c in enumerate(current.calls)if c["function"]=="fit_python_mirt"]

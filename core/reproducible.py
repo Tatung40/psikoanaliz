@@ -189,6 +189,7 @@ class Recorder:
         self.finished = False
         self.input_context = None
         self.recovered_inputs = {}
+        self.call_inputs = {}
 
     def _source(self, value):
         # A Streamlit rerun may interrupt a page before finish(). Search those
@@ -255,7 +256,7 @@ class Recorder:
         context = getattr(source, 'recovered_inputs', {}).get(old_index)
         if (context is None and not getattr(source, 'finished', True) and
                 old_index not in source.imported.values()):
-            context = getattr(source, 'input_context', None)
+            context = getattr(source, 'call_inputs', {}).get(old_index)
         if context is not None:
             self.recovered_inputs[index] = {
                 'page': context['page'], 'data_key': context['data_key'],
@@ -266,6 +267,7 @@ class Recorder:
         token = _BUSY.set(True)
         try:
             payload, error, relevant = None, None, True
+            call_context = None
             try:
                 bound = inspect.signature(function).bind(*args, **kwargs)
                 bound.apply_defaults()
@@ -273,6 +275,11 @@ class Recorder:
                 relevant = _has_data(bound.arguments) or any(id(v) in self.references for v in bound.arguments.values())
                 if relevant:
                     payload = {"arguments": encode(dict(bound.arguments), self.references)}
+                    if self.input_context is not None:
+                        call_context = {
+                            'page': self.input_context['page'],
+                            'data_key': self.input_context['data_key'],
+                            'widgets': dict(self.input_context['widgets'])}
             except (Unsupported, TypeError, ValueError, RecursionError, OverflowError) as exc:
                 error = str(exc)
             result = function(*args, **kwargs)  # Return/exception semantics are unchanged.
@@ -284,6 +291,8 @@ class Recorder:
                     module, name = identity or (function.__module__, function.__name__)
                     self.calls.append({'module': module, 'function': name, **payload})
                     _remember(result, [i], self.references, self.keep)
+                    if call_context is not None:
+                        self.call_inputs[i] = call_context
                     if self.on_record is not None:
                         self.on_record(self)
             return result
