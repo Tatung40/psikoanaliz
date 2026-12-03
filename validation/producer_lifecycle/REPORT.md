@@ -16,7 +16,8 @@ The report freshness guard independently rejected imported first calculations wh
 * Classify EAP as derived scoring, not another item calibration.
 * Restore only real, snapshot-checked cached producers. Re-score orphaned/edited person tables with the existing fit, retain genuine current errors and never copy obsolete errors.
 * Reuse actual identical dependencies across histories, not equal-argument calls. WLE → MAP → cached WLE changes replay fit counts from [1,1,2] to [1,1,1]; distinct fits remain distinct.
-* Bind person/report bundles to actual fit identity; retire superseded score caches. Numerical algorithms and person-method defaults are untouched.
+* Bind person/report bundles to actual fit identity; retire superseded score caches. Preserve the original report-key shape for existing callers, with fit identity stored separately. Numerical algorithms and person-method defaults are untouched.
+* When importing a real producer recipe, retain its genuine, still-valid recorded parent paths as well. A display-only cache handoff must not lose `PythonMirtResult`, `.fit` or `.fit.model`. Original child snapshots are checked, not refreshed from edited values.
 
 Existing dataclass field paths `.fit` and `.fit.model` remain replay-resolvable. No arbitrary model internals, pickle, invented calls or references are serialized.
 
@@ -37,6 +38,14 @@ Real Chromium passes FIRST-click 2PL ML + WLE, all five person methods, CSV/XLSX
 The offline ZIP runs in a **fresh Python subprocess**, imports calculation APIs from its extracted runtime and executes exactly one immutable native dependency lookup. Replayed scores match the downloaded WLE scores under the existing 1e-12 export contract. This verifies software delivery, not a new scientific certificate.
 
 No new R experiment or Monte Carlo campaign. Native PCM/MIRT/Word software acceptance fits are reported separately from scientific validation.
+
+## Final compatibility checks
+
+The display-only handoff failed at `9731446` in [run 47060598610](https://github.com/Tatung40/psikoanaliz/actions/runs/47060598610): the genuine fit recipe was present, but the actual `PythonMirtResult` parent was absent from references. [Run 47061469011](https://github.com/Tatung40/psikoanaliz/actions/runs/47061469011), source `d55c15b1703c6b353ce461c35d9530631be741a8`, passes both the opaque-parent handoff and edited-child-snapshot refusal tests: **2 passed in 1.75 seconds**, one archived fit lookup and no repeated calibration.
+
+[Run 47059434838](https://github.com/Tatung40/psikoanaliz/actions/runs/47059434838) passes the two unchanged existing 3PL/4PL UI/export regressions plus the new report/fit-identity check: **3 passed in 43.37 seconds**. The canonical generators also run on the final computational source; both generated files are byte-identical to baseline, and freshness passes.
+
+The earlier 46-test/Chromium result above is retained as scoped prior evidence. The complete current-head lifecycle check (including the two additional tests), existing mandatory CI and current-head browser replay must pass before this PR can merge.
 
 ## Outstanding environment/CI limits
 

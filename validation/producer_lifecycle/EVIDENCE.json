@@ -465,5 +465,47 @@
     "R_experiments": 0,
     "monte_carlo": 0,
     "limitations": "Binary acceptance reuses frozen native fits; PCM/MIRT and the existing Word regression execute deterministic software fits. These are not new numerical/inferential certificates. Live Cloud readiness timed out before upload."
+  },
+  "display_only_parent_handoff": {
+    "before": {
+      "head": "9731446d078c5ac3bd575333aaf77c6bf807c777",
+      "run": 47060598610,
+      "job": 144094819735,
+      "test": "test_display_only_cache_handoff_keeps_genuine_opaque_parent_fields",
+      "result": "FAIL",
+      "missing_type": "core.irt_python_mirt_adapter.PythonMirtResult",
+      "mechanism": "A display-only run retained the real fit recipe but not its actual root/fit/model references; finishing that run dropped the previous history."
+    },
+    "after": {
+      "head": "d55c15b1703c6b353ce461c35d9530631be741a8",
+      "run": 47061469011,
+      "job": 144097750784,
+      "passed": 2,
+      "seconds": 1.75,
+      "actual_parent_fields_restored": true,
+      "edited_child_snapshot_not_revalidated": true,
+      "calibration_cache_lookups": 1
+    },
+    "rule": "Transfer only source.keep objects with still-valid original recorded paths and snapshots; no arbitrary model traversal or new producer calls."
+  },
+  "report_cache_key_compatibility": {
+    "head": "8fd4ea47b03c02079187e2291fffe42df7047a69",
+    "run": 47059434838,
+    "job": 144090903429,
+    "passed": 3,
+    "seconds": 43.37,
+    "legacy_tests_unchanged": true,
+    "rule": "Keep existing report bundle key shape; require actual fit_identity on the cache entry and final export guard."
+  },
+  "canonical_regeneration": {
+    "head": "d55c15b1703c6b353ce461c35d9530631be741a8",
+    "run": 47061469011,
+    "job": 144097750784,
+    "freshness_passed": 1,
+    "files": [
+      "docs/UI_TECHNICAL_NOTES.md",
+      "validation/REPRODUCIBLE_ANALYSIS_INVENTORY.json"
+    ],
+    "byte_identical_to_baseline": true
   }
 }
