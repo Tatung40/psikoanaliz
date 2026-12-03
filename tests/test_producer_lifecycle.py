@@ -10,14 +10,17 @@ import ui.irt_python_library_view as view
 from tests.binary_methods_frozen import archived,install_cache
 
 @pytest.fixture
-def scored(monkeypatch,tmp_path):
-    data,_=archived("2PL");log=tmp_path/"item-calls.jsonl"
+def scored(monkeypatch,tmp_path,request):
+    profile=getattr(request,"param","2PL")
+    model="1PL" if profile=="1PL_common" else profile
+    common=profile=="1PL_common"
+    data,_=archived(model,common=common);log=tmp_path/"item-calls.jsonl"
     original=install_cache(log);cached=mirt.fit_mirt;mirt.fit_mirt=original
     monkeypatch.setattr(mirt,"fit_mirt",cached)
     monkeypatch.setattr(view.st,"session_state",{})
     parent=begin("producer-lifecycle")
     try:
-        out=R.public_call("core.irt_python_mirt_adapter","fit_python_mirt",data.to_numpy(),model="2PL",n_quadpts=61)
+        out=R.public_call("core.irt_python_mirt_adapter","fit_python_mirt",data.to_numpy(),model=model,common_discrimination=common,n_quadpts=61)
     finally:R.finish()
     yield data,out,parent,log
     R.finish()
@@ -27,17 +30,18 @@ def manifest(rec):
     assert not result["unsupported"],result["unsupported"]
     calls=result["calls"]
     assert sum(c["function"]=="fit_python_mirt" for c in calls)==1
-    assert sum(c["function"]=="person_scores" for c in calls)==1
-    score=next(c for c in calls if c["function"]=="person_scores")
+    assert sum(c["function"] in ("person_scores","binary_person_abilities") for c in calls)==1
+    score=next(c for c in calls if c["function"] in ("person_scores","binary_person_abilities"))
     args=score["arguments"]
     assert any(v.get("@")=="ref" for _,v in args["values"] if isinstance(v,dict))
     return result
 
-@pytest.mark.parametrize("method",["MAP","MLE","WLE","EAPsum"])
+@pytest.mark.parametrize("scored",["1PL","1PL_common","2PL","3PL","4PL"],indirect=True)
+@pytest.mark.parametrize("method",["EAP","MAP","MLE","WLE","EAPsum"])
 def test_genuine_cached_scores_restore_one_fit_and_do_not_copy_historical_errors(scored,method):
     data,out,parent,log=scored;saved={"key":("same",),"outcome":out}
     first=begin("producer-lifecycle",previous=parent)
-    try:people=view._person_table(saved,data.to_numpy(),"2PL",method=method)
+    try:people=view._person_table(saved,data.to_numpy(),out.model,method=method)
     finally:R.finish()
     cache=view.st.session_state["python_mirt_person_score_sources"]
     for key in cache:cache[key]=(first,("obsolete previous capture failure",))
