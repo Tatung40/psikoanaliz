@@ -47,7 +47,7 @@ def test_genuine_cached_scores_restore_one_fit_and_do_not_copy_historical_errors
     for key in cache:cache[key]=(first,("obsolete previous capture failure",))
     second=begin("producer-lifecycle")
     try:
-        actual=view._person_table(saved,data.to_numpy(),"2PL",method=method)
+        actual=view._person_table(saved,data.to_numpy(),out.model,method=method)
         assert actual is people
         manifest(second)
     finally:R.finish()
