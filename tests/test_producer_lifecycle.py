@@ -176,9 +176,21 @@ def test_first_click_survives_rerun_after_fit_before_page_finish(model,estimatio
     log=tmp_path/"lookups.jsonl"
     original=install_cache(log);cached=mirt.fit_mirt;mirt.fit_mirt=original
     monkeypatch.setattr(mirt,"fit_mirt",cached)
+    import ui.academic_word as word
+    matcher=word._resumed_current
+    def inspect_inputs(rec,ctx,material):
+        result=matcher(rec,ctx,material)
+        if not result and material:
+            import json
+            print("INPUT_MATCH_TRACE="+json.dumps({"recovered":getattr(rec,"recovered_inputs",{}),"current_data":ctx["data_key"],"current_widgets":ctx["widgets"],"material":[[i,c["function"]]for i,c in material]},default=str),flush=True)
+        return result
+    monkeypatch.setattr(word,"_resumed_current",inspect_inputs)
     interrupted=[];displayed=view.record_displayed
     def interrupt(*values):
         if any(getattr(v,"engine",None)=="python_mirt"for v in values) and not interrupted:
+            import json
+            current=R._ACTIVE.get()
+            print("INTERRUPTED_CONTEXT_TRACE="+json.dumps({"source_context":getattr(current,"input_context",None),"finished":getattr(current,"finished",None),"recovered":getattr(current,"recovered_inputs",{}),"imported":list(current.imported.values()),"calls":[c["function"]for c in current.calls]},default=str),flush=True)
             interrupted.append(True)
             view.st.rerun()  # the real producer returned, but page-end capture never ran
         return displayed(*values)
