@@ -65,7 +65,7 @@ HEADINGS = [(re.compile(p), r) for p, r in (
 STATUS_COLS = ("Bilimsel durum", "Kanıt durumu", "Kanıt", "Sertifika", "Sertifika durumu", "Doğrulama", "Doğrulama durumu",
                "Bilimsel sertifika (kapsamlı)")
 TECH_EXPANDERS = re.compile(r"(?i)(bilimsel kapsam|doğrulama kapsamı|kanıt durumu|destek matrisi|teknik ayrıntı|kestirim özeti|quadrature|"
-                            r"gerçek destek|nasıl düzenlemeli|nasıl hazırlamalı|ne demek|gerekçesi|"
+                            r"gerçek destek|nasıl hazırlamalı|ne demek|gerekçesi|"
                             r"üretici parametreler|veri sözlüğü)")
 # Presentation narratives (model definitions, parameterization, output menus, generic comparison instructions,
 # verification/engine provenance). Dropped sentence-wise on screens and in academic DOCX; never applied to errors,

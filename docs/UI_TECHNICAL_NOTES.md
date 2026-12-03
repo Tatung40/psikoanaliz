@@ -214,6 +214,5 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 ## ui/rater_reliability_view.py
 
 - 30 yöntem. Sayısal doğrulama: Python motorları bağımsız R referanslarıyla örnek verilerde uyumlu (Kanıt durumu). Bilimsel sertifika: 30/30 yöntem önkayıtlı simülasyon protokolünde (CERT_PROTOCOL.json, R-A1/R-A2) CERTIFIED; yalnız protokolün simülasyon tasarımları kapsamındadır, kullanıcı verisi için kanıt değildir.
-- 1. Veri Setimi Nasıl Düzenlemeliyim?
 - Kanıt: {…}.
 - Motor: {…}.
