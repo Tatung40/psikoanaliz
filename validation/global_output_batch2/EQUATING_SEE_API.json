@@ -1,0 +1,24 @@
+{
+  "status": "SOURCE AUDIT ONLY / NO NEW R NUMERICAL EXECUTION",
+  "package": "kequate",
+  "version": "1.6.4",
+  "source_commit": "4be8d73452922daef21ff1109e63f407ffa3b16b",
+  "source_url": "https://github.com/cran/kequate/blob/4be8d73452922daef21ff1109e63f407ffa3b16b/R/kernel.R",
+  "documented_APIs": [
+    "kequate",
+    "getEquating",
+    "getSee"
+  ],
+  "existing_reference": "validation/equating/reference_final.R",
+  "finding": "The existing kout helper archived only eqYx and bandwidth h; it did not archive the independently computed SEEYx vector. getSee(keout) returns that vector. Current Python kernel and CTT modules explicitly do not implement SEE.",
+  "estimator_checks": [
+    "Match EG/SG/CB/NEAT design; unpresmoothed score probabilities and multinomial/joint-frequency covariance differ by design.",
+    "Match bandwidth estimation versus the conditional-bandwidth analytical SEE convention.",
+    "Audit the sample N/(N-1) variance adjustment and the derivative convention before claiming a full finite-sample functional Jacobian.",
+    "Check positive density and differentiability, especially uniform-kernel knots; no automatic ordinal/item-covariance substitution."
+  ],
+  "calibrations": 0,
+  "Monte_Carlo": 0,
+  "certification": "NONE",
+  "new_method_enabled": false
+}
