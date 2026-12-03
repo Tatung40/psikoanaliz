@@ -2,7 +2,7 @@ name: Cold producer lifecycle diagnostic
 on:
   push:
     branches: [fix/first-run-producer-lifecycle]
-    paths: ['validation/producer_first_run_probe.py', 'validation/browser_producer_first.py']
+    paths: ['validation/producer_first_run_probe.py', 'validation/browser_producer_first.py', 'validation/producer_paths_probe.py']
 permissions: {contents: read}
 jobs:
   reproduce:
@@ -14,14 +14,9 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.11', cache: pip}
       - run: python -m pip install -r requirements.txt
-      - name: Cold first-click combinations (each fresh interpreter)
-        run: |
-          python validation/producer_first_run_probe.py MAP
-          python validation/producer_first_run_probe.py MLE
-          python validation/producer_first_run_probe.py EAPsum
-          python validation/producer_first_run_probe.py EAP 1PL MAP
-          python validation/producer_first_run_probe.py EAP 2PL MAP
-          python validation/producer_first_run_probe.py MAP GRM ML
+      - run: python validation/producer_paths_probe.py B14
+      - run: python validation/producer_paths_probe.py MIRT
+      - run: python -m pip install playwright
       - run: python -m playwright install --with-deps chromium
       - run: python validation/browser_producer_first.py
       - uses: actions/upload-artifact@v4
