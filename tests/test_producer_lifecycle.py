@@ -322,3 +322,24 @@ def test_nonbinary_first_producer_survives_interrupted_page_and_replays(kind,tmp
         expected=app.session_state["mirt_multidim_result"]["result"]["tables"]["EAP"]
         replayed=next(v for v in reversed(namespace["results"])if isinstance(v,dict)and"tables"in v)
         pd.testing.assert_frame_equal(replayed["tables"]["EAP"],expected,check_exact=False,rtol=0,atol=1e-8)
+
+def test_display_only_cache_handoff_keeps_genuine_opaque_parent_fields(scored):
+    data,out,parent,log=scored;saved={"key":("same",),"outcome":out}
+    first=begin("producer-lifecycle",previous=parent)
+    try:people=view._person_table(saved,data.to_numpy(),out.model,method="WLE")
+    finally:R.finish()
+    middle=begin("producer-lifecycle",previous=first)
+    try:R.displayed(people)  # cached view displays a child; the fit remains in the UI cache
+    finally:R.finish()
+    assert sum(c["function"]=="fit_python_mirt"for c in middle.calls)==1
+    for value in (out,out.fit,out.fit.model):
+        assert id(value) in middle.references,(type(value),middle.calls)
+    leaf=middle.references[id(out.fit.model)]
+    assert R.decode({"@":"ref","path":leaf},[out]) is out.fit.model
+    current=begin("producer-lifecycle",previous=middle)
+    try:
+        actual=R.public_call("core.irt_binary_methods","person_scores",out,data.to_numpy(),method="MAP")
+        manifest(current)
+    finally:R.finish()
+    assert len(actual)==len(data)
+    assert len(log.read_text().splitlines())==1
