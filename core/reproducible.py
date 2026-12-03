@@ -253,6 +253,15 @@ class Recorder:
         index = len(self.calls)
         self.calls.append(call)
         self.imported[key] = index
+        # Import the actual recorded result as well as its recipe. A cached
+        # child may be the only displayed value in this run; its genuine opaque
+        # parents must remain resolvable after the previous history is released.
+        for actual in source.keep:
+            entry = source.references.get(id(actual))
+            path = entry.get('path') if isinstance(entry, dict) else entry
+            if path == [old_index] and _reference_path(actual, source.references) == path:
+                _remember(actual, [index], self.references, self.keep)
+                break
         context = getattr(source, 'recovered_inputs', {}).get(old_index)
         if (context is None and not getattr(source, 'finished', True) and
                 old_index not in source.imported.values()):
