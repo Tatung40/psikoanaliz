@@ -15,6 +15,7 @@ Statistical engines, gates, withholding and exports are unchanged; a withheld ou
 import re
 import sys
 from contextlib import contextmanager
+from contextvars import ContextVar
 from functools import wraps
 
 import pandas as pd
@@ -266,13 +267,21 @@ RESULT_NUMBER = re.compile(r"(?<![\w(,.])[-−]?\d+[.,]\d+(?![\w)])|(?<![\w%])%\
 GENERIC = re.compile(r"[=√∑~≈]|(?i:\bdeğildir\b|\btanım|\bformül|\byorumlanır\b|\banlamına gelir|\bölçer\b|\bvarsayar\b|"
                      r"\bkullanılır\b|örnek seç|örnek veri|\bnasıl\b|ipucu|rehber|kılavuz)")
 CHROME = re.compile(r"^\s*📍 Etkin sayfa:")
-_SHOWN = set()   # (target, text) already rendered in the current script run
-_ESSENTIAL = set()
+_MESSAGE_STATE = ContextVar("presentation_message_state", default=None)
+
+
+def _message_state():
+    """Deduplicate within this execution context, never across independent sessions."""
+    state = _MESSAGE_STATE.get()
+    if state is None:
+        state = (set(), set())  # shown notices, essential notices
+        _MESSAGE_STATE.set(state)
+    return state
 
 
 def essential(text):
     """Mark an indispensable, data-specific notice (actionable data state) so the zero-theory gate keeps it."""
-    _ESSENTIAL.add(str(text))
+    _message_state()[1].add(str(text))
     return text
 
 
@@ -306,19 +315,20 @@ def route(kind, text):
 def _wrap_message(fn, kind):
     @wraps(fn)
     def call(self, body="", *args, **kwargs):
+        shown, essential_notices = _message_state()
         if not isinstance(body, str):
             return fn(self, body, *args, **kwargs)
-        if body in _ESSENTIAL:
+        if body in essential_notices:
             target = kind if kind in ("warning", "caption") else "caption"
-            if (target, body) in _SHOWN:
+            if (target, body) in shown:
                 return None
-            _SHOWN.add((target, body))
+            shown.add((target, body))
             return fn(self, body, *args, **kwargs) if target == kind else _ORIG[target](self, body)
         out, label = clean(body, kind)
         if out is None:
-            if not label or ("caption", UNCERTIFIED_LABEL) in _SHOWN:
+            if not label or ("caption", UNCERTIFIED_LABEL) in shown:
                 return None
-            _SHOWN.add(("caption", UNCERTIFIED_LABEL))
+            shown.add(("caption", UNCERTIFIED_LABEL))
             return _ORIG["caption"](self, UNCERTIFIED_LABEL)
         target = route(kind, out)
         if label and UNCERTIFIED_LABEL not in out:
@@ -326,9 +336,9 @@ def _wrap_message(fn, kind):
                 out, target = UNCERTIFIED_LABEL, "caption"
             else:
                 out = f"{out} {UNCERTIFIED_LABEL}"
-        if target is None or (target, out) in _SHOWN:
+        if target is None or (target, out) in shown:
             return None              # zero-theory drop, or the same notice already shown in this run
-        _SHOWN.add((target, out))
+        shown.add((target, out))
         if target == kind:
             return fn(self, out, *args, **kwargs)
         return _ORIG[target](self, out)
@@ -701,7 +711,7 @@ WRAPPERS = dict(button=_wrap_button, download_button=_wrap_download, info=_wrap_
 def install():
     """Idempotent; patches DeltaGenerator (columns, containers, sidebar) and the st.* shortcuts.
     Called at the top of every script run, which also starts a fresh duplicate-notice scope."""
-    _SHOWN.clear(); _ESSENTIAL.clear()
+    _MESSAGE_STATE.set((set(), set()))
     from streamlit.delta_generator import DeltaGenerator
     for name in ("caption", "warning"):
         _ORIG.setdefault(name, getattr(getattr(DeltaGenerator, name), "__wrapped__", getattr(DeltaGenerator, name)))
