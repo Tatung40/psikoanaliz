@@ -53,6 +53,13 @@ if _report_layer not in base.EXTENSIONS:base.EXTENSIONS.append(_report_layer)
 
 def begin(page,namespace=None,previous=None,others=()):
     recorder=base.begin(page,namespace,previous,others)
+    from streamlit.runtime.scriptrunner import get_script_run_ctx
+    if get_script_run_ctx(suppress_warning=True) is not None:
+        import streamlit as st
+        pages=st.session_state.setdefault("_repro_pages",{})
+        # Capture the session-local dictionary once. Publishing a completed call
+        # must not invoke a Streamlit yield point before its result is cached.
+        recorder.on_record=lambda completed: pages.__setitem__(completed.page,completed)
     instrument(namespace)
     return recorder
 

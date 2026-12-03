@@ -43,6 +43,9 @@ def run(out):
                 try:
                     upload(page,server.port,source);nav(page,"İki Kategorili Modeller › 2PL");wait_idle(page)
                     expect(page.get_by_role("radio",name="ML",exact=True)).to_be_checked()
+                    expect(page.get_by_role("radio",name="EAP",exact=True)).to_be_checked()
+                    pick(page.get_by_role("radiogroup",name="Birey Yetenek Kestirimi",exact=True),"WLE");settle(page)
+                    selected_method="WLE"
                     page.get_by_role("button",name="Hesapla",exact=True).click()
                     page.get_by_role("button",name="Birey yetenekleri — CSV",exact=True).wait_for(timeout=180000);wait_idle(page)
                     before=download(page,"Madde parametreleri — CSV",out).read_bytes()
@@ -50,9 +53,12 @@ def run(out):
                     for method in ("EAP","MAP","MLE","WLE","EAPsum","WLE"):
                         wait_idle(page)
                         group=page.get_by_role("radiogroup",name="Birey Yetenek Kestirimi",exact=True)
-                        if method!="EAP":
+                        if method!=selected_method:
                             pick(group,method)
-                            page.get_by_role("heading",name=re.compile(r"^Birey Yetenek Kestirimleri(?: \(θ\))? — "+re.escape(method)+"$")).wait_for(timeout=180000);settle(page)
+                            if method!="EAP":
+                                page.get_by_role("heading",name=re.compile(r"^Birey Yetenek Kestirimleri(?: \(θ\))? — "+re.escape(method)+"$")).wait_for(timeout=180000)
+                            settle(page)
+                            selected_method=method
                         people=pd.read_csv(download(page,"Birey yetenekleri — CSV",out))
                         expected=person_scores(frozen,data.to_numpy(),method=method)
                         assert len(people)==len(data) and people.Birey.tolist()==expected.Birey.tolist()
@@ -78,17 +84,39 @@ def run(out):
                     with page.expect_download(timeout=60000)as event:
                         page.get_by_role("button",name=re.compile(r"Veri [+] kod.*ZIP indir")).click()
                     event.value.save_as(str(out/"replay.zip"))
-                    with zipfile.ZipFile(out/"replay.zip")as archive:archive.extractall(out/"offline")
-                    import mirt
-                    original=install_cache()
-                    try:
-                        namespace={"__name__":"__main__","__file__":str(out/"offline/analysis.py")}
-                        argv=sys.argv;sys.argv=[str(out/"replay.py")]
-                        try:exec(compile(script,str(out/"replay.py"),"exec"),namespace)
-                        finally:sys.argv=argv
-                        score_results=[r for r in namespace["results"]if isinstance(r,pd.DataFrame)and"Yetenek (θ)"in r]
-                        assert any("Yöntem"in r and r["Yöntem"].eq("WLE").all()for r in score_results)
-                    finally:mirt.fit_mirt=original
+                    with zipfile.ZipFile(out/"replay.zip")as archive:
+                        replay_manifest=json.loads(archive.read("analysis-input.json"))
+                        assert sum(c["function"]=="fit_python_mirt"for c in replay_manifest["calls"])==1
+                        archive.extractall(out/"offline")
+                    # Fresh Python process, extracted runtime only, one immutable native dependency.
+                    import hashlib,subprocess
+                    offline=out/"offline"
+                    dependency=offline/"native-fit.json"
+                    dependency.write_text(json.dumps(frozen.fit.to_dict(include_standard_errors=False)))
+                    native_calls=offline/"native-calls.jsonl"
+                    expected_hash=hashlib.sha256(data.to_numpy().astype(np.int64).tobytes()).hexdigest()
+                    with tempfile.TemporaryDirectory()as replay_boot:
+                        bootstrap=("import json,hashlib,sys\nimport numpy as np,mirt\nfrom mirt.results.fit_result import FitResult\n"
+                            "def cached(responses,model='2PL',**kwargs):\n"
+                            "    assert model=='2PL' and kwargs.get('priors') is None\n"
+                            "    assert hashlib.sha256(np.asarray(responses,dtype=np.int64).tobytes()).hexdigest()=="+repr(expected_hash)+"\n"
+                            "    with open("+repr(str(native_calls.resolve()))+",'a')as f:f.write('fit\\n')\n"
+                            "    return FitResult.from_dict(json.load(open("+repr(str(dependency.resolve()))+")))\n"
+                            "mirt.fit_mirt=cached\nassert 'core' not in sys.modules\n")
+                        Path(replay_boot,"sitecustomize.py").write_text(bootstrap)
+                        append=("\nassert Path(sys.modules['core.irt_python_mirt_adapter'].__file__).resolve().is_relative_to(RUNTIME.resolve())\n"
+                            "scored=[r for r in results if isinstance(r,pd.DataFrame) and 'Yetenek (θ)' in r]\n"
+                            "assert scored and scored[-1]['Yöntem'].eq('WLE').all()\n"
+                            "scored[-1].to_csv(Path(__file__).with_name('replayed-persons.csv'),index=False,float_format='%.17g')\n")
+                        (offline/"analysis.py").write_text(script+append)
+                        replay=subprocess.run([sys.executable,"analysis.py"],cwd=offline,env=dict(os.environ,PYTHONPATH=replay_boot),capture_output=True,text=True,timeout=240)
+                        (offline/"stdout.log").write_text(replay.stdout);(offline/"stderr.log").write_text(replay.stderr)
+                        assert replay.returncode==0,replay.stderr[-2000:]
+                    assert len(native_calls.read_text().splitlines())==1
+                    replayed=pd.read_csv(offline/"replayed-persons.csv",float_precision="round_trip")
+                    assert replayed.Birey.tolist()==people.Birey.tolist()
+                    for column in ("Yetenek (θ)","SH (θ)"):
+                        np.testing.assert_allclose(replayed[column],people[column],rtol=1e-12,atol=1e-12,equal_nan=True)
                     pick(page.get_by_role("radiogroup",name="Madde Parametresi Kestirimi",exact=True),"MAP");settle(page)
                     expect(page.get_by_role("button",name="Model özeti — CSV",exact=True)).to_have_count(0)
                     page.get_by_role("button",name="Hesapla",exact=True).click()

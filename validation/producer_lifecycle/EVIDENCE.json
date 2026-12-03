@@ -1,0 +1,511 @@
+{
+  "baseline": "f96edeff92da43b469493c528234afe47e76df88",
+  "kind": "software provenance lifecycle; no scientific recertification",
+  "first_runs": [
+    {
+      "method": "WLE",
+      "exceptions": [],
+      "errors": [],
+      "calls": [
+        "core.irt_python_mirt_adapter.fit_python_mirt",
+        "core.irt_library_diagnostics.library_fit_diagnostics",
+        "core.irt_global_fit.comparison_context",
+        "core.irt_global_fit.global_fit",
+        "core.irt_python_mirt_report.build_report",
+        "core.irt_library_diagnostics.library_itemfit",
+        "core.irt_binary_methods.person_scores",
+        "core.irt_binary_inference.parameter_inference",
+        "core.irt_library_diagnostics.library_itemfit",
+        "core.irt_python_mirt_report.build_report",
+        "core.academic_result_adapters.irt_report_to_result",
+        "core.irt_binary_patterns.independent_person_scope"
+      ],
+      "download_keys": [
+        "python_mirt_se_csv_2PL",
+        "python_mirt_extra_png_2PL",
+        "python_mirt_bundle_xlsx_2PL",
+        "python_mirt_bundle_zip_2PL",
+        "python_mirt_itemfit_csv_2PL",
+        "python_mirt_summary_csv_2PL",
+        "python_mirt_parameters_csv_2PL",
+        "python_mirt_persons_csv_2PL",
+        "python_mirt_persons_xlsx_2PL",
+        "python_mirt_curves_csv_2PL",
+        "python_mirt_information_csv_2PL",
+        "python_mirt_2pl_academic_word",
+        "repro_py",
+        "repro_zip"
+      ],
+      "calibrations": 1,
+      "status": "GENERATED / UNVERIFIED"
+    },
+    {
+      "model": "2PL",
+      "estimation": "ML",
+      "method": "MAP",
+      "exceptions": [],
+      "errors": [],
+      "calls": [
+        "core.irt_python_mirt_adapter.fit_python_mirt",
+        "core.irt_library_diagnostics.library_fit_diagnostics",
+        "core.irt_global_fit.comparison_context",
+        "core.irt_global_fit.global_fit",
+        "core.irt_python_mirt_report.build_report",
+        "core.irt_library_diagnostics.library_itemfit",
+        "core.irt_binary_methods.person_scores",
+        "core.irt_binary_inference.parameter_inference",
+        "core.irt_library_diagnostics.library_itemfit",
+        "core.irt_python_mirt_report.build_report",
+        "core.academic_result_adapters.irt_report_to_result",
+        "core.irt_binary_patterns.independent_person_scope"
+      ],
+      "download_keys": [
+        "python_mirt_se_csv_2PL",
+        "python_mirt_extra_png_2PL",
+        "python_mirt_bundle_xlsx_2PL",
+        "python_mirt_bundle_zip_2PL",
+        "python_mirt_itemfit_csv_2PL",
+        "python_mirt_summary_csv_2PL",
+        "python_mirt_parameters_csv_2PL",
+        "python_mirt_persons_csv_2PL",
+        "python_mirt_persons_xlsx_2PL",
+        "python_mirt_curves_csv_2PL",
+        "python_mirt_information_csv_2PL",
+        "python_mirt_2pl_academic_word",
+        "repro_py",
+        "repro_zip"
+      ],
+      "calibrations": 1,
+      "status": "GENERATED / UNVERIFIED"
+    },
+    {
+      "model": "2PL",
+      "estimation": "ML",
+      "method": "MLE",
+      "exceptions": [],
+      "errors": [],
+      "calls": [
+        "core.irt_python_mirt_adapter.fit_python_mirt",
+        "core.irt_library_diagnostics.library_fit_diagnostics",
+        "core.irt_global_fit.comparison_context",
+        "core.irt_global_fit.global_fit",
+        "core.irt_python_mirt_report.build_report",
+        "core.irt_library_diagnostics.library_itemfit",
+        "core.irt_binary_methods.person_scores",
+        "core.irt_binary_inference.parameter_inference",
+        "core.irt_library_diagnostics.library_itemfit",
+        "core.irt_python_mirt_report.build_report",
+        "core.academic_result_adapters.irt_report_to_result",
+        "core.irt_binary_patterns.independent_person_scope"
+      ],
+      "download_keys": [
+        "python_mirt_se_csv_2PL",
+        "python_mirt_extra_png_2PL",
+        "python_mirt_bundle_xlsx_2PL",
+        "python_mirt_bundle_zip_2PL",
+        "python_mirt_itemfit_csv_2PL",
+        "python_mirt_summary_csv_2PL",
+        "python_mirt_parameters_csv_2PL",
+        "python_mirt_persons_csv_2PL",
+        "python_mirt_persons_xlsx_2PL",
+        "python_mirt_curves_csv_2PL",
+        "python_mirt_information_csv_2PL",
+        "python_mirt_2pl_academic_word",
+        "repro_py",
+        "repro_zip"
+      ],
+      "calibrations": 1,
+      "status": "GENERATED / UNVERIFIED"
+    },
+    {
+      "model": "2PL",
+      "estimation": "ML",
+      "method": "EAPsum",
+      "exceptions": [],
+      "errors": [],
+      "calls": [
+        "core.irt_python_mirt_adapter.fit_python_mirt",
+        "core.irt_library_diagnostics.library_fit_diagnostics",
+        "core.irt_global_fit.comparison_context",
+        "core.irt_global_fit.global_fit",
+        "core.irt_python_mirt_report.build_report",
+        "core.irt_library_diagnostics.library_itemfit",
+        "core.irt_binary_methods.person_scores",
+        "core.irt_binary_inference.parameter_inference",
+        "core.irt_library_diagnostics.library_itemfit",
+        "core.irt_python_mirt_report.build_report",
+        "core.academic_result_adapters.irt_report_to_result",
+        "core.irt_binary_patterns.independent_person_scope"
+      ],
+      "download_keys": [
+        "python_mirt_se_csv_2PL",
+        "python_mirt_extra_png_2PL",
+        "python_mirt_bundle_xlsx_2PL",
+        "python_mirt_bundle_zip_2PL",
+        "python_mirt_itemfit_csv_2PL",
+        "python_mirt_summary_csv_2PL",
+        "python_mirt_parameters_csv_2PL",
+        "python_mirt_persons_csv_2PL",
+        "python_mirt_persons_xlsx_2PL",
+        "python_mirt_curves_csv_2PL",
+        "python_mirt_information_csv_2PL",
+        "python_mirt_2pl_academic_word",
+        "repro_py",
+        "repro_zip"
+      ],
+      "calibrations": 1,
+      "status": "GENERATED / UNVERIFIED"
+    },
+    {
+      "model": "1PL",
+      "estimation": "MAP",
+      "method": "EAP",
+      "exceptions": [],
+      "errors": [],
+      "calls": [
+        "core.irt_binary_item_map.fit_binary_item_map",
+        "core.irt_python_mirt_report.build_report",
+        "reports.irt_binary_report.descriptive_map_itemfit",
+        "core.irt_binary_persons.binary_person_abilities",
+        "reports.irt_binary_report.descriptive_map_itemfit",
+        "core.irt_binary_patterns.independent_person_scope"
+      ],
+      "download_keys": [
+        "python_mirt_extra_png_1PL",
+        "python_mirt_bundle_xlsx_1PL",
+        "python_mirt_bundle_zip_1PL",
+        "python_mirt_itemfit_csv_1PL",
+        "python_mirt_summary_csv_1PL",
+        "python_mirt_parameters_csv_1PL",
+        "python_mirt_persons_csv_1PL",
+        "python_mirt_persons_xlsx_1PL",
+        "python_mirt_curves_csv_1PL",
+        "python_mirt_information_csv_1PL",
+        "academic_word",
+        "repro_py",
+        "repro_zip"
+      ],
+      "calibrations": 1,
+      "status": "GENERATED / UNVERIFIED"
+    },
+    {
+      "model": "2PL",
+      "estimation": "MAP",
+      "method": "EAP",
+      "exceptions": [],
+      "errors": [],
+      "calls": [
+        "core.irt_binary_item_map.fit_binary_item_map",
+        "core.irt_python_mirt_report.build_report",
+        "reports.irt_binary_report.descriptive_map_itemfit",
+        "core.irt_binary_persons.binary_person_abilities",
+        "reports.irt_binary_report.descriptive_map_itemfit",
+        "core.irt_python_mirt_report.build_report",
+        "core.academic_result_adapters.irt_report_to_result",
+        "core.irt_binary_patterns.independent_person_scope"
+      ],
+      "download_keys": [
+        "python_mirt_extra_png_2PL",
+        "python_mirt_bundle_xlsx_2PL",
+        "python_mirt_bundle_zip_2PL",
+        "python_mirt_itemfit_csv_2PL",
+        "python_mirt_summary_csv_2PL",
+        "python_mirt_parameters_csv_2PL",
+        "python_mirt_persons_csv_2PL",
+        "python_mirt_persons_xlsx_2PL",
+        "python_mirt_curves_csv_2PL",
+        "python_mirt_information_csv_2PL",
+        "python_mirt_2pl_academic_word",
+        "repro_py",
+        "repro_zip"
+      ],
+      "calibrations": 1,
+      "status": "GENERATED / UNVERIFIED"
+    },
+    {
+      "model": "GRM",
+      "estimation": "ML",
+      "method": "MAP",
+      "exceptions": [],
+      "errors": [],
+      "calls": [
+        "core.irt_b14.prepare_polytomous",
+        "core.irt_python_mirt_adapter.fit_python_mirt",
+        "core.irt_library_diagnostics.library_fit_diagnostics",
+        "core.irt_python_mirt_report.build_report",
+        "core.irt_library_diagnostics.library_itemfit",
+        "core.irt_polytomous_methods.person_scores",
+        "core.polytomous_inference.parameter_table",
+        "core.polytomous_inference.export_bundle",
+        "core.irt_binary_patterns.independent_person_scope"
+      ],
+      "download_keys": [
+        "python_mirt_poly_ci_csv_GRM",
+        "python_mirt_poly_ci_xlsx_GRM",
+        "python_mirt_poly_ci_zip_GRM",
+        "python_mirt_itemfit_csv_GRM",
+        "python_mirt_summary_csv_GRM",
+        "python_mirt_parameters_csv_GRM",
+        "python_mirt_persons_csv_GRM",
+        "python_mirt_persons_xlsx_GRM",
+        "python_mirt_curves_csv_GRM",
+        "python_mirt_information_csv_GRM",
+        "academic_word",
+        "repro_py",
+        "repro_zip"
+      ],
+      "calibrations": 1,
+      "status": "GENERATED / UNVERIFIED"
+    }
+  ],
+  "additional": [
+    {
+      "path": "B14",
+      "exceptions": [],
+      "errors": [],
+      "status": "GENERATED / UNVERIFIED",
+      "calls": [
+        "core.irt_b14.prepare_polytomous",
+        "reports.irt_b14_report.category_frequencies",
+        "core.irt_b14_profiles.empirical_profiles",
+        "reports.irt_b14_report.quality_report",
+        "core.irt_b14.fit_b14",
+        "core.irt_python_mirt_parameters.coef_with_se_table",
+        "reports.irt_b14_audit.interpretation_audit",
+        "core.irt_b14_model_curves.fitted_category_curves",
+        "core.irt_polytomous_methods.b14_person_scores",
+        "core.irt_b14_persons_info.information_table",
+        "reports.irt_b14_narrative.guided_report",
+        "reports.irt_b14_report.summary_metadata",
+        "reports.irt_b14_report.report_tables"
+      ],
+      "downloads": [
+        "b14_empirical_csv",
+        "b14_csv",
+        "b14_crc_csv",
+        "b14_persons_csv",
+        "b14_info_csv",
+        "b14_audit_csv",
+        "b14_narrative_dl",
+        "b14_xlsx",
+        "academic_word",
+        "repro_py",
+        "repro_zip"
+      ]
+    },
+    {
+      "path": "MIRT",
+      "exceptions": [],
+      "errors": [],
+      "status": "GENERATED / UNVERIFIED",
+      "calls": [
+        "core.python_mirt_dif.fingerprint",
+        "core.irt_multidim.fit",
+        "core.irt_multidim.report",
+        "core.irt_mirt_production.decorate_native"
+      ],
+      "downloads": [
+        "md_download_csv",
+        "md_download_xlsx",
+        "md_download_png",
+        "md_download_zip",
+        "md_download_report",
+        "academic_word",
+        "repro_py",
+        "repro_zip"
+      ]
+    }
+  ],
+  "browser": {
+    "status": "PASS",
+    "downloads": [
+      "Deploy",
+      "",
+      "📁 Veriexpand_more",
+      "🧮 KTKexpand_more",
+      "📐 MTKexpand_more",
+      "⚖️ DIFexpand_more",
+      "🧬 MIRTexpand_more",
+      "🔄 Test Eşitlemeexpand_more",
+      "📊 G Kuramıexpand_more",
+      "🤝 Puanlayıcıexpand_more",
+      "📄 Raporlarexpand_more",
+      "🔐 Oturumexpand_more",
+      "Parametre SH/GA — CSV",
+      "PNG indir (300 dpi)",
+      "Excel — tüm tablolar",
+      "ZIP — rapor paketi",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "Hesapla",
+      "Madde uyumu — CSV",
+      "Model özeti — CSV",
+      "Madde parametreleri — CSV",
+      "Birey yetenekleri — CSV",
+      "Birey yetenekleri — Excel",
+      "",
+      "Tüm tepki eğrileri — CSV",
+      "Madde/test bilgisi ve SEM — CSV",
+      "2PL Akademik Rapor",
+      "codeAnaliz Betikleri",
+      ".py indir",
+      "Veri + kod + mevcut motor — ZIP indir"
+    ],
+    "alerts": [
+      ""
+    ],
+    "manifest_errors": [],
+    "calibrations": 1,
+    "first_method": "WLE",
+    "switch": "MLE",
+    "word": true,
+    "script": true,
+    "csv": true,
+    "xlsx": true,
+    "zip": true,
+    "offline_replay": true
+  },
+  "orphan_cache_before": {
+    "opaque_type": "core.irt_python_mirt_adapter.PythonMirtResult",
+    "consumer": "core.irt_binary_methods.person_scores",
+    "original_error": [
+      "core.irt_binary_methods.person_scores: core.irt_python_mirt_adapter.PythonMirtResult: no faithful public serialization"
+    ],
+    "original_person_id": 137856040367184,
+    "recovered_person_id": 137856040367184,
+    "restored_fit_reference": [
+      0
+    ],
+    "after_errors": [
+      "core.irt_binary_methods.person_scores: core.irt_python_mirt_adapter.PythonMirtResult: no faithful public serialization"
+    ],
+    "after_status": "UNSUPPORTED",
+    "cached_without_producer": true,
+    "interpretation": "Controlled loss of historical producer, not a reproduced live first-click trigger."
+  },
+  "live": {
+    "status": "FAIL",
+    "error": "Traceback (most recent call last):\n  File \"/home/runner/work/psikoanaliz/psikoanaliz/validation/browser_producer_live.py\", line 43, in <module>\n    wait_ready(page,180000);nav(page,\"Veri Yükleme\")\n    ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/psikoanaliz/psikoanaliz/validation/browser_e2e_polytomous_dif.py\", line 82, in wait_ready\n    page.wait_for_function(\"\"\"() => { const a = document.querySelector('[data-testid=stApp]');\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/playwright/sync_api/_generated.py\", line 21268, in wait_for_function\n    self._sync(\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/playwright/_impl/_sync_base.py\", line 124, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/playwright/_impl/page.py\", line 1609, in wait_for_function\n    return await self._main_frame.wait_for_function(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/playwright/_impl/frame.py\", line 1209, in wait_for_function\n    result = await self._channel.waitForFunction(\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/playwright/_impl/channel_owner.py\", line 398, in _mapped\n    return mapper(await awaitable)\n                  ^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/playwright/_impl/channel_owner.py\", line 387, in finish\n    raise e from None\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/playwright/_impl/channel_owner.py\", line 352, in finish\n    result = await zone.run_async(lambda: awaitable)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/playwright/_impl/utils/zones.py\", line 58, in run_async\n    return await func()\n           ^^^^^^^^^^^^\nplaywright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 180000ms exceeded.\n",
+    "alerts": [],
+    "deployment_commit": "NOT VERIFIED: Streamlit readiness timed out before the application rendered."
+  },
+  "focused_after": {
+    "head": "d4688f2e800fb41f9be33de2f27987ea71159389",
+    "run": 47045367102,
+    "passed": 8,
+    "seconds": 1.65
+  },
+  "scientific_calibration_campaigns": 0,
+  "R_experiments": 0,
+  "monte_carlo_campaigns": 0,
+  "first_run_handoff_before": {
+    "runs": [
+      47048399729,
+      47049301454,
+      47052271562
+    ],
+    "events": [
+      "PRODUCER_TRACE={\"consumer\": [\"core.irt_global_fit\", \"comparison_context\"], \"errors\": [\"core.irt_global_fit.comparison_context: core.irt_python_mirt_adapter.PythonMirtResult: no faithful public serialization\"], \"fields\": [{\"name\": \"outcome\", \"type\": \"core.irt_python_mirt_adapter.PythonMirtResult\", \"id\": 136835854958032, \"reference\": null, \"fit\": {\"type\": \"<class 'mirt.results.fit_result.FitResult'>\", \"id\": 136835859950288, \"known\": false}}, {\"name\": \"responses\", \"type\": \"numpy.ndarray\", \"id\": 136835854549424, \"reference\": null}]}",
+      "PRODUCER_TRACE={\"consumer\": [\"core.irt_python_mirt_report\", \"build_report\"], \"errors\": [\"core.irt_python_mirt_report.build_report: core.irt_python_mirt_adapter.PythonMirtResult: no faithful public serialization\"], \"fields\": [{\"name\": \"outcome\", \"type\": \"core.irt_python_mirt_adapter.PythonMirtResult\", \"id\": 136835854958032, \"reference\": null, \"fit\": {\"type\": \"<class 'mirt.results.fit_result.FitResult'>\", \"id\": 136835859950288, \"known\": false}}, {\"name\": \"model\", \"type\": \"builtins.str\", \"id\": 136834629352112, \"reference\": null}, {\"name\": \"items\", \"type\": \"builtins.list\", \"id\": 136835854435840, \"reference\": null}, {\"name\": \"labels\", \"type\": \"builtins.tuple\", \"id\": 136837338609016, \"reference\": null}, {\"name\": \"theta\", \"type\": \"numpy.ndarray\", \"id\": 136834637067536, \"reference\": null}, {\"name\": \"global_diagnostics\", \"type\": \"builtins.dict\", \"id\": 136835847221120, \"reference\": null}]}",
+      "PRODUCER_TRACE={\"consumer\": [\"core.irt_library_diagnostics\", \"library_itemfit\"], \"errors\": [\"core.irt_library_diagnostics.library_itemfit: mirt.results.fit_result.FitResult: no faithful public serialization\"], \"fields\": [{\"name\": \"fit\", \"type\": \"mirt.results.fit_result.FitResult\", \"id\": 136835859950288, \"reference\": null, \"model\": {\"type\": \"<class 'mirt.models.dichotomous.TwoParameterLogistic'>\", \"id\": 136835853411408, \"known\": false}}, {\"name\": \"responses\", \"type\": \"numpy.ndarray\", \"id\": 136834637492752, \"reference\": null}, {\"name\": \"model\", \"type\": \"builtins.str\", \"id\": 136834629352112, \"reference\": null}]}",
+      "PRODUCER_TRACE={\"consumer\": [\"core.irt_binary_persons\", \"binary_person_abilities\"], \"errors\": [\"core.irt_binary_persons.binary_person_abilities: core.irt_python_mirt_adapter.PythonMirtResult: no faithful public serialization\"], \"fields\": [{\"name\": \"outcome\", \"type\": \"core.irt_python_mirt_adapter.PythonMirtResult\", \"id\": 136835854958032, \"reference\": null, \"fit\": {\"type\": \"<class 'mirt.results.fit_result.FitResult'>\", \"id\": 136835859950288, \"known\": false}}, {\"name\": \"responses\", \"type\": \"numpy.ndarray\", \"id\": 136834637485552, \"reference\": null}, {\"name\": \"identifiers\", \"type\": \"builtins.NoneType\", \"id\": 136837337553088, \"reference\": null}]}",
+      "PRODUCER_TRACE={\"consumer\": [\"core.irt_library_diagnostics\", \"library_itemfit\"], \"errors\": [\"core.irt_library_diagnostics.library_itemfit: mirt.results.fit_result.FitResult: no faithful public serialization\"], \"fields\": [{\"name\": \"fit\", \"type\": \"mirt.results.fit_result.FitResult\", \"id\": 136835859950288, \"reference\": null, \"model\": {\"type\": \"<class 'mirt.models.dichotomous.TwoParameterLogistic'>\", \"id\": 136835853411408, \"known\": false}}, {\"name\": \"responses\", \"type\": \"numpy.ndarray\", \"id\": 136834627141136, \"reference\": null}, {\"name\": \"model\", \"type\": \"builtins.str\", \"id\": 136834629352112, \"reference\": null}]}",
+      "PRODUCER_TRACE={\"consumer\": [\"core.irt_python_mirt_report\", \"build_report\"], \"errors\": [\"core.irt_python_mirt_report.build_report: core.irt_python_mirt_adapter.PythonMirtResult: no faithful public serialization\"], \"fields\": [{\"name\": \"outcome\", \"type\": \"core.irt_python_mirt_adapter.PythonMirtResult\", \"id\": 136835854958032, \"reference\": null, \"fit\": {\"type\": \"<class 'mirt.results.fit_result.FitResult'>\", \"id\": 136835859950288, \"known\": false}}, {\"name\": \"model\", \"type\": \"builtins.str\", \"id\": 136837328050288, \"reference\": null}, {\"name\": \"items\", \"type\": \"builtins.list\", \"id\": 136834628994816, \"reference\": null}, {\"name\": \"global_diagnostics\", \"type\": \"builtins.dict\", \"id\": 136835847221120, \"reference\": null}]}",
+      "CALIBRATION_TRACE={\"context\": 134258625054656, \"active_rec\": 134257533177360, \"busy\": true}",
+      "PRODUCER_TRACE={\"consumer\": [\"core.irt_global_fit\", \"comparison_context\"], \"errors\": [\"core.irt_global_fit.comparison_context: core.irt_python_mirt_adapter.PythonMirtResult: no faithful public serialization\"], \"fields\": [{\"name\": \"outcome\", \"type\": \"core.irt_python_mirt_adapter.PythonMirtResult\", \"id\": 134257537911504, \"reference\": null, \"fit\": {\"type\": \"<class 'mirt.results.fit_result.FitResult'>\", \"id\": 134257538414608, \"known\": false}}, {\"name\": \"responses\", \"type\": \"numpy.ndarray\", \"id\": 134257523887920, \"reference\": null}]}",
+      "PRODUCER_TRACE={\"consumer\": [\"core.irt_python_mirt_report\", \"build_report\"], \"errors\": [\"core.irt_python_mirt_report.build_report: core.irt_python_mirt_adapter.PythonMirtResult: no faithful public serialization\"], \"fields\": [{\"name\": \"outcome\", \"type\": \"core.irt_python_mirt_adapter.PythonMirtResult\", \"id\": 134257537911504, \"reference\": null, \"fit\": {\"type\": \"<class 'mirt.results.fit_result.FitResult'>\", \"id\": 134257538414608, \"known\": false}}, {\"name\": \"model\", \"type\": \"builtins.str\", \"id\": 134256258216624, \"reference\": null}, {\"name\": \"items\", \"type\": \"builtins.list\", \"id\": 134257534844224, \"reference\": null}, {\"name\": \"labels\", \"type\": \"builtins.tuple\", \"id\": 134258953139576, \"reference\": null}, {\"name\": \"theta\", \"type\": \"numpy.ndarray\", \"id\": 134257523895600, \"reference\": null}, {\"name\": \"global_diagnostics\", \"type\": \"builtins.dict\", \"id\": 134257526906496, \"reference\": null}]}",
+      "PRODUCER_TRACE={\"consumer\": [\"core.irt_library_diagnostics\", \"library_itemfit\"], \"errors\": [\"core.irt_library_diagnostics.library_itemfit: mirt.results.fit_result.FitResult: no faithful public serialization\"], \"fields\": [{\"name\": \"fit\", \"type\": \"mirt.results.fit_result.FitResult\", \"id\": 134257538414608, \"reference\": null, \"model\": {\"type\": \"<class 'mirt.models.dichotomous.TwoParameterLogistic'>\", \"id\": 134257538698768, \"known\": false}}, {\"name\": \"responses\", \"type\": \"numpy.ndarray\", \"id\": 134257530462800, \"reference\": null}, {\"name\": \"model\", \"type\": \"builtins.str\", \"id\": 134256258216624, \"reference\": null}]}",
+      "PRODUCER_TRACE={\"consumer\": [\"core.irt_binary_persons\", \"binary_person_abilities\"], \"errors\": [\"core.irt_binary_persons.binary_person_abilities: core.irt_python_mirt_adapter.PythonMirtResult: no faithful public serialization\"], \"fields\": [{\"name\": \"outcome\", \"type\": \"core.irt_python_mirt_adapter.PythonMirtResult\", \"id\": 134257537911504, \"reference\": null, \"fit\": {\"type\": \"<class 'mirt.results.fit_result.FitResult'>\", \"id\": 134257538414608, \"known\": false}}, {\"name\": \"responses\", \"type\": \"numpy.ndarray\", \"id\": 134257534954512, \"reference\": null}, {\"name\": \"identifiers\", \"type\": \"builtins.NoneType\", \"id\": 134258952083648, \"reference\": null}]}",
+      "PRODUCER_TRACE={\"consumer\": [\"core.irt_library_diagnostics\", \"library_itemfit\"], \"errors\": [\"core.irt_library_diagnostics.library_itemfit: mirt.results.fit_result.FitResult: no faithful public serialization\"], \"fields\": [{\"name\": \"fit\", \"type\": \"mirt.results.fit_result.FitResult\", \"id\": 134257538414608, \"reference\": null, \"model\": {\"type\": \"<class 'mirt.models.dichotomous.TwoParameterLogistic'>\", \"id\": 134257538698768, \"known\": false}}, {\"name\": \"responses\", \"type\": \"numpy.ndarray\", \"id\": 134256258579600, \"reference\": null}, {\"name\": \"model\", \"type\": \"builtins.str\", \"id\": 134256258216624, \"reference\": null}]}",
+      "PRODUCER_TRACE={\"consumer\": [\"core.irt_python_mirt_report\", \"build_report\"], \"errors\": [\"core.irt_python_mirt_report.build_report: core.irt_python_mirt_adapter.PythonMirtResult: no faithful public serialization\"], \"fields\": [{\"name\": \"outcome\", \"type\": \"core.irt_python_mirt_adapter.PythonMirtResult\", \"id\": 134257537911504, \"reference\": null, \"fit\": {\"type\": \"<class 'mirt.results.fit_result.FitResult'>\", \"id\": 134257538414608, \"known\": false}}, {\"name\": \"model\", \"type\": \"builtins.str\", \"id\": 134258938382384, \"reference\": null}, {\"name\": \"items\", \"type\": \"builtins.list\", \"id\": 134256260055104, \"reference\": null}, {\"name\": \"global_diagnostics\", \"type\": \"builtins.dict\", \"id\": 134257526906496, \"reference\": null}]}",
+      "INTERRUPTED_CONTEXT_TRACE={\"source_context\":{\"page\":\"MTK: Python mirt 2PL\",\"data_key\":\"b18cebcdacbbcfb494f0f17de85f804170d681288a6177d2cf001f1d70979d68\",\"widgets\":{\"python_mirt_cols_2PL\":[\"M1\",\"M2\",\"M3\",\"M4\",\"M5\",\"M6\",\"M7\",\"M8\",\"M9\",\"M10\"],\"python_mirt_solver_advanced_2PL\":false,\"python_mirt_estimation_2PL\":\"ML\"}},\"finished\":false,\"recovered\":{},\"imported\":[],\"calls\":[\"fit_python_mirt\"]}",
+      "INPUT_MATCH_TRACE={\"recovered\":{\"0\":{\"page\":\"MTK: Python mirt 2PL\",\"data_key\":\"b18cebcdacbbcfb494f0f17de85f804170d681288a6177d2cf001f1d70979d68\",\"widgets\":{\"python_mirt_cols_2PL\":[\"M1\",\"M2\",\"M3\",\"M4\",\"M5\",\"M6\",\"M7\",\"M8\",\"M9\",\"M10\"],\"python_mirt_solver_advanced_2PL\":false,\"python_mirt_estimation_2PL\":\"ML\",\"examples_pick_MTK: Python mirt 2PL\":null}}},\"current_data\":\"b18cebcdacbbcfb494f0f17de85f804170d681288a6177d2cf001f1d70979d68\",\"current_widgets\":{\"python_mirt_cols_2PL\":[\"M1\",\"M2\",\"M3\",\"M4\",\"M5\",\"M6\",\"M7\",\"M8\",\"M9\",\"M10\"],\"python_mirt_solver_advanced_2PL\":false,\"python_mirt_estimation_2PL\":\"ML\"},\"material\":[[0,\"fit_python_mirt\"]]}"
+    ],
+    "interpretation": "Actual production Chromium and forced first-click reruns reproduced a completed producer in A with no published page-end history for B; live Cloud revision remains unverified."
+  },
+  "final_verified_scope": {
+    "head": "e6d1d61c7931163976d4a4e6f311dbaa81c8eab0",
+    "run": 47055687383,
+    "job": 144078336413,
+    "tests_passed": 46,
+    "tests_seconds": 130.19,
+    "browser": {
+      "status": "PASS",
+      "scientific_calibrations": 0,
+      "monte_carlo": 0,
+      "methods": [
+        "EAP",
+        "MAP",
+        "MLE",
+        "WLE",
+        "EAPsum",
+        "WLE"
+      ],
+      "persons": 1200,
+      "item_cache_lookups": 2,
+      "no_person_switch_refit": true,
+      "word_selected_methods": true,
+      "script_replay": true,
+      "MAP_unvalidated_inference_withheld": true
+    },
+    "fresh_subprocess_replay": true,
+    "extracted_runtime_import_verified": true,
+    "offline_native_dependency_calls": 1,
+    "scientific_campaigns": 0,
+    "R_experiments": 0,
+    "monte_carlo": 0,
+    "limitations": "Binary acceptance reuses frozen native fits; PCM/MIRT and the existing Word regression execute deterministic software fits. These are not new numerical/inferential certificates. Live Cloud readiness timed out before upload."
+  },
+  "display_only_parent_handoff": {
+    "before": {
+      "head": "9731446d078c5ac3bd575333aaf77c6bf807c777",
+      "run": 47060598610,
+      "job": 144094819735,
+      "test": "test_display_only_cache_handoff_keeps_genuine_opaque_parent_fields",
+      "result": "FAIL",
+      "missing_type": "core.irt_python_mirt_adapter.PythonMirtResult",
+      "mechanism": "A display-only run retained the real fit recipe but not its actual root/fit/model references; finishing that run dropped the previous history."
+    },
+    "after": {
+      "head": "d55c15b1703c6b353ce461c35d9530631be741a8",
+      "run": 47061469011,
+      "job": 144097750784,
+      "passed": 2,
+      "seconds": 1.75,
+      "actual_parent_fields_restored": true,
+      "edited_child_snapshot_not_revalidated": true,
+      "calibration_cache_lookups": 1
+    },
+    "rule": "Transfer only source.keep objects with still-valid original recorded paths and snapshots; no arbitrary model traversal or new producer calls."
+  },
+  "report_cache_key_compatibility": {
+    "head": "8fd4ea47b03c02079187e2291fffe42df7047a69",
+    "run": 47059434838,
+    "job": 144090903429,
+    "passed": 3,
+    "seconds": 43.37,
+    "legacy_tests_unchanged": true,
+    "rule": "Keep existing report bundle key shape; require actual fit_identity on the cache entry and final export guard."
+  },
+  "canonical_regeneration": {
+    "head": "d55c15b1703c6b353ce461c35d9530631be741a8",
+    "run": 47061469011,
+    "job": 144097750784,
+    "freshness_passed": 1,
+    "files": [
+      "docs/UI_TECHNICAL_NOTES.md",
+      "validation/REPRODUCIBLE_ANALYSIS_INVENTORY.json"
+    ],
+    "byte_identical_to_baseline": true
+  }
+}

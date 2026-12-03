@@ -28,7 +28,7 @@ def _csv(frame):return safe_frame(frame).to_csv(index=False).encode('utf-8-sig')
 
 def _person_table(saved, responses, model, identifiers=None, method='EAP'):
     """Session-local derived scores; person controls never enter the item-fit key."""
-    key=(saved['key'],SCORING_VERSION,model,method)
+    key=(saved['key'],SCORING_VERSION,model,method,id(saved['outcome'].fit))
     if model in ('GRM','PCM','GPCM','NRM') and method!='EAP':
         from core.irt_polytomous_methods import SCORING_VERSION as poly_version
         key+=(poly_version,)
@@ -36,20 +36,18 @@ def _person_table(saved, responses, model, identifiers=None, method='EAP'):
     sources=st.session_state.setdefault('python_mirt_person_score_sources',{})
     from core.reproducible import _ACTIVE
     current=_ACTIVE.get()
+    for stale in tuple(cache):
+        if stale[:3]==key[:3] and (len(stale)<5 or stale[4]!=key[4]):
+            cache.pop(stale,None);sources.pop(stale,None)
     if key in cache:
-        source,errors=sources.get(key,(None,()))
-        others=current.others if current is not None else ()
-        try:
-            if current is not None and source is not None and source is not current:
-                current.others=(*others,source)
-            record_displayed(cache[key])
-            if current is not None:
-                for error in errors:
-                    if error not in current.errors:current.errors.append(error)
-        finally:
-            if current is not None:current.others=others
-        return cache[key]
-    error_start=len(current.errors) if current is not None else 0
+        from core.reproducible import restore_cached_producer
+        source,_=sources.get(key,(None,()))
+        if current is None or restore_cached_producer(cache[key],source):
+            return cache[key]
+        # An orphan or edited derived table is not a replay dependency. Re-score
+        # from the existing fitted outcome; never re-run item calibration.
+        cache.pop(key,None)
+        sources.pop(key,None)
     if method=='EAP':
         people=binary_person_abilities(saved['outcome'],responses,identifiers=identifiers)
     else:
@@ -58,7 +56,7 @@ def _person_table(saved, responses, model, identifiers=None, method='EAP'):
         people=public_call(module,'person_scores',saved['outcome'],responses,
                           method=method,identifiers=identifiers)
     cache[key]=people
-    sources[key]=(current,tuple(current.errors[error_start:]) if current is not None else ())
+    sources[key]=(current,())
     return people
 
 
@@ -409,6 +407,7 @@ def _binary_extras(saved,report,data,x,cols,id_col,model,rasch_tables,*,people=N
         store=st.session_state.setdefault('python_mirt_bundle',{})
         entry=store.get(model)
         bundle_key=(saved['key'],SCORING_VERSION,person_method) if model in ('1PL','2PL','3PL','4PL','GRM','PCM','GPCM','NRM') else saved['key']
+        fit_identity=id(saved['outcome'].fit)
         global_proof=(st.session_state.get('python_mirt_global_fit',{}).get(model,{}).get('key'),
                       _data_fingerprint(report.global_fit['comparisons']) if 'comparisons' in report.global_fit else None)
         itemfit_proof=None
@@ -421,7 +420,7 @@ def _binary_extras(saved,report,data,x,cols,id_col,model,rasch_tables,*,people=N
         try:
           if itemfit_proof is not None:
             itemfit_proof+=(_data_fingerprint(saved['outcome'].fit.coef()),tuple(saved.get('p3_reference_seed',[])))
-          if entry and entry['key']==bundle_key and entry.get('itemfit_proof')==itemfit_proof and entry.get('global_proof')==global_proof:
+          if entry and entry['key']==bundle_key and entry.get('fit_identity')==fit_identity and entry.get('itemfit_proof')==itemfit_proof and entry.get('global_proof')==global_proof:
             persons,inference,reason=entry['persons'],entry['inference'],entry['reason']
             onestep,onestep_reason=entry.get('onestep'),entry.get('onestep_reason')
             record_displayed(*[v for v in (persons,inference,onestep) if v is not None])  # link cached values to their producers
@@ -449,7 +448,7 @@ def _binary_extras(saved,report,data,x,cols,id_col,model,rasch_tables,*,people=N
                 itemfit=None
             if itemfit_proof is not None:
                 itemfit_proof=(*itemfit_proof[:-1],tuple(saved.get('p3_reference_seed',[])))
-            entry=store[model]={'key':bundle_key,'itemfit_proof':itemfit_proof,'global_proof':global_proof,'itemfit':itemfit,'persons':persons,'inference':inference,'reason':reason,
+            entry=store[model]={'key':bundle_key,'fit_identity':fit_identity,'itemfit_proof':itemfit_proof,'global_proof':global_proof,'itemfit':itemfit,'persons':persons,'inference':inference,'reason':reason,
                                 'onestep':onestep,'onestep_reason':onestep_reason,
                                 'files':bundle(report,persons,inference,reason,itemfit,onestep=onestep)}
         except (AttributeError,ValueError,TypeError,KeyError,ImportError,RuntimeError) as exc:
@@ -470,7 +469,7 @@ def _binary_extras(saved,report,data,x,cols,id_col,model,rasch_tables,*,people=N
                 st.download_button('Tek adımlı GA — CSV',_csv(onestep),f'{model}_parameter_onestep_ci.csv','text/csv',
                                    key=f'python_mirt_onestep_csv_{model}',on_click='ignore')
             if model=='4PL' and onestep is not None:
-                skey=('score_sets',bundle_key)
+                skey=('score_sets',bundle_key,fit_identity)
                 cache=st.session_state.setdefault('python_mirt_4pl_score_sets',{})
                 if skey not in cache and st.button('4PL c/d güven kümeleri — C(α) skor ters çevirme (gelişmiş, ~25 sn)',key='python_mirt_4pl_score_sets_btn'):
                     from core.irt_4pl_score_sets import score_set_table
@@ -502,7 +501,7 @@ def _binary_extras(saved,report,data,x,cols,id_col,model,rasch_tables,*,people=N
                            key=f'python_mirt_extra_png_{model}',on_click='ignore')
         if kind=='Wright haritası' and model not in ('Rasch','1PL','2PL'):
             st.caption('3PL/4PL: b ortak θ ölçeğindedir ancak P = .5 noktası değildir; harita betimseldir.')
-        if entry and entry['key']==bundle_key:
+        if entry and entry['key']==bundle_key and entry.get('fit_identity')==fit_identity:
             xlsx,archive=entry['files']
             st.download_button('Excel — tüm tablolar',xlsx,f'{model}_rapor.xlsx',
                                'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',

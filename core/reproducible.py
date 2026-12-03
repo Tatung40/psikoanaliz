@@ -165,6 +165,18 @@ def _remember(value, path, refs, keep):
             _remember(getattr(value, field.name), path + [{'@attr': field.name}], refs, keep)
 
 
+def _reference_path(value, references):
+    entry = references.get(id(value))
+    if isinstance(entry, dict):
+        try:
+            if encode(value) != entry['snapshot']:
+                return None
+        except (Unsupported, TypeError, ValueError, RecursionError, OverflowError):
+            return None
+        return entry['path']
+    return entry
+
+
 class Recorder:
     def __init__(self, page, previous=None, others=()):
         self.page, self.calls, self.errors = page, [], []
@@ -173,11 +185,27 @@ class Recorder:
         self.others = tuple(o for o in others if o is not None and o.page != page)
         self.imported = {}
         self.references, self.keep = {}, []
+        self.on_record = None
+        self.finished = False
+        self.input_context = None
+        self.recovered_inputs = {}
+        self.call_inputs = {}
 
     def _source(self, value):
-        for source in ((self.previous,) if self.previous is not None else ()) + self.others:
+        # A Streamlit rerun may interrupt a page before finish(). Search those
+        # real unfinished recorders too; never synthesize a producer.
+        pending = list(((self.previous,) if self.previous is not None else ()) + self.others)
+        seen = set()
+        while pending:
+            source = pending.pop(0)
+            if id(source) in seen:
+                continue
+            seen.add(id(source))
             if id(value) in source.references:
                 return source
+            if source.previous is not None:
+                pending.append(source.previous)
+            pending.extend(source.others)
         return None
 
     def _import_dependencies(self, value):
@@ -204,6 +232,18 @@ class Recorder:
             if isinstance(value, dict):
                 if value.get('@') == 'ref':
                     path = value['path']
+                    # The same actual fitted object can be reached through two
+                    # recorder histories (e.g. WLE -> MAP -> cached WLE). Reuse
+                    # its genuine current producer, not another calibration.
+                    for actual in source.keep:
+                        entry = source.references.get(id(actual))
+                        old_path = entry.get('path') if isinstance(entry, dict) else entry
+                        if old_path != path:
+                            continue
+                        current = _reference_path(actual, self.references)
+                        if (current and 0 <= current[0] < len(self.calls) and
+                                _reference_path(actual, source.references) == path):
+                            return {'@': 'ref', 'path': current}
                     return {'@': 'ref', 'path': [self._import_call(path[0], source)] + path[1:]}
                 return {k: remap(v) for k, v in value.items()}
             if isinstance(value, list):
@@ -213,12 +253,36 @@ class Recorder:
         index = len(self.calls)
         self.calls.append(call)
         self.imported[key] = index
+        # Transfer only genuine, still-valid recorded paths. A display-only
+        # cache handoff must retain opaque parents without re-snapshotting
+        # edited child arrays or traversing arbitrary model internals.
+        for actual in source.keep:
+            entry = source.references.get(id(actual))
+            path = entry.get('path') if isinstance(entry, dict) else entry
+            if (not path or path[0] != old_index or
+                    _reference_path(actual, source.references) != path or
+                    _reference_path(actual, self.references) is not None):
+                continue
+            translated = [index] + path[1:]
+            self.references[id(actual)] = (
+                {'path': translated, 'snapshot': entry['snapshot']}
+                if isinstance(entry, dict) else translated)
+            self.keep.append(actual)
+        context = getattr(source, 'recovered_inputs', {}).get(old_index)
+        if (context is None and not getattr(source, 'finished', True) and
+                old_index not in source.imported.values()):
+            context = getattr(source, 'call_inputs', {}).get(old_index)
+        if context is not None:
+            self.recovered_inputs[index] = {
+                'page': context['page'], 'data_key': context['data_key'],
+                'widgets': dict(context['widgets'])}
         return index
 
     def invoke(self, function, args, kwargs, identity=None):
         token = _BUSY.set(True)
         try:
             payload, error, relevant = None, None, True
+            call_context = None
             try:
                 bound = inspect.signature(function).bind(*args, **kwargs)
                 bound.apply_defaults()
@@ -226,6 +290,11 @@ class Recorder:
                 relevant = _has_data(bound.arguments) or any(id(v) in self.references for v in bound.arguments.values())
                 if relevant:
                     payload = {"arguments": encode(dict(bound.arguments), self.references)}
+                    if self.input_context is not None:
+                        call_context = {
+                            'page': self.input_context['page'],
+                            'data_key': self.input_context['data_key'],
+                            'widgets': dict(self.input_context['widgets'])}
             except (Unsupported, TypeError, ValueError, RecursionError, OverflowError) as exc:
                 error = str(exc)
             result = function(*args, **kwargs)  # Return/exception semantics are unchanged.
@@ -237,6 +306,10 @@ class Recorder:
                     module, name = identity or (function.__module__, function.__name__)
                     self.calls.append({'module': module, 'function': name, **payload})
                     _remember(result, [i], self.references, self.keep)
+                    if call_context is not None:
+                        self.call_inputs[i] = call_context
+                    if self.on_record is not None:
+                        self.on_record(self)
             return result
         finally:
             _BUSY.reset(token)
@@ -375,10 +448,44 @@ def displayed(*values):
         _remember(value, [index] + path[1:], recorder.references, recorder.keep)
 
 
+def restore_cached_producer(value, source=None):
+    """Restore only an actual recorded producer; never import historical errors.
+
+    Cache owners may retain the recorder which produced a derived value. A
+    missing or changed snapshot returns False so the owner can recompute that
+    postprocessing from its genuine dependencies. Existing current-run errors
+    are untouched.
+    """
+    recorder = _ACTIVE.get()
+    if recorder is None:
+        return False
+    others = recorder.others
+    try:
+        if source is not None and source is not recorder:
+            recorder.others = (*others, source)
+        displayed(value)
+        entry = recorder.references.get(id(value))
+        if entry is None:
+            return False
+        if isinstance(entry, dict):
+            if encode(value) != entry['snapshot']:
+                return False
+            path = entry['path']
+        else:
+            path = entry
+        return bool(path and isinstance(path[0], int) and
+                    0 <= path[0] < len(recorder.calls))
+    except (Unsupported, TypeError, ValueError, RecursionError, OverflowError):
+        return False
+    finally:
+        recorder.others = others
+
+
 def finish():
     recorder = _ACTIVE.get()
     _ACTIVE.set(None)
     if recorder is not None:
+        recorder.finished = True
         recorder.previous, recorder.others = None, ()
     return recorder
 
