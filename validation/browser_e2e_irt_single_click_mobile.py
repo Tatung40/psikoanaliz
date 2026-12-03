@@ -1,4 +1,4 @@
-"""Real-browser, mobile viewport (390x844): one "Python mirt ile hesapla" click on 2PL yields results, report bundle,
+"""Real-browser, mobile viewport (390x844): one "Hesapla" click on 2PL yields results, report bundle,
 academic Word and Python code; no technical/certification text on screen; no horizontal overflow.
 python validation/browser_e2e_irt_single_click_mobile.py --output /tmp/irt-single-click-mobile   -> result.json
 """
@@ -34,7 +34,7 @@ def run(out):
             if page.locator("[data-testid=stSidebar][aria-expanded=true], [data-testid=stSidebar][data-collapsed=false]").count():
                 page.locator("[data-testid=stSidebarCollapseButton] button, [data-testid=stSidebarHeader] button").first.click()
                 wait_idle(page); step("sidebar closed as on a phone")
-            page.get_by_role("button", name="Python mirt ile hesapla").click(); wait_idle(page)   # the only click
+            page.get_by_role("button", name="Hesapla").click(); wait_idle(page)   # the only click
             wait_converged(page, out); wait_idle(page); step("one click")
             for name in ("Excel — tüm tablolar", "ZIP — rapor paketi", "2PL Akademik Rapor",
                          "Birey yetenekleri — Excel"):

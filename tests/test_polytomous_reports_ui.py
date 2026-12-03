@@ -86,7 +86,7 @@ def test_app_model_switch_nominal_labels_stale_results_and_invalid_data():
     at.selectbox(key="poly_model").set_value("GPCM").run()
     assert any("eski sonuç gösterilmiyor" in info.value for info in notes(at))
     at.selectbox(key="poly_model").set_value("RSM").run()
-    assert any("yalnız madde konumu" in caption.value for caption in at.caption)
+    assert not at.exception and not any("yalnız madde konumu" in c.value for c in at.caption)   # zero-theory: no model definition
     at.selectbox(key="poly_model").set_value("NRM").run()
     at.text_input(key="poly_labels").set_value('not JSON').run()
     assert at.button(key="poly_run").disabled

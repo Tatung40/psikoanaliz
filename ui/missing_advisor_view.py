@@ -47,8 +47,9 @@ def panel(page, frame, columns, key="missing_advisor"):
         return None
     adv = A.advise(frame, cols, page); p = adv["pattern"]
     box = st.success if adv["status"] == "native" else st.warning
-    box(f"**Kayıp veri danışmanı:** {p['missing_cells']} kayıp hücre (%{p['missing_pct']:.1f}); {p['rows_with_missing']} satır "
-        f"(%{p['row_loss_pct']:.1f}). {adv['reason']}")
+    from ui.presentation import essential
+    box(essential(f"**Kayıp veri danışmanı:** {p['missing_cells']} kayıp hücre (%{p['missing_pct']:.1f}); {p['rows_with_missing']} satır "
+                  f"(%{p['row_loss_pct']:.1f}). {adv['reason']}"))
     with st.expander("Kayıp veri önerisinin gerekçesi", expanded=False):
         st.caption(adv["mechanism_note"] + " " + adv["multiple_imputation"])
         if adv["allowed"]:

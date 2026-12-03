@@ -54,7 +54,8 @@ def upload(page, port, csv):
     page.goto(f"http://127.0.0.1:{port}")
     nav(page, "Veri Yükleme")
     page.locator("input[type=file]").first.set_input_files(str(csv))
-    page.get_by_text("başarıyla yüklendi").wait_for(timeout=60_000)
+    # Zero-theory UI: no success banner; the loaded-data preview section is the observable state.
+    page.get_by_text("Veri Seti Önizleme ve Değişken Tanımlama").first.wait_for(timeout=60_000)
 
 
 def ribbon_menus():
@@ -267,7 +268,7 @@ def flow_polytomous(browser, outdir, log, models=("GRM", "PCM", "GPCM", "NRM")):
                 if model == "NRM":
                     box = page.get_by_label("Nominal seçenekler (virgülle)")
                     box.fill("A,B,C,D"); box.press("Enter"); wait_idle(page)
-                click_ready(page, "Python mirt ile B14 pilot analizi")
+                click_ready(page, "Hesapla")
                 page.get_by_role("button", name="Madde parametrelerini CSV indir").wait_for(timeout=180_000)
                 wait_idle(page)
                 rec['panels']=verify_result_panels(page,outdir/f'{model}_panel_dom.html')

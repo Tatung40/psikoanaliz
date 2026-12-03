@@ -139,11 +139,9 @@ def adapt_screen(page,recorder,tables,metrics,notices,source,*,figure_count=0):
         except (IndexError,KeyError,TypeError,AttributeError):continue
         settings.append({'API':call['module']+'.'+call['function'],
             'ayarlar':{name:_clean(value) for name,value in args.items() if value is None or isinstance(value,(str,bool,int,float))}})
+    # Zero-theory report: only the screen's own notices; no generic boilerplate sentences.
     warnings=list(dict.fromkeys(notices))
-    warnings+=['Ekranda hesaplanmayan veya bilimsel kapıyla bastırılan istatistikler üretilmemiştir.',
-        'Kod üretimi ve Word oluşturulması bağımsız bilimsel sertifika değildir. Kaynak analizdeki sınırlılıklar geçerlidir.']
-    findings=[f'{page} sonuçları aşağıdaki {len(observed)} hesaplanmış tabloda sunulmaktadır. '
-              'Örneklem kapsamı ve dışlamalar yöntem notlarıyla birlikte değerlendirilmelidir.']
+    findings=[]
     for label,value in metrics.items():
         if isinstance(value,(str,int,float,bool)):findings.append(f'Ekranda raporlanan {label}: {value}.')
     result=build_result(family=family if family in ('CTT','IRT','GT') else 'CTT',model=page,n=int(n),k=int(k) if k else None,

@@ -43,7 +43,7 @@ def run(out):
                 try:
                     upload(page,server.port,source);nav(page,"İki Kategorili Modeller › 2PL");wait_idle(page)
                     expect(page.get_by_role("radio",name="ML",exact=True)).to_be_checked()
-                    page.get_by_role("button",name="Python mirt ile hesapla",exact=True).click()
+                    page.get_by_role("button",name="Hesapla",exact=True).click()
                     page.get_by_role("button",name="Birey yetenekleri — CSV",exact=True).wait_for(timeout=180000);wait_idle(page)
                     before=download(page,"Madde parametreleri — CSV",out).read_bytes()
                     assert len(calls.read_text().splitlines())==1
@@ -91,7 +91,7 @@ def run(out):
                     finally:mirt.fit_mirt=original
                     pick(page.get_by_role("radiogroup",name="Madde Parametresi Kestirimi",exact=True),"MAP");settle(page)
                     expect(page.get_by_role("button",name="Model özeti — CSV",exact=True)).to_have_count(0)
-                    page.get_by_role("button",name="Python mirt ile hesapla",exact=True).click()
+                    page.get_by_role("button",name="Hesapla",exact=True).click()
                     page.get_by_role("button",name="Birey yetenekleri — CSV",exact=True).wait_for(timeout=180000);wait_idle(page)
                     assert len(calls.read_text().splitlines())==2
                     summary=pd.read_csv(download(page,"Model özeti — CSV",out))

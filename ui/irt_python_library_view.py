@@ -199,7 +199,8 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
     if saved.get('multistart') is not None:
         ms_table,ms_notes=saved['multistart']
         st.markdown('#### Çoklu başlangıç denetimi')
-        for note in ms_notes:st.warning(note)
+        from ui.presentation import essential
+        for note in ms_notes:st.warning(essential(note))   # data-specific solution-selection result
         if not ms_notes:st.success('Tüm yakınsayan başlangıçlar aynı çözüme ulaştı (amaç farkı ≤ .01, IRF farkı ≤ .02).')
         st.dataframe(ms_table,hide_index=True,use_container_width=True)
         st.download_button('Çoklu başlangıç — CSV',_csv(ms_table),f'{model}_multistart.csv','text/csv',

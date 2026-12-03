@@ -36,7 +36,7 @@ def run(output,app_python=None,browser_path=None):
                         'Madde ve test bilgisi, koşullu SEM','Aynı veri üzerinde model karşılaştırması (ML AIC/BIC)',
                         'Madde uyumu: Infit, Outfit, S-X² (kütüphane API)']
                     for label in names:expect(page.get_by_role('checkbox',name=label,exact=True)).to_be_checked()
-                    page.get_by_role('button',name='Python mirt ile hesapla',exact=True).click()
+                    page.get_by_role('button',name='Hesapla',exact=True).click()
                     summary=wait_converged(page,out)
                     assert summary['n_quadpts'].iloc[0]==61 and summary['max_iter'].iloc[0]==500 and summary['tol'].iloc[0]==1e-4
                     assert str(summary['Yakınsama'].iloc[0]).lower()=='true'
@@ -91,13 +91,13 @@ def run(output,app_python=None,browser_path=None):
                         widget=page.get_by_role('spinbutton',name=label,exact=True)
                         widget.fill(value);widget.press('Tab')
                     expect(page.get_by_role('button',name='Model özeti — CSV',exact=True)).to_have_count(0)
-                    page.get_by_role('button',name='Python mirt ile hesapla',exact=True).click()
+                    page.get_by_role('button',name='Hesapla',exact=True).click()
                     advanced=wait_converged(page,out)
                     assert advanced['n_quadpts'].iloc[0]==31 and advanced['max_iter'].iloc[0]==700 and advanced['tol'].iloc[0]==1e-6
                     page.screenshot(path=str(out/'advanced_solver_app.png'),full_page=True)
                     tolerance=page.get_by_role('spinbutton',name='Mutlak EM amaç fonksiyonu toleransı',exact=True)
                     tolerance.fill('0');tolerance.press('Tab')
-                    page.get_by_role('button',name='Python mirt ile hesapla',exact=True).click()
+                    page.get_by_role('button',name='Hesapla',exact=True).click()
                     page.get_by_text('Kestirim yapılamadı: tol must be finite and positive',exact=True).wait_for(timeout=60000)
                     expect(page.get_by_role('button',name='Birey yetenekleri — CSV',exact=True)).to_have_count(0)
                     expect(page.locator('[data-testid=stPlotlyChart]')).to_have_count(0)

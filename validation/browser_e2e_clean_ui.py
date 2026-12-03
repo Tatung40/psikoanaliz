@@ -40,7 +40,7 @@ def run(out):
                     if mobile:
                         ov = page.evaluate("document.documentElement.scrollWidth - window.innerWidth")
                         assert ov <= 1, (route, f"horizontal overflow {ov}px")
-                page.get_by_role("button", name="Python mirt ile hesapla").click(); wait_idle(page)
+                page.get_by_role("button", name="Hesapla").click(); wait_idle(page)
                 wait_converged(page, out); wait_idle(page)
                 boxes = page.locator("[data-testid=stAlertContentInfo], [data-testid=stAlertContentSuccess]").count()
                 assert boxes == 0, (name, f"{boxes} info/success boxes after analysis")

@@ -54,13 +54,13 @@ def run(out, data=None, key=None, models=("2PL", "3PL")):
                 if inv.count():
                     inv.click(); wait_idle(page)
                 page.get_by_role("button", name="🎯 Veriyi Cevap Anahtarına Göre Puanla").click(); wait_idle(page)
-                page.get_by_text("Puanlama tamamlandı").wait_for(timeout=60_000)
+                page.get_by_text("Puanlama tamamlandı").wait_for(timeout=60_000)   # data-specific state (N × k) is kept
                 res["steps"].append(f"{name}: scored")
                 if mobile:
                     ov = page.evaluate("document.documentElement.scrollWidth - window.innerWidth"); assert ov <= 1, f"overflow {ov}px"
                 for m in models:
                     nav(page, f"İki Kategorili Modeller › {m}"); wait_idle(page)
-                    page.get_by_role("button", name="Python mirt ile hesapla").click(); wait_idle(page)
+                    page.get_by_role("button", name="Hesapla").click(); wait_idle(page)
                     wait_converged(page, out, timeout=600_000)
                     page.get_by_text("Birey Yetenek Kestirimleri").first.wait_for(timeout=60_000)
                     page.get_by_role("button", name="Analiz Betikleri").wait_for(timeout=120_000)

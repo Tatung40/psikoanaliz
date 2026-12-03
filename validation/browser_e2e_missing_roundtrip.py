@@ -43,8 +43,8 @@ def run(out):
             page.get_by_role("button", name="Orijinal veriye dön").wait_for(timeout=60_000)
             provenance = download(page, "Kayıp veri işlem kaydı", out).read_text(encoding="utf-8-sig")
             assert "satır 400 -> 398" in provenance and "Tam kayıt" in provenance
-            page.get_by_role("button", name="Python mirt ile hesapla").wait_for(timeout=60_000); wait_idle(page); step("returned to 2PL with applied-data provenance")
-            page.get_by_role("button", name="Python mirt ile hesapla").click(); wait_idle(page)
+            page.get_by_role("button", name="Hesapla").wait_for(timeout=60_000); wait_idle(page); step("returned to 2PL with applied-data provenance")
+            page.get_by_role("button", name="Hesapla").click(); wait_idle(page)
             page.get_by_role("button", name="Birey yetenekleri — Excel", exact=True).wait_for(timeout=180_000)
             assert not page.locator('[data-testid="stException"]').count()
             step("2PL result export available")

@@ -17,11 +17,17 @@ REPORT_COMPUTATIONS={
 
 def instrument(namespace=None):
     base.instrument(namespace)
+    _report_layer(namespace)
+
+
+def _report_layer(namespace=None):
+    raw={}  # unwrapped function -> recorded wrapper, to rebind aliases imported before wrapping
     charts=sys.modules.get('ui.charts')
     if charts is not None:
         for name,function in list(vars(charts).items()):
             if name.startswith('plot_') and inspect.isfunction(function) and function.__module__=='ui.charts':
                 wrapped=base.recorded(function);setattr(charts,name,wrapped)
+                if wrapped is not function:raw[function]=wrapped
                 if namespace is not None and name in namespace:namespace[name]=wrapped
     for module_name,module in list(sys.modules.items()):
         if module is None or not module_name.startswith('reports.'):continue
@@ -31,7 +37,18 @@ def instrument(namespace=None):
                         function.__module__ not in ('core.reproducible',__name__) and
                         not function.__name__.startswith('_'))
             if core_alias or name in REPORT_COMPUTATIONS.get(module_name,()):
-                setattr(module,name,base.recorded(function))
+                wrapped=base.recorded(function);setattr(module,name,wrapped)
+                if wrapped is not function:raw[function]=wrapped
+    if not raw:return
+    # `from reports.x import f` / `from ui.charts import plot_f` in views (and app.py) captured the raw function.
+    spaces=[vars(m) for n,m in list(sys.modules.items()) if m is not None and (n.startswith('ui.') or n.startswith('reports.'))]
+    if namespace is not None:spaces.append(namespace)
+    for space in spaces:
+        for name,value in list(space.items()):
+            if inspect.isfunction(value) and value in raw:space[name]=raw[value]
+
+
+if _report_layer not in base.EXTENSIONS:base.EXTENSIONS.append(_report_layer)
 
 
 def begin(page,namespace=None,previous=None,others=()):
@@ -45,6 +62,9 @@ def replay_manifest(recorder):
     modules={c['module'] for c in manifest['calls']}
     if 'ui.charts' in modules:
         for relative in ('ui/charts.py',):
+            manifest['runtime_sha256'][relative]=hashlib.sha256((base.ROOT/relative).read_bytes()).hexdigest()
+    if 'core.irt_rasch_wright' in modules:   # wright_figure lazily imports the shared Wright map builder
+        for relative in ('ui/__init__.py', 'ui/presentation.py', 'ui/wright_map.py'):
             manifest['runtime_sha256'][relative]=hashlib.sha256((base.ROOT/relative).read_bytes()).hexdigest()
     if 'ui.equating_view' in modules:
         for relative in ('ui/__init__.py', 'ui/presentation.py', 'ui/equating_view.py'):

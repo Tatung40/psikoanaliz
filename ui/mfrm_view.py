@@ -181,7 +181,7 @@ def render():
     blocked = data_error or (None if ok else why)
     # The run button is always rendered; it is disabled (never hidden) while data or engine checks fail.
     if st.button("MFRM kestirimini çalıştır", key="mfrm_run", type="primary", disabled=bool(blocked),
-                 help=blocked or "R TAM ile marjinal ML kestirimi") and not blocked:
+                 help=blocked or None) and not blocked:
         try:
             res = M.analyze(df, person, item, rater, score, interaction=interaction, show_ids=show_ids)
             st.session_state["mfrm_result"] = {"fp": fp, "result": res}

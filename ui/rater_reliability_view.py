@@ -184,7 +184,8 @@ def _docx(results, data, cfg):
     for out in results.values():
         m = R.METHODS[out["method"]]; doc.add_heading(f"{m['name']} ({m['abbr']})", 2)
         doc.add_paragraph(f"Ölçme düzeyi: {m['level']}; puanlayıcı: {m['raters']}; tahminci: {m['formula']}; motor: {m['engine']}.")
-        doc.add_paragraph(out["interpretation"])
+        from ui.presentation import results_only
+        doc.add_paragraph(results_only(out["interpretation"]))   # same zero-theory rule as the screen
         doc.add_paragraph(f"Bilimsel kanıt durumu: {out['status']} (bağımsız referans: {m['reference']}).")
         if out["method"] == "bland_altman" and {"bias", "loa"} <= set(out["shown"]):
             doc.add_picture(io.BytesIO(_ba_png(out)))
@@ -281,7 +282,8 @@ def render():
             st.dataframe(_results_table(saved["out"]), hide_index=True, use_container_width=True)
             for m, out in saved["out"].items():
                 meta = R.METHODS[m]
-                st.markdown(f"**{meta['name']} ({meta['abbr']})** — {out['interpretation']}")
+                from ui.presentation import results_only
+                st.markdown(f"**{meta['name']} ({meta['abbr']})** — {results_only(out['interpretation'])}")   # data statements only
                 st.caption(f"Amaç/model: {meta['formula']}. Düzey: {meta['level']}; puanlayıcı: {meta['raters']}; düzen: {meta['layout']}; "
                            f"eksik veri: {meta['missing']}. Motor: {meta['engine']}. Kanıt: {out['status']}.")
                 if m == "bland_altman" and {"bias", "loa"} <= set(out["shown"]):
