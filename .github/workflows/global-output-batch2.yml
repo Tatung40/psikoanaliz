@@ -3,37 +3,15 @@ on:
   push:
     branches: [development/global-scientific-batch2]
     paths: ['validation/global_output_batch2/REQUEST.json']
-permissions: {contents: read, actions: read}
+permissions: {contents: read}
 env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1'}
 jobs:
-  bounded-reference:
+  item-se-api:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.11', cache: pip}
-      - uses: r-lib/actions/setup-r@v2
-        with: {r-version: '4.6.1', use-public-rspm: true}
-      - uses: r-lib/actions/setup-r-dependencies@v2
-        with: {packages: "any::mirt@1.48\nany::jsonlite", cache-version: 2}
       - run: python -m pip install -r requirements.txt
-      - uses: actions/download-artifact@v4
-        with: {name: batch2-wle, path: validation-output/batch2-wle, run-id: 47099787671, github-token: "${{ github.token }}"}
-      - name: One bounded R technical recovery; cached Python modes; aggregate publication only
-        run: python validation/global_output_batch2/mirt_wle_compare.py validation-output/batch2-wle --cached --refresh-reference
-      - name: Aggregate scientific gates only; no person-level upload
-        if: always()
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-          p=Path("validation-output/batch2-wle/AGGREGATE.json")
-          if p.exists():print("B2_AGGREGATE="+p.read_text())
-          else:print("B2_AGGREGATE_UNAVAILABLE: inspect failing step; no scientific PASS claimed")
-          PY
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: batch2-wle-aggregate
-          path: validation-output/batch2-wle/AGGREGATE.json
-          if-no-files-found: ignore
+      - run: python validation/global_output_batch2/item_se_api.py
