@@ -54,7 +54,8 @@ def upload(page, port, csv):
     page.goto(f"http://127.0.0.1:{port}")
     nav(page, "Veri Yükleme")
     page.locator("input[type=file]").first.set_input_files(str(csv))
-    page.get_by_text("başarıyla yüklendi").wait_for(timeout=60_000)
+    # Zero-theory UI: no success banner; the loaded-data preview section is the observable state.
+    page.get_by_text("Veri Seti Önizleme ve Değişken Tanımlama").first.wait_for(timeout=60_000)
 
 
 def ribbon_menus():

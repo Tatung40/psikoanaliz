@@ -54,8 +54,7 @@ def run(out, data=None, key=None, models=("2PL", "3PL")):
                 if inv.count():
                     inv.click(); wait_idle(page)
                 page.get_by_role("button", name="🎯 Veriyi Cevap Anahtarına Göre Puanla").click(); wait_idle(page)
-                # Zero-theory UI: no success banner; the scored-data export is the observable result.
-                page.get_by_role("button", name="⬇️ Puanlanmış Veri Seti — CSV").wait_for(timeout=60_000)
+                page.get_by_text("Puanlama tamamlandı").wait_for(timeout=60_000)   # data-specific state (N × k) is kept
                 res["steps"].append(f"{name}: scored")
                 if mobile:
                     ov = page.evaluate("document.documentElement.scrollWidth - window.innerWidth"); assert ov <= 1, f"overflow {ov}px"

@@ -51,7 +51,8 @@ def texts(page):
 def pick_example(page, title):
     box = page.locator('[data-testid=stSelectbox]').filter(has_text="Örnek veri seti").first
     if not box.is_visible():
-        holder = page.locator('[data-testid=stExpander]').filter(has=box).first
+        holder = page.locator('[data-testid=stExpander]').filter(has_text="Örnek Veri Setleri").first
+        holder.locator("summary").first.scroll_into_view_if_needed()
         holder.locator("summary").first.click(); time.sleep(.5)
     box.scroll_into_view_if_needed(); box.click()
     page.keyboard.type(title); time.sleep(.4); page.keyboard.press("Enter")
@@ -69,6 +70,10 @@ def prepare(page):
     for box in main.locator('[data-testid=stCheckbox]').filter(has_text=re.compile(r"kabul ediyorum|onaylıyorum|Platformda yüklü veriyi kullan", re.I)).all():
         if box.locator('input').count() and not box.locator('input').first.is_checked():
             box.locator('label').first.click(); time.sleep(.6); wait_idle(page, 120_000)
+    for exp in main.locator('[data-testid=stExpander]').all():          # method panels a user opens to choose methods
+        head = exp.locator("summary").first
+        if re.search(r"Uyum|Puanlar|Farklılık|Farkları", head.inner_text()) and exp.locator("details[open]").count() == 0:
+            head.click(); time.sleep(.4)
     methods = main.locator('[data-testid=stMultiSelect]').filter(has_text=re.compile(r"^Yöntemler"))
     if methods.count() and sum(m.locator('[data-tag]').count() for m in methods.all()) == 0:
         holder = main.locator('[data-testid=stExpander]').filter(has=methods.first).first
@@ -109,8 +114,28 @@ def open_sidebar(page):
         ctl.click(); time.sleep(.8)
 
 
+def close_sidebar(page):
+    """Phone viewport: the expanded sidebar overlays the results; close it as a user would."""
+    if page.viewport_size["width"] >= 768 or not page.locator('[data-testid=stSidebar][data-collapsed=false]').count():
+        return
+    page.locator('[data-testid=stSidebarHeader]').first.hover()
+    for sel in ('[data-testid=stSidebarCollapseButton] button', '[data-testid=stSidebarCollapseButton]',
+                'button[aria-label="Collapse sidebar"]', '[data-testid=stSidebar] [data-testid=stBaseButton-headerNoPadding]'):
+        btn = page.locator(sel).first
+        if btn.count():
+            btn.click(force=True); time.sleep(.8)
+            if not page.locator('[data-testid=stSidebar][data-collapsed=false]').count():
+                return
+
+
 def save(page, name, out):
+    close_sidebar(page)
     btn = page.locator('[data-testid=stMain] [data-testid=stDownloadButton] button').filter(has_text=name).first
+    if not btn.is_visible():                                # result tabs: open the tab that holds the download
+        for tab in page.locator('[data-testid=stMain] [role=tab]').all():
+            tab.click(); time.sleep(.5)
+            if btn.is_visible():
+                break
     with page.expect_download(timeout=180_000) as d:
         btn.click()
     target = out / d.value.suggested_filename
@@ -160,9 +185,14 @@ def run_route(browser, port, route, dataset, title, out, mobile, replay_timeout)
         if calc:
             label = re.compile("^" + re.escape(calc[0]) + "$")
             target = page.locator('[data-testid=stMain] button').filter(has_text=label).filter(visible=True).first
-            if mobile and target.count() and page.locator('[data-testid=stSidebar][data-collapsed=false]').count():
-                page.locator('[data-testid=stSidebarCollapseButton] button, [data-testid=stSidebarCollapseButton]').first.click()
-                time.sleep(.8)                                    # a phone user closes the overlay sidebar first
+            if mobile and target.count():
+                close_sidebar(page)                               # a phone user closes the overlay sidebar first
+            if not target.count():
+                hidden = page.locator('[data-testid=stMain] button').filter(has_text=label).first
+                if hidden.count():                      # inside a collapsed expander: open it like a user
+                    holder = page.locator('[data-testid=stMain] [data-testid=stExpander]').filter(has=hidden).last
+                    holder.locator("summary").first.click(); time.sleep(.6)
+                    target = page.locator('[data-testid=stMain] button').filter(has_text=label).filter(visible=True).first
             if not target.count():
                 open_sidebar(page)
                 target = page.locator('[data-testid=stSidebar] button').filter(has_text=label).first
