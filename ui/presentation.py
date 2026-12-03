@@ -135,7 +135,7 @@ def short_status(value):
 
 
 def _sentences(text):
-    return [p for p in re.split(r"(?<=[.!?])\s+(?=[A-ZÇĞİÖŞÜ0-9*•⛔✅'\"])|(?<=;)\s+", text) if p.strip()]
+    return [p for p in re.split(r"(?<=[.!?])\s+(?=[A-ZÇĞİÖŞÜ0-9*•⛔✅'\"%\[])|(?<=;)\s+", text) if p.strip()]
 
 
 def clean(text, kind="info"):
@@ -226,7 +226,8 @@ def results_only(markdown):
             out.append(line); continue
         prefix = re.match(r"\s*(?:[-*]\s+|\d+\.\s+)?", line).group(0)
         kept = [x for x in _sentences(raw[len(prefix.strip()):].strip() if prefix.strip() else raw)
-                if keep(x) and not THEORY.search(x) and clean(x, "caption")[0] is not None]
+                if (keep(x) or (RESULT_NUMBER.search(x) and len(x) <= 220)) and not THEORY.search(x)
+                and clean(x, "caption")[0] is not None]
         if kept:
             out.append(prefix + " ".join(kept))
     text = re.sub(r"\n{3,}", "\n\n", "\n".join(out))
@@ -254,7 +255,7 @@ BLOCKING = re.compile(
 STATE = re.compile(r"(?i:tamamlandı|uygulandı|kaydedildi|yüklendi)")
 # Generic method statements that merely contain a blocking-looking word ("seçin", "geçersiz", "hata") are theory, not blocks.
 THEORY = re.compile(r"(?i:\bdeğildir\b|varsayıl(?:ır|maz)\b|test eder\b|sıklıkla|olduğunda|şişebilir|kestirilir\b|\bI\. Tip\b|"
-                    r"belirgin biçimde|anlamına gelir|\bmodeller\b|DIF'i değil)")
+                    r"belirgin biçimde|anlamına gelir|\bmodeller\b|DIF'i değil|^\s*Amaç/model:|doğrulamaz\b|yansıtır\b|evrensel eşik)")
 _ORIG = {}
 
 # Zero-theory policy: a non-blocking box/caption survives only when it is (a) a withholding/validity statement
@@ -280,6 +281,8 @@ def keep(text):
     t = text.strip()
     if CHROME.match(t) or t == UNCERTIFIED_LABEL:
         return True
+    if THEORY.search(t):
+        return False
     if len(t) <= 220 and WITHHOLD.search(t) and not re.search(r"(?i)\bnasıl\b|örnek", t):
         return True
     return bool(len(t) <= 220 and RESULT_NUMBER.search(t) and not GENERIC.search(t))
@@ -294,7 +297,7 @@ def route(kind, text):
             return "warning"
         if text.strip() in protected() and WITHHOLD.search(text):
             return "caption"     # policy-mandated withholding statement for the shown result (scientific gate)
-        if kind == "warning" and len(text) <= 220 and KEEP.search(text) and not GENERIC.search(text):
+        if kind == "warning" and len(text) <= 220 and KEEP.search(text) and not GENERIC.search(text) and not THEORY.search(text):
             return "caption"     # result-state warning (boundary, sparse, excluded cases) stays, as plain text
         return "caption" if keep(text) else None
     return kind

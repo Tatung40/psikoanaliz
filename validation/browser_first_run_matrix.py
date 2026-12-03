@@ -11,15 +11,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from validation.browser_e2e_polytomous_dif import Server, wait_idle  # noqa: E402
+from validation.browser_e2e_polytomous_dif import Server, wait_idle, wait_ready  # noqa: E402
 
 CALC = re.compile(r"^(?:[^\w\s]+\s*)?(?:Hesapla|Rasch Analizini Başlat|Model uyumunu hesapla|Q3 analizini başlat|DIF analizini (?:başlat|çalıştır)|"
                   r"Seçili analizleri çalıştır|Grup farklılık taramasını çalıştır|RSM analizini başlat|GRM formel DIF hesapla|Formel DIF hesapla|"
                   r"G ve D çalışmalarını çalıştır|KTK raporu hesapla|DIF merkezini çalıştır|Eşitlemeyi çalıştır|Analizi çalıştır|"
                   r"GRM / PCM / GPCM model karşılaştırmasını çalıştır|Bootstrap DIF testini çalıştır|Boyutluluk analizini çalıştır|"
                   r"MFRM kestirimini çalıştır|Ağ bağlantılamasını çalıştır|Model sonrası tanıları çalıştır|Grup testini çalıştır|"
-                  r"Veriyi Cevap Anahtarına Göre Puanla|Seçili yöntemi uygula|MTK analizini çalıştır|Model Karşılaştırması|Varsayımları kontrol et|"
-                  r"MIRT kestir|Zincir eşitlemeyi çalıştır|Eşzamanlı bağlamayı çalıştır|Çok değişkenli G çalışmasını çalıştır)$")
+                  r"Veriyi Cevap Anahtarına Göre Puanla|Seçili yöntemi uygula|MTK analizini çalıştır|Varsayımları kontrol et|"
+                  r"MIRT kestir|(?<=▶️ )Model Karşılaştırması|Zincir eşitlemeyi çalıştır|Eşzamanlı bağlamayı çalıştır|Çok değişkenli G çalışmasını çalıştır)$")
 PRODUCER = re.compile(r"(?i)üretici (?:kayd|çağrı)|producer record|yeniden çalıştırınız|Analizi bu oturumda çalıştırınız")
 WORD = re.compile(r"(?i)akademik|word|docx")
 SCRIPT = re.compile(r"\.py indir|Python kodu|analiz betiği", re.I)
@@ -51,9 +51,12 @@ def texts(page):
 def pick_example(page, title):
     box = page.locator('[data-testid=stSelectbox]').filter(has_text="Örnek veri seti").first
     if not box.is_visible():
-        holder = page.locator('[data-testid=stExpander]').filter(has_text="Örnek Veri Setleri").first
-        holder.locator("summary").first.scroll_into_view_if_needed()
-        holder.locator("summary").first.click(); time.sleep(.5)
+        for holder in (page.locator('[data-testid=stExpander]').filter(has=box).last,
+                       page.locator('[data-testid=stExpander]').filter(has_text="Örnek Veri Setleri").first):
+            if box.is_visible() or not holder.count():
+                break
+            holder.locator("summary").first.scroll_into_view_if_needed()
+            holder.locator("summary").first.click(); time.sleep(.5)
     box.scroll_into_view_if_needed(); box.click()
     page.keyboard.type(title); time.sleep(.4); page.keyboard.press("Enter")
     time.sleep(1); wait_idle(page, 300_000)
@@ -165,7 +168,9 @@ def run_route(browser, port, route, dataset, title, out, mobile, replay_timeout)
     rec = dict(route=route, dataset=dataset, device="mobile" if mobile else "desktop", status="FAIL")
     try:
         from urllib.parse import quote
-        page.goto(f"http://127.0.0.1:{port}/?sayfa={quote(route)}"); wait_idle(page, 120_000); time.sleep(1)
+        page.goto(f"http://127.0.0.1:{port}/?sayfa={quote(route)}"); wait_ready(page, 120_000); wait_idle(page, 120_000)
+        page.locator('[data-testid=stMain] [data-testid=stExpander], [data-testid=stMain] [data-testid=stAlert]').first.wait_for(
+            state="attached", timeout=60_000); time.sleep(1)
         rec["before"] = texts(page)
         if title:
             pick_example(page, title)
