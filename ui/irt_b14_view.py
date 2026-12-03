@@ -136,11 +136,18 @@ def render(data,existing_item_cols=(),id_col=None,group_col=None):
             st.info(f"Model CRC grafiği gösterilemiyor: {exc}. Betimsel profiller kullanılabilir.")
         st.markdown("### Kişi Yetenekleri, Bilgi Fonksiyonları ve Model Karşılaştırması")
         from core.irt_b14_persons_info import person_scores, information_table, model_comparison
+        from core.irt_polytomous_methods import supported_methods
+        person_method=st.radio("Birey Yetenek Kestirimi",supported_methods(model),key="b14_person_method",horizontal=True)
+        persons=None
         try:
-            persons=person_scores(result)
+            if person_method=="EAP":persons=person_scores(result)
+            else:
+                from core.reproducible import public_call
+                ids=data[id_col].tolist() if id_col in data.columns else None
+                persons=public_call("core.irt_polytomous_methods","b14_person_scores",result,method=person_method,identifiers=ids)
             st.dataframe(persons.head(200).round(4),hide_index=True,use_container_width=True)
             if truncation_note(min(len(persons),200),len(persons)):st.caption(truncation_note(min(len(persons),200),len(persons),export="CSV"))
-            st.caption(f"EAP θ ve posterior SS (Python mirt fscores); {len(persons)} kişi. Kişi kimlikleri eklenmez."
+            if person_method=="EAP":st.caption(f"EAP θ ve posterior SS (Python mirt fscores); {len(persons)} kişi. Kişi kimlikleri eklenmez."
                        + (" NRM'de θ ekseninin işareti kütüphaneye aittir; başarı yönü değildir." if model=="NRM" else ""))
             st.download_button("Kişi yeteneklerini CSV indir",safe_frame(persons).to_csv(index=False).encode("utf-8-sig"),
                                "B14_kisi_yetenekleri.csv",mime="text/csv",key="b14_persons_csv",on_click="ignore")
@@ -185,6 +192,11 @@ def render(data,existing_item_cols=(),id_col=None,group_col=None):
         st.download_button("Açıklamalı raporu Markdown indir",narrative.encode("utf-8"),
                            "B14_Aciklamali_Rapor.md",mime="text/markdown",key="b14_narrative_dl")
         extras={}
+        package_key=token if person_method=="EAP" else (token,person_method)
+        if person_method!="EAP" and persons is not None:
+            from reports.irt_b14_report import summary_metadata
+            extras["Kişi Yetenekleri"]=persons
+            extras["Meta"]=pd.concat([summary_metadata(result),pd.DataFrame([{"Özellik":"Birey kestirimi","Değer":person_method}])],ignore_index=True)
         if diagnostic and diagnostic.get("token")==token:
             extras.update({"Tanı Durumu":diagnostic["status"],**{"Tanı - "+k:v for k,v in diagnostic["tables"].items()}})
         if cmp and cmp[0]==token:
@@ -197,9 +209,9 @@ def render(data,existing_item_cols=(),id_col=None,group_col=None):
         left.download_button("B14 tüm tablolar Excel",export_xlsx(tables),
             "B14_rapor.xlsx",mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",key="b14_xlsx",on_click="ignore")
         if right.button("B14 ZIP paketini hazırla",key="b14_zip_make"):
-            st.session_state["b14_zip"]=(token,export_zip(result,extras))
+            st.session_state["b14_zip"]=(package_key,export_zip(result,extras))
         packed=st.session_state.get("b14_zip")
-        if packed and packed[0]==token:
+        if packed and packed[0]==package_key:
             right.download_button("B14 ZIP indir",packed[1],
                 "B14_rapor.zip",mime="application/zip",key="b14_zip_dl")
         st.caption("Parametre SH, model uyumu ve karşılaştırma yorumları bağımsız doğrulama tamamlanmadan "
