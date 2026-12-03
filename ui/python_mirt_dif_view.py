@@ -68,7 +68,7 @@ def render(data=None,item_cols=(),id_col=None,group_col=None):
         st.dataframe(freq,hide_index=True);st.caption(f'Seçilmeyen grup satırları: {excluded}. Eksik yanıtlar otomatik silinmez.')
         if (freq.Frekans<5).any():st.warning('Seyrek kategoriler (<5); bu bir yeterlilik eşiği veya p değeri onayı değildir.')
     st.caption(f'{len(studied)+1} kütüphane kestirimi'+(' + ikinci çapa tasarımı' if sensitivity else '')+'; add tasarımı, manuel çapalar, otomatik arındırma yok.')
-    if st.button('Python mirt DIF çalıştır',type='primary',key='pmd_run'):
+    if st.button('Hesapla',type='primary',key='pmd_run'):
         st.session_state.pop(KEY,None);saved=None
         try:
             args=dict(items=items,group=group,reference=reference,focal=focal,model=model,studied=studied,

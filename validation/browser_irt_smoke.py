@@ -87,7 +87,7 @@ def run(output):
                     click(f"{model} Modeli")
                     wait("document.body.innerText.includes("+json.dumps("Etkin model: " + model)+")")
                     time.sleep(.5)  # Let the model-specific widget tree finish replacing.
-                    click("Python mirt ile analiz")
+                    click("Hesapla")
                     wait("document.body.innerText.includes("+json.dumps("Model: " + model)+")", 120)
                     wait("document.querySelectorAll('[data-testid=stPlotlyChart]').length>0")
                     before = set(output.glob("*"))

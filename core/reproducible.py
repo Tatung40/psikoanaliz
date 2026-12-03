@@ -289,11 +289,17 @@ def instrument(namespace=None):
                 space[name] = recorded(function)
 
 
+# Reporting-layer instrumentation registered by ui.reproducible_capture (charts, reports.*).
+# A late import must apply the same full instrumentation as begin(); otherwise a report
+# module first imported inside the first click run is unrecorded until a second run.
+EXTENSIONS = []
+
+
 class _LateImportHook:
-    """Instrument core/ui modules first imported while a recorder is active (lazy imports inside a click handler),
-    so the click run itself records every downstream public call; no second rerun is needed."""
+    """Instrument core/ui/reports modules first imported while a recorder is active (lazy imports inside a click
+    handler), so the click run itself records every downstream public call; no second rerun is needed."""
     def find_spec(self, fullname, path=None, target=None):
-        if _ACTIVE.get() is None or not fullname.startswith(('core.', 'ui.')) or fullname == __name__:
+        if _ACTIVE.get() is None or not fullname.startswith(('core.', 'ui.', 'reports.')) or fullname == __name__:
             return None
         import importlib.machinery
         spec = importlib.machinery.PathFinder.find_spec(fullname, path)
@@ -305,6 +311,8 @@ class _LateImportHook:
             original(module)
             if _ACTIVE.get() is not None:
                 instrument()
+                for extend in EXTENSIONS:
+                    extend()
         loader.exec_module = exec_module
         return spec
 

@@ -25,6 +25,7 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 - 2PL: a,b;
 - 3PL: a,b,c;
 - 4PL: a,b,c,d.
+- Neden dışlanıyor? Her uyarı ne demek ve nasıl düzeltilir?
 - 1PL (a = 1), 2PL, 3PL ve 4PL aynı 0/1 matris üzerinde Python mirt marjinal ML (EM) ile kestirilir;
 - N(0,1) örtük dağılım, {…} Gauss–Hermite düğümü, tol = {…}.
 - Dört modeli aynı veriyle kestirmek ve karşılaştırmak için düğmeye basın.
@@ -68,6 +69,11 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 
 - NRM: yalnız Haebara bağlantılama (EXPERIMENTAL);
 - **WITHHELD / KAPSAM DIŞI**
+
+## ui/example_datasets_view.py
+
+- Kendi Veri Setimi Nasıl Hazırlamalıyım?
+- Üretici parametreler ve veri sözlüğü
 
 ## ui/generalizability_advanced_view.py
 
@@ -174,8 +180,13 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 - Motor: R TAM {…} (MML).
 - TAM kaynak koddan derlenecektir.
 
+## ui/missing_advisor_view.py
+
+- Kayıp veri önerisinin gerekçesi
+
 ## ui/missing_completion_view.py
 
+- Değişken türleri ve varsayımlar
 - artık varyansı veya çoklu atama belirsizliği eklenmez.
 - SH/GA/p üretilmez.
 
@@ -203,5 +214,6 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 ## ui/rater_reliability_view.py
 
 - 30 yöntem. Sayısal doğrulama: Python motorları bağımsız R referanslarıyla örnek verilerde uyumlu (Kanıt durumu). Bilimsel sertifika: 30/30 yöntem önkayıtlı simülasyon protokolünde (CERT_PROTOCOL.json, R-A1/R-A2) CERTIFIED; yalnız protokolün simülasyon tasarımları kapsamındadır, kullanıcı verisi için kanıt değildir.
+- 1. Veri Setimi Nasıl Düzenlemeliyim?
 - Kanıt: {…}.
 - Motor: {…}.

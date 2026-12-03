@@ -89,7 +89,7 @@ def main(out):
             toggle = page.locator('[data-testid="stExpandSidebarButton"], [data-testid="stSidebarCollapsedControl"] button').first
             if toggle.is_visible():
                 toggle.click(); page.wait_for_timeout(800)
-            res["checks"]["mobile_settings_reachable"] = visible(page.get_by_text("Madde sütunları").first) and page.get_by_role("button", name="Python mirt ile hesapla").count() >= 1
+            res["checks"]["mobile_settings_reachable"] = visible(page.get_by_text("Madde sütunları").first) and page.get_by_role("button", name="Hesapla").count() >= 1
             res["checks"]["no_sidebar_page_navigation"] = page.locator('[data-testid="stSidebarNav"]').count() == 0
             page.screenshot(path=str(out / "ribbon_390_settings.png"))
             page.get_by_role("button", name="🔐 Oturum", exact=True).click(); wait_idle(page)

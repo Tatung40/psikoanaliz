@@ -1,4 +1,4 @@
-"""The 'Python mirt ile hesapla' 2PL page (the screen users and the sample-data loader reach) ends with
+"""The 'Hesapla' 2PL page (the screen users and the sample-data loader reach) ends with
 the academic Word download; the DOCX opens and contains the fitted tables and ICC/information figures."""
 import io
 from pathlib import Path
