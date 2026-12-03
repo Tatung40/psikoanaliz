@@ -26,15 +26,32 @@ def _fingerprint(frame):
 
 
 def _analyse(frame, identification, points, with_lr):
-    f = R.fit(frame, "RSM", identification, points)
+    lr = R.rsm_vs_pcm(frame, identification, points) if with_lr else None
+    f = lr["rsm"] if lr is not None else R.fit(frame, "RSM", identification, points)
     out = {"fit": {k: v for k, v in f.items() if k not in ("spec",)}, "persons": R.persons(f),
            "item_fit": R.item_fit(f)}
     out["fit"]["spec_model"] = "RSM"
-    if with_lr:
-        lr = R.rsm_vs_pcm(frame, identification, points)
+    out["person_fit"] = f  # retain the genuine producing result, including live convergence metadata
+    if lr is not None:
         out["lr"] = {"LR": lr["LR"], "df": lr["df"], "p": lr["p"], "valid": lr["valid"], "note": lr["note"],
                      "table": lr["table"]}
     return out
+
+
+def _selected_persons(req, method, identifiers):
+    """Session-owned cache of actual postprocessing producers; never item fitting."""
+    from core import reproducible as capture
+    from core.irt_rsm_person_methods import SCORING_VERSION
+    cache = req.setdefault("conditional_person_cache", {})
+    identity = tuple(identifiers) if identifiers is not None else None
+    key = (method, SCORING_VERSION, identity)
+    entry = cache.get(key)
+    if entry is not None and capture.restore_cached_producer(entry["table"], entry["producer"]):
+        return entry["table"]
+    table = capture.public_call("core.irt_rsm_person_methods", "person_scores",
+                                req["result"].get("person_fit", req["result"]["fit"]), method=method, identifiers=identifiers)
+    cache[key] = dict(table=table, producer=capture._ACTIVE.get())
+    return table
 
 
 def _safe(frame):
@@ -78,6 +95,9 @@ def render(data, item_cols=(), id_col=None, group_col=None):
                          format_func=lambda v: "Rasch: σ serbest (önerilen)" if v == "rasch" else "σ = 1 sabit")
         points = st.select_slider("Gauss–Hermite düğüm sayısı", [21, 41, 61], 41, key="rsm_points")
         with_lr = st.checkbox("RSM ile PCM'yi iç içe olabilirlik oranı testiyle karşılaştır", True, key="rsm_lr")
+        from core.irt_rsm_person_methods import supported_methods
+        person_method = st.radio("Birey Yetenek Kestirimi", ["EAP + WLE", *supported_methods()],
+                                 horizontal=True, key="rsm_person_method")
         if st.button("▶️ RSM analizini başlat", type="primary", key="rsm_run"):
             try:
                 if len(cols) < 2:
@@ -117,6 +137,15 @@ def render(data, item_cols=(), id_col=None, group_col=None):
                 st.info("Önce **Model ve Ayarlar** sekmesinden analizi başlatın.")
         return
     f, pers, ifit = res["fit"], res["persons"], res["item_fit"]
+    person_error = None
+    if person_method != "EAP + WLE":
+        try:
+            identifiers = data[id_col].tolist() if id_col in data.columns else None
+            pers = _selected_persons(req, person_method, identifiers)
+        except (ValueError, TypeError) as exc:
+            person_error = str(exc)
+            pers = pd.DataFrame()
+
     tables = f["tables"]
     with tabs[1]:
         c = st.columns(5)
@@ -149,10 +178,15 @@ def render(data, item_cols=(), id_col=None, group_col=None):
                        "kategorilerin hiçbir θ düzeyinde en olası kategori olmadığını gösterir.")
         st.caption(f["se_reason"] or "SH: gözlenen bilgi matrisinin tersi; %95 Wald aralıkları.")
     with tabs[3]:
-        st.dataframe(pers.head(500).round(4), hide_index=True, use_container_width=True)
+        if person_error:
+            st.error(person_error)
+        else:
+            st.dataframe(pers.head(500).round(4), hide_index=True, use_container_width=True)
+            if person_method!="EAP + WLE" and pers["Yetenek (θ)"].isna().any():
+                st.warning(f"{int(pers['Yetenek (θ)'].isna().sum())} katılımcı için puan hesaplanamadı; nedenleri Puanlama sonucu sütunundadır.")
         if truncation_note(min(len(pers), 500), len(pers)):
             st.caption(truncation_note(min(len(pers), 500), len(pers)))
-        st.caption(f"İlk 500 satır ({len(pers)} kişi). Kişi kimlikleri gizlilik nedeniyle tabloya eklenmez. "
+        if person_method == "EAP + WLE":st.caption(f"İlk 500 satır ({len(pers)} kişi). Kişi kimlikleri gizlilik nedeniyle tabloya eklenmez. "
                    "WLE uç puanlarda da sonludur; EAP önsel N(0, σ²) kullanır.")
     with tabs[4]:
         theta, P = R.category_curves({"steps": f["steps"]})
@@ -177,11 +211,16 @@ def render(data, item_cols=(), id_col=None, group_col=None):
                            template="plotly_white")
         st.plotly_chart(fig3, use_container_width=True)
         fig4 = go.Figure()
-        fig4.add_histogram(y=pers["WLE θ"], name="Kişiler (WLE)", nbinsy=30, opacity=.7)
+        if not person_error:
+            fig4.add_histogram(y=pers["WLE θ" if person_method=="EAP + WLE" else "Yetenek (θ)"],
+                               name="Kişiler ("+("WLE" if person_method=="EAP + WLE" else person_method)+")",
+                               nbinsy=30, opacity=.7)
         for name, d in zip(f["names"], f["delta"]):
             fig4.add_scatter(x=[0], y=[d], mode="markers+text", text=[name], textposition="middle left",
                              marker=dict(symbol="diamond", size=9), showlegend=False)
-        fig4.update_layout(title="Kişi–Madde Haritası (WLE θ ve madde konumları δ)", yaxis_title="Logit",
+        map_title = ("Madde Konumları" if person_error else "Kişi–Madde Haritası ("+
+                     ("WLE" if person_method=="EAP + WLE" else person_method)+" θ ve madde konumları δ)")
+        fig4.update_layout(title=map_title, yaxis_title="Logit",
                            xaxis_title="Kişi sayısı", template="plotly_white")
         st.plotly_chart(fig4, use_container_width=True)
     with tabs[5]:
@@ -190,9 +229,13 @@ def render(data, item_cols=(), id_col=None, group_col=None):
                    "için kısa testlerde MNSQ beklenen değeri 1'in biraz altındadır; ZSTD'yi bu nedenle temkinle "
                    "yorumlayın. Bilgi fonksiyonu Rasch ailesinde koşullu varyansa eşittir.")
     with tabs[6]:
-        meta = metadata(f, req["ident"], req["points"], len(data))
+        if "base_metadata" not in req:
+            req["base_metadata"] = metadata(f, req["ident"], req["points"], len(data))
+        meta = pd.concat([req["base_metadata"], pd.DataFrame([("Birey kestirimi", person_method)],
+                         columns=["Alan", "Değer"])], ignore_index=True)
         sheets = {"Meta": meta, "Madde konumları": tables["items"], "Ortak adımlar": tables["steps"],
                   "Örtük dağılım": tables["latent"], "Madde uyumu": ifit, "Kişiler": pers}
+        if person_error:sheets.pop("Kişiler")
         if res.get("lr"):
             sheets["RSM-PCM LR"] = res["lr"]["table"].assign(LR=res["lr"]["LR"], sd=res["lr"]["df"], p=res["lr"]["p"])
         buf = io.BytesIO()
@@ -204,5 +247,5 @@ def render(data, item_cols=(), id_col=None, group_col=None):
         c1, c2 = st.columns(2)
         c1.download_button("CSV — madde konumları", _safe(tables["items"]).to_csv(index=False).encode("utf-8-sig"),
                            "rsm_madde_konumlari.csv", "text/csv", key="rsm_csv_items")
-        c2.download_button("CSV — kişi yetenekleri", _safe(pers).to_csv(index=False).encode("utf-8-sig"),
+        if not person_error:c2.download_button("CSV — kişi yetenekleri", _safe(pers).to_csv(index=False).encode("utf-8-sig"),
                            "rsm_kisiler.csv", "text/csv", key="rsm_csv_persons")

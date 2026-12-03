@@ -1,6 +1,7 @@
 """Session-local, read-only academic export of the outputs actually shown by a page."""
 from contextvars import ContextVar
 from functools import wraps
+from copy import deepcopy
 import hashlib
 import inspect
 import io
@@ -22,7 +23,7 @@ WIDGETS={'selectbox','multiselect','radio','checkbox','toggle','slider','select_
          'number_input','text_input','text_area','date_input','file_uploader','data_editor'}
 DISPLAY={'dataframe','table','metric','pyplot','plotly_chart','json','markdown','caption',
          'header','subheader','title','warning','error','info','success','download_button'} | OUTPUTS
-PRESENTATION=re.compile(r'(?:^python_mirt_person_method_|output_|chart_|show_|plot_|report_|theta_range|theta_min|theta_max|theta_points|curve_item|crc_item|empirical_item|extra_kind|extra_items|extras_)')  # derived scoring/display selectors: never refit
+PRESENTATION=re.compile(r'(?:^python_mirt_person_method_|^rsm_person_method$|output_|chart_|show_|plot_|report_|theta_range|theta_min|theta_max|theta_points|curve_item|crc_item|empirical_item|extra_kind|extra_items|extras_)')  # derived scoring/display selectors: never refit
 
 
 def _digest(value):
@@ -244,8 +245,10 @@ def finish(recorder):
         result['provenance'].update(input_fingerprint=ctx['data_key'],view_fingerprint=visual.hexdigest(),report_standard=REPORT_STANDARD_VERSION)
         # Freshness authorizes the result above; cache reuse follows exact content,
         # input/settings signature and rendered figures, even after a fresh call.
-        if old and old.get('signature')==signature and old.get('result')==result:
+        cache_input=deepcopy(result)  # captured content before renderer-generated warnings
+        if old and old.get('signature')==signature and old.get('cache_input',old.get('result'))==cache_input:
             payload=old['docx']
+            result=old['result']  # retain the warnings carried by these exact document bytes
         else:
             from reports.academic_docx import build_academic_docx
             from core.academic_screen_results import validate_screen_result
@@ -255,7 +258,7 @@ def finish(recorder):
                 if image is not None:figures.append(image)
                 else:result['warnings'].append(caption+': etkileşimli grafik statik biçime çevrilemedi; sayısal çıktı uydurulmadı.')
             payload=build_academic_docx(result,validator=validate_screen_result,title='Akademik '+page+' Raporu',figures=figures,apa7=True)
-        history[page].update(result=result,docx=payload)
+        history[page].update(result=result,cache_input=cache_input,docx=payload)
         st.markdown('### Akademik '+page+' Raporu')
         label,filename=docx_download(page,st.session_state)
         st.download_button(label,payload,filename,

@@ -37,13 +37,15 @@ CASES = [  # page, dataset, run button, display-only widget, producer, stored lo
                    ("NRM", "irt_024"))],
     ("MTK: Python mirt 2PL", "irt_006", "python_mirt_start_2PL", "python_mirt_extra_kind_2PL", "fit_python_mirt",
      _library("2PL"), "parameter_inference"),
-    ("MTK: RSM", "irt_027", "rsm_run", "rsm_curve_item", "fit",
+    ("MTK: RSM", "irt_027", "rsm_run", "rsm_curve_item", "rsm_vs_pcm",
      lambda s: s["rsm_request"]["result"]["fit"]["loglik"], "category_curves"),
 ]
 
 
 def _loglik(result):
     fit = getattr(result, "fit", result)
+    if isinstance(fit, dict) and "rsm" in fit:
+        fit = fit["rsm"]  # the comparison producer returns both genuine fitted models
     return fit["loglik"] if isinstance(fit, dict) else fit.log_likelihood
 
 
@@ -54,7 +56,19 @@ def _check_recipe(at, page, producer, stored, downstream):
     assert functions.count(producer) == 1 and downstream in functions, functions   # one fit, full downstream
     compile(python_code(manifest), "analysis.py", "exec")
     replayed = _replay(manifest)
-    assert _loglik(replayed[functions.index(producer)]) == pytest.approx(stored(at.session_state), abs=1e-8)
+    produced = replayed[functions.index(producer)]
+    assert _loglik(produced) == pytest.approx(stored(at.session_state), abs=1e-8)
+    if producer == "rsm_vs_pcm":
+        # The comparison owns the single RSM fit and the necessary PCM alternative.
+        # A separate recorded fit would reintroduce the redundant calibration.
+        assert functions.count("fit") == 0
+        actual = at.session_state["rsm_request"]["result"]
+        assert produced["rsm"]["model"] == "RSM" and produced["pcm"]["model"] == "PCM"
+        assert produced["rsm"]["converged"] == actual["fit"]["converged"]
+        assert produced["pcm"]["converged"] == actual["lr"]["table"].iloc[1]["Yakınsama"]
+        assert produced["pcm"]["loglik"] == pytest.approx(actual["lr"]["table"].iloc[1]["logLik"], abs=1e-8)
+        assert produced["LR"] == pytest.approx(actual["lr"]["LR"], abs=1e-8)
+        assert produced["valid"] == actual["lr"]["valid"]
 
 
 @pytest.mark.parametrize("page,dataset,button,view,producer,stored,downstream", CASES, ids=[c[0] for c in CASES])

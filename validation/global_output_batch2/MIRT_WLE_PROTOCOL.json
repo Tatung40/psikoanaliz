@@ -1,0 +1,30 @@
+{
+  "status": "PROSPECTIVE / NO MIRT WLE RESULTS OBSERVED",
+  "parent_protocol": "2002136997f9869dce452f10653b450fad4607bc",
+  "API_discovery_run": 47097439770,
+  "source_finding": "mirt1.2 WLEScorer reduces multidimensional information to a scalar sum; R mirt1.48 WLE.mirt uses det of the full observed-item information matrix",
+  "scope": "M255_fixed and EFA_fixed archived R GPCM coefficients; existing32 complete diagnostic rows per set; not item recalibration or arbitrary MIRT certification",
+  "objective": "negative log L(theta|observed) -0.5 log det(I(theta|observed)); no latent prior term",
+  "derivatives": {
+    "information": "I=sum variance(category)*a*a^T",
+    "gradient_info": "J_r=sum third central moment*a_r*a*a^T",
+    "second_info": "K_rs=sum fourth cumulant*a_r*a_s*a*a^T",
+    "gradient": "g_negLL_r -0.5 tr(I^-1 J_r)",
+    "Hessian": "I_rs -0.5[tr(I^-1 K_rs)-tr(I^-1 J_s I^-1 J_r)]",
+    "audit": "central objective gradients and central analytic-gradient Hessians at h1e-4 and5e-5; existing score1e-5/Hessian1e-4 gates; no retrospective tolerance change"
+  },
+  "reference": {
+    "API": "mirt::fscores(method=WLE, full.scores=TRUE, full.scores.SE=TRUE); separate public return.acov=TRUE for full inverse weighted-objective Hessian",
+    "R_nlm": "documented gradtol1e-9, steptol1e-10, iterlim200; codes1/2 acceptable only with independently verified KKT<=1e-5",
+    "Python": "zero start L-BFGS-B, jac analytic, bounds[-6,6]^2, ftol1e-12,gtol1e-9,maxiter200; success required"
+  },
+  "criteria": "all original Batch2 theta1e-3, uncertainty1e-5+.001|R|, standardized full covariance1e-3, objective1e-8, KKT1e-5 and condition<=1e8 unchanged",
+  "refusal": "count any nonconvergence, invalid information/Hessian or bound solution; no pseudo-inverse, no silent substitutions",
+  "claims": "Conditional numerical identity only; weighted-objective curvature covariance is neither posterior SD nor demonstrated frequentist coverage",
+  "budgets": {
+    "per_reference_seconds": 240,
+    "item_calibrations": 0,
+    "Monte_Carlo": 0,
+    "max_recovery_attempts": 2
+  }
+}

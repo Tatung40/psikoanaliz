@@ -1,0 +1,20 @@
+{
+  "run": 47139215982,
+  "source_head": "1d21bd7dc068c170fafd66e9f81e4f4ca37656e2",
+  "passed": 17,
+  "failed": 2,
+  "tests": [
+    {
+      "test": "test_actual_first_click_word_scripts_and_person_switch_no_refit",
+      "cause": "Unsupported histogram rendering appends a report warning after the cache comparison; next captured result lacks that derived warning and needlessly rebuilds identical DOCX.",
+      "fix": "Compare exact captured cache_input before rendering; retain actual rendered report and warning. Preserve byte-identity/invalidation/session assertions."
+    },
+    {
+      "test": "test_missing_person_exports_and_sum_refusal_are_not_stale",
+      "cause": "notes() does not include st.error; actual EAPsum refusal is an error box.",
+      "fix": "Assert original EAPsum refusal on app.error, preserving mask/identity/no-refit/export suppression assertions."
+    }
+  ],
+  "scientific_R_batches": 0,
+  "Monte_Carlo": 0
+}

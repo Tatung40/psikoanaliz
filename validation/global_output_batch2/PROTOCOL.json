@@ -1,0 +1,99 @@
+{
+  "status": "PROSPECTIVE / NO NEW RESULTS OBSERVED",
+  "baseline": "573b8bff7216ea30feb439ee990d45fab1f81869",
+  "policy": "validation/SCIENTIFIC_CERTIFICATION_POLICY.md",
+  "isolation": {
+    "branch": "development/global-scientific-batch2",
+    "protected_concurrent_work": "PR251 presentation/report/replay; no edits to shared presentation files before synchronization",
+    "production_guard": "Main CI green before production edits"
+  },
+  "RSM": {
+    "source": "validation/rsm_se/EVIDENCE.json frozen point.json/data.csv; zero refits",
+    "methods": [
+      "MAP",
+      "ML",
+      "EAPsum"
+    ],
+    "metric": "a=1, latent mean0, variance sigma^2 as archived (not unit variance)",
+    "responses": "first32 complete +all0/all3 +four partial masks +one blank; EAPsum only complete",
+    "native": "mirt.models.RatingScaleModel + FitResult latent_covariance; shared-origin transformation must preserve every item step",
+    "reference": "actual R mirt1.48 fscores, fixed RSM coefficients, observed-item subsets; no response.pattern expected.info shortcut",
+    "bounds": [
+      -10,
+      10
+    ],
+    "quadrature": {
+      "Python": [
+        241,
+        481
+      ],
+      "R": [
+        2001,
+        4001
+      ],
+      "R_limits": [
+        -10,
+        10
+      ]
+    }
+  },
+  "MIRT_WLE": {
+    "source": "two frozen R MGPCM coefficient sets from MICRO_EVIDENCE.json;32 diagnostic rows per set",
+    "target": "log L(theta|observed) +0.5 log det(sum observed full item-information matrices)",
+    "finding": "Python mirt1.2 WLE common observed_test_information sums matrix entries; R1.48 uses determinant. Preserve original native results as negative comparison.",
+    "adapter": "Only after a demonstrated discrepancy, bounded native WLEScorer adapter replacing the scalar reduction with full determinant; no item model, latent metric or old EAP/MAP changes",
+    "bounds": [
+      -6,
+      6
+    ],
+    "tol": 1e-12,
+    "reference": "actual R mirt::fscores(method=WLE,return.acov=TRUE/FALSE); full weighted-objective inverse Hessian, not expected Fisher covariance",
+    "refusal": "no observations, non-PD/rank-deficient information, bound solution, failed KKT, non-PD Hessian or condition>1e8; keep row/error"
+  },
+  "criteria": {
+    "theta_max_absolute": 0.001,
+    "uncertainty_absolute_plus_relative": [
+      0.00001,
+      0.001
+    ],
+    "standardized_joint_covariance_max": 0.001,
+    "probability": 1e-10,
+    "matched_objective": 1e-8,
+    "KKT": 0.00001,
+    "derivative_step_difference": 0.000001,
+    "posterior_quadrature_delta": 0.000001,
+    "exact": [
+      "IDs",
+      "mask",
+      "categories",
+      "retained rows"
+    ]
+  },
+  "limits": {
+    "item_calibrations": 0,
+    "Monte_Carlo": 0,
+    "per_reference_batch_seconds": 240,
+    "max_recovery_attempts_per_defect": 2
+  },
+  "claims": "Scoped conditional numerical calculations only; no item SE covariance from non-estimated parameters, no new CI coverage/Type-I/FWER certification",
+  "inventory": {
+    "key": [
+      "module",
+      "model",
+      "estimator",
+      "applicable_data_condition",
+      "output"
+    ],
+    "statuses": [
+      "AVAILABLE AND VALIDATED",
+      "AVAILABLE WITH LIMITED EVIDENCE",
+      "AVOIDABLE WITHHOLDING",
+      "REQUIRES NEW NUMERICAL VALIDATION",
+      "REQUIRES NEW INFERENTIAL VALIDATION",
+      "METHODOLOGICALLY UNDEFINED",
+      "UNSUPPORTED RUNTIME",
+      "NOT APPLICABLE"
+    ],
+    "rules": "No headings as cells; separate statistics/uncertainty definitions; availability/evidence-source required; disjoint reference-profile vs other-data domains. No global zero claim unless route/output coverage audit is complete."
+  }
+}

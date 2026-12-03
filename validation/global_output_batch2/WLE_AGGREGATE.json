@@ -1,0 +1,126 @@
+{
+  "protocol_commit": "a73aa330cbcdb6621eeb84ad83aacf066781f5d8",
+  "item_calibrations": 0,
+  "Monte_Carlo": 0,
+  "cases": {
+    "M255_fixed": {
+      "passed": false,
+      "gates": {
+        "probability": true,
+        "convergence_KKT": false,
+        "theta": true,
+        "covariance": true,
+        "uncertainty": true,
+        "objective": true,
+        "parameters": true
+      },
+      "rows": 32,
+      "finite_diagnostic_rows": 32,
+      "theta_max": 1.143391745728195e-7,
+      "uncertainty_max": 0.0000020491463312843905,
+      "standardized_covariance_max": 0.000012370067604815738,
+      "objective_max": 5.684341886080802e-14,
+      "Python_KKT_max": 0.0000010627437052601607,
+      "R_KKT_max": 7.330109901282356e-7,
+      "Python_refusals": 0,
+      "R": {
+        "R": "R version 4.6.1 (2026-06-24)",
+        "mirt": "1.48",
+        "API": "mirt::fscores WLE; base::trace reads actual stats::nlm Hessian without changing calculation",
+        "rotation": "none",
+        "source_exploratory": false,
+        "nlm_ndigit": 15,
+        "parameter_drift": 0,
+        "new_item_calibrations": 0,
+        "Monte_Carlo": 0,
+        "convergence_code_counts": {
+          "1": 19,
+          "2": 10,
+          "3": 3
+        }
+      },
+      "derivative_audit": [
+        {
+          "step": 0.0001,
+          "score_error": 1.2777505276062584e-8,
+          "Hessian_error": 8.214532165595756e-9
+        },
+        {
+          "step": 0.00005,
+          "score_error": 3.0075426593612065e-9,
+          "Hessian_error": 2.023928580285883e-9
+        }
+      ],
+      "median_seconds": null,
+      "p95_seconds": null,
+      "source_cache_reused": true,
+      "probability_max": 9.992007221626409e-16,
+      "no_certification_from_selected_rows": true,
+      "R_refusal_count": 3
+    },
+    "EFA_fixed": {
+      "passed": false,
+      "gates": {
+        "probability": true,
+        "convergence_KKT": false,
+        "theta": false,
+        "covariance": false,
+        "uncertainty": false,
+        "objective": false,
+        "parameters": true
+      },
+      "rows": 32,
+      "finite_diagnostic_rows": 27,
+      "theta_max": 0.7366127250658931,
+      "uncertainty_max": 0.3273339928223493,
+      "standardized_covariance_max": 5.80810426072595,
+      "objective_max": 2.626463879571695,
+      "Python_KKT_max": 2.155370025513914e-7,
+      "R_KKT_max": 4.368279421987175,
+      "Python_refusals": 0,
+      "R": {
+        "R": "R version 4.6.1 (2026-06-24)",
+        "mirt": "1.48",
+        "API": "mirt::fscores WLE; base::trace reads actual stats::nlm Hessian without changing calculation",
+        "rotation": "none",
+        "source_exploratory": true,
+        "nlm_ndigit": 15,
+        "parameter_drift": 0,
+        "new_item_calibrations": 0,
+        "Monte_Carlo": 0,
+        "convergence_code_counts": {
+          "1": 15,
+          "2": 11,
+          "3": 1,
+          "NA": 5
+        }
+      },
+      "derivative_audit": [
+        {
+          "step": 0.0001,
+          "score_error": 2.1179307196916852e-9,
+          "Hessian_error": 4.889580296207896e-9
+        },
+        {
+          "step": 0.00005,
+          "score_error": 5.192095642314598e-10,
+          "Hessian_error": 1.206137412168573e-9
+        }
+      ],
+      "median_seconds": null,
+      "p95_seconds": null,
+      "source_cache_reused": true,
+      "probability_max": 8.881784197001252e-16,
+      "no_certification_from_selected_rows": true,
+      "R_refusal_count": 32
+    }
+  },
+  "seconds": 7.0992731800000115,
+  "passed": false,
+  "provenance": {
+    "run": 47104279165,
+    "head": "b9043d1a37d4ccd9e4540402e2e1285076c99ab4",
+    "status": "FAILED ORIGINAL GATES / NO PRODUCTION PROMOTION",
+    "publication": "Aggregate only after automatic review rejected person-level Git publication"
+  }
+}

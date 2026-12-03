@@ -1,0 +1,119 @@
+{
+  "protocol_commit": "a73aa330cbcdb6621eeb84ad83aacf066781f5d8",
+  "item_calibrations": 0,
+  "Monte_Carlo": 0,
+  "cases": {
+    "M255_fixed": {
+      "passed": false,
+      "gates": {
+        "probability": true,
+        "convergence_KKT": false,
+        "theta": true,
+        "covariance": false,
+        "uncertainty": true,
+        "objective": true,
+        "parameters": true
+      },
+      "rows": 32,
+      "finite_diagnostic_rows": 32,
+      "theta_max": 0.000001196863655295033,
+      "uncertainty_max": 0.000015576328628807978,
+      "standardized_covariance_max": 46.37792461014782,
+      "objective_max": 1.7568169141668477e-11,
+      "Python_KKT_max": 0.0000010627437052601607,
+      "R_KKT_max": 0.0000226871189519251,
+      "Python_refusals": 0,
+      "R": {
+        "R": "R version 4.6.1 (2026-06-24)",
+        "mirt": "1.48",
+        "API": "mirt::fscores WLE and return.acov; no custom reference objective",
+        "parameter_drift": 0,
+        "new_item_calibrations": 0,
+        "Monte_Carlo": 0,
+        "convergence_code_counts": {
+          "1": 24,
+          "2": 6,
+          "3": 2
+        }
+      },
+      "derivative_audit": [
+        {
+          "step": 0.0001,
+          "score_error": 1.2777505276062584e-8,
+          "Hessian_error": 8.218974834051096e-9
+        },
+        {
+          "step": 0.00005,
+          "score_error": 3.0075426593612065e-9,
+          "Hessian_error": 2.0594574934307275e-9
+        }
+      ],
+      "median_seconds": null,
+      "p95_seconds": null,
+      "source_cache_reused": true,
+      "probability_max": 9.992007221626409e-16,
+      "no_certification_from_selected_rows": true,
+      "R_refusal_count": 32
+    },
+    "EFA_fixed": {
+      "passed": false,
+      "gates": {
+        "probability": true,
+        "convergence_KKT": false,
+        "theta": false,
+        "covariance": false,
+        "uncertainty": false,
+        "objective": false,
+        "parameters": true
+      },
+      "rows": 32,
+      "finite_diagnostic_rows": 32,
+      "theta_max": 0.6999680592266752,
+      "uncertainty_max": 0.3376459279671633,
+      "standardized_covariance_max": 20.250757713136572,
+      "objective_max": 2.1657419316644244,
+      "Python_KKT_max": 2.155370025513914e-7,
+      "R_KKT_max": 3.9955875082693133,
+      "Python_refusals": 0,
+      "R": {
+        "R": "R version 4.6.1 (2026-06-24)",
+        "mirt": "1.48",
+        "API": "mirt::fscores WLE and return.acov; no custom reference objective",
+        "parameter_drift": 0,
+        "new_item_calibrations": 0,
+        "Monte_Carlo": 0,
+        "convergence_code_counts": {
+          "1": 14,
+          "2": 18
+        }
+      },
+      "derivative_audit": [
+        {
+          "step": 0.0001,
+          "score_error": 2.1534565242120607e-9,
+          "Hessian_error": 4.894437743985236e-9
+        },
+        {
+          "step": 0.00005,
+          "score_error": 5.192082319638303e-10,
+          "Hessian_error": 1.212798750316324e-9
+        }
+      ],
+      "median_seconds": null,
+      "p95_seconds": null,
+      "source_cache_reused": true,
+      "probability_max": 8.881784197001252e-16,
+      "no_certification_from_selected_rows": true,
+      "R_refusal_count": 32
+    }
+  },
+  "seconds": 7.132189236000002,
+  "passed": false,
+  "provenance": {
+    "run": 47102342165,
+    "head": "9fc082f04d6a21408cd1cc0d4647f6509ef3e261",
+    "scope": "Aggregate failure evidence only; no person responses, identifiers, individual scores or covariance matrices are uploaded",
+    "raw_evidence": "Existing original GitHub Actions artifacts retained; no deletion or relocation",
+    "publication_limit": "Automatic approval review rejected further person-level Git uploads; this summary is the safer alternative"
+  }
+}
