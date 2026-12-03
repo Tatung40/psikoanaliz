@@ -295,8 +295,8 @@ def route(kind, text):
     if kind in ("info", "warning", "caption"):
         if (FAIL.search(text) or BLOCKING.search(text)) and not THEORY.search(text):
             return "warning"
-        if text.strip() in protected() and WITHHOLD.search(text):
-            return "caption"     # policy-mandated withholding statement for the shown result (scientific gate)
+        if text.strip() in protected() and (WITHHOLD.search(text) or re.search(r"\bTARAMA\b", text)):
+            return "caption"     # policy-mandated withholding/screening risk; not generic theory
         if kind == "warning" and len(text) <= 220 and KEEP.search(text) and not GENERIC.search(text) and not THEORY.search(text):
             return "caption"     # result-state warning (boundary, sparse, excluded cases) stays, as plain text
         return "caption" if keep(text) else None

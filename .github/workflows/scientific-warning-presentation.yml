@@ -1,0 +1,28 @@
+name: Scientific warning presentation safety
+on:
+  push:
+    branches: [diagnostic/scientific-warning]
+  pull_request:
+    paths:
+      - 'ui/presentation.py'
+      - 'tests/test_scientific_warning_presentation.py'
+      - 'tests/test_dif_policy_d.py'
+      - '.github/workflows/scientific-warning-presentation.yml'
+permissions: {contents: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1'}
+jobs:
+  warning-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: python -m pip install -r requirements.txt
+      - name: Canonical inventory freshness
+        run: |
+          python tools/ui_technical_notes.py
+          python tools/inventory_reproducible.py
+          git diff --exit-code -- docs/UI_TECHNICAL_NOTES.md validation/REPRODUCIBLE_ANALYSIS_INVENTORY.json
+      - name: Unchanged DIF regression and actual Word/CSV/XLSX policy contracts
+        run: python -m pytest -q tests/test_dif_policy_d.py tests/test_scientific_warning_presentation.py tests/test_presentation_narratives.py
