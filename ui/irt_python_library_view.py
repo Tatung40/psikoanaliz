@@ -404,6 +404,7 @@ def _binary_extras(saved,report,data,x,cols,id_col,model,rasch_tables,*,people=N
         store=st.session_state.setdefault('python_mirt_bundle',{})
         entry=store.get(model)
         bundle_key=(saved['key'],SCORING_VERSION,person_method) if model in ('1PL','2PL','3PL','4PL','GRM','PCM','GPCM','NRM') else saved['key']
+        bundle_key=(bundle_key,id(saved['outcome'].fit))
         global_proof=(st.session_state.get('python_mirt_global_fit',{}).get(model,{}).get('key'),
                       _data_fingerprint(report.global_fit['comparisons']) if 'comparisons' in report.global_fit else None)
         itemfit_proof=None

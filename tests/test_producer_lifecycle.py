@@ -138,3 +138,28 @@ def test_distinct_fits_are_never_deduplicated_by_equal_arguments(scored):
         assert not second.errors
     finally:R.finish()
     assert len(log.read_text().splitlines())==2
+
+def test_report_bundle_follows_actual_new_fit_not_just_equal_settings(tmp_path,monkeypatch):
+    from streamlit.testing.v1 import AppTest
+    from pathlib import Path
+    data,_=archived("2PL");log=tmp_path/"lookups.jsonl"
+    original=install_cache(log);cached=mirt.fit_mirt;mirt.fit_mirt=original
+    monkeypatch.setattr(mirt,"fit_mirt",cached)
+    page="MTK: Python mirt 2PL"
+    app=AppTest.from_file(str(Path(__file__).resolve().parents[1]/"app.py"),default_timeout=120)
+    for k,v in dict(raw_df=data,scored_df=data.copy(),item_cols=list(data),id_col=None,group_col=None,is_dichotomous=True,nav_page=page,python_mirt_person_method_2PL="WLE").items():
+        app.session_state[k]=v
+    app.run()
+    app.button(key="python_mirt_start_2PL").click().run()
+    assert not app.exception,app.exception
+    first=app.session_state["python_mirt_fit_2PL"]["outcome"]
+    old_people=app.session_state["python_mirt_bundle"]["2PL"]["persons"]
+    app.button(key="python_mirt_start_2PL").click().run()
+    assert not app.exception,app.exception
+    saved=app.session_state["python_mirt_fit_2PL"]
+    assert saved["outcome"].fit is not first.fit
+    current=app.session_state["python_mirt_bundle"]["2PL"]["persons"]
+    assert current is not old_people
+    assert app.session_state["_repro_history"].manifest()["status"]=="GENERATED / UNVERIFIED"
+    assert len(log.read_text().splitlines())==2  # exactly one lookup for each explicit Calculate click
+    assert {"python_mirt_bundle_xlsx_2PL","python_mirt_bundle_zip_2PL","python_mirt_2pl_academic_word","repro_py","repro_zip"}<={d.key for d in app.get("download_button")}
