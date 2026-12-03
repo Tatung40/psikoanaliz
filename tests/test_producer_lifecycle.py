@@ -216,6 +216,14 @@ def test_first_click_survives_rerun_after_fit_before_page_finish(model,estimatio
     assert len(log.read_text().splitlines())==1
     if model=="4PL":
         assert app.session_state["python_mirt_fit_4PL"]["refinement_4pl_ml"] is not None
+    # Execute the actual downloadable recipe; reuse its immutable native dependency.
+    namespace=_execute_downloaded_recipe(rec,tmp_path/"offline",monkeypatch)
+    expected=list(app.session_state["python_mirt_person_scores"].values())[-1]
+    candidates=[v for v in namespace["results"]if isinstance(v,pd.DataFrame)and"Yetenek (θ)"in v]
+    assert candidates
+    pd.testing.assert_frame_equal(candidates[-1],expected,check_exact=False,rtol=1e-12,atol=1e-12)
+    assert len(log.read_text().splitlines())==2  # one server call, one explicit offline replay call
+
 
 def test_resumed_primary_cannot_authorize_changed_inputs_or_model_settings(monkeypatch):
     from ui.academic_word import _resumed_current
@@ -243,3 +251,72 @@ def test_eap_postprocessing_is_never_a_new_item_calibration():
     assert not primary({"module":"core.irt_binary_persons","function":"binary_person_abilities"})
     assert primary({"module":"core.irt_python_mirt_adapter","function":"fit_python_mirt"})
     assert primary({"module":"core.irt_binary_item_map","function":"fit_binary_item_map"})
+
+def _execute_downloaded_recipe(rec,folder,monkeypatch):
+    import io,sys,zipfile
+    from ui.reproducible_capture import replay_manifest,python_code,bundle
+    folder.mkdir(parents=True)
+    manifest=replay_manifest(rec);code=python_code(manifest)
+    assert code and not manifest["unsupported"]
+    with zipfile.ZipFile(io.BytesIO(bundle(manifest,code)))as archive:archive.extractall(folder)
+    script=folder/"analysis.py";script.write_text(code)
+    namespace={"__name__":"__main__","__file__":str(script)}
+    with monkeypatch.context()as local:
+        local.setattr(sys,"argv",[str(script)])
+        exec(compile(code,str(script),"exec"),namespace)
+    return namespace
+
+@pytest.mark.parametrize("kind",["PCM","MIRT"])
+def test_nonbinary_first_producer_survives_interrupted_page_and_replays(kind,tmp_path,monkeypatch):
+    import functools
+    from pathlib import Path
+    from streamlit.testing.v1 import AppTest
+    from core.example_datasets import registry
+    from tests.test_reproducible_page_reruns import _state
+    if kind=="PCM":
+        page="MTK: Çok Kategorili B14"
+        dataset=next(v.id for v in registry().values()if v.family=="irt"and v.model=="PCM"and v.level==0)
+        button="b14_run"
+        import core.irt_python_mirt_parameters as module
+        name="coef_with_se_table"
+    else:
+        page="Çok Boyutlu MTK (MIRT)"
+        dataset=next(v.id for v in registry().values()if v.family=="mirt"and v.model=="2PL"and v.level==0)
+        button="md_run"
+        import ui.irt_multidim_view as module
+        name="displayed"
+    calls=[];native=mirt.fit_mirt
+    @functools.wraps(native)
+    def tracked(*a,**kw):
+        calls.append(kw.get("model"));return native(*a,**kw)
+    monkeypatch.setattr(mirt,"fit_mirt",tracked)
+    interrupted=[];original=getattr(module,name)
+    @functools.wraps(original)
+    def interrupt(*a,**kw):
+        if not interrupted:
+            interrupted.append(True)
+            view.st.rerun()
+        return original(*a,**kw)
+    monkeypatch.setattr(module,name,interrupt)
+    state=_state(dataset,page)
+    if kind=="PCM":state.update(b14_model="PCM",b14_person_method="WLE")
+    app=AppTest.from_file(str(Path(__file__).resolve().parents[1]/"app.py"),default_timeout=180)
+    for k,v in state.items():app.session_state[k]=v
+    app.run();app.button(key=button).click().run()
+    assert interrupted==[True]
+    assert not app.exception,app.exception
+    rec=app.session_state["_repro_history"]
+    assert not rec.errors,rec.errors
+    assert rec.manifest()["status"]=="GENERATED / UNVERIFIED"
+    assert {"academic_word","repro_py","repro_zip"}<={d.key for d in app.get("download_button")}
+    assert len(calls)==1
+    namespace=_execute_downloaded_recipe(rec,tmp_path/"offline",monkeypatch)
+    assert len(calls)==2  # a fresh script executes its one real calibration, never duplicate producers
+    if kind=="PCM":
+        expected=next(v for v in rec.keep if isinstance(v,pd.DataFrame)and"Yetenek (θ)"in v)
+        actual=next(v for v in namespace["results"]if isinstance(v,pd.DataFrame)and"Yetenek (θ)"in v)
+        pd.testing.assert_frame_equal(actual,expected,check_exact=False,rtol=0,atol=1e-8)  # existing deterministic replay contract
+    else:
+        expected=app.session_state["mirt_multidim_result"]["result"]["tables"]["EAP"]
+        replayed=next(v for v in reversed(namespace["results"])if isinstance(v,dict)and"tables"in v)
+        pd.testing.assert_frame_equal(replayed["tables"]["EAP"],expected,check_exact=False,rtol=0,atol=1e-8)

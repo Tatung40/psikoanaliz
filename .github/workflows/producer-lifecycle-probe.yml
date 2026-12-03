@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.11', cache: pip}
       - run: python -m pip install -r requirements.txt playwright
-      - run: python -m pytest -q -s 'tests/test_producer_lifecycle.py::test_first_click_survives_rerun_after_fit_before_page_finish[2PL-ML-WLE-None]'
+      - run: python -m pytest -q tests/test_producer_lifecycle.py tests/test_universal_academic_capture.py::test_graphic_selection_updates_word_without_refitting
       - run: python -m playwright install chromium
       - run: python validation/browser_binary_methods_integration.py --output validation-output/producer-browser
       - uses: actions/upload-artifact@v4
