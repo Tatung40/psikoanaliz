@@ -149,7 +149,7 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
         st.info('Veri veya analiz ayarları değişti; eski sonuç temizlendi. Yeniden hesaplayın.')
         saved=None
     pool_key=(_data_fingerprint(x),tuple(cols),tuple(labels),categories,tuple(sorted(solver_options.items())))
-    if st.button('Hesapla',key=f'python_mirt_start_{model}'):
+    if st.button('Python mirt ile hesapla',key=f'python_mirt_start_{model}'):
         st.session_state.pop(f"python_mirt_fit_{model}", None)
         st.session_state.setdefault('python_mirt_comparison_pool',{}).pop((pool_key,model),None)
         st.session_state.setdefault('python_mirt_lrt_pool',{}).pop((pool_key,model),None)

@@ -1823,7 +1823,7 @@ elif selected_page in ("MTK: 1PL", "MTK: 2PL", "MTK: 3PL", "MTK: 4PL", "MTK: Kar
         with st.sidebar.expander("▶ MTK analizini çalıştır", expanded=True):
             st.caption("İkili MTK kestirimi Python mirt 1.2.0 ile yapılır; çıkarımsal "
                        "raporlama bilimsel kullanım sınırlarıyla birlikte sunulur.")
-            if st.button("Hesapla", key=f"py_mirt_run_{model}"):
+            if st.button("▶️ Python mirt ile analiz", key=f"py_mirt_run_{model}"):
                 try:
                     from core.irt_python_mirt_adapter import fit_python_mirt
                     external_data = target.loc[:, irt_columns].apply(

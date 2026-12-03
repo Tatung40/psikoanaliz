@@ -69,6 +69,16 @@ def prepare(page):
     for box in main.locator('[data-testid=stCheckbox]').filter(has_text=re.compile(r"kabul ediyorum|onaylıyorum|Platformda yüklü veriyi kullan", re.I)).all():
         if box.locator('input').count() and not box.locator('input').first.is_checked():
             box.locator('label').first.click(); time.sleep(.6); wait_idle(page, 120_000)
+    methods = main.locator('[data-testid=stMultiSelect]').filter(has_text=re.compile(r"^Yöntemler"))
+    if methods.count() and sum(m.locator('[data-tag]').count() for m in methods.all()) == 0:
+        holder = main.locator('[data-testid=stExpander]').filter(has=methods.first).first
+        if holder.count() and holder.locator("details[open]").count() == 0:
+            holder.locator("summary").first.click(); time.sleep(.5)
+        methods.first.locator('input').first.click(); time.sleep(.4)
+        opt = page.locator('[role=option]').first
+        if opt.count():
+            opt.click(); time.sleep(.6); wait_idle(page, 120_000)
+        page.keyboard.press("Escape"); time.sleep(.3)
     items = main.locator('[data-testid=stMultiSelect]').filter(has_text=re.compile(r"madde", re.I)).filter(
         has_not_text=re.compile(r"çapa", re.I)).first
     n_items = items.locator('[data-tag]').count() if items.count() else 0
@@ -150,6 +160,9 @@ def run_route(browser, port, route, dataset, title, out, mobile, replay_timeout)
         if calc:
             label = re.compile("^" + re.escape(calc[0]) + "$")
             target = page.locator('[data-testid=stMain] button').filter(has_text=label).filter(visible=True).first
+            if mobile and target.count() and page.locator('[data-testid=stSidebar][data-collapsed=false]').count():
+                page.locator('[data-testid=stSidebarCollapseButton] button, [data-testid=stSidebarCollapseButton]').first.click()
+                time.sleep(.8)                                    # a phone user closes the overlay sidebar first
             if not target.count():
                 open_sidebar(page)
                 target = page.locator('[data-testid=stSidebar] button').filter(has_text=label).first

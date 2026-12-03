@@ -75,7 +75,7 @@ def render():
     config = dict(person=person, item=item, rater=rater, score=score, model=model, se=se, n_boot=int(n_boot),
                   source=st.session_state.get("rpm_source"))
     fp = hashlib.sha256(json.dumps(config, sort_keys=True, default=str).encode()).hexdigest()
-    if st.button("Hesapla", type="primary", key="rpm_run", disabled=bool(data_error),
+    if st.button("RaschPy MFRM kestirimini çalıştır", type="primary", key="rpm_run", disabled=bool(data_error),
                  help=data_error or "Seçilen modeli kestirir"):
         with st.spinner("RaschPy kestirimi..."):
             try:

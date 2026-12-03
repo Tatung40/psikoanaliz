@@ -187,7 +187,6 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 
 ## ui/missing_completion_view.py
 
-- Değişken türleri ve varsayımlar
 - artık varyansı veya çoklu atama belirsizliği eklenmez.
 - SH/GA/p üretilmez.
 

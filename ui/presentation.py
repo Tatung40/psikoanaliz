@@ -65,7 +65,7 @@ HEADINGS = [(re.compile(p), r) for p, r in (
 STATUS_COLS = ("Bilimsel durum", "Kanıt durumu", "Kanıt", "Sertifika", "Sertifika durumu", "Doğrulama", "Doğrulama durumu",
                "Bilimsel sertifika (kapsamlı)")
 TECH_EXPANDERS = re.compile(r"(?i)(bilimsel kapsam|doğrulama kapsamı|kanıt durumu|destek matrisi|teknik ayrıntı|kestirim özeti|quadrature|"
-                            r"gerçek destek|nasıl düzenlemeli|nasıl hazırlamalı|ne demek|gerekçesi|türleri ve varsayımlar|"
+                            r"gerçek destek|nasıl düzenlemeli|nasıl hazırlamalı|ne demek|gerekçesi|"
                             r"üretici parametreler|veri sözlüğü)")
 # Presentation narratives (model definitions, parameterization, output menus, generic comparison instructions,
 # verification/engine provenance). Dropped sentence-wise on screens and in academic DOCX; never applied to errors,
@@ -674,7 +674,23 @@ def _wrap_download(fn):
     return call
 
 
-WRAPPERS = dict(download_button=_wrap_download, info=_wrap_message, success=_wrap_message, warning=_wrap_message, caption=_wrap_message, markdown=_wrap_message,
+# Engine-named calculation buttons are shown as the neutral "Hesapla" (keys and behaviour unchanged; source files,
+# some of which are frozen by certificates, are not edited).
+ENGINE_BUTTONS = re.compile(r"^(?:▶️\s*)?(?:Python mirt ile (?:hesapla|analiz|B14 pilot analizi)|Python mirt DIF çalıştır|"
+                            r"RaschPy MFRM kestirimini çalıştır)$")
+
+
+def _wrap_button(fn):
+    @wraps(fn)
+    def call(self, label, *args, **kwargs):
+        if isinstance(label, str) and ENGINE_BUTTONS.match(label.strip()):
+            label = "Hesapla"
+        return fn(self, label, *args, **kwargs)
+    setattr(call, _FLAG, True)
+    return call
+
+
+WRAPPERS = dict(button=_wrap_button, download_button=_wrap_download, info=_wrap_message, success=_wrap_message, warning=_wrap_message, caption=_wrap_message, markdown=_wrap_message,
                 title=_wrap_heading, header=_wrap_heading, subheader=_wrap_heading, dataframe=_wrap_frame, table=_wrap_frame,
                 expander=_wrap_expander)
 
