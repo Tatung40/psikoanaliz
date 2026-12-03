@@ -407,5 +407,63 @@
   },
   "scientific_calibration_campaigns": 0,
   "R_experiments": 0,
-  "monte_carlo_campaigns": 0
+  "monte_carlo_campaigns": 0,
+  "first_run_handoff_before": {
+    "runs": [
+      47048399729,
+      47049301454,
+      47052271562
+    ],
+    "events": [
+      "PRODUCER_TRACE={\"consumer\": [\"core.irt_global_fit\", \"comparison_context\"], \"errors\": [\"core.irt_global_fit.comparison_context: core.irt_python_mirt_adapter.PythonMirtResult: no faithful public serialization\"], \"fields\": [{\"name\": \"outcome\", \"type\": \"core.irt_python_mirt_adapter.PythonMirtResult\", \"id\": 136835854958032, \"reference\": null, \"fit\": {\"type\": \"<class 'mirt.results.fit_result.FitResult'>\", \"id\": 136835859950288, \"known\": false}}, {\"name\": \"responses\", \"type\": \"numpy.ndarray\", \"id\": 136835854549424, \"reference\": null}]}",
+      "PRODUCER_TRACE={\"consumer\": [\"core.irt_python_mirt_report\", \"build_report\"], \"errors\": [\"core.irt_python_mirt_report.build_report: core.irt_python_mirt_adapter.PythonMirtResult: no faithful public serialization\"], \"fields\": [{\"name\": \"outcome\", \"type\": \"core.irt_python_mirt_adapter.PythonMirtResult\", \"id\": 136835854958032, \"reference\": null, \"fit\": {\"type\": \"<class 'mirt.results.fit_result.FitResult'>\", \"id\": 136835859950288, \"known\": false}}, {\"name\": \"model\", \"type\": \"builtins.str\", \"id\": 136834629352112, \"reference\": null}, {\"name\": \"items\", \"type\": \"builtins.list\", \"id\": 136835854435840, \"reference\": null}, {\"name\": \"labels\", \"type\": \"builtins.tuple\", \"id\": 136837338609016, \"reference\": null}, {\"name\": \"theta\", \"type\": \"numpy.ndarray\", \"id\": 136834637067536, \"reference\": null}, {\"name\": \"global_diagnostics\", \"type\": \"builtins.dict\", \"id\": 136835847221120, \"reference\": null}]}",
+      "PRODUCER_TRACE={\"consumer\": [\"core.irt_library_diagnostics\", \"library_itemfit\"], \"errors\": [\"core.irt_library_diagnostics.library_itemfit: mirt.results.fit_result.FitResult: no faithful public serialization\"], \"fields\": [{\"name\": \"fit\", \"type\": \"mirt.results.fit_result.FitResult\", \"id\": 136835859950288, \"reference\": null, \"model\": {\"type\": \"<class 'mirt.models.dichotomous.TwoParameterLogistic'>\", \"id\": 136835853411408, \"known\": false}}, {\"name\": \"responses\", \"type\": \"numpy.ndarray\", \"id\": 136834637492752, \"reference\": null}, {\"name\": \"model\", \"type\": \"builtins.str\", \"id\": 136834629352112, \"reference\": null}]}",
+      "PRODUCER_TRACE={\"consumer\": [\"core.irt_binary_persons\", \"binary_person_abilities\"], \"errors\": [\"core.irt_binary_persons.binary_person_abilities: core.irt_python_mirt_adapter.PythonMirtResult: no faithful public serialization\"], \"fields\": [{\"name\": \"outcome\", \"type\": \"core.irt_python_mirt_adapter.PythonMirtResult\", \"id\": 136835854958032, \"reference\": null, \"fit\": {\"type\": \"<class 'mirt.results.fit_result.FitResult'>\", \"id\": 136835859950288, \"known\": false}}, {\"name\": \"responses\", \"type\": \"numpy.ndarray\", \"id\": 136834637485552, \"reference\": null}, {\"name\": \"identifiers\", \"type\": \"builtins.NoneType\", \"id\": 136837337553088, \"reference\": null}]}",
+      "PRODUCER_TRACE={\"consumer\": [\"core.irt_library_diagnostics\", \"library_itemfit\"], \"errors\": [\"core.irt_library_diagnostics.library_itemfit: mirt.results.fit_result.FitResult: no faithful public serialization\"], \"fields\": [{\"name\": \"fit\", \"type\": \"mirt.results.fit_result.FitResult\", \"id\": 136835859950288, \"reference\": null, \"model\": {\"type\": \"<class 'mirt.models.dichotomous.TwoParameterLogistic'>\", \"id\": 136835853411408, \"known\": false}}, {\"name\": \"responses\", \"type\": \"numpy.ndarray\", \"id\": 136834627141136, \"reference\": null}, {\"name\": \"model\", \"type\": \"builtins.str\", \"id\": 136834629352112, \"reference\": null}]}",
+      "PRODUCER_TRACE={\"consumer\": [\"core.irt_python_mirt_report\", \"build_report\"], \"errors\": [\"core.irt_python_mirt_report.build_report: core.irt_python_mirt_adapter.PythonMirtResult: no faithful public serialization\"], \"fields\": [{\"name\": \"outcome\", \"type\": \"core.irt_python_mirt_adapter.PythonMirtResult\", \"id\": 136835854958032, \"reference\": null, \"fit\": {\"type\": \"<class 'mirt.results.fit_result.FitResult'>\", \"id\": 136835859950288, \"known\": false}}, {\"name\": \"model\", \"type\": \"builtins.str\", \"id\": 136837328050288, \"reference\": null}, {\"name\": \"items\", \"type\": \"builtins.list\", \"id\": 136834628994816, \"reference\": null}, {\"name\": \"global_diagnostics\", \"type\": \"builtins.dict\", \"id\": 136835847221120, \"reference\": null}]}",
+      "CALIBRATION_TRACE={\"context\": 134258625054656, \"active_rec\": 134257533177360, \"busy\": true}",
+      "PRODUCER_TRACE={\"consumer\": [\"core.irt_global_fit\", \"comparison_context\"], \"errors\": [\"core.irt_global_fit.comparison_context: core.irt_python_mirt_adapter.PythonMirtResult: no faithful public serialization\"], \"fields\": [{\"name\": \"outcome\", \"type\": \"core.irt_python_mirt_adapter.PythonMirtResult\", \"id\": 134257537911504, \"reference\": null, \"fit\": {\"type\": \"<class 'mirt.results.fit_result.FitResult'>\", \"id\": 134257538414608, \"known\": false}}, {\"name\": \"responses\", \"type\": \"numpy.ndarray\", \"id\": 134257523887920, \"reference\": null}]}",
+      "PRODUCER_TRACE={\"consumer\": [\"core.irt_python_mirt_report\", \"build_report\"], \"errors\": [\"core.irt_python_mirt_report.build_report: core.irt_python_mirt_adapter.PythonMirtResult: no faithful public serialization\"], \"fields\": [{\"name\": \"outcome\", \"type\": \"core.irt_python_mirt_adapter.PythonMirtResult\", \"id\": 134257537911504, \"reference\": null, \"fit\": {\"type\": \"<class 'mirt.results.fit_result.FitResult'>\", \"id\": 134257538414608, \"known\": false}}, {\"name\": \"model\", \"type\": \"builtins.str\", \"id\": 134256258216624, \"reference\": null}, {\"name\": \"items\", \"type\": \"builtins.list\", \"id\": 134257534844224, \"reference\": null}, {\"name\": \"labels\", \"type\": \"builtins.tuple\", \"id\": 134258953139576, \"reference\": null}, {\"name\": \"theta\", \"type\": \"numpy.ndarray\", \"id\": 134257523895600, \"reference\": null}, {\"name\": \"global_diagnostics\", \"type\": \"builtins.dict\", \"id\": 134257526906496, \"reference\": null}]}",
+      "PRODUCER_TRACE={\"consumer\": [\"core.irt_library_diagnostics\", \"library_itemfit\"], \"errors\": [\"core.irt_library_diagnostics.library_itemfit: mirt.results.fit_result.FitResult: no faithful public serialization\"], \"fields\": [{\"name\": \"fit\", \"type\": \"mirt.results.fit_result.FitResult\", \"id\": 134257538414608, \"reference\": null, \"model\": {\"type\": \"<class 'mirt.models.dichotomous.TwoParameterLogistic'>\", \"id\": 134257538698768, \"known\": false}}, {\"name\": \"responses\", \"type\": \"numpy.ndarray\", \"id\": 134257530462800, \"reference\": null}, {\"name\": \"model\", \"type\": \"builtins.str\", \"id\": 134256258216624, \"reference\": null}]}",
+      "PRODUCER_TRACE={\"consumer\": [\"core.irt_binary_persons\", \"binary_person_abilities\"], \"errors\": [\"core.irt_binary_persons.binary_person_abilities: core.irt_python_mirt_adapter.PythonMirtResult: no faithful public serialization\"], \"fields\": [{\"name\": \"outcome\", \"type\": \"core.irt_python_mirt_adapter.PythonMirtResult\", \"id\": 134257537911504, \"reference\": null, \"fit\": {\"type\": \"<class 'mirt.results.fit_result.FitResult'>\", \"id\": 134257538414608, \"known\": false}}, {\"name\": \"responses\", \"type\": \"numpy.ndarray\", \"id\": 134257534954512, \"reference\": null}, {\"name\": \"identifiers\", \"type\": \"builtins.NoneType\", \"id\": 134258952083648, \"reference\": null}]}",
+      "PRODUCER_TRACE={\"consumer\": [\"core.irt_library_diagnostics\", \"library_itemfit\"], \"errors\": [\"core.irt_library_diagnostics.library_itemfit: mirt.results.fit_result.FitResult: no faithful public serialization\"], \"fields\": [{\"name\": \"fit\", \"type\": \"mirt.results.fit_result.FitResult\", \"id\": 134257538414608, \"reference\": null, \"model\": {\"type\": \"<class 'mirt.models.dichotomous.TwoParameterLogistic'>\", \"id\": 134257538698768, \"known\": false}}, {\"name\": \"responses\", \"type\": \"numpy.ndarray\", \"id\": 134256258579600, \"reference\": null}, {\"name\": \"model\", \"type\": \"builtins.str\", \"id\": 134256258216624, \"reference\": null}]}",
+      "PRODUCER_TRACE={\"consumer\": [\"core.irt_python_mirt_report\", \"build_report\"], \"errors\": [\"core.irt_python_mirt_report.build_report: core.irt_python_mirt_adapter.PythonMirtResult: no faithful public serialization\"], \"fields\": [{\"name\": \"outcome\", \"type\": \"core.irt_python_mirt_adapter.PythonMirtResult\", \"id\": 134257537911504, \"reference\": null, \"fit\": {\"type\": \"<class 'mirt.results.fit_result.FitResult'>\", \"id\": 134257538414608, \"known\": false}}, {\"name\": \"model\", \"type\": \"builtins.str\", \"id\": 134258938382384, \"reference\": null}, {\"name\": \"items\", \"type\": \"builtins.list\", \"id\": 134256260055104, \"reference\": null}, {\"name\": \"global_diagnostics\", \"type\": \"builtins.dict\", \"id\": 134257526906496, \"reference\": null}]}",
+      "INTERRUPTED_CONTEXT_TRACE={\"source_context\":{\"page\":\"MTK: Python mirt 2PL\",\"data_key\":\"b18cebcdacbbcfb494f0f17de85f804170d681288a6177d2cf001f1d70979d68\",\"widgets\":{\"python_mirt_cols_2PL\":[\"M1\",\"M2\",\"M3\",\"M4\",\"M5\",\"M6\",\"M7\",\"M8\",\"M9\",\"M10\"],\"python_mirt_solver_advanced_2PL\":false,\"python_mirt_estimation_2PL\":\"ML\"}},\"finished\":false,\"recovered\":{},\"imported\":[],\"calls\":[\"fit_python_mirt\"]}",
+      "INPUT_MATCH_TRACE={\"recovered\":{\"0\":{\"page\":\"MTK: Python mirt 2PL\",\"data_key\":\"b18cebcdacbbcfb494f0f17de85f804170d681288a6177d2cf001f1d70979d68\",\"widgets\":{\"python_mirt_cols_2PL\":[\"M1\",\"M2\",\"M3\",\"M4\",\"M5\",\"M6\",\"M7\",\"M8\",\"M9\",\"M10\"],\"python_mirt_solver_advanced_2PL\":false,\"python_mirt_estimation_2PL\":\"ML\",\"examples_pick_MTK: Python mirt 2PL\":null}}},\"current_data\":\"b18cebcdacbbcfb494f0f17de85f804170d681288a6177d2cf001f1d70979d68\",\"current_widgets\":{\"python_mirt_cols_2PL\":[\"M1\",\"M2\",\"M3\",\"M4\",\"M5\",\"M6\",\"M7\",\"M8\",\"M9\",\"M10\"],\"python_mirt_solver_advanced_2PL\":false,\"python_mirt_estimation_2PL\":\"ML\"},\"material\":[[0,\"fit_python_mirt\"]]}"
+    ],
+    "interpretation": "Actual production Chromium and forced first-click reruns reproduced a completed producer in A with no published page-end history for B; live Cloud revision remains unverified."
+  },
+  "final_verified_scope": {
+    "head": "e6d1d61c7931163976d4a4e6f311dbaa81c8eab0",
+    "run": 47055687383,
+    "job": 144078336413,
+    "tests_passed": 46,
+    "tests_seconds": 130.19,
+    "browser": {
+      "status": "PASS",
+      "scientific_calibrations": 0,
+      "monte_carlo": 0,
+      "methods": [
+        "EAP",
+        "MAP",
+        "MLE",
+        "WLE",
+        "EAPsum",
+        "WLE"
+      ],
+      "persons": 1200,
+      "item_cache_lookups": 2,
+      "no_person_switch_refit": true,
+      "word_selected_methods": true,
+      "script_replay": true,
+      "MAP_unvalidated_inference_withheld": true
+    },
+    "fresh_subprocess_replay": true,
+    "extracted_runtime_import_verified": true,
+    "offline_native_dependency_calls": 1,
+    "scientific_campaigns": 0,
+    "R_experiments": 0,
+    "monte_carlo": 0,
+    "limitations": "Binary acceptance reuses frozen native fits; PCM/MIRT and the existing Word regression execute deterministic software fits. These are not new numerical/inferential certificates. Live Cloud readiness timed out before upload."
+  }
 }

@@ -1,72 +1,47 @@
-# Producer lifecycle recovery
+# Permanent producer lifecycle recovery
 
-Baseline: `f96edeff92da43b469493c528234afe47e76df88`. Policy D and every scientific calculation/gate remain unchanged.
+Baseline main: `f96edeff92da43b469493c528234afe47e76df88`. No estimator, prior, bound, numerical tolerance, certificate, scientific evidence, inference gate, app navigation or presentation-policy source is changed.
 
-## Reproduced defect
+## Proven mechanism
 
-A real `PythonMirtResult` absent from a historical recorder causes the real
-`core.irt_binary_methods.person_scores` call to return scores while recording
-`PythonMirtResult: no faithful public serialization`. Its DataFrame has no
-producer reference. The old person cache subsequently returns this same orphan
-DataFrame and copies that old error even after the genuine calibration producer
-has been restored. The manifest stays UNSUPPORTED.
-Run [47044263971](https://github.com/Tatung40/psikoanaliz/actions/runs/47044263971)
-records the exact object identities, missing reference and recovered fit path.
-This is a controlled orphan-cache reproduction; the original live first-click
-omission has **not** been reproduced.
+A genuine `fit_python_mirt` call completes in recorder A and its `PythonMirtResult` is cached. Streamlit can rerun before page-end history publication. Recorder B then sees that real cached object without A's producer. Actual Chromium traces identify `comparison_context` and `build_report` receiving the unreferenced `PythonMirtResult`, and `library_itemfit` receiving its unreferenced native `FitResult`. Wrapper/ContextVar identities match: this is not an assumed stale-module explanation.
 
-## Correction
+The report freshness guard independently rejected imported first calculations when there was no previous Word history. Default EAP accidentally masked this because its derived scorer was classified as a primary calculation; alternative scorers correctly were not. A later pre-analysis example-picker event also polluted a live widget dictionary after interruption. These failures are preserved in EVIDENCE.json and immutable diagnostic runs.
 
-`core.reproducible.restore_cached_producer` restores only an actual recorded call
-chain and checks the mutable-result snapshot. A missing/edited producer causes
-only person postprocessing to rerun with the existing fit. Historical errors are
-not copied; genuine current errors remain blocking. The person-cache key also
-includes actual fit identity, preventing a new fit with identical settings from
-borrowing old scores. No opaque serialization, fabricated calls, nested recording,
-item recalibration or changes to estimators/defaults are introduced.
+## Shared correction
 
-## Actual acceptance evidence
+* Publish the actual recorder to its own session's page-history dictionary immediately after successful producer registration, before the result reaches the UI cache. The sink does not invoke a Streamlit yield point.
+* Retain genuine dependencies through unfinished recorder chains. Freeze calibration input context **before** executing the actual call.
+* Authorize a resumed first report only from that real primary producer, with matching page, exact data fingerprint and calibration-time widget values. Current convergence, serialization, stale-input and content-cache guards remain.
+* Classify EAP as derived scoring, not another item calibration.
+* Restore only real, snapshot-checked cached producers. Re-score orphaned/edited person tables with the existing fit, retain genuine current errors and never copy obsolete errors.
+* Reuse actual identical dependencies across histories, not equal-argument calls. WLE → MAP → cached WLE changes replay fit counts from [1,1,2] to [1,1,1]; distinct fits remain distinct.
+* Bind person/report bundles to actual fit identity; retire superseded score caches. Numerical algorithms and person-method defaults are untouched.
 
-* Nine cold production-page combinations succeeded with empty recorder errors:
-  2PL ML + WLE/MAP/MLE/EAPsum; 1PL/2PL MAP + EAP; GRM ML + MAP;
-  actual B14 PCM + WLE; actual MIRT 2PL fit/report.
-* Real Chromium: actual first calculation with 2PL ML + WLE, then MLE switching;
-  DOCX, CSV, XLSX, scripts and reproducibility ZIP downloaded; offline replay
-  succeeded. One server calibration, none on person switching.
-  [47043694994](https://github.com/Tatung40/psikoanaliz/actions/runs/47043694994).
-* Eight post-fix cache/producer tests passed in 1.65 seconds at `d4688f2e800fb41f9be33de2f27987ea71159389`
-  ([47045367102](https://github.com/Tatung40/psikoanaliz/actions/runs/47045367102)).
-  An expanded fixed/common-a 1PL, 2PL, 3PL and 4PL conditional-scoring matrix
-  is included in the focused PR check. Frozen native coefficients are test
-  dependencies, not a new calibration or scientific certificate.
-* Genuine absent producers and current errors still block script export.
-  Mutated scores are regenerated. Historical failed records remain intact.
-* Live URL readiness timed out after 180 seconds before upload; its deployed
-  revision and exact original trigger remain **NOT VERIFIED**.
-* Baseline main has an independent failure in
-  `tests/test_dif_policy_d.py:31` (obsolete visible notice expectation after
-  zero-theory presentation); 2381 passed / 39 skipped / 1 failed.
-  DIF source/tests are left untouched to preserve concurrent ownership.
+Existing dataclass field paths `.fit` and `.fit.model` remain replay-resolvable. No arbitrary model internals, pickle, invented calls or references are serialized.
 
-No R experiments, Monte Carlo or new scientific calibration campaign.
-This PR cannot claim a globally verified live first-run repair until deployment
-and required exact-head checks are verified.
+## Actual acceptance
 
-## Reproduction
+[Run 47055687383](https://github.com/Tatung40/psikoanaliz/actions/runs/47055687383), source `e6d1d61c7931163976d4a4e6f311dbaa81c8eab0`:
 
-The focused lifecycle workflow runs only `tests/test_producer_lifecycle.py`
-and the targeted binary-method browser. Existing mandatory workflows and
-`tests/pr_suite.txt` are unchanged. Both canonical generators are run before
-the final PR snapshot. Diagnostic runs and their immutable source commits
-preserve the original failures in addition to `EVIDENCE.json`.
+**46 passed in 130.19 seconds**, including:
+- Fixed/common-a 1PL, 2PL, 3PL and 4PL conditional scoring cache contracts.
+- First-click interrupted 2PL ML × EAP/MAP/MLE/WLE/EAPsum.
+- Fixed/common-a 1PL MAP + EAP, 2PL MAP + EAP.
+- 4PL ML production refinement + WLE.
+- Actual B14 PCM + WLE and MIRT 2PL calibration/report handoff.
+- Actual recipe execution, genuine-error refusal, data/model/order invalidation, session-scoped cache behavior, distinct-fit preservation and the unchanged graphic-selection/DOCX-byte-identity regression.
 
-## Cross-history producer identity
+Real Chromium passes FIRST-click 2PL ML + WLE, all five person methods, CSV/XLSX/report ZIP/DOCX, selected-method report tables, item MAP controls and actual analysis-script replay. Person-method switching performs no item fit lookup. There are two explicit server item actions (initial ML and requested MAP), not two fits per calculation.
 
-The same fitted object can enter the current recorder through the latest page
-history while a cached person table comes from an older history. Dependency
-remapping now reuses the actual identical, already-recorded object and validates
-both mutable snapshots. It never deduplicates calls merely because arguments or
-numerical values match. The focused check prospectively runs the same WLE → MAP
-→ cached WLE sequence on the original code and this code, then checks that
-distinct genuine fits remain distinct. The browser also requires exactly one
-calibration producer in the downloaded replay recipe.
+The offline ZIP runs in a **fresh Python subprocess**, imports calculation APIs from its extracted runtime and executes exactly one immutable native dependency lookup. Replayed scores match the downloaded WLE scores under the existing 1e-12 export contract. This verifies software delivery, not a new scientific certificate.
+
+No new R experiment or Monte Carlo campaign. Native PCM/MIRT/Word software acceptance fits are reported separately from scientific validation.
+
+## Outstanding environment/CI limits
+
+Live Streamlit readiness timed out after 180 seconds before upload; deployed revision and live post-deploy behavior remain NOT VERIFIED.
+
+Baseline main has an independent `tests/test_dif_policy_d.py:31` generic-notice expectation failure after zero-theory cleanup: 2381 passed / 39 skipped / 1 failed. DIF and concurrent PR252 presentation files remain untouched. Required exact-PR-head CI must pass before merge.
+
+Both canonical generators are executed before the final PR snapshot. `tests/pr_suite.txt` is unchanged; the new lifecycle tests run in their dedicated scoped PR check. Existing mandatory workflows and scientific acceptance criteria are unchanged.
