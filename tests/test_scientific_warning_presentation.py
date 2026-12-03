@@ -27,3 +27,29 @@ def test_screening_warning_survives_word_and_raw_export_metadata():
     buf=io.BytesIO();wb.save(buf);raw=buf.getvalue()
     assert clean_export(raw,"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet") is raw
     assert load_workbook(io.BytesIO(raw)).active["B2"].value==OBSERVED_SCORE_NOTICE
+
+
+def test_warning_dedup_is_scoped_to_each_standalone_app_session():
+    from streamlit.testing.v1 import AppTest
+    from tests._ui_text import notes
+    def warm():
+        import streamlit as st
+        from ui.presentation import install
+        from core.dif_policy import OBSERVED_SCORE_NOTICE
+        install()
+        st.warning(OBSERVED_SCORE_NOTICE)
+        st.warning(OBSERVED_SCORE_NOTICE)
+    def independent():
+        import streamlit as st
+        from core.dif_policy import OBSERVED_SCORE_NOTICE
+        # Wrappers were already installed, as in an isolated view or another session.
+        st.warning(OBSERVED_SCORE_NOTICE)
+        st.warning(OBSERVED_SCORE_NOTICE)
+    first=AppTest.from_function(warm).run()
+    second=AppTest.from_function(independent).run()
+    for app in (first,second):
+        assert not app.exception
+        assert sum(n.value==OBSERVED_SCORE_NOTICE for n in notes(app))==1
+    second.run()
+    assert not second.exception
+    assert sum(n.value==OBSERVED_SCORE_NOTICE for n in notes(second))==1
