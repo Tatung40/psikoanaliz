@@ -36,6 +36,9 @@ def _person_table(saved, responses, model, identifiers=None, method='EAP'):
     sources=st.session_state.setdefault('python_mirt_person_score_sources',{})
     from core.reproducible import _ACTIVE
     current=_ACTIVE.get()
+    for stale in tuple(cache):
+        if stale[:3]==key[:3] and (len(stale)<5 or stale[4]!=key[4]):
+            cache.pop(stale,None);sources.pop(stale,None)
     if key in cache:
         from core.reproducible import restore_cached_producer
         source,_=sources.get(key,(None,()))

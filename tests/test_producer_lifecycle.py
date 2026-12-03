@@ -106,6 +106,8 @@ def test_new_fit_identity_never_uses_old_person_table(scored):
     replaced=dataclasses.replace(out,fit=dataclasses.replace(out.fit))
     second=view._person_table(dict(saved,outcome=replaced),data.to_numpy(),"2PL",method="WLE")
     assert second is not first
+    assert len(view.st.session_state['python_mirt_person_scores'])==1
+    assert len(view.st.session_state['python_mirt_person_score_sources'])==1
     pd.testing.assert_frame_equal(second,first)
     assert len(log.read_text().splitlines())==1
 

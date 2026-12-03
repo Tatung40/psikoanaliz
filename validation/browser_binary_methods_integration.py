@@ -34,7 +34,7 @@ def run(out):
     result=dict(status="FAIL",scientific_calibrations=0,monte_carlo=0,methods=[])
     old_path=os.environ.get("PYTHONPATH")
     with tempfile.TemporaryDirectory()as boot:
-        Path(boot,"sitecustomize.py").write_text("from tests.binary_methods_frozen import install_cache\ninstall_cache("+repr(str(calls.resolve()))+")\n"+"from core import reproducible as R\nimport inspect,json\n_invoke=R.Recorder.invoke\ndef _trace(self,fn,args,kwargs,identity=None):\n    n=len(self.errors)\n    try:return _invoke(self,fn,args,kwargs,identity)\n    finally:\n        if len(self.errors)>n:\n            bound=inspect.signature(fn).bind(*args,**kwargs)\n            fields=[]\n            for name,value in bound.arguments.items():\n                row={'name':name,'type':type(value).__module__+'.'+type(value).__name__,'id':id(value),'reference':self.references.get(id(value))}\n                if hasattr(value,'fit'):\n                    row['fit']={'type':str(type(value.fit)),'id':id(value.fit),'known':id(value.fit) in self.references}\n                if hasattr(value,'model') and not isinstance(value.model,str):\n                    row['model']={'type':str(type(value.model)),'id':id(value.model),'known':id(value.model) in self.references}\n                fields.append(row)\n            print('PRODUCER_TRACE='+json.dumps({'consumer':identity or [fn.__module__,fn.__name__],'errors':self.errors[n:],'fields':fields},default=str),flush=True)\nR.Recorder.invoke=_trace\n_finish=R.finish\ndef _end():\n    rec=_finish()\n    if rec is not None:print('FINISH_TRACE='+json.dumps({'page':rec.page,'errors':rec.errors,'calls':[c['module']+'.'+c['function'] for c in rec.calls]}),flush=True)\n    return rec\nR.finish=_end\n\nimport sys,functools,mirt\n_inst=R.instrument\ndef _describe(fn):\n    d={'id':id(fn),'module':getattr(fn,'__module__',None),'wrapped':getattr(fn,'__repro_recorded__',False)}\n    gl=getattr(fn,'__globals__',{})\n    active=gl.get('_ACTIVE');busy=gl.get('_BUSY')\n    d.update(context=id(active) if active is not None else None,active_rec=id(active.get()) if active is not None and active.get() is not None else None,busy=busy.get() if busy is not None else None)\n    return d\ndef _instrument(*args,**kwargs):\n    result=_inst(*args,**kwargs)\n    v=sys.modules.get('ui.irt_python_library_view')\n    if v is not None and hasattr(v,'fit_python_mirt'):\n        print('ALIAS_TRACE='+json.dumps({'current_context':id(R._ACTIVE),'current_rec':id(R._ACTIVE.get()) if R._ACTIVE.get() is not None else None,'fit':_describe(v.fit_python_mirt),'eap':_describe(getattr(v,'binary_person_abilities',None)),'sys_context':id(sys.modules['core.reproducible']._ACTIVE)}),flush=True)\n    return result\nR.instrument=_instrument\n_cached=mirt.fit_mirt\n@functools.wraps(_cached)\ndef _library(*a,**k):\n    print('CALIBRATION_TRACE='+json.dumps({'context':id(R._ACTIVE),'active_rec':id(R._ACTIVE.get()) if R._ACTIVE.get() is not None else None,'busy':R._BUSY.get()}),flush=True)\n    return _cached(*a,**k)\nmirt.fit_mirt=_library\n")
+        Path(boot,"sitecustomize.py").write_text("from tests.binary_methods_frozen import install_cache\ninstall_cache("+repr(str(calls.resolve()))+")\n")
         os.environ["PYTHONPATH"]=boot+os.pathsep+str(ROOT)
         try:
             with (out/"server.log").open("w")as log,Server(log)as server,sync_playwright()as pw:
@@ -88,16 +88,35 @@ def run(out):
                         replay_manifest=json.loads(archive.read("analysis-input.json"))
                         assert sum(c["function"]=="fit_python_mirt"for c in replay_manifest["calls"])==1
                         archive.extractall(out/"offline")
-                    import mirt
-                    original=install_cache()
-                    try:
-                        namespace={"__name__":"__main__","__file__":str(out/"offline/analysis.py")}
-                        argv=sys.argv;sys.argv=[str(out/"replay.py")]
-                        try:exec(compile(script,str(out/"replay.py"),"exec"),namespace)
-                        finally:sys.argv=argv
-                        score_results=[r for r in namespace["results"]if isinstance(r,pd.DataFrame)and"Yetenek (θ)"in r]
-                        assert any("Yöntem"in r and r["Yöntem"].eq("WLE").all()for r in score_results)
-                    finally:mirt.fit_mirt=original
+                    # Fresh Python process, extracted runtime only, one immutable native dependency.
+                    import hashlib,subprocess
+                    offline=out/"offline"
+                    dependency=offline/"native-fit.json"
+                    dependency.write_text(json.dumps(frozen.fit.to_dict(include_standard_errors=False)))
+                    native_calls=offline/"native-calls.jsonl"
+                    expected_hash=hashlib.sha256(data.to_numpy().astype(np.int64).tobytes()).hexdigest()
+                    with tempfile.TemporaryDirectory()as replay_boot:
+                        bootstrap=("import json,hashlib,sys\nimport numpy as np,mirt\nfrom mirt.results.fit_result import FitResult\n"
+                            "def cached(responses,model='2PL',**kwargs):\n"
+                            "    assert model=='2PL' and kwargs.get('priors') is None\n"
+                            "    assert hashlib.sha256(np.asarray(responses,dtype=np.int64).tobytes()).hexdigest()=="+repr(expected_hash)+"\n"
+                            "    with open("+repr(str(native_calls.resolve()))+",'a')as f:f.write('fit\\n')\n"
+                            "    return FitResult.from_dict(json.load(open("+repr(str(dependency.resolve()))+")))\n"
+                            "mirt.fit_mirt=cached\nassert 'core' not in sys.modules\n")
+                        Path(replay_boot,"sitecustomize.py").write_text(bootstrap)
+                        append=("\nassert Path(sys.modules['core.irt_python_mirt_adapter'].__file__).resolve().is_relative_to(RUNTIME.resolve())\n"
+                            "scored=[r for r in results if isinstance(r,pd.DataFrame) and 'Yetenek (θ)' in r]\n"
+                            "assert scored and scored[-1]['Yöntem'].eq('WLE').all()\n"
+                            "scored[-1].to_csv(Path(__file__).with_name('replayed-persons.csv'),index=False,float_format='%.17g')\n")
+                        (offline/"analysis.py").write_text(script+append)
+                        replay=subprocess.run([sys.executable,"analysis.py"],cwd=offline,env=dict(os.environ,PYTHONPATH=replay_boot),capture_output=True,text=True,timeout=240)
+                        (offline/"stdout.log").write_text(replay.stdout);(offline/"stderr.log").write_text(replay.stderr)
+                        assert replay.returncode==0,replay.stderr[-2000:]
+                    assert len(native_calls.read_text().splitlines())==1
+                    replayed=pd.read_csv(offline/"replayed-persons.csv",float_precision="round_trip")
+                    assert replayed.Birey.tolist()==people.Birey.tolist()
+                    for column in ("Yetenek (θ)","SH (θ)"):
+                        np.testing.assert_allclose(replayed[column],people[column],rtol=1e-12,atol=1e-12,equal_nan=True)
                     pick(page.get_by_role("radiogroup",name="Madde Parametresi Kestirimi",exact=True),"MAP");settle(page)
                     expect(page.get_by_role("button",name="Model özeti — CSV",exact=True)).to_have_count(0)
                     page.get_by_role("button",name="Hesapla",exact=True).click()
@@ -130,7 +149,6 @@ def run(out):
             else:os.environ["PYTHONPATH"]=old_path
     (out/"result.json").write_text(json.dumps(result,ensure_ascii=False,indent=2))
     print(json.dumps(result,ensure_ascii=False))
-    print("SERVER_TRACE="+json.dumps([l for l in (out/"server.log").read_text().splitlines() if any(k in l for k in ("PRODUCER_TRACE=","FINISH_TRACE=","ALIAS_TRACE=","CALIBRATION_TRACE="))],ensure_ascii=False))
     return result["status"]=="PASS"
 
 if __name__=="__main__":
