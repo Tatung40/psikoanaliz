@@ -1,4 +1,4 @@
-name: Ordinal EAPsum fixed-parameter reference (no item fits)
+name: Polytomous person production contracts (zero item fits)
 on:
   push:
     branches: [validation/global-output-closure]
@@ -6,32 +6,24 @@ on:
 permissions:
   contents: read
 jobs:
-  expected-information:
+  production-contract:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
     env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1'}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.11', cache: pip}
-      - uses: r-lib/actions/setup-r@v2
-        with: {r-version: '4.6.1', use-public-rspm: true}
-      - uses: r-lib/actions/setup-r-dependencies@v2
-        with: {packages: "any::mirt@1.48\nany::jsonlite", cache-version: 2}
       - run: python -m pip install -r requirements.txt
-      - name: Restore immutable reference CSVs
+      - run: python -m compileall -q core/irt_polytomous_methods.py ui/irt_python_library_view.py ui/irt_b14_view.py
+      - run: python -m pytest -q tests/test_polytomous_person_methods.py
+      - name: Canonical technical notes (no numerical workloads)
+        if: always()
         run: |
+          python tools/ui_technical_notes.py
+          python tools/ui_technical_notes.py --check
           python - <<'PY'
           import json
           from pathlib import Path
-          e=json.loads(Path("validation/global_output_closure/ORIGINAL_EVIDENCE.json").read_text())
-          for name,content in e["files"].items():
-              p=Path("validation-output/reference")/name
-              p.parent.mkdir(parents=True,exist_ok=True)
-              p.write_text(content)
+          print("CANONICAL_NOTES="+json.dumps(Path("docs/UI_TECHNICAL_NOTES.md").read_text()))
           PY
-      - run: Rscript validation/global_output_closure/reference_eapsum.R validation-output/reference
-      - run: python -m validation.global_output_closure.eapsum_compare validation-output/reference
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: {name: expected-information, path: validation-output/}
