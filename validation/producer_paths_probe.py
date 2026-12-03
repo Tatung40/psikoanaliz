@@ -8,12 +8,12 @@ from streamlit.testing.v1 import AppTest
 kind=sys.argv[1]
 if kind=="B14":
     page=next(p for p in analysis_catalog() if "B14" in p)
-    dataset=next(v.id for v in registry() if v.family=="irt" and v.model=="PCM" and v.level==0)
+    dataset=next(v.id for v in registry().values() if v.family=="irt" and v.model=="PCM" and v.level==0)
     state=_state(dataset,page);state.update(b14_model="PCM",b14_person_method="WLE")
     button="b14_run"
 else:
     page="Çok Boyutlu MTK (MIRT)"
-    dataset=next(v.id for v in registry() if v.family=="mirt" and v.model=="2PL" and v.level==0)
+    dataset=next(v.id for v in registry().values() if v.family=="mirt" and v.model=="2PL" and v.level==0)
     state=_state(dataset,page);button="md_run"
 app=AppTest.from_file(str(ROOT/"app.py"),default_timeout=240)
 for k,v in state.items():app.session_state[k]=v
