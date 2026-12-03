@@ -35,7 +35,9 @@ def build():
  several("IRT","RSM","EAP","existing_production_default","posterior_mean posterior_SD".split(),LI,"Existing GH61 implementation unchanged; new EAPsum record is not relabelled as an EAP comparison.","core/irt_rsm.py")
  # Existing MIRT fixed-coefficient records are reused, not general calibration certificates.
  for model in("M255_fixed_GPCM2D","EFA_fixed_GPCM2D"):
-  several("MIRT",model,"conditional fixed-point","existing32_complete/GH15^2",["MAP","test_information_matrix","posterior_covariance_matrix"],AV,"Six existing records (#245/#246), exact coefficients/patterns/grid only; no arbitrary fit or coverage claim.","validation/mirt_numerical_closure/MAP_KKT_EVIDENCE.json")
+  for output in ("MAP","test_information_matrix","posterior_covariance_matrix"):
+   proof="validation/mirt_numerical_closure/MAP_KKT_EVIDENCE.json"if output=="MAP"and model=="M255_fixed_GPCM2D"else"validation/mirt_numerical_closure/MICRO_EVIDENCE.json"
+   add("MIRT",model,"conditional fixed-point","existing32_complete/GH15^2",output,AV,"Existing records (#245/#246), exact coefficients/patterns/grid only; no arbitrary fit or coverage claim.",proof)
   for condition in("existing32_complete","partial_observed","fully_missing"):
    status=NV if condition!="fully_missing"else UD
    several("MIRT",model,"WLE",condition,["theta_vector","weighted_curvature_SD_vector","weighted_curvature_covariance"],status,"WLE remains withheld: strict R convergence/metric gates failed; partial rows not independently compared; no-data estimates undefined.","validation/global_output_batch2/WLE_AGGREGATE.json")
@@ -122,7 +124,7 @@ def build():
   for component in r["variance_differences"]:add("GTheory",r["design"],"REML",cond,"variance_"+component,LI if r["singular"]else AV,"Existing R lmer mapping; singularity is retained, not hidden.","validation/gtheory_advanced/evidence.json")
   several("GTheory",r["design"],"REML",cond,["rho_squared","phi_squared","universe_variance","relative_error_variance","absolute_error_variance","relative_SEM","absolute_SEM"],NA if r["singular"]else AV,"Confirmed singular input: usable coefficients refused."if r["singular"]else"Existing exact registered balanced-target D-study/SEM reference.","validation/gtheory_advanced/evidence.json")
  for source in gt["profile_intervals"]:add("GTheory","p x i","REML_profile","registered_balanced_profile","variance_CI95_"+source["source"],LI,"Existing R profile interval; no new coverage certification.","validation/gtheory_advanced/evidence.json",layer="inferential")
- for method in("PRMSE","VAR","general_multivariate_REML"):add("GTheory",method,method,"other_unvalidated_designs","method_specific_parameter_vector",UR,"Unexecuted/unimplemented scope, not a proof of mathematical impossibility.","validation/global_output_closure/NEXT_GAPS.md")
+ for method,output in(("PRMSE","PRMSE_coefficient"),("VAR","variance_component"),("general_multivariate_REML","universe_covariance_matrix")):add("GTheory",method,method,"other_unvalidated_designs",output,UR,"Unexecuted/unimplemented scope, not a proof of mathematical impossibility.","validation/global_output_closure/NEXT_GAPS.md")
  add("Dimensionality","KMO","KMO","usual_correlation_matrix","conventional_KMO_p",UD,"KMO is an adequacy index; no conventional registered null-test p exists. Bartlett p is a separate statistic.","core/dimensionality.py")
  # Confirmatory decisions are distinct from currently available screening outputs.
  for model,method in(("binary","MH"),("binary","LR"),("ordinal","Mantel"),("ordinal","ordinal_LR"),("ordinal","fixed_anchor_GRM_LR"),("2PL","Wald"),("1PL_free_sigma","Lord"),("2PL","Lord"),("binary","SIBTEST"),("binary","Raju")):

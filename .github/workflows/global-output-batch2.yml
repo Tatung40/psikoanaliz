@@ -6,7 +6,7 @@ on:
 permissions: {contents: read}
 env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1'}
 jobs:
-  item-se-api:
+  inventory:
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
@@ -14,4 +14,11 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.11', cache: pip}
       - run: python -m pip install -r requirements.txt
-      - run: python validation/global_output_batch2/item_se_api.py
+      - name: Generate explicit output cells without numerical fitting
+        run: |
+          python validation/global_output_batch2/inventory.py /tmp/batch2_inventory
+          python -c 'import json; print("B2_INVENTORY_JSON="+json.dumps(json.load(open("/tmp/batch2_inventory/INVENTORY.json")),ensure_ascii=False))'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: batch2-inventory
+          path: /tmp/batch2_inventory/
