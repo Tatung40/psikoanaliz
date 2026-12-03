@@ -1,0 +1,106 @@
+"""R-checked conditional RSM person methods; no item estimation or default changes."""
+from functools import lru_cache
+from importlib.metadata import version,PackageNotFoundError
+from pathlib import Path
+import hashlib,json
+import numpy as np
+import pandas as pd
+
+ROOT=Path(__file__).resolve().parents[1]
+SCORING_VERSION="rsm-conditional-person-1"
+
+@lru_cache(maxsize=1)
+def supported_methods():
+    try:
+        raw=(ROOT/"validation/global_output_batch2/RSM_EVIDENCE.json").read_bytes()
+        if hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()!="3682680b3bc05c7ab80b59007178f8846e0e7e3b":return ()
+        proof=json.loads(raw)
+        report=proof["report"]
+        if version("mirt")!="1.2.0"or proof["provenance"]["run"]!=47098527297 or report["calibrations"]!=0 or report["Monte_Carlo"]!=0:
+            return ()
+        return tuple(label for api,label in(("MAP","MAP"),("ML","MLE"),("EAPsum","EAPsum"))
+                     if report["methods"][api]["passed"]is True and all(report["methods"][api]["checks"].values()))
+    except (OSError,ValueError,KeyError,TypeError,PackageNotFoundError):
+        return ()
+
+def person_scores(f,*,method="MAP",identifiers=None):
+    """Score original rows at an existing RSM fit; missingness is never imputed."""
+    if method not in supported_methods():
+        raise ValueError("Bu RSM birey yöntemi için bağımsız sayısal doğrulama bulunmuyor.")
+    if not isinstance(f,dict)or f.get("model",f.get("spec_model"))!="RSM"or not f.get("converged",False):
+        raise ValueError("Yakınsamış RSM kestirimi gerekli; madde kestirimi tekrar çalıştırılmaz.")
+    sigma=float(f["sd"]);steps=np.asarray(f["steps"],float);C=int(f["C"])
+    if C<3 or not np.isfinite(sigma)or sigma<=0 or steps.ndim!=2 or steps.shape[1]!=C-1 or not np.isfinite(steps).all():
+        raise ValueError("RSM madde/adım veya örtük ölçek bilgisi geçersiz.")
+    observed=np.asarray(f["obs"],bool);coded=np.asarray(f["x"],float)
+    if coded.shape!=observed.shape or coded.shape[1]!=len(steps):
+        raise ValueError("RSM yanıt maskesi ve madde sırası uyuşmuyor.")
+    kept=np.asarray(f.get("kept_rows",np.ones(len(coded),bool)),bool)
+    if kept.ndim!=1 or kept.sum()!=len(coded):
+        raise ValueError("Katılımcı satır eşleştirmesi geçersiz.")
+    x=np.full((len(kept),len(steps)),np.nan);x[kept]=np.where(observed,coded,np.nan)
+    values=x[np.isfinite(x)]
+    if np.isinf(coded).any()or not np.array_equal(values,np.floor(values))or (values<0).any()or(values>=C).any():
+        raise ValueError("RSM yanıtları 0..C−1 tam sayı veya eksik olmalıdır.")
+    ids=pd.Series(list(identifiers)if identifiers is not None else np.arange(1,len(x)+1))
+    if len(ids)!=len(x)or ids.isna().any()or ids.duplicated().any():
+        raise ValueError("Birey kimlikleri eksiksiz, benzersiz ve özgün satır sırasıyla eşleşmelidir.")
+    if method=="EAPsum"and np.isnan(x).any():
+        raise ValueError("EAPsum için eksiksiz yanıt formu gerekir; eksik yanıtlar atanmaz.")
+    import mirt
+    from mirt.models import RatingScaleModel
+    from core.irt_rsm import to_mirt_parameterization
+    delta=np.asarray(f["delta"],float);tau=np.asarray(f["tau"],float)
+    if delta.shape!=(len(steps),)or tau.shape!=(C-1,)or not np.allclose(steps,delta[:,None]+tau[None,:],rtol=0,atol=1e-12):
+        raise ValueError("RSM ortak adım kısıtı sağlanmıyor.")
+    obj=RatingScaleModel(n_items=len(steps),n_categories=C)
+    obj.set_parameters(**to_mirt_parameterization(delta,tau));obj._is_fitted=True
+    counts=np.isfinite(x).sum(1);rows=np.flatnonzero(counts>0)
+    theta=np.full(len(x),np.nan);uncertainty=theta.copy();residual=theta.copy()
+    status=np.full(len(x),"Yanıt yok; puan bastırıldı",object)
+    if len(rows):
+        xx=x[rows];api="ML"if method=="MLE"else method
+        opts={"n_quadpts":241}if method=="EAPsum"else{"bounds":(-10.,10.)}
+        kwargs=dict(prior_mean=np.array([0.]),prior_cov=np.array([[sigma*sigma]]))
+        answer=mirt.fscores(obj,xx,method=api,person_ids=ids.iloc[rows].tolist(),**kwargs,**opts)
+        t=np.asarray(answer.theta,float).ravel();se=np.asarray(answer.standard_error,float).ravel()
+        if t.shape!=(len(rows),)or se.shape!=t.shape or list(answer.person_ids)!=ids.iloc[rows].tolist():
+            raise ValueError("RSM birey kestirimi satır/kimlik sözleşmesi bozuldu.")
+        good=np.isfinite(t)&np.isfinite(se)&(se>0)
+        reason=np.full(len(rows),"Sonlu kestirim/belirsizlik doğrulanamadı",object)
+        if method=="EAPsum":
+            fine=mirt.fscores(obj,xx,method=api,n_quadpts=481,**kwargs)
+            change=np.maximum(abs(t-np.asarray(fine.theta).ravel()),abs(se-np.asarray(fine.standard_error).ravel()))
+            good&=change<=1e-6;reason[change>1e-6]="EAPsum integrasyon denetimi geçmedi"
+        else:
+            from core.irt_rsm import category_log_probs
+            def loglik(v):
+                lp=category_log_probs(v,steps)
+                onehot=(np.arange(C)[None,None,:]==xx[:,:,None])&np.isfinite(xx)[:,:,None]
+                return np.einsum("nkc,nkc->n",onehot,lp)
+            # Check the actual native mode against the existing stable physical
+            # RSM likelihood. A clipped/different objective is refused, not repaired.
+            matched=abs(loglik(t)-np.asarray(obj.log_likelihood(xx,t[:,None]),float))<=1e-8
+            good&=matched;reason[~matched]="Olabilirlik tutarlılığı denetimi geçmedi; puan bastırıldı"
+            def objective(v):
+                value=loglik(v)
+                return value-.5*v*v/(sigma*sigma)if method=="MAP"else value
+            audit=[]
+            for h in(1e-4,5e-5):audit.append((objective(t+h)-objective(t-h))/(2*h))
+            g=audit[-1];projected=t-np.clip(t+g,-10,10);residual[rows]=projected
+            stable=np.isfinite(projected)&(abs(projected)<=1e-5)&(abs(audit[0]-audit[1])<=1e-6)
+            good&=stable;reason[~stable]="Durağanlık denetimi geçmedi; puan bastırıldı"
+            boundary=abs(t)>=10-1e-4;good&=~boundary;reason[boundary]="Arama sınırında; puan bastırıldı"
+            if method=="MLE":
+                raw=np.nansum(xx,1);extreme=(raw==0)|(raw==(C-1)*np.isfinite(xx).sum(1))
+                good&=~extreme;reason[extreme]="Uç ordinal örüntü: sonlu MLE yok"
+        theta[rows[good]]=t[good];uncertainty[rows[good]]=se[good]
+        status[rows]=np.where(good,"Hesaplandı; maddelere koşullu",reason)
+    terms={"MAP":"Ters log-posterior eğriliği; posterior SS/örnekleme SH değil",
+           "MLE":"Gözlenen maddelerin beklenen Fisher bilgisine koşullu SH",
+           "EAPsum":"Toplam puana koşullu posterior SS; örnekleme SH değil"}
+    table=pd.DataFrame({"Birey":ids,"Ham puan":np.where(counts>0,np.nansum(x,1),np.nan),
+        "Gözlenen madde":counts,"Yetenek (θ)":theta,"SH (θ)":uncertainty,"Yöntem":method,
+        "Belirsizlik türü":terms[method],"Puanlama sonucu":status,"KKT artık":residual})
+    table.attrs["numerical_evidence"]="RSM fixed free-sigma reference, run47098527297; no CI-coverage claim"
+    return table

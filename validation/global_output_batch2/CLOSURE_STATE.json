@@ -1,5 +1,5 @@
 {
-  "phase": "P0_MERGED_MAIN_CI_PENDING",
+  "phase": "PRODUCTION_PATCH_APPLIED_DIAGNOSTIC_PENDING",
   "p0": {
     "PR252": "7ad4b9c253af44fc4b7265e32c72bf3b43da05e9",
     "PR253": "4fca4f14ec4f7f86c70726116cfbc083c5bc9515",
@@ -11,9 +11,9 @@
       "skipped": 21
     },
     "required_PR_CI": "PASS",
-    "main_CI": "PENDING"
+    "main_CI": "PASS"
   },
-  "production_patch_applied": false,
+  "production_patch_applied": true,
   "new_RSM_methods_numerically_passed": [
     "MAP",
     "MLE",
@@ -23,5 +23,6 @@
   "scientific_item_calibrations": 0,
   "Monte_Carlo": 0,
   "report": "validation/global_output_batch2/REPORT.md",
-  "pending_patch": "validation/global_output_batch2/INTEGRATION_PENDING.json"
+  "pending_patch": "validation/global_output_batch2/INTEGRATION_PENDING.json",
+  "synchronized_main": "f828c86ace7a2dac520ab8665c0e1df0a50b7427"
 }

@@ -3,16 +3,52 @@ on:
   push:
     branches: [development/global-scientific-batch2]
     paths: ['validation/global_output_batch2/REQUEST.json']
+  pull_request:
+    paths:
+      - 'validation/global_output_batch2/**'
+      - 'core/irt_rsm_person_methods.py'
+      - 'core/reproducible.py'
+      - 'core/academic_screen_results.py'
+      - 'ui/irt_rsm_view.py'
+      - 'ui/academic_word.py'
+      - 'tests/test_global_output_batch2*.py'
+      - '.github/workflows/global-output-batch2.yml'
 permissions: {contents: read}
-env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1'}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', RAYON_NUM_THREADS: '1'}
 jobs:
-  archive-contract:
+  rsm-production-contract:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.11', cache: pip}
       - run: python -m pip install -r requirements.txt
-      - name: Frozen evidence and explicit output inventory; no fits or R
-        run: python -m pytest -q tests/test_global_output_batch2_evidence.py
+      - name: Regenerate canonical inventories on diagnostic push only
+        if: github.event_name == 'push'
+        run: |
+          python tools/ui_technical_notes.py
+          python tools/inventory_reproducible.py
+          python validation/global_output_batch2/inventory.py validation/global_output_batch2
+          python -c 'import json; from pathlib import Path; paths=["docs/UI_TECHNICAL_NOTES.md","validation/REPRODUCIBLE_ANALYSIS_INVENTORY.json","validation/global_output_batch2/INVENTORY.json","validation/global_output_batch2/INVENTORY.csv"]; print("B2_GENERATED_JSON="+json.dumps({p:Path(p).read_text(encoding="utf-8") for p in paths},ensure_ascii=False))'
+      - name: Fixed evidence, first-click exports, no-refit and offline replay
+        run: |
+          python -m pytest -q tests/test_global_output_batch2_evidence.py tests/test_global_output_batch2.py tests/test_universal_academic_capture.py::test_graphic_selection_updates_word_without_refitting tests/test_producer_lifecycle.py::test_switching_back_reuses_actual_calibration_in_replay_chain tests/test_dif_policy_d.py tests/test_non_dif_irt_closure.py
+          python tools/ui_technical_notes.py --check
+  rsm-browser:
+    needs: rsm-production-contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: python -m pip install -r requirements.txt playwright
+      - run: python -m playwright install --with-deps chromium
+      - name: Real RSM first-click MAP and method-switch exports
+        run: python validation/global_output_batch2/browser.py batch2-browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: batch2-rsm-browser
+          path: batch2-browser/

@@ -510,6 +510,7 @@ def runtime_hashes(calls=()):
 # Non-.py files read at runtime by called calculation modules (registry, evidence gates, R scripts). Without them a
 # replay silently differs from the app (import failure, or evidence-gated outputs failing closed).
 _MODULE_ASSETS = (
+    ('core.irt_rsm_person_methods', ('validation/global_output_batch2/RSM_EVIDENCE.json',)),
     ('core.rater_reliability', ('core/rater_methods.json', 'validation/rater_reliability/evidence.json')),
     ('core.mfrm', ('scripts/mfrm_tam.R', 'validation/mfrm/evidence.json')),
     ('core.raschpy_mfrm', ('validation/raschpy_mfrm/evidence.json', 'validation/raschpy_mfrm/simulation.json',
