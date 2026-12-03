@@ -2,7 +2,7 @@ name: Cold producer lifecycle diagnostic
 on:
   push:
     branches: [fix/first-run-producer-lifecycle]
-    paths: ['validation/producer_first_run_probe.py', 'validation/browser_producer_first.py', 'validation/producer_paths_probe.py']
+    paths: ['validation/producer_first_run_probe.py', 'validation/browser_producer_first.py', 'validation/producer_paths_probe.py', 'validation/producer_cache_proof.py', 'validation/browser_producer_live.py']
 permissions: {contents: read}
 jobs:
   reproduce:
@@ -14,15 +14,13 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.11', cache: pip}
       - run: python -m pip install -r requirements.txt
-      - run: python validation/producer_paths_probe.py B14
-      - if: success() || failure()
-        run: python validation/producer_paths_probe.py MIRT
+      - run: python validation/producer_cache_proof.py
       - if: success() || failure()
         run: python -m pip install playwright
       - if: success() || failure()
         run: python -m playwright install --with-deps chromium
       - if: success() || failure()
-        run: python validation/browser_producer_first.py
+        run: python validation/browser_producer_live.py
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: cold-producer, path: validation-output/}
