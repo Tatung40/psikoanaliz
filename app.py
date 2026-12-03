@@ -92,7 +92,7 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="auto"
 )
-from ui.presentation import install as _install_presentation
+from ui.presentation import install as _install_presentation, essential as _essential
 _install_presentation()  # clean user-facing screens; technical notes: docs/UI_TECHNICAL_NOTES.md
 
 
@@ -252,7 +252,7 @@ with _ribbon:
                 st.button(_label, key=f"nav_{_members[0][1]}", use_container_width=True,
                           on_click=navigate_to, args=(_members[0][1],))
     with st.popover("🔐 Oturum", key=_ribbon_key("🔐 Oturum")):
-        st.caption(PRIVACY_DISCLOSURE)
+        st.caption(_essential(PRIVACY_DISCLOSURE))   # privacy notice: functional, not theory
         if st.button("🗑️ Oturum Verilerini Temizle", key="clear_privacy_session", use_container_width=True):
             clear_active_analysis_session()
             st.rerun()
@@ -260,10 +260,10 @@ with _ribbon:
         if st.session_state.scored_df is not None:
             n_rows = len(st.session_state.scored_df)
             k_items = len(st.session_state.item_cols)
-            st.success(f"Aktif Veri: N={n_rows}, k={k_items}")
-            st.caption(f"Veri Tipi: {'İkili (0/1)' if st.session_state.is_dichotomous else 'Çok Kategorili (Likert/Rubrik)'}")
+            st.success(_essential(f"Aktif Veri: N={n_rows}, k={k_items}"))
+            st.caption(_essential(f"Veri Tipi: {'İkili (0/1)' if st.session_state.is_dichotomous else 'Çok Kategorili (Likert/Rubrik)'}"))
         else:
-            st.info("Henüz analiz için veri yüklenmedi.")
+            st.info(_essential("Henüz analiz için veri yüklenmedi."))
 
 selected_page = st.session_state.nav_page
 # Active-page indication below the ribbon (visible on every width without opening a menu).
