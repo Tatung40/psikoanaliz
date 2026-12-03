@@ -25,20 +25,25 @@ def invoke(self,function,args,kwargs,identity=None):
 R.Recorder.invoke=invoke
 from streamlit.testing.v1 import AppTest
 from core.example_datasets import materialize
-case=materialize("irt_006");data=case["data"][case["items"]].astype(int)
+model=sys.argv[2] if len(sys.argv)>2 else "2PL"
+estimation=sys.argv[3] if len(sys.argv)>3 else "ML"
 method=sys.argv[1] if len(sys.argv)>1 else "WLE"
+case=materialize("irt_006" if model in ("1PL","2PL") else "irt_018")
+data=case["data"][case["items"]].astype(int)
 count=[];real=mirt.fit_mirt
 @functools.wraps(real)
 def tracked(*a,**kw):
     count.append(kw.get("model"));return real(*a,**kw)
 mirt.fit_mirt=tracked
 app=AppTest.from_file(str(ROOT/"app.py"),default_timeout=240)
-for key,value in dict(raw_df=data,scored_df=data.copy(),item_cols=list(data),id_col=None,group_col=None,is_dichotomous=True,nav_page="MTK: Python mirt 2PL").items():app.session_state[key]=value
+for key,value in dict(raw_df=data,scored_df=data.copy(),item_cols=list(data),id_col=None,group_col=None,is_dichotomous=True,nav_page="MTK: Python mirt "+model).items():app.session_state[key]=value
 app.run()
-app.radio(key="python_mirt_person_method_2PL").set_value(method).run()
-app.button(key="python_mirt_start_2PL").click().run()
+if model in ("1PL","2PL"):
+    app.radio(key=f"python_mirt_estimation_{model}").set_value(estimation).run()
+app.radio(key=f"python_mirt_person_method_{model}").set_value(method).run()
+app.button(key=f"python_mirt_start_{model}").click().run()
 rec=app.session_state["_repro_history"];manifest=rec.manifest()
-out=dict(method=method,exceptions=[str(e.value) for e in app.exception],errors=rec.errors,calls=[c["module"]+"."+c["function"] for c in rec.calls],download_keys=[d.key for d in app.get("download_button")],calibrations=len(count),status=manifest["status"])
+out=dict(model=model,estimation=estimation,method=method,exceptions=[str(e.value) for e in app.exception],errors=rec.errors,calls=[c["module"]+"."+c["function"] for c in rec.calls],download_keys=[d.key for d in app.get("download_button")],calibrations=len(count),status=manifest["status"])
 print("FIRST_RUN="+json.dumps(out,ensure_ascii=False),flush=True)
 Path("validation-output").mkdir(exist_ok=True)
-Path("validation-output/first-run-"+method+".json").write_text(json.dumps(out,ensure_ascii=False,indent=2))
+Path("validation-output/first-run-"+model+"-"+estimation+"-"+method+".json").write_text(json.dumps(out,ensure_ascii=False,indent=2))
