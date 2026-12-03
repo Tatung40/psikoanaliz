@@ -34,7 +34,7 @@ def run(out):
     result=dict(status="FAIL",scientific_calibrations=0,monte_carlo=0,methods=[])
     old_path=os.environ.get("PYTHONPATH")
     with tempfile.TemporaryDirectory()as boot:
-        Path(boot,"sitecustomize.py").write_text("from tests.binary_methods_frozen import install_cache\ninstall_cache("+repr(str(calls.resolve()))+")\n")
+        Path(boot,"sitecustomize.py").write_text("from tests.binary_methods_frozen import install_cache\ninstall_cache("+repr(str(calls.resolve()))+")\n"+"from core import reproducible as R\nimport inspect,json\n_invoke=R.Recorder.invoke\ndef _trace(self,fn,args,kwargs,identity=None):\n    n=len(self.errors)\n    try:return _invoke(self,fn,args,kwargs,identity)\n    finally:\n        if len(self.errors)>n:\n            bound=inspect.signature(fn).bind(*args,**kwargs)\n            fields=[]\n            for name,value in bound.arguments.items():\n                row={'name':name,'type':type(value).__module__+'.'+type(value).__name__,'id':id(value),'reference':self.references.get(id(value))}\n                if hasattr(value,'fit'):\n                    row['fit']={'type':str(type(value.fit)),'id':id(value.fit),'known':id(value.fit) in self.references}\n                if hasattr(value,'model') and not isinstance(value.model,str):\n                    row['model']={'type':str(type(value.model)),'id':id(value.model),'known':id(value.model) in self.references}\n                fields.append(row)\n            print('PRODUCER_TRACE='+json.dumps({'consumer':identity or [fn.__module__,fn.__name__],'errors':self.errors[n:],'fields':fields},default=str),flush=True)\nR.Recorder.invoke=_trace\n_finish=R.finish\ndef _end():\n    rec=_finish()\n    if rec is not None:print('FINISH_TRACE='+json.dumps({'page':rec.page,'errors':rec.errors,'calls':[c['module']+'.'+c['function'] for c in rec.calls]}),flush=True)\n    return rec\nR.finish=_end\n")
         os.environ["PYTHONPATH"]=boot+os.pathsep+str(ROOT)
         try:
             with (out/"server.log").open("w")as log,Server(log)as server,sync_playwright()as pw:
@@ -130,6 +130,7 @@ def run(out):
             else:os.environ["PYTHONPATH"]=old_path
     (out/"result.json").write_text(json.dumps(result,ensure_ascii=False,indent=2))
     print(json.dumps(result,ensure_ascii=False))
+    print("SERVER_TRACE="+json.dumps([l for l in (out/"server.log").read_text().splitlines() if "PRODUCER_TRACE=" in l or "FINISH_TRACE=" in l],ensure_ascii=False))
     return result["status"]=="PASS"
 
 if __name__=="__main__":
