@@ -1,0 +1,17 @@
+name: Global output Batch 2 bounded reference
+on:
+  push:
+    branches: [development/global-scientific-batch2]
+    paths: ['validation/global_output_batch2/REQUEST.json']
+permissions: {contents: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1'}
+jobs:
+  api-discovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: python -m pip install -r requirements.txt
+      - run: python validation/global_output_batch2/api_probe.py
