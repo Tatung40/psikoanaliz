@@ -23,7 +23,7 @@ def run(out):
  obj=RatingScaleModel(n_items=k,n_categories=C)
  obj.set_parameters(**R.to_mirt_parameterization(cfg["delta"],cfg["tau"]));obj._is_fitted=True
  grid=np.array([-2.,0.,2.])
- probs=np.asarray(obj.probabilities(grid[:,None]))
+ probs=np.asarray(obj.probability(grid[:,None]))
  expected=np.exp(R.category_log_probs(grid,steps))
  assert np.max(abs(probs-expected))<=1e-10,("native RSM parameter mapping",probs.shape,expected.shape)
  keep=np.flatnonzero(np.isfinite(x).any(1))

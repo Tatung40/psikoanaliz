@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "head": "b698ee26c14545baaff9922aebbe4bb947c73b1d",
+    "run": 47098023381,
+    "job": 144224082140,
+    "phase": "Python fixed-model API preflight",
+    "error": "AttributeError: RatingScaleModel has probability, not probabilities",
+    "R_executions": 0,
+    "item_calibrations": 0,
+    "Monte_Carlo": 0,
+    "correction": "Use the actual documented BaseItemModel.probability API; no numerical gate or estimator change"
+  }
+]

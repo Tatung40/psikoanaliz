@@ -1,1 +1,1 @@
-{"phase":"RSM_SCORING_CONFIRMATION","protocol_commit":"2002136997f9869dce452f10653b450fad4607bc","item_calibrations":0,"Monte_Carlo":0}
+{"phase":"RSM_SCORING_CONFIRMATION","attempt":2,"change":"actual probability API preflight correction; R not previously executed","protocol_commit":"2002136997f9869dce452f10653b450fad4607bc","calibrations":0,"Monte_Carlo":0}
