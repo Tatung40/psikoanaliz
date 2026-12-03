@@ -151,5 +151,48 @@ def test_missing_person_exports_and_sum_refusal_are_not_stale(monkeypatch):
     app.radio(key="rsm_person_method").set_value("EAPsum").run()
     assert not app.exception and len(calls)==1
     assert "rsm_csv_persons"not in{d.key for d in app.get("download_button")}
-    from tests._ui_text import notes
-    assert any("EAPsum"in n.value for n in notes(app))
+    assert any("EAPsum"in error.value for error in app.error)
+
+def test_docx_renderer_warning_does_not_change_captured_content_cache(monkeypatch):
+    """Rendering limitation is retained without a new fit or duplicate rendering."""
+    from copy import deepcopy
+    from types import SimpleNamespace
+    import plotly.graph_objects as go
+    import ui.academic_word as word
+    import reports.academic_docx as docx
+    session={};built=[];png_calls=[]
+    current={"tables":{"Persons":[{"theta":.25}]},"warnings":[],"provenance":{}}
+    monkeypatch.setattr(word.st,"session_state",session)
+    monkeypatch.setattr(word.st,"markdown",lambda *a,**k:None)
+    monkeypatch.setattr(word.st,"download_button",lambda *a,**k:None)
+    monkeypatch.setattr(word,"adapt_screen",lambda *a,**k:deepcopy(current))
+    monkeypatch.setattr(word,"convergence",lambda rec:True)
+    original_png=word._plotly_png
+    def png(*args):
+        png_calls.append(1);return original_png(*args)
+    monkeypatch.setattr(word,"_plotly_png",png)
+    def build(result,**kwargs):
+        built.append(deepcopy(result));return ("DOCX-"+str(len(built))).encode()
+    monkeypatch.setattr(docx,"build_academic_docx",build)
+    recorder=SimpleNamespace(calls=[{"module":"core.irt_rsm","function":"fit"}],imported={},errors=[])
+    page="MTK: RSM"
+    def render(data="same-data"):
+        word.CTX.set(dict(page=page,source=None,data_key=data,widgets={},view_widgets={},
+            tables=[],metrics={},notes=[],figures=[],plotly=[("Wright",go.Figure(go.Histogram(y=[1,2,3])))],existing=[]))
+        word.finish(recorder)
+        return session["_academic_history"][page]
+    first=render()
+    assert first["result"]["warnings"] and "statik biçime"in first["result"]["warnings"][0]
+    assert first["cache_input"]["warnings"]==[]
+    assert render()["docx"]is first["docx"] and len(built)==len(png_calls)==1
+    assert render()["result"]["warnings"]==first["result"]["warnings"]
+    current["tables"]["Persons"][0]["theta"]=.5
+    assert render()["docx"]is not first["docx"] and len(built)==len(png_calls)==2
+    assert render("changed-data")["docx"]is not first["docx"] and len(built)==3
+    monkeypatch.setattr(word.st,"session_state",{})
+    # A new session cannot reuse the first session's cached bytes.
+    fresh_session=word.st.session_state
+    word.CTX.set(dict(page=page,source=None,data_key="same-data",widgets={},view_widgets={},
+        tables=[],metrics={},notes=[],figures=[],plotly=[],existing=[]))
+    word.finish(recorder)
+    assert fresh_session["_academic_history"][page]["docx"]is not first["docx"]

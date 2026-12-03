@@ -33,7 +33,11 @@ jobs:
           python -c 'import json; from pathlib import Path; paths=["docs/UI_TECHNICAL_NOTES.md","validation/REPRODUCIBLE_ANALYSIS_INVENTORY.json","validation/global_output_batch2/INVENTORY.json","validation/global_output_batch2/INVENTORY.csv"]; print("B2_GENERATED_JSON="+json.dumps({p:Path(p).read_text(encoding="utf-8") for p in paths},ensure_ascii=False))'
       - name: Fixed evidence, first-click exports, no-refit and offline replay
         run: |
-          python -m pytest -q tests/test_global_output_batch2_evidence.py tests/test_global_output_batch2.py tests/test_universal_academic_capture.py::test_graphic_selection_updates_word_without_refitting tests/test_producer_lifecycle.py::test_switching_back_reuses_actual_calibration_in_replay_chain tests/test_dif_policy_d.py tests/test_non_dif_irt_closure.py
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            python -m pytest -q tests/test_global_output_batch2.py::test_actual_first_click_word_scripts_and_person_switch_no_refit tests/test_global_output_batch2.py::test_missing_person_exports_and_sum_refusal_are_not_stale tests/test_global_output_batch2.py::test_docx_renderer_warning_does_not_change_captured_content_cache
+          else
+          python -m pytest -q tests/test_global_output_batch2_evidence.py tests/test_global_output_batch2.py tests/test_universal_academic_capture.py::test_graphic_selection_updates_word_without_refitting tests/test_producer_lifecycle.py::test_switching_back_reuses_actual_calibration_in_replay_chain tests/test_dif_policy_d.py tests/test_non_dif_irt_closure.py 
+          fi
           python tools/ui_technical_notes.py --check
   rsm-browser:
     needs: rsm-production-contract
