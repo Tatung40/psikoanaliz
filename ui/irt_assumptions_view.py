@@ -43,6 +43,4 @@ def render(data,item_cols=(),id_col=None,group_col=None):
     st.download_button("Denetim tablosunu CSV indir",
         report["table"].to_csv(index=False).encode("utf-8-sig"),
         "MTK_Varsayim_Denetimi.csv",mime="text/csv",key="irt_check_csv")
-    st.markdown("**Sonraki karar:** "+(
-        "Veri sorunlarını giderip denetimi yeniden çalıştırın." if report["blocked"] else
-        "Kestirim yapılabilir; fakat madde ve model uyumu ile yerel bağımsızlığı model sonrası ayrıca kontrol edin."))
+    if report["blocked"]:st.warning("Veri sorunlarını giderip denetimi yeniden çalıştırın.")

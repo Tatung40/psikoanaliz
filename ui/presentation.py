@@ -80,7 +80,7 @@ NARRATIVE = re.compile(
     r"doğrulama tamamlandı|bağımsız bilimsel geçerliği|bağımsız bilimsel doğrulama|kanıt yalnız incelenen koşullar|θ\s*~\s*N\(0,\s*1\)|^\s*Bu eğriler doğrudan kestirilen modelin olasılık|^\s*Her istatistiğin sınıfı|"
     r"^\s*İkili ve çok kategorili MTK analizleri öncesinde bilimsel ön kontrol|sayfanın üstündeki ortak Örnek Veri Setleri bölümündedir|formel DIF veya parametre GA üretmez|^\s*Düşük AIC/BIC göreli uyum|ortak-serbest-a 1PL desteklenmiyor|^\s*Ortak serbest a 1PL değildir)")
 NARRATIVE_FORCE = re.compile(   # provenance/parameterization notes even when they mention convergence
-    r"(?i:\bR mirt\b|sıkı referans|Varsayılan D4 ayarları|^\s*1PL Lord: ayrı Rasch|^\s*2PL Lord: ML \+ Oakes|^\s*NRM yalnız Oakes SH|"
+    r"(?i:^\s*Veri \*\*uzun biçimde\*\* olmalıdır|\bR mirt\b|sıkı referans|Varsayılan D4 ayarları|^\s*1PL Lord: ayrı Rasch|^\s*2PL Lord: ML \+ Oakes|^\s*NRM yalnız Oakes SH|"
     r"^\s*MAP: logposterior değişimi|Küçük grid önerilmez|^\s*Bu sayfa PCM değildir|PCM yalnızca iç içe model karşılaştırmasında alternatif|"
     r"belgelenmiş eşitlik kısıtı|sekmesinde a=1 sabittir|^\s*\*\*Kestirim:\*\* RaschPy|^\s*\*\*Desteklenmeyen özellikler\*\*)")
 NARRATIVE_KEEP = re.compile(r"(?i:yakınsama(dı|yan|mış| ölçütünü sağlamadı)|yakınsamadı|başarısız|\bhata|üretilemedi|oluşturulamadı|"
