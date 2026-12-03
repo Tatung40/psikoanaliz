@@ -190,6 +190,7 @@
       "core.irt_b14_persons_info.model_comparison",
       "core.irt_b14_persons_info.person_scores",
       "core.irt_b14_profiles.empirical_profiles",
+      "core.irt_polytomous_methods.supported_methods",
       "core.irt_python_mirt_parameters.coef_with_se_table"
     ],
     "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
@@ -250,6 +251,8 @@
       "core.irt_library_diagnostics.library_fit_diagnostics",
       "core.irt_library_diagnostics.library_itemfit",
       "core.irt_person_abilities.person_abilities",
+      "core.irt_polytomous_methods.SCORING_VERSION",
+      "core.irt_polytomous_methods.supported_methods",
       "core.irt_python_mirt_adapter.fit_python_mirt",
       "core.irt_python_mirt_report.BINARY",
       "core.irt_python_mirt_report.MODELS",

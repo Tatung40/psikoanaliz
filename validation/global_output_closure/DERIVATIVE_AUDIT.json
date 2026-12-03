@@ -1,0 +1,8 @@
+{
+  "registered_before_execution": true,
+  "method": "Independent analytic categorical posterior score and central objective Hessian at original R-matched fixed coefficients",
+  "score_absolute": 0.000001,
+  "hessian_relative": 0.0001,
+  "hessian_step": 0.0001,
+  "rationale": "Central second differences amplify double roundoff by h^-2; relative1e-4 is an implementation audit, not an inferential threshold. Existing final KKT1e-5 and R equivalence thresholds unchanged."
+}

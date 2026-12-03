@@ -1,0 +1,9 @@
+{
+  "run": 46995497793,
+  "head": "f5332e72e8104403511163e42aee9f793ec0ace4",
+  "artifact": 15668220180,
+  "sha256": "6af8a5ae1c502d75985ffd15c9d2fa4e5ee112c9df3bcfec0b2c9e4ccd39d01f",
+  "failure": "PartialCreditModel.set_parameters refuses the fixed discrimination key even when all values equal1. All R calls completed; GRM Python CSVs completed before the wrapper failure. Recovery removes only the known fixed PCM key after verifying exact unit slopes; no R rerun or model change.",
+  "calibrations": 0,
+  "Monte_Carlo": 0
+}

@@ -73,7 +73,7 @@ def report_tables(result,extras=None):
                                                        "Gerekçe":str(exc)}])
     try:
         from core.irt_b14_persons_info import person_scores, information_table
-        frames["Kişi Yetenekleri"]=person_scores(result)
+        frames["Kişi Yetenekleri"]=(extras or {})["Kişi Yetenekleri"] if "Kişi Yetenekleri" in (extras or {}) else person_scores(result)
         frames["Bilgi Fonksiyonları"]=information_table(result)
     except Exception as exc:
         frames["Kişi ve Bilgi Açıklaması"]=pd.DataFrame([{"Açıklama":"Kişi/bilgi tablosu üretilemedi.","Gerekçe":str(exc)}])
