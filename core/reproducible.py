@@ -186,6 +186,9 @@ class Recorder:
         self.imported = {}
         self.references, self.keep = {}, []
         self.on_record = None
+        self.finished = False
+        self.input_context = None
+        self.recovered_inputs = {}
 
     def _source(self, value):
         # A Streamlit rerun may interrupt a page before finish(). Search those
@@ -249,6 +252,14 @@ class Recorder:
         index = len(self.calls)
         self.calls.append(call)
         self.imported[key] = index
+        context = getattr(source, 'recovered_inputs', {}).get(old_index)
+        if (context is None and not getattr(source, 'finished', True) and
+                old_index not in source.imported.values()):
+            context = getattr(source, 'input_context', None)
+        if context is not None:
+            self.recovered_inputs[index] = {
+                'page': context['page'], 'data_key': context['data_key'],
+                'widgets': dict(context['widgets'])}
         return index
 
     def invoke(self, function, args, kwargs, identity=None):
@@ -450,6 +461,7 @@ def finish():
     recorder = _ACTIVE.get()
     _ACTIVE.set(None)
     if recorder is not None:
+        recorder.finished = True
         recorder.previous, recorder.others = None, ()
     return recorder
 

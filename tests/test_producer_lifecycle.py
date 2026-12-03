@@ -204,3 +204,25 @@ def test_first_click_survives_rerun_after_fit_before_page_finish(model,estimatio
     assert len(log.read_text().splitlines())==1
     if model=="4PL":
         assert app.session_state["python_mirt_fit_4PL"]["refinement_4pl_ml"] is not None
+
+def test_resumed_primary_cannot_authorize_changed_inputs_or_model_settings(scored):
+    from ui.academic_word import _resumed_current
+    data,out,parent,log=scored
+    parent.input_context={"page":"producer-lifecycle","data_key":"actual-data","widgets":{"estimator":"ML","items":["A","B"]}}
+    parent.finished=False
+    current=begin("producer-lifecycle",previous=parent)
+    try:R.displayed(out)
+    finally:R.finish()
+    material=[(i,c)for i,c in enumerate(current.calls)if c["function"]=="fit_python_mirt"]
+    ctx={"page":"producer-lifecycle","data_key":"actual-data","widgets":{"estimator":"ML","items":["A","B"],"postfit_control":"new result view"}}
+    assert _resumed_current(current,ctx,material)
+    assert not _resumed_current(current,dict(ctx,data_key="changed-data"),material)
+    assert not _resumed_current(current,dict(ctx,page="different-page"),material)
+    assert not _resumed_current(current,dict(ctx,widgets=dict(ctx["widgets"],estimator="MAP")),material)
+    assert not _resumed_current(current,dict(ctx,widgets=dict(ctx["widgets"],items=["B","A"])),material)
+
+def test_eap_postprocessing_is_never_a_new_item_calibration():
+    from core.academic_screen_results import primary
+    assert not primary({"module":"core.irt_binary_persons","function":"binary_person_abilities"})
+    assert primary({"module":"core.irt_python_mirt_adapter","function":"fit_python_mirt"})
+    assert primary({"module":"core.irt_binary_item_map","function":"fit_binary_item_map"})

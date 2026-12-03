@@ -147,6 +147,22 @@ def begin(page,raw=None,scored=None,items=()):
                  alerts=alerts,downloads=downloads,panels={},
                  notes=[],figures=[],plotly=[],heading='',existing=[]))
 
+    recorder=R._ACTIVE.get()
+    if recorder is not None:
+        ctx=CTX.get()
+        recorder.input_context=dict(page=page,data_key=data_key,widgets=ctx['widgets'])
+
+
+def _resumed_current(recorder,ctx,material):
+    """An interrupted first calculation is genuine only for its actual inputs."""
+    for index,_ in material:
+        source=getattr(recorder,'recovered_inputs',{}).get(index)
+        if (source and source['page']==ctx['page'] and source['data_key']==ctx['data_key'] and
+                all(key in ctx['widgets'] and ctx['widgets'][key]==value
+                    for key,value in source['widgets'].items())):
+            return True
+    return False
+
 
 def _plotly_png(caption,fig):
     """Render already-computed trace points; no new estimates or curve interpolation."""
@@ -196,7 +212,7 @@ def finish(recorder):
         return  # Scope reason is explicit in the coverage matrix.
     material=[(i,c) for i,c in enumerate(recorder.calls) if primary(c)]
     imported=set(recorder.imported.values())
-    fresh=any(i not in imported for i,c in material)
+    fresh=any(i not in imported for i,c in material) or _resumed_current(recorder,ctx,material)
     if page=='MTK: Karşılaştırma' and comparison_inputs_match(recorder,ctx['source']):fresh=True
     signature=hashlib.sha256(json.dumps([ctx['data_key'],ctx['widgets']],sort_keys=True,default=str).encode()).hexdigest()
     history=st.session_state.setdefault('_academic_history',{});old=history.get(page)
