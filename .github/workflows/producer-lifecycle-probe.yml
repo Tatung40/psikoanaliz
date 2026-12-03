@@ -13,6 +13,7 @@ jobs:
     env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1'}
     steps:
       - uses: actions/checkout@v4
+        with: {fetch-depth: 4}
       - uses: actions/setup-python@v5
         with: {python-version: '3.11', cache: pip}
       - run: python -m pip install -r requirements.txt
@@ -26,6 +27,14 @@ jobs:
           for p in ("docs/UI_TECHNICAL_NOTES.md","validation/REPRODUCIBLE_ANALYSIS_INVENTORY.json"):
               print("GENERATED_FILE="+json.dumps({"path":p,"content":Path(p).read_text()}))
           PY
+      - name: Reproduce original cross-history duplicate without calibration
+        run: |
+          git worktree add --detach /tmp/producer-baseline d4688f2e800fb41f9be33de2f27987ea71159389
+          mkdir -p /tmp/producer-baseline/validation/producer_lifecycle
+          cp validation/producer_lifecycle/identity_probe.py /tmp/producer-baseline/validation/producer_lifecycle/
+          python /tmp/producer-baseline/validation/producer_lifecycle/identity_probe.py 2
+      - name: Verify genuine producer reuse without merging different fits
+        run: python validation/producer_lifecycle/identity_probe.py 1
       - run: python -m pytest -q tests/test_producer_lifecycle.py
       - run: python -m pip install playwright
       - run: python -m playwright install chromium

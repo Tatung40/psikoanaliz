@@ -84,7 +84,10 @@ def run(out):
                     with page.expect_download(timeout=60000)as event:
                         page.get_by_role("button",name=re.compile(r"Veri [+] kod.*ZIP indir")).click()
                     event.value.save_as(str(out/"replay.zip"))
-                    with zipfile.ZipFile(out/"replay.zip")as archive:archive.extractall(out/"offline")
+                    with zipfile.ZipFile(out/"replay.zip")as archive:
+                        replay_manifest=json.loads(archive.read("analysis-input.json"))
+                        assert sum(c["function"]=="fit_python_mirt"for c in replay_manifest["calls"])==1
+                        archive.extractall(out/"offline")
                     import mirt
                     original=install_cache()
                     try:

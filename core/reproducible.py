@@ -165,6 +165,18 @@ def _remember(value, path, refs, keep):
             _remember(getattr(value, field.name), path + [{'@attr': field.name}], refs, keep)
 
 
+def _reference_path(value, references):
+    entry = references.get(id(value))
+    if isinstance(entry, dict):
+        try:
+            if encode(value) != entry['snapshot']:
+                return None
+        except (Unsupported, TypeError, ValueError, RecursionError, OverflowError):
+            return None
+        return entry['path']
+    return entry
+
+
 class Recorder:
     def __init__(self, page, previous=None, others=()):
         self.page, self.calls, self.errors = page, [], []
@@ -204,6 +216,18 @@ class Recorder:
             if isinstance(value, dict):
                 if value.get('@') == 'ref':
                     path = value['path']
+                    # The same actual fitted object can be reached through two
+                    # recorder histories (e.g. WLE -> MAP -> cached WLE). Reuse
+                    # its genuine current producer, not another calibration.
+                    for actual in source.keep:
+                        entry = source.references.get(id(actual))
+                        old_path = entry.get('path') if isinstance(entry, dict) else entry
+                        if old_path != path:
+                            continue
+                        current = _reference_path(actual, self.references)
+                        if (current and 0 <= current[0] < len(self.calls) and
+                                _reference_path(actual, source.references) == path):
+                            return {'@': 'ref', 'path': current}
                     return {'@': 'ref', 'path': [self._import_call(path[0], source)] + path[1:]}
                 return {k: remap(v) for k, v in value.items()}
             if isinstance(value, list):

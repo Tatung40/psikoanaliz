@@ -59,3 +59,14 @@ and the targeted binary-method browser. Existing mandatory workflows and
 `tests/pr_suite.txt` are unchanged. Both canonical generators are run before
 the final PR snapshot. Diagnostic runs and their immutable source commits
 preserve the original failures in addition to `EVIDENCE.json`.
+
+## Cross-history producer identity
+
+The same fitted object can enter the current recorder through the latest page
+history while a cached person table comes from an older history. Dependency
+remapping now reuses the actual identical, already-recorded object and validates
+both mutable snapshots. It never deduplicates calls merely because arguments or
+numerical values match. The focused check prospectively runs the same WLE → MAP
+→ cached WLE sequence on the original code and this code, then checks that
+distinct genuine fits remain distinct. The browser also requires exactly one
+calibration producer in the downloaded replay recipe.

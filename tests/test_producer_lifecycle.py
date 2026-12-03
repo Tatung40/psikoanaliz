@@ -108,3 +108,33 @@ def test_new_fit_identity_never_uses_old_person_table(scored):
     assert second is not first
     pd.testing.assert_frame_equal(second,first)
     assert len(log.read_text().splitlines())==1
+
+def test_switching_back_reuses_actual_calibration_in_replay_chain(scored):
+    data,out,parent,log=scored;saved={"key":("same",),"outcome":out}
+    previous=parent
+    tables=[]
+    for method in ("WLE","MAP","WLE"):
+        current=begin("producer-lifecycle",previous=previous)
+        try:
+            R.displayed(out)  # same order as the real production render()
+            tables.append(view._person_table(saved,data.to_numpy(),out.model,method=method))
+            manifest(current)
+        finally:R.finish()
+        previous=current
+    assert tables[0] is tables[-1]
+    assert len(log.read_text().splitlines())==1
+
+def test_distinct_fits_are_never_deduplicated_by_equal_arguments(scored):
+    data,out,parent,log=scored;saved={"key":("same",),"outcome":out}
+    first=begin("producer-lifecycle",previous=parent)
+    try:people=view._person_table(saved,data.to_numpy(),out.model,method="WLE")
+    finally:R.finish()
+    second=begin("producer-lifecycle")
+    try:
+        other=R.public_call("core.irt_python_mirt_adapter","fit_python_mirt",data.to_numpy(),model=out.model,n_quadpts=61)
+        assert other is not out
+        assert R.restore_cached_producer(people,first)
+        assert sum(c["function"]=="fit_python_mirt" for c in second.calls)==2
+        assert not second.errors
+    finally:R.finish()
+    assert len(log.read_text().splitlines())==2
