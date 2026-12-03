@@ -29,6 +29,9 @@ def _csv(frame):return safe_frame(frame).to_csv(index=False).encode('utf-8-sig')
 def _person_table(saved, responses, model, identifiers=None, method='EAP'):
     """Session-local derived scores; person controls never enter the item-fit key."""
     key=(saved['key'],SCORING_VERSION,model,method)
+    if model in ('GRM','PCM','GPCM','NRM') and method!='EAP':
+        from core.irt_polytomous_methods import SCORING_VERSION as poly_version
+        key+=(poly_version,)
     cache=st.session_state.setdefault('python_mirt_person_scores',{})
     sources=st.session_state.setdefault('python_mirt_person_score_sources',{})
     from core.reproducible import _ACTIVE
@@ -51,7 +54,8 @@ def _person_table(saved, responses, model, identifiers=None, method='EAP'):
         people=binary_person_abilities(saved['outcome'],responses,identifiers=identifiers)
     else:
         from core.reproducible import public_call
-        people=public_call('core.irt_binary_methods','person_scores',saved['outcome'],responses,
+        module='core.irt_polytomous_methods' if model in ('GRM','PCM','GPCM','NRM') else 'core.irt_binary_methods'
+        people=public_call(module,'person_scores',saved['outcome'],responses,
                           method=method,identifiers=identifiers)
     cache[key]=people
     sources[key]=(current,tuple(current.errors[error_start:]) if current is not None else ())
@@ -105,6 +109,9 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
         estimation=st.radio('Madde Parametresi Kestirimi',['ML','MAP'],key=f'python_mirt_estimation_{model}',horizontal=True)
     if model in ('1PL','2PL','3PL','4PL'):
         person_method=st.radio('Birey Yetenek Kestirimi',['EAP','MAP','MLE','WLE','EAPsum'],key=f'python_mirt_person_method_{model}',horizontal=True)
+    if model in ('GRM','PCM','GPCM','NRM'):
+        from core.irt_polytomous_methods import supported_methods
+        person_method=st.radio('Birey Yetenek Kestirimi',supported_methods(model),key=f'python_mirt_person_method_{model}',horizontal=True)
     if model=='Rasch':st.info('Rasch: a=1; θ~N(0,1). Yerel serbest-σ Rasch ekranından ayrıdır.')
     if model in BINARY:
         from core.irt_binary_usage_policy import evidence_note
@@ -255,6 +262,8 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
     if model in ('1PL','2PL','3PL','4PL'):
         report.metadata['Birey kestirimi']=person_method
         if model=='1PL':report.metadata['1PL tanımlaması']='Ortak a' if common_discrimination else 'Sabit a = 1'
+    if model in ('GRM','PCM','GPCM','NRM') and person_method!='EAP':
+        report.metadata['Birey kestirimi']=person_method
     if _additional_map(saved['outcome']):
         report.metadata['Klasik ML model seçimi']='KAPALI (MAP)'
         report.metadata['Madde önseli']='b ~ N(0,2)' if model=='1PL' and not common_discrimination else 'a ~ LogNormal(0,.5); b düz kutu önseli'
@@ -376,7 +385,7 @@ def _polytomous_inference(saved,report,cols,model):
     from core.polytomous_inference import parameter_table,export_bundle,_cache_key
     store=st.session_state.setdefault('python_mirt_poly_inference',{})
     entry=store.get(model)
-    key=(saved.get('key'),_cache_key(saved['outcome'],cols))
+    key=(saved.get('key'),_cache_key(saved['outcome'],cols),report.metadata.get('Birey kestirimi','EAP'))
     if not entry or entry['key']!=key:
         table,reason=parameter_table(saved['outcome'],cols)
         files=export_bundle(table,report) if table is not None else None

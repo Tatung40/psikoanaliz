@@ -1,0 +1,247 @@
+{
+  "reference_run": 46995497793,
+  "source_recovery_run": 46997057373,
+  "R_reexecutions": 0,
+  "item_calibrations": 0,
+  "Monte_Carlo": 0,
+  "models": {
+    "GRM": {
+      "MAP": {
+        "compared": 38,
+        "theta_max": 0.0000021308588378232685,
+        "uncertainty_max": 0.000021409660449611678,
+        "Python_KKT": 0.000008331220158197539,
+        "R_KKT": 0.0000033944580479783326,
+        "theta_pass": true,
+        "uncertainty_pass": true,
+        "passed": true,
+        "refused_rows": [],
+        "unexplained_rows": [],
+        "refined_rows": [],
+        "derivative_audit": [],
+        "raw_SE_max": 0.000021409660449611678
+      },
+      "ML": {
+        "compared": 35,
+        "theta_max": 0.0000029519058659666086,
+        "uncertainty_max": 0.1297271499980277,
+        "Python_KKT": 0.0000070955685771423305,
+        "R_KKT": 0.0000025365309852531936,
+        "theta_pass": true,
+        "uncertainty_pass": false,
+        "passed": false,
+        "refused_rows": [
+          33,
+          34,
+          35
+        ],
+        "unexplained_rows": [],
+        "refined_rows": [],
+        "derivative_audit": [],
+        "raw_SE_max": 0.1297271499980277
+      },
+      "WLE": {
+        "compared": 38,
+        "theta_max": 0.0000017041685822505315,
+        "uncertainty_max": 0.19698677391643926,
+        "Python_KKT": 5.623590482173313e-7,
+        "R_KKT": 0.0000025629098843182874,
+        "theta_pass": true,
+        "uncertainty_pass": false,
+        "passed": false,
+        "refused_rows": [],
+        "unexplained_rows": [],
+        "refined_rows": [],
+        "derivative_audit": [],
+        "raw_SE_max": 0.19698677391643926
+      }
+    },
+    "PCM": {
+      "MAP": {
+        "compared": 38,
+        "theta_max": 0.0000018782591806321136,
+        "uncertainty_max": 0.000037529703481919974,
+        "Python_KKT": 0.000009774794307304546,
+        "R_KKT": 0.000003495408407161449,
+        "theta_pass": true,
+        "uncertainty_pass": true,
+        "passed": true,
+        "refused_rows": [],
+        "unexplained_rows": [],
+        "refined_rows": [],
+        "derivative_audit": [],
+        "raw_SE_max": 0.000037529703481919974
+      },
+      "ML": {
+        "compared": 34,
+        "theta_max": 0.000002137600180474042,
+        "uncertainty_max": 0.00002922552536588352,
+        "Python_KKT": 0.000009343832374497651,
+        "R_KKT": 0.000002908446816718424,
+        "theta_pass": true,
+        "uncertainty_pass": true,
+        "passed": true,
+        "refused_rows": [
+          20,
+          26,
+          33,
+          34
+        ],
+        "unexplained_rows": [],
+        "refined_rows": [],
+        "derivative_audit": [],
+        "raw_SE_max": 0.00002922552536588352
+      },
+      "WLE": {
+        "compared": 38,
+        "theta_max": 0.000002010754279968552,
+        "uncertainty_max": 0.03720662755538995,
+        "Python_KKT": 9.941381051703502e-7,
+        "R_KKT": 0.0000030590374677785803,
+        "theta_pass": true,
+        "uncertainty_pass": false,
+        "passed": false,
+        "refused_rows": [],
+        "unexplained_rows": [],
+        "refined_rows": [],
+        "derivative_audit": [],
+        "raw_SE_max": 0.03720662755538995
+      }
+    },
+    "GPCM": {
+      "MAP": {
+        "compared": 38,
+        "theta_max": 0.0000013697898607611947,
+        "uncertainty_max": 0.000045970480774704114,
+        "Python_KKT": 0.000007928875334073382,
+        "R_KKT": 0.000004784963536508258,
+        "theta_pass": true,
+        "uncertainty_pass": true,
+        "passed": true,
+        "refused_rows": [],
+        "unexplained_rows": [],
+        "refined_rows": [
+          5,
+          8,
+          24
+        ],
+        "derivative_audit": [
+          {
+            "row": 5,
+            "analytic_score": -1.235186564141344e-9,
+            "numerical_score": 8.881784197001252e-12,
+            "score_error": 1.2440683483383452e-9,
+            "hessian": 7.452360686827704,
+            "numerical_hessian": 7.452360506476907,
+            "hessian_relative_error": 2.420049217934544e-8
+          },
+          {
+            "row": 8,
+            "analytic_score": -1.2479102196039094e-9,
+            "numerical_score": -8.881784197001252e-12,
+            "score_error": 1.239028435406908e-9,
+            "hessian": 7.437802589857146,
+            "numerical_hessian": 7.437802462817444,
+            "hessian_relative_error": 1.7080273359028026e-8
+          },
+          {
+            "row": 24,
+            "analytic_score": -1.2638053936697702e-9,
+            "numerical_score": -1.7763568394002505e-11,
+            "score_error": 1.2460418252757677e-9,
+            "hessian": 7.615641602173082,
+            "numerical_hessian": 7.615641450797739,
+            "hessian_relative_error": 1.9876899581000615e-8
+          }
+        ],
+        "raw_SE_max": 0.000045970480774704114
+      },
+      "ML": {
+        "compared": 35,
+        "theta_max": 0.0000031327286662552467,
+        "uncertainty_max": 0.00004412972595579934,
+        "Python_KKT": 0.000009672760370449396,
+        "R_KKT": 0.000004167377554153973,
+        "theta_pass": true,
+        "uncertainty_pass": true,
+        "passed": true,
+        "refused_rows": [
+          33,
+          34,
+          38
+        ],
+        "unexplained_rows": [],
+        "refined_rows": [],
+        "derivative_audit": [],
+        "raw_SE_max": 0.00004412972595579934
+      },
+      "WLE": {
+        "compared": 38,
+        "theta_max": 0.0000019205995132054454,
+        "uncertainty_max": 0.03934600217929329,
+        "Python_KKT": 0.0000013632828199661162,
+        "R_KKT": 0.00000439914771277472,
+        "theta_pass": true,
+        "uncertainty_pass": false,
+        "passed": false,
+        "refused_rows": [],
+        "unexplained_rows": [],
+        "refined_rows": [],
+        "derivative_audit": [],
+        "raw_SE_max": 0.03934600217929329
+      }
+    },
+    "NRM": {
+      "MAP": {
+        "compared": 38,
+        "theta_max": 0.000001927100489851341,
+        "uncertainty_max": 0.000016641382809101657,
+        "Python_KKT": 0.0000054930460180457885,
+        "R_KKT": 0.0000029476776575165786,
+        "theta_pass": true,
+        "uncertainty_pass": true,
+        "passed": true,
+        "refused_rows": [],
+        "unexplained_rows": [],
+        "refined_rows": [],
+        "derivative_audit": [],
+        "raw_SE_max": 0.000016641382809101657
+      },
+      "ML": {
+        "compared": 35,
+        "theta_max": 0.0000020952361607928793,
+        "uncertainty_max": 0.0001454609547304475,
+        "Python_KKT": 0.000004382094687116478,
+        "R_KKT": 0.0000019198154177502147,
+        "theta_pass": true,
+        "uncertainty_pass": true,
+        "passed": true,
+        "refused_rows": [
+          32,
+          33,
+          34
+        ],
+        "unexplained_rows": [],
+        "refined_rows": [],
+        "derivative_audit": [],
+        "raw_SE_max": 0.0001457215200448836
+      },
+      "WLE": {
+        "compared": 38,
+        "theta_max": 0.0000019834790054851226,
+        "uncertainty_max": 0.09747055731476872,
+        "Python_KKT": 4.4430237267079065e-7,
+        "R_KKT": 0.0000020540902312404796,
+        "theta_pass": true,
+        "uncertainty_pass": false,
+        "passed": false,
+        "refused_rows": [],
+        "unexplained_rows": [],
+        "refined_rows": [],
+        "derivative_audit": [],
+        "raw_SE_max": 0.09747055731476872
+      }
+    }
+  },
+  "seconds": 0.18688788200000062
+}

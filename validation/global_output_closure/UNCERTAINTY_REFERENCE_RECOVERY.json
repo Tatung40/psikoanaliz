@@ -1,0 +1,9 @@
+{
+  "status": "PROSPECTIVE / BEFORE EXPECTED-INFORMATION EXECUTION",
+  "finding": "Actual R mirt1.48 fscores.internal.R lines131-138 and172-178 do not forward expected.info during response.pattern recursion; lines452-453 define expected-info SE as1/sqrt(testinfo(object,theta)). Original comparison therefore received default curvature SE despite requesting expected.info=TRUE.",
+  "source": "https://github.com/philchalmers/mirt/blob/v1.48/R/fscores.internal.R",
+  "rejected_hypothesis": "Native ML/WLE generic SE differ from public expected-information SE: cached diagnostic found them equal here; no production correction to those formulas is justified.",
+  "recovery": "Actual documented mirt::testinfo on genuine observed-item fixed-coefficient objects at original fscores modes; no rescoring, EM, item covariance or changed parameter flags claimed.",
+  "gates": "Original theta1e-3, SE1e-5+1e-3*abs(R), KKT1e-5 and refusal gates unchanged.",
+  "preserve": "All original curvature outputs and failures retained; expected and weighted-curvature uncertainty are NOT COMPARABLE, never retroactively relabelled equivalent."
+}
