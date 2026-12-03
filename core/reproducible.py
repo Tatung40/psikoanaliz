@@ -185,11 +185,23 @@ class Recorder:
         self.others = tuple(o for o in others if o is not None and o.page != page)
         self.imported = {}
         self.references, self.keep = {}, []
+        self.on_record = None
 
     def _source(self, value):
-        for source in ((self.previous,) if self.previous is not None else ()) + self.others:
+        # A Streamlit rerun may interrupt a page before finish(). Search those
+        # real unfinished recorders too; never synthesize a producer.
+        pending = list(((self.previous,) if self.previous is not None else ()) + self.others)
+        seen = set()
+        while pending:
+            source = pending.pop(0)
+            if id(source) in seen:
+                continue
+            seen.add(id(source))
             if id(value) in source.references:
                 return source
+            if source.previous is not None:
+                pending.append(source.previous)
+            pending.extend(source.others)
         return None
 
     def _import_dependencies(self, value):
@@ -261,6 +273,8 @@ class Recorder:
                     module, name = identity or (function.__module__, function.__name__)
                     self.calls.append({'module': module, 'function': name, **payload})
                     _remember(result, [i], self.references, self.keep)
+                    if self.on_record is not None:
+                        self.on_record(self)
             return result
         finally:
             _BUSY.reset(token)

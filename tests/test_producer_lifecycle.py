@@ -163,3 +163,44 @@ def test_report_bundle_follows_actual_new_fit_not_just_equal_settings(tmp_path,m
     assert app.session_state["_repro_history"].manifest()["status"]=="GENERATED / UNVERIFIED"
     assert len(log.read_text().splitlines())==2  # exactly one lookup for each explicit Calculate click
     assert {"python_mirt_bundle_xlsx_2PL","python_mirt_bundle_zip_2PL","python_mirt_2pl_academic_word","repro_py","repro_zip"}<={d.key for d in app.get("download_button")}
+
+@pytest.mark.parametrize("model,estimation,method,profile",[
+    ("2PL","ML","EAP",None),("2PL","ML","MAP",None),("2PL","ML","MLE",None),
+    ("2PL","ML","WLE",None),("2PL","ML","EAPsum",None),
+    ("1PL","MAP","EAP","Ortak a"),("1PL","MAP","EAP","Sabit a = 1"),
+    ("2PL","MAP","EAP",None),("4PL","ML","WLE",None)])
+def test_first_click_survives_rerun_after_fit_before_page_finish(model,estimation,method,profile,tmp_path,monkeypatch):
+    from streamlit.testing.v1 import AppTest
+    from pathlib import Path
+    data,_=archived(model,estimation,profile=="Ortak a")
+    log=tmp_path/"lookups.jsonl"
+    original=install_cache(log);cached=mirt.fit_mirt;mirt.fit_mirt=original
+    monkeypatch.setattr(mirt,"fit_mirt",cached)
+    interrupted=[];displayed=view.record_displayed
+    def interrupt(*values):
+        if any(getattr(v,"engine",None)=="python_mirt"for v in values) and not interrupted:
+            interrupted.append(True)
+            view.st.rerun()  # the real producer returned, but page-end capture never ran
+        return displayed(*values)
+    monkeypatch.setattr(view,"record_displayed",interrupt)
+    page="MTK: Python mirt "+model
+    app=AppTest.from_file(str(Path(__file__).resolve().parents[1]/"app.py"),default_timeout=180)
+    state=dict(raw_df=data,scored_df=data.copy(),item_cols=list(data),id_col=None,group_col=None,is_dichotomous=True,nav_page=page)
+    state["python_mirt_person_method_"+model]=method
+    state["python_mirt_estimation_"+model]=estimation
+    if profile:state["python_mirt_profile_1PL"]=profile
+    for k,v in state.items():app.session_state[k]=v
+    app.run()
+    app.button(key="python_mirt_start_"+model).click().run()
+    assert interrupted==[True]
+    assert not app.exception,app.exception
+    rec=app.session_state["_repro_history"];manifest=rec.manifest()
+    assert not rec.errors,rec.errors
+    assert manifest["status"]=="GENERATED / UNVERIFIED",manifest["unsupported"]
+    assert sum(c["function"]=="fit_python_mirt" or c["function"]=="fit_binary_item_map"for c in manifest["calls"])==1
+    keys={d.key for d in app.get("download_button")}
+    word="python_mirt_2pl_academic_word" if model=="2PL" else "academic_word"
+    assert {word,"repro_py","repro_zip","python_mirt_persons_csv_"+model,"python_mirt_persons_xlsx_"+model}<=keys
+    assert len(log.read_text().splitlines())==1
+    if model=="4PL":
+        assert app.session_state["python_mirt_fit_4PL"]["refinement_4pl_ml"] is not None
