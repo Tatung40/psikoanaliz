@@ -375,6 +375,39 @@ def displayed(*values):
         _remember(value, [index] + path[1:], recorder.references, recorder.keep)
 
 
+def restore_cached_producer(value, source=None):
+    """Restore only an actual recorded producer; never import historical errors.
+
+    Cache owners may retain the recorder which produced a derived value. A
+    missing or changed snapshot returns False so the owner can recompute that
+    postprocessing from its genuine dependencies. Existing current-run errors
+    are untouched.
+    """
+    recorder = _ACTIVE.get()
+    if recorder is None:
+        return False
+    others = recorder.others
+    try:
+        if source is not None and source is not recorder:
+            recorder.others = (*others, source)
+        displayed(value)
+        entry = recorder.references.get(id(value))
+        if entry is None:
+            return False
+        if isinstance(entry, dict):
+            if encode(value) != entry['snapshot']:
+                return False
+            path = entry['path']
+        else:
+            path = entry
+        return bool(path and isinstance(path[0], int) and
+                    0 <= path[0] < len(recorder.calls))
+    except (Unsupported, TypeError, ValueError, RecursionError, OverflowError):
+        return False
+    finally:
+        recorder.others = others
+
+
 def finish():
     recorder = _ACTIVE.get()
     _ACTIVE.set(None)

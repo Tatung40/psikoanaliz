@@ -43,6 +43,9 @@ def run(out):
                 try:
                     upload(page,server.port,source);nav(page,"İki Kategorili Modeller › 2PL");wait_idle(page)
                     expect(page.get_by_role("radio",name="ML",exact=True)).to_be_checked()
+                    expect(page.get_by_role("radio",name="EAP",exact=True)).to_be_checked()
+                    pick(page.get_by_role("radiogroup",name="Birey Yetenek Kestirimi",exact=True),"WLE");settle(page)
+                    selected_method="WLE"
                     page.get_by_role("button",name="Hesapla",exact=True).click()
                     page.get_by_role("button",name="Birey yetenekleri — CSV",exact=True).wait_for(timeout=180000);wait_idle(page)
                     before=download(page,"Madde parametreleri — CSV",out).read_bytes()
@@ -50,9 +53,12 @@ def run(out):
                     for method in ("EAP","MAP","MLE","WLE","EAPsum","WLE"):
                         wait_idle(page)
                         group=page.get_by_role("radiogroup",name="Birey Yetenek Kestirimi",exact=True)
-                        if method!="EAP":
+                        if method!=selected_method:
                             pick(group,method)
-                            page.get_by_role("heading",name=re.compile(r"^Birey Yetenek Kestirimleri(?: \(θ\))? — "+re.escape(method)+"$")).wait_for(timeout=180000);settle(page)
+                            if method!="EAP":
+                                page.get_by_role("heading",name=re.compile(r"^Birey Yetenek Kestirimleri(?: \(θ\))? — "+re.escape(method)+"$")).wait_for(timeout=180000)
+                            settle(page)
+                            selected_method=method
                         people=pd.read_csv(download(page,"Birey yetenekleri — CSV",out))
                         expected=person_scores(frozen,data.to_numpy(),method=method)
                         assert len(people)==len(data) and people.Birey.tolist()==expected.Birey.tolist()

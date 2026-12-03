@@ -28,7 +28,7 @@ def _csv(frame):return safe_frame(frame).to_csv(index=False).encode('utf-8-sig')
 
 def _person_table(saved, responses, model, identifiers=None, method='EAP'):
     """Session-local derived scores; person controls never enter the item-fit key."""
-    key=(saved['key'],SCORING_VERSION,model,method)
+    key=(saved['key'],SCORING_VERSION,model,method,id(saved['outcome'].fit))
     if model in ('GRM','PCM','GPCM','NRM') and method!='EAP':
         from core.irt_polytomous_methods import SCORING_VERSION as poly_version
         key+=(poly_version,)
@@ -37,19 +37,14 @@ def _person_table(saved, responses, model, identifiers=None, method='EAP'):
     from core.reproducible import _ACTIVE
     current=_ACTIVE.get()
     if key in cache:
-        source,errors=sources.get(key,(None,()))
-        others=current.others if current is not None else ()
-        try:
-            if current is not None and source is not None and source is not current:
-                current.others=(*others,source)
-            record_displayed(cache[key])
-            if current is not None:
-                for error in errors:
-                    if error not in current.errors:current.errors.append(error)
-        finally:
-            if current is not None:current.others=others
-        return cache[key]
-    error_start=len(current.errors) if current is not None else 0
+        from core.reproducible import restore_cached_producer
+        source,_=sources.get(key,(None,()))
+        if current is None or restore_cached_producer(cache[key],source):
+            return cache[key]
+        # An orphan or edited derived table is not a replay dependency. Re-score
+        # from the existing fitted outcome; never re-run item calibration.
+        cache.pop(key,None)
+        sources.pop(key,None)
     if method=='EAP':
         people=binary_person_abilities(saved['outcome'],responses,identifiers=identifiers)
     else:
@@ -58,7 +53,7 @@ def _person_table(saved, responses, model, identifiers=None, method='EAP'):
         people=public_call(module,'person_scores',saved['outcome'],responses,
                           method=method,identifiers=identifiers)
     cache[key]=people
-    sources[key]=(current,tuple(current.errors[error_start:]) if current is not None else ())
+    sources[key]=(current,())
     return people
 
 
