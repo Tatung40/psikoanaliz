@@ -22,7 +22,8 @@ def enrich(outcome,result):
   if outcome["settings"]!=dict(n_quadpts=15,max_iter=1000,tol=1e-7)or not fit.converged or outcome.get("missing")is not None:return out
   data=x.to_numpy();S=np.asarray(outcome["covariance"],float)
   if not np.isin(data,[0,1]).all()or S.shape!=(2,2)or not np.array_equal(np.diag(S),[1.,1.]):return out
-  if not np.array_equal(np.asarray(fit.latent_mean),np.zeros(2)):return out
+  mean=getattr(fit,"latent_mean",None)  # Native fixed-zero mean is also represented by an absent/None field.
+  if mean is not None and not np.array_equal(np.asarray(mean),np.zeros(2)):return out
   proof=json.loads((ROOT/ASSETS[0]).read_text());record=proof.get(case,{})
   if not record.get("passed")or not all(record.get("gates",{}).values()):return out
   slopes=np.asarray(fit.model.parameters["slopes"],float);d=np.asarray(fit.model.parameters["intercepts"],float)
