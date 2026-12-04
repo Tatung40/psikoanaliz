@@ -92,10 +92,15 @@ def test_actual_first_click_item_outputs_and_offline_replay(name,tmp_path,monkey
  from docx import Document
  from tests.test_equating_replay_lifecycle import replay
  import ui.irt_python_library_view as V
- calls=[];real=V.fit_python_mirt
+ calls=[]
+ if name=="1PL":
+  import core.irt_binary_item_map as target
+  fit_function="fit_binary_item_map"
+ else:target=V;fit_function="fit_python_mirt"
+ real=getattr(target,fit_function)
  @wraps(recorded(real),updated=())
  def observed(*a,**kw):calls.append(name);return real(*a,**kw)
- monkeypatch.setattr(V,"fit_python_mirt",observed)
+ monkeypatch.setattr(target,fit_function,observed)
  if name=="1PL":frame=pd.read_csv(ROOT/"tests/fixtures/irt_b10/data_irt1pl_ok.csv").astype(int)
  else:
   x,_,_=nominal_inputs();frame=pd.DataFrame(np.array(list("ABCD"))[x.astype(int)],columns=[f"M{i+1:02}"for i in range(8)])
@@ -111,7 +116,7 @@ def test_actual_first_click_item_outputs_and_offline_replay(name,tmp_path,monkey
  assert calls==[name]
  fit=at.session_state[f"python_mirt_fit_{name}"]["outcome"].fit;assert fit.converged
  rec=at.session_state["_repro_pages"][page];assert not rec.errors,rec.errors
- names=[c["function"]for c in rec.calls];assert names.count("fit_python_mirt")==1,names
+ names=[c["function"]for c in rec.calls];assert names.count(fit_function)==1,names
  if name=="1PL":
   table=at.session_state["python_mirt_bundle"][name]["inference"];assert table is not None
   column="Posterior eğrilik SS";idx=names.index("curvature_table");expr=f'results[{idx}][0]["{column}"].tolist()'
@@ -134,3 +139,9 @@ def test_actual_first_click_item_outputs_and_offline_replay(name,tmp_path,monkey
  np.testing.assert_allclose(json.loads((tmp_path/"actual.json").read_text()),table[column],rtol=0,atol=1e-8)
  at.run();assert not at.exception and calls==[name]
  assert at.session_state["_academic_history"][page]["docx"]is docx
+
+ if name=="1PL":
+  at.radio(key="python_mirt_person_method_1PL").set_value("WLE").run()
+  assert not at.exception and calls==[name]
+  assert not at.session_state["_repro_pages"][page].errors
+  assert at.session_state["_academic_history"][page]["docx"]is not docx
