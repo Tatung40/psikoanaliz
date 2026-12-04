@@ -2,7 +2,7 @@ args<-commandArgs(TRUE);root<-args[1]
 suppressPackageStartupMessages({library(mirt);library(kequate);library(jsonlite)})
 stopifnot(as.character(packageVersion("mirt"))=="1.48",as.character(packageVersion("kequate"))=="1.6.4")
 write_json(list(R=R.version.string,mirt=as.character(packageVersion("mirt")),kequate=as.character(packageVersion("kequate"))),file.path(root,"VERSIONS.json"),auto_unbox=TRUE)
-for(case in c("1PL_fixed","2PL")){
+for(case in c("1PL_fixed","1PL_common","2PL")){
  d<-file.path(root,case)
  tryCatch({
   dat<-read.csv(file.path(d,"data.csv"),check.names=FALSE);sv<-read.csv(file.path(d,"R_values.csv"),check.names=FALSE)
@@ -19,7 +19,7 @@ for(case in c("1PL_fixed","2PL")){
   stopifnot(identical(names(sv),names(template)),all(vapply(names(template),function(n)identical(class(sv[[n]]),class(template[[n]])),TRUE)),identical(sv$value,oldvalue))
   grid<-read.csv(file.path(root,"integration.csv"))
   constraints<-if(common)list(sv$parnum[sv$name=="a1"])else list()
-  fit<-mirt(dat,mod,itemtype="2PL",pars=sv,constrain=constraints,quadpts=61,TOL=NaN,SE=TRUE,SE.type="Richardson",verbose=FALSE,
+  fit<-mirt(dat,mod,itemtype="2PL",pars=sv,constrain=constraints,quadpts=61,TOL=NaN,SE=TRUE,SE.type="Oakes",verbose=FALSE,
    technical=list(info_if_converged=FALSE,customTheta=matrix(grid$theta),customPriorFun=function(Theta,Etable)grid$weight))
   V<-extract.mirt(fit,"vcov");center<-extract.mirt(fit,"parvec")
   groups<-lapply(strsplit(rownames(V),".",fixed=TRUE),function(z)as.integer(z[-1]))
@@ -30,6 +30,9 @@ for(case in c("1PL_fixed","2PL")){
   clean<-mirt(dat,mod,itemtype="2PL",pars=sv,constrain=constraints,quadpts=61,TOL=NaN,SE=FALSE,verbose=FALSE,
    technical=list(customTheta=matrix(grid$theta),customPriorFun=function(Theta,Etable)grid$weight))
   stopifnot(max(abs(mod2values(clean)$value-sv$value))<=1e-12)
+  original<-fromJSON(file.path(d,"R_report.json"))
+  likelihood_identity<-abs(extract.mirt(clean,"logLik")-original$logLik)
+  stopifnot(likelihood_identity<=1e-8)
   map<-function(v){
    val<-sv$value;for(j in seq_along(groups))val[match(groups[[j]],sv$parnum)]<-v[j]
    a<-val[sv$name=="a1"];b<- -val[sv$name=="d"]/a
@@ -48,7 +51,7 @@ for(case in c("1PL_fixed","2PL")){
    err<-max(err,max(abs(J[,j]-(map(up)-map(dn))/(2*h))))
   }
   stopifnot(err<=1e-8)
-  write_json(list(passed=TRUE,center=unname(target),covariance=unname(J%*%V%*%t(J)),native_covariance=unname(V),labels=rownames(V),Jacobian=unname(J),Jacobian_max=err,postSE_state_drift=postSE_drift,
+  write_json(list(passed=TRUE,center=unname(target),covariance=unname(J%*%V%*%t(J)),native_covariance=unname(V),labels=rownames(V),Jacobian=unname(J),Jacobian_max=err,postSE_state_drift=postSE_drift,information_method="Oakes",likelihood_identity=likelihood_identity,
    probability=lapply(seq_len(K),function(i)unname(probtrace(extract.item(clean,i),matrix(c(-3,0,3))))),new_calibrations=0),file.path(d,"R_covariance.json"),digits=NA,auto_unbox=TRUE,matrix="rowmajor")
  },error=function(e)write_json(list(passed=FALSE,error=conditionMessage(e)),file.path(d,"R_covariance.json"),auto_unbox=TRUE))
 }

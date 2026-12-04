@@ -24,8 +24,8 @@ jobs:
       - name: Restore original raw artifact with supported GitHub action
         uses: actions/download-artifact@v4
         with:
-          name: batch4-raw-bcf1a4459269c467062dd2d1cd2624b1f4c9b5c3
-          run-id: 47306145698
+          name: batch4-raw-15b9bfb5192721b064addc81aedb9d28338d757a
+          run-id: 47339303285
           github-token: ${{ github.token }}
           path: validation-output/batch4
       - name: Restore omitted synthetic inputs without rerunning calculations
