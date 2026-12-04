@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "phase": "PROSPECTIVE / NO EG LINEAR SEE RESULTS OBSERVED",
+  "baseline": "3919426e4c0e0089ee0e6213e734597225be9847",
+  "method": "Analytic equivalent-groups linear SEE as implemented by actual equate2.0.9::equate(type=linear,boot=FALSE). Braun/Holland reference in package source; no new statistical method.",
+  "source": "https://github.com/cran/equate/blob/6f5dc04273ebc17de40f2153da377d672928f8fd/R/linear.R",
+  "fixtures": [
+    "validation/equating/fixtures/ctt_eg.csv",
+    "validation/equating/fixtures/ctt_eg_unequal.csv"
+  ],
+  "scope": "Independent equivalent groups with genuine unsmoothed frequency counts; same N-1 variance and population central standardized third/fourth moments convention as equate. Compare every X score; matched unequal support/sample sizes. No SG/NEAT/kernel SEE claim.",
+  "criteria": {
+    "SEE_absolute_max": 1e-9,
+    "equated_score_absolute_max": 1e-9,
+    "frequency_counts": "exact",
+    "versions": "equate2.0.9"
+  },
+  "refusal": "noninteger/negative/nonfinite counts, N<=1, degenerate X/Y variance, nonfinite or negative analytical variance refused; no clipping; no imputation",
+  "inferential": "Asymptotic analytic SEE, not new confidence interval coverage. CIs remain withheld, no general finite-sample inferential certificate.",
+  "budget": {
+    "attempts": 1,
+    "R_seconds": 60,
+    "item_calibrations": 0,
+    "Monte_Carlo": 0
+  },
+  "production": "Only enable after all numerical gates pass. Same result table/exports/Word/ZIP/replay; no refit or extra analysis. Explicit result-specific CI limitation retained."
+}
