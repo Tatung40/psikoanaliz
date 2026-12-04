@@ -6,5 +6,12 @@
     "failure": "New test assumed ui.ctt_compute was a directly recorded public producer; actual instrumentation records the scientific core.equating_ctt/equating_uncertainty calls.",
     "correction": "Replay actual AppTest recorder, require exactly one equate_groups and one eg_linear_see, compare all original first-click numerical table columns in a fresh process. No fabricated producer registration or reduced numerical assertion.",
     "scope": "Software acceptance only; no R/science reruns."
+  },
+  {
+    "run": 47288926372,
+    "source": "ab6f79191dfe7bd51ab5d3933d8a5c9e4397b785",
+    "result": "1passed /1failed",
+    "failure": "New test expected a generic academic_word button. The actual equating route deliberately preserves its specialized eq_dl_Test Eşitleme: KTK_docx exporter; shared finish() avoids a duplicate.",
+    "correction": "Require the real specialized Word download and exact six-decimal SEE values in its actual document, retain all other exports/cache/replay assertions. No production suppression, fake provenance, or relaxed scientific tolerance."
   }
 ]

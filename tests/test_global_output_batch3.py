@@ -56,9 +56,10 @@ def test_actual_first_click_see_exports_cache_and_offline_replay(tmp_path):
  assert col.encode()in bundle["csv"]
  with zipfile.ZipFile(io.BytesIO(bundle["zip"]))as z:
   assert z.read("sonuclar.csv")==bundle["csv"]and z.read("sonuclar.xlsx")==bundle["xlsx"]
- assert {"academic_word","repro_py","repro_zip"}<={b.key for b in at.get("download_button")}
- academic=Document(io.BytesIO(at.session_state["_academic_history"]["Test Eşitleme: KTK"]["docx"]))
- assert any(col==cell.text for table in academic.tables for row in table.rows for cell in row.cells)
+ # This route retains its existing specialized academic exporter; finish() deliberately avoids a duplicate button.
+ assert {"eq_dl_Test Eşitleme: KTK_docx","repro_py","repro_zip"}<={b.key for b in at.get("download_button")}
+ se_cells=[row.cells[2].text for table in doc.tables if table.rows[0].cells[-1].text==col for row in table.rows[1:]]
+ assert se_cells==[f"{v:.6f}" for v in tab[col]]
  # Rerun uses identical cached result/bundle, not a second analysis.
  at.run();assert not at.exception
  assert at.session_state[V.KEY]["Test Eşitleme: KTK"]["bundle"]["docx"]is bundle["docx"]
