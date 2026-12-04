@@ -386,13 +386,20 @@ def _polytomous_inference(saved,report,cols,model):
     key=(saved.get('key'),_cache_key(saved['outcome'],cols),report.metadata.get('Birey kestirimi','EAP'))
     if not entry or entry['key']!=key:
         table,reason=parameter_table(saved['outcome'],cols)
-        files=export_bundle(table,report) if table is not None else None
-        entry=store[model]={'key':key,'table':table,'reason':reason,'files':files}
+        from core.polytomous_observed_uncertainty import covariance_table
+        covariance=covariance_table(saved['outcome'],cols)
+        files=export_bundle(table,report,covariance=covariance) if table is not None else None
+        entry=store[model]={'key':key,'table':table,'reason':reason,'files':files,'covariance':covariance}
     with st.expander('Madde parametresi SH ve %95 Wald GA (politomöz)',expanded=False):
         if entry['table'] is None:st.info(entry['reason']);return
         record_displayed(entry['table'])
         st.dataframe(safe_frame(entry['table']),hide_index=True,use_container_width=True)
-        st.caption('SCOPED CERTIFIED yalnız P4-C1 kapsamında: N=2000, 10 madde, 4 kategori, ML, 21 düğüm, max_iter 500, tol 1e-4; NRM yalnız Oakes SH. Diğer tüm durumlar NOT CERTIFIED; SH/GA boş bırakılır, nokta kestirimleri korunur.')
+        if entry.get('covariance') is not None:
+            st.caption('Güven aralıkları bu analiz kapsamında raporlanmaz.')
+            record_displayed(entry['covariance'])
+            st.dataframe(safe_frame(entry['covariance']),hide_index=True,use_container_width=True)
+        else:
+            st.caption('SCOPED CERTIFIED yalnız P4-C1 kapsamında: N=2000, 10 madde, 4 kategori, ML, 21 düğüm, max_iter 500, tol 1e-4; NRM yalnız Oakes SH. Diğer tüm durumlar NOT CERTIFIED; SH/GA boş bırakılır, nokta kestirimleri korunur.')
         st.download_button('Parametre SH/GA — CSV',_csv(entry['table']),f'{model}_parameter_se_ci.csv','text/csv',key=f'python_mirt_poly_ci_csv_{model}',on_click='ignore')
         excel,archive=entry['files']
         st.download_button('Parametre SH/GA — Excel',excel,f'{model}_parameter_se_ci.xlsx',key=f'python_mirt_poly_ci_xlsx_{model}',on_click='ignore')

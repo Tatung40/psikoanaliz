@@ -10,8 +10,18 @@ def build():
  eligible=bool(proof["passed"]and(ROOT/"core/equating_uncertainty.py").is_file())
  view=(ROOT/"ui/equating_view.py").read_text()
  eligible=eligible and 'tab["SEE (analitik, EG)"] = eg_linear_see(fx, fy)'in view
+ poly_ready=(ROOT/"core/polytomous_observed_uncertainty.py").is_file()
+ poly_proof=HERE/"ITEM_COVARIANCE_EVIDENCE.json"
+ if poly_ready and poly_proof.is_file():
+  pe=json.loads(poly_proof.read_text());poly_ready=pe["passed"]and all(c["passed"]for c in pe["models"].values())
+ else:poly_ready=False
  for c in cells:
   c["before"]=c["after"]
+  c["availability_scope"]=c["data_condition"]
+  if poly_ready and c["module"]=="IRT"and c["model"]in("GRM","PCM","GPCM","NRM")and c["estimator"]=="ML"and c["data_condition"]=="other_regular_complete"and(c["output"].endswith("_SE")or c["output"]=="full_item_covariance"):
+   c.update(after="AVAILABLE WITH LIMITED EVIDENCE",availability_scope="N300/J8/C4/ML/GH61/max5000/tol1e-8/oakes regular complete fits ONLY; independent numerical records at four frozen centers; no general or CI certificate.",
+    reason="Existing native observed-information SE/full covariance now separately available with explicit limited numerical evidence in same observable profile; outside this profile SE/covariance stay withheld and all non-P4-C1 intervals remain withheld.",
+    evidence="validation/global_output_batch3/ITEM_COVARIANCE_EVIDENCE.json")
   if(c["module"],c["model"],c["estimator"],c["data_condition"],c["output"])==("Equating","observed_score","EG_linear","registered_frequency_input","equated_score_SEE")and eligible:
    c.update(after="AVAILABLE AND VALIDATED",reason="Actual equate2.0.9 analytic EG-linear SEE matched at all21 scores of both existing equal/unequal-N fixtures; runtime attached to actual table/exports. Numerical implementation only, no CI-coverage certificate.",evidence="validation/global_output_batch3/SEE_EVIDENCE.json")
  keys=[tuple(c[k]for k in("module","model","estimator","data_condition","output"))for c in cells]

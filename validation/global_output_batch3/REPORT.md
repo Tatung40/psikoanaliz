@@ -6,7 +6,7 @@ Baseline main:3919426e4c0e0089ee0e6213e734597225be9847. Policy D applies. No pre
 Protocol d19af545657f0b713dc27d12dc50df9a523f2c80 was committed before execution.
 Pinned R mirt1.48 source proves that the supplied triangular free-slope mask can mark a model exploratory in R/utils.R, and fscores.internal applies summary/rotateLambdas even for rotate="none".
 The reference marks all coefficients nonestimated before fixed-estimate TOL=NaN evaluation, preserving archived slopes, cumulative category intercepts and covariance. It asserts nonexploratory state and matched grid probabilities/full item information before any WLE scoring. No M-step or item calibration is requested.
-Actual run47286779374/source4253606ecd111932c8192515a7c4ba80aeba8d9b performed the single authorized EFA attempt. The summary failed on a nonnumeric "NA" R convergence code. This does not satisfy the original all-row {1,2}/KKT gates. The wrapper did not retain detailed aggregate metrics after the exception; no theta/uncertainty difference is claimed. This is incomplete/failed validation, not mathematical impossibility. No retry and no person-level publication. See EFA_WLE_EVIDENCE.json.
+Actual run47286779374/source4253606ecd111932c8192515a7c4ba80aeba8d9b performed the single authorized EFA attempt. The summary failed on a nonnumeric "NA" R convergence code. This does not satisfy the original all-row {1,2}/KKT gates. The wrapper did not retain detailed aggregate metrics after the exception; no theta/uncertainty difference is claimed. The NA parser failure is confirmed; actual optimizer termination counts for this new run remain UNKNOWN because no raw artifact was retained. This is incomplete validation, not demonstrated numerical nonconvergence or mathematical impossibility. See EFA_RAW_ARTIFACT_AUDIT.json; offline parsing of the original Batch2 raw reference confirms18code1/12code2/onecode3/onemissing and remains a separate failed record. No R rerun. No retry and no person-level publication. See EFA_WLE_EVIDENCE.json.
 M255 was NOT rerun; its three R nlm code3 refusals and all original evidence remain unchanged. All MIRT WLE outputs remain WITHHELD.
 
 ## Newly eligible numerical output
@@ -34,3 +34,19 @@ References: actual pinned mirt1.48 source https://github.com/philchalmers/mirt/b
 Production tests, exact-head mandatory CI and merge status must be verified from actual runs, not inferred from numerical PASS.
 Scientific item calibrations0; MonteCarlo0. Software equating acceptance/replay performs deterministic score transformations only. Active/passive time not interchangeable.
 GLOBAL SCIENTIFIC CLOSURE: NO.
+
+## Four newly executed fixed-center item covariance references
+Prospective protocol a8c7e0d721906f41341f5117666a0fbe14acb2d2; actual run47291296468/source6b72a601e5d499b523fbfa2d6d75c66ac9d77309. All four pass in25.10s; item calibrations0/MonteCarlo0.
+R mirt1.48 actual Richardson observed-information evaluation, correct original free masks and fixed mean0/variance1, no M-step. Native mirt1.2.0 estimate_covariance(oakes) uses the full joint free-item Louis information; the fixed-density condition is appropriate for THESE models, unlike free-sigma RSM. Independent analytic/full numerical delta-Jacobian checks pass; true information centers exactly preserved; no generalized inverse or bound substitutions.
+| Model | same-grid SE maxΔ | standardized full covariance maxΔ | production GH61 SE maxΔ |
+|---|---:|---:|---:|
+| GRM | 1.29542e-8 | 4.07764e-8 | 3.29162e-8 |
+| PCM | 2.08684e-9 | 1.70428e-8 | 1.14115e-8 |
+| GPCM | 1.59544e-8 | 1.05180e-7 | 9.95066e-6 |
+| NRM | 4.38394e-8 | 2.37812e-7 | 5.77180e-8 |
+Stationarity per person<=7.19e-9; response probability<=6.67e-16. No confidence-interval claim follows from these comparisons.
+
+## Strictly limited production availability
+core/polytomous_observed_uncertainty.py only reads the EXISTING library covariance/SE, never calibrates or substitutes an estimator. At N300/J8/C4/ML/GH61/max5000/tol1e-8/oakes, regular converged one-factor complete-data fits may expose numerical observed-information SE and the full covariance, labelled LIMITED EVIDENCE. These are not broader numerical/inferential certificates; direct independent references remain only the frozen centers. Requires finite joint PD covariance, condition<=1e8, correct fixed/reference parameters and exact agreement of covariance diagonals with library SEs. Other settings/conditions remain withheld. NRM orientation is propagated through the FULL covariance.
+P4-C1 ci_status and _confirmed logic remain byte-identical: seven existing inferential certificates, every original threshold, and every outside-scope CI refusal are preserved. Numerical SE is separated from the old coverage gate only within the explicitly limited profile. No new CI or p is produced.
+One shared table/actual full-matrix table feeds UI, academic Word capture, CSV/XLSX/ZIP and faithful replay. New kernels are postprocessing, never new fit records; immutable numerical evidence travels in runtime ZIP. Cache fingerprint includes new proof and source, preserving evidence withdrawal/invalidation without item recalibration.
