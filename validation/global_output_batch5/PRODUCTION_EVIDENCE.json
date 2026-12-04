@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "head": "1afe966c20441d234cb47fac5a62d9b406038516",
+  "run": "47395567211",
+  "actual_first_click": [
+    "common1PL_MAP",
+    "2PL_MAP",
+    "MRasch_joint_information"
+  ],
+  "fresh_process_numerical_replay": true,
+  "no_refit_rerun": true,
+  "scientific_item_calibrations": 0,
+  "Monte_Carlo": 0,
+  "software_acceptance_fits": 6,
+  "earlier_failed_test_extra_fits": 3,
+  "prior_passed_tests": 12,
+  "prior_runs": [
+    47393773469,
+    47394762624
+  ],
+  "cached_artifact_audit": 47395332697
+}
