@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "source_run": 47402027562,
+  "files": {
+    "PCM": "RAW_PCM.json",
+    "GPCM": "RAW_GPCM.json",
+    "GRM": "RAW_GRM.json",
+    "NRM": "RAW_NRM.json"
+  },
+  "private_person_data": false,
+  "response_rows_included": false
+}
