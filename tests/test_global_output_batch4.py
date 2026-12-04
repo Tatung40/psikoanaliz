@@ -145,3 +145,17 @@ def test_actual_first_click_item_outputs_and_offline_replay(name,tmp_path,monkey
   assert not at.exception and calls==[name]
   assert not at.session_state["_repro_pages"][page].errors
   assert at.session_state["_academic_history"][page]["docx"]is not docx
+
+def test_inventory_no_inferential_or_runtime_scope_transfer():
+ from validation.global_output_batch4.inventory import build
+ original=json.loads((ROOT/"validation/global_output_batch3/INVENTORY.json").read_text())
+ actual=build();key=lambda c:tuple(c[k]for k in("module","model","estimator","data_condition","output"))
+ old={key(c):c for c in original["cells"]}
+ assert len(actual["cells"])==len({key(c)for c in actual["cells"]})==699
+ for c in actual["cells"]:
+  if old[key(c)]["after"]!="REQUIRES NUMERICAL VALIDATION":assert c["after"]==old[key(c)]["after"],key(c)
+ assert actual["counts_after"]["REQUIRES INFERENTIAL VALIDATION"]==101
+ assert actual["counts_after"]["UNSUPPORTED RUNTIME"]==75
+ assert actual["counts_after"]["AVAILABLE AND VALIDATED"]==310
+ assert actual["counts_after"]["AVAILABLE WITH LIMITED EVIDENCE"]==55
+ assert actual["counts_after"]["REQUIRES NUMERICAL VALIDATION"]==123

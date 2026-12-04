@@ -1,1 +1,1 @@
-{"phase":"ONE_FAILED_TEST_RECOVERY","previous_run":47341802354,"passed":15,"failed_selector":"test_actual_first_click_item_outputs_and_offline_replay[1PL]","root_cause":"Test observed fit_python_mirt but real item MAP producer is fit_binary_item_map","production_changes":false,"R_calls":0,"Monte_Carlo":0}
+{"phase":"INVENTORY_ONLY_NO_FITS","previous_successful_acceptance":47342385419,"scope_guard":"All non-numerical cells unchanged","new_first_click_fits":0,"R_calls":0,"Monte_Carlo":0}
