@@ -26,6 +26,7 @@ tryCatch({
   syntax<-paste(vapply(1:2,function(q)paste0("F",q," = ",paste(which(cfg$pattern[,q]!=0),collapse=",")),""),collapse="\n")
   model<-mirt.model(syntax);template<-mirt(dat,model,itemtype="2PL",customGroup=group,pars="values",verbose=FALSE)
   sv<-coerce_values(sv,template);original_values<-sv$value
+  stopifnot(sum(sv$est)==length(v),length(v)==31)
   clean<-mirt(dat,model,itemtype="2PL",customGroup=group,pars=sv,TOL=NaN,SE=FALSE,quadpts=15,verbose=FALSE,technical=list(customTheta=nodes,MAXQUAD=20000))
   stopifnot(max(abs(mod2values(clean)$value-original_values))<=1e-12,max(abs(unlist(extract.mirt(clean,"Prior"))-mass(v[2*K+1])))<=1e-12)
   items<-lapply(seq_len(K),function(j)extract.item(clean,j));original<-lapply(items,function(item)slot(item,"par"))
