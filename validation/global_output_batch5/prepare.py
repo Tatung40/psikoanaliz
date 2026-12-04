@@ -22,7 +22,18 @@ for name in("data.csv","settings.json","integration.csv","fit/raw_parameters.csv
 from validation.global_output_batch5.joint_kernel import joint_function,hessian
 try:
  meta=json.loads((d/"metadata.json").read_text());assert meta["converged"]and meta["version"]=="1.48"
- payload=json.loads((d/"fit.json").read_text());model=FitResult.from_dict(payload).model
+ payload=json.loads((d/"fit.json").read_text())
+ # fixed_python/fit.json is the original preflight start, NOT the calibrated R center.
+ # Reuse its public model schema only; actual coefficients come from the archived fitted R values.
+ values=pd.read_csv(d/"raw_parameters.csv");names=list(pd.read_csv(d/"data.csv").columns)
+ slopes=np.array([[float(values.loc[(values["item"]==name)&(values["name"]==field),"value"].iloc[0])for field in("a1","a2")]for name in names])
+ intercepts=np.array([float(values.loc[(values["item"]==name)&(values["name"]=="d"),"value"].iloc[0])for name in names])
+ assert np.array_equal(slopes,np.asarray(json.loads((d/"settings.json").read_text())["pattern"],float))
+ assert abs(np.tanh(values.loc[values["name"]=="eta12","value"].iloc[0])-meta["covariance"][0][1])<=1e-12
+ payload["parameters"]={"slopes":slopes.tolist(),"intercepts":intercepts.tolist()}
+ payload["latent_covariance"]=meta["covariance"]
+ save(d/"reference_center_fit.json",payload)
+ model=FitResult.from_dict(payload).model
  x=pd.read_csv(d/"data.csv").to_numpy(int);grid=pd.read_csv(d/"integration.csv");nodes=grid[["F1","F2"]].to_numpy();w=grid.weight.to_numpy()
  rho=float(meta["covariance"][0][1]);v=np.r_[np.asarray(model.parameters["intercepts"]),rho];original={k:np.asarray(a).copy()for k,a in model.parameters.items()}
  fun=joint_function(model,x,nodes,w);score=[]

@@ -1,0 +1,9 @@
+{
+  "status": "INPUT CACHE CORRECTION BEFORE FIRST MIRT R INFORMATION ATTEMPT",
+  "original_run": 47388459786,
+  "original_raw": 15867104461,
+  "finding": "fixed_python/fit.json contains zero preflight start (.25 correlation), not fitted R center. Actual fit/raw_parameters.csv contains converged nonzero item intercepts and eta12. Original wrong-point preflight is not evidence that new calibration is required.",
+  "correction": "Same prospective Rasch2D/N500/J15/GH15 complete profile, actual R fitted coefficients restored from raw_parameters.csv; exact point, masks, density, gates unchanged. No recalibration.",
+  "binary_successes_repeated": 0,
+  "original_MIRT_R_information_calls": 0
+}

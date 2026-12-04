@@ -5,7 +5,7 @@ on:
     paths: ['validation/global_output_batch5/REQUEST.json']
   pull_request:
     paths: ['validation/global_output_batch5/**', 'tests/test_global_output_batch5.py', '.github/workflows/global-output-batch5.yml']
-permissions: {contents: read}
+permissions: {contents: read, actions: read}
 env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', RAYON_NUM_THREADS: '1'}
 jobs:
   bounded-reference:
@@ -21,11 +21,23 @@ jobs:
       - uses: r-lib/actions/setup-r-dependencies@v2
         with: {packages: "any::mirt@1.48\nany::numDeriv\nany::mvtnorm\nany::jsonlite", cache-version: 2}
       - run: python -m pip install -r requirements.txt
+      - name: Reuse original raw binary/prior results without rerunning them
+        uses: actions/download-artifact@v4
+        with:
+          name: batch5-raw-1332c6fc9672be25a94302b6c1232b6db74c32cf
+          run-id: 47388459786
+          github-token: ${{ github.token }}
+          path: validation-output/batch5
+      - name: Preserve first wrong-center preflight
+        run: |
+          mv validation-output/batch5/MRasch2D/Python.json validation-output/batch5/MRasch2D/Python_wrong_cache.json
+          mv validation-output/batch5/MRasch2D/R_INFORMATION.json validation-output/batch5/MRasch2D/R_INFORMATION_skipped.json
       - name: Cached centers and one native joint stationarity preflight, zero fits
         timeout-minutes: 3
         run: python validation/global_output_batch5/prepare.py validation-output/batch5
       - name: Actual R probability and density derivatives, no optimizer
         timeout-minutes: 5
+        env: {B5_MIRT_ONLY: "1"}
         run: Rscript validation/global_output_batch5/reference.R validation-output/batch5 > validation-output/batch5/R_stdout.txt 2> validation-output/batch5/R_stderr.txt
       - name: Persist raw output BEFORE parsing
         if: always()

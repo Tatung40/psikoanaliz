@@ -15,7 +15,7 @@ group_ll<-function(items,nodes,mass,x,parameters){
  sum(mx+log(rowSums(exp(z-mx))))
 }
 audit_prior<-NULL
-for(case in c("1PL_common","2PL")){
+for(case in if(Sys.getenv("B5_MIRT_ONLY")=="1")character()else c("1PL_common","2PL")){
  d<-file.path(root,case)
  tryCatch({
   dat<-read.csv(file.path(d,"data.csv"),check.names=FALSE);sv<-read.csv(file.path(d,"R_values.csv"),check.names=FALSE);p<-read.csv(file.path(d,"R_items.csv"));K<-ncol(dat);common<-case=="1PL_common"
