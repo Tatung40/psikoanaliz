@@ -1,0 +1,17 @@
+{
+  "passed": false,
+  "failure": "ValueError",
+  "diagnostic": "could not convert string to float: 'NA'",
+  "item_calibrations": 0,
+  "Monte_Carlo": 0,
+  "provenance": {
+    "run": 47286779374,
+    "head": "4253606ecd111932c8192515a7c4ba80aeba8d9b",
+    "protocol_commit": "d19af545657f0b713dc27d12dc50df9a523f2c80",
+    "publication": "Aggregate only; no person-level outputs uploaded",
+    "attempts": 1,
+    "M255_executions": 0
+  },
+  "decision": "WITHHELD / incomplete all-row convergence verification. R convergence-code 'NA' was not accepted or converted to PASS. No reference rerun.",
+  "limitations": "The wrapper did not retain detailed aggregate metrics after its parser exception; no maximum numerical differences are claimed. This is failed/incomplete validation, not proof of mathematical impossibility."
+}

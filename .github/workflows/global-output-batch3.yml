@@ -32,5 +32,5 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
-      - run: python -m pip install pytest
+      - run: python -m pip install -r requirements.txt
       - run: python -m pytest -q tests/test_global_output_batch3.py

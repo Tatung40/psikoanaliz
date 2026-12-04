@@ -4,12 +4,15 @@ Evidence: validation/equating/r_reference_run_46173192602.txt, r_reference_run_4
 separately registered gap-closure run r_reference_gap_run_46183580176.txt and final-cycle run
 r_reference_final_run_46220574239.txt (R 4.6.1; equate 2.0.9; plink 1.5.1; equateIRT 2.5.2; equateMultiple 1.2.0;
 kequate 1.6.4). Numerical agreement on recorded deterministic
-fixtures is not inferential validity; standard errors and confidence intervals are WITHHELD.
+fixtures is not inferential validity; only EG-linear analytical SEE is independently referenced in Batch3; confidence intervals and other standard errors remain WITHHELD.
 """
 CERT = "NUMERICALLY CERTIFIED / SCOPED"
 LIMITED = "LIMITED EVIDENCE / NOT CERTIFIED"
 
 CTT_SCOPE = [
+    dict(Desen="EG", Yöntem="Doğrusal analitik SEE (bağımsız gruplar; ön düzgünleştirme yok)", Durum=CERT,
+         Referans="equate 2.0.9 equate(type=linear, boot=FALSE)", Maks_fark="6.11e-16", Tolerans="1e-9",
+         Not="İki mevcut N1000/1000 ve N1000/700 fikstür, her X puanı; asimptotik SEE, GA kapsaması değildir"),
     dict(Desen="EG, SG", Yöntem="Ortalama (eşit veya farklı puan aralığı; eğim = aralık oranı), doğrusal, eşit yüzdelikli, dairesel yay",
          Durum=CERT, Referans="equate 2.0.9", Maks_fark="5.3e-14", Tolerans="1e-9", Not="Örneklem (N-1) momentleri; eşit olmayan N fixture ile doğrulandı"),
     dict(Desen="EG, SG", Yöntem="Eşit yüzdelikli + loglinear ön düzgünleştirme", Durum=CERT + " (yüksek hassasiyetli R referansı)",
@@ -48,7 +51,7 @@ IRT_SCOPE = [
 WITHHELD = {
     "NRM puan eşitleme; NRM Ortalama/Ortalama, Ortalama/Sigma, Stocking–Lord": "Sıralı olmayan kategoriler; anlamlı beklenen puan/konum yok. Sentetik az çapalı fixture'da plink negatif/dejenere A üretti (olumsuz kanıt korundu).",
     "1PL/PCM serbest A (Haebara, Stocking–Lord, Ortalama/Sigma)": "Rasch tanımlamasını bozar; plink serbest A ile eğimleri değiştirmeden ölçekler (tutarsız); WITHHELD.",
-    "Ağırlıklı bisektör, standart hatalar, güven aralıkları, bootstrap": "Kovaryans/kapsama kanıtı yok; WITHHELD.",
+    "Ağırlıklı bisektör, standart hatalar, güven aralıkları, bootstrap": "Bağımsız EG doğrusal analitik SEE hariç kovaryans/kapsama kanıtı yok; WITHHELD.",
     "CB eşit yüzdelikli": "equate bu yolda iki grubun yalnız X marjinallerini eşler (X→Y değil); belgelenmiş geçerli yöntem değil; KAPSAM DIŞI.",
     "Son düzgünleştirme (kübik spline)": "equate/plink/equateIRT'de yok (yalnız Equating Recipes, C); KAPSAM DIŞI.",
     "Çekirdek eşitleme NEC (ortak değişkenli) deseni": "R desteği var (kequate NEC) ancak ortak değişken veri girişi yok; R DESTEKLİ, UYGULANMADI.",
