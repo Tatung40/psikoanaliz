@@ -21,9 +21,14 @@ jobs:
       - uses: r-lib/actions/setup-r-dependencies@v2
         with: {packages: "any::mirt@1.48\nany::kequate@1.6.4\nany::jsonlite", cache-version: 2}
       - run: python -m pip install -r requirements.txt
-      - name: Restore original persistent raw artifact, no successful calculation repeated
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Restore original raw artifact with supported GitHub action
+        uses: actions/download-artifact@v4
+        with:
+          name: batch4-raw-bcf1a4459269c467062dd2d1cd2624b1f4c9b5c3
+          run-id: 47306145698
+          github-token: ${{ github.token }}
+          path: validation-output/batch4
+      - name: Restore omitted synthetic inputs without rerunning calculations
         run: python validation/global_output_batch4/recover.py validation-output/batch4
       - name: One documented R API batch, no item optimization
         timeout-minutes: 5

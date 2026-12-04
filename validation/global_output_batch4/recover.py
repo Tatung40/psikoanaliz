@@ -3,13 +3,7 @@ import base64,hashlib,io,json,os,sys,urllib.request,zipfile,zlib
 from pathlib import Path
 import pandas as pd
 root=Path(sys.argv[1]);root.mkdir(parents=True,exist_ok=True)
-request=urllib.request.Request("https://api.github.com/repos/Tatung40/psikoanaliz/actions/artifacts/15826996709/zip",headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"})
-with urllib.request.urlopen(request,timeout=60)as response:data=response.read()
-with zipfile.ZipFile(io.BytesIO(data))as z:
- for name in z.namelist():
-  target=root/name
-  if target.resolve().is_relative_to(root.resolve())and not name.endswith("/"):
-   target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(z.read(name))
+assert (root/"configuration.json").is_file(), "Original raw artifact was not restored"
 for case in ("1PL_fixed","2PL"):
  p=root/case/"R_covariance.json"
  if p.exists():p.rename(p.with_name("R_covariance_attempt1.json"))
