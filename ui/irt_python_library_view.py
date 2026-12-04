@@ -574,12 +574,14 @@ def _academic_word(saved,model,cols,global_diagnostics=None,*,people=None,person
     from reports.academic_docx import REPORT_STANDARD_VERSION
     global_key=(_data_fingerprint(global_diagnostics["table"]),_data_fingerprint(global_diagnostics["comparisons"]) if "comparisons" in global_diagnostics else None) if global_diagnostics else None
     person_key=(person_method,_data_fingerprint(people) if people is not None else None)
-    if store.get('key')!=saved['key'] or store.get('standard')!=REPORT_STANDARD_VERSION or store.get('global_key')!=global_key or store.get('person_key')!=person_key:
+    from core.irt_binary_map_curvature import cache_fingerprint as curvature_fingerprint
+    curvature_key=curvature_fingerprint() if getattr(saved["outcome"],"estimation",None)=="MAP" else None
+    if store.get('key')!=saved['key'] or store.get('standard')!=REPORT_STANDARD_VERSION or store.get('global_key')!=global_key or store.get('person_key')!=person_key or store.get('curvature_key')!=curvature_key:
         try:
             from reports.irt_2pl_academic_docx import export_2pl_docx
-            store.clear();store.update(key=saved['key'],standard=REPORT_STANDARD_VERSION,global_key=global_key,person_key=person_key,docx=export_2pl_docx(saved['outcome'],list(cols),persons=people,person_method=person_method,**({'global_diagnostics':global_diagnostics} if global_diagnostics else {})),error=None)
+            store.clear();store.update(key=saved['key'],standard=REPORT_STANDARD_VERSION,global_key=global_key,person_key=person_key,curvature_key=curvature_key,docx=export_2pl_docx(saved['outcome'],list(cols),persons=people,person_method=person_method,**({'global_diagnostics':global_diagnostics} if global_diagnostics else {})),error=None)
         except Exception as exc:
-            store.clear();store.update(key=saved['key'],standard=REPORT_STANDARD_VERSION,global_key=global_key,person_key=person_key,docx=None,error=f'{type(exc).__name__}: {exc}')
+            store.clear();store.update(key=saved['key'],standard=REPORT_STANDARD_VERSION,global_key=global_key,person_key=person_key,curvature_key=curvature_key,docx=None,error=f'{type(exc).__name__}: {exc}')
     if store['docx'] is None:
         st.error('Akademik 2PL Word raporu hazırlanamadı.');st.caption(f"Teknik ayrıntı: {store['error']}");return
     st.download_button('📄 Akademik 2PL Raporu — Word İndir',store['docx'],'python_mirt_2pl_akademik_rapor.docx',

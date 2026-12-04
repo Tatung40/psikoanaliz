@@ -1,0 +1,20 @@
+{
+  "run": 47395332697,
+  "source_artifact": 15870414140,
+  "fit_converged": true,
+  "latent_mean_field": "absent, native fixed-zero mean representation",
+  "covariance": [
+    [
+      1,
+      0.15919646004508714
+    ],
+    [
+      0.15919646004508714,
+      1
+    ]
+  ],
+  "cause": "Strict attribute access rejected valid native fixed-zero latent mean schema, unlike existing mirt policy getattr(...,None). Correct nonzero means still refused.",
+  "mathematics_changed": false,
+  "raw_available": true,
+  "no_new_fit_for_audit": true
+}

@@ -60,6 +60,13 @@ def refresh_policy(outcome,result):
     rows.extend(dict(Output=name,Numerical_status="WITHHELD",Inferential_status="WITHHELD",Conditions="No validated inferential method",
                      Qualification="Not supplied as p/SE/CI") for name in ("Item SE/CI","Global/item-fit p","Wilks comparison"))
     tables["Output_scope"]=pd.DataFrame(rows)
+    from core.irt_mirt_joint_information import enrich as joint_information
+    out=joint_information(outcome,out)
+    meta,tables=out["metadata"],out["tables"]
+    if "Joint_parameter_SD" in tables:
+        meta["Limitations"]=str(meta["Limitations"]).replace("Parametre SH/GA/p, global veya madde uyumu çıkarımı ve biçimsel karşılaştırma kapalıdır.","GA/p, global veya madde uyumu çıkarımı ve biçimsel karşılaştırma kapalıdır.").replace("Madde SH/GA/p ve biçimsel uyum/LR çıkarımı kapalıdır.","GA/p ve biçimsel uyum/LR çıkarımı kapalıdır; ortak bilgi eğrilik SS yalnız belirtilen sınırlı sayısal profilde açıktır.")
+        mask=tables["Output_scope"].Output=="Item SE/CI"
+        tables["Output_scope"].loc[mask,["Numerical_status","Conditions","Qualification"]]=["AVAILABLE WITH LIMITED EVIDENCE",meta["Joint_information_scope"],meta["Joint_information_note"]]
     tables["Summary"]=pd.DataFrame([dict(Setting=str(k),Value=str(v)) for k,v in meta.items()])
     return out
 def decorate_native(outcome,result,person_ids=None,extra_metadata=None):

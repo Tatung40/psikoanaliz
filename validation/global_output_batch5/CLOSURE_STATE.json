@@ -1,0 +1,27 @@
+{
+  "phase": "READY_FOR_ONE_PR",
+  "baseline": "0dac66c8e613d01d59954f30ee4b3a151de905c0",
+  "tested_production_source": "1afe966c20441d234cb47fac5a62d9b406038516",
+  "scientific_protocol": "c9ff78b1de7f896da631ccb2d34d9fda3859a291",
+  "reference_runs": [
+    47388459786,
+    47389744348,
+    47392162543
+  ],
+  "production_runs": [
+    47393773469,
+    47394762624,
+    47395567211
+  ],
+  "cached_artifact_audit": 47395332697,
+  "canonical_generation_run": 47395567211,
+  "new_scientific_item_calibrations": 0,
+  "Monte_Carlo": 0,
+  "production_integration_complete": true,
+  "PR_lookup": "development/global-scientific-batch5",
+  "required_CI": "Must pass at final exact PR head; no merge from historical checks",
+  "platform_exhaustive": false,
+  "global_scientific_closure": false,
+  "do_not_repeat_science": true,
+  "first_clock": "2026-12-04T17:22:37Z"
+}

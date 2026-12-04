@@ -1,0 +1,60 @@
+name: Batch 5 production and replay contracts
+on:
+  push:
+    branches: [development/global-scientific-batch5]
+    paths: ['validation/global_output_batch5/REQUEST_PRODUCTION.json']
+  pull_request:
+    paths: ['validation/global_output_batch5/**', 'core/irt_binary_map_curvature.py', 'core/irt_mirt_joint_information.py', 'core/irt_mirt_production.py', 'tests/test_global_output_batch5.py', '.github/workflows/batch5-production.yml']
+permissions: {contents: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', RAYON_NUM_THREADS: '1'}
+jobs:
+  production-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: python -m pip install -r requirements.txt
+      - name: Actual first-click exports, native information and numerical offline replay
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            python -m pytest -q tests/test_global_output_batch5.py::test_actual_first_click_joint_MIRT_exports_and_numerical_replay
+          else
+            python -m pytest -q tests/test_global_output_batch5.py tests/test_global_output_batch4.py::test_MAP_curvature_uses_independently_verified_profile_evidence tests/test_universal_academic_capture.py::test_graphic_selection_updates_word_without_refitting
+          fi
+      - name: Record actual successful acceptance
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path("validation/global_output_batch5/PRODUCTION_EVIDENCE.json")
+          p.write_text(json.dumps(dict(passed=True,head=os.environ["GITHUB_SHA"],run=os.environ["GITHUB_RUN_ID"],actual_first_click=["common1PL_MAP","2PL_MAP","MRasch_joint_information"],fresh_process_numerical_replay=True,no_refit_rerun=True,scientific_item_calibrations=0,Monte_Carlo=0,software_acceptance_fits=6,earlier_failed_test_extra_fits=3,prior_passed_tests=12,prior_runs=[47393773469,47394762624],cached_artifact_audit=47395332697),indent=2)+"\n")
+          PY
+      - name: Generate canonical inventories from actual acceptance
+        run: |
+          python validation/global_output_batch5/inventory.py
+          python tools/ui_technical_notes.py
+          python tools/inventory_reproducible.py
+      - name: Persist actual acceptance and inventories
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: batch5-production
+          if-no-files-found: error
+          path: |
+            validation-output/b5-software/**
+            validation/global_output_batch5/PRODUCTION_EVIDENCE.json
+            validation/global_output_batch5/INVENTORY.json
+            validation/global_output_batch5/INVENTORY.csv
+            docs/UI_TECHNICAL_NOTES.md
+            validation/REPRODUCIBLE_ANALYSIS_INVENTORY.json
+      - name: Emit actual generated files for archival
+        if: success()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          paths=["validation/global_output_batch5/PRODUCTION_EVIDENCE.json","validation/global_output_batch5/INVENTORY.json","validation/global_output_batch5/INVENTORY.csv","docs/UI_TECHNICAL_NOTES.md","validation/REPRODUCIBLE_ANALYSIS_INVENTORY.json"]
+          print("B5_GENERATED_JSON="+json.dumps({p:Path(p).read_text(encoding="utf-8")for p in paths},ensure_ascii=False))
+          PY

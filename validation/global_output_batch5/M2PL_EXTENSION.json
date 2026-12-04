@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "original_protocol": "c9ff78b1de7f896da631ccb2d34d9fda3859a291",
+  "prospective_extension": "M2PL2D_CFA complete N500/J15/GH15x15, stationary archived Phase1 R center",
+  "rationale": "MRasch full-joint information passed. M2PL uses exactly same binary probability/density/latent-rho mechanism but15 additional pure free loadings. Separate independent31-coordinate comparison required, no inheritance of Rasch numerical result.",
+  "source": "validation/mirt_cfa_phase1/EVIDENCE.json /2PL/fit/raw_parameters.csv and metadata.json; original independent fits converged",
+  "coordinates": "15 active positive loadings +15 direct intercepts +rho12; means0, variances1 fixed; structural zeros fixed",
+  "preflight": "Actual R coefficients from raw_parameters.csv, not zero fixed_python preflight schema; normalized score<=1e-5 and LL identity<=1e-6 before any R information. Otherwise skip without refitting.",
+  "gates": {
+    "center": 1e-12,
+    "probability": 1e-10,
+    "Jacobian": 1e-8,
+    "score_per_person": 0.00001,
+    "condition": 100000000,
+    "SE_absolute": 0.00001,
+    "SE_relative": 0.001,
+    "standardized_covariance": 0.001
+  },
+  "compute": "Native MRasch16-coordinate information took5.93s; quadratic31-coordinate estimate~22.3s is planning only, bounded3min native/5min R. No scientific item calibration/MC.",
+  "reuse": "Successful P0/P1/Rasch matrices reused from raw artifact15870106753; never rerun them.",
+  "scope": "At most TWO additional historical cells if both independent and production gates pass; LIMITED only; no CI or arbitrary profile/dimension/missingness extrapolation."
+}

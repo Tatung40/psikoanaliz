@@ -1,0 +1,26 @@
+name: Batch 5 cached software-fit audit
+on:
+  push:
+    branches: [development/global-scientific-batch5]
+    paths: ['validation/global_output_batch5/REQUEST_AUDIT.json']
+permissions: {contents: read, actions: read}
+jobs:
+  cached-artifact-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: batch5-production
+          run-id: 47394762624
+          github-token: ${{ github.token }}
+          path: cached
+      - name: Inspect existing raw fit and metadata only, no scoring or fitting
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          paths=list(Path("cached").rglob("MRasch_cold.json"));assert len(paths)==1
+          d=json.loads(paths[0].read_text())
+          print("B5_CACHED_FIT_JSON="+json.dumps(d,ensure_ascii=False))
+          PY

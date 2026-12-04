@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "policy": "validation/SCIENTIFIC_CERTIFICATION_POLICY.md",
+  "baseline": "0dac66c8e613d01d59954f30ee4b3a151de905c0",
+  "new_item_calibrations": 0,
+  "Monte_Carlo": 0,
+  "private_person_uploads": false,
+  "original_negative_evidence": "Preserve all Batch4 Richardson/Oakes matrices and failed gates; no WLE or failed coverage/inference retries.",
+  "P0": {
+    "pinned_reference": "R mirt1.48 R/utils.R DerivativePriors and src/dpars.cpp d_priors",
+    "hypothesis": "lognormal Hessian has opposite sign on log(v)-mu; verify gradient and Hessian independently using stats::dlnorm and numDeriv::grad/hessian",
+    "grid": {
+      "v": [
+        0.2,
+        0.5,
+        0.927815519001692,
+        1,
+        1.64368566652517,
+        2,
+        4
+      ],
+      "priors": [
+        {
+          "mu": 0,
+          "sigma": 0.5
+        },
+        {
+          "mu": -0.225,
+          "sigma": 0.158113883008419
+        },
+        {
+          "mu": 0.3,
+          "sigma": 0.8
+        }
+      ]
+    },
+    "derivative_gates": {
+      "absolute": 0.000001,
+      "relative": 1e-7
+    },
+    "normal_control": "stats::dnorm sigma2 negative Hessian=.25; reuse existing successful fixed-a information, do not repeat it"
+  },
+  "P1": {
+    "profiles": [
+      "1PL_common",
+      "2PL"
+    ],
+    "source": "validation/global_output_batch4/EVIDENCE.json plus original binary_methods archive",
+    "R_objective": "Actual mirt::probtrace on isolated fixed-item objects, GH61 archived nodes/masses, observed binary pattern-frequency MML + physical per-item stats::dlnorm(a,0,.5). No optimizer, density Jacobian, new prior or changed bound.",
+    "information": "Likelihood Hessian numDeriv::hessian independently; correct analytic prior Hessian first audited against stats::dlnorm; sum and compare direct full-posterior Hessian. Full free coordinates including exact common-a equality constraints. Common prior multiplicity=J; full covariance before diagonal/expanded tied coordinates.",
+    "numerical_derivatives": {
+      "method": "Richardson",
+      "d": 0.01,
+      "eps": 0.001,
+      "r": 4,
+      "stability_d": 0.005,
+      "stability_eps": 0.0005
+    },
+    "gates": {
+      "center": 1e-12,
+      "probability": 1e-10,
+      "Jacobian": 1e-8,
+      "score_per_person": 0.00001,
+      "condition": 100000000,
+      "SE_absolute": 0.00001,
+      "SE_relative": 0.001,
+      "standardized_covariance": 0.001,
+      "likelihood_identity": 0.000001,
+      "derivative_standardized_information_stability": 0.001
+    },
+    "scope": "Four common/free-a MAP curvature SD numerical cells only; runtime LIMITED to archived observable N/J/settings/prior/identification profile. No sampling SE or CI/p certification.",
+    "unacceptable": "No patch of upstream installed namespace; no forced matching; native priors and estimator remain unchanged."
+  },
+  "P2": {
+    "profile": "MRasch2D_CFA / archived Phase1 Rasch_CFA_2D_N500 complete",
+    "rationale": "Lowest-dimensional complete identified free-correlation archived profile,15 item intercepts+one rho, unit loadings, zero means/unit variances; full nuisance covariance included.",
+    "source": "validation/mirt_cfa_phase1/EVIDENCE.json actual stationary R center; fixed_python parameters and latent correlation; both original calibrations converged",
+    "preflight": "Check actual full16-coordinate GH15x15 objective score/person<=1e-5 and likelihood identity<=1e-6. On failure mark NEW CALIBRATION REQUIRED; do not refit.",
+    "reference": "Actual mirt::probtrace + existing archived createGroup density objective with covariance nuisance. Independent R numDeriv full joint information, Python native probability and independently differenced full likelihood. rho parameter bounds(-1,1), no omitted cross blocks.",
+    "gates": {
+      "center": 1e-12,
+      "probability": 1e-10,
+      "Jacobian": 1e-8,
+      "score_per_person": 0.00001,
+      "condition": 100000000,
+      "SE_absolute": 0.00001,
+      "SE_relative": 0.001,
+      "standardized_covariance": 0.001
+    },
+    "limit": "One bounded profile attempt; no automatic extension to other models/dimensions/partial data."
+  },
+  "P3": {
+    "rule": "Only actual archived joint sampling item covariance for matched separate forms/anchors qualifies. MAP posterior curvature is NOT a substitute. If absent skip without calibration."
+  },
+  "artifacts": "Persistent validation-output/batch5 raw config/source excerpts/versions/diagnostics/item information only, uploaded with if:always BEFORE offline parsing; exclude response rows and person scores. Preserve failures; verify artifact availability.",
+  "census": "Reuse699 historical cells; any omitted existing scopes are in a separate manifest and platform_exhaustive remains false; all101 inferential cells preserved absent independent sufficient evidence."
+}

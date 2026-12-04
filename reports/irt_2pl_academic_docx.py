@@ -34,6 +34,11 @@ def export_2pl_docx(outcome, items, *, global_diagnostics=None, persons=None, pe
         result["tables"]["persons"]=_clean(persons)
         result["metadata"]["Birey kestirimi"]=person_method
     if getattr(outcome,"estimation",None)=="MAP":
+        from core.irt_binary_map_curvature import curvature_table
+        curvature,note=curvature_table(outcome,items)
+        if curvature is not None:
+            result["tables"]["item_curvature"]=_clean(curvature)
+            result["warnings"].append(note)
         result["metadata"]["Klasik ML model seçimi"]="KAPALI (MAP)"
         for label in ("AIC","BIC"):
             if label in result["fit_statistics"]:

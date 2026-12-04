@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "historical_census": 699,
+  "platform_exhaustive": false,
+  "denominator_changed": false,
+  "meaning": "Source-confirmed existing named methodologies not explicitly represented as separate estimator/output scopes in the historical699 census. Generic related cells may overlap; these entries are NOT new counted cells or new certificates.",
+  "entries": [
+    {
+      "scope": "Multiple-group1PL/2PL",
+      "sources": [
+        "core/irt_mg.py"
+      ],
+      "entrypoints": [
+        "fit",
+        "covariance",
+        "item_table",
+        "loglik_at"
+      ],
+      "outputs": [
+        "group-specific constrained item parameters",
+        "focal latent mean and SD",
+        "joint item/latent covariance",
+        "marginal likelihood"
+      ],
+      "scientific_status": "Reuse authoritative B10 evidence; no new Batch5 certification or calibration"
+    },
+    {
+      "scope": "Multiple-group bounded-ML3PL/4PL",
+      "sources": [
+        "core/irt_mg34.py"
+      ],
+      "entrypoints": [
+        "fit",
+        "information",
+        "covariance",
+        "projected_gradient"
+      ],
+      "outputs": [
+        "group/anchor constrained parameters",
+        "focal latent metric",
+        "boundary/KKT diagnostics",
+        "regularity-gated information"
+      ],
+      "scientific_status": "Separate bounded-ML estimand; never transfer unidimensional MAP certificates"
+    },
+    {
+      "scope": "YenQ3/adjustedQ3",
+      "sources": [
+        "core/irt_q3.py",
+        "core/rasch_q3.py"
+      ],
+      "entrypoints": [
+        "q3_matrix",
+        "q3_analysis"
+      ],
+      "outputs": [
+        "pairwise residual correlations",
+        "mean-adjusted residual correlations",
+        "pair counts",
+        "optional refitted-bootstrap reference"
+      ],
+      "scientific_status": "Existing methodological warnings/no universal cutoff retained; bootstrap not executed"
+    },
+    {
+      "scope": "Nominal distractor analysis",
+      "sources": [
+        "core/distractor_analysis.py"
+      ],
+      "entrypoints": [
+        "analyze_distractors_for_item",
+        "compute_all_items_distractors"
+      ],
+      "outputs": [
+        "option frequencies",
+        "upper/lower group percentages",
+        "option discrimination",
+        "nonfunctioning distractor flags"
+      ],
+      "scientific_status": "Existing source only, no fresh numerical/inferential certification"
+    },
+    {
+      "scope": "One-step bias-adjusted item estimator",
+      "sources": [
+        "core/irt_binary_onestep.py"
+      ],
+      "entrypoints": [
+        "onestep_scope",
+        "onestep_intervals"
+      ],
+      "outputs": [
+        "separate one-step estimate",
+        "one-step estimator SE",
+        "scoped frequentist intervals"
+      ],
+      "scientific_status": "Existing reference-design certificates retained; MAP point estimate unchanged and MAP sampling SE not implied"
+    },
+    {
+      "scope": "4PL C(alpha) score inversion",
+      "sources": [
+        "core/irt_4pl_score_sets.py"
+      ],
+      "entrypoints": [
+        "confidence_sets",
+        "score_set_table"
+      ],
+      "outputs": [
+        "c/d possibly empty/disconnected/full-box confidence sets"
+      ],
+      "scientific_status": "Existing independent scope/certificates retained; never ordinary c/d Wald intervals"
+    }
+  ],
+  "followup": "A separately preregistered platform census can map named methods to nonoverlapping exact output cells without changing historical699; omitted existence is not validation."
+}
