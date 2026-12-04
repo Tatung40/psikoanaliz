@@ -1,0 +1,103 @@
+name: Batch 6 sequential polytomous joint information
+on:
+  push:
+    branches: [development/global-scientific-batch6]
+    paths: ['validation/global_output_batch6/REQUEST.json']
+  pull_request:
+    paths: ['validation/global_output_batch6/**', 'tests/test_global_output_batch6.py', '.github/workflows/global-output-batch6.yml']
+permissions: {contents: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', RAYON_NUM_THREADS: '1'}
+jobs:
+  fixed-reference:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - uses: r-lib/actions/setup-r@v2
+        with: {r-version: '4.6.1', use-public-rspm: true}
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with: {packages: "any::mirt@1.48\nany::numDeriv\nany::mvtnorm\nany::jsonlite", cache-version: 2}
+      - run: python -m pip install -r requirements.txt
+      - name: PCM ONE bounded fixed-center reference, zero calibration
+        run: python validation/global_output_batch6/execute.py validation-output/batch6 PCM
+      - name: PCM durable raw archive BEFORE parsing
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: batch6-PCM-raw-${{ github.sha }}
+          if-no-files-found: error
+          path: |
+            validation-output/batch6/PCM/**
+            !validation-output/batch6/PCM/data.csv
+      - name: PCM offline compare unchanged gates
+        id: pcm
+        if: always()
+        run: python validation/global_output_batch6/compare.py validation-output/batch6 PCM
+      - name: GPCM ONE bounded fixed-center reference, zero calibration
+        if: always() && steps.pcm.outputs.passed == 'true'
+        run: python validation/global_output_batch6/execute.py validation-output/batch6 GPCM
+      - name: GPCM durable raw archive BEFORE parsing
+        if: always() && steps.pcm.outputs.passed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: batch6-GPCM-raw-${{ github.sha }}
+          if-no-files-found: error
+          path: |
+            validation-output/batch6/GPCM/**
+            !validation-output/batch6/GPCM/data.csv
+      - name: GPCM offline compare unchanged gates
+        id: gpcm
+        if: always() && steps.pcm.outputs.passed == 'true'
+        run: python validation/global_output_batch6/compare.py validation-output/batch6 GPCM
+      - name: GRM ONE bounded fixed-center reference, zero calibration
+        if: always() && steps.pcm.outputs.passed == 'true'
+        run: python validation/global_output_batch6/execute.py validation-output/batch6 GRM
+      - name: GRM durable raw archive BEFORE parsing
+        if: always() && steps.pcm.outputs.passed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: batch6-GRM-raw-${{ github.sha }}
+          if-no-files-found: error
+          path: |
+            validation-output/batch6/GRM/**
+            !validation-output/batch6/GRM/data.csv
+      - name: GRM offline compare unchanged gates
+        id: grm
+        if: always() && steps.pcm.outputs.passed == 'true'
+        run: python validation/global_output_batch6/compare.py validation-output/batch6 GRM
+      - name: NRM ONE bounded fixed-center reference, zero calibration
+        if: always() && steps.pcm.outputs.passed == 'true'
+        run: python validation/global_output_batch6/execute.py validation-output/batch6 NRM
+      - name: NRM durable raw archive BEFORE parsing
+        if: always() && steps.pcm.outputs.passed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: batch6-NRM-raw-${{ github.sha }}
+          if-no-files-found: error
+          path: |
+            validation-output/batch6/NRM/**
+            !validation-output/batch6/NRM/data.csv
+      - name: NRM offline compare unchanged gates
+        id: nrm
+        if: always() && steps.pcm.outputs.passed == 'true'
+        run: python validation/global_output_batch6/compare.py validation-output/batch6 NRM
+      - name: Archive all parsed comparisons and actual sequence outcomes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: batch6-comparisons-${{ github.sha }}
+          path: validation-output/batch6/**/COMPARISON.json
+          if-no-files-found: error
+  archive-contract:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pytest -q tests/test_global_output_batch6.py -k 'not actual_first_click'
