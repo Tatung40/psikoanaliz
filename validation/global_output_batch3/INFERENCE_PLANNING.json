@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "status": "PROSPECTIVE PLANNING ONLY / NOT AUTHORIZATION OR EXECUTION OF A CAMPAIGN",
+  "original_gates": "Reuse each referenced original protocol's bias, coverage, convergence, Type-I, simultaneous power and refusal criteria verbatim. Missing gates must be prospectively specified before any result, never borrowed from a different estimand.",
+  "design_groups": {
+    "single_imputation_uncertainty": {
+      "classification": "Unsupported runtime",
+      "minimum": "Register a valid missing-data variance procedure or multiple imputations, not conditional complete-data SE on a single fill. MI/pooling remain outside Batch3. Existing deterministic numeric references reused without new inferential promotion.",
+      "cost": "New inferential/runtime method prerequisite; no cost fabricated.",
+      "seeds": "No authorized new simulation."
+    },
+    "confirmatory_DIF_FWER": {
+      "classification": "Requires substantial simulation",
+      "minimum": "Original method/anchor/null and impact/heterogeneous-discrimination families; dataset-level any-false-positive events, registered multiplicity/sequential spending and refusal worst-case rules. Preserve screening-only warnings.",
+      "cost": "At true FWER .05, MCSE .004 needs >=2969 independent datasets; exact simultaneous bounds may require more. Fit benchmark required, no second estimate asserted."
+    },
+    "observed_equating_intervals": {
+      "classification": "Requires substantial simulation",
+      "minimum": "Match EG vs paired SG vs NEAT, population estimand, bandwidth/presmoothing uncertainty and independent datasets. Numerical SEE is not CI coverage. Preserve original acceptance gates/refusals.",
+      "cost": "Coverage .95 with MCSE .004 requires >=2969 independent datasets; score points within a dataset are a cluster, not independent."
+    },
+    "joint_link_confidence_regions": {
+      "classification": "Requires substantial simulation",
+      "minimum": "First verify full joint item/link covariance and common-anchor uncertainty against actual equateIRT APIs; independent calibration pairs, paired-group design, original estimand and coverage gates.",
+      "cost": "Independent calibration pairs are units; do not substitute number of items or contrasts. Prerequisite covariance reference absent."
+    },
+    "nested_facet_LR_null": {
+      "classification": "Requires bounded new evidence",
+      "minimum": "Restore genuinely converged TAM facet-null and nested alternative at same data/latent metric, then establish correct null distribution/boundary applicability. Prior nonconverged interaction fits cannot establish LR p.",
+      "cost": "Zero retry until a demonstrated design correction. Benchmark necessary fits; no claimed runtime."
+    },
+    "nominal_label_invariant_item_fit": {
+      "classification": "Requires substantial simulation",
+      "minimum": "Predefine nominal label-invariant statistic, null, identifiable genuinely out-of-model alternative, original size/power/simultaneous/refusal gates; refit nuisance parameters, cluster by dataset.",
+      "cost": "Type-I .05 at MCSE .004 requires >=2969 independent fits; no ordinal total-score shortcut; no new campaign."
+    },
+    "person_conditional_repeated_calibration_coverage": {
+      "classification": "Requires substantial simulation",
+      "minimum": "Separate known-item conditional from fitted-item repeated-calibration coverage; independent latent holdouts, marginal/conditional/tail claims and method-specific intervals. Reuse P2 only at its registered profile, not these different RSM/WLE cells.",
+      "cost": "Independent calibration is cluster. Posterior Hessian or one fixed-center agreement is insufficient; MCSE denominator is calibrations."
+    },
+    "identified_MIRT_item_interval_coverage": {
+      "classification": "Requires substantial simulation",
+      "minimum": "Full identified joint covariance with latent metric, free masks, boundary/convergence checks, explicit dimension/loading/missingness profile. Independent dataset-level coverage and cluster MCSE, unchanged gates.",
+      "cost": "Numerical observed-information prerequisite unexecuted. No pseudo-inverse/sandwich substitution; no simulated campaign."
+    },
+    "polytomous_outside_P4_C1_coverage": {
+      "classification": "Requires substantial simulation",
+      "minimum": "Preserve seven existing P4-C1 inference records. These cells explicitly have different N/settings or missingness; preregister exact changed profile and parameter-specific plus cluster-pooled coverage with original bias/coverage/convergence/refusal thresholds.",
+      "cost": "No repetition of P4-C1. Report cluster precision; not parameter-interval count."
+    },
+    "binary_outside_registered_P1_coverage": {
+      "classification": "Requires substantial simulation",
+      "minimum": "Reuse original P1 only within estimator/prior/parameter/N/J scope. These cells are outside that profile; old MAP/4PL Wald failures persist. Need correctly defined sampling covariance and independent calibration coverage, bias, RMSE and refusal, unchanged gates.",
+      "cost": "No repetition of failed sandwich methods or existing confirmations. New justified estimand/method preregistration required."
+    }
+  },
+  "precision": {
+    "unit": "Independent calibration data set (or independent pair for equating); holdout persons/items/intervals within it form a cluster",
+    "MCSE_formula": "sd(dataset-level summary)/sqrt(R); per-parameter Bernoulli sqrt(p*(1-p)/R)",
+    "planning_MCSE": 0.004,
+    "minimum_R_at_p_05_or_95": 2969,
+    "worst_case_R": 15625,
+    "qualification": "Precision planning only; sufficient simultaneous acceptance probability and exact CP widths must be computed for the final registered family. No early unadjusted acceptance looks."
+  },
+  "development_seeds": {
+    "generation": "np.random.SeedSequence([20261204,3,mechanism_index,0,replicate_index]); mechanisms ordered lexicographically by INFERENTIAL_TRIAGE.groups",
+    "reuse": false
+  },
+  "confirmation_seeds": {
+    "generation": "np.random.SeedSequence([20261204,3,mechanism_index,1,replicate_index])",
+    "disjoint_from_development": true,
+    "execution": "NOT EXECUTED; explicit model/DGP/alternative/identification and original gate mapping must be frozen before generation."
+  },
+  "failures": "Never omit/replace failed fits; archive all fits, original seeds and source versions. Include refusal frequency and original worst-case policy in primary estimand.",
+  "remaining_prerequisites": "No unrestricted campaign is executable from this planning document: each group still needs its exact mathematical target, eligible joint reference center, original-gate mapping and measured single-fit cost. Undefined/missing runtimes are not silently invented.",
+  "calibrations": 0,
+  "Monte_Carlo": 0
+}

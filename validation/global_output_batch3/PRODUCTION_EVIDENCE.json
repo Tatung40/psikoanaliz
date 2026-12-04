@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "baseline": "3919426e4c0e0089ee0e6213e734597225be9847",
+  "independent_runs": {
+    "EFA": 47286779374,
+    "SEE": 47287247255,
+    "item_covariance": 47291296468
+  },
+  "software_acceptance": [
+    {
+      "run": 47288140383,
+      "source": "8d7ffbc75e79d0e45241d5fd50e9c20650f25891",
+      "result": "32 passed /1 failed, preserved test-producer assumption failure"
+    },
+    {
+      "run": 47288926372,
+      "source": "ab6f79191dfe7bd51ab5d3933d8a5c9e4397b785",
+      "result": "1 passed /1 failed, preserved duplicate-button assumption"
+    },
+    {
+      "run": 47289331523,
+      "source": "6245a40f976edb7b9ac334e7637708d93865ed34",
+      "tests": 2,
+      "passed": true,
+      "seconds": 7.05,
+      "scope": "Actual first-click EG-linear SEE DOCX/CSV/XLSX/ZIP and numerical fresh-process replay; original IDs/point data unchanged"
+    },
+    {
+      "run": 47294087615,
+      "source": "fca298719e8da40e94b15acb5917860a7d31a217",
+      "tests": 11,
+      "passed": true,
+      "seconds": 10.89,
+      "scope": "Four genuine archived joint-information matrices; one real GRM first-click/calibration, SE/full covariance exports/Word, fresh-process numerical replay, zero refit on rerun, offline NA parsing, unchanged P4-C1 certification gates"
+    }
+  ],
+  "scientific_item_calibrations": 0,
+  "Monte_Carlo": 0,
+  "software_acceptance_item_calibrations": 2,
+  "software_calibration_note": "One genuine GRM first-click fit and one deliberate isolated offline replay; not a new scientific calibration campaign. Required PR CI software fits are separate and not yet counted.",
+  "inventory": {
+    "cells": 699,
+    "before": {
+      "validated": 308,
+      "limited": 41,
+      "numerical": 139,
+      "inferential": 101,
+      "runtime": 75,
+      "undefined": 13,
+      "NA": 22
+    },
+    "after": {
+      "validated": 309,
+      "limited": 52,
+      "numerical": 127,
+      "inferential": 101,
+      "runtime": 75,
+      "undefined": 13,
+      "NA": 22
+    },
+    "avoidable_within_declared": 0,
+    "global_avoidable": null
+  },
+  "claims": "One analytical SEE cell numerically validated; eleven polytomous SE/full-covariance cells LIMITED to explicit N300/J8/C4/ML/GH61/max5000/tol1e-8/oakes profile. Four frozen-center covariance reference records, not CI coverage; all original P4-C1 inference and negative WLE evidence preserved."
+}

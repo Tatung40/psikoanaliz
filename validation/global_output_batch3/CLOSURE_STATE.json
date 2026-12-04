@@ -1,0 +1,15 @@
+{
+  "phase": "READY_FOR_SINGLE_PR",
+  "branch": "development/global-scientific-batch3",
+  "baseline": "3919426e4c0e0089ee0e6213e734597225be9847",
+  "numerical_reference_runs": [
+    47286779374,
+    47287247255,
+    47291296468
+  ],
+  "production_run": 47294087615,
+  "scientific_calibrations": 0,
+  "Monte_Carlo": 0,
+  "prohibition": "No scientific workflow retrigger; all REQUEST files frozen. No EFA or M255 reruns.",
+  "next": "Create one PR, verify exact head required CI and reviews before squash merge; preserve concurrent main, then verify main CI."
+}

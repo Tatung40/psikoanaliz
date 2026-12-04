@@ -1,0 +1,39 @@
+name: Batch 3 production and replay contracts
+on:
+  push:
+    branches: [development/global-scientific-batch3]
+    paths: ['validation/global_output_batch3/REQUEST_PRODUCTION.json']
+  pull_request:
+    paths: ['validation/global_output_batch3/**', 'core/equating_uncertainty.py', 'core/equating_scope.py', 'ui/equating_view.py', 'tests/test_global_output_batch3.py', '.github/workflows/batch3-production.yml']
+permissions: {contents: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', RAYON_NUM_THREADS: '1'}
+jobs:
+  production-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: python -m pip install -r requirements.txt
+      - name: Canonical inventory generation (no R or calibration)
+        run: |
+          python validation/global_output_batch3/inventory.py
+          python tools/ui_technical_notes.py
+          python tools/inventory_reproducible.py
+      - name: Actual first click, all formats and fresh-process offline replay
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            python -m pytest -q tests/test_global_output_batch3.py::test_offline_NA_parser_preserves_refusals_and_negative_evidence tests/test_global_output_batch3_covariance.py tests/test_polytomous_certification.py
+          else
+            python -m pytest -q tests/test_global_output_batch3.py tests/test_global_output_batch3_covariance.py tests/test_polytomous_certification.py tests/test_equating.py tests/test_equating_replay_lifecycle.py
+          fi
+      - name: Emit actual generated inventories
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          paths=["docs/UI_TECHNICAL_NOTES.md","validation/REPRODUCIBLE_ANALYSIS_INVENTORY.json","validation/global_output_batch3/INVENTORY.json","validation/global_output_batch3/INVENTORY.csv"]
+          print("B3_GENERATED_JSON="+json.dumps({p:Path(p).read_text(encoding="utf-8")for p in paths},ensure_ascii=False))
+          PY

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "claim": "AVAILABLE WITH LIMITED EVIDENCE, not a population/inferential certificate. Numerical tests themselves apply only to four frozen coefficient centers.",
+  "production_profile": {
+    "models": [
+      "GRM",
+      "PCM",
+      "GPCM",
+      "NRM"
+    ],
+    "n_persons": 300,
+    "n_items": 8,
+    "n_categories": 4,
+    "n_factors": 1,
+    "estimation": "ML",
+    "priors": "none",
+    "latent_mean": 0,
+    "latent_variance": 1,
+    "solver": {
+      "max_iter": 5000,
+      "tol": 1e-8,
+      "n_quadpts": 61
+    },
+    "se_method": "oakes"
+  },
+  "requirements": "Actual fit converged; same complete-data public adapter; existing full native covariance finite/PD/condition<=1e8; covariance diagonal matches library SE; regular bounded parameters; fixed PCM slope/category0 NRM constraints. No estimator or covariance algorithm replacement.",
+  "inference": "Existing P4-C1 ci_status and all its seven certificates/gates byte-unchanged. No CI is opened in the new numerical profile. Outside both profiles, original SE/CI withholding remains.",
+  "eligibility_rationale": "Source already computed numerical Oakes SE/covariance but coupled availability to coverage gates. Four actual independent fixed-center R references now support showing same-profile numerical outputs with explicit limited evidence; no numerical-to-inferential promotion.",
+  "scope_limit": "No arbitrary N/J/category/algorithm/missingness/latent-density extrapolation. No general covariance/SE certification outside frozen reference centers."
+}

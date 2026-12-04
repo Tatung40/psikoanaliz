@@ -1,0 +1,1700 @@
+{
+  "schema": 1,
+  "numerical_cells": 139,
+  "counts_by_mechanism": {
+    "M255_WLE_original_convergence_refusal": 6,
+    "EFA_fixed_coordinate_WLE": 6,
+    "binary_joint_MAP_curvature": 5,
+    "polytomous_joint_information": 11,
+    "joint_MIRT_information": 48,
+    "joint_link_covariance": 26,
+    "EG_linear_analytic_SEE": 1,
+    "design_specific_score_SEE": 6,
+    "three_facet_interaction_and_fit": 10,
+    "four_facet_reference": 16,
+    "nominal_safe_item_fit": 4
+  },
+  "cells": [
+    {
+      "key": [
+        "MIRT",
+        "M255_fixed_GPCM2D",
+        "WLE",
+        "existing32_complete",
+        "theta_vector"
+      ],
+      "mechanism": "M255_WLE_original_convergence_refusal",
+      "evidence": "validation/global_output_batch2/WLE_AGGREGATE.json",
+      "reason": "WLE remains withheld: strict R convergence/metric gates failed; partial rows not independently compared; no-data estimates undefined."
+    },
+    {
+      "key": [
+        "MIRT",
+        "M255_fixed_GPCM2D",
+        "WLE",
+        "existing32_complete",
+        "weighted_curvature_SD_vector"
+      ],
+      "mechanism": "M255_WLE_original_convergence_refusal",
+      "evidence": "validation/global_output_batch2/WLE_AGGREGATE.json",
+      "reason": "WLE remains withheld: strict R convergence/metric gates failed; partial rows not independently compared; no-data estimates undefined."
+    },
+    {
+      "key": [
+        "MIRT",
+        "M255_fixed_GPCM2D",
+        "WLE",
+        "existing32_complete",
+        "weighted_curvature_covariance"
+      ],
+      "mechanism": "M255_WLE_original_convergence_refusal",
+      "evidence": "validation/global_output_batch2/WLE_AGGREGATE.json",
+      "reason": "WLE remains withheld: strict R convergence/metric gates failed; partial rows not independently compared; no-data estimates undefined."
+    },
+    {
+      "key": [
+        "MIRT",
+        "M255_fixed_GPCM2D",
+        "WLE",
+        "partial_observed",
+        "theta_vector"
+      ],
+      "mechanism": "M255_WLE_original_convergence_refusal",
+      "evidence": "validation/global_output_batch2/WLE_AGGREGATE.json",
+      "reason": "WLE remains withheld: strict R convergence/metric gates failed; partial rows not independently compared; no-data estimates undefined."
+    },
+    {
+      "key": [
+        "MIRT",
+        "M255_fixed_GPCM2D",
+        "WLE",
+        "partial_observed",
+        "weighted_curvature_SD_vector"
+      ],
+      "mechanism": "M255_WLE_original_convergence_refusal",
+      "evidence": "validation/global_output_batch2/WLE_AGGREGATE.json",
+      "reason": "WLE remains withheld: strict R convergence/metric gates failed; partial rows not independently compared; no-data estimates undefined."
+    },
+    {
+      "key": [
+        "MIRT",
+        "M255_fixed_GPCM2D",
+        "WLE",
+        "partial_observed",
+        "weighted_curvature_covariance"
+      ],
+      "mechanism": "M255_WLE_original_convergence_refusal",
+      "evidence": "validation/global_output_batch2/WLE_AGGREGATE.json",
+      "reason": "WLE remains withheld: strict R convergence/metric gates failed; partial rows not independently compared; no-data estimates undefined."
+    },
+    {
+      "key": [
+        "MIRT",
+        "EFA_fixed_GPCM2D",
+        "WLE",
+        "existing32_complete",
+        "theta_vector"
+      ],
+      "mechanism": "EFA_fixed_coordinate_WLE",
+      "evidence": "validation/global_output_batch2/WLE_AGGREGATE.json",
+      "reason": "WLE remains withheld: strict R convergence/metric gates failed; partial rows not independently compared; no-data estimates undefined."
+    },
+    {
+      "key": [
+        "MIRT",
+        "EFA_fixed_GPCM2D",
+        "WLE",
+        "existing32_complete",
+        "weighted_curvature_SD_vector"
+      ],
+      "mechanism": "EFA_fixed_coordinate_WLE",
+      "evidence": "validation/global_output_batch2/WLE_AGGREGATE.json",
+      "reason": "WLE remains withheld: strict R convergence/metric gates failed; partial rows not independently compared; no-data estimates undefined."
+    },
+    {
+      "key": [
+        "MIRT",
+        "EFA_fixed_GPCM2D",
+        "WLE",
+        "existing32_complete",
+        "weighted_curvature_covariance"
+      ],
+      "mechanism": "EFA_fixed_coordinate_WLE",
+      "evidence": "validation/global_output_batch2/WLE_AGGREGATE.json",
+      "reason": "WLE remains withheld: strict R convergence/metric gates failed; partial rows not independently compared; no-data estimates undefined."
+    },
+    {
+      "key": [
+        "MIRT",
+        "EFA_fixed_GPCM2D",
+        "WLE",
+        "partial_observed",
+        "theta_vector"
+      ],
+      "mechanism": "EFA_fixed_coordinate_WLE",
+      "evidence": "validation/global_output_batch2/WLE_AGGREGATE.json",
+      "reason": "WLE remains withheld: strict R convergence/metric gates failed; partial rows not independently compared; no-data estimates undefined."
+    },
+    {
+      "key": [
+        "MIRT",
+        "EFA_fixed_GPCM2D",
+        "WLE",
+        "partial_observed",
+        "weighted_curvature_SD_vector"
+      ],
+      "mechanism": "EFA_fixed_coordinate_WLE",
+      "evidence": "validation/global_output_batch2/WLE_AGGREGATE.json",
+      "reason": "WLE remains withheld: strict R convergence/metric gates failed; partial rows not independently compared; no-data estimates undefined."
+    },
+    {
+      "key": [
+        "MIRT",
+        "EFA_fixed_GPCM2D",
+        "WLE",
+        "partial_observed",
+        "weighted_curvature_covariance"
+      ],
+      "mechanism": "EFA_fixed_coordinate_WLE",
+      "evidence": "validation/global_output_batch2/WLE_AGGREGATE.json",
+      "reason": "WLE remains withheld: strict R convergence/metric gates failed; partial rows not independently compared; no-data estimates undefined."
+    },
+    {
+      "key": [
+        "IRT",
+        "1PL_fixed",
+        "MAP",
+        "regular_complete_outside_registered_inference_scope",
+        "item_b_curvature_SE"
+      ],
+      "mechanism": "binary_joint_MAP_curvature",
+      "evidence": "core/irt_binary_inference.py",
+      "reason": "Incomplete item calibration is rejected by the adapter. MAP1/2 SE is explicitly gated pending validation (vcov may exist); other complete-data curvature is available with limits."
+    },
+    {
+      "key": [
+        "IRT",
+        "1PL_common",
+        "MAP",
+        "regular_complete_outside_registered_inference_scope",
+        "item_a_curvature_SE"
+      ],
+      "mechanism": "binary_joint_MAP_curvature",
+      "evidence": "core/irt_binary_inference.py",
+      "reason": "Incomplete item calibration is rejected by the adapter. MAP1/2 SE is explicitly gated pending validation (vcov may exist); other complete-data curvature is available with limits."
+    },
+    {
+      "key": [
+        "IRT",
+        "1PL_common",
+        "MAP",
+        "regular_complete_outside_registered_inference_scope",
+        "item_b_curvature_SE"
+      ],
+      "mechanism": "binary_joint_MAP_curvature",
+      "evidence": "core/irt_binary_inference.py",
+      "reason": "Incomplete item calibration is rejected by the adapter. MAP1/2 SE is explicitly gated pending validation (vcov may exist); other complete-data curvature is available with limits."
+    },
+    {
+      "key": [
+        "IRT",
+        "2PL",
+        "MAP",
+        "regular_complete_outside_registered_inference_scope",
+        "item_a_curvature_SE"
+      ],
+      "mechanism": "binary_joint_MAP_curvature",
+      "evidence": "core/irt_binary_inference.py",
+      "reason": "Incomplete item calibration is rejected by the adapter. MAP1/2 SE is explicitly gated pending validation (vcov may exist); other complete-data curvature is available with limits."
+    },
+    {
+      "key": [
+        "IRT",
+        "2PL",
+        "MAP",
+        "regular_complete_outside_registered_inference_scope",
+        "item_b_curvature_SE"
+      ],
+      "mechanism": "binary_joint_MAP_curvature",
+      "evidence": "core/irt_binary_inference.py",
+      "reason": "Incomplete item calibration is rejected by the adapter. MAP1/2 SE is explicitly gated pending validation (vcov may exist); other complete-data curvature is available with limits."
+    },
+    {
+      "key": [
+        "IRT",
+        "GRM",
+        "ML",
+        "other_regular_complete",
+        "item_discrimination_SE"
+      ],
+      "mechanism": "polytomous_joint_information",
+      "evidence": "core/polytomous_inference.py",
+      "reason": "Incomplete item calibration is rejected by the adapter. Current production couples SE to P4-C1; additional true free-center covariance evidence is needed before separating the numerical SE gate."
+    },
+    {
+      "key": [
+        "IRT",
+        "GRM",
+        "ML",
+        "other_regular_complete",
+        "item_thresholds_SE"
+      ],
+      "mechanism": "polytomous_joint_information",
+      "evidence": "core/polytomous_inference.py",
+      "reason": "Incomplete item calibration is rejected by the adapter. Current production couples SE to P4-C1; additional true free-center covariance evidence is needed before separating the numerical SE gate."
+    },
+    {
+      "key": [
+        "IRT",
+        "GRM",
+        "ML",
+        "other_regular_complete",
+        "full_item_covariance"
+      ],
+      "mechanism": "polytomous_joint_information",
+      "evidence": "core/polytomous_inference.py",
+      "reason": "Incomplete item calibration is rejected in the unidimensional adapter; otherwise valid free-parameter center/constraints and actual R observed-information evaluation required; fixed/non-estimated coefficients do not imply covariance."
+    },
+    {
+      "key": [
+        "IRT",
+        "PCM",
+        "ML",
+        "other_regular_complete",
+        "item_steps_SE"
+      ],
+      "mechanism": "polytomous_joint_information",
+      "evidence": "core/polytomous_inference.py",
+      "reason": "Incomplete item calibration is rejected by the adapter. Current production couples SE to P4-C1; additional true free-center covariance evidence is needed before separating the numerical SE gate."
+    },
+    {
+      "key": [
+        "IRT",
+        "PCM",
+        "ML",
+        "other_regular_complete",
+        "full_item_covariance"
+      ],
+      "mechanism": "polytomous_joint_information",
+      "evidence": "core/polytomous_inference.py",
+      "reason": "Incomplete item calibration is rejected in the unidimensional adapter; otherwise valid free-parameter center/constraints and actual R observed-information evaluation required; fixed/non-estimated coefficients do not imply covariance."
+    },
+    {
+      "key": [
+        "IRT",
+        "GPCM",
+        "ML",
+        "other_regular_complete",
+        "item_discrimination_SE"
+      ],
+      "mechanism": "polytomous_joint_information",
+      "evidence": "core/polytomous_inference.py",
+      "reason": "Incomplete item calibration is rejected by the adapter. Current production couples SE to P4-C1; additional true free-center covariance evidence is needed before separating the numerical SE gate."
+    },
+    {
+      "key": [
+        "IRT",
+        "GPCM",
+        "ML",
+        "other_regular_complete",
+        "item_steps_SE"
+      ],
+      "mechanism": "polytomous_joint_information",
+      "evidence": "core/polytomous_inference.py",
+      "reason": "Incomplete item calibration is rejected by the adapter. Current production couples SE to P4-C1; additional true free-center covariance evidence is needed before separating the numerical SE gate."
+    },
+    {
+      "key": [
+        "IRT",
+        "GPCM",
+        "ML",
+        "other_regular_complete",
+        "full_item_covariance"
+      ],
+      "mechanism": "polytomous_joint_information",
+      "evidence": "core/polytomous_inference.py",
+      "reason": "Incomplete item calibration is rejected in the unidimensional adapter; otherwise valid free-parameter center/constraints and actual R observed-information evaluation required; fixed/non-estimated coefficients do not imply covariance."
+    },
+    {
+      "key": [
+        "IRT",
+        "NRM",
+        "ML",
+        "other_regular_complete",
+        "item_category_slopes_SE"
+      ],
+      "mechanism": "polytomous_joint_information",
+      "evidence": "core/polytomous_inference.py",
+      "reason": "Incomplete item calibration is rejected by the adapter. Current production couples SE to P4-C1; additional true free-center covariance evidence is needed before separating the numerical SE gate."
+    },
+    {
+      "key": [
+        "IRT",
+        "NRM",
+        "ML",
+        "other_regular_complete",
+        "item_category_intercepts_SE"
+      ],
+      "mechanism": "polytomous_joint_information",
+      "evidence": "core/polytomous_inference.py",
+      "reason": "Incomplete item calibration is rejected by the adapter. Current production couples SE to P4-C1; additional true free-center covariance evidence is needed before separating the numerical SE gate."
+    },
+    {
+      "key": [
+        "IRT",
+        "NRM",
+        "ML",
+        "other_regular_complete",
+        "full_item_covariance"
+      ],
+      "mechanism": "polytomous_joint_information",
+      "evidence": "core/polytomous_inference.py",
+      "reason": "Incomplete item calibration is rejected in the unidimensional adapter; otherwise valid free-parameter center/constraints and actual R observed-information evaluation required; fixed/non-estimated coefficients do not imply covariance."
+    },
+    {
+      "key": [
+        "MIRT",
+        "M2PL2D_CFA",
+        "ML",
+        "complete",
+        "full_item_covariance"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "M2PL2D_CFA",
+        "ML",
+        "complete",
+        "item_SE_vector"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "M2PL2D_CFA",
+        "ML",
+        "partial",
+        "full_item_covariance"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "M2PL2D_CFA",
+        "ML",
+        "partial",
+        "item_SE_vector"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "M2PL3D_CFA",
+        "ML",
+        "complete",
+        "full_item_covariance"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "M2PL3D_CFA",
+        "ML",
+        "complete",
+        "item_SE_vector"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "M2PL3D_CFA",
+        "ML",
+        "partial",
+        "full_item_covariance"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "M2PL3D_CFA",
+        "ML",
+        "partial",
+        "item_SE_vector"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "MGRM2D_CFA",
+        "ML",
+        "complete",
+        "full_item_covariance"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "MGRM2D_CFA",
+        "ML",
+        "complete",
+        "item_SE_vector"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "MGRM2D_CFA",
+        "ML",
+        "partial",
+        "full_item_covariance"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "MGRM2D_CFA",
+        "ML",
+        "partial",
+        "item_SE_vector"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "MGRM3D_CFA",
+        "ML",
+        "complete",
+        "full_item_covariance"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "MGRM3D_CFA",
+        "ML",
+        "complete",
+        "item_SE_vector"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "MGRM3D_CFA",
+        "ML",
+        "partial",
+        "full_item_covariance"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "MGRM3D_CFA",
+        "ML",
+        "partial",
+        "item_SE_vector"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "MGPCM2D_CFA",
+        "ML",
+        "complete",
+        "full_item_covariance"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "MGPCM2D_CFA",
+        "ML",
+        "complete",
+        "item_SE_vector"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "MGPCM2D_CFA",
+        "ML",
+        "partial",
+        "full_item_covariance"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "MGPCM2D_CFA",
+        "ML",
+        "partial",
+        "item_SE_vector"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "MGPCM3D_CFA",
+        "ML",
+        "complete",
+        "full_item_covariance"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "MGPCM3D_CFA",
+        "ML",
+        "complete",
+        "item_SE_vector"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "MGPCM3D_CFA",
+        "ML",
+        "partial",
+        "full_item_covariance"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "MGPCM3D_CFA",
+        "ML",
+        "partial",
+        "item_SE_vector"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "MPCM2D_CFA",
+        "ML",
+        "complete",
+        "full_item_covariance"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "MPCM2D_CFA",
+        "ML",
+        "complete",
+        "item_SE_vector"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "MPCM2D_CFA",
+        "ML",
+        "partial",
+        "full_item_covariance"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "MPCM2D_CFA",
+        "ML",
+        "partial",
+        "item_SE_vector"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "MPCM3D_CFA",
+        "ML",
+        "complete",
+        "full_item_covariance"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "MPCM3D_CFA",
+        "ML",
+        "complete",
+        "item_SE_vector"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "MPCM3D_CFA",
+        "ML",
+        "partial",
+        "full_item_covariance"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "MPCM3D_CFA",
+        "ML",
+        "partial",
+        "item_SE_vector"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "MRasch2D_CFA",
+        "ML",
+        "complete",
+        "full_item_covariance"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "MRasch2D_CFA",
+        "ML",
+        "complete",
+        "item_SE_vector"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "MRasch2D_CFA",
+        "ML",
+        "partial",
+        "full_item_covariance"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "MRasch2D_CFA",
+        "ML",
+        "partial",
+        "item_SE_vector"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "MRasch3D_CFA",
+        "ML",
+        "complete",
+        "full_item_covariance"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "MRasch3D_CFA",
+        "ML",
+        "complete",
+        "item_SE_vector"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "MRasch3D_CFA",
+        "ML",
+        "partial",
+        "full_item_covariance"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "MRasch3D_CFA",
+        "ML",
+        "partial",
+        "item_SE_vector"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "MNRM2D_CFA",
+        "ML",
+        "complete",
+        "full_item_covariance"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "MNRM2D_CFA",
+        "ML",
+        "complete",
+        "item_SE_vector"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "MNRM2D_CFA",
+        "ML",
+        "partial",
+        "full_item_covariance"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "MNRM2D_CFA",
+        "ML",
+        "partial",
+        "item_SE_vector"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "MNRM3D_CFA",
+        "ML",
+        "complete",
+        "full_item_covariance"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "MNRM3D_CFA",
+        "ML",
+        "complete",
+        "item_SE_vector"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "MNRM3D_CFA",
+        "ML",
+        "partial",
+        "full_item_covariance"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "MIRT",
+        "MNRM3D_CFA",
+        "ML",
+        "partial",
+        "item_SE_vector"
+      ],
+      "mechanism": "joint_MIRT_information",
+      "evidence": "core/irt_mirt_production.py",
+      "reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed."
+    },
+    {
+      "key": [
+        "Equating",
+        "2PL",
+        "Haebara",
+        "matched_anchor_complete",
+        "link_SE_A"
+      ],
+      "mechanism": "joint_link_covariance",
+      "evidence": "core/equating_scope.py",
+      "reason": "Actual independent item covariance and anchor uncertainty are required; existing point links are not SE references."
+    },
+    {
+      "key": [
+        "Equating",
+        "2PL",
+        "Haebara",
+        "matched_anchor_complete",
+        "link_SE_B"
+      ],
+      "mechanism": "joint_link_covariance",
+      "evidence": "core/equating_scope.py",
+      "reason": "Actual independent item covariance and anchor uncertainty are required; existing point links are not SE references."
+    },
+    {
+      "key": [
+        "Equating",
+        "2PL",
+        "Haebara",
+        "matched_anchor_complete",
+        "link_covariance_AB"
+      ],
+      "mechanism": "joint_link_covariance",
+      "evidence": "core/equating_scope.py",
+      "reason": "Actual independent item covariance and anchor uncertainty are required; existing point links are not SE references."
+    },
+    {
+      "key": [
+        "Equating",
+        "2PL",
+        "Stocking-Lord",
+        "matched_anchor_complete",
+        "link_SE_A"
+      ],
+      "mechanism": "joint_link_covariance",
+      "evidence": "core/equating_scope.py",
+      "reason": "Actual independent item covariance and anchor uncertainty are required; existing point links are not SE references."
+    },
+    {
+      "key": [
+        "Equating",
+        "2PL",
+        "Stocking-Lord",
+        "matched_anchor_complete",
+        "link_SE_B"
+      ],
+      "mechanism": "joint_link_covariance",
+      "evidence": "core/equating_scope.py",
+      "reason": "Actual independent item covariance and anchor uncertainty are required; existing point links are not SE references."
+    },
+    {
+      "key": [
+        "Equating",
+        "2PL",
+        "Stocking-Lord",
+        "matched_anchor_complete",
+        "link_covariance_AB"
+      ],
+      "mechanism": "joint_link_covariance",
+      "evidence": "core/equating_scope.py",
+      "reason": "Actual independent item covariance and anchor uncertainty are required; existing point links are not SE references."
+    },
+    {
+      "key": [
+        "Equating",
+        "3PL",
+        "Haebara",
+        "matched_anchor_complete",
+        "link_SE_A"
+      ],
+      "mechanism": "joint_link_covariance",
+      "evidence": "core/equating_scope.py",
+      "reason": "Actual independent item covariance and anchor uncertainty are required; existing point links are not SE references."
+    },
+    {
+      "key": [
+        "Equating",
+        "3PL",
+        "Haebara",
+        "matched_anchor_complete",
+        "link_SE_B"
+      ],
+      "mechanism": "joint_link_covariance",
+      "evidence": "core/equating_scope.py",
+      "reason": "Actual independent item covariance and anchor uncertainty are required; existing point links are not SE references."
+    },
+    {
+      "key": [
+        "Equating",
+        "3PL",
+        "Haebara",
+        "matched_anchor_complete",
+        "link_covariance_AB"
+      ],
+      "mechanism": "joint_link_covariance",
+      "evidence": "core/equating_scope.py",
+      "reason": "Actual independent item covariance and anchor uncertainty are required; existing point links are not SE references."
+    },
+    {
+      "key": [
+        "Equating",
+        "3PL",
+        "Stocking-Lord",
+        "matched_anchor_complete",
+        "link_SE_A"
+      ],
+      "mechanism": "joint_link_covariance",
+      "evidence": "core/equating_scope.py",
+      "reason": "Actual independent item covariance and anchor uncertainty are required; existing point links are not SE references."
+    },
+    {
+      "key": [
+        "Equating",
+        "3PL",
+        "Stocking-Lord",
+        "matched_anchor_complete",
+        "link_SE_B"
+      ],
+      "mechanism": "joint_link_covariance",
+      "evidence": "core/equating_scope.py",
+      "reason": "Actual independent item covariance and anchor uncertainty are required; existing point links are not SE references."
+    },
+    {
+      "key": [
+        "Equating",
+        "3PL",
+        "Stocking-Lord",
+        "matched_anchor_complete",
+        "link_covariance_AB"
+      ],
+      "mechanism": "joint_link_covariance",
+      "evidence": "core/equating_scope.py",
+      "reason": "Actual independent item covariance and anchor uncertainty are required; existing point links are not SE references."
+    },
+    {
+      "key": [
+        "Equating",
+        "GRM",
+        "Haebara",
+        "matched_anchor_complete",
+        "link_SE_A"
+      ],
+      "mechanism": "joint_link_covariance",
+      "evidence": "core/equating_scope.py",
+      "reason": "Actual independent item covariance and anchor uncertainty are required; existing point links are not SE references."
+    },
+    {
+      "key": [
+        "Equating",
+        "GRM",
+        "Haebara",
+        "matched_anchor_complete",
+        "link_SE_B"
+      ],
+      "mechanism": "joint_link_covariance",
+      "evidence": "core/equating_scope.py",
+      "reason": "Actual independent item covariance and anchor uncertainty are required; existing point links are not SE references."
+    },
+    {
+      "key": [
+        "Equating",
+        "GRM",
+        "Haebara",
+        "matched_anchor_complete",
+        "link_covariance_AB"
+      ],
+      "mechanism": "joint_link_covariance",
+      "evidence": "core/equating_scope.py",
+      "reason": "Actual independent item covariance and anchor uncertainty are required; existing point links are not SE references."
+    },
+    {
+      "key": [
+        "Equating",
+        "GRM",
+        "Stocking-Lord",
+        "matched_anchor_complete",
+        "link_SE_A"
+      ],
+      "mechanism": "joint_link_covariance",
+      "evidence": "core/equating_scope.py",
+      "reason": "Actual independent item covariance and anchor uncertainty are required; existing point links are not SE references."
+    },
+    {
+      "key": [
+        "Equating",
+        "GRM",
+        "Stocking-Lord",
+        "matched_anchor_complete",
+        "link_SE_B"
+      ],
+      "mechanism": "joint_link_covariance",
+      "evidence": "core/equating_scope.py",
+      "reason": "Actual independent item covariance and anchor uncertainty are required; existing point links are not SE references."
+    },
+    {
+      "key": [
+        "Equating",
+        "GRM",
+        "Stocking-Lord",
+        "matched_anchor_complete",
+        "link_covariance_AB"
+      ],
+      "mechanism": "joint_link_covariance",
+      "evidence": "core/equating_scope.py",
+      "reason": "Actual independent item covariance and anchor uncertainty are required; existing point links are not SE references."
+    },
+    {
+      "key": [
+        "Equating",
+        "GPCM",
+        "Haebara",
+        "matched_anchor_complete",
+        "link_SE_A"
+      ],
+      "mechanism": "joint_link_covariance",
+      "evidence": "core/equating_scope.py",
+      "reason": "Actual independent item covariance and anchor uncertainty are required; existing point links are not SE references."
+    },
+    {
+      "key": [
+        "Equating",
+        "GPCM",
+        "Haebara",
+        "matched_anchor_complete",
+        "link_SE_B"
+      ],
+      "mechanism": "joint_link_covariance",
+      "evidence": "core/equating_scope.py",
+      "reason": "Actual independent item covariance and anchor uncertainty are required; existing point links are not SE references."
+    },
+    {
+      "key": [
+        "Equating",
+        "GPCM",
+        "Haebara",
+        "matched_anchor_complete",
+        "link_covariance_AB"
+      ],
+      "mechanism": "joint_link_covariance",
+      "evidence": "core/equating_scope.py",
+      "reason": "Actual independent item covariance and anchor uncertainty are required; existing point links are not SE references."
+    },
+    {
+      "key": [
+        "Equating",
+        "GPCM",
+        "Stocking-Lord",
+        "matched_anchor_complete",
+        "link_SE_A"
+      ],
+      "mechanism": "joint_link_covariance",
+      "evidence": "core/equating_scope.py",
+      "reason": "Actual independent item covariance and anchor uncertainty are required; existing point links are not SE references."
+    },
+    {
+      "key": [
+        "Equating",
+        "GPCM",
+        "Stocking-Lord",
+        "matched_anchor_complete",
+        "link_SE_B"
+      ],
+      "mechanism": "joint_link_covariance",
+      "evidence": "core/equating_scope.py",
+      "reason": "Actual independent item covariance and anchor uncertainty are required; existing point links are not SE references."
+    },
+    {
+      "key": [
+        "Equating",
+        "GPCM",
+        "Stocking-Lord",
+        "matched_anchor_complete",
+        "link_covariance_AB"
+      ],
+      "mechanism": "joint_link_covariance",
+      "evidence": "core/equating_scope.py",
+      "reason": "Actual independent item covariance and anchor uncertainty are required; existing point links are not SE references."
+    },
+    {
+      "key": [
+        "Equating",
+        "1PL_fixed",
+        "A=1_mean_shift",
+        "matched_anchor_complete",
+        "link_SE_B"
+      ],
+      "mechanism": "joint_link_covariance",
+      "evidence": "core/equating_scope.py",
+      "reason": "Location-only uncertainty needs valid joint item covariance."
+    },
+    {
+      "key": [
+        "Equating",
+        "PCM",
+        "A=1_mean_shift",
+        "matched_anchor_complete",
+        "link_SE_B"
+      ],
+      "mechanism": "joint_link_covariance",
+      "evidence": "core/equating_scope.py",
+      "reason": "Location-only uncertainty needs valid joint item covariance."
+    },
+    {
+      "key": [
+        "Equating",
+        "observed_score",
+        "EG_linear",
+        "registered_frequency_input",
+        "equated_score_SEE"
+      ],
+      "mechanism": "EG_linear_analytic_SEE",
+      "evidence": "core/equating_scope.py",
+      "reason": "equate/kequate propagation or bootstrap must match design and covariance; not executed in this batch."
+    },
+    {
+      "key": [
+        "Equating",
+        "observed_score",
+        "SG_linear",
+        "registered_frequency_input",
+        "equated_score_SEE"
+      ],
+      "mechanism": "design_specific_score_SEE",
+      "evidence": "core/equating_scope.py",
+      "reason": "equate/kequate propagation or bootstrap must match design and covariance; not executed in this batch."
+    },
+    {
+      "key": [
+        "Equating",
+        "observed_score",
+        "EG_equipercentile",
+        "registered_frequency_input",
+        "equated_score_SEE"
+      ],
+      "mechanism": "design_specific_score_SEE",
+      "evidence": "core/equating_scope.py",
+      "reason": "equate/kequate propagation or bootstrap must match design and covariance; not executed in this batch."
+    },
+    {
+      "key": [
+        "Equating",
+        "observed_score",
+        "SG_equipercentile",
+        "registered_frequency_input",
+        "equated_score_SEE"
+      ],
+      "mechanism": "design_specific_score_SEE",
+      "evidence": "core/equating_scope.py",
+      "reason": "equate/kequate propagation or bootstrap must match design and covariance; not executed in this batch."
+    },
+    {
+      "key": [
+        "Equating",
+        "observed_score",
+        "kernel_EG",
+        "registered_frequency_input",
+        "equated_score_SEE"
+      ],
+      "mechanism": "design_specific_score_SEE",
+      "evidence": "core/equating_scope.py",
+      "reason": "equate/kequate propagation or bootstrap must match design and covariance; not executed in this batch."
+    },
+    {
+      "key": [
+        "Equating",
+        "observed_score",
+        "kernel_SG",
+        "registered_frequency_input",
+        "equated_score_SEE"
+      ],
+      "mechanism": "design_specific_score_SEE",
+      "evidence": "core/equating_scope.py",
+      "reason": "equate/kequate propagation or bootstrap must match design and covariance; not executed in this batch."
+    },
+    {
+      "key": [
+        "Equating",
+        "observed_score",
+        "kernel_NEAT",
+        "registered_frequency_input",
+        "equated_score_SEE"
+      ],
+      "mechanism": "design_specific_score_SEE",
+      "evidence": "core/equating_scope.py",
+      "reason": "equate/kequate propagation or bootstrap must match design and covariance; not executed in this batch."
+    },
+    {
+      "key": [
+        "MFRM",
+        "TAM_three_facet_RSM",
+        "MML",
+        "connected_complete",
+        "interaction_LR"
+      ],
+      "mechanism": "three_facet_interaction_and_fit",
+      "evidence": "validation/mfrm/PROTOCOL.json",
+      "reason": "Existing cross-engine convergence/reference gap; no failed TAM calibration repeated."
+    },
+    {
+      "key": [
+        "MFRM",
+        "TAM_three_facet_RSM",
+        "MML",
+        "connected_complete",
+        "interaction_coefficients"
+      ],
+      "mechanism": "three_facet_interaction_and_fit",
+      "evidence": "validation/mfrm/PROTOCOL.json",
+      "reason": "Existing cross-engine convergence/reference gap; no failed TAM calibration repeated."
+    },
+    {
+      "key": [
+        "MFRM",
+        "TAM_three_facet_RSM",
+        "MML",
+        "connected_complete",
+        "interaction_SE"
+      ],
+      "mechanism": "three_facet_interaction_and_fit",
+      "evidence": "validation/mfrm/PROTOCOL.json",
+      "reason": "Existing cross-engine convergence/reference gap; no failed TAM calibration repeated."
+    },
+    {
+      "key": [
+        "MFRM",
+        "TAM_three_facet_RSM",
+        "MML",
+        "connected_complete",
+        "infit_ZSTD"
+      ],
+      "mechanism": "three_facet_interaction_and_fit",
+      "evidence": "validation/mfrm/PROTOCOL.json",
+      "reason": "Existing cross-engine convergence/reference gap; no failed TAM calibration repeated."
+    },
+    {
+      "key": [
+        "MFRM",
+        "TAM_three_facet_RSM",
+        "MML",
+        "connected_complete",
+        "outfit_ZSTD"
+      ],
+      "mechanism": "three_facet_interaction_and_fit",
+      "evidence": "validation/mfrm/PROTOCOL.json",
+      "reason": "Existing cross-engine convergence/reference gap; no failed TAM calibration repeated."
+    },
+    {
+      "key": [
+        "MFRM",
+        "TAM_four_facet_RSM",
+        "MML",
+        "connected_complete",
+        "item_and_facet_parameters"
+      ],
+      "mechanism": "four_facet_reference",
+      "evidence": "validation/mfrm/PROTOCOL.json",
+      "reason": "No independent converged four-facet reference; failed evidence preserved, not mathematical impossibility."
+    },
+    {
+      "key": [
+        "MFRM",
+        "TAM_four_facet_RSM",
+        "MML",
+        "connected_complete",
+        "joint_parameter_covariance"
+      ],
+      "mechanism": "four_facet_reference",
+      "evidence": "validation/mfrm/PROTOCOL.json",
+      "reason": "No independent converged four-facet reference; failed evidence preserved, not mathematical impossibility."
+    },
+    {
+      "key": [
+        "MFRM",
+        "TAM_four_facet_RSM",
+        "MML",
+        "connected_complete",
+        "person_EAP"
+      ],
+      "mechanism": "four_facet_reference",
+      "evidence": "validation/mfrm/PROTOCOL.json",
+      "reason": "No independent converged four-facet reference; failed evidence preserved, not mathematical impossibility."
+    },
+    {
+      "key": [
+        "MFRM",
+        "TAM_four_facet_RSM",
+        "MML",
+        "connected_complete",
+        "person_posterior_SD"
+      ],
+      "mechanism": "four_facet_reference",
+      "evidence": "validation/mfrm/PROTOCOL.json",
+      "reason": "No independent converged four-facet reference; failed evidence preserved, not mathematical impossibility."
+    },
+    {
+      "key": [
+        "MFRM",
+        "TAM_four_facet_RSM",
+        "MML",
+        "connected_complete",
+        "person_WLE"
+      ],
+      "mechanism": "four_facet_reference",
+      "evidence": "validation/mfrm/PROTOCOL.json",
+      "reason": "No independent converged four-facet reference; failed evidence preserved, not mathematical impossibility."
+    },
+    {
+      "key": [
+        "MFRM",
+        "TAM_four_facet_RSM",
+        "MML",
+        "connected_complete",
+        "person_WLE_SE"
+      ],
+      "mechanism": "four_facet_reference",
+      "evidence": "validation/mfrm/PROTOCOL.json",
+      "reason": "No independent converged four-facet reference; failed evidence preserved, not mathematical impossibility."
+    },
+    {
+      "key": [
+        "MFRM",
+        "TAM_four_facet_RSM",
+        "MML",
+        "connected_complete",
+        "logLik"
+      ],
+      "mechanism": "four_facet_reference",
+      "evidence": "validation/mfrm/PROTOCOL.json",
+      "reason": "No independent converged four-facet reference; failed evidence preserved, not mathematical impossibility."
+    },
+    {
+      "key": [
+        "MFRM",
+        "TAM_four_facet_RSM",
+        "MML",
+        "connected_complete",
+        "category_probabilities"
+      ],
+      "mechanism": "four_facet_reference",
+      "evidence": "validation/mfrm/PROTOCOL.json",
+      "reason": "No independent converged four-facet reference; failed evidence preserved, not mathematical impossibility."
+    },
+    {
+      "key": [
+        "MFRM",
+        "TAM_three_facet_RSM",
+        "MML",
+        "connected_missing_cells",
+        "interaction_LR"
+      ],
+      "mechanism": "three_facet_interaction_and_fit",
+      "evidence": "validation/mfrm/PROTOCOL.json",
+      "reason": "Existing cross-engine convergence/reference gap; no failed TAM calibration repeated."
+    },
+    {
+      "key": [
+        "MFRM",
+        "TAM_three_facet_RSM",
+        "MML",
+        "connected_missing_cells",
+        "interaction_coefficients"
+      ],
+      "mechanism": "three_facet_interaction_and_fit",
+      "evidence": "validation/mfrm/PROTOCOL.json",
+      "reason": "Existing cross-engine convergence/reference gap; no failed TAM calibration repeated."
+    },
+    {
+      "key": [
+        "MFRM",
+        "TAM_three_facet_RSM",
+        "MML",
+        "connected_missing_cells",
+        "interaction_SE"
+      ],
+      "mechanism": "three_facet_interaction_and_fit",
+      "evidence": "validation/mfrm/PROTOCOL.json",
+      "reason": "Existing cross-engine convergence/reference gap; no failed TAM calibration repeated."
+    },
+    {
+      "key": [
+        "MFRM",
+        "TAM_three_facet_RSM",
+        "MML",
+        "connected_missing_cells",
+        "infit_ZSTD"
+      ],
+      "mechanism": "three_facet_interaction_and_fit",
+      "evidence": "validation/mfrm/PROTOCOL.json",
+      "reason": "Existing cross-engine convergence/reference gap; no failed TAM calibration repeated."
+    },
+    {
+      "key": [
+        "MFRM",
+        "TAM_three_facet_RSM",
+        "MML",
+        "connected_missing_cells",
+        "outfit_ZSTD"
+      ],
+      "mechanism": "three_facet_interaction_and_fit",
+      "evidence": "validation/mfrm/PROTOCOL.json",
+      "reason": "Existing cross-engine convergence/reference gap; no failed TAM calibration repeated."
+    },
+    {
+      "key": [
+        "MFRM",
+        "TAM_four_facet_RSM",
+        "MML",
+        "connected_missing_cells",
+        "item_and_facet_parameters"
+      ],
+      "mechanism": "four_facet_reference",
+      "evidence": "validation/mfrm/PROTOCOL.json",
+      "reason": "No independent converged four-facet reference; failed evidence preserved, not mathematical impossibility."
+    },
+    {
+      "key": [
+        "MFRM",
+        "TAM_four_facet_RSM",
+        "MML",
+        "connected_missing_cells",
+        "joint_parameter_covariance"
+      ],
+      "mechanism": "four_facet_reference",
+      "evidence": "validation/mfrm/PROTOCOL.json",
+      "reason": "No independent converged four-facet reference; failed evidence preserved, not mathematical impossibility."
+    },
+    {
+      "key": [
+        "MFRM",
+        "TAM_four_facet_RSM",
+        "MML",
+        "connected_missing_cells",
+        "person_EAP"
+      ],
+      "mechanism": "four_facet_reference",
+      "evidence": "validation/mfrm/PROTOCOL.json",
+      "reason": "No independent converged four-facet reference; failed evidence preserved, not mathematical impossibility."
+    },
+    {
+      "key": [
+        "MFRM",
+        "TAM_four_facet_RSM",
+        "MML",
+        "connected_missing_cells",
+        "person_posterior_SD"
+      ],
+      "mechanism": "four_facet_reference",
+      "evidence": "validation/mfrm/PROTOCOL.json",
+      "reason": "No independent converged four-facet reference; failed evidence preserved, not mathematical impossibility."
+    },
+    {
+      "key": [
+        "MFRM",
+        "TAM_four_facet_RSM",
+        "MML",
+        "connected_missing_cells",
+        "person_WLE"
+      ],
+      "mechanism": "four_facet_reference",
+      "evidence": "validation/mfrm/PROTOCOL.json",
+      "reason": "No independent converged four-facet reference; failed evidence preserved, not mathematical impossibility."
+    },
+    {
+      "key": [
+        "MFRM",
+        "TAM_four_facet_RSM",
+        "MML",
+        "connected_missing_cells",
+        "person_WLE_SE"
+      ],
+      "mechanism": "four_facet_reference",
+      "evidence": "validation/mfrm/PROTOCOL.json",
+      "reason": "No independent converged four-facet reference; failed evidence preserved, not mathematical impossibility."
+    },
+    {
+      "key": [
+        "MFRM",
+        "TAM_four_facet_RSM",
+        "MML",
+        "connected_missing_cells",
+        "logLik"
+      ],
+      "mechanism": "four_facet_reference",
+      "evidence": "validation/mfrm/PROTOCOL.json",
+      "reason": "No independent converged four-facet reference; failed evidence preserved, not mathematical impossibility."
+    },
+    {
+      "key": [
+        "MFRM",
+        "TAM_four_facet_RSM",
+        "MML",
+        "connected_missing_cells",
+        "category_probabilities"
+      ],
+      "mechanism": "four_facet_reference",
+      "evidence": "validation/mfrm/PROTOCOL.json",
+      "reason": "No independent converged four-facet reference; failed evidence preserved, not mathematical impossibility."
+    },
+    {
+      "key": [
+        "IRT",
+        "NRM",
+        "nominal_G2",
+        "complete_nominal",
+        "item_fit_statistic"
+      ],
+      "mechanism": "nominal_safe_item_fit",
+      "evidence": "validation/global_output_closure/NEXT_GAPS.md",
+      "reason": "Must match actual nominal R API/null and label invariance; new statistic is not ordinary ordinal S-X2."
+    },
+    {
+      "key": [
+        "IRT",
+        "NRM",
+        "nominal_score_test",
+        "complete_nominal",
+        "item_fit_statistic"
+      ],
+      "mechanism": "nominal_safe_item_fit",
+      "evidence": "validation/global_output_closure/NEXT_GAPS.md",
+      "reason": "Must match actual nominal R API/null and label invariance; new statistic is not ordinary ordinal S-X2."
+    },
+    {
+      "key": [
+        "IRT",
+        "NRM",
+        "nominal_G2",
+        "partial_nominal",
+        "item_fit_statistic"
+      ],
+      "mechanism": "nominal_safe_item_fit",
+      "evidence": "validation/global_output_closure/NEXT_GAPS.md",
+      "reason": "Must match actual nominal R API/null and label invariance; new statistic is not ordinary ordinal S-X2."
+    },
+    {
+      "key": [
+        "IRT",
+        "NRM",
+        "nominal_score_test",
+        "partial_nominal",
+        "item_fit_statistic"
+      ],
+      "mechanism": "nominal_safe_item_fit",
+      "evidence": "validation/global_output_closure/NEXT_GAPS.md",
+      "reason": "Must match actual nominal R API/null and label invariance; new statistic is not ordinary ordinal S-X2."
+    }
+  ],
+  "decisions": {
+    "EFA_fixed_coordinate_WLE": "ONE prospective complete-pattern reference attempt only; partial data cells stay unverified even on PASS.",
+    "M255_WLE_original_convergence_refusal": "NO RERUN; three R nlm code3 refuse original gate.",
+    "EG_linear_analytic_SEE": "ONE independent equate2.0.9 closed-form reference on two existing fixtures; no bootstrap/CI claim.",
+    "joint_MIRT_information": "No stationary full joint free-center/reference object available with identification/latent covariance mapping. Conditional native item covariance cannot replace free-density joint covariance.",
+    "joint_link_covariance": "Requires actual joint covariance inputs from independent form calibrations including anchor sharing. Point estimates alone insufficient; no invented covariance.",
+    "binary_joint_MAP_curvature": "Must match exact prior, constraints and full joint observed posterior curvature at archived stationary center. Neither prior posterior SD nor fixed/nonestimated API is sampling covariance.",
+    "polytomous_joint_information": "P4-C1 SE/CI evidence reused; outside-profile covariance remains new numerical reference requirement, no recertification by association.",
+    "design_specific_score_SEE": "Actual equate2.0.9 sglse returnsNULL; SG cannot use independent-group SEE. Kernel/NEAT require kequate bandwidth/design-specific propagation; no unverified substitution.",
+    "three_facet_interaction_and_fit": "Prior TAM interaction fit nonconverged; MFRM ZSTD requires actual matched residual/variance definition, not ordinary ordinal fit identity.",
+    "four_facet_reference": "Prior TAM4facet accelNaN preserved; no justified new center/design correction found, no unchanged calibration rerun.",
+    "nominal_safe_item_fit": "Actual nominal label-invariant reference statistic needed; no ordinal raw-score S-X2. Sampling/refit p-reference remains separate."
+  }
+}

@@ -162,3 +162,5 @@ tests/test_equating_replay_lifecycle.py
 tests/test_binary_methods.py
 tests/test_binary_methods_ui.py
 tests/test_polytomous_person_methods.py
+tests/test_global_output_batch3.py
+tests/test_global_output_batch3_covariance.py

@@ -11,7 +11,8 @@ SETTINGS=dict(max_iter=500,tol=1e-4,n_quadpts=21)
 
 def _evidence_fingerprint():
     h=hashlib.sha256()
-    for path in (Path(__file__),ROOT/"core/polytomous_inference.py",REPORT,PROTOCOL,RUN):
+    from core.polytomous_observed_uncertainty import PROOF
+    for path in (Path(__file__),ROOT/"core/polytomous_inference.py",ROOT/"core/polytomous_observed_uncertainty.py",PROOF,REPORT,PROTOCOL,RUN):
         try:h.update(path.read_bytes())
         except OSError:h.update(b"MISSING")
     return h.hexdigest()

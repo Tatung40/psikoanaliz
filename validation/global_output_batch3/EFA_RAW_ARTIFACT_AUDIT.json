@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "read_only_audit": true,
+  "R_executions": 0,
+  "scoring_optimizations": 0,
+  "Monte_Carlo": 0,
+  "new_attempt": {
+    "run": 47286779374,
+    "head": "4253606ecd111932c8192515a7c4ba80aeba8d9b",
+    "artifacts_verified": 0,
+    "raw_R_scores_retained": false,
+    "raw_R_report_retained": false,
+    "raw_Hessians_retained": false,
+    "reason": "The runner used TemporaryDirectory and subprocess captured output; no upload-artifact step or raw per-person publication. Existing log contains only the ValueError aggregate.",
+    "known": "Python summary parsing raised ValueError converting literal 'NA' to float.",
+    "optimizer_outcome": "UNKNOWN / not distinguishable as a particular nlm termination from retained evidence. Do not relabel this as confirmed numerical nonconvergence.",
+    "scientific_decision": "WITHHELD: complete original convergence/KKT gates cannot be verified offline.",
+    "recovery": "Offline parser repaired, but no raw new-attempt values remain to reconstruct a new numerical summary. No R rerun."
+  },
+  "original_Batch2_raw": {
+    "file": "validation/global_output_batch2/WLE_FAILED_REFERENCE.json",
+    "embedded_file": "EFA_fixed/R_report.json",
+    "sha256": "df296764c556f4f1e54b54bf7a48b3a58e3fc42c8623e7d63b47bd63fbfed9e8",
+    "rows": 32,
+    "code_counts": {
+      "1": 18,
+      "2": 12,
+      "3": 1,
+      "UNAVAILABLE": 1
+    },
+    "accepted_codes": 30,
+    "refused_or_unknown_codes": 2,
+    "decision": "Original failed reference remains failed; NOT a summary of Batch3."
+  },
+  "Batch2_latest_aggregate": "validation/global_output_batch2/WLE_AGGREGATE.json independently retains the later26finite-code1/2,onecode3,fivemissing EFA failure. M255 three code3 refusals unchanged.",
+  "thresholds_changed": false,
+  "person_level_publication": false
+}

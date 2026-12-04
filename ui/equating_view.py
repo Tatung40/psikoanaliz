@@ -43,7 +43,7 @@ WEIGHTS = np.exp(-THETA ** 2 / 2) / np.exp(-THETA ** 2 / 2).sum()
 NOTE = ("Bağlantılama (linking) formları ortak bir yetenek ölçeğine taşır; kalibrasyon parametre kestirimidir; "
         "eşitleme (equating) puanları birbirinin yerine kullanılabilir kılar ve formların aynı yapıyı eşit "
         "güvenirlikle ölçtüğü varsayımını gerektirir. Sayısal R eşdeğerliği çıkarımsal geçerlilik değildir; "
-        "standart hatalar ve güven aralıkları WITHHELD.")
+        "yalnız bağımsız EG doğrusal eşitlemede analitik SEE sunulur; güven aralıkları ve diğer standart hatalar WITHHELD.")
 
 
 def _hash(*parts):
@@ -104,6 +104,9 @@ def _figure(kind, result):
         for name, tab in result["tables"].items():
             if "y_eşdeğeri" in tab:
                 ax.plot(tab["x_puanı"], tab["y_eşdeğeri"], marker="o", ms=3, label=name)
+                if "SEE (analitik, EG)" in tab:
+                    ax.errorbar(tab["x_puanı"], tab["y_eşdeğeri"], yerr=tab["SEE (analitik, EG)"],
+                                fmt="none", capsize=2, elinewidth=.6, label=name + " (±1 analitik SEE)")
                 if "z_eşdeğeri" in tab:
                     ax.plot(tab["x_puanı"], tab["z_eşdeğeri"], marker="s", ms=3, label=name + " (Z)")
         lo, hi = ax.get_xlim(); ax.plot([lo, hi], [lo, hi], "k--", lw=.8, label="Özdeşlik")
@@ -254,6 +257,13 @@ def ctt_compute(df, design, type_, method, w1, degree, kx, ky, kv, internal=True
         warnings.append("Loglinear ön düzgünleştirme: R equate ile sayısal fark glm yakınsama toleransı düzeyindedir (bkz. kapsam).")
     lbl = scope_label("ctt", design, type_, method, degree)
     tab = pd.DataFrame({"x_puanı": r["scale"], "y_eşdeğeri": r["yx"]})
+    if design == "EG" and type_ == "linear" and degree is None:
+        from core.equating_uncertainty import eg_linear_see
+        try:
+            tab["SEE (analitik, EG)"] = eg_linear_see(fx, fy)
+        except ValueError as exc:
+            warnings.append(f"Analitik SEE raporlanmadı: {exc}")
+        warnings.append("SEE bağımsız eşdeğer gruplar için analitiktir; güven aralığı kapsaması doğrulanmadığından GA raporlanmaz.")
     return dict(meta={"Desen": design, "Tür": TYPES_TR[type_], "Yöntem": METHODS_TR.get(method, "—"),
                       "Sentetik ağırlık (P)": r.get("w1", "—"), "Bilimsel durum": lbl},
                 tables={"Puan dönüşüm tablosu": tab}, warnings=warnings)

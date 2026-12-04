@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "status": "PROSPECTIVE / NO NEW ITEM COVARIANCE RESULTS OBSERVED",
+  "baseline": "3919426e4c0e0089ee0e6213e734597225be9847",
+  "scope": "Frozen R GRM/PCM/GPCM/NRM N300/J8/C4 complete synthetic coefficients/data in validation/evidence/r_polytomous.json; mean0 variance1 FIXED, ML no priors; no item reestimation",
+  "existing_source": "Native mirt1.2 estimate_covariance source archived in run47109889460. It supports full joint free-item covariance with fixed density, which is correct for these four identified models. Not sufficient for free-sigma RSM or free MIRT covariance parameters.",
+  "reference": "Actual R mirt1.48 mirt(pars=sv,TOL=NaN,SE=TRUE,SE.type=Richardson,technical=list(info_if_converged=FALSE)); original free item masks, latent mean/variance fixed. Assert extract.mirt(parvec) equals supplied free center; derivative-mutation detected and discarded via separate fresh no-SE object.",
+  "native": "mirt.estimation.standard_errors.estimate_covariance(method=oakes) actual full Louis observed information; compare at same native coordinate center and matched101 equally-spaced [-6,6] prior masses, then require GH61 sensitivity for production grid.",
+  "mapping": "Full analytic delta Jacobian R slope/intercepts to GRM thresholds or PCM/GPCM steps; includes slope/intercept cross-covariance. NRM a1=1 fixed, category0 reference; free category slopes/intercepts, no ordinal relabeling. Cross-check analytic Jacobian with two central steps.",
+  "gates": {
+    "original_R_and_Python_converged": true,
+    "interior": "Binary/poly public discrimination bounds .1..5 and steps/threshold -6..6 where applicable, epsilon1e-4; NRM finite interior and correct category0 zero constraints",
+    "score_per_person_max": 0.00001,
+    "probability_max": 1e-10,
+    "covariance_standardized_max": 0.001,
+    "SE": "abs(delta)<=1e-5+.001*abs(R)",
+    "information_PD": true,
+    "condition_max": 100000000,
+    "center_drift_max": 1e-12,
+    "Jacobian_audit_max": 1e-8,
+    "GH61_vs_regular101_standardized_covariance_max": 0.001,
+    "GH61_vs_regular101_SE": "abs(delta)<=1e-5+.001*abs(regular101)"
+  },
+  "refusal": "Any wrong free mask/count, nonstationarity, bound/singular/unstable information or map/grid mismatch fails that model. No pseudoinverse, no fit or optimizer recovery.",
+  "budget": {
+    "attempts": 1,
+    "R_seconds": 240,
+    "total_numerical_seconds": 300,
+    "item_calibrations": 0,
+    "Monte_Carlo": 0
+  },
+  "claims": "Numerical observed-information/covariance at frozen centers only; not confidence-interval coverage. Preserve P4-C1 gates; no universal SE or MAP sampling-covariance claim.",
+  "publication": "Item-level covariance and aggregate audits allowed; no person-level score or response uploads.",
+  "user_steering": "EFA offline audit only; this is a separate authorized remaining numerical covariance gap, not EFA rerun."
+}
