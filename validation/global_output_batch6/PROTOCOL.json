@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "policy": "validation/SCIENTIFIC_CERTIFICATION_POLICY.md",
+  "baseline": "972e14b8b04a582ba5a301c36af4c3add3fa425c",
+  "sequence": [
+    "PCM",
+    "GPCM",
+    "GRM",
+    "NRM"
+  ],
+  "PCM_failure_stops_entire_sequence": true,
+  "maximum_seconds_per_profile_reference": 900,
+  "scientific_item_calibrations": 0,
+  "Monte_Carlo": 0,
+  "private_person_uploads": false,
+  "source": "validation/mirt_cfa_phase1/EVIDENCE.json files fit/raw_parameters.csv + fit/metadata.json; Python/fit.json ONLY as real model schema; never fixed_python/fit.json center",
+  "identification": "Mean0 and unit variances fixed; one free rho12; exact structural zeros; pure7+8 ordinal or5+5nominal; category0reference",
+  "quadrature": "Exact archived GH15^2 nodes/base masses and normalized N(0,S)/N(0,I) density ratio",
+  "coordinates": {
+    "PCM": "Per-item native steps b(4); active slopes fixed1; thenrho (61free)",
+    "GPCM": "Per-item one active discrimination and4native steps; thenrho (76free)",
+    "GRM": "Per-item one active discrimination and4native ordered thresholds; thenrho (76free)",
+    "NRM": "Per-item3active category slopes +3direct category intercepts; category0 coefficients0; thenrho(61free). No ordinal scoring"
+  },
+  "reference": "Actual Rmirt1.48 probtrace on isolated items restored at original R coefficients, numDeriv::hessian full categorical marginal logLik, mvtnorm::dmvnorm density. No Oakes/vcov reference. No optimization. Entire free-item/rho mask and crossblocks retained.",
+  "transformations": "PCM/GPCM R d_k=-sum(a)*cumsum(b)_k; GRM d_k=-sum(a)*b_k. NRM fixed R basea/score-matrix conversion per original reference. Independent analytic full Jacobian vs numDeriv::jacobian, eta=atanh(rho). Full native physical covariance before diagonals.",
+  "gates": {
+    "center": 1e-12,
+    "probability": 1e-10,
+    "Jacobian": 1e-8,
+    "score_per_person": 0.00001,
+    "condition": 100000000,
+    "SE_absolute": 0.00001,
+    "SE_relative": 0.001,
+    "standardized_covariance": 0.001,
+    "two_step_standardized_information_stability": 0.001,
+    "likelihood_identity": 0.000001
+  },
+  "derivatives": {
+    "R": {
+      "method": "Richardson",
+      "d": 0.01,
+      "eps": 0.001,
+      "r": 4,
+      "second_d": 0.005,
+      "second_eps": 0.0005
+    },
+    "Python": "Two-step central Hessian with h=.01*max(abs(v),.1) and .005*max(abs(v),.1); fourth-order extrapolation (4H2-H1)/3. Same Batch5 implementation/gates."
+  },
+  "efficiency": "Exact response-pattern frequencies. Exact log-probability matrix multiplication. Optional bounded cache of per-item R probtrace keyed by exact local coefficient vector, baseline loglik updates; no approximations or rounded keys. Persist counts and cache diagnostics.",
+  "bounds": "Refuse active native/R bounds, invalid masks, degenerate categories or changed center. No pseudoinverse or clipping to manufacture agreement.",
+  "artifact_rule": "Upload raw configs,original values,versions, native/R matrices,returncode/timeouts/stdout/stderr BEFORE offline compare for EACH profile. No response rows/person scores in newly uploaded artifacts. Preserve failures; never repeat successful reference.",
+  "production": "Only complete-data item_SE_vector/full_item_covariance LIMITED numerical evidence at the explicitly tested profile, max8existing699cells. No CI/p/samplingcoverage promotion. Production changes only after merged258 mainCIgreen.",
+  "inventory": "Use Batch5 historical699cells. Omitted scopes remain separate; platform_exhaustive=false. All101 inferential cells unchanged.",
+  "acceptance": "Actual first-click outputs, no-refit reruns, genuine producer and fresh-process numerical replay for newly shared producer mechanism; same table values DOCX/CSV/XLSX/ZIP/scripts; defaults unchanged."
+}
