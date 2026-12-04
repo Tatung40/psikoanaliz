@@ -46,11 +46,16 @@ def enrich(outcome,result):
    for j in range(len(v)):
     h=step*max(1,abs(v[j]));u=v.copy();l=v.copy();u[j]+=h;l[j]-=h;g.append((fun(u)-fun(l))/(2*h*len(x)))
    scores.append(max(abs(np.asarray(g))))
-  if max(scores)>1e-5 or abs(fun(v)-fit.log_likelihood)>1e-6:return out
+  identity=abs(fun(v)-fit.log_likelihood)
+  if max(scores)>1e-5 or identity>1e-6:
+   meta.update(Joint_information_refusal="Full joint stationarity/likelihood gate failed",Joint_information_score_per_person=max(scores),Joint_information_likelihood_identity=identity)
+   return out
   H1=hessian(fun,v,.01);H2=hessian(fun,v,.005);I=-(4*H2-H1)/3
   C=np.linalg.inv(I);ev=np.linalg.eigvalsh((C+C.T)/2)
   scale=np.sqrt(abs(np.diag(I)));stability=float(np.max(abs(H1-H2)/(scale[:,None]*scale[None,:])))
-  if ev[0]<=0 or ev[-1]/ev[0]>1e8 or stability>.001:return out
+  if ev[0]<=0 or ev[-1]/ev[0]>1e8 or stability>.001:
+   meta.update(Joint_information_refusal="Positive-definiteness/conditioning/stability gate failed",Joint_information_stability=stability)
+   return out
   labels=([str(item)+":a"+str(np.flatnonzero(pattern[i])[0]+1)for i,item in enumerate(x)]if free else[])+[str(item)+":d"for item in x]+["rho12"]
   tables["Joint_parameter_SD"]=pd.DataFrame({"Parametre":labels,"Kestirim":v,"Ortak eğrilik SS":np.sqrt(np.diag(C)),"Belirsizlik türü":NOTE})
   tables["Joint_parameter_covariance"]=pd.DataFrame(C,index=labels,columns=labels).rename_axis("Parametre").reset_index()

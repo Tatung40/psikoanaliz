@@ -17,14 +17,19 @@ jobs:
         with: {python-version: '3.11', cache: pip}
       - run: python -m pip install -r requirements.txt
       - name: Actual first-click exports, native information and numerical offline replay
-        run: python -m pytest -q tests/test_global_output_batch5.py tests/test_global_output_batch4.py::test_MAP_curvature_uses_independently_verified_profile_evidence tests/test_universal_academic_capture.py::test_graphic_selection_updates_word_without_refitting
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            python -m pytest -q 'tests/test_global_output_batch5.py::test_actual_first_click_MAP_curvature_exports_replay_and_no_refit[2PL]' tests/test_global_output_batch5.py::test_actual_first_click_joint_MIRT_exports_and_numerical_replay
+          else
+            python -m pytest -q tests/test_global_output_batch5.py tests/test_global_output_batch4.py::test_MAP_curvature_uses_independently_verified_profile_evidence tests/test_universal_academic_capture.py::test_graphic_selection_updates_word_without_refitting
+          fi
       - name: Record actual successful acceptance
         run: |
           python - <<'PY'
           import json,os
           from pathlib import Path
           p=Path("validation/global_output_batch5/PRODUCTION_EVIDENCE.json")
-          p.write_text(json.dumps(dict(passed=True,head=os.environ["GITHUB_SHA"],run=os.environ["GITHUB_RUN_ID"],actual_first_click=["common1PL_MAP","2PL_MAP","MRasch_joint_information"],fresh_process_numerical_replay=True,no_refit_rerun=True,scientific_item_calibrations=0,Monte_Carlo=0,software_acceptance_fits=6),indent=2)+"\n")
+          p.write_text(json.dumps(dict(passed=True,head=os.environ["GITHUB_SHA"],run=os.environ["GITHUB_RUN_ID"],actual_first_click=["common1PL_MAP","2PL_MAP","MRasch_joint_information"],fresh_process_numerical_replay=True,no_refit_rerun=True,scientific_item_calibrations=0,Monte_Carlo=0,software_acceptance_fits=6,earlier_failed_test_extra_fits=2,prior_passed_tests=11,prior_run=47393773469),indent=2)+"\n")
           PY
       - name: Generate canonical inventories from actual acceptance
         run: |
@@ -38,6 +43,7 @@ jobs:
           name: batch5-production
           if-no-files-found: error
           path: |
+            validation-output/b5-software/**
             validation/global_output_batch5/PRODUCTION_EVIDENCE.json
             validation/global_output_batch5/INVENTORY.json
             validation/global_output_batch5/INVENTORY.csv

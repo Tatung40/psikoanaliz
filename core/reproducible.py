@@ -558,7 +558,7 @@ def _runtime_assets(calls):
         for relative in ('validation/global_output_batch5/EVIDENCE.json','validation/global_output_batch5/PROTOCOL.json','validation/global_output_batch5/M2PL_EXTENSION.json','validation/global_output_batch5/joint_kernel.py'):
             asset=ROOT/relative
             if asset.is_file() and asset not in assets:assets.append(asset)
-    if any(c.get('module') in ('core.equating_kernel_uncertainty','core.irt_binary_map_curvature','core.irt_nominal_fit') for c in calls):
+    if any(c.get('module') in ('core.equating_kernel_uncertainty','core.irt_binary_map_curvature','core.irt_nominal_fit','reports.irt_2pl_academic_docx') for c in calls):
         for relative in ('validation/global_output_batch4/EVIDENCE.json','validation/global_output_batch4/PROTOCOL.json','validation/global_output_batch4/POSTERIOR_REFERENCE_AMENDMENT.json','validation/global_output_batch5/EVIDENCE.json','validation/global_output_batch5/PROTOCOL.json'):
             asset=ROOT/relative
             if asset.is_file() and asset not in assets:assets.append(asset)

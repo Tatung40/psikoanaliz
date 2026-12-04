@@ -64,7 +64,7 @@ def refresh_policy(outcome,result):
     out=joint_information(outcome,out)
     meta,tables=out["metadata"],out["tables"]
     if "Joint_parameter_SD" in tables:
-        meta["Limitations"]=str(meta["Limitations"]).replace("Madde SH/GA/p ve biçimsel uyum/LR çıkarımı kapalıdır.","GA/p ve biçimsel uyum/LR çıkarımı kapalıdır; ortak bilgi eğrilik SS yalnız belirtilen sınırlı sayısal profilde açıktır.")
+        meta["Limitations"]=str(meta["Limitations"]).replace("Parametre SH/GA/p, global veya madde uyumu çıkarımı ve biçimsel karşılaştırma kapalıdır.","GA/p, global veya madde uyumu çıkarımı ve biçimsel karşılaştırma kapalıdır.").replace("Madde SH/GA/p ve biçimsel uyum/LR çıkarımı kapalıdır.","GA/p ve biçimsel uyum/LR çıkarımı kapalıdır; ortak bilgi eğrilik SS yalnız belirtilen sınırlı sayısal profilde açıktır.")
         mask=tables["Output_scope"].Output=="Item SE/CI"
         tables["Output_scope"].loc[mask,["Numerical_status","Conditions","Qualification"]]=["AVAILABLE WITH LIMITED EVIDENCE",meta["Joint_information_scope"],meta["Joint_information_note"]]
     tables["Summary"]=pd.DataFrame([dict(Setting=str(k),Value=str(v)) for k,v in meta.items()])

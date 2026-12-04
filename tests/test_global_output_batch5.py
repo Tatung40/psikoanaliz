@@ -80,16 +80,18 @@ def test_actual_first_click_MAP_curvature_exports_replay_and_no_refit(model,tmp_
  with zipfile.ZipFile(io.BytesIO(archive))as z:
   csv=pd.read_csv(z.open("tablolar/Parametre_SH_GA.csv"))
   np.testing.assert_allclose(csv["Posterior eğrilik SS"],table["Posterior eğrilik SS"],atol=1e-12,rtol=0)
- word=at.session_state["_academic_history"][page]["docx"];doc=Document(io.BytesIO(word))
+ history=at.session_state["_academic_history"][page]
+ word=history["legacy_docx"][0]if model=="2PL"else history["docx"];doc=Document(io.BytesIO(word))
  assert any("Posterior eğrilik SS"in[c.text for c in t.rows[0].cells]for t in doc.tables)
- assert {"academic_word","repro_py","repro_zip"}<={b.key for b in at.get("download_button")}
+ assert {"python_mirt_2pl_academic_word"if model=="2PL"else"academic_word","repro_py","repro_zip"}<={b.key for b in at.get("download_button")}
  rec=at.session_state["_repro_pages"][page];assert not rec.errors,rec.errors
  names=[c["function"]for c in rec.calls];assert names.count("fit_binary_item_map")==1
  idx=names.index("curvature_table")
  replay(rec,tmp_path,'import json\njson.dump(results['+str(idx)+'][0]["Posterior eğrilik SS"].tolist(),open("actual.json","w"))\n')
  np.testing.assert_allclose(json.loads((tmp_path/"actual.json").read_text()),table["Posterior eğrilik SS"],atol=1e-8,rtol=0)
  at.run();assert not at.exception and calls==[model]
- assert at.session_state["_academic_history"][page]["docx"]is word
+ history=at.session_state["_academic_history"][page]
+ assert(history["legacy_docx"][0]if model=="2PL"else history["docx"])is word
  at.radio(key=f"python_mirt_person_method_{model}").set_value("EAP").run()
  assert not at.exception and calls==[model]
  assert not at.session_state["_repro_pages"][page].errors
@@ -132,10 +134,12 @@ def test_actual_first_click_joint_MIRT_exports_and_numerical_replay(tmp_path,mon
  a=json.loads((ROOT/"validation/mirt_cfa_phase1/EVIDENCE.json").read_text())["files"];x=pd.read_csv(io.StringIO(a["Rasch/data.csv"]))
  # Real route, one cold item calibration. No cached R parameters enter the production initialization.
  app=AppTest.from_file(str(ROOT/"app.py"),default_timeout=240)
- for k,v in dict(raw_df=x,scored_df=None,item_cols=list(x),id_col=None,nav_page="Çok Boyutlu MTK (MIRT)",md_model="Rasch",md_dims=2,md_corr="Yalnız F1–F2",md_quad_2=15,md_iter=1000,md_tol=1e-7).items():app.session_state[k]=v
+ for k,v in dict(raw_df=x,scored_df=None,item_cols=list(x),id_col=None,nav_page="Çok Boyutlu MTK (MIRT)",md_model="Rasch",md_dims=2,md_corr="Yalnız F1–F2",md_quad_2=15,md_iter=1000,md_tol=1e-7,md_pattern_15_2_False={"edited_rows":{7:{"F1":0,"F2":1}},"added_rows":[],"deleted_rows":[]}).items():app.session_state[k]=v
  app.run();app.button(key="md_run").click().run();assert not app.exception,[e.value for e in app.exception]
  saved=app.session_state["mirt_multidim_result"];result=saved["result"]
- assert len(calls)==1 and "Joint_parameter_SD"in result["tables"]
+ Path("validation-output/b5-software").mkdir(parents=True,exist_ok=True)
+ Path("validation-output/b5-software/MRasch_cold.json").write_text(json.dumps(dict(metadata=result["metadata"],fit=saved["outcome"]["fit"].to_dict(include_standard_errors=False),settings=saved["outcome"]["settings"],masks={k:np.asarray(v).tolist()for k,v in saved["outcome"]["fit"].model.free_parameter_masks.items()}),default=str))
+ assert len(calls)==1 and "Joint_parameter_SD"in result["tables"],result["metadata"]
  C=result["tables"]["Joint_parameter_covariance"].iloc[:,1:].to_numpy(float);assert np.linalg.eigvalsh(C).min()>0
  from reports.irt_multidim_report import downloads
  files=downloads(result)
