@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "phase": "READY_FOR_ONE_PR",
+  "phase": "NOMINAL_ZERO_MICROFIX_DIAGNOSTIC",
   "branch": "development/global-scientific-batch4",
   "main": "633ba48a76a06b842de612943c1ef5f42965bb80",
   "main_CI": {
@@ -68,11 +68,14 @@
   "scope_avoidable": 0,
   "platform_global_avoidable": null,
   "global_closure": false,
-  "PR": "Find single open PR for this branch; do not push PR-number-only metadata or retrigger REQUEST files",
+  "PR": 257,
   "pending": "Required exact-final-head CI and merge; no new scientific work",
   "timing": {
     "first_observed_UTC": "2026-12-04T09:08:51Z",
     "active_separately_metered": false,
     "platform_interruption": "Tool/automation interruption before12:57UTC; do not count entire wall time as active"
-  }
+  },
+  "previous_green_head": "9d9ca9c8c518c6c8061e8d3c2237d28ec940495a",
+  "microfix": "Graphify4800485260: preserve valid G2=0; raw R zero-to-NA convention retained in original references; no change to nonzero reference results or scientific gates",
+  "new_scientific_experiments": 0
 }

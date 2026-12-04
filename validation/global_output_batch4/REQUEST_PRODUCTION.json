@@ -1,1 +1,1 @@
-{"phase":"INVENTORY_ONLY_NO_FITS","previous_successful_acceptance":47342385419,"scope_guard":"All non-numerical cells unchanged","new_first_click_fits":0,"R_calls":0,"Monte_Carlo":0}
+{"phase":"NOMINAL_ZERO_MICROFIX_NO_FITS","tests":["exact_zero_and_exports","inventory_scope_guard"],"R_calls":0,"calibrations":0,"Monte_Carlo":0}

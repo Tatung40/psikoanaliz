@@ -159,3 +159,18 @@ def test_inventory_no_inferential_or_runtime_scope_transfer():
  assert actual["counts_after"]["AVAILABLE AND VALIDATED"]==310
  assert actual["counts_after"]["AVAILABLE WITH LIMITED EVIDENCE"]==55
  assert actual["counts_after"]["REQUIRES NUMERICAL VALIDATION"]==123
+
+
+def test_nominal_exact_fit_zero_survives_exports():
+ """Zero deviance is a valid result, not an unevaluable statistic."""
+ from core.irt_nominal_fit import nominal_g2,export_bundle
+ x=np.tile(np.arange(4),10)[:,None]
+ theta=np.repeat(np.arange(10,dtype=float),4)
+ stat,tables=nominal_g2(x,theta,lambda z:np.full((len(z),1,4),.25))
+ assert np.array_equal(stat,np.array([0.]))
+ assert all(g["Observed"]==g["Expected"]for g in tables[0])
+ table=pd.DataFrame({"Madde":["M1"],"Nominal G²":stat})
+ excel,archive=export_bundle(table)
+ assert pd.read_excel(io.BytesIO(excel))["Nominal G²"].iloc[0]==0
+ with zipfile.ZipFile(io.BytesIO(archive))as z:
+  assert pd.read_csv(z.open("Nominal_G2.csv"))["Nominal G²"].iloc[0]==0

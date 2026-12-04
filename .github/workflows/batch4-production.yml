@@ -19,7 +19,7 @@ jobs:
       - name: Real first-click formats, no-refit cache and fresh-process numerical replay
         run: |
           if [ "$GITHUB_EVENT_NAME" = push ]; then
-            python -m pytest -q tests/test_global_output_batch4.py::test_inventory_no_inferential_or_runtime_scope_transfer
+            python -m pytest -q tests/test_global_output_batch4.py::test_nominal_exact_fit_zero_survives_exports tests/test_global_output_batch4.py::test_inventory_no_inferential_or_runtime_scope_transfer
           else
             python -m pytest -q tests/test_global_output_batch4.py tests/test_universal_academic_capture.py::test_graphic_selection_updates_word_without_refitting
           fi

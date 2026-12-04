@@ -24,7 +24,7 @@ def nominal_g2(responses,theta,probability,*,group_bins=10):
    O=np.bincount(values[g],minlength=len(p));E=count*p;positive=O>0
    total+=float(2*np.sum(O[positive]*np.log(O[positive]/E[positive])))
    rows.append(dict(group=j+1,N=count,Observed=O.tolist(),Expected=E.tolist(),theta=center))
-  stats.append(total if total!=0 else np.nan);tables.append(rows)
+  stats.append(total);tables.append(rows)
  return np.asarray(stats),tables
 
 def itemfit_table(outcome,responses,*,item_names=None):
