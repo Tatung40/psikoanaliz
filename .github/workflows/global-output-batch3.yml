@@ -1,0 +1,36 @@
+name: Global output Batch 3 bounded reference
+on:
+  push:
+    branches: [development/global-scientific-batch3]
+    paths: ['validation/global_output_batch3/REQUEST.json']
+  pull_request:
+    paths: ['validation/global_output_batch3/**', 'tests/test_global_output_batch3.py', '.github/workflows/global-output-batch3.yml']
+permissions: {contents: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', RAYON_NUM_THREADS: '1'}
+jobs:
+  efa-fixed-reference:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - uses: r-lib/actions/setup-r@v2
+        with: {r-version: '4.6.1', use-public-rspm: true}
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with: {packages: "any::mirt@1.48\nany::jsonlite", cache-version: 2}
+      - run: python -m pip install -r requirements.txt
+      - name: One fixed EFA reference; aggregate only, no calibrations
+        timeout-minutes: 5
+        run: python validation/global_output_batch3/efa_wle_compare.py /tmp/B3_EFA_AGGREGATE.json
+  archive-contract:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install pytest
+      - run: python -m pytest -q tests/test_global_output_batch3.py
