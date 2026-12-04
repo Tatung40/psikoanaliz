@@ -22,7 +22,8 @@ jobs:
         with: {packages: "any::mirt@1.48\nany::kequate@1.6.4\nany::jsonlite", cache-version: 2}
       - run: python -m pip install -r requirements.txt
       - name: Restore original persistent raw artifact, no successful calculation repeated
-        env: {GH_TOKEN: ${{ github.token }}}
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python validation/global_output_batch4/recover.py validation-output/batch4
       - name: One documented R API batch, no item optimization
         timeout-minutes: 5

@@ -1,1 +1,1 @@
-{"phase":"TARGETED_REFERENCE_INPUT_TYPE_RECOVERY","original_run":47306145698,"artifact":15826996709,"R_profiles":["1PL_fixed","2PL"],"successful_R_calls_repeated":0,"Monte_Carlo":0}
+{"phase":"TARGETED_REFERENCE_INPUT_TYPE_RECOVERY","workflow_syntax_recovery":true,"previous_run":47306937418,"previous_numerical_calls":0,"original_artifact":15826996709}
