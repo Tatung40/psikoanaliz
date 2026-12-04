@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "phase": "PROSPECTIVE / NO BATCH3 RESULTS OBSERVED",
+  "baseline": "3919426e4c0e0089ee0e6213e734597225be9847",
+  "policy": "validation/SCIENTIFIC_CERTIFICATION_POLICY.md",
+  "attempts": 1,
+  "item_calibrations": 0,
+  "Monte_Carlo": 0,
+  "scope": "EFA_fixed archived GPCM2D coefficients/covariance, original32 synthetic diagnostic patterns ONLY; no EFA calibration or M255 rerun",
+  "source_files": {
+    "R_fscores": "https://github.com/philchalmers/mirt/blob/v1.48/R/fscores.internal.R",
+    "R_loading_flag": "https://github.com/philchalmers/mirt/blob/v1.48/R/utils.R"
+  },
+  "hypothesis": "reloadPars identifies a triangular free-loading mask as exploratory; fscores then replaces slopes using summary/rotateLambdas even with rotate=none. Restore original coefficients into a nonexploratory fixed-estimate object by marking all parameters nonestimated before TOL=NaN evaluation. Assert exploratory false and exact center/covariance.",
+  "preflight": {
+    "probability_max": 1e-10,
+    "information_max": 1e-8,
+    "parameter_drift_max": 1e-12,
+    "coordinate_system": "identical archived slopes/category intercepts and covariance; compare all9 grid points, item and total information before WLE"
+  },
+  "gates": {
+    "theta_max": 0.001,
+    "uncertainty": "absolute delta <=1e-5+.001*abs(R)",
+    "standardized_covariance_max": 0.001,
+    "objective_max": 1e-8,
+    "KKT_max": 0.00001,
+    "R_codes": [
+      1,
+      2
+    ],
+    "condition_max": 100000000,
+    "Python_success": true,
+    "no_bound_solution": "abs(theta)<6-1e-4",
+    "derivatives": "reuse kernel; central score<=1e-5 and Hessian<=1e-4 at1e-4/5e-5"
+  },
+  "optimizer": "unchanged Batch2 settings; R fscores WLE rotate=none ndigit15 gradtol1e-9 steptol1e-10 iterlim200 max_theta6; Python original zero-start L-BFGS-B, no optimizer recovery",
+  "budget": {
+    "R_timeout_seconds": 240,
+    "overall_seconds": 300
+  },
+  "publication": "Aggregate only: no response rows, person scores, covariance rows or private-data uploads/artifacts. Temporary runtime rows never published. Preserve original failed evidence.",
+  "other_checks": "Group all101 inferential cells without promoting numerical agreement to inference. Reuse sufficient existing reference records only; covariance requires actual joint free-center stationarity. Existing acceptance thresholds unchanged.",
+  "remaining_protocols": "No new simulation. MCSE for genuinely future calibration coverage uses independent datasets, not intervals; no posthoc narrowing."
+}
