@@ -15,5 +15,11 @@
   "earlier_failed_test_extra_fit": 1,
   "previous_acceptance_run": 47341802354,
   "previous_passed": 15,
-  "targeted_recovery": "actual fixed-MAP producer; no production change"
+  "targeted_recovery": "actual fixed-MAP producer; no production change",
+  "inventory_only_recovery": {
+    "head": "994d4db8a403699ec0e25a32bb5d8d4f592ba866",
+    "run": "47343230945",
+    "calibrations": 0,
+    "tests": "exact699 cell scope guard"
+  }
 }

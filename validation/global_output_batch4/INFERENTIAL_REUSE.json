@@ -1,0 +1,1341 @@
+{
+  "schema": 1,
+  "source": "validation/global_output_batch3/INFERENTIAL_TRIAGE.json",
+  "cells": [
+    {
+      "key": [
+        "IRT",
+        "RSM",
+        "MAP",
+        "rsm_se_frozen_sigma_point/complete_nonextreme",
+        "frequentist_person_CI95"
+      ],
+      "mechanism": "person_conditional_repeated_calibration_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "validation/global_output_batch2/PROTOCOL.json",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "IRT",
+        "RSM",
+        "MAP",
+        "rsm_se_frozen_sigma_point/complete_extreme",
+        "frequentist_person_CI95"
+      ],
+      "mechanism": "person_conditional_repeated_calibration_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "validation/global_output_batch2/PROTOCOL.json",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "IRT",
+        "RSM",
+        "MAP",
+        "rsm_se_frozen_sigma_point/partial_observed",
+        "frequentist_person_CI95"
+      ],
+      "mechanism": "person_conditional_repeated_calibration_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "validation/global_output_batch2/PROTOCOL.json",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "IRT",
+        "RSM",
+        "MLE",
+        "rsm_se_frozen_sigma_point/complete_nonextreme",
+        "frequentist_person_CI95"
+      ],
+      "mechanism": "person_conditional_repeated_calibration_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "validation/global_output_batch2/PROTOCOL.json",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "IRT",
+        "RSM",
+        "MLE",
+        "rsm_se_frozen_sigma_point/partial_observed",
+        "frequentist_person_CI95"
+      ],
+      "mechanism": "person_conditional_repeated_calibration_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "validation/global_output_batch2/PROTOCOL.json",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "IRT",
+        "RSM",
+        "EAPsum",
+        "rsm_se_frozen_sigma_point/complete_nonextreme",
+        "frequentist_person_CI95"
+      ],
+      "mechanism": "person_conditional_repeated_calibration_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "validation/global_output_batch2/PROTOCOL.json",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "IRT",
+        "RSM",
+        "EAPsum",
+        "rsm_se_frozen_sigma_point/complete_extreme",
+        "frequentist_person_CI95"
+      ],
+      "mechanism": "person_conditional_repeated_calibration_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "validation/global_output_batch2/PROTOCOL.json",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "MIRT",
+        "M255_fixed_GPCM2D",
+        "WLE",
+        "existing32_complete",
+        "frequentist_person_confidence_region95"
+      ],
+      "mechanism": "person_conditional_repeated_calibration_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "validation/global_output_batch2/MIRT_WLE_PROTOCOL.json",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "MIRT",
+        "EFA_fixed_GPCM2D",
+        "WLE",
+        "existing32_complete",
+        "frequentist_person_confidence_region95"
+      ],
+      "mechanism": "person_conditional_repeated_calibration_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "validation/global_output_batch2/MIRT_WLE_PROTOCOL.json",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "IRT",
+        "1PL_fixed",
+        "MAP",
+        "regular_complete_outside_registered_inference_scope",
+        "item_b_Wald_CI95"
+      ],
+      "mechanism": "binary_outside_registered_P1_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/irt_binary_inference.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "IRT",
+        "1PL_common",
+        "MAP",
+        "regular_complete_outside_registered_inference_scope",
+        "item_a_Wald_CI95"
+      ],
+      "mechanism": "binary_outside_registered_P1_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/irt_binary_inference.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "IRT",
+        "1PL_common",
+        "MAP",
+        "regular_complete_outside_registered_inference_scope",
+        "item_b_Wald_CI95"
+      ],
+      "mechanism": "binary_outside_registered_P1_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/irt_binary_inference.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "IRT",
+        "2PL",
+        "MAP",
+        "regular_complete_outside_registered_inference_scope",
+        "item_a_Wald_CI95"
+      ],
+      "mechanism": "binary_outside_registered_P1_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/irt_binary_inference.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "IRT",
+        "2PL",
+        "MAP",
+        "regular_complete_outside_registered_inference_scope",
+        "item_b_Wald_CI95"
+      ],
+      "mechanism": "binary_outside_registered_P1_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/irt_binary_inference.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "IRT",
+        "3PL",
+        "ML",
+        "regular_complete_outside_registered_inference_scope",
+        "item_a_Wald_CI95"
+      ],
+      "mechanism": "binary_outside_registered_P1_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/irt_binary_inference.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "IRT",
+        "3PL",
+        "ML",
+        "regular_complete_outside_registered_inference_scope",
+        "item_b_Wald_CI95"
+      ],
+      "mechanism": "binary_outside_registered_P1_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/irt_binary_inference.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "IRT",
+        "3PL",
+        "ML",
+        "regular_complete_outside_registered_inference_scope",
+        "item_c_Wald_CI95"
+      ],
+      "mechanism": "binary_outside_registered_P1_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/irt_binary_inference.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "IRT",
+        "3PL",
+        "MAP",
+        "regular_complete_outside_registered_inference_scope",
+        "item_b_Wald_CI95"
+      ],
+      "mechanism": "binary_outside_registered_P1_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/irt_binary_inference.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "IRT",
+        "3PL",
+        "MAP",
+        "regular_complete_outside_registered_inference_scope",
+        "item_c_Wald_CI95"
+      ],
+      "mechanism": "binary_outside_registered_P1_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/irt_binary_inference.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "IRT",
+        "4PL",
+        "ML",
+        "regular_complete_outside_registered_inference_scope",
+        "item_a_Wald_CI95"
+      ],
+      "mechanism": "binary_outside_registered_P1_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/irt_binary_inference.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "IRT",
+        "4PL",
+        "ML",
+        "regular_complete_outside_registered_inference_scope",
+        "item_b_Wald_CI95"
+      ],
+      "mechanism": "binary_outside_registered_P1_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/irt_binary_inference.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "IRT",
+        "4PL",
+        "ML",
+        "regular_complete_outside_registered_inference_scope",
+        "item_c_Wald_CI95"
+      ],
+      "mechanism": "binary_outside_registered_P1_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/irt_binary_inference.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "IRT",
+        "4PL",
+        "ML",
+        "regular_complete_outside_registered_inference_scope",
+        "item_d_Wald_CI95"
+      ],
+      "mechanism": "binary_outside_registered_P1_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/irt_binary_inference.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "IRT",
+        "4PL",
+        "MAP",
+        "regular_complete_outside_registered_inference_scope",
+        "item_a_Wald_CI95"
+      ],
+      "mechanism": "binary_outside_registered_P1_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/irt_binary_inference.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "IRT",
+        "4PL",
+        "MAP",
+        "regular_complete_outside_registered_inference_scope",
+        "item_b_Wald_CI95"
+      ],
+      "mechanism": "binary_outside_registered_P1_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/irt_binary_inference.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "IRT",
+        "4PL",
+        "MAP",
+        "regular_complete_outside_registered_inference_scope",
+        "item_c_Wald_CI95"
+      ],
+      "mechanism": "binary_outside_registered_P1_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/irt_binary_inference.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "IRT",
+        "4PL",
+        "MAP",
+        "regular_complete_outside_registered_inference_scope",
+        "item_d_Wald_CI95"
+      ],
+      "mechanism": "binary_outside_registered_P1_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/irt_binary_inference.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "IRT",
+        "GRM",
+        "ML",
+        "other_regular_complete",
+        "item_discrimination_Wald_CI95"
+      ],
+      "mechanism": "polytomous_outside_P4_C1_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/polytomous_inference.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "IRT",
+        "GRM",
+        "ML",
+        "other_regular_complete",
+        "item_thresholds_Wald_CI95"
+      ],
+      "mechanism": "polytomous_outside_P4_C1_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/polytomous_inference.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "IRT",
+        "PCM",
+        "ML",
+        "other_regular_complete",
+        "item_steps_Wald_CI95"
+      ],
+      "mechanism": "polytomous_outside_P4_C1_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/polytomous_inference.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "IRT",
+        "GPCM",
+        "ML",
+        "other_regular_complete",
+        "item_discrimination_Wald_CI95"
+      ],
+      "mechanism": "polytomous_outside_P4_C1_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/polytomous_inference.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "IRT",
+        "GPCM",
+        "ML",
+        "other_regular_complete",
+        "item_steps_Wald_CI95"
+      ],
+      "mechanism": "polytomous_outside_P4_C1_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/polytomous_inference.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "IRT",
+        "NRM",
+        "ML",
+        "other_regular_complete",
+        "item_category_slopes_Wald_CI95"
+      ],
+      "mechanism": "polytomous_outside_P4_C1_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/polytomous_inference.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "IRT",
+        "NRM",
+        "ML",
+        "other_regular_complete",
+        "item_category_intercepts_Wald_CI95"
+      ],
+      "mechanism": "polytomous_outside_P4_C1_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/polytomous_inference.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "MIRT",
+        "M2PL2D_CFA",
+        "ML",
+        "complete",
+        "item_CI95"
+      ],
+      "mechanism": "identified_MIRT_item_interval_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/irt_mirt_production.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "MIRT",
+        "M2PL2D_CFA",
+        "ML",
+        "partial",
+        "item_CI95"
+      ],
+      "mechanism": "identified_MIRT_item_interval_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/irt_mirt_production.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "MIRT",
+        "M2PL3D_CFA",
+        "ML",
+        "complete",
+        "item_CI95"
+      ],
+      "mechanism": "identified_MIRT_item_interval_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/irt_mirt_production.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "MIRT",
+        "M2PL3D_CFA",
+        "ML",
+        "partial",
+        "item_CI95"
+      ],
+      "mechanism": "identified_MIRT_item_interval_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/irt_mirt_production.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "MIRT",
+        "MGRM2D_CFA",
+        "ML",
+        "complete",
+        "item_CI95"
+      ],
+      "mechanism": "identified_MIRT_item_interval_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/irt_mirt_production.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "MIRT",
+        "MGRM2D_CFA",
+        "ML",
+        "partial",
+        "item_CI95"
+      ],
+      "mechanism": "identified_MIRT_item_interval_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/irt_mirt_production.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "MIRT",
+        "MGRM3D_CFA",
+        "ML",
+        "complete",
+        "item_CI95"
+      ],
+      "mechanism": "identified_MIRT_item_interval_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/irt_mirt_production.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "MIRT",
+        "MGRM3D_CFA",
+        "ML",
+        "partial",
+        "item_CI95"
+      ],
+      "mechanism": "identified_MIRT_item_interval_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/irt_mirt_production.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "MIRT",
+        "MGPCM2D_CFA",
+        "ML",
+        "complete",
+        "item_CI95"
+      ],
+      "mechanism": "identified_MIRT_item_interval_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/irt_mirt_production.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "MIRT",
+        "MGPCM2D_CFA",
+        "ML",
+        "partial",
+        "item_CI95"
+      ],
+      "mechanism": "identified_MIRT_item_interval_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/irt_mirt_production.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "MIRT",
+        "MGPCM3D_CFA",
+        "ML",
+        "complete",
+        "item_CI95"
+      ],
+      "mechanism": "identified_MIRT_item_interval_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/irt_mirt_production.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "MIRT",
+        "MGPCM3D_CFA",
+        "ML",
+        "partial",
+        "item_CI95"
+      ],
+      "mechanism": "identified_MIRT_item_interval_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/irt_mirt_production.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "MIRT",
+        "MPCM2D_CFA",
+        "ML",
+        "complete",
+        "item_CI95"
+      ],
+      "mechanism": "identified_MIRT_item_interval_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/irt_mirt_production.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "MIRT",
+        "MPCM2D_CFA",
+        "ML",
+        "partial",
+        "item_CI95"
+      ],
+      "mechanism": "identified_MIRT_item_interval_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/irt_mirt_production.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "MIRT",
+        "MPCM3D_CFA",
+        "ML",
+        "complete",
+        "item_CI95"
+      ],
+      "mechanism": "identified_MIRT_item_interval_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/irt_mirt_production.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "MIRT",
+        "MPCM3D_CFA",
+        "ML",
+        "partial",
+        "item_CI95"
+      ],
+      "mechanism": "identified_MIRT_item_interval_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/irt_mirt_production.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "MIRT",
+        "MRasch2D_CFA",
+        "ML",
+        "complete",
+        "item_CI95"
+      ],
+      "mechanism": "identified_MIRT_item_interval_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/irt_mirt_production.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "MIRT",
+        "MRasch2D_CFA",
+        "ML",
+        "partial",
+        "item_CI95"
+      ],
+      "mechanism": "identified_MIRT_item_interval_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/irt_mirt_production.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "MIRT",
+        "MRasch3D_CFA",
+        "ML",
+        "complete",
+        "item_CI95"
+      ],
+      "mechanism": "identified_MIRT_item_interval_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/irt_mirt_production.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "MIRT",
+        "MRasch3D_CFA",
+        "ML",
+        "partial",
+        "item_CI95"
+      ],
+      "mechanism": "identified_MIRT_item_interval_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/irt_mirt_production.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "MIRT",
+        "MNRM2D_CFA",
+        "ML",
+        "complete",
+        "item_CI95"
+      ],
+      "mechanism": "identified_MIRT_item_interval_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/irt_mirt_production.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "MIRT",
+        "MNRM2D_CFA",
+        "ML",
+        "partial",
+        "item_CI95"
+      ],
+      "mechanism": "identified_MIRT_item_interval_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/irt_mirt_production.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "MIRT",
+        "MNRM3D_CFA",
+        "ML",
+        "complete",
+        "item_CI95"
+      ],
+      "mechanism": "identified_MIRT_item_interval_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/irt_mirt_production.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "MIRT",
+        "MNRM3D_CFA",
+        "ML",
+        "partial",
+        "item_CI95"
+      ],
+      "mechanism": "identified_MIRT_item_interval_coverage",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/irt_mirt_production.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "Equating",
+        "2PL",
+        "Haebara",
+        "matched_anchor_complete",
+        "link_confidence_region95"
+      ],
+      "mechanism": "joint_link_confidence_regions",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/equating_scope.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "Equating",
+        "2PL",
+        "Stocking-Lord",
+        "matched_anchor_complete",
+        "link_confidence_region95"
+      ],
+      "mechanism": "joint_link_confidence_regions",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/equating_scope.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "Equating",
+        "3PL",
+        "Haebara",
+        "matched_anchor_complete",
+        "link_confidence_region95"
+      ],
+      "mechanism": "joint_link_confidence_regions",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/equating_scope.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "Equating",
+        "3PL",
+        "Stocking-Lord",
+        "matched_anchor_complete",
+        "link_confidence_region95"
+      ],
+      "mechanism": "joint_link_confidence_regions",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/equating_scope.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "Equating",
+        "GRM",
+        "Haebara",
+        "matched_anchor_complete",
+        "link_confidence_region95"
+      ],
+      "mechanism": "joint_link_confidence_regions",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/equating_scope.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "Equating",
+        "GRM",
+        "Stocking-Lord",
+        "matched_anchor_complete",
+        "link_confidence_region95"
+      ],
+      "mechanism": "joint_link_confidence_regions",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/equating_scope.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "Equating",
+        "GPCM",
+        "Haebara",
+        "matched_anchor_complete",
+        "link_confidence_region95"
+      ],
+      "mechanism": "joint_link_confidence_regions",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/equating_scope.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "Equating",
+        "GPCM",
+        "Stocking-Lord",
+        "matched_anchor_complete",
+        "link_confidence_region95"
+      ],
+      "mechanism": "joint_link_confidence_regions",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/equating_scope.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "Equating",
+        "observed_score",
+        "EG_linear",
+        "registered_frequency_input",
+        "equated_score_CI95"
+      ],
+      "mechanism": "observed_equating_intervals",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/equating_scope.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "Equating",
+        "observed_score",
+        "SG_linear",
+        "registered_frequency_input",
+        "equated_score_CI95"
+      ],
+      "mechanism": "observed_equating_intervals",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/equating_scope.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "Equating",
+        "observed_score",
+        "EG_equipercentile",
+        "registered_frequency_input",
+        "equated_score_CI95"
+      ],
+      "mechanism": "observed_equating_intervals",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/equating_scope.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "Equating",
+        "observed_score",
+        "SG_equipercentile",
+        "registered_frequency_input",
+        "equated_score_CI95"
+      ],
+      "mechanism": "observed_equating_intervals",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/equating_scope.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "Equating",
+        "observed_score",
+        "kernel_EG",
+        "registered_frequency_input",
+        "equated_score_CI95"
+      ],
+      "mechanism": "observed_equating_intervals",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/equating_scope.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "Equating",
+        "observed_score",
+        "kernel_SG",
+        "registered_frequency_input",
+        "equated_score_CI95"
+      ],
+      "mechanism": "observed_equating_intervals",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/equating_scope.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "Equating",
+        "observed_score",
+        "kernel_NEAT",
+        "registered_frequency_input",
+        "equated_score_CI95"
+      ],
+      "mechanism": "observed_equating_intervals",
+      "classification": "Requires substantial simulation",
+      "evidence": "core/equating_scope.py",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "MFRM",
+        "TAM_three_facet_RSM",
+        "MML",
+        "connected_complete",
+        "interaction_LR_p"
+      ],
+      "mechanism": "nested_facet_LR_null",
+      "classification": "Requires bounded new evidence",
+      "evidence": "validation/mfrm/PROTOCOL.json",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "MFRM",
+        "TAM_three_facet_RSM",
+        "MML",
+        "connected_missing_cells",
+        "interaction_LR_p"
+      ],
+      "mechanism": "nested_facet_LR_null",
+      "classification": "Requires bounded new evidence",
+      "evidence": "validation/mfrm/PROTOCOL.json",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "IRT",
+        "NRM",
+        "nominal_G2",
+        "complete_nominal",
+        "item_fit_p"
+      ],
+      "mechanism": "nominal_label_invariant_item_fit",
+      "classification": "Requires substantial simulation",
+      "evidence": "validation/global_output_closure/NEXT_GAPS.md",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "IRT",
+        "NRM",
+        "nominal_score_test",
+        "complete_nominal",
+        "item_fit_p"
+      ],
+      "mechanism": "nominal_label_invariant_item_fit",
+      "classification": "Requires substantial simulation",
+      "evidence": "validation/global_output_closure/NEXT_GAPS.md",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "IRT",
+        "NRM",
+        "nominal_G2",
+        "partial_nominal",
+        "item_fit_p"
+      ],
+      "mechanism": "nominal_label_invariant_item_fit",
+      "classification": "Requires substantial simulation",
+      "evidence": "validation/global_output_closure/NEXT_GAPS.md",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "IRT",
+        "NRM",
+        "nominal_score_test",
+        "partial_nominal",
+        "item_fit_p"
+      ],
+      "mechanism": "nominal_label_invariant_item_fit",
+      "classification": "Requires substantial simulation",
+      "evidence": "validation/global_output_closure/NEXT_GAPS.md",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "MissingData",
+        "single_imputed_analysis",
+        "mean",
+        "incomplete_input",
+        "sampling_SE_after_imputation"
+      ],
+      "mechanism": "single_imputation_uncertainty",
+      "classification": "Unsupported runtime",
+      "evidence": "validation/missing_data_completion/PROTOCOL.md",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "MissingData",
+        "single_imputed_analysis",
+        "mean",
+        "incomplete_input",
+        "CI95_after_imputation"
+      ],
+      "mechanism": "single_imputation_uncertainty",
+      "classification": "Unsupported runtime",
+      "evidence": "validation/missing_data_completion/PROTOCOL.md",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "MissingData",
+        "single_imputed_analysis",
+        "median",
+        "incomplete_input",
+        "sampling_SE_after_imputation"
+      ],
+      "mechanism": "single_imputation_uncertainty",
+      "classification": "Unsupported runtime",
+      "evidence": "validation/missing_data_completion/PROTOCOL.md",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "MissingData",
+        "single_imputed_analysis",
+        "median",
+        "incomplete_input",
+        "CI95_after_imputation"
+      ],
+      "mechanism": "single_imputation_uncertainty",
+      "classification": "Unsupported runtime",
+      "evidence": "validation/missing_data_completion/PROTOCOL.md",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "MissingData",
+        "single_imputed_analysis",
+        "mode",
+        "incomplete_input",
+        "sampling_SE_after_imputation"
+      ],
+      "mechanism": "single_imputation_uncertainty",
+      "classification": "Unsupported runtime",
+      "evidence": "validation/missing_data_completion/PROTOCOL.md",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "MissingData",
+        "single_imputed_analysis",
+        "mode",
+        "incomplete_input",
+        "CI95_after_imputation"
+      ],
+      "mechanism": "single_imputation_uncertainty",
+      "classification": "Unsupported runtime",
+      "evidence": "validation/missing_data_completion/PROTOCOL.md",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "MissingData",
+        "single_imputed_analysis",
+        "KNN",
+        "incomplete_input",
+        "sampling_SE_after_imputation"
+      ],
+      "mechanism": "single_imputation_uncertainty",
+      "classification": "Unsupported runtime",
+      "evidence": "validation/missing_data_completion/PROTOCOL.md",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "MissingData",
+        "single_imputed_analysis",
+        "KNN",
+        "incomplete_input",
+        "CI95_after_imputation"
+      ],
+      "mechanism": "single_imputation_uncertainty",
+      "classification": "Unsupported runtime",
+      "evidence": "validation/missing_data_completion/PROTOCOL.md",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "MissingData",
+        "single_imputed_analysis",
+        "deterministic_regression",
+        "incomplete_input",
+        "sampling_SE_after_imputation"
+      ],
+      "mechanism": "single_imputation_uncertainty",
+      "classification": "Unsupported runtime",
+      "evidence": "validation/missing_data_completion/PROTOCOL.md",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "MissingData",
+        "single_imputed_analysis",
+        "deterministic_regression",
+        "incomplete_input",
+        "CI95_after_imputation"
+      ],
+      "mechanism": "single_imputation_uncertainty",
+      "classification": "Unsupported runtime",
+      "evidence": "validation/missing_data_completion/PROTOCOL.md",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "MissingData",
+        "single_imputed_analysis",
+        "normal_EM",
+        "incomplete_input",
+        "sampling_SE_after_imputation"
+      ],
+      "mechanism": "single_imputation_uncertainty",
+      "classification": "Unsupported runtime",
+      "evidence": "validation/missing_data_completion/PROTOCOL.md",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "MissingData",
+        "single_imputed_analysis",
+        "normal_EM",
+        "incomplete_input",
+        "CI95_after_imputation"
+      ],
+      "mechanism": "single_imputation_uncertainty",
+      "classification": "Unsupported runtime",
+      "evidence": "validation/missing_data_completion/PROTOCOL.md",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "DIF",
+        "binary",
+        "MH",
+        "impact_heterogeneous_discrimination",
+        "confirmatory_DIF_decision"
+      ],
+      "mechanism": "confirmatory_DIF_FWER",
+      "classification": "Requires substantial simulation",
+      "evidence": "validation/DIF_CERTIFICATION_MATRIX.md",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "DIF",
+        "binary",
+        "LR",
+        "impact_heterogeneous_discrimination",
+        "confirmatory_DIF_decision"
+      ],
+      "mechanism": "confirmatory_DIF_FWER",
+      "classification": "Requires substantial simulation",
+      "evidence": "validation/DIF_CERTIFICATION_MATRIX.md",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "DIF",
+        "ordinal",
+        "Mantel",
+        "impact_heterogeneous_discrimination",
+        "confirmatory_DIF_decision"
+      ],
+      "mechanism": "confirmatory_DIF_FWER",
+      "classification": "Requires substantial simulation",
+      "evidence": "validation/DIF_CERTIFICATION_MATRIX.md",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "DIF",
+        "ordinal",
+        "ordinal_LR",
+        "impact_heterogeneous_discrimination",
+        "confirmatory_DIF_decision"
+      ],
+      "mechanism": "confirmatory_DIF_FWER",
+      "classification": "Requires substantial simulation",
+      "evidence": "validation/DIF_CERTIFICATION_MATRIX.md",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "DIF",
+        "ordinal",
+        "fixed_anchor_GRM_LR",
+        "impact_heterogeneous_discrimination",
+        "confirmatory_DIF_decision"
+      ],
+      "mechanism": "confirmatory_DIF_FWER",
+      "classification": "Requires substantial simulation",
+      "evidence": "validation/DIF_CERTIFICATION_MATRIX.md",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "DIF",
+        "2PL",
+        "Wald",
+        "impact_heterogeneous_discrimination",
+        "confirmatory_DIF_decision"
+      ],
+      "mechanism": "confirmatory_DIF_FWER",
+      "classification": "Requires substantial simulation",
+      "evidence": "validation/DIF_CERTIFICATION_MATRIX.md",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "DIF",
+        "1PL_free_sigma",
+        "Lord",
+        "impact_heterogeneous_discrimination",
+        "confirmatory_DIF_decision"
+      ],
+      "mechanism": "confirmatory_DIF_FWER",
+      "classification": "Requires substantial simulation",
+      "evidence": "validation/DIF_CERTIFICATION_MATRIX.md",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "DIF",
+        "2PL",
+        "Lord",
+        "impact_heterogeneous_discrimination",
+        "confirmatory_DIF_decision"
+      ],
+      "mechanism": "confirmatory_DIF_FWER",
+      "classification": "Requires substantial simulation",
+      "evidence": "validation/DIF_CERTIFICATION_MATRIX.md",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "DIF",
+        "binary",
+        "SIBTEST",
+        "impact_heterogeneous_discrimination",
+        "confirmatory_DIF_decision"
+      ],
+      "mechanism": "confirmatory_DIF_FWER",
+      "classification": "Requires substantial simulation",
+      "evidence": "validation/DIF_CERTIFICATION_MATRIX.md",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    },
+    {
+      "key": [
+        "DIF",
+        "binary",
+        "Raju",
+        "impact_heterogeneous_discrimination",
+        "confirmatory_DIF_decision"
+      ],
+      "mechanism": "confirmatory_DIF_FWER",
+      "classification": "Requires substantial simulation",
+      "evidence": "validation/DIF_CERTIFICATION_MATRIX.md",
+      "decision": "UNCHANGED / NO NEW INFERENTIAL CERTIFICATION"
+    }
+  ],
+  "inferential_cells": 101,
+  "classification_counts": {
+    "Requires substantial simulation": 87,
+    "Requires bounded new evidence": 2,
+    "Unsupported runtime": 12
+  },
+  "counts_by_mechanism": {
+    "person_conditional_repeated_calibration_coverage": 9,
+    "binary_outside_registered_P1_coverage": 18,
+    "polytomous_outside_P4_C1_coverage": 7,
+    "identified_MIRT_item_interval_coverage": 24,
+    "joint_link_confidence_regions": 8,
+    "observed_equating_intervals": 7,
+    "nested_facet_LR_null": 2,
+    "nominal_label_invariant_item_fit": 4,
+    "single_imputation_uncertainty": 12,
+    "confirmatory_DIF_FWER": 10
+  },
+  "existing_sufficient_evidence": 0,
+  "new_inferential_certifications": 0,
+  "Monte_Carlo": 0,
+  "planning": "Reuse unchanged validation/global_output_batch3/INFERENCE_PLANNING.json. At p=.05/.95 and MCSE<=.004 minimum2969 independent dataset clusters; simultaneous bounds/refusal/power need original gates and potentially more. No campaign execution or runtime estimate fabricated."
+}
