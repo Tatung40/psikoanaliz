@@ -1,0 +1,19 @@
+{
+  "phase": "SCIENCE_4PASS_AWAITING_GREEN_MAIN",
+  "baseline": "972e14b8b04a582ba5a301c36af4c3add3fa425c",
+  "main_CI_run": 47400256837,
+  "main_pytest_job": 145276463675,
+  "main_green_verified": false,
+  "production_patch_applied": false,
+  "protocol_commit": "45bef7bb4b513ca0981b054be2d36616bdf82446",
+  "reference_source": "29bf2ccbe37368c1574bf99e945bb1989db67f08",
+  "reference_run": 47402027562,
+  "all_four_passed": true,
+  "new_scientific_item_calibrations": 0,
+  "Monte_Carlo": 0,
+  "software_fits_so_far": 0,
+  "eligible_cells": 8,
+  "PR": null,
+  "first_clock": "2026-12-04T18:40:10Z",
+  "next": "Recover existing raw via actions/download-artifact only. Do NOT repeat R. After green main implement scoped categorical enrichment, genuine firstclick/replay and generate699census. Batch5 main gate pending, production unchanged."
+}
