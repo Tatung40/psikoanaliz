@@ -554,6 +554,10 @@ def _runtime_assets(calls):
         for relative in ('validation/global_output_batch3/ITEM_COVARIANCE_EVIDENCE.json','validation/global_output_batch3/ITEM_COVARIANCE_PROTOCOL.json'):
             asset=ROOT/relative
             if asset.is_file() and asset not in assets:assets.append(asset)
+    if any(c.get('module') in ('core.equating_kernel_uncertainty','core.irt_binary_map_curvature','core.irt_nominal_fit') for c in calls):
+        for relative in ('validation/global_output_batch4/EVIDENCE.json','validation/global_output_batch4/PROTOCOL.json','validation/global_output_batch4/POSTERIOR_REFERENCE_AMENDMENT.json'):
+            asset=ROOT/relative
+            if asset.is_file() and asset not in assets:assets.append(asset)
     if any(c.get('module')=='core.equating_uncertainty' for c in calls):
         asset=ROOT/'validation/global_output_batch3/SEE_EVIDENCE.json'
         if asset.is_file() and asset not in assets:assets.append(asset)

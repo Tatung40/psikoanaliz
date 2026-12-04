@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "head": "457f98ee6d2463cece2f92786efa84e0b3cf5423",
+  "run": "47342385419",
+  "actual_first_click": [
+    "EG_kernel",
+    "fixed-a1PL_MAP",
+    "NRM_G2"
+  ],
+  "fresh_process_numerical_replay": true,
+  "no_refit_rerun": true,
+  "scientific_item_calibrations": 0,
+  "Monte_Carlo": 0,
+  "software_acceptance_fits": 4,
+  "earlier_failed_test_extra_fit": 1,
+  "previous_acceptance_run": 47341802354,
+  "previous_passed": 15,
+  "targeted_recovery": "actual fixed-MAP producer; no production change",
+  "inventory_only_recovery": {
+    "head": "994d4db8a403699ec0e25a32bb5d8d4f592ba866",
+    "run": "47343230945",
+    "calibrations": 0,
+    "tests": "exact699 cell scope guard"
+  }
+}

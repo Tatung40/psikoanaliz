@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "phase": "NOMINAL_ZERO_MICROFIX_DIAGNOSTIC",
+  "branch": "development/global-scientific-batch4",
+  "main": "633ba48a76a06b842de612943c1ef5f42965bb80",
+  "main_CI": {
+    "run": 47301305110,
+    "conclusion": "success",
+    "passed": 2466,
+    "skipped": 39
+  },
+  "protocol_commit": "23301e0b5801ce0d6700226d3125d3c1e8e7cd9e",
+  "posterior_reference_amendment": "f795d49ac91aaf30cd51f3d34b80f1a6b53ed941",
+  "reference_runs": [
+    47306145698,
+    47339303285,
+    47340183942
+  ],
+  "raw_artifacts": [
+    15826996709,
+    15842702095,
+    15844332132
+  ],
+  "production_initial": {
+    "run": 47341802354,
+    "passed": 15,
+    "failed": 1,
+    "cause": "test watched wrong producer"
+  },
+  "production_recovery": {
+    "run": 47342385419,
+    "passed": 1,
+    "first_click": true,
+    "numerical_offline_replay": true,
+    "no_refit_WLE_switch": true
+  },
+  "inventory_recovery": {
+    "run": 47343230945,
+    "passed": 1,
+    "no_fits": true
+  },
+  "canonical_generated_from": "994d4db8a403699ec0e25a32bb5d8d4f592ba866",
+  "rejected_inventory_retained": "INVENTORY_REJECTED_AUDIT.json",
+  "item_calibration_campaigns": 0,
+  "Monte_Carlo": 0,
+  "software_accepted_fits": 4,
+  "failed_test_additional_fit": 1,
+  "legacy_cache_regression_fits": "separate; unchanged regression test",
+  "CI_software_fits": "reported separately from scientific calibration count",
+  "counts_before": {
+    "AVAILABLE AND VALIDATED": 309,
+    "REQUIRES INFERENTIAL VALIDATION": 101,
+    "NOT APPLICABLE": 22,
+    "METHODOLOGICALLY UNDEFINED": 13,
+    "UNSUPPORTED RUNTIME": 75,
+    "AVAILABLE WITH LIMITED EVIDENCE": 52,
+    "REQUIRES NUMERICAL VALIDATION": 127
+  },
+  "counts_after": {
+    "AVAILABLE AND VALIDATED": 310,
+    "REQUIRES INFERENTIAL VALIDATION": 101,
+    "NOT APPLICABLE": 22,
+    "METHODOLOGICALLY UNDEFINED": 13,
+    "UNSUPPORTED RUNTIME": 75,
+    "AVAILABLE WITH LIMITED EVIDENCE": 55,
+    "REQUIRES NUMERICAL VALIDATION": 123
+  },
+  "scope_avoidable": 0,
+  "platform_global_avoidable": null,
+  "global_closure": false,
+  "PR": 257,
+  "pending": "Required exact-final-head CI and merge; no new scientific work",
+  "timing": {
+    "first_observed_UTC": "2026-12-04T09:08:51Z",
+    "active_separately_metered": false,
+    "platform_interruption": "Tool/automation interruption before12:57UTC; do not count entire wall time as active"
+  },
+  "previous_green_head": "9d9ca9c8c518c6c8061e8d3c2237d28ec940495a",
+  "microfix": "Graphify4800485260: preserve valid G2=0; raw R zero-to-NA convention retained in original references; no change to nonzero reference results or scientific gates",
+  "new_scientific_experiments": 0
+}

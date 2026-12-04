@@ -1,0 +1,97 @@
+{
+  "status": "REJECTED/NEVER PRODUCTION CERTIFICATION",
+  "run": 47342385419,
+  "artifact": 15846011217,
+  "reason": "Missing exact before-status and output/data-condition filters; caught before PR. No production inference gate opened.",
+  "rejected_mappings": [
+    {
+      "key": [
+        "IRT",
+        "1PL_fixed",
+        "MAP",
+        "regular_complete_outside_registered_inference_scope",
+        "item_b_curvature_SE"
+      ],
+      "before": "REQUIRES NUMERICAL VALIDATION",
+      "rejected_after": "AVAILABLE WITH LIMITED EVIDENCE"
+    },
+    {
+      "key": [
+        "IRT",
+        "1PL_fixed",
+        "MAP",
+        "regular_partial_outside_registered_inference_scope",
+        "item_b_curvature_SE"
+      ],
+      "before": "UNSUPPORTED RUNTIME",
+      "rejected_after": "AVAILABLE WITH LIMITED EVIDENCE"
+    },
+    {
+      "key": [
+        "Equating",
+        "observed_score",
+        "kernel_EG",
+        "registered_frequency_input",
+        "equated_score_SEE"
+      ],
+      "before": "REQUIRES NUMERICAL VALIDATION",
+      "rejected_after": "AVAILABLE AND VALIDATED"
+    },
+    {
+      "key": [
+        "Equating",
+        "observed_score",
+        "kernel_EG",
+        "registered_frequency_input",
+        "equated_score_CI95"
+      ],
+      "before": "REQUIRES INFERENTIAL VALIDATION",
+      "rejected_after": "AVAILABLE AND VALIDATED"
+    },
+    {
+      "key": [
+        "IRT",
+        "NRM",
+        "nominal_G2",
+        "complete_nominal",
+        "item_fit_statistic"
+      ],
+      "before": "REQUIRES NUMERICAL VALIDATION",
+      "rejected_after": "AVAILABLE WITH LIMITED EVIDENCE"
+    },
+    {
+      "key": [
+        "IRT",
+        "NRM",
+        "nominal_G2",
+        "complete_nominal",
+        "item_fit_p"
+      ],
+      "before": "REQUIRES INFERENTIAL VALIDATION",
+      "rejected_after": "AVAILABLE WITH LIMITED EVIDENCE"
+    },
+    {
+      "key": [
+        "IRT",
+        "NRM",
+        "nominal_G2",
+        "partial_nominal",
+        "item_fit_statistic"
+      ],
+      "before": "REQUIRES NUMERICAL VALIDATION",
+      "rejected_after": "AVAILABLE WITH LIMITED EVIDENCE"
+    },
+    {
+      "key": [
+        "IRT",
+        "NRM",
+        "nominal_G2",
+        "partial_nominal",
+        "item_fit_p"
+      ],
+      "before": "REQUIRES INFERENTIAL VALIDATION",
+      "rejected_after": "AVAILABLE WITH LIMITED EVIDENCE"
+    }
+  ],
+  "correction": "Only four exact original numerical cells may advance; all101 inference/all75 runtime cells unchanged."
+}

@@ -82,7 +82,7 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
             'comparison':'Aynı veri üzerinde model karşılaştırması (ML AIC/BIC)',
             'itemfit':'Madde uyumu: Infit, Outfit, S-X² (kütüphane API)',
         }
-        outputs={name:st.checkbox(label,value=st.session_state.get(f'python_mirt_output_{model}_{name}',not (model=='NRM' and name=='itemfit')),disabled=model=='NRM' and name=='itemfit',key=f'python_mirt_output_{model}_{name}')
+        outputs={name:st.checkbox(('Nominal G² (betimsel)' if model=='NRM' and name=='itemfit' else label),value=st.session_state.get(f'python_mirt_output_{model}_{name}',not(model=='NRM' and name=='itemfit' and (len(data),len(cols))!=(300,8))),disabled=model=='NRM' and name=='itemfit' and (len(data),len(cols))!=(300,8),key=f'python_mirt_output_{model}_{name}')
                  for name,label in output_names.items()}
     solver_options=solver_controls(f"python_mirt_solver_{model}",advanced_key=f"python_mirt_solver_advanced_{model}",
                                    n_quadpts=61 if model in BINARY else 21,  # binary default 61 (amendments A2, C3)
@@ -274,8 +274,8 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
         report.global_fit={**report.global_fit,'comparisons':pd.DataFrame(lrt_rows)}
     for warning in report.warnings:st.warning(warning)
     for error in report.errors:st.error(error)
-    if outputs['itemfit'] and model!='NRM':
-        st.markdown('### Madde uyumu — Python mirt itemfit')
+    if outputs['itemfit']:
+        st.markdown('### Nominal madde uyumu — G²' if model=='NRM' else '### Madde uyumu — Python mirt itemfit')
         st.caption('Python mirt itemfit: Infit/Outfit betimseldir. S-X² yalnız ikili modellerde; 3PL/4PL ve ortak-serbest-a 1PL için klasik χ² p/karar kapalı. 3PL MAP/N3000/J12 için ayrı etiketli kısıtlı Gauss referansı yalnız doğrulanmış çözücü kapsamında sunulur; kullanıcı DGP’si sertifikalanmaz. 4PL için ayrı standartlaştırılmış artık Q ve kısıtlı referans p yalnız N3000/J12, max_iter=500, tol=1e-4, GH61 profilinde doğrulandı. Varsayılan D4 ayarları (50000/1e-10) değiştirilmez ve yeni Q kapsamı dışındadır; olağan S-X² yerine geçirilmez. Sabit-a 1PL/2PL referans kontrolü genel sertifika değildir. Çok kategorili S-X² kapalıdır.')
         if report.metadata.get('Yakınsama') is not True or report.errors:
             st.warning('Yakınsama veya rapor hatası nedeniyle madde uyumu hesaplanmadı.')
@@ -289,6 +289,11 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
                     st.dataframe(fit_frame,hide_index=True,use_container_width=True)
                     st.download_button('Madde uyumu — CSV',_csv(fit_frame),f'{model}_itemfit.csv',
                                        'text/csv',key=f'python_mirt_itemfit_csv_{model}',on_click='ignore')
+                    if model=='NRM':
+                        from core.irt_nominal_fit import export_bundle as nominal_exports
+                        nominal_excel,nominal_zip=nominal_exports(fit_table)
+                        st.download_button('Nominal madde uyumu — Excel',nominal_excel,'NRM_itemfit.xlsx',key='python_mirt_itemfit_xlsx_NRM',on_click='ignore')
+                        st.download_button('Nominal madde uyumu — ZIP',nominal_zip,'NRM_itemfit.zip',key='python_mirt_itemfit_zip_NRM',on_click='ignore')
             except (AttributeError,ValueError,TypeError,KeyError,ImportError,RuntimeError) as exc:
                 st.warning(f'Kütüphane madde uyumu hesaplayamadı: {exc}')
     rasch_tables=None
@@ -414,6 +419,9 @@ def _binary_extras(saved,report,data,x,cols,id_col,model,rasch_tables,*,people=N
         store=st.session_state.setdefault('python_mirt_bundle',{})
         entry=store.get(model)
         bundle_key=(saved['key'],SCORING_VERSION,person_method) if model in ('1PL','2PL','3PL','4PL','GRM','PCM','GPCM','NRM') else saved['key']
+        if _additional_map(saved['outcome']):
+            from core.irt_binary_map_curvature import cache_fingerprint as map_fingerprint
+            bundle_key+=('map-curvature-v1',map_fingerprint())
         fit_identity=id(saved['outcome'].fit)
         global_proof=(st.session_state.get('python_mirt_global_fit',{}).get(model,{}).get('key'),
                       _data_fingerprint(report.global_fit['comparisons']) if 'comparisons' in report.global_fit else None)
@@ -440,7 +448,8 @@ def _binary_extras(saved,report,data,x,cols,id_col,model,rasch_tables,*,people=N
             elif model in ('1PL','2PL','3PL','4PL','GRM','PCM','GPCM','NRM'):persons=people if people is not None else _person_table(saved,x.to_numpy(),model,ids,person_method)
             else:persons=person_abilities(x.to_numpy(),report.curves,model=model,identifiers=ids)
             if _additional_map(saved['outcome']):
-                inference,reason=None,'Bu MAP profilinde madde SH/GA ve çıkarımsal uyum doğrulanmadığından gösterilmez.'
+                from core.irt_binary_map_curvature import curvature_table
+                inference,reason=curvature_table(saved['outcome'],cols)
             elif getattr(saved['outcome'].fit,'vcov',None) is None or getattr(saved['outcome'].fit,'vcov_labels',None) is None:
                 inference,reason=None,'Kovaryans bulunmadığından madde SH/GA gösterilmez.'
             else:inference,reason=parameter_inference(saved['outcome'].fit,model,cols,getattr(saved['outcome'],'estimation',None))
@@ -460,13 +469,13 @@ def _binary_extras(saved,report,data,x,cols,id_col,model,rasch_tables,*,people=N
                                 'files':bundle(report,persons,inference,reason,itemfit,onestep=onestep)}
         except (AttributeError,ValueError,TypeError,KeyError,ImportError,RuntimeError) as exc:
             st.warning(f'Ek çıktılar üretilemedi: {exc}');return
-        st.markdown('#### Madde parametresi SH ve %95 Wald güven aralığı')
+        st.markdown('#### Madde posterior eğrilik SS' if _additional_map(saved['outcome']) else '#### Madde parametresi SH ve %95 Wald güven aralığı')
         if inference is None:st.info(reason)
         else:
             st.dataframe(apa_p_frame(safe_frame(inference)).round(4),hide_index=True,use_container_width=True)
             st.download_button('Parametre SH/GA — CSV',_csv(inference),f'{model}_parameter_se_ci.csv','text/csv',
                                key=f'python_mirt_se_csv_{model}',on_click='ignore')
-        st.caption(STATUS)
+        st.caption(reason if _additional_map(saved['outcome']) else STATUS)
         if model in ('3PL','4PL'):
             from core.irt_binary_onestep import METHOD,SCOPE
             st.markdown('#### Frekansçı %95 GA — tek adımlı önsel-yanlılık düzeltmesi (MAP kestirimi değişmez)')
@@ -624,6 +633,9 @@ def _independent_person_view(saved,report,data,cols,id_col,model):
 def _itemfit(saved,x,model):
     """Session-local cache follows actual responses, fitted coefficients and method."""
     outcome=saved['outcome']
+    if model=='NRM':
+        from core.irt_nominal_fit import itemfit_table
+        return itemfit_table(outcome,x.to_numpy(),item_names=list(x.columns))
     if _additional_map(outcome):
         from core.reproducible import public_call
         return public_call('reports.irt_binary_report','descriptive_map_itemfit',outcome,x.to_numpy(dtype=int))
