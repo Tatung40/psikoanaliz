@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "original_protocol_commit": "23301e0b5801ce0d6700226d3125d3c1e8e7cd9e",
+  "decision": "Prospective reference-method correction before any Oakes results",
+  "unchanged": [
+    "physical MAP estimator",
+    "archived coefficients",
+    "priors and common-a multiplicity",
+    "free parameter masks",
+    "GH61 nodes and custom prior masses",
+    "all stationarity/PD/condition/SE/covariance gates"
+  ],
+  "source_findings": [
+    {
+      "source": "philchalmers/mirt v1.48 R/08-SE.methods.R SE.Numerical",
+      "finding": "Calls BL.LL directly."
+    },
+    {
+      "source": "philchalmers/mirt v1.48 R/utils.R BL.LL",
+      "finding": "Returns marginal LL without item log priors, reconstructs normal masses at supplied Theta rather than honoring customPriorFun."
+    },
+    {
+      "source": "philchalmers/mirt v1.48 R/08-SE.methods.R SE.Oakes",
+      "finding": "Uses updatePrior(...list=list) and computeDPars gradients for original prior-bearing model. Documented SE.type=Oakes is a different appropriate reference route."
+    }
+  ],
+  "action": "ONE additional fixed-estimate Oakes batch for the THREE failed posterior covariance profiles. Cached native covariance, kernel and nominal results reused. No optimizer or scoring/calibration call. On failure stop this mechanism.",
+  "raw": "Retain Richardson covariance and all initial parser/setup failures. Persist Oakes raw outputs before parsing.",
+  "gates": {
+    "center": 1e-12,
+    "probability": 1e-10,
+    "Jacobian": 1e-8,
+    "score_per_person": 0.00001,
+    "condition": 100000000,
+    "SE_absolute": 0.00001,
+    "SE_relative": 0.001,
+    "standardized_covariance": 0.001,
+    "clean_likelihood_identity": 1e-8
+  },
+  "inferential_status": "No sampling SE or CI certification"
+}
