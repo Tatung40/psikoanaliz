@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "policy": "validation/SCIENTIFIC_CERTIFICATION_POLICY.md",
+  "design": "Batch4 zero-calibration deterministic references; archived synthetic/public fixtures only",
+  "prohibited": [
+    "WLE rerun",
+    "item recalibration",
+    "Monte Carlo",
+    "inferential promotion"
+  ],
+  "mechanisms": {
+    "binary_MAP_curvature": {
+      "profiles": [
+        "1PL_fixed",
+        "1PL_common",
+        "2PL"
+      ],
+      "archive": "validation/binary_methods/EVIDENCE.json",
+      "center": "actual archived R MAP point, free latent mean0/variance1 fixed",
+      "information": "actual mirt1.48 Richardson posterior Hessian vs native mirt1.2.0 Louis/Oakes plus physical independent prior curvature; full joint covariance before delta; common slope exact tied reduction and original per-item prior multiplicity",
+      "gates": {
+        "exact_center": 1e-12,
+        "normalized_score": 0.00001,
+        "probability": 1e-10,
+        "Jacobian": 1e-8,
+        "SE_absolute": 0.00001,
+        "SE_relative": 0.001,
+        "standardized_covariance": 0.001,
+        "max_condition": 100000000
+      },
+      "refusal": "Nonstationary, active-bound, non-PD, bad conditioning, wrong prior Hessian or nuisance omission refuse. No pseudoinverse. MAP posterior curvature is NOT frequentist sampling SE/CI."
+    },
+    "kernel_EG_SEE": {
+      "reference": "kequate1.6.4 kequate(EG,smoothed=FALSE), getSee/getH/getEquating",
+      "fixtures": [
+        "ctt_eg_unequal.csv"
+      ],
+      "kernels": [
+        "gaussian",
+        "logistic",
+        "uniform"
+      ],
+      "estimand": "independent multinomial score-frequency asymptotic SEE conditional on selected bandwidth; kequate plug-in dFdr convention, not exact finite-N CDF derivative, no CI coverage claim",
+      "gates": {
+        "point_existing": 0.00001,
+        "bandwidth_existing": 0.000001,
+        "SEE_absolute": 0.000001,
+        "SEE_relative": 0.00001,
+        "fixed_settings_SEE_absolute": 1e-10
+      },
+      "refusal": "positive variances, N/M>1, finite positive densities; uniform knots refuse; no SG/NEAT covariance substitution"
+    },
+    "nominal_G2": {
+      "reference": "mirt1.48 itemfit(fit_stats=G2,Theta=fixed cached scores,group.bins=10,return.tables=FALSE)",
+      "archive": "validation/evidence/r_polytomous.json NRM frozen coefficients",
+      "conditions": [
+        "complete",
+        "deterministic partial mask every17th cell; observed responses only"
+      ],
+      "estimand": "nominal-safe McKinley-Mills grouped deviance; no category collapsing by adjacency, no ordinal scores; cached fixed grouping theta, not new calibration equivalence",
+      "gates": {
+        "statistic_absolute": 1e-8,
+        "counts": "exact",
+        "category_permutation_absolute": 1e-8,
+        "probability": 1e-10
+      },
+      "withholding": "No reference chi-square p-value, df validity or power certification. No scoring/calibration claim from supplied Theta."
+    }
+  },
+  "artifacts": {
+    "directory": "validation-output/batch4",
+    "persist": "Write raw reference/config/stdout/stderr/version/diagnostics before parsing. Upload raw if always in separate step BEFORE comparison. Preserve failed attempts; no person-level rows uploaded.",
+    "scope": "item covariance/item aggregate fit tables and frequency-level summaries only"
+  },
+  "inference": "Existing101-cell plans unchanged; execute no new simulation in initial batch."
+}
