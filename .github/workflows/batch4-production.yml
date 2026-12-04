@@ -1,0 +1,54 @@
+name: Batch 4 production and replay contracts
+on:
+  push:
+    branches: [development/global-scientific-batch4]
+    paths: ['validation/global_output_batch4/REQUEST_PRODUCTION.json']
+  pull_request:
+    paths: ['validation/global_output_batch4/**', 'core/equating_kernel_uncertainty.py', 'core/irt_binary_map_curvature.py', 'core/irt_nominal_fit.py', 'ui/equating_view.py', 'ui/irt_python_library_view.py', 'tests/test_global_output_batch4.py', '.github/workflows/batch4-production.yml']
+permissions: {contents: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', RAYON_NUM_THREADS: '1'}
+jobs:
+  production-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: python -m pip install -r requirements.txt
+      - name: Real first-click formats, no-refit cache and fresh-process numerical replay
+        run: python -m pytest -q tests/test_global_output_batch4.py tests/test_universal_academic_capture.py::test_graphic_selection_updates_word_without_refitting
+      - name: Record actual successful acceptance
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import os
+          Path("validation/global_output_batch4/PRODUCTION_EVIDENCE.json").write_text(json.dumps(dict(passed=True,head=os.environ["GITHUB_SHA"],run=os.environ["GITHUB_RUN_ID"],actual_first_click=["EG_kernel","fixed-a1PL_MAP","NRM_G2"],fresh_process_numerical_replay=True,no_refit_rerun=True,scientific_item_calibrations=0,Monte_Carlo=0,software_acceptance_fits=4),indent=2)+"\n")
+          PY
+      - name: Generate actual canonical inventories
+        run: |
+          python validation/global_output_batch4/inventory.py
+          python tools/ui_technical_notes.py
+          python tools/inventory_reproducible.py
+      - name: Persist acceptance and actual inventories
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: batch4-production
+          if-no-files-found: error
+          path: |
+            validation/global_output_batch4/PRODUCTION_EVIDENCE.json
+            validation/global_output_batch4/INVENTORY.json
+            validation/global_output_batch4/INVENTORY.csv
+            docs/UI_TECHNICAL_NOTES.md
+            validation/REPRODUCIBLE_ANALYSIS_INVENTORY.json
+      - name: Emit generated contents for archival without numerical reruns
+        if: success()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          paths=["validation/global_output_batch4/PRODUCTION_EVIDENCE.json","validation/global_output_batch4/INVENTORY.json","validation/global_output_batch4/INVENTORY.csv","docs/UI_TECHNICAL_NOTES.md","validation/REPRODUCIBLE_ANALYSIS_INVENTORY.json"]
+          print("B4_GENERATED_JSON="+json.dumps({p:Path(p).read_text(encoding="utf-8")for p in paths},ensure_ascii=False))
+          PY

@@ -43,7 +43,7 @@ WEIGHTS = np.exp(-THETA ** 2 / 2) / np.exp(-THETA ** 2 / 2).sum()
 NOTE = ("Bağlantılama (linking) formları ortak bir yetenek ölçeğine taşır; kalibrasyon parametre kestirimidir; "
         "eşitleme (equating) puanları birbirinin yerine kullanılabilir kılar ve formların aynı yapıyı eşit "
         "güvenirlikle ölçtüğü varsayımını gerektirir. Sayısal R eşdeğerliği çıkarımsal geçerlilik değildir; "
-        "yalnız bağımsız EG doğrusal eşitlemede analitik SEE sunulur; güven aralıkları ve diğer standart hatalar WITHHELD.")
+        "bağımsız EG doğrusal ve kernel eşitlemede analitik SEE sunulur; güven aralıkları ve diğer standart hatalar WITHHELD.")
 
 
 def _hash(*parts):
@@ -104,9 +104,10 @@ def _figure(kind, result):
         for name, tab in result["tables"].items():
             if "y_eşdeğeri" in tab:
                 ax.plot(tab["x_puanı"], tab["y_eşdeğeri"], marker="o", ms=3, label=name)
-                if "SEE (analitik, EG)" in tab:
-                    ax.errorbar(tab["x_puanı"], tab["y_eşdeğeri"], yerr=tab["SEE (analitik, EG)"],
-                                fmt="none", capsize=2, elinewidth=.6, label=name + " (±1 analitik SEE)")
+                for se_column in ("SEE (analitik, EG)", "SEE (kernel, analitik EG)"):
+                    if se_column in tab:
+                        ax.errorbar(tab["x_puanı"], tab["y_eşdeğeri"], yerr=tab[se_column],
+                                    fmt="none", capsize=2, elinewidth=.6, label=name + " (±1 analitik SEE)")
                 if "z_eşdeğeri" in tab:
                     ax.plot(tab["x_puanı"], tab["z_eşdeğeri"], marker="s", ms=3, label=name + " (Z)")
         lo, hi = ax.get_xlim(); ax.plot([lo, hi], [lo, hi], "k--", lw=.8, label="Özdeşlik")
@@ -217,12 +218,20 @@ def kernel_compute(df, design, method, kernel, kx, ky, kv):
     des = method if design == "NEAT" else design
     lbl = scope_label("kernel", des, kernel)
     htab = pd.DataFrame([dict(Bant=k, h=v) for k, v in r["h"].items()])
+    tab = pd.DataFrame({"x_puanı": np.arange(len(r["eqYx"])), "y_eşdeğeri": r["eqYx"]})
+    warnings = ["Çekirdek eşitlemede güven aralığı kapsaması doğrulanmadı; GA gösterilmez."]
+    if design == "EG":
+        from core.equating_kernel_uncertainty import kernel_eg_see
+        try:
+            tab["SEE (kernel, analitik EG)"] = kernel_eg_see(fx, fy, kernel=kernel, equating=r)
+        except ValueError as exc:
+            warnings.append(f"Analitik kernel SEE raporlanmadı: {exc}")
+        warnings.append("SEE seçilen bant genişliğine koşulludur; bant seçimi belirsizliğini içermez.")
+    else:
+        warnings.append("Bu desende çekirdek SEE henüz doğrulanmadı; gösterilmez.")
     return dict(meta={"Desen": des, "Tür": TYPES_TR["kernel"], "Çekirdek": KERNELS_TR[kernel], "Yöntem": METHODS_TR.get(method, "—"),
                       "Bant genişliği seçimi": "PEN1 (KPEN=0), Brent; kequate 1.6.4 kuralları", "Bilimsel durum": lbl},
-                tables={"Puan dönüşüm tablosu": pd.DataFrame({"x_puanı": np.arange(len(r["eqYx"])), "y_eşdeğeri": r["eqYx"]}),
-                        "Bant genişlikleri": htab},
-                warnings=["Çekirdek eşitleme: puan olasılıkları ön düzgünleştirme olmadan (gözlenen oranlar) kullanılır; "
-                          "eşitlemenin standart hatası (SEE) ve güven aralıkları WITHHELD."])
+                tables={"Puan dönüşüm tablosu": tab, "Bant genişlikleri": htab}, warnings=warnings)
 
 
 def ctt_compute(df, design, type_, method, w1, degree, kx, ky, kv, internal=True, kernel=None):
@@ -307,7 +316,7 @@ def render_ctt():
         return
     args = (design, type_, method, w1, degree, kx, ky, kv, internal, kernel)
     try:
-        entry = _cached(page, _hash(df, args), lambda: ctt_compute(df, *args))
+        entry = _cached(page, _hash(df, args + ("kernel-see-v1",) if type_ == "kernel" else args), lambda: ctt_compute(df, *args))
     except (ValueError, RuntimeError) as e:
         st.error(f"Analiz reddedildi: {e}"); return
     _show(entry["result"]); _exports(page, "KTK Test Eşitleme Raporu", entry, "equating")

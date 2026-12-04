@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "policy": "Policy D",
+  "numerical_only": true,
+  "enabled": [
+    {
+      "output": "fixed-a1PL MAP item curvature SD",
+      "profile": {
+        "N": 1000,
+        "J": 10,
+        "max_iter": 1000,
+        "tol": 1e-8,
+        "n_quadpts": 61,
+        "latent_mean": 0,
+        "latent_variance": 1,
+        "prior": "b~N(0,2)",
+        "complete": true
+      },
+      "status": "LIMITED",
+      "inference": "No frequentist SE/CI or posterior interval"
+    },
+    {
+      "output": "independent EG kernel SEE",
+      "kernels": [
+        "gaussian",
+        "logistic",
+        "uniform"
+      ],
+      "scope": "Integer count frequencies, N/M>1, positive variances/densities, no presmoothing; conditional on selected bandwidth",
+      "reference_scope": "Existing unequal-N21-score frequency fixture",
+      "inference": "No CI coverage or paired/NEAT covariance"
+    },
+    {
+      "output": "nominal G2",
+      "profile": "Complete N300/J8/C4 NRM UI; fixed-score nominal_g2 API additionally handles deterministic partial responses",
+      "status": "LIMITED",
+      "inference": "No ordinal scores/pooling, df/p-value or fit decision; no missing calibration/scoring claim"
+    }
+  ],
+  "withheld": [
+    "common-a1PL MAP item covariance/SD: Oakes comparison failed original gate",
+    "2PL MAP item covariance/SD: Oakes comparison failed original gate",
+    "MIRT WLE: unchanged refusals/unknown",
+    "All preexisting unsupported SE/CI/p scopes"
+  ]
+}

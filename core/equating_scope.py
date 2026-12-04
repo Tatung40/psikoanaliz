@@ -10,6 +10,10 @@ CERT = "NUMERICALLY CERTIFIED / SCOPED"
 LIMITED = "LIMITED EVIDENCE / NOT CERTIFIED"
 
 CTT_SCOPE = [
+    dict(Desen="EG", Yöntem="Kernel analitik SEE (gaussian/logistic/uniform; bağımsız gruplar)",
+         Durum=CERT, Referans="kequate 1.6.4 kequate/getSee; smoothed=FALSE", Maks_fark="1.06e-8",
+         Tolerans="1e-6 + 1e-5 bağıl; sabit ayarlarda 1e-10",
+         Not="N1000/700 frekans fikstürü; seçilen bant genişliğine koşullu asimptotik SEE, GA kapsaması değil"),
     dict(Desen="EG", Yöntem="Doğrusal analitik SEE (bağımsız gruplar; ön düzgünleştirme yok)", Durum=CERT,
          Referans="equate 2.0.9 equate(type=linear, boot=FALSE)", Maks_fark="6.11e-16", Tolerans="1e-9",
          Not="İki mevcut N1000/1000 ve N1000/700 fikstür, her X puanı; asimptotik SEE, GA kapsaması değildir"),
@@ -51,11 +55,11 @@ IRT_SCOPE = [
 WITHHELD = {
     "NRM puan eşitleme; NRM Ortalama/Ortalama, Ortalama/Sigma, Stocking–Lord": "Sıralı olmayan kategoriler; anlamlı beklenen puan/konum yok. Sentetik az çapalı fixture'da plink negatif/dejenere A üretti (olumsuz kanıt korundu).",
     "1PL/PCM serbest A (Haebara, Stocking–Lord, Ortalama/Sigma)": "Rasch tanımlamasını bozar; plink serbest A ile eğimleri değiştirmeden ölçekler (tutarsız); WITHHELD.",
-    "Ağırlıklı bisektör, standart hatalar, güven aralıkları, bootstrap": "Bağımsız EG doğrusal analitik SEE hariç kovaryans/kapsama kanıtı yok; WITHHELD.",
+    "Ağırlıklı bisektör, standart hatalar, güven aralıkları, bootstrap": "Bağımsız EG doğrusal ve kernel analitik SEE hariç kovaryans/kapsama kanıtı yok; WITHHELD.",
     "CB eşit yüzdelikli": "equate bu yolda iki grubun yalnız X marjinallerini eşler (X→Y değil); belgelenmiş geçerli yöntem değil; KAPSAM DIŞI.",
     "Son düzgünleştirme (kübik spline)": "equate/plink/equateIRT'de yok (yalnız Equating Recipes, C); KAPSAM DIŞI.",
     "Çekirdek eşitleme NEC (ortak değişkenli) deseni": "R desteği var (kequate NEC) ancak ortak değişken veri girişi yok; R DESTEKLİ, UYGULANMADI.",
-    "Çekirdek eşitleme SEE / standart hata / ön düzgünleştirmeli model": "SEE ve GA WITHHELD; loglinear ön düzgünleştirmeli kernel yolu bu sürümde sunulmaz.",
+    "Çekirdek eşitleme SG/CB/NEAT SEE / GA / ön düzgünleştirmeli model": "Yalnız bağımsız EG kernel SEE doğrulandı; diğer SEE ve tüm GA WITHHELD. Loglinear ön düzgünleştirmeli kernel yolu sunulmaz.",
     "Eşzamanlı olabilirlik tabanlı bağlama (lik, indlik)": "Madde parametre kovaryansı gerektirir (R kovaryanssız çağrıda hata verir); WITHHELD.",
     "Çok kategorili eşzamanlı bağlama": "equateMultiple yalnız iki kategorili; KAPSAM DIŞI.",
     "Çok kategorili bisektör": "R referansı yok (equateIRT yalnız iki kategorili); KAPSAM DIŞI.",
@@ -67,7 +71,7 @@ WITHHELD = {
 def scope_label(kind, *args):
     if kind == "kernel":
         design, kernel = args
-        return CERT + f" — çekirdek eşitleme {design}, {kernel}; R kequate 1.6.4 (smoothed=FALSE); SEE WITHHELD"
+        return CERT + f" — çekirdek eşitleme {design}, {kernel}; R kequate 1.6.4 (smoothed=FALSE); SEE analitik (banda koşullu), GA kapalı" if design == "EG" else CERT + f" — çekirdek eşitleme {design}, {kernel}; R kequate 1.6.4 (smoothed=FALSE); SEE WITHHELD"
     if kind == "simultaneous":
         family, method = args
         if "1PL" in family and method in ("irf", "trf"):
