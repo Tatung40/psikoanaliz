@@ -56,17 +56,29 @@ def test_actual_first_click_see_exports_cache_and_offline_replay(tmp_path):
  assert col.encode()in bundle["csv"]
  with zipfile.ZipFile(io.BytesIO(bundle["zip"]))as z:
   assert z.read("sonuclar.csv")==bundle["csv"]and z.read("sonuclar.xlsx")==bundle["xlsx"]
- assert {"repro_py","repro_zip"}<={b.key for b in at.get("download_button")}
+ assert {"academic_word","repro_py","repro_zip"}<={b.key for b in at.get("download_button")}
+ academic=Document(io.BytesIO(at.session_state["_academic_history"]["Test Eşitleme: KTK"]["docx"]))
+ assert any(col==cell.text for table in academic.tables for row in table.rows for cell in row.cells)
  # Rerun uses identical cached result/bundle, not a second analysis.
  at.run();assert not at.exception
  assert at.session_state[V.KEY]["Test Eşitleme: KTK"]["bundle"]["docx"]is bundle["docx"]
- # Genuine public producer, replayed outside repository with numerical table equality.
- rec=begin("SEE replay")
- try:r=V.ctt_compute(pd.read_csv(ROOT/"validation/equating/fixtures/ctt_eg.csv"),"EG","linear",None,None,None,20,25,None)
- finally:finish()
+ # Replay the actual first-click recorder; UI assembly helpers are not scientific producers.
+ rec=at.session_state["_repro_pages"]["Test Eşitleme: KTK"]
  assert not rec.errors
- idx=next(i for i,c in enumerate(rec.calls)if c["function"]=="ctt_compute")
- tail='import json\njson.dump(results['+str(idx)+']["tables"]["Puan dönüşüm tablosu"].to_dict("list"),open("actual.json","w"),ensure_ascii=False)\n'
+ names=[c["function"]for c in rec.calls]
+ assert names.count("eg_linear_see")==1 and names.count("equate_groups")==1,names
+ si=names.index("eg_linear_see");pi=names.index("equate_groups")
+ tail='import json\n'
+ tail+='json.dump({"x_puanı":results['+str(pi)+']["scale"].tolist(),"y_eşdeğeri":results['+str(pi)+']["yx"].tolist(),"SEE (analitik, EG)":results['+str(si)+'].tolist()},open("actual.json","w"),ensure_ascii=False)\n'
  replay(rec,tmp_path,tail)
  actual=json.loads((tmp_path/"actual.json").read_text())
- np.testing.assert_allclose(actual[col],r["tables"]["Puan dönüşüm tablosu"][col],rtol=0,atol=1e-12)
+ for column in tab:
+  np.testing.assert_allclose(actual[column],tab[column],rtol=0,atol=1e-12)
+
+def test_efa_negative_evidence_and_M255_remain_withheld():
+ e=read("EFA_WLE_EVIDENCE.json")
+ assert not e["passed"]and e["provenance"]["attempts"]==1 and e["provenance"]["M255_executions"]==0
+ old=json.loads((ROOT/"validation/global_output_batch2/WLE_AGGREGATE.json").read_text())
+ assert not old["cases"]["M255_fixed"]["passed"]and old["cases"]["M255_fixed"]["R_refusal_count"]==3
+ inv=read("INVENTORY.json")
+ assert all(c["after"]!="AVAILABLE AND VALIDATED"for c in inv["cells"]if c["module"]=="MIRT"and c["estimator"]=="WLE")

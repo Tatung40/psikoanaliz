@@ -1,0 +1,10 @@
+[
+  {
+    "run": 47288140383,
+    "source": "8d7ffbc75e79d0e45241d5fd50e9c20650f25891",
+    "result": "32 passed /1 failed",
+    "failure": "New test assumed ui.ctt_compute was a directly recorded public producer; actual instrumentation records the scientific core.equating_ctt/equating_uncertainty calls.",
+    "correction": "Replay actual AppTest recorder, require exactly one equate_groups and one eg_linear_see, compare all original first-click numerical table columns in a fresh process. No fabricated producer registration or reduced numerical assertion.",
+    "scope": "Software acceptance only; no R/science reruns."
+  }
+]

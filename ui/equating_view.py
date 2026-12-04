@@ -104,6 +104,9 @@ def _figure(kind, result):
         for name, tab in result["tables"].items():
             if "y_eşdeğeri" in tab:
                 ax.plot(tab["x_puanı"], tab["y_eşdeğeri"], marker="o", ms=3, label=name)
+                if "SEE (analitik, EG)" in tab:
+                    ax.errorbar(tab["x_puanı"], tab["y_eşdeğeri"], yerr=tab["SEE (analitik, EG)"],
+                                fmt="none", capsize=2, elinewidth=.6, label=name + " (±1 analitik SEE)")
                 if "z_eşdeğeri" in tab:
                     ax.plot(tab["x_puanı"], tab["z_eşdeğeri"], marker="s", ms=3, label=name + " (Z)")
         lo, hi = ax.get_xlim(); ax.plot([lo, hi], [lo, hi], "k--", lw=.8, label="Özdeşlik")
