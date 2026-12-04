@@ -22,6 +22,7 @@ jobs:
           from pathlib import Path
           rows=[]
           for p in sorted(Path("existing").rglob("*.json")):
+              if not p.name.startswith(("COLD_", "REFERENCE_")): continue
               d=json.loads(p.read_text());m=d.get("metadata",d)
               rows.append(dict(file=p.name,metadata={k:v for k,v in m.items()if any(w in k for w in("Joint_information","seconds","Converged","N","Items","Dimensions")) and k!="Joint_information_fingerprint"}))
           print("B6_CACHED_COST="+json.dumps(rows,ensure_ascii=False))
