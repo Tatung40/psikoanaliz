@@ -1,10 +1,13 @@
 """Full joint observed-likelihood derivatives; no calibration or inference claims."""
 import numpy as np
 from scipy.special import logsumexp
-def joint_function(model,x,nodes,weights):
+def joint_function(model,x,nodes,weights,free_slopes=False):
  patterns,f=np.unique(x,axis=0,return_counts=True);base=np.asarray(model.parameters["intercepts"],float)
+ base_slopes=np.asarray(model.parameters["slopes"],float).copy();active=np.flatnonzero(base_slopes.ravel()!=0);K=x.shape[1]
  def evaluate(v):
-  model.set_parameters(intercepts=np.asarray(v[:-1],float))
+  if free_slopes:
+   slopes=base_slopes.copy();slopes.ravel()[active]=v[:K];model.set_parameters(slopes=slopes,intercepts=np.asarray(v[K:-1],float))
+  else:model.set_parameters(intercepts=np.asarray(v[:-1],float))
   p=np.asarray(model.probability(nodes),float)
   if p.ndim==2:p=np.stack((1-p,p),axis=-1)
   if not np.isfinite(p).all()or np.any(p<=0):raise ValueError("Nonpositive probability; no clipping")

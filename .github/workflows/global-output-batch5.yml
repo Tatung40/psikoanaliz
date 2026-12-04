@@ -24,21 +24,17 @@ jobs:
       - name: Reuse original raw binary/prior results without rerunning them
         uses: actions/download-artifact@v4
         with:
-          name: batch5-raw-1332c6fc9672be25a94302b6c1232b6db74c32cf
-          run-id: 47388459786
+          name: batch5-raw-96221e6eae52e773ea208ffe22f9129c6de39ec1
+          run-id: 47389744348
           github-token: ${{ github.token }}
           path: validation-output/batch5
-      - name: Preserve first wrong-center preflight
-        run: |
-          mv validation-output/batch5/MRasch2D/Python.json validation-output/batch5/MRasch2D/Python_wrong_cache.json
-          mv validation-output/batch5/MRasch2D/R_INFORMATION.json validation-output/batch5/MRasch2D/R_INFORMATION_skipped.json
-      - name: Cached centers and one native joint stationarity preflight, zero fits
+      - name: One additional M2PL full-joint center only
         timeout-minutes: 3
-        run: python validation/global_output_batch5/prepare.py validation-output/batch5
+        run: python validation/global_output_batch5/prepare_m2pl.py validation-output/batch5
       - name: Actual R probability and density derivatives, no optimizer
         timeout-minutes: 5
         env: {B5_MIRT_ONLY: "1"}
-        run: Rscript validation/global_output_batch5/reference.R validation-output/batch5 > validation-output/batch5/R_stdout.txt 2> validation-output/batch5/R_stderr.txt
+        run: Rscript validation/global_output_batch5/reference_m2pl.R validation-output/batch5 > validation-output/batch5/R_stdout.txt 2> validation-output/batch5/R_stderr.txt
       - name: Persist raw output BEFORE parsing
         if: always()
         uses: actions/upload-artifact@v4
