@@ -10,10 +10,11 @@ from importlib.metadata import version
 import numpy as np,pandas as pd
 ROOT=Path(__file__).resolve().parents[1]
 PROOF=ROOT/"validation/global_output_batch4/EVIDENCE.json"
+RECOVERY_PROOF=ROOT/"validation/global_output_batch5/EVIDENCE.json"
 SETTINGS=dict(max_iter=1000,tol=1e-8,n_quadpts=61)
 NOTE="Posterior eğrilik SS; frekansçı örnekleme SH veya güven aralığı değildir."
 def cache_fingerprint():
- return tuple(hashlib.sha256(p.read_bytes()).hexdigest()if p.is_file()else"MISSING"for p in(Path(__file__),PROOF))
+ return tuple(hashlib.sha256(p.read_bytes()).hexdigest()if p.is_file()else"MISSING"for p in(Path(__file__),PROOF,RECOVERY_PROOF))
 def curvature_table(outcome,item_names):
  reason="Bu MAP profilinde madde belirsizliği doğrulanmadı; güven aralıkları gösterilmez."
  try:
@@ -21,10 +22,15 @@ def curvature_table(outcome,item_names):
   fit=outcome.fit;model=fit.model;names=list(map(str,item_names));k=len(names)
   fixed=outcome.model=="1PL"and isinstance(model,OneParameterLogistic);common=outcome.model=="1PL"and not fixed
   case="1PL_fixed"if fixed else"1PL_common"if common else"2PL"
-  if not fixed or outcome.estimation!="MAP"or version("mirt")!="1.2.0":return None,reason
+  if outcome.model not in("1PL","2PL")or outcome.estimation!="MAP"or version("mirt")!="1.2.0":return None,reason
   if outcome.solver_settings!=SETTINGS or model.n_factors!=1 or not fit.converged or fit.se_method!="oakes":return None,reason
   if(outcome.n_persons,outcome.n_items)!=((1200,10)if case=="2PL"else(1000,10))or k!=10:return None,reason
-  proof=json.loads(PROOF.read_text());ref=proof["models"][case]
+  for field,expected in(("latent_mean",[0.]),("latent_covariance",[[1.]])):
+   value=getattr(fit,field,None)
+   if value is not None and not np.array_equal(np.asarray(value,float),expected):return None,reason
+  proof=json.loads((PROOF if fixed else RECOVERY_PROOF).read_text())
+  ref=proof["models"][case]if fixed else proof["binary"][case]
+  if not fixed and not proof["prior"]["passed"]:return None,reason
   if not ref["passed"]or not all(ref["gates"].values())or proof["new_item_calibrations"]!=0 or proof["Monte_Carlo"]!=0:return None,reason
   C=np.asarray(fit.vcov()if callable(fit.vcov)else fit.vcov,float)
   labels=list(fit.vcov_labels()if callable(fit.vcov_labels)else fit.vcov_labels);coef=fit.coef();library_names=list(map(str,coef.index))

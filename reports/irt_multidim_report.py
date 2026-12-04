@@ -109,7 +109,7 @@ def downloads(result,item=None,category=None):
   '\n\n'+method+
   'Convergence is a numerical stopping result, not evidence of global optimality or model fit. '
   'EAP posterior SD is not a parameter SE. Joint Fisher SEM uses the inverse full test '
-  'information matrix and is suppressed at numerical singularities. No SE/CI/p, S-X², '
+  'information matrix and is suppressed at numerical singularities. '+('Joint item/latent observed-information curvature SD has limited numerical evidence in the explicit profile; no CI/p, S-X², ' if 'Joint_parameter_SD' in tables else 'No SE/CI/p, S-X², ')+
   'Wright Map or inferential model comparisons. Nominal codes have no ordinal interpretation. '
   'AIC/BIC/logLik are descriptive; comparisons require the same people, categories, '
   'likelihood and quadrature. No automatic model selection.\n\n```json\n'+

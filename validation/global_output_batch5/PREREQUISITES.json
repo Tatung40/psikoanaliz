@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "equating": {
+    "decision": "SKIPPED: no verified matched-form joint sampling covariance input in registered equating fixtures/evidence",
+    "actual_APIs": {
+      "package": "equateIRT2.5.2",
+      "modIRT": "modIRT(est.mods=NULL,coef=NULL,var=NULL,names=NULL,ltparam=TRUE,lparam=TRUE,...)",
+      "direc": "direc(mods,which,method,items.select,D=1,quadrature=TRUE,nq=30,...)"
+    },
+    "source": "cran/equateIRT R/functions.r",
+    "requirements": [
+      "separate matched forms with valid full item sampling covariance",
+      "anchor mapping and common metric",
+      "correct input ordering and delta transformations",
+      "same linking objective and uncertainty estimand"
+    ],
+    "not_substituted": [
+      "MAP posterior curvature",
+      "independent-item diagonal matrix",
+      "unrelated frozen coefficient covariance",
+      "polytomous covariance in dichotomous-only API"
+    ],
+    "new_experiments": 0
+  },
+  "inference": {
+    "source": "validation/global_output_batch3/INFERENCE_PLANNING.json",
+    "cells_unchanged": 101,
+    "new_campaigns": 0,
+    "replication_rule": "NO universal2969 rule. Derive independent dataset count from actual endpoint, registered precision/acceptance target and cluster variance. For pooled item coverage use variance of dataset-level coverage fraction; persons/items within calibration are not independent replicates. For dataset-level binary FWER/typeI/coverage, p(1-p)/R applies only to that binomial endpoint; simultaneous CP/sequential spending/power/refusal requirements remain.",
+    "illustration_only": "If an endpoint is one independent Bernoulli event/dataset with p=.05 or.95 and targetMCSE=.004, variance calculation gives2969; this is NOT an automatic design or universal requirement. Different endpoints/cluster variance require differentR.",
+    "future_protocol": "Use existing independent development evidence for variance/cost planning; freeze endpoint/families/seeds/precision/simultaneous bounds/refusals before confirmation. Budget actual benchmark time before requesting any large campaign."
+  },
+  "incomplete_data": {
+    "decision": "SEPARATE FUTURE PROTOCOL, not enabled by NA acceptance alone",
+    "requirements": [
+      "observed-response marginal likelihood/mask preservation",
+      "identified MAR/ignorable-missing assumptions and latent metric",
+      "stationarity/full joint covariance including nuisance",
+      "independent matched R calibration and scoring versus fixed-item-only comparisons",
+      "no missing-as-zero or hidden imputation",
+      "fully missing item/person handling and category identification"
+    ],
+    "new_calibrations": 0
+  }
+}

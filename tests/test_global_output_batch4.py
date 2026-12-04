@@ -50,11 +50,13 @@ def archived_MAP(name):
  fit=SimpleNamespace(model=model,converged=old["item_map_report"]["cases"][name]["R"]["converged"],se_method="oakes",
    vcov=np.asarray(proof()["models"][name]["Python"]["covariance"]),vcov_labels=labels,coef=lambda:coef)
  return SimpleNamespace(model="2PL"if name=="2PL"else"1PL",fit=fit,estimation="MAP",n_persons=1200 if name=="2PL"else 1000,n_items=10,solver_settings=dict(max_iter=1000,tol=1e-8,n_quadpts=61))
-def test_fixed_MAP_curvature_and_failed_free_slopes_withheld():
+def test_MAP_curvature_uses_independently_verified_profile_evidence():
  from core.irt_binary_map_curvature import curvature_table
  for name in("1PL_fixed","1PL_common","2PL"):
   out=archived_MAP(name);tab,reason=curvature_table(out,out.fit.model.item_names)
-  if name!="1PL_fixed":assert tab is None;continue
+  if name!="1PL_fixed":
+   recovered=json.loads((ROOT/"validation/global_output_batch5/EVIDENCE.json").read_text())
+   assert recovered["binary"][name]["passed"]and not proof()["models"][name]["passed"]
   assert tab is not None and not any("GA"in c for c in tab)
   np.testing.assert_allclose(tab["Posterior eğrilik SS"],np.sqrt(np.diag(out.fit.vcov)),rtol=0,atol=1e-14)
   out.solver_settings["n_quadpts"]=21;assert curvature_table(out,out.fit.model.item_names)[0]is None

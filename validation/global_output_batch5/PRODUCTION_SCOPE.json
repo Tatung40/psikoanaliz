@@ -1,0 +1,50 @@
+{
+  "numerical_only": true,
+  "inferential_certificates_added": 0,
+  "binary_MAP": {
+    "models": [
+      "1PL_common",
+      "2PL"
+    ],
+    "N": {
+      "1PL_common": 1000,
+      "2PL": 1200
+    },
+    "J": 10,
+    "settings": {
+      "n_quadpts": 61,
+      "max_iter": 1000,
+      "tol": 1e-8
+    },
+    "uncertainty": "Posterior inverse full joint Hessian curvature SD; not frequentist sampling SE or confidence coverage",
+    "common_constraint": "Exact tied common discrimination; J per-item prior contributions",
+    "runtime": "regular, converged, Oakes, positive definite full covariance, no active bounds, fixed standard normal metric; same-profile LIMITED evidence"
+  },
+  "joint_MIRT": {
+    "models": [
+      "MRasch2D_CFA",
+      "M2PL2D_CFA if independent gates pass"
+    ],
+    "N": 500,
+    "J": 15,
+    "q": 2,
+    "structure": "first7 pure F1,last8 pure F2",
+    "latent": "means0 and variances1 fixed; rho12 freely estimated and included in full joint covariance",
+    "settings": {
+      "n_quadpts": 15,
+      "max_iter": 1000,
+      "tol": 1e-7
+    },
+    "runtime": "complete binary, regular positive pure loadings, stationary matched likelihood, stable full joint observed information, no pseudoinverse; cloned model only",
+    "uncertainty": "Numerical observed-information curvature SD/covariance only; no CI/p or population coverage"
+  },
+  "evidence": "Frozen centers only. Same-observable-profile production availability is LIMITED, not independent validation of user data.",
+  "missing": "No partial-data covariance/calibration expansion",
+  "no_reopened": [
+    "M255/EFA WLE",
+    "4PL c/d coverage",
+    "DIF inference",
+    "MFRM failures"
+  ],
+  "platform_exhaustive": false
+}

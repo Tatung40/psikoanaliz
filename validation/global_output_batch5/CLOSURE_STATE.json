@@ -1,0 +1,17 @@
+{
+  "phase": "PRODUCTION_ACCEPTANCE_REQUESTED",
+  "baseline": "0dac66c8e613d01d59954f30ee4b3a151de905c0",
+  "source_parent": "421d7f86614781eb6eb5eaba1d0f2b51ca07db61",
+  "scientific_references_complete": true,
+  "raw_artifacts": [
+    15867104461,
+    15870106753,
+    15869948085
+  ],
+  "new_item_calibrations": 0,
+  "Monte_Carlo": 0,
+  "PR": null,
+  "integration_applied": true,
+  "do_not_repeat_R": true,
+  "first_clock": "2026-12-04T17:22:37Z"
+}
