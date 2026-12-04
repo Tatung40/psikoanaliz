@@ -55,7 +55,8 @@ def run():
   pre=json.loads((d/"preflight.json").read_text());rr=pd.read_csv(d/"R_scores.csv");rd=json.loads((d/"R_report.json").read_text())
   rc=pd.read_csv(d/"R_covariance.csv").Value.to_numpy().reshape(32,2,2)
   rt=rr[["F1","F2"]].to_numpy();rs=rr[["SE_F1","SE_F2"]].to_numpy()
-  codes=np.asarray(rd["convergence_codes"],float);rg=[];rv=[];rhgood=[]
+  from validation.global_output_batch3.convergence_codes import parse_codes
+  codes=np.asarray([np.nan if n is None else n for n in parse_codes(rd["convergence_codes"])],float);rg=[];rv=[];rhgood=[]
   for row,t in zip(x,rt):
    try:
     v,g,H=objective(t,row,a,b);rg.append(float(max(abs(t-np.clip(t-g,-6,6)))));rv.append(v)

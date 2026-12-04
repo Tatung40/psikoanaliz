@@ -83,3 +83,17 @@ def test_efa_negative_evidence_and_M255_remain_withheld():
  assert not old["cases"]["M255_fixed"]["passed"]and old["cases"]["M255_fixed"]["R_refusal_count"]==3
  inv=read("INVENTORY.json")
  assert all(c["after"]!="AVAILABLE AND VALIDATED"for c in inv["cells"]if c["module"]=="MIRT"and c["estimator"]=="WLE")
+
+def test_offline_NA_parser_preserves_refusals_and_negative_evidence():
+ from validation.global_output_batch3.convergence_codes import parse_codes,summarize_codes
+ assert parse_codes([1,2,"NA",None,3,"NaN",True])==[1.,2.,None,None,3.,None,None]
+ assert not summarize_codes([])["all_codes_accepted"]
+ old=json.loads((ROOT/"validation/global_output_batch2/WLE_FAILED_REFERENCE.json").read_text())
+ text=old["files"]["EFA_fixed/R_report.json"]
+ audit=read("EFA_RAW_ARTIFACT_AUDIT.json")
+ assert hashlib.sha256(text.encode()).hexdigest()==audit["original_Batch2_raw"]["sha256"]
+ summary=summarize_codes(json.loads(text)["convergence_codes"])
+ assert summary["code_counts"]=={"1":18,"2":12,"3":1,"UNAVAILABLE":1}
+ assert summary["accepted_code_count"]==30 and not summary["all_codes_accepted"]
+ assert not audit["thresholds_changed"]and audit["R_executions"]==audit["scoring_optimizations"]==0
+ assert audit["new_attempt"]["artifacts_verified"]==0
