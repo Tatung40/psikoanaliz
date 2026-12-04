@@ -554,6 +554,10 @@ def _runtime_assets(calls):
         for relative in ('validation/global_output_batch3/ITEM_COVARIANCE_EVIDENCE.json','validation/global_output_batch3/ITEM_COVARIANCE_PROTOCOL.json'):
             asset=ROOT/relative
             if asset.is_file() and asset not in assets:assets.append(asset)
+    if any(c.get('module') in ('core.irt_mirt_categorical_information','core.irt_mirt_production') for c in calls):
+        for relative in ('validation/global_output_batch6/EVIDENCE.json','validation/global_output_batch6/PROTOCOL.json','validation/global_output_batch6/joint_kernel.py','validation/global_output_batch5/joint_kernel.py'):
+            asset=ROOT/relative
+            if asset.is_file() and asset not in assets:assets.append(asset)
     if any(c.get('module') in ('core.irt_mirt_joint_information','core.irt_mirt_production') for c in calls):
         for relative in ('validation/global_output_batch5/EVIDENCE.json','validation/global_output_batch5/PROTOCOL.json','validation/global_output_batch5/M2PL_EXTENSION.json','validation/global_output_batch5/joint_kernel.py'):
             asset=ROOT/relative

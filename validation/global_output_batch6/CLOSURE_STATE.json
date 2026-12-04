@@ -1,10 +1,10 @@
 {
-  "phase": "4PASS_PREPARED_AWAITING_MAIN_CI",
+  "phase": "PRODUCTION_NO_R_REQUESTED",
   "baseline": "972e14b8b04a582ba5a301c36af4c3add3fa425c",
   "main_run": 47400256837,
   "main_job": 145276463675,
-  "main_green_verified": false,
-  "production_patch_applied": false,
+  "main_green_verified": true,
+  "production_patch_applied": true,
   "reference_run": 47402027562,
   "source": "29bf2ccbe37368c1574bf99e945bb1989db67f08",
   "all_models_passed": true,
@@ -19,5 +19,8 @@
   "PR": null,
   "first_clock": "2026-12-04T18:40:10Z",
   "do_not_repeat_R": true,
-  "next": "Require green main first, apply proposal once, run REQUEST_PRODUCTION without R, archive ACTUAL inventories, ONE PR and exact-head green CI before squash."
+  "next": "Require green main first, apply proposal once, run REQUEST_PRODUCTION without R, archive ACTUAL inventories, ONE PR and exact-head green CI before squash.",
+  "main_passed": 2494,
+  "main_skipped": 39,
+  "scientific_references_complete": true
 }

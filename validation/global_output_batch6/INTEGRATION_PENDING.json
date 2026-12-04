@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "production_patch_applied": false,
+  "production_patch_applied": true,
   "prerequisite": "Require merged258 AND all mandatory main972e14b8 checks/workflows SUCCESS before ANY production application.",
   "copy_files": [
     {

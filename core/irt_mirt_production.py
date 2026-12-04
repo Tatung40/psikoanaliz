@@ -60,7 +60,10 @@ def refresh_policy(outcome,result):
     rows.extend(dict(Output=name,Numerical_status="WITHHELD",Inferential_status="WITHHELD",Conditions="No validated inferential method",
                      Qualification="Not supplied as p/SE/CI") for name in ("Item SE/CI","Global/item-fit p","Wilks comparison"))
     tables["Output_scope"]=pd.DataFrame(rows)
-    from core.irt_mirt_joint_information import enrich as joint_information
+    if outcome.get("model") in ("PCM","GPCM","GRM","NRM"):
+        from core.irt_mirt_categorical_information import enrich as joint_information
+    else:
+        from core.irt_mirt_joint_information import enrich as joint_information
     out=joint_information(outcome,out)
     meta,tables=out["metadata"],out["tables"]
     if "Joint_parameter_SD" in tables:
