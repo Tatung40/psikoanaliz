@@ -5,7 +5,7 @@ on:
     paths: ['validation/global_output_batch4/REQUEST.json']
   pull_request:
     paths: ['validation/global_output_batch4/**', 'tests/test_global_output_batch4.py', '.github/workflows/global-output-batch4.yml']
-permissions: {contents: read}
+permissions: {contents: read, actions: read}
 env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', RAYON_NUM_THREADS: '1'}
 jobs:
   fixed-references:
@@ -21,12 +21,12 @@ jobs:
       - uses: r-lib/actions/setup-r-dependencies@v2
         with: {packages: "any::mirt@1.48\nany::kequate@1.6.4\nany::jsonlite", cache-version: 2}
       - run: python -m pip install -r requirements.txt
-      - name: Prepare frozen centers without item fitting
-        timeout-minutes: 3
-        run: python validation/global_output_batch4/prepare.py validation-output/batch4
+      - name: Restore original persistent raw artifact, no successful calculation repeated
+        env: {GH_TOKEN: ${{ github.token }}}
+        run: python validation/global_output_batch4/recover.py validation-output/batch4
       - name: One documented R API batch, no item optimization
         timeout-minutes: 5
-        run: Rscript validation/global_output_batch4/reference.R validation-output/batch4 > validation-output/batch4/R_stdout.txt 2> validation-output/batch4/R_stderr.txt
+        run: Rscript validation/global_output_batch4/recover_reference.R validation-output/batch4 > validation-output/batch4/R_stdout.txt 2> validation-output/batch4/R_stderr.txt
       - name: Persist raw references BEFORE summary parsing
         if: always()
         uses: actions/upload-artifact@v4

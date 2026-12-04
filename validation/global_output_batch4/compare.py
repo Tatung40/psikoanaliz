@@ -11,7 +11,7 @@ for case in ("1PL_fixed","1PL_common","2PL"):
  try:
   py=read(root/case/"Python_covariance.json");r=read(root/case/"R_covariance.json");assert py["passed"]and r["passed"],(py.get("error"),r.get("error"))
   P=np.asarray(py["covariance"]);R=np.asarray(r["covariance"]);rs=np.sqrt(np.diag(R));ps=np.sqrt(np.diag(P))
-  center=float(np.max(abs(np.asarray(r["center"])-py["center"])));prob=float(np.max(abs(np.asarray(r["probability"]).transpose(1,0,2)-py["probability"])))
+  center=float(np.max(abs(np.asarray(r["center"])-py["center"])));prob=float(np.max(abs(np.asarray(r["probability"]).transpose(1,0,2)[:,:,1]-py["probability"])))
   cov=float(np.max(abs(P-R)/(rs[:,None]*rs[None,:])));se=float(np.max(abs(ps-rs)))
   gates=dict(center=center<=1e-12,probability=prob<=1e-10,covariance=cov<=.001,SE=bool(np.all(abs(ps-rs)<=1e-5+.001*rs)))
   report["models"][case]=dict(passed=all(gates.values()),gates=gates,center=center,probability=prob,SE_max=se,standardized_covariance_max=cov,score_per_person=py["score_per_person"],condition=py["condition"],R=r,Python=py)
@@ -30,7 +30,7 @@ try:
  cfg=read(root/"NRM/input.json");params=cfg["parameters"];masks={k:np.ones(np.asarray(v).shape,bool).tolist()for k,v in params.items()}
  for key in masks:
   a=np.asarray(masks[key]);a[:,0]=False;masks[key]=a.tolist()
- model=FitResult.from_dict(dict(model=dict(name="NRM",n_items=8,n_factors=1,n_categories=[4]*8,free_parameter_masks=masks),parameters=params,log_likelihood=0,aic=0,bic=0,n_parameters=48,n_observations=300,converged=False,n_iterations=0)).model
+ model=FitResult.from_dict(dict(model=dict(name="NRM",n_items=8,n_factors=1,item_names=list(pd.read_csv(root/"NRM/data.csv").columns),n_categories=[4]*8,free_parameter_masks=masks),parameters=params,log_likelihood=0,aic=0,bic=0,n_parameters=48,n_observations=300,converged=False,n_iterations=0)).model
  x=pd.read_csv(root/"NRM/data.csv").to_numpy(float);theta=pd.read_csv(root/"NRM/scores.csv").theta.to_numpy()
  for cond in ("complete","partial"):
   xx=x.copy()

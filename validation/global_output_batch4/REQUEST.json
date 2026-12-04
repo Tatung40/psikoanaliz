@@ -1,1 +1,1 @@
-{"phase":"ONE_FIXED_REFERENCE_BATCH","protocol_commit":"23301e0b5801ce0d6700226d3125d3c1e8e7cd9e","item_calibrations":0,"Monte_Carlo":0}
+{"phase":"TARGETED_REFERENCE_INPUT_TYPE_RECOVERY","original_run":47306145698,"artifact":15826996709,"R_profiles":["1PL_fixed","2PL"],"successful_R_calls_repeated":0,"Monte_Carlo":0}
