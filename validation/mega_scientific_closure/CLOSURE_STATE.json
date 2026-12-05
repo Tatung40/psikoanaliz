@@ -1,5 +1,5 @@
 {
-  "phase": "READY_FOR_PR",
+  "phase": "PR262_COMPATIBILITY_RECOVERY_PASSED_REQUIRED_CI_PENDING",
   "branch": "development/mega-scientific-closure",
   "main_baseline": "4536fe017946c17fd6be4ca06c0014c5225f42ab",
   "last_tested_production_head": "4fb3de5bf86d676306861b5dde49f490001047c2",
@@ -34,8 +34,8 @@
   "targeted_software_fits_before_required_CI": 10,
   "global_scientific_closure": false,
   "platform_exhaustive": false,
-  "PR": null,
-  "required_CI": "NOT_STARTED",
+  "PR": 262,
+  "required_CI": "PENDING_EXACT_FINAL_HEAD",
   "owner_guard": "One consolidated PR only; exact-head mandatory CI green before squash merge; no further scientific reference attempts.",
   "canonical_generation_run": 47549665383,
   "canonical_archive_artifact": 15945003565,
@@ -61,5 +61,13 @@
   "new_limited_cells": 49,
   "recovered_numerical": 34,
   "recovered_runtime": 15,
-  "inferential_cells_closed": 0
+  "inferential_cells_closed": 0,
+  "compatibility_recovery": {
+    "source": "31470cd9ff908132ace5fcac840b007aecc4d06d",
+    "run": 47554477915,
+    "tests_passed": 2,
+    "seconds": 10.85,
+    "scientific_changes": 0,
+    "successful_33_repeated_diagnostically": false
+  }
 }
