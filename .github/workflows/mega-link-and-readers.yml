@@ -1,0 +1,80 @@
+name: Mega form covariance linking and two blocked scalar readers
+on:
+  push:
+    branches: [development/mega-scientific-closure]
+    paths: ['validation/mega_scientific_closure/REQUEST_LINK_AND_READERS.json']
+permissions: {contents: read, actions: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', RAYON_NUM_THREADS: '1'}
+jobs:
+  linking:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - uses: r-lib/actions/setup-r@v2
+        with: {r-version: '4.6.1', use-public-rspm: true}
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with: {packages: "any::equateIRT@2.5.2\nany::jsonlite", cache-version: 2}
+      - run: python -m pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: {name: mega-univariate-R-raw, run-id: 47541868939, github-token: "${{ github.token }}", path: validation-output/mega/univariate}
+      - run: |
+          python -m py_compile validation/mega_scientific_closure/link_kernel.py
+          python validation/mega_scientific_closure/prepare_link.py
+          Rscript validation/mega_scientific_closure/link_reference.R validation-output/mega/link
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: mega-link-raw, path: validation-output/mega/link, if-no-files-found: error}
+      - run: python validation/mega_scientific_closure/compare_link.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: mega-link-comparison, path: validation-output/mega/link/COMPARISON.json, if-no-files-found: error}
+  scalar-readers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - uses: r-lib/actions/setup-r@v2
+        with: {r-version: '4.6.1', use-public-rspm: true}
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with: {packages: "any::mirt@1.48\nany::numDeriv\nany::jsonlite", cache-version: 2}
+      - run: python -m pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: {name: mega-univariate-R-raw, run-id: 47541868939, github-token: "${{ github.token }}", path: validation-output/mega/univariate}
+      - name: Only previously blocked PCM setter and NRM explicit category fixture
+        run: |
+          python - <<'PY'
+          import shutil
+          from pathlib import Path
+          from validation.mega_scientific_closure.univariate_prepare import run
+          root=Path("validation-output/mega/univariate")
+          for name in ("partial_PCM_ML","partial_NRM_ML"):
+           shutil.copytree(root/name,Path("validation-output/mega/ORIGINAL")/name)
+          print("MEGA_NRM_FIRST_ACTUAL="+str(run("NRM","ML","partial",None)))
+          PY
+          python validation/mega_scientific_closure/prepare_univariate_information.py partial_PCM_ML partial_NRM_ML
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: mega-two-scalar-native-raw, path: validation-output/mega, if-no-files-found: error}
+      - run: python validation/mega_scientific_closure/run_univariate_reference.py partial_PCM_ML partial_NRM_ML
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: mega-two-scalar-R-raw, path: validation-output/mega, if-no-files-found: error}
+      - run: python validation/mega_scientific_closure/compare_univariate.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: mega-two-scalar-comparison, path: validation-output/mega/univariate/**/COMPARISON.json, if-no-files-found: error}
+  cached-scalar-archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: mega-univariate-R-raw, run-id: 47541868939, github-token: "${{ github.token }}", path: validation-output/mega/univariate}
+      - uses: actions/download-artifact@v4
+        with: {name: mega-univariate-comparisons, run-id: 47541868939, github-token: "${{ github.token }}", path: validation-output/mega/univariate}
+      - run: python validation/mega_scientific_closure/archive_univariate.py

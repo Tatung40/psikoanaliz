@@ -21,7 +21,7 @@ def run(case,estimation="ML",design="partial",form=None):
    if design=="link":
     cut=len(x)//2;x=x.iloc[:cut]if form=="A"else x.iloc[cut:]
   labels=("0","1")
-  if not binary:x,labels=prepare_polytomous(x,"GPCM"if case=="PCM"else case)
+  if not binary:x,labels=prepare_polytomous(x,"GPCM"if case=="PCM"else case,**({"categories":("A","B","C","D")}if case=="NRM"else{}))
   x=pd.DataFrame(x).reset_index(drop=True).astype(float);J=x.shape[1];C=2 if binary else len(labels)
   mask=np.zeros(x.shape,bool)
   if design=="partial":
@@ -43,6 +43,8 @@ def run(case,estimation="ML",design="partial",form=None):
   rec.update(calibration_completed=True,converged=bool(f.converged),logLik=float(f.log_likelihood),logPosterior=getattr(f,"log_posterior",None),n_parameters=f.n_parameters,n_iterations=f.n_iterations,parameter_keys=list(f.model.parameters))
  except Exception:rec["error"]=traceback.format_exc()
  rec["seconds"]=time.perf_counter()-start;save(d/"NATIVE_EXECUTION.json",rec);return rec
-tasks=[(case,est,"partial",None)for case in("1PL_fixed","1PL_common","2PL","3PL")for est in("ML","MAP")]+[(case,"ML","partial",None)for case in("GRM","PCM","GPCM","NRM")]+[(case,"ML","link",form)for case in("1PL_fixed","3PL")for form in("A","B")]+[("2PL","ML","link",form)for form in("R","F")]
-with concurrent.futures.ThreadPoolExecutor(max_workers=2)as pool:records=list(pool.map(lambda t:run(*t),tasks))
-save(ROOT/"NATIVE_EXECUTIONS.json",records);print("MEGA_UNIV_NATIVE="+json.dumps(records))
+if __name__=="__main__":
+ tasks=[(case,est,"partial",None)for case in("1PL_fixed","1PL_common","2PL","3PL")for est in("ML","MAP")]+[(case,"ML","partial",None)for case in("GRM","PCM","GPCM","NRM")]+[(case,"ML","link",form)for case in("1PL_fixed","3PL")for form in("A","B")]+[("2PL","ML","link",form)for form in("R","F")]
+ with concurrent.futures.ThreadPoolExecutor(max_workers=2)as pool:records=list(pool.map(lambda t:run(*t),tasks))
+ save(ROOT/"NATIVE_EXECUTIONS.json",records);print("MEGA_UNIV_NATIVE="+json.dumps(records))
+ 

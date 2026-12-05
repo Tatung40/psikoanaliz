@@ -1,0 +1,29 @@
+{
+  "phase": "A2 and blocked readers",
+  "deadline_UTC": "2026-12-05T17:26:24Z",
+  "link": {
+    "estimand": "Independent-form full ML observed sampling covariance; all item cross blocks; D1 GH30 linking objective; actual equateIRT modIRT(var)/direc varAB",
+    "methods": "Fixed-a mean shift; 2PL/3PL Haebara and Stocking-Lord only if complete validated form covariance exists",
+    "gates": {
+      "point_abs": 0.00001,
+      "SE": "1e-5+.001absR",
+      "standardized_covariance": 0.001,
+      "objective_stationarity": 0.00001,
+      "derivative_stability": 0.001
+    },
+    "R_API_termination": "direc discards nlminb status; independently verify returned objective stationarity, no invented convergence flag",
+    "independence": "Disjoint iid public synthetic groups, no MAP/diagonal/cross-form substitutes",
+    "three_PL": "Native prerequisite boundary failures remain WITHHELD; no optimizer recovery"
+  },
+  "reader_fix": {
+    "PCM": "Native PCM fixed discrimination setter refuses assigning discrimination even one. Set only the actual free steps. No mathematical change.",
+    "NRM": "The four actual A/B/C/D public categories explicitly declared; original default five-category preflight failed before any item fit. Exactly one first actual fit permitted.",
+    "no_repeats": [
+      "all successful six binary partial references",
+      "all four complete form references",
+      "3PL failed/timed out references",
+      "GRM failed calibration gate",
+      "GPCM native nonconvergence"
+    ]
+  }
+}

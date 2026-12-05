@@ -1,11 +1,11 @@
 """Read saved native fits only; no successful calibration repeated."""
-import json,traceback,copy
+import json,traceback,copy,sys
 from pathlib import Path
 import numpy as np,pandas as pd
 from mirt.results.fit_result import FitResult
 from validation.mega_scientific_closure.univariate_kernel import vector,blocks,information
 root=Path("validation-output/mega/univariate");records={}
-for d in sorted(p for p in root.iterdir()if p.is_dir()):
+for d in sorted(p for p in root.iterdir()if p.is_dir()and(not sys.argv[1:]or p.name in sys.argv[1:])):
  rec=dict(passed=False,new_calibrations=0)
  try:
   cfg=json.loads((d/"CONFIG.json").read_text());old=json.loads((d/"NATIVE_EXECUTION.json").read_text());assert old["calibration_completed"]and old["converged"],"Native calibration did not converge"

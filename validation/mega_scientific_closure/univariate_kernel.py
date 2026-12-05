@@ -31,6 +31,7 @@ def apply(cfg,model,v):
   if case=="3PL":p["guessing"]=b["c"]
   model.set_parameters(**p)
  elif case=="NRM":model.set_parameters(slopes=b["a"],intercepts=b["b"])
+ elif case=="PCM":model.set_parameters(steps=b["b"])
  else:model.set_parameters(discrimination=b["a"],**{"thresholds"if case=="GRM"else"steps":b["b"]})
 def prior(cfg,v):
  if cfg["estimation"]!="MAP":return 0.
