@@ -7,7 +7,7 @@ tryCatch({
  cfg<-fromJSON(file.path(d,"settings.json"));meta<-fromJSON(file.path(d,"metadata.json"));dat<-read.csv(file.path(d,"data.csv"),check.names=FALSE)
  write_json(list(mask=is.na(as.matrix(dat))),file.path(d,"R_MASK.json"),auto_unbox=TRUE,matrix="rowmajor")
  grid<-read.csv(file.path(d,"integration.csv"));nodes<-as.matrix(grid[,1:2]);weights<-grid$weight;J<-ncol(dat);C<-cfg$n_categories;binary<-name%in%c("Rasch","2PL");B<-if(binary)if(name=="Rasch")1 else 2 else if(name=="NRM")2*(C-1)else C-1+as.integer(name!="PCM")
- sv<-read.csv(file.path(d,"raw_parameters.csv"),check.names=FALSE);v<-as.numeric(py$center);stopifnot(length(v)==J*B+1,sum(sv$est)==length(v))
+ sv<-read.csv(file.path(d,"raw_parameters.csv"),check.names=FALSE);original_est_class<-class(sv$est);original_est_text<-as.character(sv$est);sv$est<-as.logical(toupper(original_est_text));stopifnot(!anyNA(sv$est));write_json(list(original_class=original_est_class,original_values=unique(original_est_text),logical_values=unique(sv$est),free=sum(sv$est)),file.path(d,"R_MASK_PARSE_AUDIT.json"),auto_unbox=TRUE);v<-as.numeric(py$center);stopifnot(length(v)==J*B+1,sum(sv$est)==length(v))
  mass<-function(rho){S<-matrix(c(1,rho,rho,1),2);lm<-log(weights)+dmvnorm(nodes,sigma=S,log=TRUE)-dmvnorm(nodes,sigma=diag(2),log=TRUE);z<-exp(lm-max(lm));z/sum(z)}
  den<-function(obj,Theta){stopifnot(max(abs(Theta-nodes))<=1e-12);mass(tanh(slot(obj,"par")[1]))}
  group<-createGroup(par=c(eta12=atanh(tail(v,1))),est=TRUE,den=den,nfact=2,standardize=FALSE)

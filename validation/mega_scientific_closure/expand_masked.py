@@ -28,7 +28,10 @@ def worker(profile,mode):
    for f in("integration.csv","trace.csv"):(d/f).write_text(archive[key+"/"+f])
    save(d/"CALIBRATION_CONFIG.json",dict(original_source="mirt_cfa_phase"+str(Q-1),original_config=cfg,new_partial=True,R_start="original cold declared constraints; no native/R fitted-item seeding",native_start="unchanged actual production cold adapter",independent_engines_same_observed_data=True))
    save(d/"NATIVE_ATTEMPTED.json",dict(started=time.time()));result["python_calibrations"]=1
-   out=fit(x,name,p,correlated="full"if Q==3 else True,n_quadpts=15,max_iter=cfg["max_iter"],tol=cfg["tol"])
+   native_data=x;native_labels=None
+   if name=="NRM":
+    native_labels=tuple(str(k)for k in range(C));native_data=x.map(lambda v:np.nan if pd.isna(v)else native_labels[int(v)])
+   out=fit(native_data,name,p,labels=native_labels,correlated="full"if Q==3 else True,n_quadpts=15,max_iter=cfg["max_iter"],tol=cfg["tol"])
    assert np.array_equal(out["coded"].to_numpy()<0,mask)and np.array_equal(out["coded"].to_numpy()[~mask],x.to_numpy()[~mask])
    payload=out["fit"].to_dict(include_standard_errors=False);save(d/"NATIVE_COLD.json",payload)
    # Preserve the exact proven R calibration setup, omit only irrelevant person-scoring output.

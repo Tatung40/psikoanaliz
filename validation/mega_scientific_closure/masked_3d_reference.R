@@ -8,7 +8,7 @@ tryCatch({
  cfg<-fromJSON(file.path(d,"settings.json"));meta<-fromJSON(file.path(d,"metadata.json"));dat<-as.matrix(read.csv(file.path(d,"data.csv"),check.names=FALSE));grid<-read.csv(file.path(d,"integration.csv"))
  save(list(mask=is.na(dat)),"R_MASK.json")
  nodes<-as.matrix(grid[,1:3]);weights<-grid$weight;J<-ncol(dat);C<-cfg$n_categories;binary<-name%in%c("Rasch","2PL");B<-if(binary)if(name=="Rasch")1 else 2 else C-1+as.integer(name!="PCM")
- v<-as.numeric(py$center);sv<-read.csv(file.path(d,"raw_parameters.csv"),check.names=FALSE);stopifnot(length(v)==J*B+3,sum(sv$est)==length(v))
+ v<-as.numeric(py$center);sv<-read.csv(file.path(d,"raw_parameters.csv"),check.names=FALSE);original_est_class<-class(sv$est);original_est_text<-as.character(sv$est);sv$est<-as.logical(toupper(original_est_text));stopifnot(!anyNA(sv$est));write_json(list(original_class=original_est_class,original_values=unique(original_est_text),logical_values=unique(sv$est),free=sum(sv$est)),file.path(d,"R_MASK_PARSE_AUDIT.json"),auto_unbox=TRUE);stopifnot(length(v)==J*B+3,sum(sv$est)==length(v))
  sigma<-function(r){S<-diag(3);S[1,2]<-S[2,1]<-r[1];S[1,3]<-S[3,1]<-r[2];S[2,3]<-S[3,2]<-r[3];stopifnot(min(eigen(S,symmetric=TRUE,only.values=TRUE)$values)>0);S}
  encode<-function(r){L<-t(chol(sigma(r)));L<-L/diag(L);c(L[2,1],L[3,1],L[3,2])}
  decode<-function(e){L<-diag(3);L[2,1]<-e[1];L[3,1]<-e[2];L[3,2]<-e[3];S<-tcrossprod(L);S/outer(sqrt(diag(S)),sqrt(diag(S)))}
