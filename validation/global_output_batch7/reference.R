@@ -87,7 +87,8 @@ tryCatch({
  stopifnot(identity<=1e-6,acceleration<=1e-8)
  score<-max(abs(grad(fun,v,method.args=list(d=.001,eps=.0001))))/nrow(dat)
  save(list(center=v,score_per_person=score,likelihood_identity=identity,acceleration_identity=acceleration),"R_CENTER_DIAGNOSTICS.json");stopifnot(score<=1e-5)
- H<-hessian(fun,v,method.args=list(d=.01,eps=.001,r=4));H2<-hessian(fun,v,method.args=list(d=.005,eps=.0005,r=4));info<- -H
+ sc<-pmax(abs(v),.1);u0<-rep(1,length(v));scaled<-function(u)fun(v+sc*(u-u0))
+ H<-hessian(scaled,u0,method.args=list(d=.01,eps=.001,r=4))/outer(sc,sc);H2<-hessian(scaled,u0,method.args=list(d=.005,eps=.0005,r=4))/outer(sc,sc);info<- -H
  save(list(H=unname(H),H2=unname(H2)),"R_RAW_HESSIANS.json");cov<-solve(info);ev<-eigen(cov,symmetric=TRUE)$values;save(list(covariance=unname(cov),eigenvalues=ev),"R_RAW_COVARIANCE.json");stopifnot(min(ev)>0,max(ev)/min(ev)<=1e8)
  scale<-sqrt(abs(diag(info)));stability<-max(abs(H-H2)/outer(scale,scale));save(list(stability=stability),"R_STABILITY.json");stopifnot(stability<=.001)
  map<-function(v)c(unlist(Map(function(p,ix)p[ix],parsfun(v),free)),encode(tail(v,3)))
@@ -105,5 +106,5 @@ tryCatch({
  T<-rbind(c((1-a*a)^(-1.5),0,0),c(0,1,0)/m-b*dm/m^2,dk/m-k*dm/m^2)
  ix3<-(length(v)-2):length(v);A[ix3,ix3]<-T;jerr<-max(abs(A-jacobian(map,v)));stopifnot(jerr<=1e-8)
  center_error<-max(abs(map(v)-sv$value[sv$est]));drift<-max(vapply(seq_len(J),function(j)max(abs(slot(items[[j]],"par")-original[[j]])),0.));stopifnot(center_error<=1e-12,drift<=1e-12)
- save(list(executed=TRUE,passed_preflight=TRUE,center=v,covariance=unname(cov),information=unname(info),SE=sqrt(diag(cov)),score_per_person=score,condition=max(ev)/min(ev),information_stability=stability,likelihood_identity=identity,Jacobian_gap=jerr,center_drift=drift,free_coordinate_center_gap=center_error,acceleration_identity=acceleration,full_probability_identity=pure_error,probability=basep,full_coordinates=length(v),free_R_mask=sv$est,seconds=unname(proc.time()[3]-start),new_item_calibrations=0,Monte_Carlo=0),"R_INFORMATION.json")
+ save(list(executed=TRUE,passed_preflight=TRUE,center=v,covariance=unname(cov),information=unname(info),SE=sqrt(diag(cov)),score_per_person=score,condition=max(ev)/min(ev),information_stability=stability,likelihood_identity=identity,Jacobian_gap=jerr,center_drift=drift,free_coordinate_center_gap=center_error,acceleration_identity=acceleration,full_probability_identity=pure_error,probability=basep,full_coordinates=length(v),free_R_mask=sv$est,seconds=unname(proc.time()[3]-start),Richardson_coordinates="centered affine unit coordinates, scale=max(abs(center),.1), full physical covariance via inverse scaling",new_item_calibrations=0,Monte_Carlo=0),"R_INFORMATION.json")
 },error=function(e){save(list(executed=TRUE,passed_preflight=FALSE,error=conditionMessage(e),new_item_calibrations=0,Monte_Carlo=0),"R_INFORMATION.json")})
