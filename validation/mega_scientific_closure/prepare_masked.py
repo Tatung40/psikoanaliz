@@ -14,7 +14,7 @@ try:
  assert all(set(x[c].dropna())=={0,1}for c in x)
  a=np.array([[float(sv.loc[(sv.item==item)&(sv.name=="a"+str(q+1)),"value"].iloc[0])for q in range(Q)]for item in x]);b=np.array([float(sv.loc[(sv.item==item)&(sv.name=="d"),"value"].iloc[0])for item in x]);S=np.asarray(meta["covariance"])
  model=engine_for("2PL",p);model.set_parameters(slopes=a,intercepts=b);v=np.r_[np.array([[a[j,p[j]][0],b[j]]for j in range(J)]).ravel(),S[0,1]]
- grid=pd.read_csv(d/"integration.csv");nodes=grid[["F1","F2"]].to_numpy();w=grid.weight.to_numpy();coded=x.fillna(-1).to_numpy(int);fun=joint_function(model,"2PL",coded,p,nodes,w,v)
+ grid=pd.read_csv(d/"integration.csv");nodes=grid.iloc[:,:2].to_numpy();w=grid.weight.to_numpy();coded=x.fillna(-1).to_numpy(int);fun=joint_function(model,"2PL",coded,p,nodes,w,v)
  identity=abs(fun(v)-meta["logLik"]);scores=[]
  for step in(1e-5,5e-6):
   g=[]
