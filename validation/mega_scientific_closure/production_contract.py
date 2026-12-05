@@ -40,8 +40,8 @@ def test_masked_actual_reference_adapter_exports_cache(key,monkeypatch):
  for k,v in before.items():np.testing.assert_array_equal(v,out["fit"].model.parameters[k])
  result["tables"]["Parameters"]=result["tables"]["Joint_parameter_SD"][["Parametre","Kestirim"]]
  result["metadata"].update(Model=out["model"],N=len(out["coded"]),Dimensions=out["fit"].model.n_factors,Converged=True,Limitations=result["metadata"]["Joint_information_note"])
- b=downloads(result);tab=result["tables"]["Joint_parameter_SD"];book=pd.read_excel(io.BytesIO(b["xlsx"]),sheet_name="Joint_parameter_SD");np.testing.assert_allclose(book["Ortak eğrilik SS"],tab["Ortak eğrilik SS"],atol=1e-12,rtol=0)
- with zipfile.ZipFile(io.BytesIO(b["zip"]))as z:np.testing.assert_allclose(pd.read_csv(z.open("Joint_parameter_covariance.csv")).iloc[:,1:],P,atol=1e-12,rtol=0)
+ matrix_columns=list(result["tables"]["Joint_parameter_covariance"].columns[1:]);b=downloads(result);tab=result["tables"]["Joint_parameter_SD"];book=pd.read_excel(io.BytesIO(b["xlsx"]),sheet_name="Joint_parameter_SD");np.testing.assert_allclose(book["Ortak eğrilik SS"],tab["Ortak eğrilik SS"],atol=1e-12,rtol=0)
+ with zipfile.ZipFile(io.BytesIO(b["zip"]))as z:np.testing.assert_allclose(pd.read_csv(z.open("Joint_parameter_covariance.csv"))[matrix_columns],P,atol=1e-12,rtol=0)
  def forbidden(*a,**kw):raise AssertionError("Unchanged result must reuse information cache")
  monkeypatch.setattr(kernel,"evaluate",forbidden)
  assert enrich(out,result)["tables"]["Joint_parameter_SD"]is result["tables"]["Joint_parameter_SD"]

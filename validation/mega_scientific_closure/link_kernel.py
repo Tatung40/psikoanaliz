@@ -3,6 +3,7 @@ import numpy as np
 from scipy.special import expit
 from core import equating_irt as I
 def unpack(v,J,fixed=False,three=False):
+ v=np.asarray(v,float)
  return (np.ones(J),v,np.zeros(J))if fixed else(v[:J],v[J:2*J],v[2*J:]if three else np.zeros(J))
 def forms(v,J,fixed=False,three=False):
  a,b,c=unpack(np.asarray(v,float),J,fixed,three)

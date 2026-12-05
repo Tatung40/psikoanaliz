@@ -1,0 +1,71 @@
+"""Registered scalar observed-response ML/MAP profiles; no inference promotion."""
+import hashlib,json
+from pathlib import Path
+from importlib.metadata import version
+import numpy as np,pandas as pd
+from core.irt_python_mirt_adapter import PythonMirtResult,normalize_solver_settings
+ROOT=Path(__file__).resolve().parents[1]
+SETTINGS=dict(max_iter=1000,tol=1e-8,n_quadpts=61)
+ASSETS=("validation/mega_scientific_closure/U_EVIDENCE.json","validation/mega_scientific_closure/univariate_kernel.py","validation/global_output_batch5/joint_kernel.py","validation/binary_methods/EVIDENCE.json")
+def fingerprint():
+ return tuple(hashlib.sha256(p.read_bytes()).hexdigest()if p.is_file()else"MISSING"for p in(Path(__file__),*(ROOT/x for x in ASSETS)))
+def _profile(model,common,estimation,shape,settings):
+ case="1PL_common"if model=="1PL"and common else"1PL_fixed"if model=="1PL"else model
+ if version("mirt")!="1.2.0"or case not in("1PL_fixed","1PL_common","2PL")or estimation not in("ML","MAP")or settings!=SETTINGS or tuple(shape)!=((1200,10)if case=="2PL"else(1000,10)):raise ValueError("Eksik yanıtlı kestirim bu model/örneklem/çözücü profilinde doğrulanmadı.")
+ proof=json.loads((ROOT/ASSETS[0]).read_text())["models"].get("partial_"+case+"_"+estimation,{})
+ if not proof.get("passed")or not proof.get("gates")or not all(proof["gates"].values()):raise ValueError("Eksik yanıtlı kestirim için bağımsız R kapıları geçmedi.")
+ return dict(case=case,model="1PL"if case=="1PL_fixed"else"2PL",common=case=="1PL_common",fixed=case=="1PL_fixed",estimation=estimation,N=shape[0],J=shape[1],n_categories=2,settings=settings)
+def _data(responses):
+ x=np.asarray(responses,float)
+ if x.ndim!=2 or np.isinf(x).any()or not np.isnan(x).any()or not np.isin(x[np.isfinite(x)],[0,1]).all()or np.isnan(x).all(0).any()or np.count_nonzero(~np.isnan(x).all(1))<30 or any(set(c[np.isfinite(c)])!={0,1}for c in x.T):raise ValueError("Gözlenen 0/1 yanıtlar ve her maddede iki kategori gerekli; tamamen eksik maddeler kestirilemez.")
+ return x
+def fit_partial(responses,*,model,estimation="ML",common_discrimination=False,n_categories=None,max_iter=500,tol=1e-4,n_quadpts=21):
+ x=_data(responses);settings=normalize_solver_settings(max_iter=max_iter,tol=tol,n_quadpts=n_quadpts);cfg=_profile(model,common_discrimination,estimation,x.shape,settings)
+ if n_categories not in(None,2):raise ValueError("İkili modelde iki kategori gerekir.")
+ import mirt
+ kwargs=dict(model=cfg["model"],**settings,priors=None,compute_standard_errors=False)
+ if cfg["common"]:kwargs["constraints"]=[dict(parameter="discrimination",items=list(range(x.shape[1])))]
+ if estimation=="MAP":
+  from mirt.estimation.priors import NormalPrior,LogNormalPrior
+  kwargs["priors"]={"difficulty":NormalPrior(mu=0,sigma=2)}if cfg["fixed"]else{"discrimination":LogNormalPrior(mu=0,sigma=.5)}
+ fit=mirt.fit_mirt(x,**kwargs) # NaN survives; no imputation, deletion or alternative estimator.
+ out=PythonMirtResult("python_mirt",model,len(x),x.shape[1],None,fit,scientific_status="AVAILABLE WITH LIMITED EVIDENCE / observed responses",estimation=estimation,solver_settings=settings)
+ out.masked_profile=cfg
+ return out
+def curvature(outcome,responses,item_names):
+ from mirt.results.fit_result import FitResult
+ from validation.mega_scientific_closure.univariate_kernel import vector,information
+ x=_data(responses);cfg=_profile(outcome.model,bool(getattr(outcome,"masked_profile",{}).get("common")),outcome.estimation,x.shape,outcome.solver_settings);fit=outcome.fit;names=list(map(str,item_names))
+ if len(names)!=x.shape[1]or len(set(names))!=len(names)or not fit.converged:raise ValueError("Yakınsayan kestirim ve değişmeyen madde sırası gerekli.")
+ for field,expected in(("latent_mean",[0.]),("latent_covariance",[[1.]])):
+  value=getattr(fit,field,None)
+  if value is not None and not np.array_equal(np.asarray(value),expected):raise ValueError("Doğrulanan ölçek yalnız N(0,1).")
+ m=FitResult.from_dict(fit.to_dict(include_standard_errors=False)).model;v=vector(cfg,m.parameters)
+ if fit.n_parameters!=len(v):raise ValueError("Serbest parametre eşlemesi uyuşmuyor.")
+ a=np.asarray(m.parameters.get("discrimination",np.ones(x.shape[1])));b=np.asarray(m.parameters["difficulty"])
+ if np.max(abs(b))>=5.9999 or(not cfg["fixed"]and not np.all((a>.1001)&(a<4.9999))):raise ValueError("Sınırdaki parametre için eğrilik belirsizliği kapalı.")
+ z,w=np.polynomial.hermite.hermgauss(61);rec=information(cfg,m,x,z*np.sqrt(2),w/np.sqrt(np.pi),v)
+ if not rec["preflight"]or abs(rec["common_logLik"]-fit.log_likelihood)>1e-6:raise ValueError("Gözlenen veri durağanlık/bilgi kapısı geçmedi; belirsizlik gösterilmez.")
+ note="Posterior eğrilik SS; örnekleme SH/GA değil."if outcome.estimation=="MAP"else"Gözlenen marjinal ML bilgi eğrilik SS; örnekleme kapsaması/GA sertifikası değil."
+ J=x.shape[1];labels=([f"{n}:b"for n in names]if cfg["fixed"]else["Ortak:a"]+[f"{n}:b"for n in names]if cfg["common"]else[f"{n}:a"for n in names]+[f"{n}:b"for n in names])
+ col="Posterior eğrilik SS"if outcome.estimation=="MAP"else"Gözlenen bilgi eğrilik SS"
+ cov=np.asarray(rec["covariance"]);table=pd.DataFrame({"Parametre":labels,"Kestirim":v,col:rec["SE"],"Belirsizlik türü":note})
+ return dict(tables={"Madde_Egrilik_SS":table,"Ortak_Kovaryans":pd.DataFrame(cov,index=labels,columns=labels).rename_axis("Parametre").reset_index()},metadata=dict(Durum="AVAILABLE WITH LIMITED EVIDENCE",Belirsizlik=note,LogLik=rec["common_logLik"],LogPrior=rec["common_logPrior"],Amaç=rec["common_objective"],KKT_N=rec["score_per_person"],Koşul=rec["condition"],Kararlılık=rec["information_stability"],Eksik_hücre=int(np.isnan(x).sum()),GA_p="WITHHELD"))
+def observed_EAP(outcome,responses,identifiers=None):
+ """Same native GH241 EAP/121-481 audit, observed rows only; complete path unchanged."""
+ import mirt
+ from core.irt_binary_methods import _inputs
+ from core.irt_binary_persons import QUADRATURE_TOL
+ x,ids=_inputs(outcome,responses,identifiers);observed=np.isfinite(x).sum(1);rows=np.flatnonzero(observed>0);t=np.full(len(x),np.nan);sd=t.copy();delta=0.
+ old=json.loads((ROOT/ASSETS[3]).read_text())["person_report"]["models"]["1PL"if outcome.model=="1PL"else"2PL"]["methods"]["EAP"]
+ if not(old["theta_pass"]and old["uncertainty_pass"]and old["quadrature_pass"]):raise ValueError("Bağımsız EAP kanıtı yok.")
+ def score(n):
+  s=mirt.fscores(outcome.fit,x[rows],method="EAP",n_quadpts=n,person_ids=ids.iloc[rows].tolist())
+  if list(s.person_ids)!=ids.iloc[rows].tolist():raise ValueError("Kişi sırası değişti.")
+  return np.asarray(s.theta).ravel(),np.asarray(s.standard_error).ravel()
+ if len(rows):
+  coarse,chosen=score(121),score(241);delta=max(float(np.max(abs(a-b)))for a,b in zip(coarse,chosen))
+  if delta>QUADRATURE_TOL:delta=max(float(np.max(abs(a-b)))for a,b in zip(chosen,score(481)))
+  if delta>QUADRATURE_TOL or not np.isfinite(np.r_[*chosen]).all()or np.any(chosen[1]<=0):raise ValueError("EAP quadrature/belirsizlik kapısı geçmedi.")
+  t[rows],sd[rows]=chosen
+ return pd.DataFrame({"Birey":ids,"Ham puan":np.where(observed>0,np.nansum(x,1),np.nan),"Gözlenen madde":observed,"Yetenek (θ)":t,"SH (θ)":sd,"Posterior SS (θ)":sd,"Yöntem":"EAP","Model":outcome.model,"Belirsizlik türü":"Gözlenen yanıtlara ve madde kestirimlerine koşullu posterior SS; örnekleme SH değil","Durum":np.where(observed>0,"Hesaplandı; koşullu","Yanıt yok; puan bastırıldı"),"Quadrature max fark":delta})

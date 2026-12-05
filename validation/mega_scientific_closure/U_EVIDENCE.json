@@ -1,0 +1,249 @@
+{
+  "source_run": 47541868939,
+  "models": {
+    "link_1PL_fixed_ML_A": {
+      "passed": true,
+      "gates": {
+        "center": true,
+        "probability": true,
+        "Jacobian": true,
+        "score": true,
+        "condition": true,
+        "SE": true,
+        "covariance": true,
+        "stability": true,
+        "calibration_parameters": true,
+        "calibration_objective": true,
+        "convergence": true,
+        "likelihood": true,
+        "mask": true
+      },
+      "SE_max": 1.8069161306089043e-9,
+      "standardized_covariance_max": 5.810035722743905e-8,
+      "probability_max": 4.996003610813204e-16
+    },
+    "link_1PL_fixed_ML_B": {
+      "passed": true,
+      "gates": {
+        "center": true,
+        "probability": true,
+        "Jacobian": true,
+        "score": true,
+        "condition": true,
+        "SE": true,
+        "covariance": true,
+        "stability": true,
+        "calibration_parameters": true,
+        "calibration_objective": true,
+        "convergence": true,
+        "likelihood": true,
+        "mask": true
+      },
+      "SE_max": 2.2190597831484027e-9,
+      "standardized_covariance_max": 4.0949838306869906e-8,
+      "probability_max": 5.551115123125783e-16
+    },
+    "link_2PL_ML_F": {
+      "passed": true,
+      "gates": {
+        "center": true,
+        "probability": true,
+        "Jacobian": true,
+        "score": true,
+        "condition": true,
+        "SE": true,
+        "covariance": true,
+        "stability": true,
+        "calibration_parameters": true,
+        "calibration_objective": true,
+        "convergence": true,
+        "likelihood": true,
+        "mask": true
+      },
+      "SE_max": 1.571671973121802e-9,
+      "standardized_covariance_max": 7.388652615158279e-8,
+      "probability_max": 8.881784197001252e-16
+    },
+    "link_2PL_ML_R": {
+      "passed": true,
+      "gates": {
+        "center": true,
+        "probability": true,
+        "Jacobian": true,
+        "score": true,
+        "condition": true,
+        "SE": true,
+        "covariance": true,
+        "stability": true,
+        "calibration_parameters": true,
+        "calibration_objective": true,
+        "convergence": true,
+        "likelihood": true,
+        "mask": true
+      },
+      "SE_max": 1.4944160353635993e-9,
+      "standardized_covariance_max": 3.4960053931278696e-8,
+      "probability_max": 6.661338147750939e-16
+    },
+    "link_3PL_ML_A": {
+      "passed": false,
+      "error": "Traceback (most recent call last):\n  File \"/home/runner/work/psikoanaliz/psikoanaliz/validation/mega_scientific_closure/compare_univariate.py\", line 9, in <module>\n    cfg=json.loads((d/\"CONFIG.json\").read_text());P=json.loads((d/\"Python_INFORMATION.json\").read_text());R=json.loads((d/\"R_INFORMATION.json\").read_text());assert P[\"preflight\"]and R[\"passed\"],R.get(\"error\")\n                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/pathlib.py\", line 1058, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/pathlib.py\", line 1044, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'validation-output/mega/univariate/link_3PL_ML_A/Python_INFORMATION.json'\n"
+    },
+    "link_3PL_ML_B": {
+      "passed": false,
+      "error": "Traceback (most recent call last):\n  File \"/home/runner/work/psikoanaliz/psikoanaliz/validation/mega_scientific_closure/compare_univariate.py\", line 9, in <module>\n    cfg=json.loads((d/\"CONFIG.json\").read_text());P=json.loads((d/\"Python_INFORMATION.json\").read_text());R=json.loads((d/\"R_INFORMATION.json\").read_text());assert P[\"preflight\"]and R[\"passed\"],R.get(\"error\")\n                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/pathlib.py\", line 1058, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/pathlib.py\", line 1044, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'validation-output/mega/univariate/link_3PL_ML_B/Python_INFORMATION.json'\n"
+    },
+    "partial_1PL_common_MAP": {
+      "passed": true,
+      "gates": {
+        "center": true,
+        "probability": true,
+        "Jacobian": true,
+        "score": true,
+        "condition": true,
+        "SE": true,
+        "covariance": true,
+        "stability": true,
+        "calibration_parameters": true,
+        "calibration_objective": true,
+        "convergence": true,
+        "likelihood": true,
+        "mask": true
+      },
+      "SE_max": 6.884663950046388e-10,
+      "standardized_covariance_max": 2.061438342850024e-8,
+      "probability_max": 5.551115123125783e-16
+    },
+    "partial_1PL_common_ML": {
+      "passed": true,
+      "gates": {
+        "center": true,
+        "probability": true,
+        "Jacobian": true,
+        "score": true,
+        "condition": true,
+        "SE": true,
+        "covariance": true,
+        "stability": true,
+        "calibration_parameters": true,
+        "calibration_objective": true,
+        "convergence": true,
+        "likelihood": true,
+        "mask": true
+      },
+      "SE_max": 1.1740925315306683e-9,
+      "standardized_covariance_max": 3.537101716473237e-8,
+      "probability_max": 6.106226635438361e-16
+    },
+    "partial_1PL_fixed_MAP": {
+      "passed": true,
+      "gates": {
+        "center": true,
+        "probability": true,
+        "Jacobian": true,
+        "score": true,
+        "condition": true,
+        "SE": true,
+        "covariance": true,
+        "stability": true,
+        "calibration_parameters": true,
+        "calibration_objective": true,
+        "convergence": true,
+        "likelihood": true,
+        "mask": true
+      },
+      "SE_max": 1.9281661267633865e-9,
+      "standardized_covariance_max": 4.91408278485013e-8,
+      "probability_max": 4.996003610813204e-16
+    },
+    "partial_1PL_fixed_ML": {
+      "passed": true,
+      "gates": {
+        "center": true,
+        "probability": true,
+        "Jacobian": true,
+        "score": true,
+        "condition": true,
+        "SE": true,
+        "covariance": true,
+        "stability": true,
+        "calibration_parameters": true,
+        "calibration_objective": true,
+        "convergence": true,
+        "likelihood": true,
+        "mask": true
+      },
+      "SE_max": 1.6843797467913646e-9,
+      "standardized_covariance_max": 6.744467153603692e-8,
+      "probability_max": 5.551115123125783e-16
+    },
+    "partial_2PL_MAP": {
+      "passed": true,
+      "gates": {
+        "center": true,
+        "probability": true,
+        "Jacobian": true,
+        "score": true,
+        "condition": true,
+        "SE": true,
+        "covariance": true,
+        "stability": true,
+        "calibration_parameters": true,
+        "calibration_objective": true,
+        "convergence": true,
+        "likelihood": true,
+        "mask": true
+      },
+      "SE_max": 4.29438681837091e-9,
+      "standardized_covariance_max": 4.2241220406653124e-8,
+      "probability_max": 5.551115123125783e-16
+    },
+    "partial_2PL_ML": {
+      "passed": true,
+      "gates": {
+        "center": true,
+        "probability": true,
+        "Jacobian": true,
+        "score": true,
+        "condition": true,
+        "SE": true,
+        "covariance": true,
+        "stability": true,
+        "calibration_parameters": true,
+        "calibration_objective": true,
+        "convergence": true,
+        "likelihood": true,
+        "mask": true
+      },
+      "SE_max": 1.947357941567418e-9,
+      "standardized_covariance_max": 3.120663061617535e-8,
+      "probability_max": 5.551115123125783e-16
+    },
+    "partial_3PL_MAP": {
+      "passed": false,
+      "error": "Traceback (most recent call last):\n  File \"/home/runner/work/psikoanaliz/psikoanaliz/validation/mega_scientific_closure/compare_univariate.py\", line 9, in <module>\n    cfg=json.loads((d/\"CONFIG.json\").read_text());P=json.loads((d/\"Python_INFORMATION.json\").read_text());R=json.loads((d/\"R_INFORMATION.json\").read_text());assert P[\"preflight\"]and R[\"passed\"],R.get(\"error\")\n                                                                                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: paramgap <= 0.001 is not TRUE\n"
+    },
+    "partial_3PL_ML": {
+      "passed": false,
+      "error": "Traceback (most recent call last):\n  File \"/home/runner/work/psikoanaliz/psikoanaliz/validation/mega_scientific_closure/compare_univariate.py\", line 9, in <module>\n    cfg=json.loads((d/\"CONFIG.json\").read_text());P=json.loads((d/\"Python_INFORMATION.json\").read_text());R=json.loads((d/\"R_INFORMATION.json\").read_text());assert P[\"preflight\"]and R[\"passed\"],R.get(\"error\")\n                                                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/pathlib.py\", line 1058, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/pathlib.py\", line 1044, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'validation-output/mega/univariate/partial_3PL_ML/R_INFORMATION.json'\n"
+    },
+    "partial_GPCM_ML": {
+      "passed": false,
+      "error": "Traceback (most recent call last):\n  File \"/home/runner/work/psikoanaliz/psikoanaliz/validation/mega_scientific_closure/compare_univariate.py\", line 9, in <module>\n    cfg=json.loads((d/\"CONFIG.json\").read_text());P=json.loads((d/\"Python_INFORMATION.json\").read_text());R=json.loads((d/\"R_INFORMATION.json\").read_text());assert P[\"preflight\"]and R[\"passed\"],R.get(\"error\")\n                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/pathlib.py\", line 1058, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/pathlib.py\", line 1044, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'validation-output/mega/univariate/partial_GPCM_ML/Python_INFORMATION.json'\n"
+    },
+    "partial_GRM_ML": {
+      "passed": false,
+      "error": "Traceback (most recent call last):\n  File \"/home/runner/work/psikoanaliz/psikoanaliz/validation/mega_scientific_closure/compare_univariate.py\", line 9, in <module>\n    cfg=json.loads((d/\"CONFIG.json\").read_text());P=json.loads((d/\"Python_INFORMATION.json\").read_text());R=json.loads((d/\"R_INFORMATION.json\").read_text());assert P[\"preflight\"]and R[\"passed\"],R.get(\"error\")\n                                                                                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: paramgap <= 0.001 is not TRUE\n"
+    },
+    "partial_NRM_ML": {
+      "passed": false,
+      "error": "Traceback (most recent call last):\n  File \"/home/runner/work/psikoanaliz/psikoanaliz/validation/mega_scientific_closure/compare_univariate.py\", line 9, in <module>\n    cfg=json.loads((d/\"CONFIG.json\").read_text());P=json.loads((d/\"Python_INFORMATION.json\").read_text());R=json.loads((d/\"R_INFORMATION.json\").read_text());assert P[\"preflight\"]and R[\"passed\"],R.get(\"error\")\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/pathlib.py\", line 1058, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/pathlib.py\", line 1044, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'validation-output/mega/univariate/partial_NRM_ML/CONFIG.json'\n"
+    },
+    "partial_PCM_ML": {
+      "passed": false,
+      "error": "Traceback (most recent call last):\n  File \"/home/runner/work/psikoanaliz/psikoanaliz/validation/mega_scientific_closure/compare_univariate.py\", line 9, in <module>\n    cfg=json.loads((d/\"CONFIG.json\").read_text());P=json.loads((d/\"Python_INFORMATION.json\").read_text());R=json.loads((d/\"R_INFORMATION.json\").read_text());assert P[\"preflight\"]and R[\"passed\"],R.get(\"error\")\n                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/pathlib.py\", line 1058, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/pathlib.py\", line 1044, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'validation-output/mega/univariate/partial_PCM_ML/Python_INFORMATION.json'\n"
+    }
+  },
+  "status": "Matched actual R probtrace likelihood optimized independently using stats::optim, physical stats priors, complete joint fixed-latent curvature; not universal/inferential certification",
+  "original_gates_unchanged": true
+}
