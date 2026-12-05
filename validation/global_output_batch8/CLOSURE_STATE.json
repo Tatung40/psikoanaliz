@@ -1,5 +1,5 @@
 {
-  "phase": "PRODUCTION_ACCEPTANCE_REQUESTED",
+  "phase": "PRODUCTION_COLLECTION_RECOVERY_REQUESTED",
   "branch": "development/global-scientific-batch8",
   "baseline": "75d33037ecd667cbfb2f158736a245d422c5b039",
   "protocol": "404378bb6679cdbbb7727b43a0bc03053a29ab82",
@@ -9,8 +9,10 @@
   "cold_2PL": "WITHHELD_RUNTIME_GATE",
   "scientific_item_calibrations": 0,
   "Monte_Carlo": 0,
-  "production_request_revision": 1,
+  "production_request_revision": 2,
   "production_head": "GitHub exact branch REQUEST_PRODUCTION revision1",
   "PR": null,
-  "source_of_truth": "GitHub actual exact head and workflow state; do not duplicate reference or requests"
+  "source_of_truth": "GitHub actual exact head and workflow state; do not duplicate reference or requests",
+  "initial_software_run": 47530351735,
+  "initial_software_fits": 0
 }

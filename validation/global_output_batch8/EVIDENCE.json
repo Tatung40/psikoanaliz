@@ -402,7 +402,9 @@
         ],
         "error": "TimeoutError: Prospective 10-second continuation bound",
         "seconds": 10.047950514000007
-      }
+      },
+      "root_cause": "Prospectively bounded native continuation timed out during subsequent verification; the conditional R comparison was NOT EXECUTED.",
+      "final_candidate_KKT": "UNKNOWN; original EM FitResult returned unchanged."
     }
   },
   "new_item_calibrations": 0,

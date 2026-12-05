@@ -38,5 +38,9 @@ def test_inventory_and_runtime_are_explicit():
  d=build();assert d["total_cells"]==699 and not d["platform_exhaustive"]
  assert d["counts_after"]["REQUIRES INFERENTIAL VALIDATION"]==101 and d["counts_after"]["UNSUPPORTED RUNTIME"]==75
  assert d["global_avoidable_withholding_count"]is None
+ for c in d["cells"]:
+  if c["before"]!=c["after"]:assert(c["module"],c["model"],c["estimator"],c["data_condition"])==("MIRT","MRasch3D_CFA","ML","complete")and c["output"]in("item_SE_vector","full_item_covariance")
+ if(HERE/"PRODUCTION_EVIDENCE.json").is_file():
+  assert d["new_limited_cells"]==2 and d["counts_after"]["AVAILABLE WITH LIMITED EVIDENCE"]==81 and d["counts_after"]["REQUIRES NUMERICAL VALIDATION"]==97
  call=dict(module="core.irt_mirt_3d_information",function="enrich")
  for f in("EVIDENCE.json","PROTOCOL.json"):assert HERE/f in _runtime_assets([call])

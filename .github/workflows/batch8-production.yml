@@ -18,7 +18,7 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - name: Cached reference adapter, original cold refusal and one real first-click replay
         run: |
-          python -m pytest -q tests/test_global_output_batch8.py \
+          python -m pytest --import-mode=importlib -q tests/test_global_output_batch8.py \
             'validation/global_output_batch7/production_contract.py::test_cached_actual_adapter_all_joint_coordinates_and_no_refit[Rasch]' \
             validation/global_output_batch7/production_contract.py::test_preserved_cold_2PL_stationarity_gate_refuses_without_refitting \
             validation/global_output_batch8/production_contract.py \

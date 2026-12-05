@@ -22,3 +22,5 @@ Pending actual targeted adapter/export and one genuine Rasch first-click/numeric
 Historical699 denominator unchanged. Only the two Rasch complete ML cells may advance after successful integration. Existing2PL cells are not duplicated.
 Scientific item calibration campaigns0; MonteCarlo0. Local saved-endpoint continuation attempt1 (parameter-update trial, not item-calibration campaign); software acceptance fits counted separately after actual execution.
 No private/person-level raw uploads. Historical certificates, failures, inference gates, thresholds, estimator bounds/defaults unchanged.
+
+Initial software run47530351735 failed during pytest collection because both Batch7/8 files shared basename production_contract.py under prepend import mode. Zero software fits/tests ran. The narrow new workflow uses documented --import-mode=importlib; all scientific/output assertions retained. Recovery requestrevision2 runs only the same affected software contracts, no R or continuation.
