@@ -1,0 +1,35 @@
+name: Batch 7 cached raw audit
+on:
+  push:
+    branches: [development/global-scientific-batch7]
+    paths: ['validation/global_output_batch7/REQUEST_RECOVERY.json']
+permissions: {contents: read, actions: read}
+jobs:
+  cached-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: batch7-Rasch-raw-aa9a1158e13133215868360e23b2d20c110d6457
+          run-id: 47487220646
+          github-token: ${{ github.token }}
+          path: existing
+      - name: Recover actual raw bytes and audit Hessian only, no reference rerun
+        run: |
+          python - <<'PY'
+          import base64,hashlib,json,math,zlib
+          from pathlib import Path
+          files={}
+          for p in sorted(Path("existing").rglob("*")):
+              if not p.is_file():continue
+              b=p.read_bytes()
+              files[p.name]=dict(sha256=hashlib.sha256(b).hexdigest(),bytes=len(b),zlib_base64=base64.b64encode(zlib.compress(b,9)).decode())
+          find=lambda name:next(Path("existing").rglob(name))
+          load=lambda name:json.loads(find(name).read_text())
+          h=load("R_RAW_HESSIANS.json");A=h["H"];B=h["H2"];n=len(A)
+          candidates=sorted(((abs(A[i][j]-B[i][j])/math.sqrt(abs(A[i][i]*A[j][j])),i,j,A[i][j],B[i][j])for i in range(n)for j in range(n)),reverse=True)
+          audit=dict(stability=load("R_STABILITY.json"),largest=candidates[:12],R_center=load("R_CENTER_DIAGNOSTICS.json"),Python={k:v for k,v in load("Python.json").items()if k not in("information","covariance","probability","free_parameter_masks")},execution=load("EXECUTION.json"),clock=load("CAMPAIGN_CLOCK.json"))
+          print("B7_OFFLINE_AUDIT="+json.dumps(audit))
+          print("B7_RECOVERED_RAW="+json.dumps(dict(model="Rasch",source_run=47487220646,artifact=15918674200,files=files),separators=(",",":")))
+          PY
