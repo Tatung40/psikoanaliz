@@ -1,0 +1,17 @@
+name: Mega completed masked raw archive
+on:
+  push:
+    branches: [development/mega-scientific-closure]
+    paths: ['validation/mega_scientific_closure/REQUEST_MASKED_ARCHIVE.json']
+permissions: {contents: read, actions: read}
+jobs:
+  cached-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: mega-final-masked-raw, run-id: 47539238834, github-token: "${{ github.token }}", path: raw}
+      - uses: actions/download-artifact@v4
+        with: {name: mega-final-masked-comparisons, run-id: 47539238834, github-token: "${{ github.token }}", path: comparison}
+      - run: python validation/mega_scientific_closure/archive_masked.py
