@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "baseline": "4536fe017946c17fd6be4ca06c0014c5225f42ab",
+  "policy": "validation/SCIENTIFIC_CERTIFICATION_POLICY.md",
+  "objective": "Two shared mechanisms; no projected inventory promotion",
+  "budget": {
+    "reference_campaign_wall_seconds": 7200,
+    "workers": 2,
+    "threads_each": 1,
+    "early_stop": "shared prerequisite failure; one attempt/profile",
+    "profile_reference_seconds": 900
+  },
+  "A1": {
+    "profiles": [
+      "SG_linear",
+      "EG_equipercentile",
+      "SG_equipercentile",
+      "kernel_SG",
+      "kernel_NEAT"
+    ],
+    "apis": [
+      "equate2.0.9::sglse (audit; documented implementation returns NULL)",
+      "equate::bootstrap.freqtab",
+      "equate::sample.freqtab (capture common frequency draws by identical seed replay)",
+      "kequate1.6.4::kequate/getSee/getEquating/getH"
+    ],
+    "bootstrap": {
+      "reps": 64,
+      "seed": 2026120501,
+      "draws": "One native R bootstrap invocation per profile; regenerate its identical frequency-draw stream at same seed for Python paired comparisons. SG retains joint counts; EG independent groups. No coverage inference.",
+      "smoothing": "none"
+    },
+    "kernel": {
+      "kernel": "gaussian",
+      "design": "SG and NEAT_CE",
+      "frequency": "positive deterministic synthetic joint frequency fixtures; saturated multinomial design matrix, observed sample N-1 moments; no presmoothing restriction",
+      "uncertainty": "analytic plug-in multinomial SEE conditional on bandwidth; paired within-group/cross-marginal covariance included; independent NEAT groups; no CI"
+    },
+    "gates": {
+      "counts": "exact",
+      "bootstrap_point_max": 1e-8,
+      "bootstrap_SEE_max": 1e-9,
+      "kernel_point_existing": 0.00001,
+      "kernel_bandwidth_existing": 0.000001,
+      "kernel_SEE_absolute": 0.000001,
+      "kernel_SEE_relative": 0.00001,
+      "kernel_fixed_settings_SEE_max": 1e-10
+    }
+  },
+  "A2": {
+    "apis": "equateIRT2.5.2 modIRT(var=),direc,varAB; documented per-family support audited separately; plink/equateMultiple alternatives inspected if necessary",
+    "prerequisites": "Two genuine form-specific stationary identified joint ML likelihood covariances tied to actual response data, complete free masks/order, valid cross-form assumptions. No MAP/diagonal/synthetic covariance placeholders.",
+    "stop": "Missing matched form covariance => WITHHOLD; no item calibration campaign merely to manufacture linking prerequisite.",
+    "gates": {
+      "AB_max": 0.00001,
+      "SE_absolute": 0.00001,
+      "SE_relative": 0.001,
+      "covariance_standardized": 0.001
+    }
+  },
+  "B": {
+    "pilot": "Reuse independently calibrated validation/mirt_missing/EVIDENCE.json M2PL_MCAR center and data; ZERO refit for pilot",
+    "sequence": "Eligible2D observed-response profiles, then eligible3D, then supported1D. One attempt per shared mechanism/profile; fail shared kernel gate => stop expansion.",
+    "calibration": "Only if no suitable partial stationary archived center: minimal independently executed matched R/Python calibration on one fixed 5% Bernoulli mask of existing public synthetic dataset, mask seed2026120502, original identification/grid/bounds/prior. No R seeding substitution for native cold-fit claims. Pre-existing successful calibrations not repeated.",
+    "likelihood": "Missing terms exactly zero/excluded; never category/incorrect/imputed; informative participant IDs/order/masks preserved. Full missing persons explicitly suppressed; all-missing items/unidentified categories refused.",
+    "information": "Full observed-data joint item/latent-nuisance covariance; fixed zero means/unit latent variances, declared free correlations, structural masks; original GH15^q; no pseudoinverse.",
+    "criteria": "Existing calibration contracts apply separately from fixed-point covariance; no inference certificate from numerical agreement.",
+    "gates": {
+      "center_drift": 1e-12,
+      "probability": 1e-10,
+      "Jacobian": 1e-8,
+      "score_per_person": 0.00001,
+      "condition": 100000000,
+      "SE_absolute": 0.00001,
+      "SE_relative": 0.001,
+      "covariance_standardized": 0.001,
+      "Richardson_stability": 0.001,
+      "likelihood_identity": 0.000001
+    }
+  },
+  "artifacts": "Persist raw reference/config/versions/convergence/diagnostics BEFORE parsing; failures retained; no private/person-level uploads; public synthetic frequency draws permitted",
+  "production": "Only after green Batch8 main and independent gates: one consolidated PR, one actual inventory update, all eligible UI/Word/CSV/XLSX/scripts/ZIP, genuine first-click/replay/no-refit; no generic narratives",
+  "exclusions": [
+    "4PL",
+    "MIRT WLE",
+    "four-facet MFRM",
+    "large coverage/FWER MC",
+    "unvalidated inference promotion"
+  ],
+  "inventory": {
+    "denominator": 699,
+    "platform_exhaustive": false,
+    "prospective_upper_bounds_only": {
+      "numerical": 55,
+      "runtime": 27
+    },
+    "counts_promoted_only_from_actual_results": true
+  }
+}
