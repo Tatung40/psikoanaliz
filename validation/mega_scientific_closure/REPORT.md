@@ -38,3 +38,7 @@ Coverage Monte Carlo0; bootstrap3x64 is reported separately. Targeted software f
 Original shared reference budget15:26:24–17:26:24UTC; final new R outputs completed16:58:36UTC, within120minutes. Later work is cached parsing/software integration, with no new R experiment. Active/passive time was not separately metered.
 
 GLOBAL SCIENTIFIC CLOSURE: NO.
+
+## Canonical archival recovery
+Run47549665383 completed inventory generation, five fast scientific/provenance guards and both canonical generators before cancellation in its generated-file stdout step. All five complete base64 file payloads were recovered from job145766206576 logs and existing artifact15945003565; no successful experiment, acceptance test or generator was repeated. SHA256 values emitted with those actual files are retained in CANONICAL_ARCHIVE.json.
+Actual699-cell BEFORE:310validated/81limited/97numerical/101inferential/75runtime/13undefined/22NA. AFTER:310validated/130limited/63numerical/101inferential/60runtime/13undefined/22NA. Exactly49 new LIMITED cells:34 numerical and15 runtime; zero inferential promotions. Scoped avoidable withholding0; platform-global UNKNOWN.

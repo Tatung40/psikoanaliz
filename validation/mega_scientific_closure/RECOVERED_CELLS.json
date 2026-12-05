@@ -1,0 +1,345 @@
+[
+  {
+    "cell_id": "IRT|1PL_fixed|ML|regular_partial_outside_registered_inference_scope|item_b_curvature_SE",
+    "before": "UNSUPPORTED RUNTIME",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/U_EVIDENCE.json",
+    "scope": "Exact archived scalar partial profile:1PL fixed/common N1000/J10,2PL N1200/J10,PCM/NRM N500/J8/C4; GH61/max1000/tol1e-8/N01; regular stationary, unchanged physical priors."
+  },
+  {
+    "cell_id": "IRT|1PL_fixed|MAP|regular_partial_outside_registered_inference_scope|item_b_curvature_SE",
+    "before": "UNSUPPORTED RUNTIME",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/U_EVIDENCE.json",
+    "scope": "Exact archived scalar partial profile:1PL fixed/common N1000/J10,2PL N1200/J10,PCM/NRM N500/J8/C4; GH61/max1000/tol1e-8/N01; regular stationary, unchanged physical priors."
+  },
+  {
+    "cell_id": "IRT|1PL_common|ML|regular_partial_outside_registered_inference_scope|item_a_curvature_SE",
+    "before": "UNSUPPORTED RUNTIME",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/U_EVIDENCE.json",
+    "scope": "Exact archived scalar partial profile:1PL fixed/common N1000/J10,2PL N1200/J10,PCM/NRM N500/J8/C4; GH61/max1000/tol1e-8/N01; regular stationary, unchanged physical priors."
+  },
+  {
+    "cell_id": "IRT|1PL_common|ML|regular_partial_outside_registered_inference_scope|item_b_curvature_SE",
+    "before": "UNSUPPORTED RUNTIME",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/U_EVIDENCE.json",
+    "scope": "Exact archived scalar partial profile:1PL fixed/common N1000/J10,2PL N1200/J10,PCM/NRM N500/J8/C4; GH61/max1000/tol1e-8/N01; regular stationary, unchanged physical priors."
+  },
+  {
+    "cell_id": "IRT|1PL_common|MAP|regular_partial_outside_registered_inference_scope|item_a_curvature_SE",
+    "before": "UNSUPPORTED RUNTIME",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/U_EVIDENCE.json",
+    "scope": "Exact archived scalar partial profile:1PL fixed/common N1000/J10,2PL N1200/J10,PCM/NRM N500/J8/C4; GH61/max1000/tol1e-8/N01; regular stationary, unchanged physical priors."
+  },
+  {
+    "cell_id": "IRT|1PL_common|MAP|regular_partial_outside_registered_inference_scope|item_b_curvature_SE",
+    "before": "UNSUPPORTED RUNTIME",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/U_EVIDENCE.json",
+    "scope": "Exact archived scalar partial profile:1PL fixed/common N1000/J10,2PL N1200/J10,PCM/NRM N500/J8/C4; GH61/max1000/tol1e-8/N01; regular stationary, unchanged physical priors."
+  },
+  {
+    "cell_id": "IRT|2PL|ML|regular_partial_outside_registered_inference_scope|item_a_curvature_SE",
+    "before": "UNSUPPORTED RUNTIME",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/U_EVIDENCE.json",
+    "scope": "Exact archived scalar partial profile:1PL fixed/common N1000/J10,2PL N1200/J10,PCM/NRM N500/J8/C4; GH61/max1000/tol1e-8/N01; regular stationary, unchanged physical priors."
+  },
+  {
+    "cell_id": "IRT|2PL|ML|regular_partial_outside_registered_inference_scope|item_b_curvature_SE",
+    "before": "UNSUPPORTED RUNTIME",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/U_EVIDENCE.json",
+    "scope": "Exact archived scalar partial profile:1PL fixed/common N1000/J10,2PL N1200/J10,PCM/NRM N500/J8/C4; GH61/max1000/tol1e-8/N01; regular stationary, unchanged physical priors."
+  },
+  {
+    "cell_id": "IRT|2PL|MAP|regular_partial_outside_registered_inference_scope|item_a_curvature_SE",
+    "before": "UNSUPPORTED RUNTIME",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/U_EVIDENCE.json",
+    "scope": "Exact archived scalar partial profile:1PL fixed/common N1000/J10,2PL N1200/J10,PCM/NRM N500/J8/C4; GH61/max1000/tol1e-8/N01; regular stationary, unchanged physical priors."
+  },
+  {
+    "cell_id": "IRT|2PL|MAP|regular_partial_outside_registered_inference_scope|item_b_curvature_SE",
+    "before": "UNSUPPORTED RUNTIME",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/U_EVIDENCE.json",
+    "scope": "Exact archived scalar partial profile:1PL fixed/common N1000/J10,2PL N1200/J10,PCM/NRM N500/J8/C4; GH61/max1000/tol1e-8/N01; regular stationary, unchanged physical priors."
+  },
+  {
+    "cell_id": "IRT|PCM|ML|other_regular_partial|item_steps_SE",
+    "before": "UNSUPPORTED RUNTIME",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/U_EVIDENCE.json",
+    "scope": "Exact archived scalar partial profile:1PL fixed/common N1000/J10,2PL N1200/J10,PCM/NRM N500/J8/C4; GH61/max1000/tol1e-8/N01; regular stationary, unchanged physical priors."
+  },
+  {
+    "cell_id": "IRT|PCM|ML|other_regular_partial|full_item_covariance",
+    "before": "UNSUPPORTED RUNTIME",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/U_EVIDENCE.json",
+    "scope": "Exact archived scalar partial profile:1PL fixed/common N1000/J10,2PL N1200/J10,PCM/NRM N500/J8/C4; GH61/max1000/tol1e-8/N01; regular stationary, unchanged physical priors."
+  },
+  {
+    "cell_id": "IRT|NRM|ML|other_regular_partial|item_category_slopes_SE",
+    "before": "UNSUPPORTED RUNTIME",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/U_EVIDENCE.json",
+    "scope": "Exact archived scalar partial profile:1PL fixed/common N1000/J10,2PL N1200/J10,PCM/NRM N500/J8/C4; GH61/max1000/tol1e-8/N01; regular stationary, unchanged physical priors."
+  },
+  {
+    "cell_id": "IRT|NRM|ML|other_regular_partial|item_category_intercepts_SE",
+    "before": "UNSUPPORTED RUNTIME",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/U_EVIDENCE.json",
+    "scope": "Exact archived scalar partial profile:1PL fixed/common N1000/J10,2PL N1200/J10,PCM/NRM N500/J8/C4; GH61/max1000/tol1e-8/N01; regular stationary, unchanged physical priors."
+  },
+  {
+    "cell_id": "IRT|NRM|ML|other_regular_partial|full_item_covariance",
+    "before": "UNSUPPORTED RUNTIME",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/U_EVIDENCE.json",
+    "scope": "Exact archived scalar partial profile:1PL fixed/common N1000/J10,2PL N1200/J10,PCM/NRM N500/J8/C4; GH61/max1000/tol1e-8/N01; regular stationary, unchanged physical priors."
+  },
+  {
+    "cell_id": "MIRT|M2PL2D_CFA|ML|partial|full_item_covariance",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/B_EVIDENCE.json",
+    "scope": "Exact registered2D/3D GH15^q pure-item partial profiles, zero means/unit variances/free correlations; all observed-response/full nuisance cross blocks; regular stationary runtime only. M2PL2D uses originalN400/J10 cached calibration."
+  },
+  {
+    "cell_id": "MIRT|M2PL2D_CFA|ML|partial|item_SE_vector",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/B_EVIDENCE.json",
+    "scope": "Exact registered2D/3D GH15^q pure-item partial profiles, zero means/unit variances/free correlations; all observed-response/full nuisance cross blocks; regular stationary runtime only. M2PL2D uses originalN400/J10 cached calibration."
+  },
+  {
+    "cell_id": "MIRT|M2PL3D_CFA|ML|partial|full_item_covariance",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/B_EVIDENCE.json",
+    "scope": "Exact registered2D/3D GH15^q pure-item partial profiles, zero means/unit variances/free correlations; all observed-response/full nuisance cross blocks; regular stationary runtime only. M2PL2D uses originalN400/J10 cached calibration."
+  },
+  {
+    "cell_id": "MIRT|M2PL3D_CFA|ML|partial|item_SE_vector",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/B_EVIDENCE.json",
+    "scope": "Exact registered2D/3D GH15^q pure-item partial profiles, zero means/unit variances/free correlations; all observed-response/full nuisance cross blocks; regular stationary runtime only. M2PL2D uses originalN400/J10 cached calibration."
+  },
+  {
+    "cell_id": "MIRT|MGRM2D_CFA|ML|partial|full_item_covariance",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/B_EVIDENCE.json",
+    "scope": "Exact registered2D/3D GH15^q pure-item partial profiles, zero means/unit variances/free correlations; all observed-response/full nuisance cross blocks; regular stationary runtime only. M2PL2D uses originalN400/J10 cached calibration."
+  },
+  {
+    "cell_id": "MIRT|MGRM2D_CFA|ML|partial|item_SE_vector",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/B_EVIDENCE.json",
+    "scope": "Exact registered2D/3D GH15^q pure-item partial profiles, zero means/unit variances/free correlations; all observed-response/full nuisance cross blocks; regular stationary runtime only. M2PL2D uses originalN400/J10 cached calibration."
+  },
+  {
+    "cell_id": "MIRT|MGRM3D_CFA|ML|partial|full_item_covariance",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/B_EVIDENCE.json",
+    "scope": "Exact registered2D/3D GH15^q pure-item partial profiles, zero means/unit variances/free correlations; all observed-response/full nuisance cross blocks; regular stationary runtime only. M2PL2D uses originalN400/J10 cached calibration."
+  },
+  {
+    "cell_id": "MIRT|MGRM3D_CFA|ML|partial|item_SE_vector",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/B_EVIDENCE.json",
+    "scope": "Exact registered2D/3D GH15^q pure-item partial profiles, zero means/unit variances/free correlations; all observed-response/full nuisance cross blocks; regular stationary runtime only. M2PL2D uses originalN400/J10 cached calibration."
+  },
+  {
+    "cell_id": "MIRT|MGPCM2D_CFA|ML|partial|full_item_covariance",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/B_EVIDENCE.json",
+    "scope": "Exact registered2D/3D GH15^q pure-item partial profiles, zero means/unit variances/free correlations; all observed-response/full nuisance cross blocks; regular stationary runtime only. M2PL2D uses originalN400/J10 cached calibration."
+  },
+  {
+    "cell_id": "MIRT|MGPCM2D_CFA|ML|partial|item_SE_vector",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/B_EVIDENCE.json",
+    "scope": "Exact registered2D/3D GH15^q pure-item partial profiles, zero means/unit variances/free correlations; all observed-response/full nuisance cross blocks; regular stationary runtime only. M2PL2D uses originalN400/J10 cached calibration."
+  },
+  {
+    "cell_id": "MIRT|MGPCM3D_CFA|ML|partial|full_item_covariance",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/B_EVIDENCE.json",
+    "scope": "Exact registered2D/3D GH15^q pure-item partial profiles, zero means/unit variances/free correlations; all observed-response/full nuisance cross blocks; regular stationary runtime only. M2PL2D uses originalN400/J10 cached calibration."
+  },
+  {
+    "cell_id": "MIRT|MGPCM3D_CFA|ML|partial|item_SE_vector",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/B_EVIDENCE.json",
+    "scope": "Exact registered2D/3D GH15^q pure-item partial profiles, zero means/unit variances/free correlations; all observed-response/full nuisance cross blocks; regular stationary runtime only. M2PL2D uses originalN400/J10 cached calibration."
+  },
+  {
+    "cell_id": "MIRT|MPCM2D_CFA|ML|partial|full_item_covariance",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/B_EVIDENCE.json",
+    "scope": "Exact registered2D/3D GH15^q pure-item partial profiles, zero means/unit variances/free correlations; all observed-response/full nuisance cross blocks; regular stationary runtime only. M2PL2D uses originalN400/J10 cached calibration."
+  },
+  {
+    "cell_id": "MIRT|MPCM2D_CFA|ML|partial|item_SE_vector",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/B_EVIDENCE.json",
+    "scope": "Exact registered2D/3D GH15^q pure-item partial profiles, zero means/unit variances/free correlations; all observed-response/full nuisance cross blocks; regular stationary runtime only. M2PL2D uses originalN400/J10 cached calibration."
+  },
+  {
+    "cell_id": "MIRT|MPCM3D_CFA|ML|partial|full_item_covariance",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/B_EVIDENCE.json",
+    "scope": "Exact registered2D/3D GH15^q pure-item partial profiles, zero means/unit variances/free correlations; all observed-response/full nuisance cross blocks; regular stationary runtime only. M2PL2D uses originalN400/J10 cached calibration."
+  },
+  {
+    "cell_id": "MIRT|MPCM3D_CFA|ML|partial|item_SE_vector",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/B_EVIDENCE.json",
+    "scope": "Exact registered2D/3D GH15^q pure-item partial profiles, zero means/unit variances/free correlations; all observed-response/full nuisance cross blocks; regular stationary runtime only. M2PL2D uses originalN400/J10 cached calibration."
+  },
+  {
+    "cell_id": "MIRT|MRasch2D_CFA|ML|partial|full_item_covariance",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/B_EVIDENCE.json",
+    "scope": "Exact registered2D/3D GH15^q pure-item partial profiles, zero means/unit variances/free correlations; all observed-response/full nuisance cross blocks; regular stationary runtime only. M2PL2D uses originalN400/J10 cached calibration."
+  },
+  {
+    "cell_id": "MIRT|MRasch2D_CFA|ML|partial|item_SE_vector",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/B_EVIDENCE.json",
+    "scope": "Exact registered2D/3D GH15^q pure-item partial profiles, zero means/unit variances/free correlations; all observed-response/full nuisance cross blocks; regular stationary runtime only. M2PL2D uses originalN400/J10 cached calibration."
+  },
+  {
+    "cell_id": "MIRT|MRasch3D_CFA|ML|partial|full_item_covariance",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/B_EVIDENCE.json",
+    "scope": "Exact registered2D/3D GH15^q pure-item partial profiles, zero means/unit variances/free correlations; all observed-response/full nuisance cross blocks; regular stationary runtime only. M2PL2D uses originalN400/J10 cached calibration."
+  },
+  {
+    "cell_id": "MIRT|MRasch3D_CFA|ML|partial|item_SE_vector",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/B_EVIDENCE.json",
+    "scope": "Exact registered2D/3D GH15^q pure-item partial profiles, zero means/unit variances/free correlations; all observed-response/full nuisance cross blocks; regular stationary runtime only. M2PL2D uses originalN400/J10 cached calibration."
+  },
+  {
+    "cell_id": "MIRT|MNRM2D_CFA|ML|partial|full_item_covariance",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/B_EVIDENCE.json",
+    "scope": "Exact registered2D/3D GH15^q pure-item partial profiles, zero means/unit variances/free correlations; all observed-response/full nuisance cross blocks; regular stationary runtime only. M2PL2D uses originalN400/J10 cached calibration."
+  },
+  {
+    "cell_id": "MIRT|MNRM2D_CFA|ML|partial|item_SE_vector",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/B_EVIDENCE.json",
+    "scope": "Exact registered2D/3D GH15^q pure-item partial profiles, zero means/unit variances/free correlations; all observed-response/full nuisance cross blocks; regular stationary runtime only. M2PL2D uses originalN400/J10 cached calibration."
+  },
+  {
+    "cell_id": "Equating|2PL|Haebara|matched_anchor_complete|link_SE_A",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/L_EVIDENCE.json",
+    "scope": "1PL fixed mean shift or2PL Haebara/Stocking-Lord; exact full ML form covariance profiles, independent cohorts, all anchors, D1/GH30/N01. No CI/coverage."
+  },
+  {
+    "cell_id": "Equating|2PL|Haebara|matched_anchor_complete|link_SE_B",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/L_EVIDENCE.json",
+    "scope": "1PL fixed mean shift or2PL Haebara/Stocking-Lord; exact full ML form covariance profiles, independent cohorts, all anchors, D1/GH30/N01. No CI/coverage."
+  },
+  {
+    "cell_id": "Equating|2PL|Haebara|matched_anchor_complete|link_covariance_AB",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/L_EVIDENCE.json",
+    "scope": "1PL fixed mean shift or2PL Haebara/Stocking-Lord; exact full ML form covariance profiles, independent cohorts, all anchors, D1/GH30/N01. No CI/coverage."
+  },
+  {
+    "cell_id": "Equating|2PL|Stocking-Lord|matched_anchor_complete|link_SE_A",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/L_EVIDENCE.json",
+    "scope": "1PL fixed mean shift or2PL Haebara/Stocking-Lord; exact full ML form covariance profiles, independent cohorts, all anchors, D1/GH30/N01. No CI/coverage."
+  },
+  {
+    "cell_id": "Equating|2PL|Stocking-Lord|matched_anchor_complete|link_SE_B",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/L_EVIDENCE.json",
+    "scope": "1PL fixed mean shift or2PL Haebara/Stocking-Lord; exact full ML form covariance profiles, independent cohorts, all anchors, D1/GH30/N01. No CI/coverage."
+  },
+  {
+    "cell_id": "Equating|2PL|Stocking-Lord|matched_anchor_complete|link_covariance_AB",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/L_EVIDENCE.json",
+    "scope": "1PL fixed mean shift or2PL Haebara/Stocking-Lord; exact full ML form covariance profiles, independent cohorts, all anchors, D1/GH30/N01. No CI/coverage."
+  },
+  {
+    "cell_id": "Equating|1PL_fixed|A=1_mean_shift|matched_anchor_complete|link_SE_B",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/L_EVIDENCE.json",
+    "scope": "1PL fixed mean shift or2PL Haebara/Stocking-Lord; exact full ML form covariance profiles, independent cohorts, all anchors, D1/GH30/N01. No CI/coverage."
+  },
+  {
+    "cell_id": "Equating|observed_score|SG_linear|registered_frequency_input|equated_score_SEE",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/A_EVIDENCE.json",
+    "scope": "Three64-replicate same-draw bootstrap profiles; two positive saturated joint multinomial Gauss SG/NEAT-CE bandwidth-conditional profiles. No CI coverage."
+  },
+  {
+    "cell_id": "Equating|observed_score|EG_equipercentile|registered_frequency_input|equated_score_SEE",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/A_EVIDENCE.json",
+    "scope": "Three64-replicate same-draw bootstrap profiles; two positive saturated joint multinomial Gauss SG/NEAT-CE bandwidth-conditional profiles. No CI coverage."
+  },
+  {
+    "cell_id": "Equating|observed_score|SG_equipercentile|registered_frequency_input|equated_score_SEE",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/A_EVIDENCE.json",
+    "scope": "Three64-replicate same-draw bootstrap profiles; two positive saturated joint multinomial Gauss SG/NEAT-CE bandwidth-conditional profiles. No CI coverage."
+  },
+  {
+    "cell_id": "Equating|observed_score|kernel_SG|registered_frequency_input|equated_score_SEE",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/A_EVIDENCE.json",
+    "scope": "Three64-replicate same-draw bootstrap profiles; two positive saturated joint multinomial Gauss SG/NEAT-CE bandwidth-conditional profiles. No CI coverage."
+  },
+  {
+    "cell_id": "Equating|observed_score|kernel_NEAT|registered_frequency_input|equated_score_SEE",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/mega_scientific_closure/A_EVIDENCE.json",
+    "scope": "Three64-replicate same-draw bootstrap profiles; two positive saturated joint multinomial Gauss SG/NEAT-CE bandwidth-conditional profiles. No CI coverage."
+  }
+]

@@ -1,5 +1,5 @@
 {
-  "phase": "TARGETED_ACCEPTANCE_COMPLETE_CANONICAL_GENERATION_PENDING",
+  "phase": "READY_FOR_PR",
   "branch": "development/mega-scientific-closure",
   "main_baseline": "4536fe017946c17fd6be4ca06c0014c5225f42ab",
   "last_tested_production_head": "4fb3de5bf86d676306861b5dde49f490001047c2",
@@ -36,5 +36,30 @@
   "platform_exhaustive": false,
   "PR": null,
   "required_CI": "NOT_STARTED",
-  "owner_guard": "One consolidated PR only; exact-head mandatory CI green before squash merge; no further scientific reference attempts."
+  "owner_guard": "One consolidated PR only; exact-head mandatory CI green before squash merge; no further scientific reference attempts.",
+  "canonical_generation_run": 47549665383,
+  "canonical_archive_artifact": 15945003565,
+  "canonical_archival_recovery": "All five complete generated-file base64 payloads recovered from cancelled job145766206576 logs; existing artifact retained. No generation or successful acceptance repeated.",
+  "counts_before": {
+    "validated": 310,
+    "limited": 81,
+    "numerical": 97,
+    "inferential": 101,
+    "runtime": 75,
+    "undefined": 13,
+    "not_applicable": 22
+  },
+  "counts_after": {
+    "validated": 310,
+    "limited": 130,
+    "numerical": 63,
+    "inferential": 101,
+    "runtime": 60,
+    "undefined": 13,
+    "not_applicable": 22
+  },
+  "new_limited_cells": 49,
+  "recovered_numerical": 34,
+  "recovered_runtime": 15,
+  "inferential_cells_closed": 0
 }

@@ -133,10 +133,14 @@
       "core.equating_irt",
       "core.equating_kernel",
       "core.equating_kernel_uncertainty.kernel_eg_see",
+      "core.equating_link_uncertainty.fingerprint",
       "core.equating_scope.CTT_SCOPE",
       "core.equating_scope.IRT_SCOPE",
       "core.equating_scope.WITHHELD",
       "core.equating_scope.scope_label",
+      "core.equating_shared_uncertainty._fingerprint",
+      "core.equating_shared_uncertainty.bootstrap_frequency_see",
+      "core.equating_shared_uncertainty.joint_kernel_see",
       "core.equating_uncertainty.eg_linear_see"
     ],
     "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
@@ -232,6 +236,8 @@
   {
     "screen": "ui/irt_python_library_view.py",
     "core_imports": [
+      "core.equating_link_uncertainty.eligible_packet",
+      "core.equating_link_uncertainty.fingerprint",
       "core.irt_4pl_itemfit.cache_fingerprint",
       "core.irt_4pl_score_sets.score_set_table",
       "core.irt_b14.prepare_polytomous",
@@ -254,6 +260,9 @@
       "core.irt_global_fit.nested_lrt",
       "core.irt_library_diagnostics.library_fit_diagnostics",
       "core.irt_library_diagnostics.library_itemfit",
+      "core.irt_masked_univariate._data",
+      "core.irt_masked_univariate._profile",
+      "core.irt_masked_univariate.fingerprint",
       "core.irt_nominal_fit.export_bundle",
       "core.irt_nominal_fit.itemfit_table",
       "core.irt_person_abilities.person_abilities",
