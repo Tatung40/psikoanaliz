@@ -377,6 +377,20 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
         _binary_extras(saved,report,data,x,cols,id_col,model,rasch_tables,people=people,person_method=person_method)
     elif model in ('GRM','PCM','GPCM','NRM') and report.metadata.get('Yakınsama') is True and not report.errors:
         _polytomous_inference(saved,report,cols,model)
+    if not partial:
+        from core.equating_link_uncertainty import eligible_packet,fingerprint as linking_fingerprint
+        if eligible_packet(saved['outcome']):
+            packet_key=(saved['key'],linking_fingerprint())
+            if saved.get('sampling_packet',{}).get('key')!=packet_key:
+                try:
+                    from core.reproducible import public_call
+                    value=public_call('core.equating_link_uncertainty','sampling_packet',saved['outcome'],x.to_numpy(),list(cols))
+                    saved['sampling_packet']=dict(key=packet_key,value=value)
+                except(ValueError,TypeError,KeyError,AttributeError,np.linalg.LinAlgError):saved['sampling_packet']=dict(key=packet_key,value=None)
+            packet=saved['sampling_packet']['value']
+            if packet is not None:
+                import json
+                st.download_button('ML form kovaryans paketi',json.dumps(packet,ensure_ascii=False).encode(),model+'_ML_form.json','application/json',key='sampling_packet_'+model,on_click='ignore')
     _charts(report,outputs,charts,cols,model)
     if partial:_masked_outputs(saved,report,x,cols,people if outputs['persons']else None,person_method,data[id_col].tolist()if id_col in data else None)
     else:_academic_word(saved,model,cols,report.global_fit,people=people if outputs['persons'] else None,person_method=person_method)

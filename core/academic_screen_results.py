@@ -40,7 +40,7 @@ def domain(page):
 
 def primary(call):
     return (call['function'] not in R.PREFLIGHT_ONLY and
-            (call['module'],call['function']) not in {('core.irt_masked_univariate','curvature'),('core.irt_masked_univariate','observed_EAP')} and
+            (call['module'],call['function']) not in {('core.irt_masked_univariate','curvature'),('core.irt_masked_univariate','observed_EAP'),('core.equating_link_uncertainty','sampling_packet'),('core.equating_link_uncertainty','eligible_packet')} and
             (call['module'],call['function'])!=('core.ctt_dual_engine','item_guidance') and
             (call['module'],call['function'])!=('core.irt_multidim','report') and  # derived tables, never a new calibration
             not call['module'].startswith(POSTPROCESS))

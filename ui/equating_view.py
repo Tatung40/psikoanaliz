@@ -456,6 +456,8 @@ def poly_chain_compute(df, family):
 def render_irt(equate):
     page = "Test Eşitleme: MTK Puan Eşitleme" if equate else "Test Eşitleme: MTK Bağlantılama"
     st.subheader("🔄 MTK Puan Eşitleme" if equate else "🔄 MTK Ölçek Bağlantılama")
+    if not equate and st.radio("Bağlantılama girdisi",["Parametre tablosu","ML kalibrasyon paketleri"],key="eq_link_input",horizontal=True)=="ML kalibrasyon paketleri":
+        return render_sampling_link()
     family = st.selectbox("Model ailesi", list(FAMILIES), key=f"eq_irt_family_{equate}")
     st.caption("NRM: yalnız Haebara bağlantılama (EXPERIMENTAL); puan eşitleme reddedilir. " + WITHHELD["NRM puan eşitleme; NRM Ortalama/Ortalama, Ortalama/Sigma, Stocking–Lord"])
     kind = FAMILIES[family][0]
@@ -608,3 +610,22 @@ def render_scope():
 def render(page):
     {"Test Eşitleme: KTK": render_ctt, "Test Eşitleme: MTK Bağlantılama": lambda: render_irt(False),
      "Test Eşitleme: MTK Puan Eşitleme": lambda: render_irt(True), "Test Eşitleme: Kapsam ve Sertifika": render_scope}[page]()
+
+def render_sampling_link():
+    from core.equating_link_uncertainty import fingerprint
+    from core.reproducible import public_call
+    page="Test Eşitleme: MTK Bağlantılama (ML belirsizliği)"
+    first=st.file_uploader("X — ML form paketi",type=["json"],key="eq_sampling_x")
+    second=st.file_uploader("Y — ML form paketi",type=["json"],key="eq_sampling_y")
+    if first is None or second is None:return
+    try:
+        x,y=json.loads(first.getvalue()),json.loads(second.getvalue())
+        methods=["mean (A=1)"]if x.get("model")=="1PL_fixed"else["haebara","stocking-lord"]
+        method=st.selectbox("Bağlantılama yöntemi",methods,format_func=LINK_TR.get,key="eq_sampling_method")
+        independent=st.checkbox("Formlar farklı, bağımsız katılımcı kohortlarından kalibre edildi.",key="eq_sampling_independent")
+        if st.button("Bağlantılama ve belirsizliği hesapla",key="eq_sampling_run"):st.session_state["eq_sampling_requested"]=True
+        if not st.session_state.get("eq_sampling_requested"):return
+        entry=_cached(page,_hash(x,y,method,independent,fingerprint()),lambda:public_call("core.equating_link_uncertainty","link",x,y,method,independent_forms_declared=independent))
+    except(ValueError,KeyError,TypeError)as exc:
+        st.error(str(exc));return
+    _show(entry["result"]);_exports(page,"ML Bağlantılama Belirsizliği",entry,"tcc")

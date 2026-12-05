@@ -539,6 +539,10 @@ def _runtime_assets(calls):
         for relative in ('validation/mega_scientific_closure/U_EVIDENCE.json','validation/mega_scientific_closure/univariate_kernel.py','validation/global_output_batch5/joint_kernel.py','validation/binary_methods/EVIDENCE.json'):
             asset=ROOT/relative
             if asset.is_file() and asset not in assets:assets.append(asset)
+    if modules.intersection({'core.equating_link_uncertainty','ui.equating_view'}):
+        for relative in ('validation/mega_scientific_closure/L_EVIDENCE.json','validation/mega_scientific_closure/U_EVIDENCE.json','validation/mega_scientific_closure/link_kernel.py','validation/mega_scientific_closure/univariate_kernel.py','validation/global_output_batch5/joint_kernel.py'):
+            asset=ROOT/relative
+            if asset.is_file() and asset not in assets:assets.append(asset)
     person_needed=any(c.get('module') in ('core.irt_binary_persons','core.irt_binary_patterns') for c in calls)
     person_proof=ROOT/'validation'/'evidence'/'irt_closure'/'P2_CERTIFICATION.json'
     if person_needed and person_proof.is_file():assets.append(person_proof)
