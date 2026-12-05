@@ -12,7 +12,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: batch6-production
-          run-id: 47416886318
+          run-id: 47453586253
           github-token: ${{ github.token }}
           path: existing
       - name: Inspect actual recorded timings only; zero fits/scoring/R
@@ -22,8 +22,13 @@ jobs:
           from pathlib import Path
           rows=[]
           for p in sorted(Path("existing").rglob("*.json")):
-              if not p.name.startswith(("COLD_", "REFERENCE_")): continue
-              d=json.loads(p.read_text());m=d.get("metadata",d)
+              if not p.name.startswith(("COLD_", "REFERENCE_", "REPLAY_")): continue
+              d=json.loads(p.read_text())
+              if p.name.startswith("REPLAY_"):
+                  rows.append(dict(file=p.name,data=d));continue
+              m=d.get("metadata",d)
               rows.append(dict(file=p.name,metadata={k:v for k,v in m.items()if any(w in k for w in("Joint_information","seconds","Converged","N","Items","Dimensions")) and k!="Joint_information_fingerprint"}))
+          for p in sorted(Path("existing").rglob("REPLAY_TIMING_*.txt")):
+              rows.append(dict(file=p.name,timing=p.read_text()))
           print("B6_CACHED_COST="+json.dumps(rows,ensure_ascii=False))
           PY
