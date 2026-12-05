@@ -1,0 +1,73 @@
+name: Mega II bounded new references
+on:
+  push:
+    branches: [development/mega-scientific-closure-ii]
+    paths: ['validation/mega_scientific_closure_ii/REQUEST.json']
+permissions: {contents: read, actions: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', RAYON_NUM_THREADS: '1'}
+jobs:
+  nominal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - uses: r-lib/actions/setup-r@v2
+        with: {r-version: '4.6.1', use-public-rspm: true}
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with: {packages: "any::mirt@1.48\nany::numDeriv\nany::mvtnorm\nany::jsonlite", cache-version: 2}
+      - run: python -m pip install -r requirements.txt
+      - run: |
+          python -m py_compile validation/mega_scientific_closure_ii/*.py
+          Rscript -e 'parse(file="validation/mega_scientific_closure_ii/nominal_reference.R")'
+          python validation/mega_scientific_closure_ii/execute_nominal.py
+      - name: Durable raw before comparison
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: megaII-A-raw, path: validation-output/megaII/NRM, if-no-files-found: error}
+      - run: python validation/mega_scientific_closure_ii/compare_nominal.py validation-output/megaII NRM
+      - run: python validation/mega_scientific_closure_ii/archive.py validation-output/megaII/NRM A
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: megaII-A-comparison, path: validation-output/megaII, if-no-files-found: error}
+  scalar-EM:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - uses: r-lib/actions/setup-r@v2
+        with: {r-version: '4.6.1', use-public-rspm: true}
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with: {packages: "any::mirt@1.48\nany::numDeriv\nany::jsonlite\nany::nloptr", cache-version: 2}
+      - run: python -m pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: {name: mega-univariate-R-raw, run-id: 47541868939, github-token: "${{ github.token }}", path: validation-output/mega/univariate}
+      - name: Restore original saved ML profiles only; no Native calibration or Hessian repeat
+        run: |
+          python - <<'PY'
+          import json,shutil
+          from pathlib import Path
+          root=Path("validation-output/mega/univariate")
+          keep={"partial_GRM_ML","partial_GPCM_ML","partial_3PL_ML"}
+          for p in root.iterdir():
+           if p.is_dir()and p.name not in keep:shutil.rmtree(p)
+          d=root/"partial_GPCM_ML"
+          old=json.loads((d/"NATIVE_EXECUTION.json").read_text())
+          assert not old["converged"]
+          (d/"MEGAII_SKIPPED.json").write_text(json.dumps(dict(reason="Original Native did not converge; no new documented Native route; no repeat",new_Native_fits=0,new_R_fits=0))+"\n")
+          PY
+          python -m py_compile validation/mega_scientific_closure_ii/*.py
+          Rscript -e 'parse(file="validation/mega_scientific_closure_ii/em_reference.R"); parse(file="validation/mega_scientific_closure_ii/em_optimization.R")'
+          python validation/mega_scientific_closure_ii/execute_em.py
+      - name: Durable raw before any new comparison
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: megaII-B-raw, path: validation-output/mega/univariate, if-no-files-found: error}
+      - run: python validation/mega_scientific_closure_ii/compare_em.py
+      - run: python validation/mega_scientific_closure_ii/archive.py validation-output/mega/univariate B
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: megaII-B-comparison, path: validation-output/megaII, if-no-files-found: error}

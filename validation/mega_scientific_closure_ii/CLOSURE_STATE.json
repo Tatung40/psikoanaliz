@@ -1,0 +1,12 @@
+{
+  "phase": "PROSPECTIVE_REFERENCE_READY",
+  "branch": "development/mega-scientific-closure-ii",
+  "baseline": "77f53a5701fa1b5746de9a6ee51cc1ddd17b5c83",
+  "PR262_merged": true,
+  "main_CI": "ALL_PASS",
+  "A_attempted": false,
+  "B_attempted": false,
+  "production_changed": false,
+  "inventory_promotions": 0,
+  "Monte_Carlo": 0
+}
