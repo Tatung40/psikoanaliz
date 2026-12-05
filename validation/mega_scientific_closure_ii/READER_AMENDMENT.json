@@ -1,0 +1,38 @@
+{
+  "status": "PROSPECTIVE BEFORE FIRST NOMINAL NUMERICAL/R EVALUATION",
+  "initial_run": 47574061707,
+  "initial_A_raw": 15955472179,
+  "initial_A_seconds": 0.568141632,
+  "initial_Native_information_evaluations": 0,
+  "initial_R_started": false,
+  "cached_API_audit_run": 47574670226,
+  "audit_job": 145845147475,
+  "diagnosis": "Archived model records only non-default free restrictions; intrinsic intercept reference-category mask supplied by real NominalResponseModel.free_parameter_masks. Read actual resolved property, never invent masks.",
+  "correction": "Replace serialized partial mask dictionary by actual runtime model.free_parameter_masks; assert exact complete item mask and parameter count75; no model parameter/identification change.",
+  "remaining_A_compute_seconds": 899.4,
+  "B_3PL": {
+    "status": "WITHHELD",
+    "actual_mirt_converged": false,
+    "cycles": 1000,
+    "secondary_diagnostic": "Unscaled numDeriv perturbation crossed very small positive guessing coordinate; does not erase actual nonconvergence.",
+    "no_new_attempt": true
+  },
+  "GRM_EAP": {
+    "status": "PROSPECTIVE FIXED-COEFFICIENT ONLY",
+    "item_calibrations": 0,
+    "maximum_seconds": 300,
+    "fixture": "39 deterministic mathematical response patterns, no participant records:32base4 patterns, two extremes, four explicit partial patterns, one blank",
+    "R": "mirt1.48::fscores EAP/SD,2001and4001nodes[-10,10]/N01",
+    "Python": "Native fscores EAP121/241/481; blank row suppressed before scoring",
+    "gates": {
+      "theta": 0.00001,
+      "SD": 0.00001,
+      "R_quad": 1e-8,
+      "Native_quad": 0.000001,
+      "center_drift": 1e-12,
+      "row_identity": true,
+      "observed_masks": true
+    },
+    "scope": "Support default conditional scoring in newly passing registered GRM partial ML profile; no extra inventory cell or inference certificate."
+  }
+}

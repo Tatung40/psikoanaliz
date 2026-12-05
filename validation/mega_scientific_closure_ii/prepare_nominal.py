@@ -19,7 +19,7 @@ try:
  assert a.shape==(12,4,3)and b.shape==(12,4)and np.all(a[:,0]==0)and np.all(b[:,0]==0)
  assert np.all(a[~np.broadcast_to(p[:,None,:],a.shape)]==0)and np.max(abs(a))<4.9999 and np.max(abs(b))<5.9999
  masks=dict(slopes=np.broadcast_to(p[:,None,:],a.shape).copy(),intercepts=np.ones(b.shape,bool));masks["slopes"][:,0]=False;masks["intercepts"][:,0]=False
- given=payload["model"].get("free_parameter_masks")
+ given=m.free_parameter_masks
  if given:
   for key,value in masks.items():assert np.array_equal(value,given[key])
  S=np.asarray(payload["latent_covariance"]);assert np.array_equal(np.diag(S),np.ones(3))and np.linalg.eigvalsh(S)[0]>0
