@@ -1,5 +1,5 @@
 {
-  "phase": "TARGETED_REPLAY_RECOVERY",
+  "phase": "TARGETED_REPLAY_RUNNING_WITH_API_FIX_PRESERVED",
   "baseline": "972e14b8b04a582ba5a301c36af4c3add3fa425c",
   "main_run": 47400256837,
   "main_job": 145276463675,
@@ -29,5 +29,17 @@
     "failed": 4,
     "cause": "60s equating replay subprocess limit; actual cold information18-30s plus report up to30s; no numerical gate failures"
   },
-  "cached_audit_run": 47424510302
+  "cached_audit_run": 47424510302,
+  "diagnostic_run": 47451287329,
+  "diagnostic_source": "49f049e8fb88cf348c6973590c3f7aa9804944db",
+  "corrected_api_source": "045f172ed3bb77afa8c0006b0d35477d3ccee0a8",
+  "corrected_api_trigger_pending": true,
+  "scientific_runs_must_not_repeat": [
+    47402027562
+  ],
+  "main_full_pytest": {
+    "passed": 2494,
+    "skipped": 39,
+    "run": 47400256837
+  }
 }
