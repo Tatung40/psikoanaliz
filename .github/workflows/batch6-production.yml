@@ -19,9 +19,9 @@ jobs:
       - name: Actual outputs and numerical offline replay, no R
         run: |
           if [ "$GITHUB_EVENT_NAME" = "push" ]; then
-            python -m pytest -q tests/test_global_output_batch6.py -k actual_first_click
+            python -m pytest -q validation/global_output_batch6/production_contract.py -k actual_first_click
           else
-            python -m pytest -q tests/test_global_output_batch6.py tests/test_universal_academic_capture.py::test_graphic_selection_updates_word_without_refitting
+            python -m pytest -q validation/global_output_batch6/production_contract.py tests/test_universal_academic_capture.py::test_graphic_selection_updates_word_without_refitting
           fi
       - name: Record actual successful acceptance
         run: |

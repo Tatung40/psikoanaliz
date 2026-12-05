@@ -1,5 +1,5 @@
 {
-  "phase": "CORRECTED_REPLAY_REQUESTED",
+  "phase": "READY_FOR_PR",
   "baseline": "972e14b8b04a582ba5a301c36af4c3add3fa425c",
   "main_run": 47400256837,
   "main_job": 145276463675,
@@ -18,7 +18,7 @@
   "PR": null,
   "first_clock": "2026-12-04T18:40:10Z",
   "do_not_repeat_R": true,
-  "next": "Require green main first, apply proposal once, run REQUEST_PRODUCTION without R, archive ACTUAL inventories, ONE PR and exact-head green CI before squash.",
+  "next": "All software acceptance passed; actual inventories archived. Open/reuse ONE PR, require exact-head mandatory CI and squash only green.",
   "main_passed": 2494,
   "main_skipped": 39,
   "scientific_references_complete": true,
@@ -48,5 +48,23 @@
     "seconds": 217.41,
     "cause": "Test helper imported replay_manifest from core instead of existing ui.reproducible_capture API; corrected045f172"
   },
-  "software_first_click_fits_completed": 8
+  "software_first_click_fits_completed": 8,
+  "corrected_recovery": {
+    "run": 47453586253,
+    "source": "79c551859029832890730b4f2e8b8b213c878335",
+    "passed": 4,
+    "deselected": 14,
+    "seconds": 778.64,
+    "artifact": 15904452498
+  },
+  "production_acceptance_passed": true,
+  "software_fits": {
+    "completed_first_click": 12,
+    "completed_verified_offline_replay": 4,
+    "initial_timed_out_replay_attempts": 4,
+    "timeout_fit_completion_unknown": true,
+    "mandatory_CI_fits": "separate"
+  },
+  "heavy_software_acceptance_location": "validation/global_output_batch6/production_contract.py",
+  "no_duplicate_acceptance_fits_in_general_pytest": true
 }
