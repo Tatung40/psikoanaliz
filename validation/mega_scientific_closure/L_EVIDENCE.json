@@ -1,0 +1,64 @@
+{
+  "models": {
+    "1PL_fixed": {
+      "passed": true,
+      "methods": {
+        "mean (A=1)": {
+          "passed": true,
+          "gates": {
+            "point": true,
+            "SE": true,
+            "covariance": true,
+            "R_objective_stationarity": true,
+            "native_stability": true,
+            "matched_sampling_covariance": true
+          },
+          "point_max": 2.0816681711721685e-17,
+          "SE_max": 2.7755575615628914e-17,
+          "standardized_covariance_max": 4.0847433736760283e-16,
+          "R_score": 0
+        }
+      }
+    },
+    "2PL": {
+      "passed": true,
+      "methods": {
+        "haebara": {
+          "passed": true,
+          "gates": {
+            "point": true,
+            "SE": true,
+            "covariance": true,
+            "R_objective_stationarity": true,
+            "native_stability": true,
+            "matched_sampling_covariance": true
+          },
+          "point_max": 3.4982458152477136e-8,
+          "SE_max": 1.1570352176359933e-9,
+          "standardized_covariance_max": 4.7345218111683916e-8,
+          "R_score": 2.982701546687394e-8
+        },
+        "stocking-lord": {
+          "passed": true,
+          "gates": {
+            "point": true,
+            "SE": true,
+            "covariance": true,
+            "R_objective_stationarity": true,
+            "native_stability": true,
+            "matched_sampling_covariance": true
+          },
+          "point_max": 5.123903801251828e-10,
+          "SE_max": 5.999339913742574e-12,
+          "standardized_covariance_max": 8.816419383464213e-10,
+          "R_score": 5.293273765444913e-10
+        }
+      }
+    }
+  },
+  "new_calibrations": 0,
+  "Monte_Carlo": 0,
+  "reference_run": 47543651987,
+  "offline_recovery_run": 47545369976,
+  "numerical_only": true
+}

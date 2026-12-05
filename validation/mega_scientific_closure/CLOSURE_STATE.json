@@ -1,0 +1,73 @@
+{
+  "phase": "PR262_COMPATIBILITY_RECOVERY_PASSED_REQUIRED_CI_PENDING",
+  "branch": "development/mega-scientific-closure",
+  "main_baseline": "4536fe017946c17fd6be4ca06c0014c5225f42ab",
+  "last_tested_production_head": "4fb3de5bf86d676306861b5dde49f490001047c2",
+  "base_acceptance_run": 47544927558,
+  "scalar_first_run": 47546383168,
+  "scalar_recovery_run": 47547970561,
+  "unique_targeted_tests": 33,
+  "raw_recovery_runs": [
+    47536687320,
+    47538217884,
+    47542056790,
+    47545369976,
+    47547295288
+  ],
+  "reference_runs": {
+    "A1": 47536210933,
+    "cached_M2PL": 47536687320,
+    "masked_expansion": 47538217884,
+    "masked_readers_and_remaining": 47539238834,
+    "scalar_prerequisites": 47540434897,
+    "scalar_R": 47541868939,
+    "link_and_two_scalar": 47543651987,
+    "fixed_poly_EAP": 47544927689
+  },
+  "reference_campaign_closed": true,
+  "final_new_R_outputs_UTC": "2026-12-05T16:58:36Z",
+  "original_deadline_UTC": "2026-12-05T17:26:24Z",
+  "new_scientific_Native_calibrations": 28,
+  "new_R_calibration_attempts": 25,
+  "Monte_Carlo": 0,
+  "bootstrap_estimator_reps": 192,
+  "targeted_software_fits_before_required_CI": 10,
+  "global_scientific_closure": false,
+  "platform_exhaustive": false,
+  "PR": 262,
+  "required_CI": "PENDING_EXACT_FINAL_HEAD",
+  "owner_guard": "One consolidated PR only; exact-head mandatory CI green before squash merge; no further scientific reference attempts.",
+  "canonical_generation_run": 47549665383,
+  "canonical_archive_artifact": 15945003565,
+  "canonical_archival_recovery": "All five complete generated-file base64 payloads recovered from cancelled job145766206576 logs; existing artifact retained. No generation or successful acceptance repeated.",
+  "counts_before": {
+    "validated": 310,
+    "limited": 81,
+    "numerical": 97,
+    "inferential": 101,
+    "runtime": 75,
+    "undefined": 13,
+    "not_applicable": 22
+  },
+  "counts_after": {
+    "validated": 310,
+    "limited": 130,
+    "numerical": 63,
+    "inferential": 101,
+    "runtime": 60,
+    "undefined": 13,
+    "not_applicable": 22
+  },
+  "new_limited_cells": 49,
+  "recovered_numerical": 34,
+  "recovered_runtime": 15,
+  "inferential_cells_closed": 0,
+  "compatibility_recovery": {
+    "source": "31470cd9ff908132ace5fcac840b007aecc4d06d",
+    "run": 47554477915,
+    "tests_passed": 2,
+    "seconds": 10.85,
+    "scientific_changes": 0,
+    "successful_33_repeated_diagnostically": false
+  }
+}

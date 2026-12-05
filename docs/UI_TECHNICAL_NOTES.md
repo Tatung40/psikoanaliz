@@ -140,6 +140,7 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 - MAP ve doğrulanmamış 4PL ML analizi klasik ML AIC/BIC karşılaştırmasına dahil edilmez.
 - Karşılaştırma için aynı veriyle en az iki ML modeli çalıştırın.
 - MAP veya c=0/d=1 sınırlarında Wilks p kapalıdır.
+- p/GA gösterilmez.
 - 3PL MAP/N3000/J12 için ayrı etiketli kısıtlı Gauss referansı yalnız doğrulanmış çözücü kapsamında sunulur;
 - 3PL/4PL ve ortak-serbest-a 1PL için klasik χ² p/karar kapalı.
 - 4PL için ayrı standartlaştırılmış artık Q ve kısıtlı referans p yalnız N3000/J12, max_iter=500, tol=1e-4, GH61 profilinde doğrulandı.
@@ -159,6 +160,7 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 - Teknik ayrıntı: {…}
 - Yalnız referans N3000/J12 MAP/GH61 koşulları. Kalibrasyon verisindeki kişilere bu aralık sertifikası uygulanmaz.
 - J30 doğrulanmadı.
+- Eksik yanıtlı bu profilde eğrilik belirsizliği sınırlı sayısal kanıttır; GA/p veya kapsama sertifikası değildir.
 
 ## ui/irt_rsm_view.py
 

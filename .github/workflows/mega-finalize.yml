@@ -1,0 +1,40 @@
+name: Mega canonical inventory and archive, no numerical work
+on:
+  push:
+    branches: [development/mega-scientific-closure]
+    paths: ['validation/mega_scientific_closure/REQUEST_FINALIZE.json']
+permissions: {contents: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1'}
+jobs:
+  canonical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: python -m pip install -r requirements.txt pytest
+      - run: |
+          python validation/mega_scientific_closure/inventory.py
+          python -m pytest -q tests/test_mega_scientific_closure.py --tb=short
+          python tools/ui_technical_notes.py
+          python tools/inventory_reproducible.py
+      - name: Exact actual generated files, no predicted counters
+        run: |
+          python - <<'PY'
+          import base64,hashlib,json
+          from pathlib import Path
+          files={}
+          for name in ("docs/UI_TECHNICAL_NOTES.md","validation/REPRODUCIBLE_ANALYSIS_INVENTORY.json","validation/mega_scientific_closure/INVENTORY.json","validation/mega_scientific_closure/INVENTORY.csv","validation/mega_scientific_closure/RECOVERED_CELLS.json"):
+           b=Path(name).read_bytes();files[name]=dict(sha256=hashlib.sha256(b).hexdigest(),base64=base64.b64encode(b).decode())
+          print("MEGA_FINAL_GENERATED="+json.dumps(files,separators=(",",":")))
+          PY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mega-final-canonical
+          path: |
+            docs/UI_TECHNICAL_NOTES.md
+            validation/REPRODUCIBLE_ANALYSIS_INVENTORY.json
+            validation/mega_scientific_closure/INVENTORY.*
+            validation/mega_scientific_closure/RECOVERED_CELLS.json

@@ -1,0 +1,57 @@
+{
+  "phase": "Prospective before any1D new partial/link-form fits",
+  "original_protocol": "c10ea901df19edf37465c6283a0de16d71c80eee",
+  "scope": "Same shared observed-response information mechanism, no new batch",
+  "profiles_partial": {
+    "binary": [
+      "1PL_fixed",
+      "1PL_common",
+      "2PL",
+      "3PL"
+    ],
+    "estimators": [
+      "ML",
+      "MAP"
+    ],
+    "polytomous": [
+      "GRM",
+      "PCM",
+      "GPCM",
+      "NRM"
+    ],
+    "poly_estimator": "ML"
+  },
+  "link_forms": {
+    "Rasch": "Disjoint fixed first/last halves of public synthetic complete data_irt1pl_ok.csv, unit slopes; no form reuse as independent cohort",
+    "twoPL": "Actual independent R/F participant groups in public complete DIF-null data_dif2pl_none.csv, all common declared item anchors; latent means0/variances1 fixed separately per form",
+    "threePL": "Disjoint fixed halves of public complete data_irt3pl_ok.csv, same declared items; one attempt only, bounds/nonstationarity/weak identification =>WITHHOLD"
+  },
+  "no_cross_form_placeholder": "Independence justified only by disjoint IID synthetic participants; covariance matrices must come from actual joint observed ML item likelihood. No MAP covariance used for linking.",
+  "native": "Actual public mirt.fit_mirt1.2.0; original models/priors/equality constraints, missing terms native NaN, compute_SE false only to separate unvalidated uncertainty computation from estimation objective",
+  "quadrature": "Original univariate GH61, no lowering; fixed N(0,1) latent distribution, original physical bounds",
+  "MAP": "Only existing native prior definitions. No posterior-to-sampling covariance relabeling; R equivalent objective required, otherwise withhold.",
+  "R_reference": "Actual pinned Rmirt1.48 likelihood/probtrace/numDeriv, documented Roptimization/PRIOR as matched; physical-coordinate likelihood+stats prior reference when ordinary R parameter priors are not same estimand. No invented probability model, no upstream erroneous lognormal Hessian.",
+  "stationarity": "Both actual fitted objectives score/N<=1e-5; originalPD/condition/SE/covariance/probability/Jacobian/two-stepstability gates. No confidence-interval certificate.",
+  "gates": {
+    "independent_calibration_parameters": 0.001,
+    "common_objective": 0.001,
+    "center_drift": 1e-12,
+    "probability": 1e-10,
+    "Jacobian": 1e-8,
+    "score_per_person": 0.00001,
+    "condition": 100000000,
+    "SE_absolute": 0.00001,
+    "SE_relative": 0.001,
+    "standardized_covariance": 0.001,
+    "stability": 0.001
+  },
+  "timing": {
+    "workers": 2,
+    "threads_each": 1,
+    "one_attempt_each": true,
+    "absolute_deadline": "2026-12-05T17:26:24Z",
+    "no_extension": true
+  },
+  "raw": "Native points/data/masks/priors/config/version saved beforeR; no rerun of completed calibrations",
+  "inference": "New SE/covariance LIMITED only; allCI/coverage gates unchanged"
+}

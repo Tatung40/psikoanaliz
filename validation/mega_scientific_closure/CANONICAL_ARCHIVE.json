@@ -1,0 +1,24 @@
+{
+  "run_id": 47549665383,
+  "job_id": 145766206576,
+  "run_conclusion": "cancelled",
+  "artifact_id": 15945003565,
+  "recovery": "Complete generated payloads in original job logs; no regeneration",
+  "files": {
+    "docs/UI_TECHNICAL_NOTES.md": {
+      "sha256": "a98ddcc8aa2912230833b7fe7672338130edd1567a1f626faa2a66f88376693a"
+    },
+    "validation/REPRODUCIBLE_ANALYSIS_INVENTORY.json": {
+      "sha256": "2809f3e9a58e6feb395fc316ad52c415c7e13fc59ba2ff85162eefe9bb326c4f"
+    },
+    "validation/mega_scientific_closure/INVENTORY.json": {
+      "sha256": "8e7a0b5e0f33fae1e53cb706e9db14efb54892d2b4748d4769c09e34c8c06cb9"
+    },
+    "validation/mega_scientific_closure/INVENTORY.csv": {
+      "sha256": "d6907e434e68616e93a64d83dc4474d322e2826ee39f2074230f29650219f26f"
+    },
+    "validation/mega_scientific_closure/RECOVERED_CELLS.json": {
+      "sha256": "d8e7e20853535de7fbf7c709f49cdd5f7eda3818f9c69b56e61330e1a659c298"
+    }
+  }
+}

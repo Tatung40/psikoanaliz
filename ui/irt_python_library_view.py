@@ -48,7 +48,10 @@ def _person_table(saved, responses, model, identifiers=None, method='EAP'):
         # from the existing fitted outcome; never re-run item calibration.
         cache.pop(key,None)
         sources.pop(key,None)
-    if method=='EAP':
+    if method=='EAP' and getattr(saved['outcome'],'masked_profile',None):
+        from core.reproducible import public_call
+        people=public_call('core.irt_masked_univariate','observed_EAP',saved['outcome'],responses,identifiers=identifiers)
+    elif method=='EAP':
         people=binary_person_abilities(saved['outcome'],responses,identifiers=identifiers)
     else:
         from core.reproducible import public_call
@@ -138,16 +141,37 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
         if len(cols)<3:raise ValueError('En az üç madde seçin.')
         if model in BINARY:
             x=data[cols].apply(pd.to_numeric,errors='raise')
-            if not np.isfinite(x.to_numpy(float)).all() or not x.isin([0,1]).all().all():raise ValueError('Eksiksiz 0/1 yanıtlar gerekli; otomatik atama yapılmadı.')
+            values=x.to_numpy(float)
+            if np.isnan(values).any():
+                from core.irt_masked_univariate import _data,_profile
+                _data(values);_profile(model,common_discrimination,estimation,values.shape,solver_options)
+            elif not np.isfinite(values).all() or not x.isin([0,1]).all().all():raise ValueError('Eksiksiz 0/1 yanıtlar gerekli; otomatik atama yapılmadı.')
         else:
-            x,observed=prepare_polytomous(data[cols],model,categories=labels if model=='NRM' else None)
+            if data[cols].isna().any().any() and model in('PCM','NRM'):
+                if model=='NRM':
+                    mapping={str(v).strip().upper():i for i,v in enumerate(labels)}
+                    if len(mapping)!=len(labels):raise ValueError('Nominal etiketler benzersiz olmalı.')
+                    x=data[cols].map(lambda v:np.nan if pd.isna(v)else mapping[str(v).strip().upper()])
+                    observed=tuple(labels)
+                else:
+                    x=data[cols].apply(pd.to_numeric,errors='raise');origin=int(x.min().min())
+                    if origin not in(0,1):raise ValueError('Sıralı kodlar0/1 ile başlamalı.')
+                    x=x-origin;observed=tuple(str(i)for i in range(origin,origin+categories))
+                from core.irt_masked_univariate import _data,_profile
+                _data(x.to_numpy(float),categories);_profile(model,False,estimation,x.shape,solver_options,categories)
+            else:
+                x,observed=prepare_polytomous(data[cols],model,categories=labels if model=='NRM' else None)
             if len(observed)!=categories:raise ValueError('Seçilen kategori sayısı gözlenen etiketlerle uyuşmuyor.')
             labels=observed
     except Exception as e:
         st.session_state.pop(f"python_mirt_fit_{model}", None)
         st.error(f'Veri ön kontrolü: {e}');return
+    partial=bool(x.isna().any().any())
     identity_hash=_data_fingerprint(data[[id_col]]) if id_col in data.columns else None
     key=(identity_hash,tuple(cols),_data_fingerprint(x),categories,tuple(labels),estimation,tuple(sorted(solver_options.items())),'nine-model-report-v2',common_discrimination)+(('multistart',) if multi else ())
+    if partial:
+        from core.irt_masked_univariate import fingerprint as masked_fingerprint
+        key+=('observed-response-v1',masked_fingerprint())
     saved=st.session_state.get(f'python_mirt_fit_{model}')
     if saved is not None and (not isinstance(saved,dict) or saved.get('key')!=key):
         st.session_state.pop(f"python_mirt_fit_{model}", None)
@@ -172,6 +196,9 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
                     if ms_solver is not solver_options:st.caption('4PL çoklu başlangıç: standart hassasiyet (tol 1e-4, max_iter 500); seçilen çözüm sertifikalı 4PL çözücü ayarının (tol ≤ 1e-10) dışındadır.')
                     outcome,ms_table,ms_notes=public_call('core.irt_binary_multistart','multistart',x.to_numpy(),model,estimation,**ms_solver)
                     multistart_result=(ms_table,ms_notes)
+                elif partial:
+                    from core.reproducible import public_call
+                    outcome=public_call('core.irt_masked_univariate','fit_partial',x.to_numpy(),**fit_kwargs)
                 elif model in ('1PL','2PL') and estimation=='MAP':
                     from core.reproducible import public_call
                     outcome=public_call('core.irt_binary_item_map','fit_binary_item_map',x.to_numpy(),
@@ -218,7 +245,7 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
                     'BIC':float(diag['bic']),'Parametre':int(diag['n_parameters'])}
         except (ValueError,TypeError,KeyError,AttributeError):
             pool.pop((pool_key,model),None)
-    if estimation=='ML' and model in BINARY:
+    if estimation=='ML' and model in BINARY and not partial:
         try:
             from core.irt_global_fit import comparison_context
             lrt_pool[(pool_key,model)]=comparison_context(saved['outcome'],x.to_numpy())
@@ -252,11 +279,14 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
                                'text/csv',key=f'python_mirt_compare_csv_{model}',on_click='ignore')
     theta=np.linspace(-4,4,161)
     diagnostics=None
-    if model in BINARY and not _additional_map(saved['outcome']) and bool(getattr(saved['outcome'].fit,'converged',False)):
+    if not partial and model in BINARY and not _additional_map(saved['outcome']) and bool(getattr(saved['outcome'].fit,'converged',False)):
         try:diagnostics=_globalfit(saved,x,model)
         except (AttributeError,ValueError,TypeError,KeyError,ImportError,RuntimeError,np.linalg.LinAlgError) as exc:
             st.warning(f'Küresel uyum doğrulanamadı; p değeri üretilmedi: {exc}')
     report=build_report(saved['outcome'],model=model,items=cols,labels=labels,theta=theta,global_diagnostics=diagnostics)
+    if partial:
+        report.metadata.update({'Sertifika durumu':'AVAILABLE WITH LIMITED EVIDENCE / observed-response profile','Kullanım durumu':'LIMITED / no inferential certification','Eksik hücre':int(x.isna().sum().sum()),'Tamamen yanıtsız kişi':int(x.isna().all(1).sum()),'Olabilirlik':'Yalnız gözlenen yanıtlar; eksikliğin göz ardı edilebilirliği varsayımı'})
+        if 'Kullanım durumu'in report.parameters:report.parameters['Kullanım durumu']='LIMITED / observed response'
     if model in ('1PL','2PL','3PL','4PL'):
         report.metadata['Birey kestirimi']=person_method
         if model=='1PL':report.metadata['1PL tanımlaması']='Ortak a' if common_discrimination else 'Sabit a = 1'
@@ -274,7 +304,8 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
         report.global_fit={**report.global_fit,'comparisons':pd.DataFrame(lrt_rows)}
     for warning in report.warnings:st.warning(warning)
     for error in report.errors:st.error(error)
-    if outputs['itemfit']:
+    if outputs['itemfit'] and partial:st.warning('Eksik yanıtlı bu profilde madde uyumu çıkarımı doğrulanmadı; p/GA gösterilmez.')
+    if outputs['itemfit'] and not partial:
         st.markdown('### Nominal madde uyumu — G²' if model=='NRM' else '### Madde uyumu — Python mirt itemfit')
         st.caption('Python mirt itemfit: Infit/Outfit betimseldir. S-X² yalnız ikili modellerde; 3PL/4PL ve ortak-serbest-a 1PL için klasik χ² p/karar kapalı. 3PL MAP/N3000/J12 için ayrı etiketli kısıtlı Gauss referansı yalnız doğrulanmış çözücü kapsamında sunulur; kullanıcı DGP’si sertifikalanmaz. 4PL için ayrı standartlaştırılmış artık Q ve kısıtlı referans p yalnız N3000/J12, max_iter=500, tol=1e-4, GH61 profilinde doğrulandı. Varsayılan D4 ayarları (50000/1e-10) değiştirilmez ve yeni Q kapsamı dışındadır; olağan S-X² yerine geçirilmez. Sabit-a 1PL/2PL referans kontrolü genel sertifika değildir. Çok kategorili S-X² kapalıdır.')
         if report.metadata.get('Yakınsama') is not True or report.errors:
@@ -355,15 +386,31 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
                     st.warning(f'Python mirt Wright Map üretilemedi: {exc}')
     elif model!='Rasch':
         st.caption('Wright Map: bu model için bağımsız bilimsel doğrulama kapısı henüz açılmadı.')
-    if model in BINARY and report.metadata.get('Yakınsama') is True and not report.errors:
+    if not partial and model in BINARY and report.metadata.get('Yakınsama') is True and not report.errors:
         _binary_extras(saved,report,data,x,cols,id_col,model,rasch_tables,people=people,person_method=person_method)
-    elif model in ('GRM','PCM','GPCM','NRM') and report.metadata.get('Yakınsama') is True and not report.errors:
+    elif not partial and model in ('GRM','PCM','GPCM','NRM') and report.metadata.get('Yakınsama') is True and not report.errors:
         _polytomous_inference(saved,report,cols,model)
+    if not partial:
+        from core.equating_link_uncertainty import eligible_packet,fingerprint as linking_fingerprint
+        if eligible_packet(saved['outcome']):
+            packet_key=(saved['key'],linking_fingerprint())
+            if saved.get('sampling_packet',{}).get('key')!=packet_key:
+                try:
+                    from core.reproducible import public_call
+                    value=public_call('core.equating_link_uncertainty','sampling_packet',saved['outcome'],x.to_numpy(),list(cols))
+                    saved['sampling_packet']=dict(key=packet_key,value=value)
+                except(ValueError,TypeError,KeyError,AttributeError,np.linalg.LinAlgError):saved['sampling_packet']=dict(key=packet_key,value=None)
+            packet=saved['sampling_packet']['value']
+            if packet is not None:
+                record_displayed(packet)
+                import json
+                st.download_button('ML form kovaryans paketi',json.dumps(packet,ensure_ascii=False).encode(),model+'_ML_form.json','application/json',key='sampling_packet_'+model,on_click='ignore')
     _charts(report,outputs,charts,cols,model)
-    _academic_word(saved,model,cols,report.global_fit,people=people if outputs['persons'] else None,person_method=person_method)
+    if partial:_masked_outputs(saved,report,x,cols,people if outputs['persons']else None,person_method,data[id_col].tolist()if id_col in data else None)
+    else:_academic_word(saved,model,cols,report.global_fit,people=people if outputs['persons'] else None,person_method=person_method)
 
 
-    if outputs['persons']:
+    if outputs['persons'] and not partial:
         _independent_person_view(saved,report,data,cols,id_col,model)
 
 def _globalfit(saved,x,model):
@@ -665,3 +712,25 @@ def _itemfit(saved,x,model):
         inference_context=outcome,reference_seed=saved['p3_reference_seed'])
     saved['p3_itemfit']={'key':key,'frame':table}
     return table
+
+def _masked_outputs(saved,report,x,cols,people,method,identifiers):
+    from core.reproducible import public_call,restore_cached_producer,_ACTIVE,displayed
+    from core.irt_masked_univariate import fingerprint
+    key=(saved['key'],fingerprint());cached=saved.get('masked_curvature');current=_ACTIVE.get()
+    if cached is None or cached['key']!=key or(current is not None and not restore_cached_producer(cached['result'],cached.get('recorder'))):
+        try:
+            value=public_call('core.irt_masked_univariate','curvature',saved['outcome'],x.to_numpy(),list(cols))
+            cached=dict(key=key,result=value,recorder=current);saved['masked_curvature']=cached
+        except (ValueError,TypeError,KeyError,AttributeError,np.linalg.LinAlgError)as exc:
+            cached=dict(key=key,result=dict(tables={},metadata={'Belirsizlik':'WITHHELD','Neden':str(exc)}),recorder=None)
+    derived=cached['result']
+    for name,frame in derived['tables'].items():
+        displayed(frame);st.dataframe(frame,hide_index=True)
+        st.download_button(name+' — CSV',_csv(frame),report.model+'_'+name+'.csv','text/csv',key='masked_'+name+'_'+report.model,on_click='ignore')
+    st.warning('Eksik yanıtlı bu profilde eğrilik belirsizliği sınırlı sayısal kanıttır; GA/p veya kapsama sertifikası değildir.')
+    bundle_key=(key,method,_data_fingerprint(people)if people is not None else None,tuple(identifiers)if identifiers is not None else None)
+    if saved.get('masked_exports',{}).get('key')!=bundle_key:
+        from reports.irt_masked_report import exports
+        saved['masked_exports']=dict(key=bundle_key,**exports(report,derived,x,people,identifiers))
+    for ext,mime in(('docx','application/vnd.openxmlformats-officedocument.wordprocessingml.document'),('xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'),('zip','application/zip')):
+        st.download_button('Gözlenen yanıt raporu — '+ext.upper(),saved['masked_exports'][ext],report.model+'_gozlenen.'+ext,mime,key='masked_export_'+ext+'_'+report.model,on_click='ignore')

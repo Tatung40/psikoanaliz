@@ -1,0 +1,39 @@
+{
+  "phase": "Prospective after cached M2PL mask pilot PASS; no new-profile results observed",
+  "pilot_run": 47536687320,
+  "pilot_gates": "ALL PASS: SD3.806154577623566e-8/cov4.947111775979967e-7/prob4.996003610813204e-16",
+  "profiles_2D": [
+    "Rasch",
+    "PCM",
+    "GPCM",
+    "GRM",
+    "NRM"
+  ],
+  "profiles_3D": [
+    "Rasch",
+    "2PL",
+    "PCM",
+    "GPCM",
+    "GRM"
+  ],
+  "no_repeated_profile": "Cached partial2PL2D reused; no new M2PL2D calibration; 3DNRM excluded",
+  "mask_seed": 2026120502,
+  "source": "Original independently calibrated Phase1/2 complete synthetic fixtures; one new same-shape 5% mask per compatible dataset",
+  "calibration_needed": "No stationary partial center for these ten profiles; one actual cold Python and one actual cold R calibration each, no seeding with fitted items",
+  "R_calibration": "Unchanged Phase1 reference estimation/constraints/priors/bounds/integration; omit person-scoring/report tail only. No new person-scoring certificate.",
+  "R_information": "Independent probtrace/numDeriv Hessian at actual stationary R partial fitted center; full free item/latent nuisance masks; affine derivative coordinates; physical back-transform; no mirt-vcov substitution",
+  "gates": "All original PROTOCOL.json gates and actual Stage1 calibration parameters/covariance.001, probability.0001, information.001, common logLik.001; no relaxation",
+  "native_actual_cold": "Uncertainty withheld unless its separate actual native stationarity/full-information gates pass; numerical fixed-point reference is not unconditional cold calibration certification",
+  "raw": "Upload calibration raw BEFORE parsing/transformation/information; upload information raw BEFORE comparison; failures retained",
+  "workers": 2,
+  "threads_each": 1,
+  "profile_timeouts": {
+    "calibration_stage": 900,
+    "information_stage": 600,
+    "R_calibration": 600,
+    "R_information": 300
+  },
+  "original_campaign_start": "2026-12-05T15:26:24Z",
+  "absolute_deadline": "2026-12-05T17:26:24Z",
+  "no_threshold_or_deadline_extension": true
+}

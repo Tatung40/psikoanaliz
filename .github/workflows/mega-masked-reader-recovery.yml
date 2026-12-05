@@ -1,0 +1,77 @@
+name: Mega saved-center reader recovery
+on:
+  push:
+    branches: [development/mega-scientific-closure]
+    paths: ['validation/mega_scientific_closure/REQUEST_READER_RECOVERY.json']
+permissions: {contents: read, actions: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', RAYON_NUM_THREADS: '1'}
+jobs:
+  saved-points:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - uses: r-lib/actions/setup-r@v2
+        with: {r-version: '4.6.1', use-public-rspm: true}
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with: {packages: "any::mirt@1.48\nany::numDeriv\nany::mvtnorm\nany::jsonlite\nany::nloptr", cache-version: 2}
+      - run: python -m pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: {name: mega-masked-final-raw, run-id: 47538217884, github-token: "${{ github.token }}", path: validation-output/mega/expansion}
+      - name: Actual CSV logical-type correction at six cached points, no fits/native-Hessian repeats
+        run: |
+          python -m py_compile validation/mega_scientific_closure/*.py
+          python validation/mega_scientific_closure/recover_information.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mega-reader-recovered-raw
+          if-no-files-found: error
+          path: |
+            validation-output/mega/expansion/**
+            !validation-output/mega/expansion/**/data.csv
+      - id: gate
+        name: Original unchanged information gates
+        run: |
+          python validation/mega_scientific_closure/compare_expansion.py
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          d=json.loads(Path("validation-output/mega/expansion/COMPARISON.json").read_text())["models"]
+          ok=any(d.get(k,{}).get("passed")for k in("PCM_2","GPCM_2","GRM_2"))
+          with open(os.environ["GITHUB_OUTPUT"],"a")as f:f.write("poly="+str(ok).lower()+"\n")
+          PY
+      - name: Previously blocked nominal-label fixture, first actual NRM calibration pair
+        run: |
+          cp -R validation-output/mega/expansion/NRM_2 validation-output/mega/ORIGINAL_NRM_PREFLIGHT
+          python validation/mega_scientific_closure/expand_masked.py calibrate NRM_2
+      - name: First actual eligible3D categorical calibration pairs after shared PASS
+        if: steps.gate.outputs.poly == 'true'
+        run: python validation/mega_scientific_closure/expand_masked.py calibrate PCM_3 GPCM_3 GRM_3
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mega-remaining-partial-calibration-raw
+          if-no-files-found: error
+          path: |
+            validation-output/mega/**
+            !validation-output/mega/**/data.csv
+      - name: Nominal2D independent information
+        run: python validation/mega_scientific_closure/expand_masked.py information NRM_2
+      - name: Categorical3D independent information
+        if: steps.gate.outputs.poly == 'true'
+        run: python validation/mega_scientific_closure/expand_masked.py information PCM_3 GPCM_3 GRM_3
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mega-final-masked-raw
+          if-no-files-found: error
+          path: |
+            validation-output/mega/**
+            !validation-output/mega/**/data.csv
+      - run: python validation/mega_scientific_closure/compare_expansion.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: mega-final-masked-comparisons, path: validation-output/mega/expansion/**/COMPARISON.json, if-no-files-found: error}

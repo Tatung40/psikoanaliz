@@ -1,0 +1,40 @@
+name: Mega completed-reference offline summaries and archive
+on:
+  push:
+    branches: [development/mega-scientific-closure]
+    paths: ['validation/mega_scientific_closure/REQUEST_FINAL_OFFLINE.json']
+permissions: {contents: read, actions: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1'}
+jobs:
+  cached-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install numpy scipy pandas
+      - uses: actions/download-artifact@v4
+        with: {name: mega-link-raw, run-id: 47543651987, github-token: "${{ github.token }}", path: validation-output/mega/link}
+      - uses: actions/download-artifact@v4
+        with: {name: mega-two-scalar-R-raw, run-id: 47543651987, github-token: "${{ github.token }}", path: validation-output/mega}
+      - uses: actions/download-artifact@v4
+        with: {name: mega-two-EAP-raw, run-id: 47544927689, github-token: "${{ github.token }}", path: validation-output/mega/univariate}
+      - name: Offline only; no fits, R, scoring, Hessians or new numerical reference
+        run: |
+          python validation/mega_scientific_closure/compare_link.py
+          python validation/mega_scientific_closure/compare_univariate.py
+          python validation/mega_scientific_closure/compare_partial_EAP.py
+          python validation/mega_scientific_closure/archive_remaining.py
+          python - <<'PY'
+          from pathlib import Path
+          print("MEGA_EAP_PROOF="+Path("validation-output/mega/univariate/EAP_COMPARISON.json").read_text().replace("\n",""))
+          PY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mega-final-offline
+          if-no-files-found: error
+          path: |
+            validation-output/mega/link/COMPARISON.json
+            validation-output/mega/univariate/EAP_COMPARISON.json

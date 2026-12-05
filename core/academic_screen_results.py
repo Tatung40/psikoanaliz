@@ -18,7 +18,7 @@ AUXILIARY={
  '11. Formüller ve Yöntemler':'Başvuru/yöntem metni; veri üzerinde analiz üretmez.',
  '12. Kullanım Kılavuzu':'Kullanım yardımı; veri üzerinde analiz üretmez.',
 }
-POSTPROCESS=('core.irt_mirt_3d_information','core.irt_mirt_categorical_information','core.irt_mirt_joint_information','core.equating_kernel_uncertainty','core.irt_binary_map_curvature','core.irt_nominal_fit','core.polytomous_observed_uncertainty','core.equating_uncertainty','core.irt_rsm_person_methods','core.irt_binary_persons','core.irt_polytomous_methods','core.irt_binary_methods','core.irt_mirt_scoring','core.irt_mirt_policy','core.irt_mirt_production','core.irt_mirt_diagnostics',  # derived scopes/moments never mark a new calibration
+POSTPROCESS=('core.irt_masked_joint_information','core.equating_shared_uncertainty','core.irt_mirt_3d_information','core.irt_mirt_categorical_information','core.irt_mirt_joint_information','core.equating_kernel_uncertainty','core.irt_binary_map_curvature','core.irt_nominal_fit','core.polytomous_observed_uncertainty','core.equating_uncertainty','core.irt_rsm_person_methods','core.irt_binary_persons','core.irt_polytomous_methods','core.irt_binary_methods','core.irt_mirt_scoring','core.irt_mirt_policy','core.irt_mirt_production','core.irt_mirt_diagnostics',  # derived scopes/moments never mark a new calibration
  'core.polytomous_certification','core.polytomous_inference','core.irt_global_fit',  # derived diagnostics/cache checks never represent a new calibration
  'core.irt_python_mirt_report','core.irt_library','core.irt_binary_inference',
  'core.irt_python_mirt_parameters','core.irt_person_abilities','core.irt_b14_persons_info',
@@ -40,6 +40,7 @@ def domain(page):
 
 def primary(call):
     return (call['function'] not in R.PREFLIGHT_ONLY and
+            (call['module'],call['function']) not in {('core.irt_masked_univariate','curvature'),('core.irt_masked_univariate','observed_EAP'),('core.equating_link_uncertainty','sampling_packet'),('core.equating_link_uncertainty','eligible_packet')} and
             (call['module'],call['function'])!=('core.ctt_dual_engine','item_guidance') and
             (call['module'],call['function'])!=('core.irt_multidim','report') and  # derived tables, never a new calibration
             not call['module'].startswith(POSTPROCESS))

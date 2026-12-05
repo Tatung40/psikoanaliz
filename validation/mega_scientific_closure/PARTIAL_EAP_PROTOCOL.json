@@ -1,0 +1,18 @@
+{
+  "first_fixed_partial_EAP": [
+    "PCM",
+    "NRM"
+  ],
+  "reference": "actual R mirt1.48 fscores(EAP,full.scores.SE=TRUE), fixed point, N01, 2001/4001 equally spaced integration on[-10,10]; Native unchanged GH241,121/481 audited",
+  "gates": {
+    "theta_abs": 0.00001,
+    "posterior_SD_abs": 0.00001,
+    "R_quad_abs": 1e-8,
+    "Python_quad_abs": 0.000001,
+    "center": 1e-12
+  },
+  "new_item_calibrations": 0,
+  "new_coverage_MC": 0,
+  "deadline_UTC": "2026-12-05T17:26:24Z",
+  "note": "No repeated successful binary/multidimensional/EAPsum experiment, no new certificate promotion"
+}

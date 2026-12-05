@@ -1,0 +1,68 @@
+name: Mega closure bounded shared references
+on:
+  push:
+    branches: [development/mega-scientific-closure]
+    paths: ['validation/mega_scientific_closure/REQUEST_PILOT.json']
+  pull_request:
+    paths: ['validation/mega_scientific_closure/**', '.github/workflows/mega-scientific-closure.yml']
+permissions: {contents: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', RAYON_NUM_THREADS: '1'}
+jobs:
+  package-A:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - uses: r-lib/actions/setup-r@v2
+        with: {r-version: '4.6.1', use-public-rspm: true}
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with: {packages: "any::equate@2.0.9\nany::kequate@1.6.4\nany::equateIRT@2.5.2\nany::jsonlite", cache-version: 2}
+      - run: python -m pip install -r requirements.txt
+      - name: Actual documented R APIs, one bounded frequency-reference batch
+        run: |
+          mkdir -p validation-output/mega/A
+          Rscript validation/mega_scientific_closure/see_reference.R validation-output/mega/A >validation-output/mega/A/R.log 2>&1
+      - name: Raw R references persist before parsing
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: mega-A-raw, path: validation-output/mega/A, if-no-files-found: error}
+      - name: Offline unchanged prospective gates
+        run: python validation/mega_scientific_closure/compare_see.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: mega-A-comparison, path: validation-output/mega/A/COMPARISON.json, if-no-files-found: error}
+  package-B-pilot:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - uses: r-lib/actions/setup-r@v2
+        with: {r-version: '4.6.1', use-public-rspm: true}
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with: {packages: "any::mirt@1.48\nany::numDeriv\nany::mvtnorm\nany::jsonlite", cache-version: 2}
+      - run: python -m pip install -r requirements.txt
+      - name: Cached partial calibration, full observed-response likelihood/information
+        run: |
+          python -m py_compile validation/mega_scientific_closure/*.py
+          python validation/mega_scientific_closure/prepare_masked.py
+          Rscript validation/mega_scientific_closure/masked_reference.R validation-output/mega/B 2PL >validation-output/mega/B/2PL/R.log 2>&1
+      - name: Persist native/R raw before parsing
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mega-B-pilot-raw
+          if-no-files-found: error
+          path: |
+            validation-output/mega/B/**
+            !validation-output/mega/B/**/data.csv
+      - name: Offline original joint information gates
+        run: python validation/mega_scientific_closure/compare_masked.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: mega-B-pilot-comparison, path: validation-output/mega/B/2PL/COMPARISON.json, if-no-files-found: error}
