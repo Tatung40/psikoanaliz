@@ -137,9 +137,13 @@ def test_ui_refusals_and_scope():
     cb = pd.read_csv(EQ / "fixtures/ctt_cb.csv")
     with pytest.raises(ValueError): C.counterbalanced(np.ones((3, 3)), np.ones((3, 3)), "equipercentile")
     assert V.ctt_compute(cb, "CB", "linear", None, None, None, 20, 20, None)["meta"]["Bilimsel durum"].startswith("NUMERICALLY CERTIFIED")
-    for key in ("Ağırlıklı bisektör, standart hatalar, güven aralıkları, bootstrap", "CB eşit yüzdelikli", "Çekirdek eşitleme NEC (ortak değişkenli) deseni",
+    for key in ("Ağırlıklı bisektör ve kapsam dışı standart hata/GA", "CB eşit yüzdelikli", "Çekirdek eşitleme NEC (ortak değişkenli) deseni",
                 "Eşzamanlı olabilirlik tabanlı bağlama (lik, indlik)", "Çok kategorili bisektör"):
         assert key in V.WITHHELD
+    assert "tüm GA WITHHELD" in V.WITHHELD["Ağırlıklı bisektör ve kapsam dışı standart hata/GA"]
+    neat = V.ctt_compute(ne, "NEAT", "equipercentile", "frequency estimation", .5, None, 20, 20, 8)
+    assert not any(str(column).startswith("SEE (") for column in neat["tables"]["Puan dönüşüm tablosu"].columns)
+    assert any("SEE" in warning and "WITHHELD" in warning for warning in neat["warnings"])
     net = pd.read_csv(EQ / "fixtures/irt_multi.csv")
     r = V.network_compute(net, "İki kategorili 3PL", "stocking-lord", "A", "C", "B")
     tab = r["tables"]["Bağlantılama ağı"]

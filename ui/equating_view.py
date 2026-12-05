@@ -287,6 +287,8 @@ def ctt_compute(df, design, type_, method, w1, degree, kx, ky, kv, internal=True
         except ValueError as exc:
             warnings.append(f"Analitik SEE raporlanmadı: {exc}")
         warnings.append("SEE bağımsız eşdeğer gruplar için analitiktir; güven aralığı kapsaması doğrulanmadığından GA raporlanmaz.")
+    if not any(str(column).startswith("SEE (") for column in tab.columns):
+        warnings.append("Bu eşitleme profilinde SEE ve güven aralıkları doğrulanmadı; raporlanmaz (WITHHELD).")
     meta={"Desen": design, "Tür": TYPES_TR[type_], "Yöntem": METHODS_TR.get(method, "—"),"Sentetik ağırlık (P)": r.get("w1", "—"), "Bilimsel durum": lbl}
     if boot is not None:meta.update(SEE_durumu="AVAILABLE WITH LIMITED EVIDENCE",SEE_yöntemi=boot["uncertainty"],Bootstrap_seed=boot["seed"],Bootstrap_tekrar=boot["reps"],Bootstrap_frekans_sha256=boot["draw_sha256"],Bootstrap_RNG=boot["RNG"])
     return dict(meta=meta,tables={"Puan dönüşüm tablosu": tab},warnings=warnings,raw_bootstrap=boot)
