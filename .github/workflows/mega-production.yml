@@ -1,0 +1,43 @@
+name: Mega production acceptance, no R
+on:
+  push:
+    branches: [development/mega-scientific-closure]
+    paths: ['validation/mega_scientific_closure/REQUEST_PRODUCTION.json']
+  pull_request:
+    paths: ['core/**','ui/**','reports/**','validation/mega_scientific_closure/**','.github/workflows/mega-production.yml']
+permissions: {contents: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', RAYON_NUM_THREADS: '1'}
+jobs:
+  production-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: python -m pip install -r requirements.txt pytest
+      - name: Actual scoped adapters, first click, exports, numerical replay, no refit
+        run: |
+          python -m py_compile core/irt_masked_joint_information.py core/equating_shared_uncertainty.py validation/mega_scientific_closure/production_contract.py
+          python -m pytest -q validation/mega_scientific_closure/production_contract.py --tb=short
+      - name: Actual canonical generators, only after acceptance
+        run: |
+          python tools/ui_technical_notes.py
+          python tools/inventory_reproducible.py
+          python - <<'PY'
+          import base64,hashlib,json,zlib
+          from pathlib import Path
+          files={}
+          for name in ("docs/UI_TECHNICAL_NOTES.md","validation/REPRODUCIBLE_ANALYSIS_INVENTORY.json"):
+           b=Path(name).read_bytes();files[name]=dict(sha256=hashlib.sha256(b).hexdigest(),zlib_base64=base64.b64encode(zlib.compress(b,9)).decode())
+          print("MEGA_GENERATED="+json.dumps(files,separators=(",",":")))
+          PY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mega-production
+          if-no-files-found: warn
+          path: |
+            validation-output/mega-software/**
+            docs/UI_TECHNICAL_NOTES.md
+            validation/REPRODUCIBLE_ANALYSIS_INVENTORY.json
