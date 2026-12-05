@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "baseline": "212685135f57b8c93414bfa30057119892872916",
+  "policy": "validation/SCIENTIFIC_CERTIFICATION_POLICY.md",
+  "sequence": [
+    "Rasch",
+    "2PL",
+    "PCM",
+    "GPCM",
+    "GRM"
+  ],
+  "archive": "validation/mirt_cfa_phase2/EVIDENCE.json: files/<model>/fit/raw_parameters.csv and fit/metadata.json; Python/fit.json schema only, never fixed_python",
+  "scope": {
+    "N": 350,
+    "J": 15,
+    "q": 3,
+    "pure_group_sizes": [
+      5,
+      5,
+      5
+    ],
+    "complete": true,
+    "estimator": "ML",
+    "n_quadpts": 15,
+    "quadrature_nodes": 3375,
+    "means": [
+      0,
+      0,
+      0
+    ],
+    "variances": [
+      1,
+      1,
+      1
+    ],
+    "latent_nuisance": [
+      "rho12",
+      "rho13",
+      "rho23"
+    ],
+    "max_iter": 1000,
+    "tol": 1e-7,
+    "models": {
+      "Rasch": {
+        "categories": 2,
+        "coordinates": 18
+      },
+      "2PL": {
+        "categories": 2,
+        "coordinates": 33
+      },
+      "PCM": {
+        "categories": 5,
+        "coordinates": 63
+      },
+      "GPCM": {
+        "categories": 5,
+        "coordinates": 78
+      },
+      "GRM": {
+        "categories": 5,
+        "coordinates": 78
+      }
+    }
+  },
+  "reference": {
+    "mirt": "1.48",
+    "APIs": [
+      "probtrace",
+      "createGroup",
+      "mirt(pars=...,TOL=NaN,SE=FALSE)",
+      "numDeriv::hessian",
+      "numDeriv::jacobian",
+      "mvtnorm::dmvnorm"
+    ],
+    "objective": "Same normalized GH15^3 marginal log likelihood, no priors. Full physical item blocks +3 correlations; R original Cholesky eta21/eta31/eta32 coordinate Jacobian checked analytically versus numDeriv. No Oakes/vcov.",
+    "precision": "R Richardson r4,d .01/eps .001 and d .005/eps .0005; Python original central Hessian scales .01/.005 then extrapolation; no changed gates."
+  },
+  "acceleration": {
+    "identity": "Precompute exact baseline full joint posterior over all3375nodes. A derivative perturbing at most two item factors contracts baseline or rho-reweighted posterior marginals over those factors; no latent independence assumption. Larger joint perturbations fall back to full joint sum. Actual probtrace/native probabilities remain distinct independent sources.",
+    "verification": "Full-grid probability identity<=1e-10; direct full objective vs contracted at center and prescribed +/-1e-4 full-coordinate perturbations<=1e-8 before derivatives; no clipping."
+  },
+  "gates": {
+    "center_drift": 1e-12,
+    "probability": 1e-10,
+    "Jacobian": 1e-8,
+    "score_per_person": 0.00001,
+    "likelihood_identity": 0.000001,
+    "condition": 100000000,
+    "SE_absolute": 0.00001,
+    "SE_relative": 0.001,
+    "standardized_covariance": 0.001,
+    "two_step_information_stability": 0.001,
+    "positive_definite": true,
+    "all_free_masks_and_nuisances": true
+  },
+  "budget": {
+    "campaign_seconds": 1800,
+    "per_profile_max_seconds": 900,
+    "includes": "native preparation/reference elapsed from Rasch math start, including archive/compare intervals; environment dependency setup excluded",
+    "benchmark": "Rasch cheapest first. If fails/too expensive preserve/skip; no repeat optimizer/reference. Remaining eligible 2PL/PCM/GPCM/GRM at most2 workers, each1CPU/BLAS thread and shared campaign deadline."
+  },
+  "raw": "Upload original config/center/versions/free masks/Hessians/covariance/diagnostics/logs BEFORE offline comparison. Exclude response/person rows from new uploads. Preserve every failure.",
+  "production": {
+    "max_cells": 10,
+    "outputs": [
+      "item_SE_vector",
+      "full_item_covariance"
+    ],
+    "status": "AVAILABLE WITH LIMITED EVIDENCE",
+    "no": [
+      "sampling-SE certification",
+      "CI",
+      "p-value",
+      "coverage certificate",
+      "generalization to other profiles"
+    ]
+  },
+  "new_item_calibrations": 0,
+  "Monte_Carlo": 0,
+  "repeat_successful_references": false
+}
