@@ -1,12 +1,26 @@
 {
-  "phase": "PROSPECTIVE_REFERENCE_READY",
+  "phase": "REFERENCE_RUNNING",
   "branch": "development/mega-scientific-closure-ii",
   "baseline": "77f53a5701fa1b5746de9a6ee51cc1ddd17b5c83",
-  "PR262_merged": true,
-  "main_CI": "ALL_PASS",
-  "A_attempted": false,
-  "B_attempted": false,
+  "baseline_main_CI": {
+    "run": 47557720511,
+    "pytest_passed": 2516,
+    "skipped": 39,
+    "all_mandatory_success": true
+  },
+  "protocol_source": "b5105d003ee0ead568b43f8278bf3959eb3a7efb",
+  "reference_run": 47574061707,
+  "jobs": {
+    "A": 145843257395,
+    "B": 145843257721
+  },
+  "reference_retrigger_forbidden": true,
   "production_changed": false,
   "inventory_promotions": 0,
-  "Monte_Carlo": 0
+  "new_Native_calibrations": 0,
+  "max_new_R_calibrations": 2,
+  "Monte_Carlo": 0,
+  "C": "Prerequisite audit only;13withheld",
+  "D": "No new inferential experiment;7withheld",
+  "PR": null
 }
