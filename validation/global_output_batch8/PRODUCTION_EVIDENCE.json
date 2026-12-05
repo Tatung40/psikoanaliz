@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "head": "a2d09ae9c28f6d86dbda29bdf5ee85eb9c3cf934",
+  "run": "47530609692",
+  "Rasch_adapter": true,
+  "Rasch_first_click": {
+    "model": "Rasch",
+    "first_click": true,
+    "item_fit_calls": 1,
+    "uncertainty_available": false,
+    "score_per_person": 1.6911014556951288e-05,
+    "numerical_replay": true
+  },
+  "refined_2PL_first_click": false,
+  "original_cold_2PL_withheld": true,
+  "software_MIRT_item_fits": 2,
+  "scientific_item_calibration_campaigns": 0,
+  "Monte_Carlo": 0,
+  "cached_audit_run": "47531072409",
+  "cold_raw_sha256": "a9961b159602686511cc4ffd91c9b5e97dd08485174453e287c58bc6a4d9128e",
+  "current_native_Rasch_uncertainty": "WITHHELD: original actual-fit gradient/N gate fails",
+  "availability": "Conditional regular-stationary API only; no unconditional cold-fit certificate",
+  "targeted_MIRT_software_fits": 2,
+  "targeted_binary_cache_regression_fits": 1
+}

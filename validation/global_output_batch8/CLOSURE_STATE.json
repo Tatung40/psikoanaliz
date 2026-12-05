@@ -1,18 +1,29 @@
 {
-  "phase": "PRODUCTION_COLLECTION_RECOVERY_REQUESTED",
+  "phase": "READY_FOR_PR",
   "branch": "development/global-scientific-batch8",
   "baseline": "75d33037ecd667cbfb2f158736a245d422c5b039",
   "protocol": "404378bb6679cdbbb7727b43a0bc03053a29ab82",
   "reference_run": 47529490943,
   "raw_recovery_run": 47529985606,
-  "Rasch": "PASS",
-  "cold_2PL": "WITHHELD_RUNTIME_GATE",
+  "initial_software_run": 47530351735,
+  "initial_software_fits": 0,
+  "production_run": 47530609692,
+  "production_source": "a2d09ae9c28f6d86dbda29bdf5ee85eb9c3cf934",
+  "production_tests": {
+    "passed": 8,
+    "seconds": 64.26
+  },
+  "cached_audit_run": 47531072409,
+  "Rasch_reference": "PASS",
+  "Rasch_native_cold_uncertainty": "WITHHELD score/N1.6911014556951288e-5",
+  "cold_2PL": "WITHHELD_RUNTIME_GATE; original EM retained",
+  "new_limited_cells": 2,
+  "new_cell_scope": "Conditional regular-stationary complete Rasch3D API only",
   "scientific_item_calibrations": 0,
   "Monte_Carlo": 0,
-  "production_request_revision": 2,
-  "production_head": "GitHub exact branch REQUEST_PRODUCTION revision1",
-  "PR": null,
-  "source_of_truth": "GitHub actual exact head and workflow state; do not duplicate reference or requests",
-  "initial_software_run": 47530351735,
-  "initial_software_fits": 0
+  "targeted_MIRT_software_fits": 2,
+  "targeted_binary_cache_regression_fits": 1,
+  "PR": "Lookup existing PR from branch; create exactly one if absent; no PR-number-only commit",
+  "source_of_truth": "GitHub actual head/workflows; no science or optimizer repeats",
+  "global_scientific_closure": false
 }

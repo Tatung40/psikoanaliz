@@ -27,6 +27,7 @@ def test_original_negative_evidence_and_default_preserved():
  from tests.test_global_output_batch7 import raw as old
  assert json.loads(old("Rasch","R_STABILITY.json"))["stability"]>.001
  cold=json.loads((ROOT/"validation/global_output_batch7/COLD_2PL_REFUSAL.json").read_text());assert cold["metadata"]["Joint_information_score_per_person"]>1e-5
+ coldR=json.loads((HERE/"COLD_RASCH_REFUSAL.json").read_text());assert coldR["metadata"]["Joint_information_score_per_person"]>1e-5 and coldR["metadata"]["Joint_information_refusal"]=="Full joint stationarity/likelihood gate failed"
  r=evidence()["models"]["2PL"];assert not r["passed"]
  d=r["continuation"];assert not d["applied"]and d["termination"]=="BOUNDED_REFUSAL"
  assert d["iterations"]==1 and d["steps"][0]["logLik"]>=d["raw_logLik"]and "TimeoutError"in d["error"]
