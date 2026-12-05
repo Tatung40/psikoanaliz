@@ -1,0 +1,70 @@
+{
+  "phase": "READY_FOR_PR",
+  "baseline": "972e14b8b04a582ba5a301c36af4c3add3fa425c",
+  "main_run": 47400256837,
+  "main_job": 145276463675,
+  "main_green_verified": true,
+  "production_patch_applied": true,
+  "reference_run": 47402027562,
+  "source": "29bf2ccbe37368c1574bf99e945bb1989db67f08",
+  "all_models_passed": true,
+  "eligible_cells": 8,
+  "new_scientific_item_calibrations": 0,
+  "Monte_Carlo": 0,
+  "raw_recovery_run": 47410616053,
+  "raw_permanent": true,
+  "pending_source": "pending/",
+  "integration_recipe": "INTEGRATION_PENDING.json",
+  "PR": null,
+  "first_clock": "2026-12-04T18:40:10Z",
+  "do_not_repeat_R": true,
+  "next": "All software acceptance passed; actual inventories archived. Open/reuse ONE PR, require exact-head mandatory CI and squash only green.",
+  "main_passed": 2494,
+  "main_skipped": 39,
+  "scientific_references_complete": true,
+  "production_attempt": {
+    "run": 47416886318,
+    "passed": 15,
+    "failed": 4,
+    "cause": "60s equating replay subprocess limit; actual cold information18-30s plus report up to30s; no numerical gate failures"
+  },
+  "cached_audit_run": 47424510302,
+  "diagnostic_run": 47451287329,
+  "diagnostic_source": "49f049e8fb88cf348c6973590c3f7aa9804944db",
+  "corrected_api_source": "045f172ed3bb77afa8c0006b0d35477d3ccee0a8",
+  "corrected_api_trigger_pending": false,
+  "scientific_runs_must_not_repeat": [
+    47402027562
+  ],
+  "main_full_pytest": {
+    "passed": 2494,
+    "skipped": 39,
+    "run": 47400256837
+  },
+  "previous_recovery": {
+    "run": 47451287329,
+    "failed": 4,
+    "deselected": 14,
+    "seconds": 217.41,
+    "cause": "Test helper imported replay_manifest from core instead of existing ui.reproducible_capture API; corrected045f172"
+  },
+  "software_first_click_fits_completed": 8,
+  "corrected_recovery": {
+    "run": 47453586253,
+    "source": "79c551859029832890730b4f2e8b8b213c878335",
+    "passed": 4,
+    "deselected": 14,
+    "seconds": 778.64,
+    "artifact": 15904452498
+  },
+  "production_acceptance_passed": true,
+  "software_fits": {
+    "completed_first_click": 12,
+    "completed_verified_offline_replay": 4,
+    "initial_timed_out_replay_attempts": 4,
+    "timeout_fit_completion_unknown": true,
+    "mandatory_CI_fits": "separate"
+  },
+  "heavy_software_acceptance_location": "validation/global_output_batch6/production_contract.py",
+  "no_duplicate_acceptance_fits_in_general_pytest": true
+}

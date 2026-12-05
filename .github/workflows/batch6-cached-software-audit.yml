@@ -1,0 +1,34 @@
+name: Batch 6 cached replay-cost audit
+on:
+  push:
+    branches: [development/global-scientific-batch6]
+    paths: ['validation/global_output_batch6/REQUEST_SOFTWARE_AUDIT.json']
+permissions: {contents: read, actions: read}
+jobs:
+  cached-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: batch6-production
+          run-id: 47453586253
+          github-token: ${{ github.token }}
+          path: existing
+      - name: Inspect actual recorded timings only; zero fits/scoring/R
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          rows=[]
+          for p in sorted(Path("existing").rglob("*.json")):
+              if not p.name.startswith(("COLD_", "REFERENCE_", "REPLAY_")): continue
+              d=json.loads(p.read_text())
+              if p.name.startswith("REPLAY_"):
+                  rows.append(dict(file=p.name,data=d));continue
+              m=d.get("metadata",d)
+              rows.append(dict(file=p.name,metadata={k:v for k,v in m.items()if any(w in k for w in("Joint_information","seconds","Converged","N","Items","Dimensions")) and k!="Joint_information_fingerprint"}))
+          for p in sorted(Path("existing").rglob("REPLAY_TIMING_*.txt")):
+              rows.append(dict(file=p.name,timing=p.read_text()))
+          print("B6_CACHED_COST="+json.dumps(rows,ensure_ascii=False))
+          PY

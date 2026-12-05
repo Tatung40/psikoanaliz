@@ -1,0 +1,1 @@
+{"phase":"ONE_SEQUENTIAL_FIXED_CENTER_BATCH","protocol_commit":"45bef7bb4b513ca0981b054be2d36616bdf82446","order":["PCM","GPCM","GRM","NRM"],"stop_on_PCM_failure":true,"no_item_calibrations":true,"no_MC":true}

@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "production_patch_applied": true,
+  "prerequisite": "Require merged258 AND all mandatory main972e14b8 checks/workflows SUCCESS before ANY production application.",
+  "copy_files": [
+    {
+      "from": "validation/global_output_batch6/pending/categorical_information.py.txt",
+      "to": "core/irt_mirt_categorical_information.py"
+    },
+    {
+      "from": "validation/global_output_batch6/pending/test_global_output_batch6.py.txt",
+      "to": "tests/test_global_output_batch6.py"
+    },
+    {
+      "from": "validation/global_output_batch6/pending/batch6-production.yml.txt",
+      "to": ".github/workflows/batch6-production.yml"
+    }
+  ],
+  "replacements": [
+    {
+      "path": "core/irt_mirt_production.py",
+      "old": "    from core.irt_mirt_joint_information import enrich as joint_information\n    out=joint_information(outcome,out)",
+      "new": "    if outcome.get(\"model\") in (\"PCM\",\"GPCM\",\"GRM\",\"NRM\"):\n        from core.irt_mirt_categorical_information import enrich as joint_information\n    else:\n        from core.irt_mirt_joint_information import enrich as joint_information\n    out=joint_information(outcome,out)"
+    },
+    {
+      "path": "core/irt_mirt_policy.py",
+      "old": "for path in [Path(__file__),",
+      "new": "for path in [Path(__file__), ROOT/\"core/irt_mirt_categorical_information.py\", ROOT/\"validation/global_output_batch6/EVIDENCE.json\", ROOT/\"validation/global_output_batch6/joint_kernel.py\","
+    },
+    {
+      "path": "core/academic_screen_results.py",
+      "old": "POSTPROCESS=(",
+      "new": "POSTPROCESS=('core.irt_mirt_categorical_information',"
+    }
+  ],
+  "runtime_assets": "Extend core.reproducible._runtime_assets for core.irt_mirt_categorical_information and core.irt_mirt_production with B6 EVIDENCE.json/PROTOCOL.json/joint_kernel.py and B5joint_kernel.py. Existing mappings preserved.",
+  "append_unique": {
+    "path": "tests/pr_suite.txt",
+    "line": "tests/test_global_output_batch6.py"
+  },
+  "request": {
+    "path": "validation/global_output_batch6/REQUEST_PRODUCTION.json",
+    "phase": "PRODUCTION_NO_R"
+  },
+  "rules": "Require preimages match once. No R rerun/fit campaign/MC. Preserve concurrent changes; CAS branch refs. Archive actual canonical generation only after real acceptance, no predicted699count promotion. Need inventory.py before production tests."
+}

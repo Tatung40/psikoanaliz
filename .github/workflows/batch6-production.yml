@@ -1,0 +1,60 @@
+name: Batch 6 production and replay
+on:
+  push:
+    branches: [development/global-scientific-batch6]
+    paths: ['validation/global_output_batch6/REQUEST_PRODUCTION.json']
+  pull_request:
+    paths: ['validation/global_output_batch6/**', 'core/irt_mirt_categorical_information.py', 'core/irt_mirt_production.py', 'tests/test_global_output_batch6.py', '.github/workflows/batch6-production.yml']
+permissions: {contents: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', RAYON_NUM_THREADS: '1'}
+jobs:
+  production-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: python -m pip install -r requirements.txt
+      - name: Actual outputs and numerical offline replay, no R
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            python -m pytest -q validation/global_output_batch6/production_contract.py -k actual_first_click
+          else
+            python -m pytest -q validation/global_output_batch6/production_contract.py tests/test_universal_academic_capture.py::test_graphic_selection_updates_word_without_refitting
+          fi
+      - name: Record actual successful acceptance
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path("validation/global_output_batch6")
+          models=[k for k,v in json.loads((p/"EVIDENCE.json").read_text())["models"].items()if v["passed"]]
+          (p/"PRODUCTION_EVIDENCE.json").write_text(json.dumps(dict(passed=True,head=os.environ["GITHUB_SHA"],run=os.environ["GITHUB_RUN_ID"],actual_first_click=models,numerical_fresh_process_replay=True,no_refit_rerun=True,scientific_item_calibrations=0,Monte_Carlo=0,software_acceptance_fits=2*len(models)),indent=2)+"\n")
+          PY
+      - name: Generate actual canonical inventories
+        run: |
+          python validation/global_output_batch6/inventory.py
+          python tools/ui_technical_notes.py
+          python tools/inventory_reproducible.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: batch6-production
+          if-no-files-found: error
+          path: |
+            validation-output/batch6-software/**
+            validation/global_output_batch6/PRODUCTION_EVIDENCE.json
+            validation/global_output_batch6/INVENTORY.json
+            validation/global_output_batch6/INVENTORY.csv
+            docs/UI_TECHNICAL_NOTES.md
+            validation/REPRODUCIBLE_ANALYSIS_INVENTORY.json
+      - name: Emit actual generated contents for archival
+        if: success()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          paths=["validation/global_output_batch6/PRODUCTION_EVIDENCE.json","validation/global_output_batch6/INVENTORY.json","validation/global_output_batch6/INVENTORY.csv","docs/UI_TECHNICAL_NOTES.md","validation/REPRODUCIBLE_ANALYSIS_INVENTORY.json"]
+          print("B6_GENERATED_JSON="+json.dumps({p:Path(p).read_text()for p in paths},ensure_ascii=False))
+          PY

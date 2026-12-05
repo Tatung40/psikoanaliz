@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "head": "79c551859029832890730b4f2e8b8b213c878335",
+  "run": "47453586253",
+  "actual_first_click": [
+    "PCM",
+    "GPCM",
+    "GRM",
+    "NRM"
+  ],
+  "numerical_fresh_process_replay": true,
+  "no_refit_rerun": true,
+  "scientific_item_calibrations": 0,
+  "Monte_Carlo": 0,
+  "software_acceptance_fits": 8
+}

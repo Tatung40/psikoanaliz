@@ -1,0 +1,143 @@
+{
+  "run": 47461568680,
+  "source_artifact": 15904452498,
+  "records": [
+    {
+      "file": "REPLAY_CALLS_GPCM.json",
+      "data": [
+        {
+          "module": "core.python_mirt_dif",
+          "function": "fingerprint"
+        },
+        {
+          "module": "core.irt_multidim",
+          "function": "fit"
+        },
+        {
+          "module": "core.irt_multidim",
+          "function": "report"
+        },
+        {
+          "module": "core.irt_mirt_production",
+          "function": "decorate_native"
+        }
+      ]
+    },
+    {
+      "file": "REPLAY_CALLS_GRM.json",
+      "data": [
+        {
+          "module": "core.python_mirt_dif",
+          "function": "fingerprint"
+        },
+        {
+          "module": "core.irt_multidim",
+          "function": "fit"
+        },
+        {
+          "module": "core.irt_multidim",
+          "function": "report"
+        },
+        {
+          "module": "core.irt_mirt_production",
+          "function": "decorate_native"
+        }
+      ]
+    },
+    {
+      "file": "REPLAY_CALLS_NRM.json",
+      "data": [
+        {
+          "module": "core.python_mirt_dif",
+          "function": "fingerprint"
+        },
+        {
+          "module": "core.irt_multidim",
+          "function": "fit"
+        },
+        {
+          "module": "core.irt_multidim",
+          "function": "report"
+        },
+        {
+          "module": "core.irt_mirt_production",
+          "function": "decorate_native"
+        }
+      ]
+    },
+    {
+      "file": "REPLAY_CALLS_PCM.json",
+      "data": [
+        {
+          "module": "core.python_mirt_dif",
+          "function": "fingerprint"
+        },
+        {
+          "module": "core.irt_multidim",
+          "function": "fit"
+        },
+        {
+          "module": "core.irt_multidim",
+          "function": "report"
+        },
+        {
+          "module": "core.irt_mirt_production",
+          "function": "decorate_native"
+        }
+      ]
+    },
+    {
+      "file": "REPLAY_STATUS_GPCM.json",
+      "data": {
+        "passed": true,
+        "seconds": 119.00597883199998,
+        "call_count": 4,
+        "item_fit_calls": 1
+      }
+    },
+    {
+      "file": "REPLAY_STATUS_GRM.json",
+      "data": {
+        "passed": true,
+        "seconds": 89.55470338300006,
+        "call_count": 4,
+        "item_fit_calls": 1
+      }
+    },
+    {
+      "file": "REPLAY_STATUS_NRM.json",
+      "data": {
+        "passed": true,
+        "seconds": 58.951885913999945,
+        "call_count": 4,
+        "item_fit_calls": 1
+      }
+    },
+    {
+      "file": "REPLAY_STATUS_PCM.json",
+      "data": {
+        "passed": true,
+        "seconds": 87.93573803999999,
+        "call_count": 4,
+        "item_fit_calls": 1
+      }
+    },
+    {
+      "file": "REPLAY_TIMING_GPCM.txt",
+      "timing": "REPLAY_BEGIN 0 core.python_mirt_dif fingerprint\nREPLAY_END 0 0.0015204300000277726\nREPLAY_BEGIN 1 core.irt_multidim fit\nREPLAY_END 1 2.037589474000015\nREPLAY_BEGIN 2 core.irt_multidim report\nREPLAY_END 2 31.03512716099999\nREPLAY_BEGIN 3 core.irt_mirt_production decorate_native\nREPLAY_END 3 85.46798883299999"
+    },
+    {
+      "file": "REPLAY_TIMING_GRM.txt",
+      "timing": "REPLAY_BEGIN 0 core.python_mirt_dif fingerprint\nREPLAY_END 0 0.002492230000029849\nREPLAY_BEGIN 1 core.irt_multidim fit\nREPLAY_END 1 3.087067417999947\nREPLAY_BEGIN 2 core.irt_multidim report\nREPLAY_END 2 0.23023013900001388\nREPLAY_BEGIN 3 core.irt_mirt_production decorate_native\nREPLAY_END 3 85.77314530499996"
+    },
+    {
+      "file": "REPLAY_TIMING_NRM.txt",
+      "timing": "REPLAY_BEGIN 0 core.python_mirt_dif fingerprint\nREPLAY_END 0 0.0022990150000623544\nREPLAY_BEGIN 1 core.irt_multidim fit\nREPLAY_END 1 1.702121156999965\nREPLAY_BEGIN 2 core.irt_multidim report\nREPLAY_END 2 0.13323507799998424\nREPLAY_BEGIN 3 core.irt_mirt_production decorate_native\nREPLAY_END 3 56.662437635999936"
+    },
+    {
+      "file": "REPLAY_TIMING_PCM.txt",
+      "timing": "REPLAY_BEGIN 0 core.python_mirt_dif fingerprint\nREPLAY_END 0 0.0025038229999836403\nREPLAY_BEGIN 1 core.irt_multidim fit\nREPLAY_END 1 1.943844237999997\nREPLAY_BEGIN 2 core.irt_multidim report\nREPLAY_END 2 30.469848902999985\nREPLAY_BEGIN 3 core.irt_mirt_production decorate_native\nREPLAY_END 3 55.042261550999996"
+    }
+  ],
+  "no_fits_in_audit": true
+}

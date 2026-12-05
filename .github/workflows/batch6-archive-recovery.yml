@@ -1,0 +1,35 @@
+name: Batch 6 existing raw artifact recovery
+on:
+  push:
+    branches: [development/global-scientific-batch6]
+    paths: ['validation/global_output_batch6/REQUEST_RECOVERY.json']
+permissions: {contents: read, actions: read}
+jobs:
+  archive-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: batch6-*-raw-29bf2ccbe37368c1574bf99e945bb1989db67f08
+          run-id: 47402027562
+          github-token: ${{ github.token }}
+          path: recovered/raw
+      - uses: actions/download-artifact@v4
+        with:
+          name: batch6-comparisons-29bf2ccbe37368c1574bf99e945bb1989db67f08
+          run-id: 47402027562
+          github-token: ${{ github.token }}
+          path: recovered/comparisons
+      - name: Decode and archive existing reference outputs only, no numerical work
+        run: python validation/global_output_batch6/recover_raw.py recovered
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: batch6-permanent-records
+          if-no-files-found: error
+          path: |
+            validation/global_output_batch6/EVIDENCE.json
+            validation/global_output_batch6/RAW_REFERENCE_ARCHIVE.json
+            validation/global_output_batch6/RAW_*.json
