@@ -1,0 +1,13 @@
+name: Mega saved scalar layout audit
+on:
+  push:
+    branches: [development/mega-scientific-closure]
+    paths: ['validation/mega_scientific_closure/REQUEST_LAYOUT.json']
+permissions: {contents: read}
+jobs:
+  cached-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python validation/mega_scientific_closure/profile_index.py
