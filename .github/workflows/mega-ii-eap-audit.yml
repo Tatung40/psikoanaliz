@@ -1,0 +1,29 @@
+name: Mega II cached EAP parsing audit only
+on:
+  push:
+    branches: [development/mega-scientific-closure-ii]
+    paths: ['validation/mega_scientific_closure_ii/REQUEST_EAP_AUDIT.json']
+permissions: {contents: read, actions: read}
+jobs:
+  cached-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: megaII-GRM-EAP-mathematical-raw, run-id: 47575484807, github-token: "${{ github.token }}", path: validation-output/cached-eap}
+      - run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path("validation-output/cached-eap");out={}
+          for p in root.rglob("*.json"):
+           d=json.loads(p.read_text())
+           if p.name in("EXECUTION.json","R_EAP_RAW.json"):out[p.name]={k:v for k,v in d.items()if k in("passed","raw_completed","error","seconds","quadrature_delta","center_drift")}
+           if p.name=="Python_EAP_RAW.json":out[p.name]=dict(rows=len(d["values"]),cols=len(d["values"][0]),quadrature_delta=d["quadrature_delta"])
+           if p.name=="R_EAP_RAW.json"and"theta"in d:out[p.name].update(rows=len(d["theta"]),SD_rows=len(d["SD"]))
+          print("MEGAII_EAP_CACHED_DIAGNOSTIC="+json.dumps(out,separators=(",",":")))
+          (root/"DIAGNOSTIC.json").write_text(json.dumps(out,indent=2)+"\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        with: {name: megaII-EAP-cached-diagnostic, path: validation-output/cached-eap/DIAGNOSTIC.json, if-no-files-found: error}
