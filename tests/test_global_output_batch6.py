@@ -84,7 +84,7 @@ def test_runtime_proof_assets_postprocess_and_upstream_register():
 def _mirt_replay(rec,directory,tail,name):
  """Real offline replay with bounded MIRT cost and original numerical checks."""
  import os,subprocess,sys,time
- from core.reproducible import replay_manifest,python_code,bundle
+ from ui.reproducible_capture import replay_manifest,python_code,bundle
  manifest=replay_manifest(rec);assert not manifest["unsupported"]
  code=python_code(manifest);assert code is not None
  with zipfile.ZipFile(io.BytesIO(bundle(manifest,code)))as z:z.extractall(directory)
