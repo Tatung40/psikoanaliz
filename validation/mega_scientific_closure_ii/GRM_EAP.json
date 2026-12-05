@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "source_R_run": 47575484807,
+  "raw_artifact": 15955368702,
+  "offline_correction_run": 47576293431,
+  "no_R_reexecution": true,
+  "models": {
+    "GRM": {
+      "passed": true,
+      "item_calibrations": 0,
+      "Monte_Carlo": 0,
+      "reference_reexecuted": false,
+      "gates": {
+        "theta": true,
+        "SD": true,
+        "R_quadrature": true,
+        "Native_quadrature": true,
+        "center": true,
+        "mask": true,
+        "blank_suppressed": true,
+        "row_identity": true,
+        "runtime": true
+      },
+      "theta_max": 7.105427357601002e-15,
+      "SD_max": 5.051514762044462e-15,
+      "synthetic_patterns": 39,
+      "observed_patterns": 38,
+      "blank_pattern_index": 38,
+      "seconds": 1.7042865219999612,
+      "row_alignment": "Actual R full.scores dropped only fully missing final row; unchanged observed order, no response imputation"
+    }
+  }
+}

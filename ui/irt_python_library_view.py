@@ -147,7 +147,7 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
                 _data(values);_profile(model,common_discrimination,estimation,values.shape,solver_options)
             elif not np.isfinite(values).all() or not x.isin([0,1]).all().all():raise ValueError('Eksiksiz 0/1 yanıtlar gerekli; otomatik atama yapılmadı.')
         else:
-            if data[cols].isna().any().any() and model in('PCM','NRM'):
+            if data[cols].isna().any().any() and model in('PCM','NRM','GRM'):
                 if model=='NRM':
                     mapping={str(v).strip().upper():i for i,v in enumerate(labels)}
                     if len(mapping)!=len(labels):raise ValueError('Nominal etiketler benzersiz olmalı.')

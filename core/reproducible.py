@@ -536,7 +536,7 @@ def _runtime_assets(calls):
                 asset=ROOT/relative
                 if asset.is_file() and asset not in assets:assets.append(asset)
     if 'core.irt_masked_univariate' in modules:
-        for relative in ('validation/mega_scientific_closure/U_EVIDENCE.json','validation/mega_scientific_closure/PARTIAL_EAP_EVIDENCE.json','validation/mega_scientific_closure/univariate_kernel.py','validation/global_output_batch5/joint_kernel.py','validation/binary_methods/EVIDENCE.json'):
+        for relative in ('validation/mega_scientific_closure_ii/GRM_INFORMATION.json','validation/mega_scientific_closure_ii/GRM_EAP.json','validation/mega_scientific_closure/U_EVIDENCE.json','validation/mega_scientific_closure/PARTIAL_EAP_EVIDENCE.json','validation/mega_scientific_closure/univariate_kernel.py','validation/global_output_batch5/joint_kernel.py','validation/binary_methods/EVIDENCE.json'):
             asset=ROOT/relative
             if asset.is_file() and asset not in assets:assets.append(asset)
     if modules.intersection({'core.equating_link_uncertainty','ui.equating_view'}):
@@ -569,8 +569,8 @@ def _runtime_assets(calls):
         for relative in ('validation/global_output_batch3/ITEM_COVARIANCE_EVIDENCE.json','validation/global_output_batch3/ITEM_COVARIANCE_PROTOCOL.json'):
             asset=ROOT/relative
             if asset.is_file() and asset not in assets:assets.append(asset)
-    if any(c.get('module') in ('core.irt_mirt_3d_information','core.irt_mirt_production') for c in calls):
-        for relative in ('validation/global_output_batch8/EVIDENCE.json','validation/global_output_batch8/PROTOCOL.json','validation/global_output_batch7/EVIDENCE.json','validation/global_output_batch7/PROTOCOL.json','validation/global_output_batch7/joint_kernel.py','validation/global_output_batch5/joint_kernel.py'):
+    if any(c.get('module') in ('core.irt_mirt_3d_information','core.irt_mirt_3d_nominal_information','core.irt_mirt_production') for c in calls):
+        for relative in ('validation/mega_scientific_closure_ii/NOMINAL_INFORMATION.json','validation/mega_scientific_closure_ii/PROTOCOL.json','validation/mega_scientific_closure_ii/joint_kernel.py','validation/global_output_batch8/EVIDENCE.json','validation/global_output_batch8/PROTOCOL.json','validation/global_output_batch7/EVIDENCE.json','validation/global_output_batch7/PROTOCOL.json','validation/global_output_batch7/joint_kernel.py','validation/global_output_batch5/joint_kernel.py'):
             asset=ROOT/relative
             if asset.is_file() and asset not in assets:assets.append(asset)
     if any(c.get('module') in ('core.irt_mirt_categorical_information','core.irt_mirt_production') for c in calls):
