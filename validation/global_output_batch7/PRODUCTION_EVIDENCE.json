@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "head": "ac31c4e6bd0e2e8215cb8289d0e7d6c360210b3e",
+  "run": "47490373195",
+  "actual_adapter_models": [
+    "2PL",
+    "PCM",
+    "GPCM",
+    "GRM"
+  ],
+  "actual_first_click": [
+    "2PL",
+    "PCM"
+  ],
+  "uncertainty_first_click_available": [
+    "PCM"
+  ],
+  "current_2PL_uncertainty": "WITHHELD: actual native score/N exceeds original gate",
+  "binary_acceptance": {
+    "model": "2PL",
+    "first_click": true,
+    "item_fit_calls": 1,
+    "uncertainty_available": false,
+    "score_per_person": 1.6202453220362907e-05,
+    "numerical_replay": true
+  },
+  "reused_PCM_first_click_replay_run": 47489034676,
+  "reused_adapter_export_tests_run": 47489034676,
+  "numerical_fresh_process_replay": true,
+  "no_refit_rerun": true,
+  "diagnostic_software_fits_completed": 5,
+  "scientific_item_calibrations": 0,
+  "Monte_Carlo": 0
+}

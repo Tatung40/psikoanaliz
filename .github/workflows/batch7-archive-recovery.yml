@@ -1,0 +1,56 @@
+name: Batch 7 permanent raw recovery
+on:
+  push:
+    branches: [development/global-scientific-batch7]
+    paths: ['validation/global_output_batch7/REQUEST_ARCHIVE.json']
+permissions: {contents: read, actions: read}
+jobs:
+  recover-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: batch7-remaining-raw-76a53af9fbb014d5fde9619fb1881b944ec63500
+          run-id: 47487795792
+          github-token: ${{ github.token }}
+          path: raw
+      - uses: actions/download-artifact@v4
+        with:
+          name: batch7-remaining-comparisons-76a53af9fbb014d5fde9619fb1881b944ec63500
+          run-id: 47487795792
+          github-token: ${{ github.token }}
+          path: comparisons
+      - uses: actions/download-artifact@v4
+        with:
+          name: batch7-comparisons-aa9a1158e13133215868360e23b2d20c110d6457
+          run-id: 47487220646
+          github-token: ${{ github.token }}
+          path: rasch
+      - name: Preserve exact bytes and actual summary, no fits/scoring/R
+        run: |
+          python - <<'PY'
+          import base64,hashlib,json,zlib
+          from pathlib import Path
+          root=Path("raw");models={};manifest={}
+          clock=json.loads(next(root.rglob("CAMPAIGN_CLOCK.json")).read_text()) if list(root.rglob("CAMPAIGN_CLOCK.json")) else None
+          campaign=json.loads(next(root.rglob("CAMPAIGN.json")).read_text())
+          for name in ("Rasch","2PL","PCM","GPCM","GRM"):
+              source=Path("rasch") if name=="Rasch" else Path("comparisons")
+              comp=json.loads(next(source.rglob(name+"/COMPARISON.json")).read_text())
+              row={k:v for k,v in comp.items()if k not in("Python","R")}
+              for side in ("Python","R"):
+                  if side in comp:row[side]={k:v for k,v in comp[side].items()if k not in("information","covariance","probability")}
+              models[name]=row
+              if name=="Rasch":continue
+              folder=next(root.rglob(name+"/EXECUTION.json")).parent;files={}
+              for p in sorted(folder.rglob("*")):
+                  if not p.is_file()or p.name=="data.csv":continue
+                  b=p.read_bytes();files[str(p.relative_to(folder))]=dict(sha256=hashlib.sha256(b).hexdigest(),bytes=len(b),zlib_base64=base64.b64encode(zlib.compress(b,9)).decode())
+              pack=dict(model=name,source_run=47487795792,raw_artifact=15919585828,files=files)
+              text=json.dumps(pack,separators=(",",":"));manifest[name]=dict(file="RAW_"+name+".json",sha256=hashlib.sha256(text.encode()).hexdigest())
+              print("B7_RAW_"+name+"="+text)
+          evidence=dict(schema=1,baseline="212685135f57b8c93414bfa30057119892872916",protocol="2a3ba0cb290a4fb7af83ceb76092f13a02837d70",prospective_scaled_reference="76a53af9fbb014d5fde9619fb1881b944ec63500",source_runs=[47487220646,47487795792],models=models,new_item_calibrations=0,Monte_Carlo=0,reference_campaign=campaign,clock=clock)
+          print("B7_RECOVERED_EVIDENCE="+json.dumps(evidence,separators=(",",":")))
+          print("B7_RAW_MANIFEST="+json.dumps(manifest))
+          PY

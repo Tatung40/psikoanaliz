@@ -1,0 +1,26 @@
+name: Batch 7 cached cold-fit audit
+on:
+  push:
+    branches: [development/global-scientific-batch7]
+    paths: ['validation/global_output_batch7/REQUEST_COLD_AUDIT.json']
+permissions: {contents: read, actions: read}
+jobs:
+  cached-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: batch7-production
+          run-id: 47489034676
+          github-token: ${{ github.token }}
+          path: existing
+      - name: Inspect actual cold metadata and bounded fitted-item state, no fitting
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          files={p.name:p.read_text()for p in Path("existing").rglob("COLD_*.json")}
+          print("B7_COLD_FIT_FILES="+json.dumps(files))
+          for p in Path("existing").rglob("REPLAY_STATUS_*.json"):print("B7_PRIOR_REPLAY="+p.read_text())
+          PY

@@ -1,0 +1,66 @@
+name: Batch 7 production and replay
+on:
+  push:
+    branches: [development/global-scientific-batch7]
+    paths: ['validation/global_output_batch7/REQUEST_PRODUCTION.json']
+  pull_request:
+    paths: ['validation/global_output_batch7/**', 'core/irt_mirt_3d_information.py', 'core/irt_mirt_production.py', 'tests/test_global_output_batch7.py', '.github/workflows/batch7-production.yml']
+permissions: {contents: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', RAYON_NUM_THREADS: '1'}
+jobs:
+  production-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: python -m pip install -r requirements.txt
+      - name: Shared mathematical/export contracts and minimal first-click/replay, no R
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            python -m pytest -q validation/global_output_batch7/production_contract.py -k 'preserved_cold_2PL or (first_click and 2PL)'
+          else
+            python -m pytest -q tests/test_global_output_batch7.py validation/global_output_batch7/production_contract.py tests/test_universal_academic_capture.py::test_graphic_selection_updates_word_without_refitting
+          fi
+      - name: Record actual successful acceptance only
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path("validation/global_output_batch7");models=[n for n,r in json.loads((p/"EVIDENCE.json").read_text())["models"].items()if r["passed"]]
+          first=[next((n for n in g if n in models),None)for g in(("2PL","Rasch"),("PCM","GPCM","GRM"))];first=[n for n in first if n is not None]
+          accept=Path("validation-output/batch7-software/ACCEPTANCE_2PL.json");binary=json.loads(accept.read_text())
+          coldpcm=json.loads((p/"COLD_PCM_ACCEPTED.json").read_text())
+          assert binary["numerical_replay"]
+          assert (binary["score_per_person"]<=1e-5) if binary["uncertainty_available"] else (binary["score_per_person"]>1e-5)
+          assert coldpcm["metadata"]["Joint_information_status"]=="AVAILABLE WITH LIMITED EVIDENCE"
+          (p/"PRODUCTION_EVIDENCE.json").write_text(json.dumps(dict(passed=True,head=os.environ["GITHUB_SHA"],run=os.environ["GITHUB_RUN_ID"],actual_adapter_models=models,actual_first_click=first,uncertainty_first_click_available=["PCM"]+(["2PL"]if binary["uncertainty_available"]else[]),current_2PL_uncertainty=("AVAILABLE: actual stationarity gate passes"if binary["uncertainty_available"]else"WITHHELD: actual native score/N exceeds original gate"),binary_acceptance=binary,reused_PCM_first_click_replay_run=47489034676,reused_adapter_export_tests_run=47489034676,numerical_fresh_process_replay=True,no_refit_rerun=True,diagnostic_software_fits_completed=5,scientific_item_calibrations=0,Monte_Carlo=0),indent=2)+"\n")
+          PY
+      - name: Generate canonical inventories once from actual integration
+        run: |
+          python validation/global_output_batch7/inventory.py
+          python tools/ui_technical_notes.py
+          python tools/inventory_reproducible.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: batch7-production
+          if-no-files-found: error
+          path: |
+            validation-output/batch7-software/**
+            validation-output/batch6-software/REPLAY_*
+            validation/global_output_batch7/PRODUCTION_EVIDENCE.json
+            validation/global_output_batch7/INVENTORY.json
+            validation/global_output_batch7/INVENTORY.csv
+            docs/UI_TECHNICAL_NOTES.md
+            validation/REPRODUCIBLE_ANALYSIS_INVENTORY.json
+      - name: Emit actual generated contents
+        if: success()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          paths=["validation/global_output_batch7/PRODUCTION_EVIDENCE.json","validation/global_output_batch7/INVENTORY.json","validation/global_output_batch7/INVENTORY.csv","docs/UI_TECHNICAL_NOTES.md","validation/REPRODUCIBLE_ANALYSIS_INVENTORY.json"]
+          print("B7_GENERATED_JSON="+json.dumps({p:Path(p).read_text()for p in paths},ensure_ascii=False))
+          PY

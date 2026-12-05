@@ -1,0 +1,54 @@
+name: Batch 7 remaining original-budget references
+on:
+  push:
+    branches: [development/global-scientific-batch7]
+    paths: ['validation/global_output_batch7/REQUEST_CONTINUATION.json']
+permissions: {contents: read, actions: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', RAYON_NUM_THREADS: '1'}
+jobs:
+  remaining:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: batch7-Rasch-raw-aa9a1158e13133215868360e23b2d20c110d6457
+          run-id: 47487220646
+          github-token: ${{ github.token }}
+          path: prior
+      - name: Restore only original campaign clock; never rerun Rasch
+        run: |
+          mkdir -p validation-output/batch7
+          cp "$(find prior -name CAMPAIGN_CLOCK.json -print -quit)" validation-output/batch7/CAMPAIGN_CLOCK.json
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - uses: r-lib/actions/setup-r@v2
+        with: {r-version: '4.6.1', use-public-rspm: true}
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with: {packages: "any::mirt@1.48\nany::numDeriv\nany::mvtnorm\nany::jsonlite", cache-version: 2}
+      - run: python -m pip install -r requirements.txt
+      - name: Compile before remaining reference computation
+        run: |
+          python -m py_compile validation/global_output_batch7/*.py
+          Rscript -e 'parse(file="validation/global_output_batch7/reference.R")'
+      - name: Exactly one remaining attempt per model, original shared deadline
+        run: python validation/global_output_batch7/execute.py validation-output/batch7 remaining
+      - name: Persist remaining raw BEFORE parsing
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: batch7-remaining-raw-${{ github.sha }}
+          if-no-files-found: error
+          path: |
+            validation-output/batch7/**
+            !validation-output/batch7/**/data.csv
+      - name: Offline unchanged gates
+        if: always()
+        run: python validation/global_output_batch7/compare.py validation-output/batch7 2PL PCM GPCM GRM
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: batch7-remaining-comparisons-${{ github.sha }}
+          if-no-files-found: error
+          path: validation-output/batch7/**/COMPARISON.json

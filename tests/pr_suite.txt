@@ -168,3 +168,4 @@ tests/test_global_output_batch3_covariance.py
 tests/test_global_output_batch4.py
 tests/test_global_output_batch5.py
 tests/test_global_output_batch6.py
+tests/test_global_output_batch7.py

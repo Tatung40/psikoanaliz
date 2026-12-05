@@ -1,0 +1,23 @@
+{
+  "prospective": true,
+  "applies_only_to": [
+    "2PL",
+    "PCM",
+    "GPCM",
+    "GRM"
+  ],
+  "original_run": 47487220646,
+  "Rasch": "FAIL/WITHHELD; no rerun",
+  "cached_audit_run": 47487562534,
+  "diagnosis": {
+    "coordinate": "M9:d",
+    "center": 0.00176649441598665,
+    "R_stability": 0.00256703406453528,
+    "gate": 0.001,
+    "native_stability": 0.000007353047352957761,
+    "objective_identity": 1.36424205265939e-12,
+    "contracted_vs_direct": 4.54747350886464e-13
+  },
+  "correction": "Independent R hessian of g(u)=LL(v0+s*(u-1)), evaluated at u=1, s=max(abs(v0),.1); transform H_v=diag(1/s) H_u diag(1/s). Same full physical estimand/free masks/rho/Jacobian/GH15^3/all gates, no threshold change. All remaining results still unseen.",
+  "budget": "Continue same original CAMPAIGN_CLOCK/start1796450913.4588041/deadline+1800, at most2workers; no new full campaign or repeated Rasch."
+}
