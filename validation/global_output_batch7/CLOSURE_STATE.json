@@ -1,27 +1,24 @@
 {
-  "phase": "ONE_PRODUCTION_FAILURE_CACHED_AUDIT",
+  "phase": "TARGETED_BINARY_REFUSAL_ACCEPTANCE_REQUESTED",
   "baseline": "212685135f57b8c93414bfa30057119892872916",
   "protocol": "2a3ba0cb290a4fb7af83ceb76092f13a02837d70",
   "reference_runs": [
     47487220646,
     47487795792
   ],
-  "scientific_item_calibrations": 0,
-  "Monte_Carlo": 0,
   "production_patch_applied": true,
+  "production_algorithm_unchanged_since": "e77643f2d4896007ed3161833a77b89e94729223",
   "production_attempt": {
     "run": 47489034676,
-    "source": "e77643f2d4896007ed3161833a77b89e94729223",
     "passed": 14,
     "failed": 1,
-    "case": "2PL actual firstclick; Joint_parameter_SD absent; exact gate under cached investigation",
-    "artifact": 15920210388
+    "actual_cause": "Native 2PL converged EM but score/N1.620245322e-5>1e-5. Correct scientific refusal; test wrongly assumed convergence guarantees stationarity."
   },
-  "successful_firstclick_replay": [
-    "PCM"
-  ],
-  "software_fits_completed": 3,
-  "no_R_reruns": true,
-  "no_repeat_successful_PCM_firstclick": true,
-  "next": "Inspect preserved COLD_2PL.json before any fix/refit; preserve all numeric gates."
+  "cold_audit": 47489720837,
+  "current_binary_uncertainty": "WITHHELD",
+  "successful_PCM_first_click_replay_run": 47489034676,
+  "diagnostic_software_fits_completed": 3,
+  "scientific_item_calibrations": 0,
+  "Monte_Carlo": 0,
+  "next": "Observe targeted two-test recovery; no PCM/ref R repeats. Archive actual canonical inventories, one PR."
 }

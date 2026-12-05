@@ -17,7 +17,12 @@ jobs:
         with: {python-version: '3.11', cache: pip}
       - run: python -m pip install -r requirements.txt
       - name: Shared mathematical/export contracts and minimal first-click/replay, no R
-        run: python -m pytest -q tests/test_global_output_batch7.py validation/global_output_batch7/production_contract.py tests/test_universal_academic_capture.py::test_graphic_selection_updates_word_without_refitting
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            python -m pytest -q validation/global_output_batch7/production_contract.py -k 'preserved_cold_2PL or (first_click and 2PL)'
+          else
+            python -m pytest -q tests/test_global_output_batch7.py validation/global_output_batch7/production_contract.py tests/test_universal_academic_capture.py::test_graphic_selection_updates_word_without_refitting
+          fi
       - name: Record actual successful acceptance only
         run: |
           python - <<'PY'
@@ -25,7 +30,12 @@ jobs:
           from pathlib import Path
           p=Path("validation/global_output_batch7");models=[n for n,r in json.loads((p/"EVIDENCE.json").read_text())["models"].items()if r["passed"]]
           first=[next((n for n in g if n in models),None)for g in(("2PL","Rasch"),("PCM","GPCM","GRM"))];first=[n for n in first if n is not None]
-          (p/"PRODUCTION_EVIDENCE.json").write_text(json.dumps(dict(passed=True,head=os.environ["GITHUB_SHA"],run=os.environ["GITHUB_RUN_ID"],actual_adapter_models=models,actual_first_click=first,numerical_fresh_process_replay=True,no_refit_rerun=True,software_fits=2*len(first),scientific_item_calibrations=0,Monte_Carlo=0),indent=2)+"\n")
+          accept=Path("validation-output/batch7-software/ACCEPTANCE_2PL.json");binary=json.loads(accept.read_text())
+          coldpcm=json.loads((p/"COLD_PCM_ACCEPTED.json").read_text())
+          assert binary["numerical_replay"]
+          assert (binary["score_per_person"]<=1e-5) if binary["uncertainty_available"] else (binary["score_per_person"]>1e-5)
+          assert coldpcm["metadata"]["Joint_information_status"]=="AVAILABLE WITH LIMITED EVIDENCE"
+          (p/"PRODUCTION_EVIDENCE.json").write_text(json.dumps(dict(passed=True,head=os.environ["GITHUB_SHA"],run=os.environ["GITHUB_RUN_ID"],actual_adapter_models=models,actual_first_click=first,uncertainty_first_click_available=["PCM"]+(["2PL"]if binary["uncertainty_available"]else[]),current_2PL_uncertainty=("AVAILABLE: actual stationarity gate passes"if binary["uncertainty_available"]else"WITHHELD: actual native score/N exceeds original gate"),binary_acceptance=binary,reused_PCM_first_click_replay_run=47489034676,reused_adapter_export_tests_run=47489034676,numerical_fresh_process_replay=True,no_refit_rerun=True,diagnostic_software_fits_completed=5,scientific_item_calibrations=0,Monte_Carlo=0),indent=2)+"\n")
           PY
       - name: Generate canonical inventories once from actual integration
         run: |

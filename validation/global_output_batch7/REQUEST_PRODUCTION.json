@@ -1,1 +1,1 @@
-{"phase":"PRODUCTION_CONTRACT_NO_R","eligible":["2PL","PCM","GPCM","GRM"],"reference_campaign_complete":true,"repeat_R":false}
+{"phase":"TARGETED_CORRECT_REFUSAL_NO_R","revision":2,"previous_run":47489034676,"no_production_algorithm_change":true,"reuse_PCM_success":true}

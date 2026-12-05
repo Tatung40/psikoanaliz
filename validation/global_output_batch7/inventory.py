@@ -13,6 +13,7 @@ def build():
   if key in eligible and c["before"]=="REQUIRES NUMERICAL VALIDATION"and prod.get("passed")and eligible[key]in prod["actual_adapter_models"]:
    c.update(after="AVAILABLE WITH LIMITED EVIDENCE",reason="Independent frozen-center full joint item/three-correlation observed information; actual native adapter/shared exports and binary/categorical first-click numerical replay. No CI/p or sampling coverage.",evidence="validation/global_output_batch7/EVIDENCE.json",availability_scope=eligible[key]+": completeN350/J15/pure3D5+5+5/GH15^3/ML/max1000/tol1e-7/mean0/unit variances/three free correlations; regular stationary only.")
    changed.append(key)
+   if eligible[key]=="2PL":c["reason"]+=" Actual default cold fixture score/N1.62025e-5>1e-5: its new uncertainty stays withheld; fixed-center/regular native API and shared exports only."
   elif c["module"]=="MIRT"and c["model"]=="MRasch3D_CFA"and c["data_condition"]=="complete"and c["output"]in("item_SE_vector","full_item_covariance"):
    c["reason"]="Actual R Richardson stability0.002567>0.001 at near-zero M9 intercept; original failed raw evidence retained. WITHHELD, no repeat attempt."
    c["evidence"]="validation/global_output_batch7/RASCH_FAILURE_AUDIT.json"
