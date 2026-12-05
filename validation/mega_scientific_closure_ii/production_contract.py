@@ -50,7 +50,11 @@ def test_cached_actual_full_covariance_R_and_exports(name,monkeypatch):
   report["tables"]["Parameters"]=z["tables"]["Joint_parameter_SD"][["Parametre","Kestirim"]]
   b=downloads(report)
   with zipfile.ZipFile(io.BytesIO(b["zip"]))as q:
-   np.testing.assert_allclose(pd.read_csv(q.open("Joint_parameter_covariance.csv")).iloc[:,1:],C,atol=1e-12,rtol=0)
+   exported=pd.read_csv(q.open("Joint_parameter_covariance.csv"));numeric_columns=list(z["tables"]["Joint_parameter_covariance"].columns[1:])
+   assert {"Report_Status","Report_Inferential_Status","Report_Limitations","Report_Engine"}<=set(exported)
+   assert exported["Report_Inferential_Status"].eq("WITHHELD").all()
+   assert exported["Report_Limitations"].eq(z["metadata"]["Joint_information_note"]).all()
+   np.testing.assert_allclose(exported[numeric_columns],C,atol=1e-12,rtol=0)
   for k,a in old.items():np.testing.assert_array_equal(a,out["fit"].model.parameters[k])
   monkeypatch.setattr(kernel,"hessian",forbidden)
   assert enrich(out,z)["tables"]["Joint_parameter_SD"]is z["tables"]["Joint_parameter_SD"]

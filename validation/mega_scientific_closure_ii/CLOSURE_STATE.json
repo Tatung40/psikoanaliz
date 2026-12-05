@@ -1,34 +1,20 @@
 {
-  "phase": "PRODUCTION_DIAGNOSTIC_READY",
+  "phase": "ONE_CACHED_EXPORT_TEST_RECOVERY_PENDING",
   "branch": "development/mega-scientific-closure-ii",
   "baseline": "77f53a5701fa1b5746de9a6ee51cc1ddd17b5c83",
-  "main_CI": "ALL_PASS /2516passed39skip",
-  "protocol_source": "b5105d003ee0ead568b43f8278bf3959eb3a7efb",
-  "reader_amendment": "bf2808f58db0c505ff43633329b3eb0629332ea7",
   "references_closed": true,
-  "reference_runs": {
-    "initial": 47574061707,
-    "A_actual": 47575484807,
-    "GRM_EAP": 47575484807,
-    "cached_API": 47574670226,
-    "cached_EAP_diagnostic": 47575874457,
-    "cached_EAP_alignment": 47576293431
+  "initial_production_run": 47577284710,
+  "initial_passed": 5,
+  "initial_failed": 1,
+  "actual_first_click_and_numeric_replays": {
+    "GRM": true,
+    "NRM3D": true
   },
-  "scientific_results": {
-    "A": "PASS",
-    "GRM": "PASS",
-    "GRM_EAP": "PASS after cached-only missing-row alignment",
-    "GPCM": "SKIPPED:Native nonconvergence",
-    "threePL": "WITHHELD:actual R EM nonconvergence1000",
-    "polytomous_linking": "WITHHELD:independent reference prerequisite",
-    "observed_score_CI": "WITHHELD:no sufficient coverage"
-  },
-  "new_Native_calibrations": 0,
-  "new_R_EM_calibrations": 2,
-  "Monte_Carlo": 0,
-  "production_tests": "NOT_STARTED",
+  "software_primary_fit_calls_completed": 4,
+  "recovery_new_fit_calls": 0,
   "inventory_promotions": 0,
-  "candidate_limited_cells": 5,
-  "PR": null,
-  "raw_B_repository_upload": "Automatic review rejected possible person-level data. No retry/splitting/indirect upload; safe item-level matrices approved and original Actions raw retained."
+  "scientific_Native_calibrations": 0,
+  "scientific_R_EM_attempts": 2,
+  "Monte_Carlo": 0,
+  "reason": "New cached CSV test incorrectly included four mandatory scope columns in75x75 numeric matrix; actual exporter correct. Select exact75 numeric labels and additionally assert preserved WITHHELD/limitations."
 }
