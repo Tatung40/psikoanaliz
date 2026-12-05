@@ -11,12 +11,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
-        with: {name: megaII-GRM-EAP-mathematical-raw, run-id: 47575484807, github-token: "${{ github.token }}", path: validation-output/cached-eap}
+        with: {name: megaII-GRM-EAP-mathematical-raw, run-id: 47575484807, github-token: "${{ github.token }}", path: validation-output/megaII/GRM_EAP}
       - run: |
           python - <<'PY'
           import json
           from pathlib import Path
-          root=Path("validation-output/cached-eap");out={}
+          root=Path("validation-output/megaII/GRM_EAP");out={}
           for p in root.rglob("*.json"):
            d=json.loads(p.read_text())
            if p.name in("EXECUTION.json","R_EAP_RAW.json"):out[p.name]={k:v for k,v in d.items()if k in("passed","raw_completed","error","seconds","quadrature_delta","center_drift")}
@@ -25,5 +25,6 @@ jobs:
           print("MEGAII_EAP_CACHED_DIAGNOSTIC="+json.dumps(out,separators=(",",":")))
           (root/"DIAGNOSTIC.json").write_text(json.dumps(out,indent=2)+"\n")
           PY
+      - run: python validation/mega_scientific_closure_ii/compare_grm_eap.py
       - uses: actions/upload-artifact@v4
-        with: {name: megaII-EAP-cached-diagnostic, path: validation-output/cached-eap/DIAGNOSTIC.json, if-no-files-found: error}
+        with: {name: megaII-EAP-cached-diagnostic, path: validation-output/megaII/GRM_EAP/COMPARISON_CORRECTED.json, if-no-files-found: error}
