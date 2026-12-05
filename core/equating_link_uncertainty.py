@@ -7,7 +7,10 @@ ASSETS=("validation/mega_scientific_closure/L_EVIDENCE.json","validation/mega_sc
 def fingerprint():
  return tuple(hashlib.sha256(p.read_bytes()).hexdigest()if p.is_file()else"MISSING"for p in(Path(__file__),*(ROOT/x for x in ASSETS)))
 def _digest(packet):
- return hashlib.sha256(json.dumps({k:v for k,v in packet.items()if k!="sha256"},sort_keys=True,separators=(",",":"),ensure_ascii=False).encode()).hexdigest()
+ payload={k:v for k,v in packet.items()if k!="sha256"}
+ for field in("center","covariance"):
+  if isinstance(payload.get(field),np.ndarray):payload[field]=payload[field].tolist()
+ return hashlib.sha256(json.dumps(payload,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode()).hexdigest()
 def eligible_packet(outcome):
  from mirt.models.dichotomous import OneParameterLogistic
  fixed=outcome.model=="1PL"and isinstance(outcome.fit.model,OneParameterLogistic)

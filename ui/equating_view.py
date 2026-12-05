@@ -234,6 +234,7 @@ def kernel_compute(df, design, method, kernel, kx, ky, kv):
         except ValueError as exc:warnings.append(f"Analitik SEE raporlanmadı: {exc}")
     else:
         warnings.append("Bu desende çekirdek SEE henüz doğrulanmadı; gösterilmez.")
+    if "SEE (kernel, analitik SG/NEAT)" in tab:lbl=lbl.replace("SEE WITHHELD","SEE LIMITED / kayıtlı pozitif ortak frekans profili")
     return dict(meta={"Desen": des, "Tür": TYPES_TR["kernel"], "Çekirdek": KERNELS_TR[kernel], "Yöntem": METHODS_TR.get(method, "—"),
                       "Bant genişliği seçimi": "PEN1 (KPEN=0), Brent; kequate 1.6.4 kuralları", "Bilimsel durum": lbl},
                 tables={"Puan dönüşüm tablosu": tab, "Bant genişlikleri": htab}, warnings=warnings)
@@ -287,7 +288,7 @@ def ctt_compute(df, design, type_, method, w1, degree, kx, ky, kv, internal=True
             warnings.append(f"Analitik SEE raporlanmadı: {exc}")
         warnings.append("SEE bağımsız eşdeğer gruplar için analitiktir; güven aralığı kapsaması doğrulanmadığından GA raporlanmaz.")
     meta={"Desen": design, "Tür": TYPES_TR[type_], "Yöntem": METHODS_TR.get(method, "—"),"Sentetik ağırlık (P)": r.get("w1", "—"), "Bilimsel durum": lbl}
-    if boot is not None:meta.update(SEE_yöntemi=boot["uncertainty"],Bootstrap_seed=boot["seed"],Bootstrap_tekrar=boot["reps"],Bootstrap_frekans_sha256=boot["draw_sha256"],Bootstrap_RNG=boot["RNG"])
+    if boot is not None:meta.update(SEE_durumu="AVAILABLE WITH LIMITED EVIDENCE",SEE_yöntemi=boot["uncertainty"],Bootstrap_seed=boot["seed"],Bootstrap_tekrar=boot["reps"],Bootstrap_frekans_sha256=boot["draw_sha256"],Bootstrap_RNG=boot["RNG"])
     return dict(meta=meta,tables={"Puan dönüşüm tablosu": tab},warnings=warnings,raw_bootstrap=boot)
 
 
@@ -625,7 +626,13 @@ def render_sampling_link():
         independent=st.checkbox("Formlar farklı, bağımsız katılımcı kohortlarından kalibre edildi.",key="eq_sampling_independent")
         if st.button("Bağlantılama ve belirsizliği hesapla",key="eq_sampling_run"):st.session_state["eq_sampling_requested"]=True
         if not st.session_state.get("eq_sampling_requested"):return
-        entry=_cached(page,_hash(x,y,method,independent,fingerprint()),lambda:public_call("core.equating_link_uncertainty","link",x,y,method,independent_forms_declared=independent))
+        entry=_cached(page,_hash(x,y,method,independent,fingerprint()),lambda:public_call("core.equating_link_uncertainty","link",_numeric_packet(x),_numeric_packet(y),method,independent_forms_declared=independent))
     except(ValueError,KeyError,TypeError)as exc:
         st.error(str(exc));return
     _show(entry["result"]);_exports(page,"ML Bağlantılama Belirsizliği",entry,"tcc")
+
+def _numeric_packet(packet):
+    """Explicit uploaded numerical fields, not an invented producer or opaque serializer."""
+    result=dict(packet)
+    for field in("center","covariance"):result[field]=np.asarray(packet[field],dtype=float)
+    return result

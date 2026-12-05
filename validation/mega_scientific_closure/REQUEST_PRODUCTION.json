@@ -1,1 +1,1 @@
-{"phase":"SCALAR_LINK_PRODUCTION_NO_R","selection":"scalar","revision":4,"base_19_pass_run":47544927558,"no_repeated_references":true}
+{"phase":"FOUR_FAILED_CONTRACTS_ONLY_NO_R","selection":"recovery","revision":5,"prior_run":47546383168,"successful_10_reused":true,"raw_layout_audit":47547295288,"scope_change":"none; actual archived N500/J8/C4 replaces erroneous N300 assumption"}

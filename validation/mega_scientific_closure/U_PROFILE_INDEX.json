@@ -1,0 +1,337 @@
+{
+  "source": "Exact CONFIG.json bytes from completed actual native/R references, no calculations",
+  "profiles": {
+    "link_1PL_fixed_ML_A": {
+      "case": "1PL_fixed",
+      "N": 500,
+      "J": 10,
+      "n_categories": 2,
+      "settings": {
+        "max_iter": 1000,
+        "tol": 1e-8,
+        "n_quadpts": 61
+      },
+      "labels": [
+        "0",
+        "1"
+      ],
+      "estimation": "ML",
+      "design": "link",
+      "form": "A"
+    },
+    "link_1PL_fixed_ML_B": {
+      "case": "1PL_fixed",
+      "N": 500,
+      "J": 10,
+      "n_categories": 2,
+      "settings": {
+        "max_iter": 1000,
+        "tol": 1e-8,
+        "n_quadpts": 61
+      },
+      "labels": [
+        "0",
+        "1"
+      ],
+      "estimation": "ML",
+      "design": "link",
+      "form": "B"
+    },
+    "link_2PL_ML_F": {
+      "case": "2PL",
+      "N": 800,
+      "J": 12,
+      "n_categories": 2,
+      "settings": {
+        "max_iter": 1000,
+        "tol": 1e-8,
+        "n_quadpts": 61
+      },
+      "labels": [
+        "0",
+        "1"
+      ],
+      "estimation": "ML",
+      "design": "link",
+      "form": "F"
+    },
+    "link_2PL_ML_R": {
+      "case": "2PL",
+      "N": 1200,
+      "J": 12,
+      "n_categories": 2,
+      "settings": {
+        "max_iter": 1000,
+        "tol": 1e-8,
+        "n_quadpts": 61
+      },
+      "labels": [
+        "0",
+        "1"
+      ],
+      "estimation": "ML",
+      "design": "link",
+      "form": "R"
+    },
+    "link_3PL_ML_A": {
+      "case": "3PL",
+      "N": 1500,
+      "J": 12,
+      "n_categories": 2,
+      "settings": {
+        "max_iter": 1000,
+        "tol": 1e-8,
+        "n_quadpts": 61
+      },
+      "labels": [
+        "0",
+        "1"
+      ],
+      "estimation": "ML",
+      "design": "link",
+      "form": "A"
+    },
+    "link_3PL_ML_B": {
+      "case": "3PL",
+      "N": 1500,
+      "J": 12,
+      "n_categories": 2,
+      "settings": {
+        "max_iter": 1000,
+        "tol": 1e-8,
+        "n_quadpts": 61
+      },
+      "labels": [
+        "0",
+        "1"
+      ],
+      "estimation": "ML",
+      "design": "link",
+      "form": "B"
+    },
+    "partial_1PL_common_MAP": {
+      "case": "1PL_common",
+      "N": 1000,
+      "J": 10,
+      "n_categories": 2,
+      "settings": {
+        "max_iter": 1000,
+        "tol": 1e-8,
+        "n_quadpts": 61
+      },
+      "labels": [
+        "0",
+        "1"
+      ],
+      "estimation": "MAP",
+      "design": "partial",
+      "form": null
+    },
+    "partial_1PL_common_ML": {
+      "case": "1PL_common",
+      "N": 1000,
+      "J": 10,
+      "n_categories": 2,
+      "settings": {
+        "max_iter": 1000,
+        "tol": 1e-8,
+        "n_quadpts": 61
+      },
+      "labels": [
+        "0",
+        "1"
+      ],
+      "estimation": "ML",
+      "design": "partial",
+      "form": null
+    },
+    "partial_1PL_fixed_MAP": {
+      "case": "1PL_fixed",
+      "N": 1000,
+      "J": 10,
+      "n_categories": 2,
+      "settings": {
+        "max_iter": 1000,
+        "tol": 1e-8,
+        "n_quadpts": 61
+      },
+      "labels": [
+        "0",
+        "1"
+      ],
+      "estimation": "MAP",
+      "design": "partial",
+      "form": null
+    },
+    "partial_1PL_fixed_ML": {
+      "case": "1PL_fixed",
+      "N": 1000,
+      "J": 10,
+      "n_categories": 2,
+      "settings": {
+        "max_iter": 1000,
+        "tol": 1e-8,
+        "n_quadpts": 61
+      },
+      "labels": [
+        "0",
+        "1"
+      ],
+      "estimation": "ML",
+      "design": "partial",
+      "form": null
+    },
+    "partial_2PL_MAP": {
+      "case": "2PL",
+      "N": 1200,
+      "J": 10,
+      "n_categories": 2,
+      "settings": {
+        "max_iter": 1000,
+        "tol": 1e-8,
+        "n_quadpts": 61
+      },
+      "labels": [
+        "0",
+        "1"
+      ],
+      "estimation": "MAP",
+      "design": "partial",
+      "form": null
+    },
+    "partial_2PL_ML": {
+      "case": "2PL",
+      "N": 1200,
+      "J": 10,
+      "n_categories": 2,
+      "settings": {
+        "max_iter": 1000,
+        "tol": 1e-8,
+        "n_quadpts": 61
+      },
+      "labels": [
+        "0",
+        "1"
+      ],
+      "estimation": "ML",
+      "design": "partial",
+      "form": null
+    },
+    "partial_3PL_MAP": {
+      "case": "3PL",
+      "N": 3000,
+      "J": 12,
+      "n_categories": 2,
+      "settings": {
+        "max_iter": 1000,
+        "tol": 1e-8,
+        "n_quadpts": 61
+      },
+      "labels": [
+        "0",
+        "1"
+      ],
+      "estimation": "MAP",
+      "design": "partial",
+      "form": null
+    },
+    "partial_3PL_ML": {
+      "case": "3PL",
+      "N": 3000,
+      "J": 12,
+      "n_categories": 2,
+      "settings": {
+        "max_iter": 1000,
+        "tol": 1e-8,
+        "n_quadpts": 61
+      },
+      "labels": [
+        "0",
+        "1"
+      ],
+      "estimation": "ML",
+      "design": "partial",
+      "form": null
+    },
+    "partial_GPCM_ML": {
+      "case": "GPCM",
+      "N": 500,
+      "J": 8,
+      "n_categories": 4,
+      "settings": {
+        "max_iter": 1000,
+        "tol": 1e-8,
+        "n_quadpts": 61
+      },
+      "labels": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "estimation": "ML",
+      "design": "partial",
+      "form": null
+    },
+    "partial_GRM_ML": {
+      "case": "GRM",
+      "N": 500,
+      "J": 8,
+      "n_categories": 4,
+      "settings": {
+        "max_iter": 1000,
+        "tol": 1e-8,
+        "n_quadpts": 61
+      },
+      "labels": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "estimation": "ML",
+      "design": "partial",
+      "form": null
+    },
+    "partial_NRM_ML": {
+      "case": "NRM",
+      "N": 500,
+      "J": 8,
+      "n_categories": 4,
+      "settings": {
+        "max_iter": 1000,
+        "tol": 1e-8,
+        "n_quadpts": 61
+      },
+      "labels": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "estimation": "ML",
+      "design": "partial",
+      "form": null
+    },
+    "partial_PCM_ML": {
+      "case": "PCM",
+      "N": 500,
+      "J": 8,
+      "n_categories": 4,
+      "settings": {
+        "max_iter": 1000,
+        "tol": 1e-8,
+        "n_quadpts": 61
+      },
+      "labels": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "estimation": "ML",
+      "design": "partial",
+      "form": null
+    }
+  }
+}

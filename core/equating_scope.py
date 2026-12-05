@@ -32,6 +32,7 @@ CTT_SCOPE = [
          Maks_fark="7.6e-14", Tolerans="1e-9", Not="equate equip ters çevirme kuralları (10 ondalık yüzdelik sıra, sıfır frekans ortalaması)"),
 ]
 IRT_SCOPE = [
+    dict(Model="Sabit-a1PL / 2PL",Yöntem="ML form paketleri:1PL ortalama kaydırma,2PL Haebara/Stocking–Lord",Durum=LIMITED,Referans="equateIRT2.5.2 modIRT(var=)/direc/varAB",Maks_fark="SE1.16e-9",Not="Bağımsız kohortlar, tam ortak ML kovaryansı, D1/GH30/N01; GA veya kapsama değil"),
     dict(Model="3PL, 2PL, GRM, GPCM, karma (3PL+GPCM)", Yöntem="Ortalama/Ortalama, Ortalama/Sigma, Haebara, Stocking–Lord (Q1 ve simetrik)",
          Durum=CERT, Referans="plink 1.5.1", Maks_fark="1.3e-6", Tolerans="1e-5 (plink sabitleri 6 ondalık yazdırır)"),
     dict(Model="2PL/3PL", Yöntem="Ortalama/Geometrik ortalama", Durum=CERT, Referans="equateIRT 2.5.2", Maks_fark="4.0e-15", Tolerans="1e-6"),

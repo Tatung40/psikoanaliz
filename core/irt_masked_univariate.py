@@ -11,7 +11,7 @@ def fingerprint():
  return tuple(hashlib.sha256(p.read_bytes()).hexdigest()if p.is_file()else"MISSING"for p in(Path(__file__),*(ROOT/x for x in ASSETS)))
 def _profile(model,common,estimation,shape,settings,n_categories=None):
  case="1PL_common"if model=="1PL"and common else"1PL_fixed"if model=="1PL"else model
- if version("mirt")!="1.2.0"or case not in("1PL_fixed","1PL_common","2PL","PCM","NRM")or estimation not in(("ML",)if case in("PCM","NRM")else("ML","MAP"))or settings!=SETTINGS or tuple(shape)!=((300,8)if case in("PCM","NRM")else(1200,10)if case=="2PL"else(1000,10))or(case in("PCM","NRM")and n_categories!=4):raise ValueError("Eksik yanıtlı kestirim bu model/örneklem/çözücü profilinde doğrulanmadı.")
+ if version("mirt")!="1.2.0"or case not in("1PL_fixed","1PL_common","2PL","PCM","NRM")or estimation not in(("ML",)if case in("PCM","NRM")else("ML","MAP"))or settings!=SETTINGS or tuple(shape)!=((500,8)if case in("PCM","NRM")else(1200,10)if case=="2PL"else(1000,10))or(case in("PCM","NRM")and n_categories!=4):raise ValueError("Eksik yanıtlı kestirim bu model/örneklem/çözücü profilinde doğrulanmadı.")
  proof=json.loads((ROOT/ASSETS[0]).read_text())["models"].get("partial_"+case+"_"+estimation,{})
  if not proof.get("passed")or not proof.get("gates")or not all(proof["gates"].values()):raise ValueError("Eksik yanıtlı kestirim için bağımsız R kapıları geçmedi.")
  return dict(case=case,model="1PL"if case=="1PL_fixed"else"2PL"if case=="1PL_common"else case,common=case=="1PL_common",fixed=case=="1PL_fixed",estimation=estimation,N=shape[0],J=shape[1],n_categories=4 if case in("PCM","NRM")else 2,settings=settings)
