@@ -1,0 +1,39 @@
+name: Mega saved scalar observed-information references
+on:
+  push:
+    branches: [development/mega-scientific-closure]
+    paths: ['validation/mega_scientific_closure/REQUEST_UNIVARIATE_REFERENCE.json']
+permissions: {contents: read, actions: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', RAYON_NUM_THREADS: '1'}
+jobs:
+  independent-R:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - uses: r-lib/actions/setup-r@v2
+        with: {r-version: '4.6.1', use-public-rspm: true}
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with: {packages: "any::mirt@1.48\nany::numDeriv\nany::jsonlite\nany::equateIRT@2.5.2", cache-version: 2}
+      - run: python -m pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: {name: mega-univariate-native-raw, run-id: 47540434897, github-token: "${{ github.token }}", path: validation-output/mega/univariate}
+      - name: Saved native observed ML/MAP points; no fits
+        run: |
+          python -m py_compile validation/mega_scientific_closure/*.py
+          python validation/mega_scientific_closure/prepare_univariate_information.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: mega-univariate-native-information, path: validation-output/mega/univariate, if-no-files-found: error}
+      - name: One independent actual R optimized matched objective, original prior/identification/constraints
+        run: python validation/mega_scientific_closure/run_univariate_reference.py
+      - name: Raw actual R outputs before parsing/comparison
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: mega-univariate-R-raw, path: validation-output/mega/univariate, if-no-files-found: error}
+      - run: python validation/mega_scientific_closure/compare_univariate.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: mega-univariate-comparisons, path: validation-output/mega/univariate/**/COMPARISON.json, if-no-files-found: error}

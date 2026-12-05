@@ -1,0 +1,20 @@
+{
+  "prospective": "No new R scalar optimization outputs have been examined",
+  "reference": "stats::optim L-BFGS-B on actual pinned mirt1.48 probtrace likelihood and actual stats::dnorm/dlnorm/dbeta existing physical-coordinate priors; independent cold starts, no native estimated-item seeding",
+  "why": "Ordinary R d prior cannot substitute native physical b prior; no use of known erroneous mirt lognormal Hessian. Reference is explicitly R optimized matched objective, NOT a claim that ordinary mirt::mirt prior syntax yields same MAP.",
+  "control": {
+    "maxit": 500,
+    "factr": 100,
+    "pgtol": 1e-8,
+    "ndeps": 0.000001,
+    "timeout_seconds": 600
+  },
+  "starts": "a=1,b=0,c=.2; declared evenly spaced category thresholds/steps, nominal baseline category0 fixed0 and positive cold category slopes",
+  "identification": "Fixed mean0/variance1 and declared unit/common/free-a constraints; full free-parameter mask before Hessian, threePL c[0,.5]. No4PL.",
+  "probabilities": "Use actual R probtrace; nonnegative exact-zero probabilities are log(0)=-Inf contributions, never clipped/imputed; at least one finite node per observed pattern. Native binary uses already independently verified core.irt_binary_patterns._log_probability stable log-space identity. No change in likelihood estimand.",
+  "NRM_gauge": "If required align R global slope-axis sign to the actual native raw coordinates under symmetric N(0,1); record sign, no category-order substitution.",
+  "Jacobian": "Full physical-to-native rectangular Jacobian includes common-a ties, d=-a*b/threshold/step transforms, and logit guessing; checked independently numDeriv max1e-8.",
+  "guards": "Skip nonconverged/boundary/nonstationary/nonPD/illconditioned native points; no optimizer retry. Both independent calibrations must agree original parameter/objective.001 gates; all original info gates unchanged.",
+  "deadline": "2026-12-05T17:26:24Z",
+  "no_native_refits": true
+}
