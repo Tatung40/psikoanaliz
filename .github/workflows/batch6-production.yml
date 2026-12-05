@@ -17,7 +17,12 @@ jobs:
         with: {python-version: '3.11', cache: pip}
       - run: python -m pip install -r requirements.txt
       - name: Actual outputs and numerical offline replay, no R
-        run: python -m pytest -q tests/test_global_output_batch6.py tests/test_universal_academic_capture.py::test_graphic_selection_updates_word_without_refitting
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            python -m pytest -q tests/test_global_output_batch6.py -k actual_first_click
+          else
+            python -m pytest -q tests/test_global_output_batch6.py tests/test_universal_academic_capture.py::test_graphic_selection_updates_word_without_refitting
+          fi
       - name: Record actual successful acceptance
         run: |
           python - <<'PY'

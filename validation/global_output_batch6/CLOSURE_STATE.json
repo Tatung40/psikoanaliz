@@ -1,5 +1,5 @@
 {
-  "phase": "PRODUCTION_NO_R_REQUESTED",
+  "phase": "TARGETED_REPLAY_RECOVERY",
   "baseline": "972e14b8b04a582ba5a301c36af4c3add3fa425c",
   "main_run": 47400256837,
   "main_job": 145276463675,
@@ -22,5 +22,12 @@
   "next": "Require green main first, apply proposal once, run REQUEST_PRODUCTION without R, archive ACTUAL inventories, ONE PR and exact-head green CI before squash.",
   "main_passed": 2494,
   "main_skipped": 39,
-  "scientific_references_complete": true
+  "scientific_references_complete": true,
+  "production_attempt": {
+    "run": 47416886318,
+    "passed": 15,
+    "failed": 4,
+    "cause": "60s equating replay subprocess limit; actual cold information18-30s plus report up to30s; no numerical gate failures"
+  },
+  "cached_audit_run": 47424510302
 }

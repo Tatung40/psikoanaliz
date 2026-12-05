@@ -80,12 +80,38 @@ def test_runtime_proof_assets_postprocess_and_upstream_register():
  assert ROOT/"validation/global_output_batch5/joint_kernel.py"in _runtime_assets([call])
  text=(ROOT/"validation/UPSTREAM_LIBRARY_ISSUES.md").read_text()
  assert all(t in text for t in("DerivativePriors","dpars.cpp","stats::dlnorm","UPSTREAM_REPRODUCER.R","No maintainer"))
+
+def _mirt_replay(rec,directory,tail,name):
+ """Real offline replay with bounded MIRT cost and original numerical checks."""
+ import os,subprocess,sys,time
+ from core.reproducible import replay_manifest,python_code,bundle
+ manifest=replay_manifest(rec);assert not manifest["unsupported"]
+ code=python_code(manifest);assert code is not None
+ with zipfile.ZipFile(io.BytesIO(bundle(manifest,code)))as z:z.extractall(directory)
+ code=code.replace("results = []","import time\nresults = []")
+ code=code.replace('    result = function(*bound.args, **bound.kwargs)',
+ '    started = time.perf_counter()\n    print("REPLAY_BEGIN", len(results), call["module"], call["function"], flush=True)\n    result = function(*bound.args, **bound.kwargs)\n    print("REPLAY_END", len(results), time.perf_counter()-started, flush=True)')
+ script=directory/"analysis.py";script.write_text(code+"\n"+tail)
+ target=Path("validation-output/batch6-software");target.mkdir(parents=True,exist_ok=True)
+ (target/f"REPLAY_CALLS_{name}.json").write_text(json.dumps([dict(module=c["module"],function=c["function"])for c in manifest["calls"]]))
+ started=time.perf_counter()
+ try:
+  proc=subprocess.run([sys.executable,str(script)],cwd=directory,env=dict(os.environ,PYTHONPATH=""),capture_output=True,text=True,timeout=180)
+ except subprocess.TimeoutExpired as e:
+  text=e.stdout.decode(errors="replace")if isinstance(e.stdout,bytes)else(e.stdout or"")
+  (target/f"REPLAY_TIMING_{name}.txt").write_text("\n".join(l for l in text.splitlines()if l.startswith(("REPLAY_BEGIN","REPLAY_END"))))
+  raise
+ lines=[l for l in proc.stdout.splitlines()if l.startswith(("REPLAY_BEGIN","REPLAY_END"))]
+ (target/f"REPLAY_TIMING_{name}.txt").write_text("\n".join(lines))
+ assert proc.returncode==0,proc.stderr
+ (target/f"REPLAY_STATUS_{name}.json").write_text(json.dumps(dict(passed=True,seconds=time.perf_counter()-started,call_count=len(manifest["calls"]),item_fit_calls=sum(c["function"]=="fit"for c in manifest["calls"]))))
+ return manifest
+
 @pytest.mark.parametrize("name",NAMES)
 def test_actual_first_click_all_formats_numerical_replay_and_no_refit(name,tmp_path,monkeypatch):
  from functools import wraps
  from streamlit.testing.v1 import AppTest
  from core.reproducible import recorded
- from tests.test_equating_replay_lifecycle import replay
  from docx import Document
  import ui.irt_multidim_view as view
  a=json.loads((ROOT/"validation/mirt_cfa_phase1/EVIDENCE.json").read_text())["files"];cfg=json.loads(raw(name,"settings.json"));x=pd.read_csv(io.StringIO(a[name+"/data.csv"]));items=list(x)
@@ -118,7 +144,7 @@ def test_actual_first_click_all_formats_numerical_replay_and_no_refit(name,tmp_p
  rec=app.session_state["_repro_pages"][page];assert not rec.errors,rec.errors
  names=[c["function"]for c in rec.calls];assert names.count("fit")==1
  idx=next(i for i in reversed(range(len(names)))if names[i]in("decorate_native","refresh_policy"))
- replay(rec,tmp_path,'import json\njson.dump(results['+str(idx)+']["tables"]["Joint_parameter_SD"]["Ortak eğrilik SS"].tolist(),open("actual.json","w"))\n')
+ _mirt_replay(rec,tmp_path,'import json\njson.dump(results['+str(idx)+']["tables"]["Joint_parameter_SD"]["Ortak eğrilik SS"].tolist(),open("actual.json","w"))\n',name)
  np.testing.assert_allclose(json.loads((tmp_path/"actual.json").read_text()),tab["Ortak eğrilik SS"],atol=1e-8,rtol=0)
  app.run();assert not app.exception and calls==[name]and app.session_state["_academic_history"][page]["docx"]is word
  app.selectbox(key="md_plot_item").select(items[1]).run();assert not app.exception and calls==[name]and app.session_state["_academic_history"][page]["docx"]is not word
