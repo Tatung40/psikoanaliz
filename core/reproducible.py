@@ -528,6 +528,13 @@ def _runtime_assets(calls):
     for prefix, files in _MODULE_ASSETS:
         if any(m == prefix or m.startswith(prefix + '.') or (prefix in ('core.dif', 'core.irt') and m.startswith(prefix)) for m in modules):
             assets += [ROOT / f for f in files if (ROOT / f).is_file() and ROOT / f not in assets]
+    for prefixes,files in (
+        (('core.irt_masked_joint_information','core.irt_mirt_production'),('validation/mega_scientific_closure/B_EVIDENCE.json','validation/mega_scientific_closure/PROTOCOL.json','validation/mega_scientific_closure/joint_kernel.py','validation/mega_scientific_closure/information.py','validation/global_output_batch5/joint_kernel.py')),
+        (('core.equating_shared_uncertainty','ui.equating_view'),('validation/mega_scientific_closure/A_EVIDENCE.json','validation/mega_scientific_closure/PROTOCOL.json','validation/mega_scientific_closure/see_kernel.py'))):
+        if modules.intersection(prefixes):
+            for relative in files:
+                asset=ROOT/relative
+                if asset.is_file() and asset not in assets:assets.append(asset)
     person_needed=any(c.get('module') in ('core.irt_binary_persons','core.irt_binary_patterns') for c in calls)
     person_proof=ROOT/'validation'/'evidence'/'irt_closure'/'P2_CERTIFICATION.json'
     if person_needed and person_proof.is_file():assets.append(person_proof)

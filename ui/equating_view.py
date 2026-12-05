@@ -40,10 +40,7 @@ LINK_TR = {"mean/mean": "Ortalama/Ortalama", "mean/sigma": "Ortalama/Sigma", "me
            "haebara (A=1)": "Haebara (A=1)", "stocking-lord (A=1)": "Stocking–Lord (A=1)"}
 THETA = np.linspace(-4, 4, 41)
 WEIGHTS = np.exp(-THETA ** 2 / 2) / np.exp(-THETA ** 2 / 2).sum()
-NOTE = ("Bağlantılama (linking) formları ortak bir yetenek ölçeğine taşır; kalibrasyon parametre kestirimidir; "
-        "eşitleme (equating) puanları birbirinin yerine kullanılabilir kılar ve formların aynı yapıyı eşit "
-        "güvenirlikle ölçtüğü varsayımını gerektirir. Sayısal R eşdeğerliği çıkarımsal geçerlilik değildir; "
-        "bağımsız EG doğrusal ve kernel eşitlemede analitik SEE sunulur; güven aralıkları ve diğer standart hatalar WITHHELD.")
+NOTE = "SEE kayıtlı yöntem ve örnekleme koşullarına bağlıdır; güven aralığı kapsaması doğrulanmadı."
 
 
 def _hash(*parts):
@@ -104,10 +101,10 @@ def _figure(kind, result):
         for name, tab in result["tables"].items():
             if "y_eşdeğeri" in tab:
                 ax.plot(tab["x_puanı"], tab["y_eşdeğeri"], marker="o", ms=3, label=name)
-                for se_column in ("SEE (analitik, EG)", "SEE (kernel, analitik EG)"):
+                for se_column in ("SEE (analitik, EG)", "SEE (kernel, analitik EG)", "SEE (bootstrap, 64)", "SEE (kernel, analitik SG/NEAT)"):
                     if se_column in tab:
                         ax.errorbar(tab["x_puanı"], tab["y_eşdeğeri"], yerr=tab[se_column],
-                                    fmt="none", capsize=2, elinewidth=.6, label=name + " (±1 analitik SEE)")
+                                    fmt="none", capsize=2, elinewidth=.6, label=name + (" (±1 bootstrap SEE)" if "bootstrap" in se_column else " (±1 analitik SEE)"))
                 if "z_eşdeğeri" in tab:
                     ax.plot(tab["x_puanı"], tab["z_eşdeğeri"], marker="s", ms=3, label=name + " (Z)")
         lo, hi = ax.get_xlim(); ax.plot([lo, hi], [lo, hi], "k--", lw=.8, label="Özdeşlik")
@@ -168,6 +165,7 @@ def _exports(page, title, entry, kind):
         with zipfile.ZipFile(zbuf, "w", zipfile.ZIP_DEFLATED) as z:
             z.writestr("sonuclar.csv", csv); z.writestr("sonuclar.xlsx", xbuf.getvalue()); z.writestr("akademik_rapor.docx", docx)
             z.writestr("grafik.png", png); z.writestr("manifest.json", manifest)
+            if r.get("raw_bootstrap") is not None:z.writestr("bootstrap_frekanslari.json", json.dumps(r["raw_bootstrap"],ensure_ascii=False,default=lambda v:v.tolist() if hasattr(v,"tolist") else str(v)))
         entry["bundle"] = dict(csv=csv, xlsx=xbuf.getvalue(), docx=docx, png=png, manifest=manifest, zip=zbuf.getvalue())
     b = entry["bundle"]
     st.image(b["png"], use_container_width=True)
@@ -186,7 +184,6 @@ def _show(result):
         st.caption(UNCERTIFIED_LABEL)
     for w in result["warnings"]:
         st.warning(w)
-    st.caption(NOTE)
     for name, tab in result["tables"].items():
         st.markdown(f"**{name}**")
         st.dataframe(tab, hide_index=True, use_container_width=True)
@@ -227,6 +224,14 @@ def kernel_compute(df, design, method, kernel, kx, ky, kv):
         except ValueError as exc:
             warnings.append(f"Analitik kernel SEE raporlanmadı: {exc}")
         warnings.append("SEE seçilen bant genişliğine koşulludur; bant seçimi belirsizliğini içermez.")
+    elif kernel=="gaussian" and (design=="SG" or (design=="NEAT"and method=="NEAT_CE")):
+        from core.equating_shared_uncertainty import joint_kernel_see
+        try:
+            countsP,countsQ=(P,None) if design=="SG" else(A,B)
+            se=joint_kernel_see(des,countsP,countsQ,equating=r,kernel=kernel)
+            tab["SEE (kernel, analitik SG/NEAT)"]=se["SEE"]
+            warnings.append("SEE bant genişliğine koşulludur; GA kapsaması doğrulanmadı.")
+        except ValueError as exc:warnings.append(f"Analitik SEE raporlanmadı: {exc}")
     else:
         warnings.append("Bu desende çekirdek SEE henüz doğrulanmadı; gösterilmez.")
     return dict(meta={"Desen": des, "Tür": TYPES_TR["kernel"], "Çekirdek": KERNELS_TR[kernel], "Yöntem": METHODS_TR.get(method, "—"),
@@ -266,6 +271,14 @@ def ctt_compute(df, design, type_, method, w1, degree, kx, ky, kv, internal=True
         warnings.append("Loglinear ön düzgünleştirme: R equate ile sayısal fark glm yakınsama toleransı düzeyindedir (bkz. kapsam).")
     lbl = scope_label("ctt", design, type_, method, degree)
     tab = pd.DataFrame({"x_puanı": r["scale"], "y_eşdeğeri": r["yx"]})
+    boot=None
+    if degree is None and ((design=="SG"and type_ in("linear","equipercentile"))or(design=="EG"and type_=="equipercentile")):
+        from core.equating_shared_uncertainty import bootstrap_frequency_see
+        try:
+            boot=bootstrap_frequency_see(design,type_,xy=C.bifreq(df.x,df.y,kx,ky))if design=="SG"else bootstrap_frequency_see(design,type_,fx=fx,fy=fy)
+            tab["SEE (bootstrap, 64)"]=boot["SEE"]
+            warnings.append("Bootstrap SEE64 tekrara koşulludur; GA kapsaması doğrulanmadı.")
+        except ValueError as exc:warnings.append(f"Bootstrap SEE raporlanmadı: {exc}")
     if design == "EG" and type_ == "linear" and degree is None:
         from core.equating_uncertainty import eg_linear_see
         try:
@@ -273,9 +286,9 @@ def ctt_compute(df, design, type_, method, w1, degree, kx, ky, kv, internal=True
         except ValueError as exc:
             warnings.append(f"Analitik SEE raporlanmadı: {exc}")
         warnings.append("SEE bağımsız eşdeğer gruplar için analitiktir; güven aralığı kapsaması doğrulanmadığından GA raporlanmaz.")
-    return dict(meta={"Desen": design, "Tür": TYPES_TR[type_], "Yöntem": METHODS_TR.get(method, "—"),
-                      "Sentetik ağırlık (P)": r.get("w1", "—"), "Bilimsel durum": lbl},
-                tables={"Puan dönüşüm tablosu": tab}, warnings=warnings)
+    meta={"Desen": design, "Tür": TYPES_TR[type_], "Yöntem": METHODS_TR.get(method, "—"),"Sentetik ağırlık (P)": r.get("w1", "—"), "Bilimsel durum": lbl}
+    if boot is not None:meta.update(SEE_yöntemi=boot["uncertainty"],Bootstrap_seed=boot["seed"],Bootstrap_tekrar=boot["reps"],Bootstrap_frekans_sha256=boot["draw_sha256"],Bootstrap_RNG=boot["RNG"])
+    return dict(meta=meta,tables={"Puan dönüşüm tablosu": tab},warnings=warnings,raw_bootstrap=boot)
 
 
 def render_ctt():
@@ -316,7 +329,8 @@ def render_ctt():
         return
     args = (design, type_, method, w1, degree, kx, ky, kv, internal, kernel)
     try:
-        entry = _cached(page, _hash(df, args + ("kernel-see-v1",) if type_ == "kernel" else args), lambda: ctt_compute(df, *args))
+        from core.equating_shared_uncertainty import _fingerprint
+        entry = _cached(page, _hash(df, args + ("mega-see-v1",_fingerprint())), lambda: ctt_compute(df, *args))
     except (ValueError, RuntimeError) as e:
         st.error(f"Analiz reddedildi: {e}"); return
     _show(entry["result"]); _exports(page, "KTK Test Eşitleme Raporu", entry, "equating")

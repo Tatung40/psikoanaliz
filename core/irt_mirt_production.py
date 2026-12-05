@@ -60,7 +60,9 @@ def refresh_policy(outcome,result):
     rows.extend(dict(Output=name,Numerical_status="WITHHELD",Inferential_status="WITHHELD",Conditions="No validated inferential method",
                      Qualification="Not supplied as p/SE/CI") for name in ("Item SE/CI","Global/item-fit p","Wilks comparison"))
     tables["Output_scope"]=pd.DataFrame(rows)
-    if getattr(getattr(outcome.get("fit"),"model",None),"n_factors",None)==3:
+    if outcome.get("missing") is not None:
+        from core.irt_masked_joint_information import enrich as joint_information
+    elif getattr(getattr(outcome.get("fit"),"model",None),"n_factors",None)==3:
         from core.irt_mirt_3d_information import enrich as joint_information
     elif outcome.get("model") in ("PCM","GPCM","GRM","NRM"):
         from core.irt_mirt_categorical_information import enrich as joint_information

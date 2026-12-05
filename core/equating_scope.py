@@ -10,6 +10,9 @@ CERT = "NUMERICALLY CERTIFIED / SCOPED"
 LIMITED = "LIMITED EVIDENCE / NOT CERTIFIED"
 
 CTT_SCOPE = [
+    dict(Desen="SG/EG",Yöntem="SG doğrusal/eşit yüzdelikli ve EG eşit yüzdelikli bootstrap SEE",Durum=LIMITED,Referans="equate2.0.9 bootstrap.freqtab; aynı64 frekans örneklemi",Maks_fark="5.56e-16",Not="Aynı çekimlere koşullu sayısal kanıt; kapsama veya R/NumPy aynı seed dizisi iddiası yok"),
+    dict(Desen="SG/NEAT-CE",Yöntem="Gauss kernel analitik SEE",Durum=LIMITED,Referans="kequate1.6.4 getSee; tam multinomial ortak frekans kovaryansı",Maks_fark="1.95e-8",Not="Pozitif ortak frekans tablosu, banda koşullu; GA kapsaması değil"),
+
     dict(Desen="EG", Yöntem="Kernel analitik SEE (gaussian/logistic/uniform; bağımsız gruplar)",
          Durum=CERT, Referans="kequate 1.6.4 kequate/getSee; smoothed=FALSE", Maks_fark="1.06e-8",
          Tolerans="1e-6 + 1e-5 bağıl; sabit ayarlarda 1e-10",
@@ -55,11 +58,11 @@ IRT_SCOPE = [
 WITHHELD = {
     "NRM puan eşitleme; NRM Ortalama/Ortalama, Ortalama/Sigma, Stocking–Lord": "Sıralı olmayan kategoriler; anlamlı beklenen puan/konum yok. Sentetik az çapalı fixture'da plink negatif/dejenere A üretti (olumsuz kanıt korundu).",
     "1PL/PCM serbest A (Haebara, Stocking–Lord, Ortalama/Sigma)": "Rasch tanımlamasını bozar; plink serbest A ile eğimleri değiştirmeden ölçekler (tutarsız); WITHHELD.",
-    "Ağırlıklı bisektör, standart hatalar, güven aralıkları, bootstrap": "Bağımsız EG doğrusal ve kernel analitik SEE hariç kovaryans/kapsama kanıtı yok; WITHHELD.",
+    "Ağırlıklı bisektör ve kapsam dışı standart hata/GA": "Kayıtlı EG/SG/NEAT-CE SEE profilleri hariç kovaryans/kapsama kanıtı yok; tüm GA WITHHELD.",
     "CB eşit yüzdelikli": "equate bu yolda iki grubun yalnız X marjinallerini eşler (X→Y değil); belgelenmiş geçerli yöntem değil; KAPSAM DIŞI.",
     "Son düzgünleştirme (kübik spline)": "equate/plink/equateIRT'de yok (yalnız Equating Recipes, C); KAPSAM DIŞI.",
     "Çekirdek eşitleme NEC (ortak değişkenli) deseni": "R desteği var (kequate NEC) ancak ortak değişken veri girişi yok; R DESTEKLİ, UYGULANMADI.",
-    "Çekirdek eşitleme SG/CB/NEAT SEE / GA / ön düzgünleştirmeli model": "Yalnız bağımsız EG kernel SEE doğrulandı; diğer SEE ve tüm GA WITHHELD. Loglinear ön düzgünleştirmeli kernel yolu sunulmaz.",
+    "Çekirdek kapsam dışı SEE/GA": "EG kernel ve pozitif ortak frekanslı Gauss SG/NEAT-CE SEE profilleri açık; CB/NEAT-PSE/diğer kernel SEE ve tüm GA WITHHELD. Loglinear ön düzgünleştirmeli kernel yolu sunulmaz.",
     "Eşzamanlı olabilirlik tabanlı bağlama (lik, indlik)": "Madde parametre kovaryansı gerektirir (R kovaryanssız çağrıda hata verir); WITHHELD.",
     "Çok kategorili eşzamanlı bağlama": "equateMultiple yalnız iki kategorili; KAPSAM DIŞI.",
     "Çok kategorili bisektör": "R referansı yok (equateIRT yalnız iki kategorili); KAPSAM DIŞI.",
