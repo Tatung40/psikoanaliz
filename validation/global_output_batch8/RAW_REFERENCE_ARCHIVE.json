@@ -1,0 +1,16 @@
+{
+  "source_run": 47529490943,
+  "recovered_run": 47529985606,
+  "raw_artifact": 15936782324,
+  "comparison_artifact": 15936662691,
+  "manifest": {
+    "Rasch": {
+      "file": "RAW_Rasch.json",
+      "sha256": "515a08ccb1369a8735cf63729844a583d5f77d487a3a76dae27ff09366d5c2a2"
+    },
+    "2PL": {
+      "file": "RAW_2PL.json",
+      "sha256": "ede1c2c4abe89ee0461d055dce3648221e27490d7c29519487ae34aedd2035e5"
+    }
+  }
+}

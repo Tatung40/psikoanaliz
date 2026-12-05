@@ -555,7 +555,7 @@ def _runtime_assets(calls):
             asset=ROOT/relative
             if asset.is_file() and asset not in assets:assets.append(asset)
     if any(c.get('module') in ('core.irt_mirt_3d_information','core.irt_mirt_production') for c in calls):
-        for relative in ('validation/global_output_batch7/EVIDENCE.json','validation/global_output_batch7/PROTOCOL.json','validation/global_output_batch7/joint_kernel.py','validation/global_output_batch5/joint_kernel.py'):
+        for relative in ('validation/global_output_batch8/EVIDENCE.json','validation/global_output_batch8/PROTOCOL.json','validation/global_output_batch7/EVIDENCE.json','validation/global_output_batch7/PROTOCOL.json','validation/global_output_batch7/joint_kernel.py','validation/global_output_batch5/joint_kernel.py'):
             asset=ROOT/relative
             if asset.is_file() and asset not in assets:assets.append(asset)
     if any(c.get('module') in ('core.irt_mirt_categorical_information','core.irt_mirt_production') for c in calls):

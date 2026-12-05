@@ -4,7 +4,7 @@ from pathlib import Path
 from importlib.metadata import version
 import numpy as np,pandas as pd
 ROOT=Path(__file__).resolve().parents[1]
-ASSETS=("validation/global_output_batch7/EVIDENCE.json","validation/global_output_batch7/PROTOCOL.json","validation/global_output_batch7/joint_kernel.py","validation/global_output_batch5/joint_kernel.py")
+ASSETS=("validation/global_output_batch7/EVIDENCE.json","validation/global_output_batch8/EVIDENCE.json","validation/global_output_batch8/PROTOCOL.json","validation/global_output_batch7/PROTOCOL.json","validation/global_output_batch7/joint_kernel.py","validation/global_output_batch5/joint_kernel.py")
 NOTE="Ortak gözlenen bilgi eğrilik SS/kovaryansı; üç serbest faktör korelasyonu dahildir. Sınırlı sayısal kanıt; GA/p veya örnekleme kapsaması sertifikası değildir."
 def fingerprint():
  return tuple(hashlib.sha256(p.read_bytes()).hexdigest()if p.is_file()else"MISSING"for p in(Path(__file__),*(ROOT/p for p in ASSETS)))
@@ -25,6 +25,8 @@ def enrich(outcome,result):
   if mean is not None and not np.array_equal(np.asarray(mean),np.zeros(3)):return out
   if not binary and not np.all(np.asarray(fit.model.n_categories)==C):return out
   proof=json.loads((ROOT/ASSETS[0]).read_text());record=proof["models"].get(name,{})
+  if name=="Rasch":
+   proof=json.loads((ROOT/"validation/global_output_batch8/EVIDENCE.json").read_text());record=proof["models"].get(name,{})
   if not record.get("passed")or not all(record.get("gates",{}).values())or proof["new_item_calibrations"]!=0 or proof["Monte_Carlo"]!=0:return out
   pars={k:np.asarray(v,float)for k,v in fit.model.parameters.items()};masks=fit.model.free_parameter_masks
   if any(not np.isfinite(a).all()for a in pars.values()):return out

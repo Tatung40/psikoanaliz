@@ -5,7 +5,15 @@ import numpy as np,pandas as pd,pytest
 from tests.test_global_output_batch7 import proof,raw,NAMES
 from validation.global_output_batch6.production_contract import _mirt_replay
 ROOT=Path(__file__).resolve().parents[2];HERE=ROOT/"validation/global_output_batch7"
-PASSING=tuple(n for n in NAMES if proof()["models"][n]["passed"])
+def current_record(name):
+ p=ROOT/"validation/global_output_batch8/EVIDENCE.json"
+ return json.loads(p.read_text())["models"][name] if name=="Rasch"and p.is_file()else proof()["models"][name]
+def current_raw(name,file):
+ if name=="Rasch"and current_record(name)["passed"]:
+  from tests.test_global_output_batch8 import raw as recovered
+  return recovered(name,file)
+ return raw(name,file)
+PASSING=tuple(n for n in NAMES if current_record(n)["passed"])
 FIRST=tuple(next((n for n in group if n in PASSING),None)for group in(("2PL","Rasch"),("PCM","GPCM","GRM")))
 FIRST=tuple(n for n in FIRST if n is not None)
 def archived(name):
@@ -21,7 +29,7 @@ def test_cached_actual_adapter_all_joint_coordinates_and_no_refit(name,monkeypat
  if name not in PASSING:
   assert "Joint_parameter_SD"not in result["tables"];return
  assert"Joint_parameter_SD"in result["tables"],result["metadata"]
- R=np.asarray(json.loads(raw(name,"R_INFORMATION.json"))["covariance"]);P=result["tables"]["Joint_parameter_covariance"].iloc[:,1:].to_numpy(float);s=np.sqrt(np.diag(R));assert np.max(abs(P-R)/(s[:,None]*s[None,:]))<=.001
+ R=np.asarray(json.loads(current_raw(name,"R_INFORMATION.json"))["covariance"]);P=result["tables"]["Joint_parameter_covariance"].iloc[:,1:].to_numpy(float);s=np.sqrt(np.diag(R));assert np.max(abs(P-R)/(s[:,None]*s[None,:]))<=.001
  assert result["tables"]["Joint_parameter_SD"].Parametre.iloc[-3:].tolist()==["rho12","rho13","rho23"]
  assert P.shape==R.shape and np.any(abs(P[:-3,-3:])>0)
  for k,a in before.items():np.testing.assert_array_equal(a,out["fit"].model.parameters[k])

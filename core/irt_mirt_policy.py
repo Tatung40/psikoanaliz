@@ -54,7 +54,7 @@ def _package_version():
 def evidence_fingerprint():
     """Changes to evidence, policy source or native package invalidate derived caches."""
     h = hashlib.sha256()
-    for path in [Path(__file__), ROOT/"core/irt_mirt_3d_information.py", ROOT/"validation/global_output_batch7/EVIDENCE.json", ROOT/"validation/global_output_batch7/joint_kernel.py", ROOT/"core/irt_mirt_categorical_information.py", ROOT/"validation/global_output_batch6/EVIDENCE.json", ROOT/"validation/global_output_batch6/joint_kernel.py", ROOT/"core/irt_mirt_joint_information.py", ROOT/"validation/global_output_batch5/EVIDENCE.json", ROOT/"validation/global_output_batch5/joint_kernel.py", ROOT/"core/irt_mirt_missing.py", ROOT/"core/irt_mirt_scoring.py", ROOT/"core/irt_mirt_scoring_refinement.py", ROOT/"validation/mirt_missing/EVIDENCE.json", *(ROOT / p for p in PINNED)]:
+    for path in [Path(__file__), ROOT/"validation/global_output_batch8/EVIDENCE.json", ROOT/"validation/global_output_batch8/PROTOCOL.json", ROOT/"core/irt_mirt_3d_information.py", ROOT/"validation/global_output_batch7/EVIDENCE.json", ROOT/"validation/global_output_batch7/joint_kernel.py", ROOT/"core/irt_mirt_categorical_information.py", ROOT/"validation/global_output_batch6/EVIDENCE.json", ROOT/"validation/global_output_batch6/joint_kernel.py", ROOT/"core/irt_mirt_joint_information.py", ROOT/"validation/global_output_batch5/EVIDENCE.json", ROOT/"validation/global_output_batch5/joint_kernel.py", ROOT/"core/irt_mirt_missing.py", ROOT/"core/irt_mirt_scoring.py", ROOT/"core/irt_mirt_scoring_refinement.py", ROOT/"validation/mirt_missing/EVIDENCE.json", *(ROOT / p for p in PINNED)]:
         h.update(str(path.name).encode())
         try:
             raw = path.read_bytes()
