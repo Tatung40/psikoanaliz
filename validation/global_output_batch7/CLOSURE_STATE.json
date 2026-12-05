@@ -1,0 +1,9 @@
+{
+  "phase": "REFERENCE_REQUESTED",
+  "baseline": "212685135f57b8c93414bfa30057119892872916",
+  "protocol": "2a3ba0cb290a4fb7af83ceb76092f13a02837d70",
+  "do_not_repeat_references": true,
+  "production_patch_applied": false,
+  "scientific_item_calibrations": 0,
+  "Monte_Carlo": 0
+}
