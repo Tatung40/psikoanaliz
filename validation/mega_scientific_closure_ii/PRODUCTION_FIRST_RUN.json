@@ -1,0 +1,19 @@
+{
+  "tests_passed": 5,
+  "tests_total": 6,
+  "tests": [
+    "test_cached_actual_full_covariance_R_and_exports[GRM]",
+    "test_GRM_first_click_exports_replay_and_WLE_switch",
+    "test_nominal_first_click_actual_exports_replay_no_refit",
+    "test_preserved_unsupported_profiles_and_inference",
+    "test_runtime_assets_and_new_postprocess_classification"
+  ],
+  "models": {
+    "NRM": false,
+    "GRM": true
+  },
+  "new_scientific_Native_calibrations": 0,
+  "new_scientific_R_calibrations": 0,
+  "Monte_Carlo": 0,
+  "software_primary_fit_calls": null
+}

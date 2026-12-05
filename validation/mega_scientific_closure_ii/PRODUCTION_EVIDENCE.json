@@ -1,0 +1,24 @@
+{
+  "tests_passed": 6,
+  "tests_total": 6,
+  "tests": [
+    "test_GRM_first_click_exports_replay_and_WLE_switch",
+    "test_cached_actual_full_covariance_R_and_exports[GRM]",
+    "test_cached_actual_full_covariance_R_and_exports[NRM3D]",
+    "test_nominal_first_click_actual_exports_replay_no_refit",
+    "test_preserved_unsupported_profiles_and_inference",
+    "test_runtime_assets_and_new_postprocess_classification"
+  ],
+  "fresh_tests_passed": 1,
+  "fresh_tests_total": 1,
+  "models": {
+    "NRM": true,
+    "GRM": true
+  },
+  "new_scientific_Native_calibrations": 0,
+  "new_scientific_R_calibrations": 0,
+  "Monte_Carlo": 0,
+  "software_primary_fit_calls": 4,
+  "reused_successful_run": 47577284710,
+  "current_run": "47578026016"
+}

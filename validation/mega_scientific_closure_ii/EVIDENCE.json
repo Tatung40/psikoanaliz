@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "status": "REFERENCES_ONLY / no production promotions yet",
+  "source": "b5105d003ee0ead568b43f8278bf3959eb3a7efb",
+  "run": 47574061707,
+  "raw_artifacts": {
+    "A_initial": 15955472179,
+    "B": 15954904711
+  },
+  "comparison_artifacts": {
+    "A": 15955482158,
+    "B": 15955691790
+  },
+  "B": {
+    "partial_3PL_ML": {
+      "passed": false,
+      "error": "Traceback (most recent call last):\n  File \"/home/runner/work/psikoanaliz/psikoanaliz/validation/mega_scientific_closure_ii/compare_em.py\", line 9, in <module>\n    cfg=json.loads((d/\"CONFIG.json\").read_text());P=json.loads((d/\"Python_INFORMATION.json\").read_text());R=json.loads((d/\"R_INFORMATION.json\").read_text());assert P[\"preflight\"]and R[\"passed\"],R.get(\"error\")\n                                                                                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: function returns NA at 0.0001638866555693520.0001959191232198690.0001373494243401210.0001071101449201980.00013626428899190.0001572015141647580.0002149761171686060.0001431746901115990.0002005477873205730.0001108874974888955.29611376684194e-050.0003614147644192541.64167494322829e-057.18396807967864e-063.47314826822484e-053.26651412146707e-058.95597880838886e-058.61284997056057e-059.3457293726964e-050.0001170014061188120.000142916331601540.0001665901537653150.0002028806978842010.000172625117689534.26990298455994e-052.06854560981739e-051.22575194557152e-052.84004353440229e-053.53053765440115e-052.25805585523167e-052.99039016950332e-052.24739429197058e-051.88766574476475e-051.35063103092576e-050.0001000005491052073.24967852464476e-05 distance from x.\n"
+    },
+    "partial_GRM_ML": {
+      "passed": true,
+      "gates": {
+        "center": true,
+        "probability": true,
+        "Jacobian": true,
+        "score": true,
+        "condition": true,
+        "SE": true,
+        "covariance": true,
+        "stability": true,
+        "calibration_parameters": true,
+        "calibration_objective": true,
+        "convergence": true,
+        "likelihood": true,
+        "mask": true
+      },
+      "SE_max": 6.76909495678224e-8,
+      "standardized_covariance_max": 8.062717310047884e-7,
+      "probability_max": 5.551115123125783e-16
+    }
+  },
+  "A": {
+    "R_started": false,
+    "numerical_evaluations": 0,
+    "reason": "Serialized additional restriction omitted intrinsic intercept mask; actual class property verified by cached-only audit47574670226"
+  },
+  "three_PL_actual_termination": {
+    "convergence": 1,
+    "actual_mirt_converged": false,
+    "OptimInfo": {
+      "iter": 1000,
+      "converged": false,
+      "cand.t.var": {},
+      "condnum": null,
+      "secondordertest": null,
+      "SEMconv": null,
+      "aveAR": {}
+    },
+    "a": [
+      1.63886655569352,
+      1.95919123219869,
+      1.37349424340121,
+      1.07110144920198,
+      1.362642889919,
+      1.57201514164758,
+      2.14976117168606,
+      1.43174690111599,
+      2.00547787320573,
+      1.10887497488895,
+      0.529611376684194,
+      3.61414764419254
+    ],
+    "b": [
+      0.164167494322829,
+      -0.0718396807967864,
+      -0.347314826822484,
+      0.326651412146707,
+      0.895597880838886,
+      0.861284997056057,
+      0.93457293726964,
+      1.17001406118812,
+      1.4291633160154,
+      1.66590153765315,
+      2.02880697884201,
+      1.7262511768953
+    ],
+    "c": [
+      0.426990298455994,
+      0.206854560981739,
+      0.122575194557152,
+      0.284004353440229,
+      0.353053765440115,
+      0.225805585523167,
+      0.299039016950332,
+      0.224739429197058,
+      0.188766574476475,
+      0.135063103092576,
+      0.00000549105206745558,
+      0.324967852464476
+    ],
+    "R_information": {
+      "passed": false,
+      "error": "function returns NA at 0.0001638866555693520.0001959191232198690.0001373494243401210.0001071101449201980.00013626428899190.0001572015141647580.0002149761171686060.0001431746901115990.0002005477873205730.0001108874974888955.29611376684194e-050.0003614147644192541.64167494322829e-057.18396807967864e-063.47314826822484e-053.26651412146707e-058.95597880838886e-058.61284997056057e-059.3457293726964e-050.0001170014061188120.000142916331601540.0001665901537653150.0002028806978842010.000172625117689534.26990298455994e-052.06854560981739e-051.22575194557152e-052.84004353440229e-053.53053765440115e-052.25805585523167e-052.99039016950332e-052.24739429197058e-051.88766574476475e-051.35063103092576e-050.0001000005491052073.24967852464476e-05 distance from x."
+    }
+  },
+  "raw_publication": "Full B raw archive remains in existing Actions artifact. Repository copying was automatically rejected for possible person-level contents; no retry/splitting/indirect upload. Only item-level matrices and aggregate gates may be committed.",
+  "new_Native_calibrations": 0,
+  "new_R_EM_attempts": 2,
+  "Monte_Carlo": 0
+}

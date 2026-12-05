@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "baseline": "77f53a5701fa1b5746de9a6ee51cc1ddd17b5c83",
+  "source_audits": [
+    {
+      "package": "plink",
+      "version": "1.5-1",
+      "commit": "d4ce5351b4dafbb5391a672d8ad27117bec16cfb",
+      "source": "https://github.com/cran/plink/tree/d4ce5351b4dafbb5391a672d8ad27117bec16cfb",
+      "runtime_executed": false
+    },
+    {
+      "package": "sirt",
+      "version": "4.2-133",
+      "commit": "38c78c42f204a5107a2a290075573dbc7c3a3b6a",
+      "source": "https://github.com/cran/sirt/tree/38c78c42f204a5107a2a290075573dbc7c3a3b6a",
+      "runtime_executed": false
+    },
+    {
+      "package": "TAM",
+      "version": "4.3-25",
+      "commit": "ca84c6e6f8c0f4313811a40e59dbe43e6db9eac6",
+      "source": "https://github.com/cran/TAM/tree/ca84c6e6f8c0f4313811a40e59dbe43e6db9eac6",
+      "runtime_executed": false
+    },
+    {
+      "package": "SNSequate",
+      "version": "1.3-5",
+      "commit": "c575dca92bc189750407b08381aa1d070e6146df",
+      "source": "https://github.com/cran/SNSequate/tree/c575dca92bc189750407b08381aa1d070e6146df",
+      "runtime_executed": false
+    }
+  ],
+  "polytomous_linking": {
+    "status": "WITHHELD / REQUIRES NUMERICAL VALIDATION",
+    "cells": 13,
+    "checked": {
+      "plink": {
+        "files": [
+          "man/plink-methods.Rd",
+          "man/link-class.Rd"
+        ],
+        "finding": "Polytomous point links documented; no documented full form sampling-covariance input and A/B covariance propagation in checked API."
+      },
+      "TAM": {
+        "files": [
+          "man/tam.linking.Rd",
+          "R/tam_linking_joint.R"
+        ],
+        "finding": "PCM Haebara/Stocking-Lord point alignment supported; checked outputs do not propagate full item sampling covariance to A/B."
+      },
+      "sirt": {
+        "files": [
+          "man/linking.haebara.Rd",
+          "man/equating.rasch.Rd"
+        ],
+        "finding": "Checked Haebara API is2PL; item-heterogeneity/invariance SE differs from matched form-sampling propagation."
+      },
+      "SNSequate": {
+        "files": [
+          "man/irt.link.Rd"
+        ],
+        "finding": "1PL/2PL/3PL a,b,c matrix and point A/B only; no GRM/PCM/GPCM covariance propagation."
+      }
+    },
+    "qualification": "Source-level prerequisite audit only; no numerical R reference executed and no claim of mathematical impossibility or exhaustive absence from every R package.",
+    "not_substituted": [
+      "binary equateIRT route",
+      "diagonal item covariance",
+      "MAP posterior curvature",
+      "invented independent reference formula",
+      "fabricated cross-form dependence"
+    ]
+  },
+  "observed_score_CI": {
+    "status": "WITHHELD / REQUIRES INFERENTIAL VALIDATION",
+    "cells": 7,
+    "estimators": [
+      "EG_linear",
+      "SG_linear",
+      "EG_equipercentile",
+      "SG_equipercentile",
+      "kernel_EG",
+      "kernel_SG",
+      "kernel_NEAT"
+    ],
+    "existing_sufficient_coverage": "None established in reused records; SEE numerical agreement remains separate.",
+    "precision": {
+      "unit": "Independent generated dataset (or independent pair); scorewise interval indicators within it are a cluster",
+      "formula": "MCSE=sd(dataset-level coverage endpoint)/sqrt(R)",
+      "example_only": {
+        "p": 0.95,
+        "target_MCSE": 0.004,
+        "minimum_R": 2969,
+        "worst_case_R": 15625
+      },
+      "minimum_nested_bootstrap_work_example": 570048,
+      "bootstrap_reps_are_not_coverage_datasets": true
+    },
+    "cost": "Actual endpoint family, interval method, tail/refusal/population/bandwidth and simultaneous acceptance gates must be frozen; no single universal replication requirement.2969 at p=.95/MCSE=.004 is a planning example only. Three64-replicate bootstrap estimators would already require570048 inner estimator repetitions at that outer count, before kernel bandwidth fits or multiple populations. No reliable wall-clock benchmark for that full coverage protocol exists; none fabricated.",
+    "execution": "No new CI method, Wald reopening, underpowered pilot, coverage Monte Carlo or certification."
+  },
+  "GPCM_incomplete": {
+    "status": "WITHHELD / UNSUPPORTED RUNTIME",
+    "reason": "Original Native EM not converged at1000; no demonstrated new Native numerical route. Original negative fit preserved; no duplicate calibration."
+  },
+  "inventory": {
+    "unchanged_until_actual_gates": true,
+    "total": 699,
+    "platform_exhaustive": false
+  }
+}

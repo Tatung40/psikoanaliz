@@ -9,6 +9,9 @@ NOTE="Ortak gözlenen bilgi eğrilik SS/kovaryansı; üç serbest faktör korela
 def fingerprint():
  return tuple(hashlib.sha256(p.read_bytes()).hexdigest()if p.is_file()else"MISSING"for p in(Path(__file__),*(ROOT/p for p in ASSETS)))
 def enrich(outcome,result):
+ if outcome.get("model")=="NRM":
+  from core.irt_mirt_3d_nominal_information import enrich as nominal_enrich
+  return nominal_enrich(outcome,result)
  out={"metadata":{k:v for k,v in result["metadata"].items()if not k.startswith("Joint_information_")},"tables":{k:v for k,v in result["tables"].items()if k not in("Joint_parameter_SD","Joint_parameter_covariance")}}
  meta,tables=out["metadata"],out["tables"]
  try:

@@ -1,0 +1,37 @@
+[
+  {
+    "cell_id": "IRT|GRM|ML|other_regular_partial|item_discrimination_SE",
+    "before": "UNSUPPORTED RUNTIME",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "scope": "Observed-responseN500/J8/C4/GH61/max1000/tol1e-8/N01/ML/no priors, original masks/bounds/fullinformation; actual runtime stationarity/PD/stability required. Native EAP fixed-parameter R comparison, explicit blank suppression.",
+    "evidence": "validation/mega_scientific_closure_ii/GRM_INFORMATION.json"
+  },
+  {
+    "cell_id": "IRT|GRM|ML|other_regular_partial|item_thresholds_SE",
+    "before": "UNSUPPORTED RUNTIME",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "scope": "Observed-responseN500/J8/C4/GH61/max1000/tol1e-8/N01/ML/no priors, original masks/bounds/fullinformation; actual runtime stationarity/PD/stability required. Native EAP fixed-parameter R comparison, explicit blank suppression.",
+    "evidence": "validation/mega_scientific_closure_ii/GRM_INFORMATION.json"
+  },
+  {
+    "cell_id": "IRT|GRM|ML|other_regular_partial|full_item_covariance",
+    "before": "UNSUPPORTED RUNTIME",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "scope": "Observed-responseN500/J8/C4/GH61/max1000/tol1e-8/N01/ML/no priors, original masks/bounds/fullinformation; actual runtime stationarity/PD/stability required. Native EAP fixed-parameter R comparison, explicit blank suppression.",
+    "evidence": "validation/mega_scientific_closure_ii/GRM_INFORMATION.json"
+  },
+  {
+    "cell_id": "MIRT|MNRM3D_CFA|ML|complete|full_item_covariance",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "scope": "CompleteN350/J12/C4/pure3D4+4+4/GH15^3/max3000/tol1e-9/zero means/unitvars/threefreecorrelations; regular stationary actual runtime only. Frozen Native center vs independent R information; no end-to-end R calibration certificate.",
+    "evidence": "validation/mega_scientific_closure_ii/NOMINAL_INFORMATION.json"
+  },
+  {
+    "cell_id": "MIRT|MNRM3D_CFA|ML|complete|item_SE_vector",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "scope": "CompleteN350/J12/C4/pure3D4+4+4/GH15^3/max3000/tol1e-9/zero means/unitvars/threefreecorrelations; regular stationary actual runtime only. Frozen Native center vs independent R information; no end-to-end R calibration certificate.",
+    "evidence": "validation/mega_scientific_closure_ii/NOMINAL_INFORMATION.json"
+  }
+]

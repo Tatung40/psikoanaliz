@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "run": 47578026016,
+  "source": "006838bfb6b3df833f9a3865e4a8abe2ac30ebcf",
+  "generated_files": {
+    "docs/UI_TECHNICAL_NOTES.md": {
+      "sha256": "a98ddcc8aa2912230833b7fe7672338130edd1567a1f626faa2a66f88376693a"
+    },
+    "validation/REPRODUCIBLE_ANALYSIS_INVENTORY.json": {
+      "sha256": "2809f3e9a58e6feb395fc316ad52c415c7e13fc59ba2ff85162eefe9bb326c4f"
+    },
+    "validation/mega_scientific_closure_ii/PRODUCTION_EVIDENCE.json": {
+      "sha256": "e6ee0d0ebef9317ad44c4666870bc878a134ea3a3b3a34fa4af1342142e1c1f6"
+    },
+    "validation/mega_scientific_closure_ii/INVENTORY.json": {
+      "sha256": "607ff060f4b57d9eb37720718961a1852918972c7050443fa96ebc59020292cd"
+    },
+    "validation/mega_scientific_closure_ii/INVENTORY.csv": {
+      "sha256": "58d00d05a569793662da2d73b542d4b51e3e7c4273630d08ba43356b5e949210"
+    },
+    "validation/mega_scientific_closure_ii/RECOVERED_CELLS.json": {
+      "sha256": "078bef9accf007b2c42bf39039b4c96caeb58661be3f9698dc7a40f4d032a5af"
+    }
+  },
+  "reused_production_run": 47577284710,
+  "raw_scientific_artifacts": {
+    "A_initial": 15955472179,
+    "B": 15954904711,
+    "A_actual": 15955828704,
+    "GRM_EAP_mathematical": 15955368702
+  },
+  "scientific_item_matrix_proof_blobs": {
+    "NOMINAL_INFORMATION": "f6baa18f264a59a64f96f8a7c027c53356999038",
+    "GRM_INFORMATION": "cc242df5d51085aead23d416b4ddeaacb40b0a67"
+  },
+  "person_rows_in_new_Git_proof_files": false
+}

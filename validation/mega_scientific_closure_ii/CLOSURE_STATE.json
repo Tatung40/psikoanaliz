@@ -1,0 +1,52 @@
+{
+  "phase": "READY_FOR_PR",
+  "branch": "development/mega-scientific-closure-ii",
+  "baseline": "77f53a5701fa1b5746de9a6ee51cc1ddd17b5c83",
+  "main_CI": "ALL_PASS2516/39skip",
+  "reference_runs": {
+    "initial": 47574061707,
+    "actual_nominal_and_GRM_EAP": 47575484807,
+    "cached_API": 47574670226,
+    "cached_EAP_alignment": 47576293431
+  },
+  "references_closed": true,
+  "production_runs": {
+    "first": 47577284710,
+    "only_failed_cached_test_recovery": 47578026016
+  },
+  "unique_tests_passed": 6,
+  "fast_guards_passed": 3,
+  "source_tested": "006838bfb6b3df833f9a3865e4a8abe2ac30ebcf",
+  "new_Native_scientific_calibrations": 0,
+  "new_R_EM_attempts": 2,
+  "Monte_Carlo": 0,
+  "software_primary_fit_calls": 4,
+  "extra_recovery_fit_calls": 0,
+  "counts_before": {
+    "AVAILABLE AND VALIDATED": 310,
+    "REQUIRES INFERENTIAL VALIDATION": 101,
+    "NOT APPLICABLE": 22,
+    "METHODOLOGICALLY UNDEFINED": 13,
+    "UNSUPPORTED RUNTIME": 60,
+    "AVAILABLE WITH LIMITED EVIDENCE": 130,
+    "REQUIRES NUMERICAL VALIDATION": 63
+  },
+  "counts_after": {
+    "AVAILABLE AND VALIDATED": 310,
+    "REQUIRES INFERENTIAL VALIDATION": 101,
+    "NOT APPLICABLE": 22,
+    "METHODOLOGICALLY UNDEFINED": 13,
+    "UNSUPPORTED RUNTIME": 57,
+    "AVAILABLE WITH LIMITED EVIDENCE": 135,
+    "REQUIRES NUMERICAL VALIDATION": 61
+  },
+  "limited_cells_recovered": 5,
+  "numerical_cells_recovered": 2,
+  "runtime_cells_recovered": 3,
+  "inferential_cells_recovered": 0,
+  "platform_exhaustive": false,
+  "global_avoidable_withholding_count": null,
+  "raw_B_repository_upload": "Rejected by automatic review; not retried/split/encoded/indirectly uploaded. Existing Actions raw retained; approved item-only matrices and aggregates committed.",
+  "PR": "Branch lookup authoritative; avoid PR-number-only commit",
+  "required_CI": "NOT_STARTED"
+}

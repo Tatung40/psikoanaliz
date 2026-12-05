@@ -1,0 +1,42 @@
+name: Mega II cached metadata audit, no numerical work
+on:
+  push:
+    branches: [development/mega-scientific-closure-ii]
+    paths: ['validation/mega_scientific_closure_ii/REQUEST_AUDIT.json']
+permissions: {contents: read, actions: read}
+jobs:
+  cached-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: python -m pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: {name: megaII-B-raw, run-id: 47574061707, github-token: "${{ github.token }}", path: validation-output/audit/B}
+      - run: |
+          python - <<'PY'
+          import inspect,json
+          from pathlib import Path
+          from mirt.results.fit_result import FitResult
+          archive=json.loads(Path("validation/mirt_cfa_phase2/EVIDENCE.json").read_text())["files"]
+          payload=json.loads(archive["NRM/Python/fit.json"]);m=FitResult.from_dict(payload).model
+          sources={}
+          for cls in type(m).__mro__:
+           for name,obj in vars(cls).items():
+            if "mask" in name or name in("n_parameters","n_free_parameters"):
+             try:sources[cls.__name__+"."+name]=inspect.getsource(obj.fget if isinstance(obj,property)else obj)
+             except Exception:sources[cls.__name__+"."+name]=repr(obj)
+          result=dict(NRM_type=str(type(m)),mask_sources=sources,native_masks={k:v.tolist()for k,v in m.free_parameter_masks.items()},saved_n_parameters=payload["n_parameters"],new_fits=0,scoring=0,numerical_evaluations=0)
+          d=Path("validation-output/audit/B/partial_3PL_ML")
+          if(d/"R_OPTIM_RAW.json").is_file():
+           raw=json.loads((d/"R_OPTIM_RAW.json").read_text());cfg=json.loads((d/"CONFIG.json").read_text());J=cfg["J"];par=raw["par"]
+           result["3PL"]=dict(convergence=raw.get("convergence"),actual_mirt_converged=raw.get("actual_mirt_converged"),OptimInfo=raw.get("OptimInfo"),a=par[:J],b=par[J:2*J],c=par[2*J:],R_information=json.loads((d/"R_INFORMATION.json").read_text()))
+          if(d/"R_CALIBRATION_DIAGNOSTICS.json").is_file():result["3PL_calibration"]=json.loads((d/"R_CALIBRATION_DIAGNOSTICS.json").read_text())
+          out=Path("validation-output/audit/AUDIT.json");out.write_text(json.dumps(result,indent=2)+"\n")
+          print("MEGAII_CACHED_AUDIT="+json.dumps(result,separators=(",",":")))
+          PY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: megaII-cached-audit, path: validation-output/audit/AUDIT.json, if-no-files-found: error}

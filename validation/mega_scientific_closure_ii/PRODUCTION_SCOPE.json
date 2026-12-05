@@ -1,0 +1,15 @@
+{
+  "status": "AVAILABLE WITH LIMITED EVIDENCE / actual runtime gates; production acceptance verified",
+  "NRM3D": "CompleteN350/J12/C4/pure4+4+4/GH15^3/max3000/tol1e-9, mean0/unitvars/three free correlations, exact active category slopes/reference0/full75 item-rho coordinates; actual runtime regular stationary PD/stability gates. No independent R item calibration or partial profile claim.",
+  "GRM": "Observed-responseML N500/J8/C4/GH61/max1000/tol1e-8/N01, unchanged priors/bounds/masks; actual runtime score/PD/conditioning/stability; full32item coordinates. EAP conditional posterior SD, no prior-only blank scores.",
+  "withheld": [
+    "3PL ML:actual R EM nonconverged1000; no retry",
+    "GPCM ML:original Native nonconvergence; no repeat",
+    "MNRM3D partial:no stationary partial archive",
+    "13polytomous linking uncertainty cells:no matched independent documented covariance reference",
+    "7observedscoreCI cells:no sufficient coverage; no low-powered MC",
+    "All existing Wald/CI/p/coverage and WLE/4PL/MFRM/DIF restrictions"
+  ],
+  "raw_storage": "Original full raw scientific artifacts persisted before comparison in Actions. Git contains item-coordinate matrices and aggregate diagnostics only; rejected raw B repository upload was not bypassed.",
+  "platform_exhaustive": false
+}

@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "status": "PROSPECTIVE BEFORE EXECUTION",
+  "baseline": "77f53a5701fa1b5746de9a6ee51cc1ddd17b5c83",
+  "Policy": "validation/SCIENTIFIC_CERTIFICATION_POLICY.md",
+  "A": {
+    "name": "MNRM3D full joint item/rho observed information",
+    "attempts": 1,
+    "total_seconds_limit": 900,
+    "source": "validation/mirt_cfa_phase2/EVIDENCE.json:NRM/Python/fit.json and raw_fit.json; not preflight coefficients",
+    "profile": "N350/J12/C4/pure4+4+4/mean0/unitvars/three free correlations/GH15^3; 75 free coordinates",
+    "calibration": 0,
+    "precondition": "Original fitted center must pass masks/interior/convergence/score/likelihood/PD/conditioning/stability before R",
+    "reference": "mirt1.48 probtrace, numDeriv hessian in affine coordinates, mvtnorm density; full item/rho blocks; no R item optimization",
+    "cells": [
+      "MIRT|MNRM3D_CFA|ML|complete|item_SE_vector",
+      "MIRT|MNRM3D_CFA|ML|complete|full_item_covariance"
+    ],
+    "partial": "No stationary partial nominal3D archived center established; partial two cells stay withheld. No complete-center-on-masked-data substitution."
+  },
+  "B": {
+    "names": [
+      "partial_GRM_ML",
+      "partial_3PL_ML"
+    ],
+    "attempts_per_case": 1,
+    "total_seconds_per_case": 900,
+    "new_native_calibrations": 0,
+    "max_R_calibrations": 2,
+    "source": "Existing successful Native fit and observed information in original Mega raw artifact15942002564",
+    "reference": "Actual documented mirt1.48 method=EM, optimizer=nloptr/SLSQP via nloptr_args; analytic item EM gradient, exact physical parameter bounds expressed in slope/intercept coordinates; original GH61 customTheta/customPriorFun, N01, NCYCLES1000/TOL1e-8/ML/no priors; cold start independent of Native",
+    "mstep": "maxeval2000,xtol_rel1e-10,ftol_rel1e-12; no secondary optimizer attempts; record actual OptimInfo and returned-score gates",
+    "GPCM": "Original Native calibration not converged at1000. No documented materially new Native route established; skip without repeating failure, three cells withheld.",
+    "outputs": "Existing numerical-only curvature SE/covariance cells only; no Wald/CI/p. Exact original mask and all free coordinates retained.",
+    "inference": 0
+  },
+  "gates": {
+    "center_drift": 1e-12,
+    "probability": 1e-10,
+    "Jacobian": 1e-8,
+    "score_per_person": 0.00001,
+    "condition": 100000000,
+    "SE": "1e-5 + .001*abs(R)",
+    "standardized_covariance": 0.001,
+    "Richardson_stability": 0.001,
+    "likelihood_identity": 0.000001,
+    "acceleration_identity": 1e-8,
+    "calibration_parameter": 0.001,
+    "calibration_objective": 0.001,
+    "convergence": "Original Native converged and actual R EM converged; no exit-code reinterpretation"
+  },
+  "C": {
+    "status": "REFERENCE PREREQUISITE INVESTIGATION, NO NUMERICAL CLAIM",
+    "maximum": 13,
+    "known_apis": "equateIRT binary-only; plink and TAM documented poly point-linking lacks full item sampling covariance propagation; sirt linking.haebara and SNSequate irt.link binary-only. Narrow final source verification only; if absent WITHHOLD, not mathematical impossibility.",
+    "forbidden": [
+      "invented independent R delta reference",
+      "diagonal covariance",
+      "MAP covariance",
+      "fabricated cross-form covariance"
+    ]
+  },
+  "D": {
+    "candidate_cells": 7,
+    "status": "No sufficient existing coverage established; no underpowered campaign",
+    "precision_unit": "independent dataset; all score points are a cluster",
+    "replication": "R >= Var(dataset endpoint)/MCSE_target^2, endpoint-specific; Bernoulli .95 and MCSE .004 gives2969 ONLY for that endpoint, not universal. Simultaneous families/refusal/tail gates may require more.",
+    "cost": "At least independent dataset generation + estimator and interval per draw; bootstrap counts not datasets. No large campaign authorized; preserve101 inference gaps unless genuinely sufficient evidence."
+  },
+  "artifact_rule": "Persist raw configuration/data/fit/parameters/flags/diagnostics/R outputs to Actions artifact BEFORE comparison. Preserve failures. Summary parsing failure permits cached-only recovery, no experiment rerun.",
+  "production": "No production change before actual PASS; LIMITED numerical profiles only; actual runtime scientific gates, genuine first-click/replay/no-refit; one699 inventory update and one consolidated PR."
+}
