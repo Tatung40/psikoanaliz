@@ -41,7 +41,7 @@ def link(form_x,form_y,method,*,independent_forms_declared=False):
  if independent_forms_declared is not True:raise ValueError("Kohortların bağımsızlığı açıkça belirtilmeli; çapraz-form kovaryansı varsayılmaz.")
  for p in(form_x,form_y):
   if p.get("settings")!=dict(max_iter=1000,tol=1e-8,n_quadpts=61)or not((p.get("model")=="1PL_fixed"and(p.get("N"),p.get("J"))==(500,10))or(p.get("model")=="2PL"and p.get("N")in(800,1200)and p.get("J")==12)):raise ValueError("Kayıtlı form profili dışında kovaryans aktarılamaz.")
-  if p.get("schema")!="psikoanaliz-full-ML-form-1"or p.get("sha256")!=_digest(p)or p.get("estimation")!="ML"or p.get("latent_mean")!=0 or p.get("latent_variance")!=1 or p.get("score_per_person",np.inf)>1e-5 or p.get("condition",np.inf)>1e8 or p.get("stability",np.inf)>.001:raise ValueError("Değiştirilmiş veya kapsam dışı ML paketi.")
+  if p.get("schema")!="psikoanaliz-full-ML-form-1"or p.get("sha256")!=_digest(p)or p.get("estimation")!="ML"or p.get("latent_mean")!=0 or p.get("latent_variance")!=1 or not(p.get("score_per_person",np.inf)<=1e-5) or not(p.get("condition",np.inf)<=1e8) or not(p.get("stability",np.inf)<=.001):raise ValueError("Değiştirilmiş veya kapsam dışı ML paketi.")
  if form_x["model"]!=form_y["model"]or form_x["items"]!=form_y["items"]or form_x["response_sha256"]==form_y["response_sha256"]:raise ValueError("Aynı madde sırası, model ve bağımsız iki ayrı form gerekir.")
  case=form_x["model"];ref=json.loads((ROOT/ASSETS[0]).read_text())["models"].get(case,{}).get("methods",{}).get(method,{})
  if not ref.get("passed")or not all(ref.get("gates",{}).values()):raise ValueError("Bu bağlantılama belirsizliği için R kapıları geçmedi.")

@@ -1,0 +1,17 @@
+{
+  "run_id": "47547970561",
+  "sha": "4fb3de5bf86d676306861b5dde49f490001047c2",
+  "files": [
+    "validation/mega_scientific_closure/scalar_contract.py"
+  ],
+  "tests_passed": 4,
+  "source_R_references_repeated": false,
+  "Monte_Carlo": 0,
+  "base_acceptance_run": 47544927558,
+  "base_tests_passed": 19,
+  "actual_scalar_and_link_acceptance": true,
+  "reused_successful_scalar_run": 47546383168,
+  "reused_scalar_tests_passed": 10,
+  "scalar_unique_tests_verified": 14,
+  "inference_certifications_added": 0
+}

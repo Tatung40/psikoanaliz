@@ -1,0 +1,19 @@
+{
+  "status": "AVAILABLE WITH LIMITED EVIDENCE",
+  "not_certified": [
+    "Wald or other CI coverage",
+    "p-values",
+    "universal sampling uncertainty",
+    "unrestricted new N/J/Q/masks",
+    "MIRT WLE",
+    "4PL",
+    "MFRM"
+  ],
+  "MIRT": "Registered2D/3D partial pure CFA, GH15^q, fixed zero means/unit variances, all declared free correlations; actual runtime stationarity and full information required",
+  "scalar": "Actual U_PROFILE_INDEX passing1PLfixed/common/2PL ML/MAP and PCM/NRM ML only; N01/GH61/1000/tol1e-8",
+  "link": "Fixed-a1PL mean shift or2PL Haebara/SL at genuine full independent-form ML sampling covariance, D1/GH30; all anchors",
+  "SEE": "Three explicit64-replicate same-draw bootstrap profiles; positive saturated multinomial SG/NEAT-CE gaussian, conditional bandwidth; no coverage",
+  "scope_gates": "All original likelihood/parameter/gradient/Jacobian/conditioning/stability/SE/covariance gates unchanged",
+  "input_and_replay": "Original row IDs/order/masks retained; fully missing scores suppressed; no EAPsum missing imputation; genuine producer and numerical offline replay",
+  "counts": "Actual generated699-cell inventory only; platform_exhaustive=false, global avoidable UNKNOWN"
+}

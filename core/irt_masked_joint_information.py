@@ -18,7 +18,7 @@ def enrich(outcome,result):
   name="Rasch"if outcome.get("model")=="1PL (a=1)"else outcome.get("model")
   fit=outcome["fit"];x=outcome["coded"];q=fit.model.n_factors;pattern=np.asarray(outcome["pattern"],bool)
   if version("mirt")!="1.2.0"or name not in("Rasch","2PL","PCM","GPCM","GRM","NRM")or q not in(2,3)or (name=="NRM"and q!=2)or outcome.get("exploratory")or not fit.converged:return out
-  if not outcome.get("correlated"):return out
+  if not outcome.get("correlated")or(q==3 and outcome.get("correlated")!="full"):return out
   N,J=x.shape;C=2 if name in("Rasch","2PL")else int(np.asarray(fit.model.n_categories).ravel()[0])
   cached=(name=="2PL"and q==2 and(N,J,C)==(400,10,2))
   expected=np.zeros((J,q),bool)
