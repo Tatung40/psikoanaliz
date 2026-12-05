@@ -1,28 +1,27 @@
 {
-  "phase": "PRODUCTION_CONTRACT_REQUESTED",
+  "phase": "ONE_PRODUCTION_FAILURE_CACHED_AUDIT",
   "baseline": "212685135f57b8c93414bfa30057119892872916",
   "protocol": "2a3ba0cb290a4fb7af83ceb76092f13a02837d70",
   "reference_runs": [
     47487220646,
     47487795792
   ],
-  "raw_recovery_runs": [
-    47487562534,
-    47488493963
-  ],
-  "Rasch": "FAIL_STABILITY_0.002567_WITHHELD_NO_RERUN",
-  "passed": [
-    "2PL",
-    "PCM",
-    "GPCM",
-    "GRM"
-  ],
-  "eligible_cells": 8,
-  "reference_campaign_seconds": 550.2909755706787,
-  "production_patch_applied": true,
-  "main_green_verified": true,
   "scientific_item_calibrations": 0,
   "Monte_Carlo": 0,
-  "software_fits_completed": 0,
-  "next": "Observe new Python-only production contract, no R repeats; archive actual generated inventories, one PR/exacthead required CI/squash."
+  "production_patch_applied": true,
+  "production_attempt": {
+    "run": 47489034676,
+    "source": "e77643f2d4896007ed3161833a77b89e94729223",
+    "passed": 14,
+    "failed": 1,
+    "case": "2PL actual firstclick; Joint_parameter_SD absent; exact gate under cached investigation",
+    "artifact": 15920210388
+  },
+  "successful_firstclick_replay": [
+    "PCM"
+  ],
+  "software_fits_completed": 3,
+  "no_R_reruns": true,
+  "no_repeat_successful_PCM_firstclick": true,
+  "next": "Inspect preserved COLD_2PL.json before any fix/refit; preserve all numeric gates."
 }
