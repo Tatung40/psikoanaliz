@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "baseline": "75d33037ecd667cbfb2f158736a245d422c5b039",
+  "policy": "validation/SCIENTIFIC_CERTIFICATION_POLICY.md",
+  "scope": "Only complete native Rasch/2PL3D N350/J15/pure5+5+5/mean0/unit variances/fullthreecorrelations/GH15^3/max1000/tol1e-7; archived Phase2 data/centers and saved actual native cold2PL EM endpoint.",
+  "Rasch": {
+    "attempts": 1,
+    "center": "Reuse exact original Batch7 RAW_Rasch Python/config/coefficients/integration; reconstruct only original public data.csv; no native Hessian repetition.",
+    "R_reference": "Use unchanged validated current Batch7 reference.R affine lines90-93: s=max(abs(v),.1), u=1+(v-v0)/s, physical Hessian via inverse scaling. Actual mirt1.48 probtrace,numDeriv,mvtnorm. No Oakes/vcov. Preserve prior failed evidence.",
+    "eligible_cells": [
+      "item_SE_vector",
+      "full_item_covariance"
+    ],
+    "status": "LIMITED if ALL original gates pass, otherwise WITHHELD."
+  },
+  "twoPL": {
+    "source": "validation/global_output_batch7/COLD_2PL_REFUSAL.json actual native EM endpoint; never R initialization/covariance preconditioner.",
+    "method": "Optional explicit local marginal-ML Newton continuation; same native likelihood/model/mask/bounds/GH, clone only. Hessian from existing native full joint kernel; not a new item calibration from scratch.",
+    "activation": "Default OFF, explicit caller/UI selection; only original exact profile, converged EM, finite interior parameters/positive definite Sigma, initial ML gradient/N in(1e-5,1e-4]. Already stationary => no parameter change. Outside scope/refusal/failure => retain original EM result.",
+    "limits": {
+      "max_Newton_steps": 3,
+      "max_backtracking_per_step": 8,
+      "max_seconds": 10,
+      "relative_step_infinity_cap": 0.01,
+      "initial_gradient_per_person_cap": 0.0001
+    },
+    "acceptance": "Each accepted step has valid original slope[.1,5]/intercept[-6,6]/PD-correlation constraints and exactly nondecreasing computed marginal logLik; final LL>=actual raw EM logLik; both physical gradient stencils/N<=1e-5; final full joint PD/condition/stability gates. No clipping/imputation/penalty/latent metric change.",
+    "record": "Preserve raw EM and candidate/refined physical parameters, covariance, LL, gradients, iterations/evaluations/time/termination/status and all refusals. EM settings unchanged, optional optimizer continuation clearly recorded; no automatic/unconditional activation.",
+    "independent_reference": "If native bounded attempt passes, exactly one NEW fixed-parameter R evaluation at this refined native center using same actual affine R reference; rewrite all free coefficients/group eta from native point, preserve original mask/bounds. This is not repetition of successful old-center reference; old covariance is NOT substituted. Require all original R gates/actual parameter alignment before enabling refined uncertainty."
+  },
+  "gates": {
+    "center_drift": 1e-12,
+    "probability": 1e-10,
+    "Jacobian": 1e-8,
+    "gradient_per_person": 0.00001,
+    "likelihood_identity": 0.000001,
+    "condition": 100000000,
+    "SD_abs": 0.00001,
+    "SD_rel": 0.001,
+    "standardized_covariance": 0.001,
+    "two_step_Richardson_stability": 0.001,
+    "positive_definite": true,
+    "all_free_nuisances": true
+  },
+  "raw": "Persist raw R/native objects/config/versions/convergence/diagnostics BEFORE comparison/parsing; preserve both previous failures and new attempt, no person-level uploads.",
+  "no": [
+    "Monte Carlo",
+    "new scientific calibration campaign",
+    "repeated successful references",
+    "equating",
+    "unrelated changes",
+    "threshold relaxation",
+    "sampling-SE/CI/p/coverage certificate"
+  ],
+  "software": "Parameterize cached raw/refined adapter/refusal/invariance/export tests, minimum genuine firstclick/replay with explicit opt-in; ensure one native fit + at most one bounded continuation, default remains unchanged. One PR/required CI, squash only exact-head green."
+}

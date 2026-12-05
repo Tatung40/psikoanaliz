@@ -1,0 +1,25 @@
+name: Batch 8 cached raw recovery
+on:
+  push:
+    branches: [development/global-scientific-batch8]
+    paths: ['validation/global_output_batch8/REQUEST_RECOVERY.json']
+permissions: {contents: read, actions: read}
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: batch8-raw
+          run-id: 47529490943
+          github-token: ${{ github.token }}
+          path: raw
+      - uses: actions/download-artifact@v4
+        with:
+          name: batch8-comparisons
+          run-id: 47529490943
+          github-token: ${{ github.token }}
+          path: comparisons
+      - run: python validation/global_output_batch8/recover.py

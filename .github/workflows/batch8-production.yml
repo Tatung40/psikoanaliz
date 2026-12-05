@@ -1,0 +1,61 @@
+name: Batch 8 production and replay
+on:
+  push:
+    branches: [development/global-scientific-batch8]
+    paths: ['validation/global_output_batch8/REQUEST_PRODUCTION.json']
+  pull_request:
+    paths: ['validation/global_output_batch8/**', 'core/irt_mirt_3d_information.py', 'core/irt_mirt_policy.py', 'core/reproducible.py', 'tests/test_global_output_batch8.py', '.github/workflows/batch8-production.yml']
+permissions: {contents: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', RAYON_NUM_THREADS: '1'}
+jobs:
+  production-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: python -m pip install -r requirements.txt
+      - name: Cached reference adapter, original cold refusal and one real first-click replay
+        run: |
+          python -m pytest --import-mode=importlib -q tests/test_global_output_batch8.py \
+            'validation/global_output_batch7/production_contract.py::test_cached_actual_adapter_all_joint_coordinates_and_no_refit[Rasch]' \
+            validation/global_output_batch7/production_contract.py::test_preserved_cold_2PL_stationarity_gate_refuses_without_refitting \
+            validation/global_output_batch8/production_contract.py \
+            tests/test_universal_academic_capture.py::test_graphic_selection_updates_word_without_refitting
+      - name: Record only actual successful software acceptance
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path("validation/global_output_batch8")
+          a=json.loads(Path("validation-output/batch8-software/ACCEPTANCE_Rasch.json").read_text())
+          assert a["numerical_replay"] and a["item_fit_calls"]==1
+          (p/"PRODUCTION_EVIDENCE.json").write_text(json.dumps(dict(passed=True,head=os.environ["GITHUB_SHA"],run=os.environ["GITHUB_RUN_ID"],Rasch_adapter=True,Rasch_first_click=a,refined_2PL_first_click=False,original_cold_2PL_withheld=True,software_MIRT_item_fits=2,scientific_item_calibration_campaigns=0,Monte_Carlo=0),indent=2)+"\n")
+          PY
+      - name: Canonical inventories from actual integration
+        run: |
+          python validation/global_output_batch8/inventory.py
+          python tools/ui_technical_notes.py
+          python tools/inventory_reproducible.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: batch8-production
+          if-no-files-found: error
+          path: |
+            validation-output/batch8-software/**
+            validation-output/batch6-software/REPLAY_*
+            validation/global_output_batch8/PRODUCTION_EVIDENCE.json
+            validation/global_output_batch8/INVENTORY.json
+            validation/global_output_batch8/INVENTORY.csv
+            docs/UI_TECHNICAL_NOTES.md
+            validation/REPRODUCIBLE_ANALYSIS_INVENTORY.json
+      - name: Actual generated contents
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          paths=["validation/global_output_batch8/PRODUCTION_EVIDENCE.json","validation/global_output_batch8/INVENTORY.json","validation/global_output_batch8/INVENTORY.csv","docs/UI_TECHNICAL_NOTES.md","validation/REPRODUCIBLE_ANALYSIS_INVENTORY.json"]
+          print("B8_GENERATED_JSON="+json.dumps({p:Path(p).read_text()for p in paths},ensure_ascii=False))
+          PY

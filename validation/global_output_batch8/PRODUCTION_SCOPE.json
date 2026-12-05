@@ -1,0 +1,40 @@
+{
+  "status": "LIMITED_NUMERICAL_ONLY",
+  "models": {
+    "Rasch": {
+      "reference_pass": true,
+      "N": 350,
+      "J": 15,
+      "C": 2,
+      "dimensions": 3,
+      "pattern": "5+5+5 pure",
+      "quadrature": "GH15^3",
+      "estimator": "ML",
+      "n_quadpts": 15,
+      "max_iter": 1000,
+      "tol": 1e-7,
+      "mean": "fixed zero",
+      "variances": "fixed one",
+      "correlations": "three free",
+      "conditions": "regular stationary interior full joint positive definite/stable/conditioned; all existing actual-fit gates",
+      "outputs": [
+        "item_SE_vector",
+        "full_item_covariance"
+      ],
+      "actual_native_cold_fixture": {
+        "gradient_per_person": 0.000016911014556951288,
+        "uncertainty": "WITHHELD; original stationarity gate",
+        "first_click_and_numeric_replay": "PASS; original parameters/person outputs, no SE leak"
+      }
+    },
+    "2PL": {
+      "continuation": "FAILED_RUNTIME_GATE; no production activation or rerun",
+      "raw_EM": "unchanged; uncertainty still gated by original gradient/N <=1e-5",
+      "old_stationary_API": "unchanged"
+    }
+  },
+  "new_CI_p_coverage": false,
+  "scientific_item_calibrations": 0,
+  "Monte_Carlo": 0,
+  "platform_exhaustive": false
+}
