@@ -1,0 +1,43 @@
+name: Batch 8 cached production audit
+on:
+  push:
+    branches: [development/global-scientific-batch8]
+    paths: ['validation/global_output_batch8/REQUEST_AUDIT.json']
+permissions: {contents: read, actions: read}
+env: {PYTHONPATH: .}
+jobs:
+  cached-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: batch8-production
+          run-id: 47530609692
+          github-token: ${{ github.token }}
+          path: saved
+      - name: Exact saved cold refusal and actual inventory only, no fits/scoring/R
+        run: |
+          python - <<'PY'
+          import hashlib,json,os,shutil
+          from pathlib import Path
+          p=Path("validation/global_output_batch8");s=Path("saved")
+          cold=next(s.rglob("COLD_Rasch.json"));b=cold.read_bytes();d=json.loads(b)
+          assert d["metadata"]["Joint_information_score_per_person"]>1e-5
+          assert d["metadata"]["Joint_information_refusal"]=="Full joint stationarity/likelihood gate failed"
+          (p/"COLD_RASCH_REFUSAL.json").write_bytes(b)
+          a=json.loads(next(s.rglob("PRODUCTION_EVIDENCE.json")).read_text())
+          assert a["passed"]and not a["Rasch_first_click"]["uncertainty_available"]and a["Rasch_first_click"]["numerical_replay"]
+          a.update(cached_audit_run=os.environ["GITHUB_RUN_ID"],cold_raw_sha256=hashlib.sha256(b).hexdigest(),current_native_Rasch_uncertainty="WITHHELD: original actual-fit gradient/N gate fails",availability="Conditional regular-stationary API only; no unconditional cold-fit certificate",targeted_MIRT_software_fits=2,targeted_binary_cache_regression_fits=1)
+          (p/"PRODUCTION_EVIDENCE.json").write_text(json.dumps(a,indent=2)+"\n")
+          for relative in("docs/UI_TECHNICAL_NOTES.md","validation/REPRODUCIBLE_ANALYSIS_INVENTORY.json"):
+           source=s/relative;assert source.is_file();Path(relative).write_bytes(source.read_bytes())
+          PY
+          python validation/global_output_batch8/inventory.py
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          paths=["validation/global_output_batch8/COLD_RASCH_REFUSAL.json","validation/global_output_batch8/PRODUCTION_EVIDENCE.json","validation/global_output_batch8/INVENTORY.json","validation/global_output_batch8/INVENTORY.csv","docs/UI_TECHNICAL_NOTES.md","validation/REPRODUCIBLE_ANALYSIS_INVENTORY.json"]
+          print("B8_AUDIT_JSON="+json.dumps({p:Path(p).read_text()for p in paths},ensure_ascii=False))
+          PY

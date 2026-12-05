@@ -20,7 +20,12 @@
       "outputs": [
         "item_SE_vector",
         "full_item_covariance"
-      ]
+      ],
+      "actual_native_cold_fixture": {
+        "gradient_per_person": 0.000016911014556951288,
+        "uncertainty": "WITHHELD; original stationarity gate",
+        "first_click_and_numeric_replay": "PASS; original parameters/person outputs, no SE leak"
+      }
     },
     "2PL": {
       "continuation": "FAILED_RUNTIME_GATE; no production activation or rerun",
