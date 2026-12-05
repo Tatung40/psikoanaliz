@@ -1,5 +1,5 @@
 {
-  "phase": "TARGETED_REPLAY_RUNNING_WITH_API_FIX_PRESERVED",
+  "phase": "CORRECTED_REPLAY_REQUESTED",
   "baseline": "972e14b8b04a582ba5a301c36af4c3add3fa425c",
   "main_run": 47400256837,
   "main_job": 145276463675,
@@ -11,7 +11,6 @@
   "eligible_cells": 8,
   "new_scientific_item_calibrations": 0,
   "Monte_Carlo": 0,
-  "software_fits_so_far": 0,
   "raw_recovery_run": 47410616053,
   "raw_permanent": true,
   "pending_source": "pending/",
@@ -33,7 +32,7 @@
   "diagnostic_run": 47451287329,
   "diagnostic_source": "49f049e8fb88cf348c6973590c3f7aa9804944db",
   "corrected_api_source": "045f172ed3bb77afa8c0006b0d35477d3ccee0a8",
-  "corrected_api_trigger_pending": true,
+  "corrected_api_trigger_pending": false,
   "scientific_runs_must_not_repeat": [
     47402027562
   ],
@@ -41,5 +40,13 @@
     "passed": 2494,
     "skipped": 39,
     "run": 47400256837
-  }
+  },
+  "previous_recovery": {
+    "run": 47451287329,
+    "failed": 4,
+    "deselected": 14,
+    "seconds": 217.41,
+    "cause": "Test helper imported replay_manifest from core instead of existing ui.reproducible_capture API; corrected045f172"
+  },
+  "software_first_click_fits_completed": 8
 }

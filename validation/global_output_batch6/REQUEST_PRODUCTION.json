@@ -1,1 +1,1 @@
-{"phase":"TARGETED_REPLAY_RECOVERY_NO_R","previous_run":47416886318,"successful_numeric_contracts_reused":15,"local_replay_limit_seconds":180,"scientific_gates_unchanged":true}
+{"phase":"TARGETED_REPLAY_RECOVERY_NO_R","revision":3,"previous_run":47451287329,"corrected_api":"ui.reproducible_capture","failed_cases_only":4,"repeat_R":false}
