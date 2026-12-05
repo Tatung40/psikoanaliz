@@ -1,0 +1,25 @@
+# Batch7 — 3D full joint observed information
+PolicyD. Baseline212685135f57b8c93414bfa30057119892872916/main2500pass39skip verifiedgreen before production.
+Prospective protocol2a3ba0cb290a4fb7af83ceb76092f13a02837d70; actual archived Phase2 fit/raw_parameters.csv centers, never fixed_python. Original free masks, mean0/unit variances, three free correlations, pure5+5+5/N350/J15/GH15^3/ML/max1000/tol1e-7.
+R mirt1.48 probtrace + numDeriv::hessian + mvtnorm::dmvnorm, full physical item/correlation nuisance information/crossblocks; no Oakes/vcov reference. No scientific calibration/MC.
+Exact cached contraction retains all3375correlated nodes and checks probability/likelihood identities at full/one-factor/two-factor/item-rho/rho-rho perturbations. Original acceptance gates unchanged.
+
+|Model|Result|Max SD difference|Standardized covariance gap|Total profile seconds|
+|---|---|---:|---:|---:|
+|Rasch|FAIL/WITHHELD|not certified|R stability0.002567>0.001|14.120|
+|2PL|PASS|1.676777e-8|5.894589e-7|29.711|
+|PCM|PASS|6.978392e-8|1.461307e-6|67.010|
+|GPCM|PASS|9.879202e-8|2.479805e-6|92.538|
+|GRM|PASS|3.645908e-8|9.125932e-7|86.628|
+
+Initial run47487220646: Rasch full native preflight passes but R Richardson instability concentrated at near-zero M9 intercept0.0017665. Actual raw uploaded15918674200 BEFORE parse, cached-only audit47487562534. Rasch is NOT re-executed or reclassifiedPASS.
+Prospective amendment76a53af9fbb014d5fde9619fb1881b944ec63500 conditions remaining derivatives using affine centered unit coordinates, scale=max(abs(center),.1), then exact Hessian inverse-scale transformation back to physical coordinates. Same objective/estimand/three latent nuisances/all gates. Remaining run47487795792 executes each model ONCE, at most2workers, original campaign clock/deadline. All four PASS. Max probability8.3267e-16.
+Campaign actual550.291seconds including the between-run archive/setup interval, below1800; each profile below900. No reset or new campaign.
+
+## Raw integrity
+Original and failed raw bytes/config/versions/free masks/centers/Hessians/covariance/diagnostics preserved BEFORE parsing. Remaining raw15919585828, parsed comparison15919630716. Standard download-artifact recovery47488493963 performs ZERO numerical work; permanent RAW_*.json and RAW_REFERENCE_ARCHIVE.json retain exact-byte hashes. No new response/person row uploads, no private data.
+
+## Production
+Eight eligible item_SE_vector/full_item_covariance cells (2PL/PCM/GPCM/GRM complete3D) are LIMITED numerical evidence only. No CI/p or sampling-coverage certificate; no unrestricted dimensional/model/missing-data extrapolation. Runtime requires original category/loading/latent metric/settings, native1.2.0, regular full joint stationary information and all original gates. Rasch remains withheld; other existing outputs/certificates/defaults unchanged.
+Production patch applied once after greenmain: scoped helper, shared routing/cache/proof assets/POSTPROCESS, no estimator refactor. Python-only parameterized cached-center adapters/export checks, plus minimal genuine binary/categorical first-click/replay tests requested. No production PASS or inventory promotion until actual acceptance succeeds. Expected software fits4(firstclick+replay for two shared paths); not yet executed at this checkpoint.
+Historical699 before310validated71limited107numerical101inferential75runtime13undefined22NA. At most8LIMITED updates after actual verification; no predicted counters promoted. Platform_exhaustive=false/globalavoidableUNKNOWN. GLOBAL SCIENTIFIC CLOSURE:NO.

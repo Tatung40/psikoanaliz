@@ -1,0 +1,25 @@
+{
+  "2PL": {
+    "file": "RAW_2PL.json",
+    "sha256": "0f728f3d26a400ca00c79340127c46fd7da04b57ae8107ddde49b3a4d11469ad"
+  },
+  "PCM": {
+    "file": "RAW_PCM.json",
+    "sha256": "4f6df6237a744e45a14fde7b43a87d0ae6fc4b491bba299ccd4c1692d24d1859"
+  },
+  "GPCM": {
+    "file": "RAW_GPCM.json",
+    "sha256": "2805bda188d89dabb91b5cfcd4792e8b5af8cc3c04d41ea5202c3e99b6290ed6"
+  },
+  "GRM": {
+    "file": "RAW_GRM.json",
+    "sha256": "a619e9a255778055431bacdab3d0f797f7f65cd69f098d26669bc6495ce82134"
+  },
+  "Rasch": {
+    "file": "RAW_Rasch.json",
+    "git_blob": "b69e78ff38f1f1ec717c7e9e8aa850c6df9e6025",
+    "source_run": 47487220646,
+    "artifact": 15918674200,
+    "failed_reference_preserved": true
+  }
+}

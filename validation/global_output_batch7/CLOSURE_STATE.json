@@ -1,26 +1,28 @@
 {
-  "phase": "REFERENCES_COMPLETE_RAW_ARCHIVE_REQUESTED",
+  "phase": "PRODUCTION_CONTRACT_REQUESTED",
   "baseline": "212685135f57b8c93414bfa30057119892872916",
   "protocol": "2a3ba0cb290a4fb7af83ceb76092f13a02837d70",
   "reference_runs": [
     47487220646,
     47487795792
   ],
-  "Rasch": "FAILED_STABILITY_WITHHELD_NO_RERUN",
+  "raw_recovery_runs": [
+    47487562534,
+    47488493963
+  ],
+  "Rasch": "FAIL_STABILITY_0.002567_WITHHELD_NO_RERUN",
   "passed": [
     "2PL",
     "PCM",
     "GPCM",
     "GRM"
   ],
-  "raw_artifacts": [
-    15918674200,
-    15919585828,
-    15919630716
-  ],
   "eligible_cells": 8,
-  "production_patch_applied": false,
+  "reference_campaign_seconds": 550.2909755706787,
+  "production_patch_applied": true,
+  "main_green_verified": true,
   "scientific_item_calibrations": 0,
   "Monte_Carlo": 0,
-  "next": "Recover existing artifacts only; apply prepared production patch once then bounded Python acceptance, no R rerun."
+  "software_fits_completed": 0,
+  "next": "Observe new Python-only production contract, no R repeats; archive actual generated inventories, one PR/exacthead required CI/squash."
 }
