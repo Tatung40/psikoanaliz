@@ -1,0 +1,19 @@
+{
+  "phase": "SCIENTIFIC_REFERENCES_RUNNING_NO_PRODUCTION_CHANGES",
+  "baseline": "4536fe017946c17fd6be4ca06c0014c5225f42ab",
+  "branch": "development/mega-scientific-closure",
+  "protocol": "c10ea901df19edf37465c6283a0de16d71c80eee",
+  "pilot_source": "b46c54fef9dae62b430f7ebbbe221498697ddd3a",
+  "initial_run": 47536210933,
+  "masked_header_recovery_source": "26793465ff7be0887f7b9a47084bd9ab34a43f97",
+  "masked_recovery_run": 47536687320,
+  "A_profiles_passed": 5,
+  "B_cached_M2PL_pilot": "PASS",
+  "A2_linking": "Prerequisite audit: matching form-specific joint ML covariance absent for coefficient-only equating fixtures; no placeholders",
+  "production": "Not applied until mainCI green and raw comparisons complete",
+  "inventory": "No projected gains entered",
+  "reference_deadline": "2026-12-05T17:26:24Z",
+  "old_batch8_PR": 261,
+  "old_batch8_merge": "4536fe017946c17fd6be4ca06c0014c5225f42ab",
+  "old_batch8_mainCI": "pytest still running at15:28; other required workflows green; must verifybeforeproduction"
+}

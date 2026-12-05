@@ -1,0 +1,68 @@
+{
+  "models": {
+    "SG_linear": {
+      "passed": true,
+      "point_max": 5.329070518200751e-15,
+      "SEE_max": 4.996003610813204e-16,
+      "gates": {
+        "paired_point": true,
+        "SEE": true,
+        "draw_count": true
+      }
+    },
+    "EG_equipercentile": {
+      "passed": true,
+      "point_max": 5.329070518200751e-15,
+      "SEE_max": 4.440892098500626e-16,
+      "gates": {
+        "paired_point": true,
+        "SEE": true,
+        "draw_count": true
+      }
+    },
+    "SG_equipercentile": {
+      "passed": true,
+      "point_max": 5.329070518200751e-15,
+      "SEE_max": 5.551115123125783e-16,
+      "gates": {
+        "paired_point": true,
+        "SEE": true,
+        "draw_count": true
+      }
+    },
+    "kernel_SG": {
+      "passed": true,
+      "gates": {
+        "fixed_SEE": true,
+        "SEE": true,
+        "point": true,
+        "bandwidth": true
+      },
+      "SEE_max": 9.734755557211372e-9,
+      "fixed_SEE_max": 5.273559366969494e-16,
+      "point_max": 1.00691227356009e-7,
+      "bandwidth_max": 1.107709424186254e-9
+    },
+    "kernel_NEAT": {
+      "passed": true,
+      "gates": {
+        "fixed_SEE": true,
+        "SEE": true,
+        "point": true,
+        "bandwidth": true
+      },
+      "SEE_max": 1.947284905545743e-8,
+      "fixed_SEE_max": 1.304512053934559e-15,
+      "point_max": 3.237491617014143e-7,
+      "bandwidth_max": 2.2382897202355423e-9
+    }
+  },
+  "scientific_item_calibrations": 0,
+  "coverage_MC": 0,
+  "bootstrap_reps_per_profile": 64,
+  "protocol": "c10ea901df19edf37465c6283a0de16d71c80eee",
+  "source_run": 47536210933,
+  "raw_artifact": 15939665861,
+  "comparison_artifact": 15939665862,
+  "scope": "Five LIMITED frequency-uncertainty mechanisms only; conditional common-draw / bandwidth numerical agreement, no CI/coverage certificate."
+}

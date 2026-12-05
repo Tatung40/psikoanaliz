@@ -17,13 +17,21 @@ def specification(name,model,pattern):
  if name in("Rasch","2PL"):
   a=np.asarray(model.parameters["slopes"]);d=np.asarray(model.parameters["intercepts"])
   return np.array([[d[j]]if name=="Rasch"else[a[j,p[j]][0],d[j]]for j in range(J)]),2
+ if name=="NRM":
+  if q!=2:raise ValueError("3D nominal excluded")
+  C=int(np.asarray(model.n_categories).ravel()[0]);a=np.asarray(model.parameters["slopes"]);d=np.asarray(model.parameters["intercepts"])
+  return np.array([np.r_[a[j,1:,np.flatnonzero(p[j])[0]],d[j,1:]]for j in range(J)]),C
  a=np.asarray(model.parameters["discrimination"]);b=np.asarray(model.parameters["thresholds"if name=="GRM"else"steps"])
  return np.array([b[j]if name=="PCM"else np.r_[a[j,p[j]],b[j]]for j in range(J)]),int(np.asarray(model.n_categories).ravel()[0])
 def apply_parameters(model,name,pattern,v):
  p=np.asarray(pattern,bool);J,q=p.shape;binary=name in("Rasch","2PL")
- C=2 if binary else int(np.asarray(model.n_categories).ravel()[0]);B=(1 if name=="Rasch"else 2)if binary else C-1+int(name!="PCM")
+ C=2 if binary else int(np.asarray(model.n_categories).ravel()[0]);B=(1 if name=="Rasch"else 2)if binary else 2*(C-1)if name=="NRM"else C-1+int(name!="PCM")
  b=np.asarray(v[:-len(pairs(q))]).reshape(J,B)
- if binary:
+ if name=="NRM":
+  a=np.zeros((J,C,q));d=np.zeros((J,C))
+  for j in range(J):a[j,1:,np.flatnonzero(p[j])[0]]=b[j,:C-1];d[j,1:]=b[j,C-1:]
+  model.set_parameters(slopes=a,intercepts=d)
+ elif binary:
   a=p.astype(float)if name=="Rasch"else p*b[:,0,None];d=b[:,0]if name=="Rasch"else b[:,1]
   model.set_parameters(slopes=a,intercepts=d)
  else:
