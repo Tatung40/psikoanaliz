@@ -1,1 +1,1 @@
-{"phase":"ACTUAL_ACCEPTANCE_TO_CANONICAL_ONLY","references_closed":true,"numerical_experiments":0}
+{"phase":"CANONICAL_SE_COVARIANCE_WHITELIST_ONLY","revision":2,"previous_guard_run":47549308806,"inference_promotion":false,"new_numerical_work":0}

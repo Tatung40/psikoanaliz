@@ -29,6 +29,8 @@ Scalar/link run47546383168:10passed/4failed; successful cases reused. Recovery47
 All33 unique targeted cases pass; final exact-head mandatory CI remains required. Original failures are retained.
 Raw references were persisted before parsing and recovered through actions/download-artifact, then committed with exact-byte checksums in A_RAW/B_RAW_*/U_ORIGINAL_RAW/U_RECOVERED_RAW/L_RAW and manifests. No private data were uploaded.
 
+The first canonical guard rejected an overbroad link_ prefix before writing any census: CI and fixed-A not-applicable cells must not be promoted. The generator now uses an explicit SE/covariance whitelist plus original numerical-gap status; the unchanged assertion and all101 inference/22NA cells remain protected.
+
 ## Counts and time
 The canonical generator retains exactly699 distinct historical cells; actual generated INVENTORY/RECOVERED_CELLS are authoritative. No projected gain enters a counter. Platform census remains non-exhaustive; global avoidable withholding UNKNOWN.
 Scientific item calibration attempts:28 Native (10partial MIRT,18scalar/form);25 independent R (10MIRT,15scalar, including one bounded timeout). Scalar references use documented stats::optim on actual Rmirt probabilities and physical prior densities. No duplicate successful item calibration. Fixed-estimate R object construction is not an item calibration.

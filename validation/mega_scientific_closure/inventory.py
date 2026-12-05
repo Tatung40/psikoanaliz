@@ -20,7 +20,7 @@ def build():
   elif c["module"]=="MIRT"and c["model"]in mapping and c["estimator"]=="ML"and c["data_condition"]=="partial"and c["output"]in("item_SE_vector","full_item_covariance")and passed(B.get(mapping[c["model"]],{})):
    ref="B_EVIDENCE.json";scope="Exact registered2D/3D GH15^q pure-item partial profiles, zero means/unit variances/free correlations; all observed-response/full nuisance cross blocks; regular stationary runtime only. M2PL2D uses originalN400/J10 cached calibration."
    reason="Independent matched partial calibration (archived M2PL reused) and full fixed-center R information pass original gates. Actual all-profile adapters/shared exports and genuine partial binary/categorical first-click/numeric offline replay passed. Conditional curvature, not universal calibration/coverage."
-  elif c["data_condition"]=="matched_anchor_complete"and c["output"].startswith("link_"):
+  elif c["data_condition"]=="matched_anchor_complete"and c["before"]=="REQUIRES NUMERICAL VALIDATION"and c["output"]in("link_SE_A","link_SE_B","link_covariance_AB"):
    method={"A=1_mean_shift":"mean (A=1)","Haebara":"haebara","Stocking-Lord":"stocking-lord"}.get(c["estimator"]);r=L.get(c["model"],{}).get("methods",{}).get(method,{})
    if passed(r):
     ref="L_EVIDENCE.json";scope="1PL fixed mean shift or2PL Haebara/Stocking-Lord; exact full ML form covariance profiles, independent cohorts, all anchors, D1/GH30/N01. No CI/coverage."
