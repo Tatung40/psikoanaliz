@@ -1,0 +1,50 @@
+{
+  "layer": "LIMITED numerical fixed-center and regular-parameter observed-information API; not inference or end-to-end calibration certification",
+  "profiles": {
+    "dimensions": 3,
+    "N": 350,
+    "J": 15,
+    "pure": [
+      5,
+      5,
+      5
+    ],
+    "GH_nodes": 3375,
+    "n_quadpts": 15,
+    "max_iter": 1000,
+    "tol": 1e-7,
+    "estimator": "ML/no priors",
+    "means": "fixedzero",
+    "variances": "fixedunit",
+    "latent_nuisances": [
+      "rho12",
+      "rho13",
+      "rho23"
+    ]
+  },
+  "passing": [
+    "2PL",
+    "PCM",
+    "GPCM",
+    "GRM"
+  ],
+  "failed": {
+    "Rasch": "reference stability gate failed"
+  },
+  "runtime_guards": "Original scientific gates remain mandatory at each current fitted parameter set. Converged EM alone is insufficient.",
+  "cold_fixture": {
+    "2PL": {
+      "curvature": "WITHHELD",
+      "score_per_person": 0.000016202453220362907,
+      "gate": 0.00001,
+      "firstclick_other_eligible_outputs_replay": "PASS"
+    },
+    "PCM": {
+      "curvature": "AVAILABLE WITH LIMITED EVIDENCE",
+      "firstclick_exports_replay": "PASS"
+    }
+  },
+  "new_CI_p_coverage_certificates": 0,
+  "scientific_item_calibrations": 0,
+  "Monte_Carlo": 0
+}
