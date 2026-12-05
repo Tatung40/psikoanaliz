@@ -236,14 +236,49 @@
       "error": "Traceback (most recent call last):\n  File \"/home/runner/work/psikoanaliz/psikoanaliz/validation/mega_scientific_closure/compare_univariate.py\", line 9, in <module>\n    cfg=json.loads((d/\"CONFIG.json\").read_text());P=json.loads((d/\"Python_INFORMATION.json\").read_text());R=json.loads((d/\"R_INFORMATION.json\").read_text());assert P[\"preflight\"]and R[\"passed\"],R.get(\"error\")\n                                                                                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: paramgap <= 0.001 is not TRUE\n"
     },
     "partial_NRM_ML": {
-      "passed": false,
-      "error": "Traceback (most recent call last):\n  File \"/home/runner/work/psikoanaliz/psikoanaliz/validation/mega_scientific_closure/compare_univariate.py\", line 9, in <module>\n    cfg=json.loads((d/\"CONFIG.json\").read_text());P=json.loads((d/\"Python_INFORMATION.json\").read_text());R=json.loads((d/\"R_INFORMATION.json\").read_text());assert P[\"preflight\"]and R[\"passed\"],R.get(\"error\")\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/pathlib.py\", line 1058, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/pathlib.py\", line 1044, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'validation-output/mega/univariate/partial_NRM_ML/CONFIG.json'\n"
+      "passed": true,
+      "gates": {
+        "center": true,
+        "probability": true,
+        "Jacobian": true,
+        "score": true,
+        "condition": true,
+        "SE": true,
+        "covariance": true,
+        "stability": true,
+        "calibration_parameters": true,
+        "calibration_objective": true,
+        "convergence": true,
+        "likelihood": true,
+        "mask": true
+      },
+      "SE_max": 2.53711506303933e-7,
+      "standardized_covariance_max": 0.0000035223396012343445,
+      "probability_max": 4.996003610813204e-16
     },
     "partial_PCM_ML": {
-      "passed": false,
-      "error": "Traceback (most recent call last):\n  File \"/home/runner/work/psikoanaliz/psikoanaliz/validation/mega_scientific_closure/compare_univariate.py\", line 9, in <module>\n    cfg=json.loads((d/\"CONFIG.json\").read_text());P=json.loads((d/\"Python_INFORMATION.json\").read_text());R=json.loads((d/\"R_INFORMATION.json\").read_text());assert P[\"preflight\"]and R[\"passed\"],R.get(\"error\")\n                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/pathlib.py\", line 1058, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/pathlib.py\", line 1044, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'validation-output/mega/univariate/partial_PCM_ML/Python_INFORMATION.json'\n"
+      "passed": true,
+      "gates": {
+        "center": true,
+        "probability": true,
+        "Jacobian": true,
+        "score": true,
+        "condition": true,
+        "SE": true,
+        "covariance": true,
+        "stability": true,
+        "calibration_parameters": true,
+        "calibration_objective": true,
+        "convergence": true,
+        "likelihood": true,
+        "mask": true
+      },
+      "SE_max": 6.064658403248657e-8,
+      "standardized_covariance_max": 0.0000021888716013205407,
+      "probability_max": 5.551115123125783e-16
     }
   },
   "status": "Matched actual R probtrace likelihood optimized independently using stats::optim, physical stats priors, complete joint fixed-latent curvature; not universal/inferential certification",
-  "original_gates_unchanged": true
+  "original_gates_unchanged": true,
+  "recovered_scalar_run": 47543651987
 }

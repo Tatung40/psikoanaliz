@@ -1,0 +1,33 @@
+{
+  "models": {
+    "PCM": {
+      "passed": true,
+      "gates": {
+        "theta": true,
+        "SD": true,
+        "R_quad": true,
+        "Python_quad": true,
+        "center": true
+      },
+      "theta_max": 2.3397950243975174e-14,
+      "SD_max": 4.030109579389318e-14
+    },
+    "NRM": {
+      "passed": true,
+      "gates": {
+        "theta": true,
+        "SD": true,
+        "R_quad": true,
+        "Python_quad": true,
+        "center": true
+      },
+      "theta_max": 7.549516567451064e-15,
+      "SD_max": 5.10702591327572e-15
+    }
+  },
+  "new_item_calibrations": 0,
+  "Monte_Carlo": 0,
+  "reference_run": 47544927689,
+  "offline_recovery_run": 47545369976,
+  "no_new_calibrations": true
+}

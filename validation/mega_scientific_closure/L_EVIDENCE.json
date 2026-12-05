@@ -1,6 +1,4 @@
 {
-  "source_run": 47543651987,
-  "offline_recovery_run": 47544927689,
   "models": {
     "1PL_fixed": {
       "passed": true,
@@ -58,6 +56,9 @@
       }
     }
   },
-  "no_new_calibrations": true,
-  "scope": "1PL fixed mean shift; 2PL Haebara/Stocking-Lord; complete full joint ML form sampling covariance, independent cohorts, D1/GH30/N01; numerical LIMITED only"
+  "new_calibrations": 0,
+  "Monte_Carlo": 0,
+  "reference_run": 47543651987,
+  "offline_recovery_run": 47545369976,
+  "numerical_only": true
 }

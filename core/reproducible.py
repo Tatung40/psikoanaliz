@@ -536,7 +536,7 @@ def _runtime_assets(calls):
                 asset=ROOT/relative
                 if asset.is_file() and asset not in assets:assets.append(asset)
     if 'core.irt_masked_univariate' in modules:
-        for relative in ('validation/mega_scientific_closure/U_EVIDENCE.json','validation/mega_scientific_closure/univariate_kernel.py','validation/global_output_batch5/joint_kernel.py','validation/binary_methods/EVIDENCE.json'):
+        for relative in ('validation/mega_scientific_closure/U_EVIDENCE.json','validation/mega_scientific_closure/PARTIAL_EAP_EVIDENCE.json','validation/mega_scientific_closure/univariate_kernel.py','validation/global_output_batch5/joint_kernel.py','validation/binary_methods/EVIDENCE.json'):
             asset=ROOT/relative
             if asset.is_file() and asset not in assets:assets.append(asset)
     if modules.intersection({'core.equating_link_uncertainty','ui.equating_view'}):

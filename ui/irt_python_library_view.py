@@ -147,7 +147,20 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
                 _data(values);_profile(model,common_discrimination,estimation,values.shape,solver_options)
             elif not np.isfinite(values).all() or not x.isin([0,1]).all().all():raise ValueError('Eksiksiz 0/1 yanıtlar gerekli; otomatik atama yapılmadı.')
         else:
-            x,observed=prepare_polytomous(data[cols],model,categories=labels if model=='NRM' else None)
+            if data[cols].isna().any().any() and model in('PCM','NRM'):
+                if model=='NRM':
+                    mapping={str(v).strip().upper():i for i,v in enumerate(labels)}
+                    if len(mapping)!=len(labels):raise ValueError('Nominal etiketler benzersiz olmalı.')
+                    x=data[cols].map(lambda v:np.nan if pd.isna(v)else mapping[str(v).strip().upper()])
+                    observed=tuple(labels)
+                else:
+                    x=data[cols].apply(pd.to_numeric,errors='raise');origin=int(x.min().min())
+                    if origin not in(0,1):raise ValueError('Sıralı kodlar0/1 ile başlamalı.')
+                    x=x-origin;observed=tuple(str(i)for i in range(origin,origin+categories))
+                from core.irt_masked_univariate import _data,_profile
+                _data(x.to_numpy(float),categories);_profile(model,False,estimation,x.shape,solver_options,categories)
+            else:
+                x,observed=prepare_polytomous(data[cols],model,categories=labels if model=='NRM' else None)
             if len(observed)!=categories:raise ValueError('Seçilen kategori sayısı gözlenen etiketlerle uyuşmuyor.')
             labels=observed
     except Exception as e:
@@ -375,7 +388,7 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
         st.caption('Wright Map: bu model için bağımsız bilimsel doğrulama kapısı henüz açılmadı.')
     if not partial and model in BINARY and report.metadata.get('Yakınsama') is True and not report.errors:
         _binary_extras(saved,report,data,x,cols,id_col,model,rasch_tables,people=people,person_method=person_method)
-    elif model in ('GRM','PCM','GPCM','NRM') and report.metadata.get('Yakınsama') is True and not report.errors:
+    elif not partial and model in ('GRM','PCM','GPCM','NRM') and report.metadata.get('Yakınsama') is True and not report.errors:
         _polytomous_inference(saved,report,cols,model)
     if not partial:
         from core.equating_link_uncertainty import eligible_packet,fingerprint as linking_fingerprint
@@ -389,6 +402,7 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
                 except(ValueError,TypeError,KeyError,AttributeError,np.linalg.LinAlgError):saved['sampling_packet']=dict(key=packet_key,value=None)
             packet=saved['sampling_packet']['value']
             if packet is not None:
+                record_displayed(packet)
                 import json
                 st.download_button('ML form kovaryans paketi',json.dumps(packet,ensure_ascii=False).encode(),model+'_ML_form.json','application/json',key='sampling_packet_'+model,on_click='ignore')
     _charts(report,outputs,charts,cols,model)
