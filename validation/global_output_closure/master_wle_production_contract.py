@@ -40,6 +40,8 @@ def test_WLE_actual_reference_export_replay_cache_no_fit(tmp_path,monkeypatch):
   assert np.max(abs(C-V)/(S[:,None]*S[None,:]))<=.001
   assert np.all(abs(np.sqrt(np.diag(C))-S)<=1e-5+.001*S)
  report={"metadata":dict(result["metadata"],Model="GPCM",N=32,Dimensions=2,Converged=True,Inferential_status="WITHHELD",Limitations=result["metadata"]["WLE_uncertainty"]),"tables":result["tables"]}
+ # Real MIRT page retains its actual item table when attaching WLE person tables.
+ report["tables"]["Parameters"]=pd.DataFrame([dict(Item=i+1,F1=a[0],F2=a[1],**{"Step"+str(k+1):v for k,v in enumerate(b)})for i,(a,b)in enumerate(zip(fit.model.parameters["discrimination"],fit.model.parameters["steps"]))])
  out=downloads(report)
  book=pd.read_excel(io.BytesIO(out["xlsx"]),sheet_name="WLE")
  np.testing.assert_allclose(book[["F1","F2"]],tab[["F1","F2"]],atol=1e-12,rtol=0)
