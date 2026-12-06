@@ -1,11 +1,117 @@
 {
-  "phase": "PROSPECTIVE_SOURCE_CENSUS_AND_FIRST_REFERENCE",
+  "phase": "CONFIRMED_FELDT_FIX_TARGETED_ACCEPTANCE_AND_PCM_PRODUCTION_INTEGRATION",
   "baseline": "166873ab36dac123c62d9993dc75dd216d3d1f93",
   "branch": "development/global-r-parity-final",
-  "scientific_CPU_budget": 7200,
-  "scientific_CPU_charged": 0,
-  "scientific_attempts": 0,
-  "RSM": "NOT_EXECUTED",
-  "production_activation": false,
-  "merge_requires_owner_authorization": true
+  "source_checkpoint": "9efc256923b0e596d9ff94f2ce7285db55c3d729",
+  "GitHub_branch_head_authoritative": true,
+  "no_PR_yet": true,
+  "no_automatic_merge": true,
+  "merge_requires_owner_authorization": true,
+  "cloud": "failed; no filesystem reset, no claim of inspecting inaccessible uncommitted Cloud files. All work from this execution is committed through GitHub.",
+  "budget": {
+    "original_scientific_CPU_seconds": 7200,
+    "not_reset": true,
+    "measured_CPU_ledger": "MASTER_CPU_LEDGER.json",
+    "conservative_encumbrance_pending_raw_CPU_recovery": 3570,
+    "unencumbered_lower_bound_seconds": 3630,
+    "not_claimed_actual_CPU": 3570
+  },
+  "completed": {
+    "RSM": {
+      "masks": 254,
+      "total_scores": 3302,
+      "theta_max": 9.325873406851315e-15,
+      "SD_max": 1.8207657603852567e-14,
+      "reference_R_run": 47632717491,
+      "offline_recovery": 47633171673,
+      "production_run": 47633822309,
+      "production_tests": 5,
+      "R_rerun": 0
+    },
+    "M255_WLE": {
+      "complete_native_center_32rows_pass": true,
+      "reference_run": 47634231767,
+      "cached_comparison": 47634798958,
+      "production_success": 47637993471,
+      "failed_test_runs_retained": [
+        47637351568,
+        47637754751
+      ],
+      "item_calibrations": 0,
+      "partial_and_EFA": "strict optimizer failures preserved; no promotion"
+    },
+    "GTheory_boundary": {
+      "reference_run": 47634653547,
+      "original_points": [
+        4,
+        9
+      ],
+      "point_tests_passed": 2,
+      "SE_CI": "WITHHELD",
+      "additional_scope_guard_pending": true
+    },
+    "EG_linear": {
+      "confirmation": 47636548401,
+      "dataset_pairs": 17200,
+      "development_pairs_separate": 128,
+      "endpoints": 84,
+      "passed_endpoints": 84,
+      "maximum_MCSE": 0.0035622846294855203,
+      "production_run": 47638411183,
+      "production_tests": 7,
+      "historical699_inferential_promotion": 0,
+      "expanded_exact_DGP_profiles": 4
+    },
+    "CTT_rawomega": {
+      "same_existing_factor_fit": true,
+      "independent_R_reused": true,
+      "point_tests_passed": 2,
+      "archived12000_MC_reaggregation": 47633822309,
+      "no_general_certificate_transfer": true
+    },
+    "PCM_link": {
+      "run": 47639444985,
+      "Native_calibrations": 2,
+      "R_item_calibrations": 0,
+      "full_ML_covariance_both_forms_PASS": true,
+      "SE_max": 2.5665683911491044e-8,
+      "stdcov_max": 0.0000012681645918019591,
+      "link_SE_B_max": 5.2774979830694235e-8,
+      "production": "PENDING; do not count until actual integration/acceptance"
+    },
+    "Feldt": {
+      "run": 47639658018,
+      "cases": 54,
+      "R_difference": 6.5503158452884236e-15,
+      "old_formula_difference": 0.17723507508003744,
+      "R_CPU": 0.018,
+      "production": "confirmed patch committed; targeted workflow request revision1"
+    }
+  },
+  "failed": {
+    "mfrmr_new032": {
+      "run": 47637993622,
+      "status": "160s external timeout, no completed fit; convergenceUNKNOWN",
+      "new_R_fit_attempts": 1,
+      "repeat_forbidden": true
+    },
+    "TAM": "Ramsay and none failures retained; none already tried twice3000. Do not repeat.",
+    "WLE": "Original nlm/nleqslv and new failed PORT EFA/partial results retained; no threshold/code reinterpretation."
+  },
+  "new_archive_discovery": {
+    "mfrmr_four_facet": "validation/mfrm/reference.csv, converged1, logLik-6599.0593741348, free mean.0704626477665075 variance1.04006197653809; item/facet/step points available, full joint covariance not in CSV",
+    "mfrmr_SE": "existing validation/mfrm/evidence.json facet_se max2.9629892345228726e-8 PARTIAL; not retroactively certified",
+    "next": "Preregister fixed-point full joint R/Python information and exact Schur audit; zero refit. Verify Yu API/old attempts only if needed; no new timed-out mfrmr retry."
+  },
+  "remaining": [
+    "Cached recover actual PCM item-only fullcov/raw timing and Feldt raw aggregates; never rerun R/calibrations",
+    "Finish confirmed Feldt targeted tests; preserve old alpha/omega point certs, normal-margin warnings",
+    "Integrate PCM mean-shift SE_B via core/equating_link_uncertainty; full covariance, explicit independence, no MAP/CI substitute",
+    "Old MFRM four-facet fixed-point reuse / full joint covariance prerequisites; no new calibration until archival audit",
+    "DIF stable expm1/deltaR2/effectiveN audit; ICC primary formula constructions adjudication, preserve corrected current certificate",
+    "Expanded stable source inventory + historical699 mapping, actual canonical generation after acceptance",
+    "Remaining original six-part priorities and bounded eligible references; expensive MIRT campaigns need approval",
+    "Performance cold/warm and memory scoped benchmarks using cached fits",
+    "One consolidated PR, full required CI once after targeted passes, owner approval before merge"
+  ]
 }

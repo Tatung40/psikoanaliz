@@ -216,18 +216,16 @@ def compute_reliability_indices(
     # %95 (z = 1.96) ve %99 (z = 2.576)
     results["ci_95_margin"] = round(1.95996 * sem, 4)
     results["ci_99_margin"] = round(2.57583 * sem, 4)
+    results["sem_margin_warning"] = "1,96/2,576 × SEM normal-yaklaşım hata marjıdır; tek başına bireysel gerçek puan güven aralığı kapsamasını doğrulamaz."
 
     # 9. Cronbach Alfa için Feldt (1969) Güven Aralığı
     # df1 = N - 1, df2 = (N - 1) * (k - 1)
     if alpha > 0 and n_examinees > 3 and k_items > 1:
-        df1 = n_examinees - 1
-        df2 = (n_examinees - 1) * (k_items - 1)
-        f_lower_crit = stats.f.ppf((1.0 - confidence_level) / 2.0, df1, df2)
-        f_upper_crit = stats.f.ppf(1.0 - (1.0 - confidence_level) / 2.0, df1, df2)
-
-        ci_lower = 1.0 - ((1.0 - alpha) * stats.f.ppf(1.0 - (1.0 - confidence_level) / 2.0, df2, df1))
-        ci_upper = 1.0 - ((1.0 - alpha) * stats.f.ppf((1.0 - confidence_level) / 2.0, df2, df1))
-
+        from core.reliability_intervals import feldt_interval, WARNING
+        interval = feldt_interval(alpha, n_examinees, k_items, confidence_level)
+        ci_lower, ci_upper = interval["lower"], interval["upper"]
+        results["alpha_ci_assumptions"] = WARNING
+        results["alpha_ci_status"] = "NUMERICALLY VALIDATED / parallel-normal Feldt formula; no general coverage certificate"
         results["alpha_ci_lower"] = round(max(0.0, float(ci_lower)), 4)
         results["alpha_ci_upper"] = round(min(1.0, float(ci_upper)), 4)
         results["alpha_ci_level"] = int(confidence_level * 100)

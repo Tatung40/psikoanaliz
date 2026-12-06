@@ -834,7 +834,8 @@ elif selected_page == "7. Güvenirlik & Ölçme Hatası":
         else:
             c2.metric("McDonald Omega (ω_t)", f"{rel.get('mcdonald_omega', 0.0):.4f}" if rel.get('mcdonald_omega') else "-")
         c3.metric("Ölçmenin Standart Hatası (SEM)", f"{rel.get('sem', 0.0):.2f}")
-        c4.metric("%95 GA Hata Marjı", f"± {rel.get('ci_95_margin', 0.0):.2f}")
+        c4.metric("1,96 × SEM", f"± {rel.get('ci_95_margin', 0.0):.2f}")
+        st.warning(rel.get("sem_margin_warning", "SEM hata marjı tek başına kapsama doğrulaması değildir."))
 
         # KR-20 ve Alfa Eşdeğerlik Kanıtı Bannerı
         if rel.get("alpha_kr20_difference") is not None:
@@ -861,7 +862,7 @@ elif selected_page == "7. Güvenirlik & Ölçme Hatası":
             {"Metrik": "McDonald Omega — ham toplam (ω_t)", "Değer": rel.get("mcdonald_omega_raw") if rel.get("mcdonald_omega_raw") is not None else "-", "Açıklama": "Tam yanıtların ham toplamına ait tek faktörlü omega; standartlaştırılmış omega ile farklıdır. Heywood/yakınsamama durumunda bastırılır; kategorik omega veya GA değildir."},
             {"Metrik": "Maddeler Arası Ort. Korelasyon", "Değer": rel.get("mean_inter_item_r"), "Açıklama": "Tüm madde ikililerinin Pearson korelasyon ortalaması"},
             {"Metrik": "Ölçmenin Standart Hatası (SEM)", "Değer": rel.get("sem"), "Açıklama": "Bireysel ölçüm hatası standart sapması"},
-            {"Metrik": "Feldt (1969) %95 Alfa Güven Aralığı", "Değer": f"[{rel.get('alpha_ci_lower')}, {rel.get('alpha_ci_upper')}]", "Açıklama": "F-dağılımı temelli kuramsal güven aralığı"}
+            {"Metrik": "Feldt (1969) %95 Alfa Güven Aralığı", "Değer": f"[{rel.get('alpha_ci_lower')}, {rel.get('alpha_ci_upper')}]", "Açıklama": rel.get("alpha_ci_assumptions", "Feldt model varsayımları sağlanmadan genel kapsama iddiası yoktur.")}
         ]
         st.dataframe(pd.DataFrame(t4_data), hide_index=True, use_container_width=True)
         render_apa_table_footer(f"Genel Değerlendirme: {rel.get('reliability_evaluation', '')}")
