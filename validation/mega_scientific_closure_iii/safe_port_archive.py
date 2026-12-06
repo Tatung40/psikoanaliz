@@ -12,6 +12,18 @@ for d in sorted(root.glob("partial_*_ML")):
   raw=p.read_bytes();manifest[str(p.relative_to(root))]={"sha256":hashlib.sha256(raw).hexdigest(),"bytes":len(raw)}
   if p.name in ("Python_INFORMATION.json","R_INFORMATION.json","NATIVE_JOINT_RAW.json","NATIVE_JOINT_DECISION.json","PORT_EXECUTION.json","PORT_SKIPPED.json","R_CALIBRATION_DIAGNOSTICS.json"):
    v=json.loads(raw);rec["records"][p.name]={k:x for k,x in v.items()if k in allowed}
+ fit_file=d/("NATIVE_REFINED_FIT.json"if(d/"NATIVE_REFINED_FIT.json").is_file()else"NATIVE_FIT.json")
+ if fit_file.is_file():
+  payload=json.loads(fit_file.read_text());fields={"model","parameters","log_likelihood","aic","bic","n_parameters","n_observations","converged","n_iterations","latent_covariance","latent_mean"}
+  import re
+  def private_key(value):
+   if isinstance(value,dict):return any(re.search(r"(^|_)(responses?|scores?|persons?|theta|abilities|data)(_|$)",str(k),re.I)or private_key(v)for k,v in value.items())
+   if isinstance(value,list):return any(private_key(v)for v in value)
+   return False
+  saved={k:v for k,v in payload.items()if k in fields}
+  assert not private_key(saved["model"])and not private_key(saved["parameters"])
+  rec["archived_fit"]=saved
+  rec["archived_fit_source"]=str(fit_file.relative_to(root))
  models[d.name]=rec
 summary={"schema":1,"scope":"Explicit item parameter/full covariance and aggregate gates only; raw observed rows remain in Actions","models":models,"raw_file_hash_manifest":manifest,"original_protocol":"09a874815f89207fc6adbc4ca51c90405061c2ce","Monte_Carlo":0}
 out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(summary,indent=2,allow_nan=False)+"\n")

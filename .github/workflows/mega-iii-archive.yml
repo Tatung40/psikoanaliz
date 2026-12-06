@@ -1,0 +1,22 @@
+name: Mega III cached item-only scientific archive
+on:
+  push:
+    branches: [development/mega-scientific-closure-iii]
+    paths: ['validation/mega_scientific_closure_iii/REQUEST_ARCHIVE.json']
+permissions: {contents: read, actions: read}
+jobs:
+  item-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - uses: actions/download-artifact@v4
+        with: {name: megaIII-PORT-partial_GPCM_ML-raw, run-id: 47605497231, github-token: "${{ github.token }}", path: validation-output/megaIII/scalar}
+      - uses: actions/download-artifact@v4
+        with: {name: megaIII-PORT-partial_GPCM_ML-comparison, run-id: 47605497231, github-token: "${{ github.token }}", path: validation-output/megaIII/scalar}
+      - name: Preserve genuine item fit and matrices, no person rows, no numerical work
+        run: python validation/mega_scientific_closure_iii/safe_port_archive.py validation-output/megaIII/scalar validation-output/megaIII/GPCM_INFORMATION.json
+      - uses: actions/upload-artifact@v4
+        with: {name: megaIII-item-only-GPCM-proof, path: validation-output/megaIII/GPCM_INFORMATION.json}
