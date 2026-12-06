@@ -1,0 +1,47 @@
+{
+  "status": "PROSPECTIVE",
+  "estimand": "Independent EG population linear equating muY+sigmaY/sigmaX*(score-muX), raw boundedscore distributions from existing two public frequencyfixtures treated as explicit finite populations.",
+  "DGP": {
+    "fixtures": [
+      "ctt_eg",
+      "ctt_eg_unequal"
+    ],
+    "N_each": [
+      300,
+      1000
+    ],
+    "scores": "all21Xscores0..20",
+    "cohorts": "independent X/Y multinomial samples perdatasetpair; no crossformcovariance, no itemcalibration"
+  },
+  "estimator": "Existing equate2.0.9 EGlinear analytical SEE, pointwise estimate +/-1.959963984540054*SEE; no clipping/bootstrap/presmoothing",
+  "development": {
+    "R_per_design": 32,
+    "seed": "SeedSequence([20261206,701,0,cell,replicate])",
+    "meaning": "CPU/numericalAPI feasibility only; never coveragecertificate",
+    "gate": "actualRpoint/SEE maxabs<=1e-8, finitepositiveSEE, vectorizationvsactualexistingcoreidentity1e-12, measuredPythonCPU<10s; costs reportedbeforeconfirmation"
+  },
+  "confirmation": {
+    "phase": "NOT_EXECUTED; requiresseparateprospectivestartcommitafterpilotnumerics/cost",
+    "R_per_design": 4300,
+    "seed": "SeedSequence([20261206,701,1,cell,replicate])",
+    "datasets": 17200,
+    "replication_unit": "independentdatasetpair; allscorepointswithinpair cluster",
+    "gates": {
+      "coverage": "Every score in every design .93<=coverage<=.97",
+      "MCSE": "datasetcluster Bernoulli MCSE<=.004 everyendpoint",
+      "bias": "Every point abs(meanbias)+2.576*MCSE_bias<=.05scoreunits",
+      "refusal": "<=.01; primary refusal-as-uncovered coverage and worstcase bounds must both remain[.93,.97]",
+      "multiplicity": "All84score/design endpoints mustpass; reportBonferroni95%ClopperPearson simultaneousMonteCarlo uncertainty, no unadjusted earlyacceptance"
+    },
+    "precision_plan": "R4300 at worstacceptedcoverage.93 =>MCSEsqrt(.93*.07/4300)=.003891; all4300counted. This fixes actualendpointprecision, notuniversal2969rule.",
+    "stopping": "FixedR, nointerimacceptance/extension/replacement/retry; failurescounted"
+  },
+  "scope": "Only4registeredfinitepopulations/sample-size profiles, numericalCI != universalcoverage. Original101gaps notautomaticallyrelabelled; anyinventorypromotion requiresexactscopematch.",
+  "budget": {
+    "pilotCPU_reserve": 60,
+    "confirmationCPU_reserve": 60,
+    "confirmation_expense_guard": "Do notlaunch ifpilot costproves expensive; noMIRT/coveragecalibrationcampaign"
+  },
+  "raw_before_parse": true,
+  "no_private_person_data": true
+}
