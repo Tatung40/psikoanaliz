@@ -18,6 +18,7 @@ def inventory():
    if path.suffix==".py":
     try:tree=ast.parse(src)
     except SyntaxError as e:parse_errors.append(dict(path=rel,error=str(e)));modules.append(rec);continue
+    function_nodes=[n for n in ast.walk(tree)if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef))]
     for node in ast.walk(tree):
      if isinstance(node,(ast.FunctionDef,ast.AsyncFunctionDef)):
       rec["functions"].append(dict(name=node.name,line=node.lineno))
@@ -29,7 +30,7 @@ def inventory():
          for key in strings:
           candidates.append(dict(id=rel+"|"+node.name+"|"+key,source=rel,line=child.lineno,function=node.name,output_key=key,family=family,numerical_status="UNREVIEWED",inferential_status="UNREVIEWED",production_status="SOURCE_DECLARED",scope="Actual literal declaration; dynamic scopes must be reviewed",R_reference=None))
      if isinstance(node,(ast.Assign,ast.AnnAssign,ast.Return)):
-      val=getattr(node,"value",None);func=next((f.name for f in ast.walk(tree)if isinstance(f,(ast.FunctionDef,ast.AsyncFunctionDef))and f.lineno<=getattr(node,"lineno",0)<=getattr(f,"end_lineno",f.lineno)),"<module>")
+      val=getattr(node,"value",None);func=next((f.name for f in function_nodes if f.lineno<=getattr(node,"lineno",0)<=getattr(f,"end_lineno",f.lineno)),"<module>")
       keys=[];kind=None
       if isinstance(val,ast.Dict):keys=[k.value for k in val.keys if isinstance(k,ast.Constant)and isinstance(k.value,str)];kind="literal_dict"
       targets=getattr(node,"targets",[getattr(node,"target",None)])
@@ -47,8 +48,8 @@ def inventory():
        rec["render_calls"].append(dict(line=node.lineno,call=call))
        if any(k in call for k in("download","csv","excel","docx","zip")):rec["exports"].append(dict(line=node.lineno,call=call))
    if path.suffix==".R":
-    rec["declarations"]=[dict(symbol=m.group(1),kind="actual_R_assignment")for m in re.finditer(r"(?m)^([A-Za-z][A-Za-z0-9_.]*)\\s*<-",src)]
-    rec["R_APIs"]=sorted(set(re.findall(r"\\b[A-Za-z][A-Za-z0-9.]*::[A-Za-z][A-Za-z0-9_.]*",src)))
+    rec["declarations"]=[dict(symbol=m.group(1),kind="actual_R_assignment")for m in re.finditer(r"(?m)^([A-Za-z][A-Za-z0-9_.]*)\s*<-",src)]
+    rec["R_APIs"]=sorted(set(re.findall(r"\b[A-Za-z][A-Za-z0-9.]*::[A-Za-z][A-Za-z0-9_.]*",src)))
    rec["evidence_candidates"]=sorted(set(re.findall(r"validation/[A-Za-z0-9_./-]+",src)))
    modules.append(rec)
  unique={x["id"]:x for x in candidates}

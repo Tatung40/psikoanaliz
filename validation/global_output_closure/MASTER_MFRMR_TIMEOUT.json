@@ -1,0 +1,17 @@
+{
+  "run": 47637993622,
+  "job": 146045533636,
+  "artifact": 15982951481,
+  "source": "e95f39b77cc5065436ce4b3048ca0caca814fabd",
+  "actual_new_R_fit_attempts": 1,
+  "process_elapsed_limit_seconds": 160,
+  "measured_process_CPU": null,
+  "conservative_CPU_charge_seconds": 160,
+  "single_thread_env": true,
+  "completed_fit": false,
+  "convergence": "UNKNOWN",
+  "cause": "External timeout124; R time-limit cannot be assumed to interrupt uninterrupted compiled optimizer. No result/covariance returned.",
+  "scope": "WITHHELD; do not mislabel as proved mathematical/nonconvergence failure",
+  "TAM_retries": 0,
+  "followup": "Stop this mechanism; no repeated fit. Optional future engine/change requires a distinct prospectively justified plan."
+}

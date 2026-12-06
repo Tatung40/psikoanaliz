@@ -1,0 +1,45 @@
+{
+  "status": "PROSPECTIVE",
+  "scope": "First PCM A=1 mean-shift uncertainty pilot only; GRM/GPCM expansion requires successful shared prerequisites and new request within same frozen plan.",
+  "novel_mechanism": "Matched full ML form information plus independently checked exact linear PCM mean-step functional. Public plink point constants round6; do NOT numerically differentiate rounded output. R stats mean/numDeriv exact unrounded functional justified from pinned plink R/plink.R mean-mean definition; verify point against actual plink. No fabricated equateIRT poly support.",
+  "R": "mirt1.48 probtrace/numDeriv fixed-center full observed marginalML information; plink1.5-1 documented PCM point map and exact independent R linear propagation. Reuse existing binary equateIRT mean-shift delta crosscheck, no repeated R.",
+  "form_sampling_covariance": "Each distinct cohort independently calibrated ML; fixed latent mean0,var1; full24 free-step covariance; no MAP/diagonal/crossform placeholders.",
+  "data": "Two prospectively generated public calibration cohorts N500 J8 C4; independent SeedSequence roots20261206/811 and812; common true PCM steps itemlinspace(-1,1)+[-.8,0,.8], thetaX~N0,1 thetaY~N.35,1; same eight anchors. Not a coverage MC.",
+  "controls": {
+    "max_iter": 1000,
+    "tol": 1e-8,
+    "n_quadpts": 61,
+    "priors": null,
+    "compute_standard_errors": false
+  },
+  "gates": {
+    "center": 1e-12,
+    "probability": 1e-10,
+    "score_per_person": 0.00001,
+    "jacobian": 1e-8,
+    "condition": 100000000,
+    "SE_absolute": 0.00001,
+    "SE_relative": 0.001,
+    "standardized_covariance": 0.001,
+    "Richardson_stability": 0.001,
+    "posterior_quadrature": 0.000001,
+    "replay": 1e-8
+  },
+  "additional_gates": {
+    "native_likelihood_identity": 0.000001,
+    "plink_point": 0.00001,
+    "full_parameter_count": 24
+  },
+  "R_hessian": "Affine pmax(abs(v),.1), originalGH61, two Richardson steps. No R item optimizer; independent R information at Native stationaryML center.",
+  "no_independent_R_calibration_claim": true,
+  "minimum_necessary_new_Native_calibrations": 2,
+  "R_calibrations": 0,
+  "CPU_reservation": 600,
+  "Native_process_bound": 240,
+  "R_process_bound": 180,
+  "one_attempt_each": true,
+  "failed_profiles_no_retry": true,
+  "raw_before_parse": true,
+  "no_coverage_claim": true,
+  "no_default_change": true
+}
