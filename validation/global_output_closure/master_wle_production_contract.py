@@ -19,7 +19,8 @@ def test_WLE_actual_reference_export_replay_cache_no_fit(tmp_path,monkeypatch):
  rec=capture.Recorder("Çok Boyutlu MTK (MIRT)");token=capture._ACTIVE.set(rec)
  x=data();ids=["synthetic-"+str(i)for i in range(32)]
  try:
-  fit=capture.public_call("core.irt_mirt_weighted","archived_point")
+  point=json.loads((ROOT/"validation/global_output_closure/MASTER_M255_ITEM_POINT.json").read_text())["fit"]["parameters"]
+  fit=capture.public_call("core.irt_mirt_weighted","archived_point",item_parameters={k:np.asarray(v)for k,v in point.items()})
   original={k:np.asarray(v).copy()for k,v in fit.model.parameters.items()}
   saved={"outcome":{"fit":fit,"coded":pd.DataFrame(x)}}
   result=_selected_weighted(saved,ids)

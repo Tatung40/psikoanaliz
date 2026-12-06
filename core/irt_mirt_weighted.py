@@ -6,9 +6,12 @@ ROOT=Path(__file__).resolve().parents[1]
 ASSETS=("validation/global_output_closure/MASTER_M255_ITEM_POINT.json","validation/global_output_closure/MASTER_WLE_EVIDENCE.json","validation/global_output_batch2/mirt_wle_kernel.py")
 def fingerprint():
  return tuple(hashlib.sha256((ROOT/p).read_bytes()).hexdigest()for p in (str(Path(__file__).relative_to(ROOT)),*ASSETS))
-def archived_point():
+def archived_point(item_parameters=None):
  from mirt.results.fit_result import FitResult
- return FitResult.from_dict(json.loads((ROOT/ASSETS[0]).read_text())["fit"])
+ point=json.loads((ROOT/ASSETS[0]).read_text())["fit"]
+ if item_parameters is not None and (set(item_parameters)!=set(point["parameters"])or any(np.shape(item_parameters[k])!=np.shape(v)or not np.array_equal(np.asarray(item_parameters[k]),np.asarray(v))for k,v in point["parameters"].items())):
+  raise ValueError("Arşiv madde katsayıları değişmiş; kayıtlı merkez yüklenmedi.")
+ return FitResult.from_dict(point)
 def person_scores(fit,responses,identifiers=None):
  from importlib.metadata import version
  from validation.global_output_batch2.mirt_wle_kernel import estimate

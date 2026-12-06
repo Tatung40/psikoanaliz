@@ -1,0 +1,11 @@
+{
+  "run": 47637351568,
+  "job": 146043503959,
+  "passed": 3,
+  "failed": 1,
+  "test": "actualWLEcacheexportreplay",
+  "rootcause": "New frozen-point test loader had no data arguments, so recorder correctly did not declare a numerical producer; subsequent opaque FitResult input could not be serialized. Real fitted UI producers are already recorded. Loader now validates supplied actual item arrays before restoring same frozen point, providing faithful public replay boundary. No synthetic/fake producer or recorder bypass.",
+  "new_itemfits": 0,
+  "R": 0,
+  "old_assertions_retained": true
+}
