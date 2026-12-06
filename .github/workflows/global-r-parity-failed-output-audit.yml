@@ -1,0 +1,31 @@
+name: Global parity completed R output parsing audit only
+on:
+  push:
+    branches: [development/global-r-parity-final]
+    paths: ['validation/global_output_closure/MASTER_FAILED_OUTPUT_AUDIT_REQUEST.json']
+permissions: {contents: read, actions: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1'}
+jobs:
+  no-R-no-fit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - uses: actions/download-artifact@v4
+        with: {name: master-mfrm-archived-independent-R-raw, run-id: 47665826441, github-token: "${{ github.token }}", path: validation-output/master/mfrm_fixed}
+      - uses: actions/download-artifact@v4
+        with: {name: master-DIF-precision-R-raw, run-id: 47665826526, github-token: "${{ github.token }}", path: validation-output/master/dif_precision}
+      - run: python -m pip install numpy
+      - name: Inspect actual MFRM failure without recomputing full information
+        run: python validation/global_output_closure/master_mfrm_failure_probe.py
+      - name: Same completed R references aligned to original exact input file
+        run: python validation/global_output_closure/master_compare_dif_inputs_offline.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: master-R-output-offline-audit
+          path: |
+            validation-output/master/mfrm_fixed/OFFLINE_FAILURE_AUDIT.json
+            validation-output/master/dif_precision/COMPARISON_INPUT_ALIGNED.json
