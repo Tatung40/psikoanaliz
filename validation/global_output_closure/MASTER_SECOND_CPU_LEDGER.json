@@ -4,7 +4,7 @@
   "opened_at": "2026-12-06 20:15:38 UTC",
   "previous_tranche_ledger": "MASTER_CPU_LEDGER.json",
   "previous_tranche_not_reset": true,
-  "known_measured_scientific_CPU_seconds": 10.993,
+  "known_measured_scientific_CPU_seconds": 13.033646978,
   "measured_processes": [
     {
       "phase": "Independent PCM analytic R Newton",
@@ -12,13 +12,17 @@
       "CPU_seconds": 10.993,
       "calibrations": 0,
       "MC": 0
+    },
+    {
+      "phase": "Fixed-item nominal weighted total independent R",
+      "run": 47701648714,
+      "Native_CPU": 0.045646978,
+      "R_CPU": 1.995,
+      "itemfits": 0,
+      "MC": 0
     }
   ],
   "conservative_reservations": [
-    {
-      "phase": "Independent NRM explicit weighted total convolution, all255masks",
-      "seconds": 480
-    },
     {
       "phase": "Novel native GH-MML MFRM cheap pilot independent R",
       "seconds": 240
@@ -27,6 +31,6 @@
   "remaining_before_scientific_execution": 7200,
   "ordinary_CI_and_infrastructure_separate": true,
   "claude_experimental_MG4PL_excluded": true,
-  "unencumbered_seconds": 6469.007,
-  "remaining_measured_seconds": 7189.007
+  "unencumbered_seconds": 6946.966353022,
+  "remaining_measured_seconds": 7186.966353022
 }
