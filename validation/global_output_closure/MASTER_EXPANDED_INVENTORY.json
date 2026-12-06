@@ -1,0 +1,166 @@
+{
+  "schema": "master-expanded-qualified-scopes-v1",
+  "platform_exhaustive": false,
+  "historical_denominator": 699,
+  "qualified_scope_records": 14,
+  "independent_output_total": null,
+  "no_double_count_rule": "Expanded scoped qualifications/parent links are not summed with historical anchors as a platform output total. Source candidates are separate, unreviewed, not recovered cells.",
+  "records": [
+    {
+      "cell_id": "expanded|Equating|EG_linear|ctt_eg|N300|pointwise_CI95",
+      "stable_cell_id": "expanded:5c248b9e1aa50047800c",
+      "numerical_status": "INDEPENDENT R SEE PASS",
+      "inferential_status": "PREREGISTERED DATASET-CLUSTER GATES PASS",
+      "production_status": "TARGETED ACCEPTANCE PASS",
+      "scope": "Exact two declared public discrete populations, independent equal-N300cohorts, 21scorepoints, no bandwidth/smoothing; no unknown-DGP generalization.",
+      "evidence": "MASTER_EG_COVERAGE_EVIDENCE.json",
+      "historical_parent": "Equating|observed_score|EG_linear|registered_frequency_input|equated_score_CI95",
+      "relation": "separate exact scoped qualification; not historical parent closure"
+    },
+    {
+      "cell_id": "expanded|Equating|EG_linear|ctt_eg|N1000|pointwise_CI95",
+      "stable_cell_id": "expanded:04a0f4d8d8c6af5c994b",
+      "numerical_status": "INDEPENDENT R SEE PASS",
+      "inferential_status": "PREREGISTERED DATASET-CLUSTER GATES PASS",
+      "production_status": "TARGETED ACCEPTANCE PASS",
+      "scope": "Exact two declared public discrete populations, independent equal-N1000cohorts, 21scorepoints, no bandwidth/smoothing; no unknown-DGP generalization.",
+      "evidence": "MASTER_EG_COVERAGE_EVIDENCE.json",
+      "historical_parent": "Equating|observed_score|EG_linear|registered_frequency_input|equated_score_CI95",
+      "relation": "separate exact scoped qualification; not historical parent closure"
+    },
+    {
+      "cell_id": "expanded|Equating|EG_linear|ctt_eg_unequal|N300|pointwise_CI95",
+      "stable_cell_id": "expanded:0d66afbae2fce9e6412d",
+      "numerical_status": "INDEPENDENT R SEE PASS",
+      "inferential_status": "PREREGISTERED DATASET-CLUSTER GATES PASS",
+      "production_status": "TARGETED ACCEPTANCE PASS",
+      "scope": "Exact two declared public discrete populations, independent equal-N300cohorts, 21scorepoints, no bandwidth/smoothing; no unknown-DGP generalization.",
+      "evidence": "MASTER_EG_COVERAGE_EVIDENCE.json",
+      "historical_parent": "Equating|observed_score|EG_linear|registered_frequency_input|equated_score_CI95",
+      "relation": "separate exact scoped qualification; not historical parent closure"
+    },
+    {
+      "cell_id": "expanded|Equating|EG_linear|ctt_eg_unequal|N1000|pointwise_CI95",
+      "stable_cell_id": "expanded:2f5ec6fb7231946e5ef4",
+      "numerical_status": "INDEPENDENT R SEE PASS",
+      "inferential_status": "PREREGISTERED DATASET-CLUSTER GATES PASS",
+      "production_status": "TARGETED ACCEPTANCE PASS",
+      "scope": "Exact two declared public discrete populations, independent equal-N1000cohorts, 21scorepoints, no bandwidth/smoothing; no unknown-DGP generalization.",
+      "evidence": "MASTER_EG_COVERAGE_EVIDENCE.json",
+      "historical_parent": "Equating|observed_score|EG_linear|registered_frequency_input|equated_score_CI95",
+      "relation": "separate exact scoped qualification; not historical parent closure"
+    },
+    {
+      "cell_id": "expanded|CTT|raw_score_omega",
+      "stable_cell_id": "expanded:afa1b73d16ba7b1a8dab",
+      "numerical_status": "ARCHIVED INDEPENDENT R NUMERICAL PASS",
+      "inferential_status": "NOT NEWLY CERTIFIED",
+      "production_status": "TARGETED ACCEPTANCE PASS",
+      "scope": "Same existing FA fit, loadings/residuals transformed back by actual item SD; no extra fit.",
+      "evidence": "MASTER_CTT_R_REFERENCE.json",
+      "historical_parent": null,
+      "relation": "existing output omitted from historical699"
+    },
+    {
+      "cell_id": "expanded|CTT|Feldt_alpha_CI_formula",
+      "stable_cell_id": "expanded:b79941c13e9c9fa5d1a0",
+      "numerical_status": "54ACTUAL psych alpha.ci ENDPOINTS PASS",
+      "inferential_status": "Parallel-normal analytical assumptions; no general-population coverage certificate",
+      "production_status": "TARGETED ACCEPTANCE PASS",
+      "scope": "Correct F df1=N-1/df2=(N-1)(k-1) order; old positivealpha/N gates and UI clipping preserved.",
+      "evidence": "MASTER_FELDT_EVIDENCE.json",
+      "historical_parent": null,
+      "relation": "existing output omitted from historical699"
+    },
+    {
+      "cell_id": "expanded|MFRM|archived_mfrmr_four_facet_GH61|complete|item_and_facet_parameters",
+      "stable_cell_id": "expanded:fd38edf17c3c0b1750c6",
+      "numerical_status": "LIMITED numerical independent fixed-point evidence",
+      "inferential_status": "WITHHELD",
+      "production_status": "TARGETED ACCEPTANCE PASS",
+      "scope": "Exact public complete archived mfrmr0.2.4 point; free latent mean/variance, full10joint nuisance covariance,73mathematical totals; opt-in existing-point postprocess, NOT new calibration or TAM-compatible.",
+      "evidence": "MASTER_MFRM_ARCHIVED_EVIDENCE.json",
+      "historical_parent": "MFRM|TAM_four_facet_RSM|MML|connected_complete|item_and_facet_parameters",
+      "relation": "separate exact scoped qualification; not historical parent closure"
+    },
+    {
+      "cell_id": "expanded|MFRM|archived_mfrmr_four_facet_GH61|complete|joint_parameter_covariance",
+      "stable_cell_id": "expanded:95b1e5ada5d0dedfc571",
+      "numerical_status": "LIMITED numerical independent fixed-point evidence",
+      "inferential_status": "WITHHELD",
+      "production_status": "TARGETED ACCEPTANCE PASS",
+      "scope": "Exact public complete archived mfrmr0.2.4 point; free latent mean/variance, full10joint nuisance covariance,73mathematical totals; opt-in existing-point postprocess, NOT new calibration or TAM-compatible.",
+      "evidence": "MASTER_MFRM_ARCHIVED_EVIDENCE.json",
+      "historical_parent": "MFRM|TAM_four_facet_RSM|MML|connected_complete|joint_parameter_covariance",
+      "relation": "separate exact scoped qualification; not historical parent closure"
+    },
+    {
+      "cell_id": "expanded|MFRM|archived_mfrmr_four_facet_GH61|complete|person_EAP",
+      "stable_cell_id": "expanded:b40593b44ee0695fba5f",
+      "numerical_status": "LIMITED numerical independent fixed-point evidence",
+      "inferential_status": "WITHHELD",
+      "production_status": "TARGETED ACCEPTANCE PASS",
+      "scope": "Exact public complete archived mfrmr0.2.4 point; free latent mean/variance, full10joint nuisance covariance,73mathematical totals; opt-in existing-point postprocess, NOT new calibration or TAM-compatible.",
+      "evidence": "MASTER_MFRM_ARCHIVED_EVIDENCE.json",
+      "historical_parent": "MFRM|TAM_four_facet_RSM|MML|connected_complete|person_EAP",
+      "relation": "separate exact scoped qualification; not historical parent closure"
+    },
+    {
+      "cell_id": "expanded|MFRM|archived_mfrmr_four_facet_GH61|complete|person_posterior_SD",
+      "stable_cell_id": "expanded:06b16022bc7d9c3cf052",
+      "numerical_status": "LIMITED numerical independent fixed-point evidence",
+      "inferential_status": "WITHHELD",
+      "production_status": "TARGETED ACCEPTANCE PASS",
+      "scope": "Exact public complete archived mfrmr0.2.4 point; free latent mean/variance, full10joint nuisance covariance,73mathematical totals; opt-in existing-point postprocess, NOT new calibration or TAM-compatible.",
+      "evidence": "MASTER_MFRM_ARCHIVED_EVIDENCE.json",
+      "historical_parent": "MFRM|TAM_four_facet_RSM|MML|connected_complete|person_posterior_SD",
+      "relation": "separate exact scoped qualification; not historical parent closure"
+    },
+    {
+      "cell_id": "expanded|MFRM|archived_mfrmr_four_facet_GH61|complete|person_WLE",
+      "stable_cell_id": "expanded:2ad5a0313a794b164c04",
+      "numerical_status": "LIMITED numerical independent fixed-point evidence",
+      "inferential_status": "WITHHELD",
+      "production_status": "TARGETED ACCEPTANCE PASS",
+      "scope": "Exact public complete archived mfrmr0.2.4 point; free latent mean/variance, full10joint nuisance covariance,73mathematical totals; opt-in existing-point postprocess, NOT new calibration or TAM-compatible.",
+      "evidence": "MASTER_MFRM_ARCHIVED_EVIDENCE.json",
+      "historical_parent": "MFRM|TAM_four_facet_RSM|MML|connected_complete|person_WLE",
+      "relation": "separate exact scoped qualification; not historical parent closure"
+    },
+    {
+      "cell_id": "expanded|MFRM|archived_mfrmr_four_facet_GH61|complete|person_WLE_SE",
+      "stable_cell_id": "expanded:1e8594c1be00990bc6c6",
+      "numerical_status": "LIMITED numerical independent fixed-point evidence",
+      "inferential_status": "WITHHELD",
+      "production_status": "TARGETED ACCEPTANCE PASS",
+      "scope": "Exact public complete archived mfrmr0.2.4 point; free latent mean/variance, full10joint nuisance covariance,73mathematical totals; opt-in existing-point postprocess, NOT new calibration or TAM-compatible.",
+      "evidence": "MASTER_MFRM_ARCHIVED_EVIDENCE.json",
+      "historical_parent": "MFRM|TAM_four_facet_RSM|MML|connected_complete|person_WLE_SE",
+      "relation": "separate exact scoped qualification; not historical parent closure"
+    },
+    {
+      "cell_id": "expanded|MFRM|archived_mfrmr_four_facet_GH61|complete|logLik",
+      "stable_cell_id": "expanded:4f21b663f5ac3819e460",
+      "numerical_status": "LIMITED numerical independent fixed-point evidence",
+      "inferential_status": "WITHHELD",
+      "production_status": "TARGETED ACCEPTANCE PASS",
+      "scope": "Exact public complete archived mfrmr0.2.4 point; free latent mean/variance, full10joint nuisance covariance,73mathematical totals; opt-in existing-point postprocess, NOT new calibration or TAM-compatible.",
+      "evidence": "MASTER_MFRM_ARCHIVED_EVIDENCE.json",
+      "historical_parent": "MFRM|TAM_four_facet_RSM|MML|connected_complete|logLik",
+      "relation": "separate exact scoped qualification; not historical parent closure"
+    },
+    {
+      "cell_id": "expanded|MFRM|archived_mfrmr_four_facet_GH61|complete|category_probabilities",
+      "stable_cell_id": "expanded:5bac0b803b1e967a2aef",
+      "numerical_status": "LIMITED numerical independent fixed-point evidence",
+      "inferential_status": "WITHHELD",
+      "production_status": "TARGETED ACCEPTANCE PASS",
+      "scope": "Exact public complete archived mfrmr0.2.4 point; free latent mean/variance, full10joint nuisance covariance,73mathematical totals; opt-in existing-point postprocess, NOT new calibration or TAM-compatible.",
+      "evidence": "MASTER_MFRM_ARCHIVED_EVIDENCE.json",
+      "historical_parent": "MFRM|TAM_four_facet_RSM|MML|connected_complete|category_probabilities",
+      "relation": "separate exact scoped qualification; not historical parent closure"
+    }
+  ],
+  "source_census": "MASTER_PLATFORM_SOURCE_INVENTORY.json.gz",
+  "semantic_review_complete": false
+}

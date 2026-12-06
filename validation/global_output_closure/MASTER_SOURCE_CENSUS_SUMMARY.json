@@ -1,0 +1,41 @@
+{
+  "schema": "production-source-census-v2",
+  "baseline": "166873ab36dac123c62d9993dc75dd216d3d1f93",
+  "platform_exhaustive": false,
+  "source_file_coverage_complete": true,
+  "source_discovery_roots": [
+    "root*.py",
+    "core",
+    "ui",
+    "pages",
+    "reports",
+    "scripts"
+  ],
+  "semantic_scope_review_complete": false,
+  "source_candidate_unclassified": 2491,
+  "historical699_independent_denominator": true,
+  "historical699_counts": {
+    "AVAILABLE AND VALIDATED": 310,
+    "REQUIRES INFERENTIAL VALIDATION": 101,
+    "NOT APPLICABLE": 22,
+    "METHODOLOGICALLY UNDEFINED": 13,
+    "UNSUPPORTED RUNTIME": 54,
+    "AVAILABLE WITH LIMITED EVIDENCE": 138,
+    "REQUIRES NUMERICAL VALIDATION": 61
+  },
+  "historical699_total": 699,
+  "expanded_reviewed_output_cells": 0,
+  "source_candidate_count": 2491,
+  "parse_errors": [],
+  "rule": "Source completeness is not semantic/output-cell completeness. Unreviewed entries are NOT certificates or recovered cells. Historical699 denominator never silently enlarged.",
+  "classification_corrections": {
+    "ML_prior_defect": "Not applicable without prior terms",
+    "Raju": "IRT-based DIF; not observed-score matching",
+    "missing_calibration": "Separate numerical support from interval coverage",
+    "singular_variance": "Assess projected covariance kernel rank independently of boundaryzero",
+    "uncertainty": "Separate posterior curvature SD, sampling SE, confidence coverage"
+  },
+  "source_modules": 215,
+  "evidence_files": 251,
+  "CPU_seconds": 1.357814917
+}

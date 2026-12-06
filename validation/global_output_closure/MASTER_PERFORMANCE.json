@@ -1,0 +1,29 @@
+{
+  "cases": {
+    "4": {
+      "N": 96,
+      "cold_processes": 3,
+      "cold_median": 6.620008857999991,
+      "cold_P95": 7.897960228300001,
+      "warm_samples": 15,
+      "warm_median": 0.26740974300000175,
+      "warm_P95": 0.33180635909999123,
+      "peak_tracemalloc_MiB": 112.04063129425049,
+      "new_REML_fits": 0
+    },
+    "9": {
+      "N": 93,
+      "cold_processes": 3,
+      "cold_median": 6.652191823999999,
+      "cold_P95": 6.677031155299991,
+      "warm_samples": 15,
+      "warm_median": 0.26296502000001,
+      "warm_P95": 0.3381958034999982,
+      "peak_tracemalloc_MiB": 111.82681083679199,
+      "new_REML_fits": 0
+    }
+  },
+  "scope": "Current two independently validated boundary-point report paths only; no timing threshold, small sampleP95 descriptive, not platform-wide latency guarantee",
+  "old_major_modules": "validation/performance/rerun_benchmark.json retained as historical baseline; mandatory operation-count regressions preserve no-refit/session isolation for Rasch/MIRT",
+  "cold_calibration_performance": "NOT newly benchmarked to avoid unnecessary item refits"
+}

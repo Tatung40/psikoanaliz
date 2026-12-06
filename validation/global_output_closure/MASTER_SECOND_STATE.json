@@ -1,0 +1,35 @@
+{
+  "phase": "P0_EXACT_CANONICAL_ARCHIVE_RECOVERED; P1_TRANSITIVE_AUDIT_PENDING",
+  "branch": "development/global-r-parity-final",
+  "source_head": "4fc2af49f0d37bb98bed2a5212efcea5c39f8794",
+  "baseline": "166873ab36dac123c62d9993dc75dd216d3d1f93",
+  "GitHub_branch_head_authoritative": true,
+  "canonical_run": 47670413119,
+  "canonical_job": 146147966327,
+  "canonical_files_verified": 10,
+  "historical_counts": {
+    "validated": 310,
+    "limited": 167,
+    "numerical": 48,
+    "inferential": 101,
+    "runtime": 52,
+    "undefined": 13,
+    "NA": 8
+  },
+  "expanded_qualified_records": 14,
+  "source_candidates_unreviewed": 2491,
+  "no_PR_yet": true,
+  "no_automatic_merge": true,
+  "owner_approval_required": true,
+  "new_budget_ledger": "MASTER_SECOND_CPU_LEDGER.json",
+  "worktree": "Cloud starting; not yet inspected; do not reset existing files",
+  "next": [
+    "Inspect current cloud worktree without discarding edits; preserve separate experimental Claude MG4PL work",
+    "Implement transitive AST/import fixed point including relative/namespace/dynamic risks and evidence reconciliation",
+    "Preregister independent analytic Newton/nleqslv PCM linking; preserve failed nlminb; reuse successful full ML calibrations/covariance",
+    "Extend eligible GRM/GPCM with actual R, new form calibrations only necessary and prospectively bounded",
+    "General MFRM native GH-MML optional path, independent matched R/newfixtures; no archived-point extrapolation, TAM limits preserved",
+    "WLE original-coordinate/boundary/tanh guards; NRM weighted EAPsum explicit semanticweights; ICC primary formula/source discrepancies",
+    "Integrate actual passing profiles and one final consolidated CI; never merge without owner approval"
+  ]
+}

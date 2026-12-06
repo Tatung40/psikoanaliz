@@ -1,0 +1,217 @@
+{
+  "imports": [
+    {
+      "production_source": "core/equating_link_uncertainty.py",
+      "line": 22,
+      "validation_import": "validation.mega_scientific_closure.univariate_kernel",
+      "exists": true,
+      "resolved_files": {
+        "validation/mega_scientific_closure/univariate_kernel.py": "9b5238809d49d814ff91980c6ea91373425e5b39bb43d7ce273f0b56b789fabf"
+      },
+      "sha256": "a39ec780f6d741b62c28049fa1f971473e575542945494f2a0d7941d6ce558b5",
+      "classification": "Resolved module or actual namespace-package imported child; dependency preserved, no deletion/relocation"
+    },
+    {
+      "production_source": "core/equating_link_uncertainty.py",
+      "line": 41,
+      "validation_import": "validation.mega_scientific_closure.link_kernel",
+      "exists": true,
+      "resolved_files": {
+        "validation/mega_scientific_closure/link_kernel.py": "39d876f7abb8ea0f59fd9a0622cc589297d60fd5bc9dc5a6b9c345843e296554"
+      },
+      "sha256": "59783d777a20556166971bf38f1cc93b47b61de661b4ec3a6bdec9a6fdeaea7e",
+      "classification": "Resolved module or actual namespace-package imported child; dependency preserved, no deletion/relocation"
+    },
+    {
+      "production_source": "core/equating_link_uncertainty.py",
+      "line": 72,
+      "validation_import": "validation.mega_scientific_closure.univariate_kernel",
+      "exists": true,
+      "resolved_files": {
+        "validation/mega_scientific_closure/univariate_kernel.py": "9b5238809d49d814ff91980c6ea91373425e5b39bb43d7ce273f0b56b789fabf"
+      },
+      "sha256": "a39ec780f6d741b62c28049fa1f971473e575542945494f2a0d7941d6ce558b5",
+      "classification": "Resolved module or actual namespace-package imported child; dependency preserved, no deletion/relocation"
+    },
+    {
+      "production_source": "core/equating_shared_uncertainty.py",
+      "line": 34,
+      "validation_import": "validation.mega_scientific_closure.see_kernel",
+      "exists": true,
+      "resolved_files": {
+        "validation/mega_scientific_closure/see_kernel.py": "f1fbf82c38199c2fe67f619e073fb0cc40cf309a890bdeb1c0003c785b23fff1"
+      },
+      "sha256": "11abc03085b495b4fa604a9514d681e025b28618b4b0280740f4274b97b90ea2",
+      "classification": "Resolved module or actual namespace-package imported child; dependency preserved, no deletion/relocation"
+    },
+    {
+      "production_source": "core/equating_shared_uncertainty.py",
+      "line": 41,
+      "validation_import": "validation.mega_scientific_closure.see_kernel",
+      "exists": true,
+      "resolved_files": {
+        "validation/mega_scientific_closure/see_kernel.py": "f1fbf82c38199c2fe67f619e073fb0cc40cf309a890bdeb1c0003c785b23fff1"
+      },
+      "sha256": "11abc03085b495b4fa604a9514d681e025b28618b4b0280740f4274b97b90ea2",
+      "classification": "Resolved module or actual namespace-package imported child; dependency preserved, no deletion/relocation"
+    },
+    {
+      "production_source": "core/irt_4pl_itemfit.py",
+      "line": 63,
+      "validation_import": "validation.p3_empirical.constrained",
+      "exists": true,
+      "resolved_files": {
+        "validation/p3_empirical/constrained.py": "6bb1973a20e292b30180f4947926b65a5f174c6da583d5a28190cb271f3d90ee"
+      },
+      "sha256": "cf240077e50430c2c8ff396c135c11b652ff47c9055e2dcd290e3babee1a05ba",
+      "classification": "Resolved module or actual namespace-package imported child; dependency preserved, no deletion/relocation"
+    },
+    {
+      "production_source": "core/irt_global_fit.py",
+      "line": 59,
+      "validation_import": "validation.binary_global_fit",
+      "exists": true,
+      "resolved_files": {
+        "validation/binary_global_fit/kernel.py": "55500b7d57f615289af18564f22569a32edc82c26b3a6ea0e3e0905fdbf9052c"
+      },
+      "sha256": "d4c7ce206d7cd0049ed1103790465260db96d235d64f88d300fa834f6f594b9f",
+      "classification": "Resolved module or actual namespace-package imported child; dependency preserved, no deletion/relocation"
+    },
+    {
+      "production_source": "core/irt_global_fit.py",
+      "line": 132,
+      "validation_import": "validation.binary_global_fit",
+      "exists": true,
+      "resolved_files": {
+        "validation/binary_global_fit/kernel.py": "55500b7d57f615289af18564f22569a32edc82c26b3a6ea0e3e0905fdbf9052c"
+      },
+      "sha256": "d4c7ce206d7cd0049ed1103790465260db96d235d64f88d300fa834f6f594b9f",
+      "classification": "Resolved module or actual namespace-package imported child; dependency preserved, no deletion/relocation"
+    },
+    {
+      "production_source": "core/irt_global_fit.py",
+      "line": 108,
+      "validation_import": "validation.binary_global_fit.analysis",
+      "exists": true,
+      "resolved_files": {
+        "validation/binary_global_fit/analysis.py": "93e013bf6f0d601cacb234a60b805ac7b70773b87042c9b490d8cb33eff21fb7"
+      },
+      "sha256": "3317a0715d6f42085c07739facda5c9bcb22459a86e0a1bdae4a778a8ca007aa",
+      "classification": "Resolved module or actual namespace-package imported child; dependency preserved, no deletion/relocation"
+    },
+    {
+      "production_source": "core/irt_gpcm_joint_refinement.py",
+      "line": 9,
+      "validation_import": "validation.mega_scientific_closure.univariate_kernel",
+      "exists": true,
+      "resolved_files": {
+        "validation/mega_scientific_closure/univariate_kernel.py": "9b5238809d49d814ff91980c6ea91373425e5b39bb43d7ce273f0b56b789fabf"
+      },
+      "sha256": "a39ec780f6d741b62c28049fa1f971473e575542945494f2a0d7941d6ce558b5",
+      "classification": "Resolved module or actual namespace-package imported child; dependency preserved, no deletion/relocation"
+    },
+    {
+      "production_source": "core/irt_masked_joint_information.py",
+      "line": 17,
+      "validation_import": "validation.mega_scientific_closure.information",
+      "exists": true,
+      "resolved_files": {
+        "validation/mega_scientific_closure/information.py": "0c20cde6f9b1b9592d74c5f6f4fa65b7632e2c7d061f2215d76c7c78f91f92cf"
+      },
+      "sha256": "4dc3ca32fea66f4036f9806bc5f815c515ae90961fb092f1a665ebd8a6ad30cc",
+      "classification": "Resolved module or actual namespace-package imported child; dependency preserved, no deletion/relocation"
+    },
+    {
+      "production_source": "core/irt_masked_univariate.py",
+      "line": 43,
+      "validation_import": "validation.mega_scientific_closure.univariate_kernel",
+      "exists": true,
+      "resolved_files": {
+        "validation/mega_scientific_closure/univariate_kernel.py": "9b5238809d49d814ff91980c6ea91373425e5b39bb43d7ce273f0b56b789fabf"
+      },
+      "sha256": "a39ec780f6d741b62c28049fa1f971473e575542945494f2a0d7941d6ce558b5",
+      "classification": "Resolved module or actual namespace-package imported child; dependency preserved, no deletion/relocation"
+    },
+    {
+      "production_source": "core/irt_mirt_3d_information.py",
+      "line": 19,
+      "validation_import": "validation.global_output_batch7.joint_kernel",
+      "exists": true,
+      "resolved_files": {
+        "validation/global_output_batch7/joint_kernel.py": "4313e71ed1b0277481689c53eda7431c198cc6e5633cb703010b922d0f8470ed"
+      },
+      "sha256": "53a15d968f5b90334f560047134f736c4c6cfce233119cf4a92ec162a2da2d96",
+      "classification": "Resolved module or actual namespace-package imported child; dependency preserved, no deletion/relocation"
+    },
+    {
+      "production_source": "core/irt_mirt_3d_nominal_information.py",
+      "line": 16,
+      "validation_import": "validation.mega_scientific_closure_ii.joint_kernel",
+      "exists": true,
+      "resolved_files": {
+        "validation/mega_scientific_closure_ii/joint_kernel.py": "cbd449c06c9b829a8b54931981f63a6f4b47cec13c9541a0b79bb4e225c2cbc4"
+      },
+      "sha256": "737855e968e0b878770893a193b9fbb7da519f05589a1a9f7d6e12f08410ea38",
+      "classification": "Resolved module or actual namespace-package imported child; dependency preserved, no deletion/relocation"
+    },
+    {
+      "production_source": "core/irt_mirt_categorical_information.py",
+      "line": 13,
+      "validation_import": "validation.global_output_batch6.joint_kernel",
+      "exists": true,
+      "resolved_files": {
+        "validation/global_output_batch6/joint_kernel.py": "eaa03a8fc4b0570f3c31d5808022366bf985609931d086637afc55a1fbc20ead"
+      },
+      "sha256": "e35709fb660c51a7e197e6b80c96b7414cc9f174f78641308b933cd4259b944c",
+      "classification": "Resolved module or actual namespace-package imported child; dependency preserved, no deletion/relocation"
+    },
+    {
+      "production_source": "core/irt_mirt_categorical_information.py",
+      "line": 38,
+      "validation_import": "validation.global_output_batch6.joint_kernel",
+      "exists": true,
+      "resolved_files": {
+        "validation/global_output_batch6/joint_kernel.py": "eaa03a8fc4b0570f3c31d5808022366bf985609931d086637afc55a1fbc20ead"
+      },
+      "sha256": "e35709fb660c51a7e197e6b80c96b7414cc9f174f78641308b933cd4259b944c",
+      "classification": "Resolved module or actual namespace-package imported child; dependency preserved, no deletion/relocation"
+    },
+    {
+      "production_source": "core/irt_mirt_joint_information.py",
+      "line": 16,
+      "validation_import": "validation.global_output_batch5.joint_kernel",
+      "exists": true,
+      "resolved_files": {
+        "validation/global_output_batch5/joint_kernel.py": "4e1ae5a37dc1164362dd8b3755ab8538ba3253d58d52ab1d4b13ba0428a5aba5"
+      },
+      "sha256": "812fd5aee0676995a9641794a2c71184eecb85cc064417c51cf709c318e2b280",
+      "classification": "Resolved module or actual namespace-package imported child; dependency preserved, no deletion/relocation"
+    },
+    {
+      "production_source": "core/irt_mirt_weighted.py",
+      "line": 41,
+      "validation_import": "validation.global_output_batch2.mirt_wle_kernel",
+      "exists": true,
+      "resolved_files": {
+        "validation/global_output_batch2/mirt_wle_kernel.py": "2a15a1b70f06c29cc0fa6ab6af8e13f1713a442d43343c83660cba28de747772"
+      },
+      "sha256": "acb31f17b66e50ea49983328ae8249ee480038eef0d25aa88aa0078a68eae8a9",
+      "classification": "Resolved module or actual namespace-package imported child; dependency preserved, no deletion/relocation"
+    },
+    {
+      "production_source": "core/irt_sx2_scoped.py",
+      "line": 62,
+      "validation_import": "validation.p3_empirical.constrained",
+      "exists": true,
+      "resolved_files": {
+        "validation/p3_empirical/constrained.py": "6bb1973a20e292b30180f4947926b65a5f174c6da583d5a28190cb271f3d90ee"
+      },
+      "sha256": "cf240077e50430c2c8ff396c135c11b652ff47c9055e2dcd290e3babee1a05ba",
+      "classification": "Resolved module or actual namespace-package imported child; dependency preserved, no deletion/relocation"
+    }
+  ],
+  "public_source_only": true,
+  "new_R": 0,
+  "new_itemfits": 0,
+  "rule": "No dependency deleted or relocated; existence/hash audit is not universal scientific certification"
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "owner_authorized_new_scientific_CPU_seconds": 7200,
+  "opened_at": "2026-12-06 20:15:38 UTC",
+  "previous_tranche_ledger": "MASTER_CPU_LEDGER.json",
+  "previous_tranche_not_reset": true,
+  "known_measured_scientific_CPU_seconds": 0,
+  "measured_processes": [],
+  "conservative_reservations": [],
+  "remaining_before_scientific_execution": 7200,
+  "ordinary_CI_and_infrastructure_separate": true,
+  "claude_experimental_MG4PL_excluded": true
+}
