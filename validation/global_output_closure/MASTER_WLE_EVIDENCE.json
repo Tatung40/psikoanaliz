@@ -1,0 +1,81 @@
+{
+  "report": {
+    "cases": {
+      "M255_native_complete": {
+        "passed": true,
+        "gates": {
+          "all_rows": true,
+          "probability": true,
+          "coordinates": true,
+          "theta": true,
+          "covariance": true,
+          "objective": true,
+          "uncertainty": true
+        },
+        "rows": 32,
+        "refusals": 0,
+        "R_code_counts": {
+          "0": 32
+        },
+        "theta_max": 1.1356445073218424e-7,
+        "SD_max": 7.224697728958063e-9,
+        "standardized_covariance_max": 4.4217444877698684e-8,
+        "objective_max": 6.217248937900877e-14,
+        "probability_max": 1.1102230246251565e-15,
+        "R_KKT_max": 2.3728500320174817e-7,
+        "Python_KKT_max": 0.000001063280238966513,
+        "timing": {
+          "CPU_seconds": 5.026,
+          "elapsed_seconds": 5.031,
+          "calibrations": 0,
+          "Monte_Carlo": 0
+        }
+      },
+      "M255_native_partial": {
+        "passed": false,
+        "gates": {
+          "all_rows": false,
+          "probability": true,
+          "coordinates": true,
+          "theta": true,
+          "covariance": true,
+          "objective": true,
+          "uncertainty": true
+        },
+        "rows": 32,
+        "refusals": 1,
+        "R_code_counts": {
+          "0": 31,
+          "52": 1
+        },
+        "theta_max": 2.125807352371112e-8,
+        "SD_max": 2.4801687925624094e-9,
+        "standardized_covariance_max": 1.016907844721712e-8,
+        "objective_max": 4.973799150320701e-14,
+        "probability_max": 1.1102230246251565e-15,
+        "R_KKT_max": 7.311979777213651e-8,
+        "Python_KKT_max": 9.066724376838309e-8,
+        "timing": {
+          "CPU_seconds": 9.032,
+          "elapsed_seconds": 9.07,
+          "calibrations": 0,
+          "Monte_Carlo": 0
+        }
+      }
+    },
+    "new_calibrations": 0,
+    "new_Python_scoring": 0,
+    "Monte_Carlo": 0,
+    "passed": false
+  },
+  "reference_run": 47634231767,
+  "reference_job": 146033523410,
+  "raw_artifact": 15980394236,
+  "offline_compare_run": 47634798958,
+  "offline_compare_job": 146035334219,
+  "aggregate_artifact": 15981362977,
+  "accounting_correction": "Originalmetadata newPython_scoring0wasincorrect; Nativeprepare evaluated64newperson scores, zeroitemfits.",
+  "eligible": "M255_native_complete ONLY",
+  "other_profiles": "PartialM255/EFA originalfailures preserved, newPORT results alsofail originaltermination gate; NOactivation.",
+  "scope": "Fixed item point weighted-objective inverseHessian, not expectedFisher/samplingcovariance/CI/coverage."
+}

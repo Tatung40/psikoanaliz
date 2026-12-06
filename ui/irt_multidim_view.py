@@ -1,5 +1,6 @@
 """Fail-closed Streamlit route for the existing public multidimensional library."""
 import io
+import hashlib
 import numpy as np
 import pandas as pd
 import streamlit as st
@@ -18,6 +19,20 @@ from core.mirt_r_backend import engine_available
 
 KEY='mirt_multidim_result'
 
+
+def _selected_weighted(saved,identifiers):
+ from core import reproducible as capture
+ from core.irt_mirt_weighted import fingerprint
+ outcome=saved["outcome"];fit=outcome["fit"];coded=outcome["coded"]
+ h=hashlib.sha256(repr(fingerprint()).encode())
+ for k,v in sorted(fit.model.parameters.items()):h.update(k.encode());h.update(np.asarray(v).tobytes())
+ h.update(pd.util.hash_pandas_object(pd.DataFrame(coded),index=True).to_numpy().tobytes())
+ h.update(repr(identifiers).encode());key=h.hexdigest()
+ entry=saved.get("weighted_person_cache")
+ if entry is not None and entry["key"]==key and capture.restore_cached_producer(entry["result"],entry["producer"]):return entry["result"]
+ out=capture.public_call("core.irt_mirt_weighted","person_scores",fit,coded,identifiers=identifiers)
+ saved["weighted_person_cache"]=dict(key=key,result=out,producer=capture._ACTIVE.get())
+ return out
 
 def render(data=None,item_cols=(),id_col=None):
  st.subheader('🧬 Çok Boyutlu MTK (MIRT)')
@@ -144,14 +159,24 @@ def render(data=None,item_cols=(),id_col=None):
  if saved.get('outcome') is not None and saved.get('policy_proof')!=evidence_fingerprint():
   saved['result']=refresh_policy(saved['outcome'],saved['result']);saved['policy_proof']=evidence_fingerprint()
   saved.pop('bundle_key',None)
- result=saved['result'];tables=result['tables'];displayed(result)
+ result=saved['result']
+ person_method=st.radio('Kişi puanlama yöntemi',['EAP / MAP','WLE'],horizontal=True,key='md_person_method')
+ weighted_error=None
+ if person_method=='WLE':
+  try:
+   if saved.get('outcome') is None:raise ValueError('Bu model için doğrulanmış WLE yolu yok.')
+   weighted=_selected_weighted(saved,ids)
+   result=dict(metadata=dict(result['metadata'],**weighted['metadata']),tables=dict(result['tables'],**weighted['tables']))
+   result['metadata']['Limitations']=str(result['metadata'].get('Limitations',''))+' '+weighted['metadata']['WLE_uncertainty']
+  except (ValueError,TypeError)as exc:weighted_error=str(exc)
+ tables=result['tables'];displayed(result)
  if result['metadata'].get('Missing_cells',0):st.caption('Eksik yanıtlar atanmadan kullanıldı. Tamamen yanıtsız kişilere puan verilmez; kişi tablosunda yanıt sayısı gösterilir.')
  st.info(str(result['metadata'].get('Status','EXPERIMENTAL / NOT CERTIFIED')))
  st.caption(str(result['metadata'].get('Limitations','')))
  if not result['metadata']['Converged']:st.error('NOT CONVERGED — yalnız geçici parametreler; puanlar ve eğriler kapalı.')
  if result['metadata'].get('At_box_bound'):st.warning('Kutu sınırında parametre var (Boundaries tablosu): ilgili yük/eşik ve standart hata yorumlanmamalı; örneklemi büyütün veya yapıyı gözden geçirin.')
  tabs=st.tabs(['Özet / yakınsama','Parametreler / yapı','Kişi puanları','Bilgi / SEM','Eğriler','Raporlar'])
- for tab,names in zip(tabs[:4],[['Summary','Fit','Output_scope'],['Parameters','SharedSteps','Pattern','Covariance','Correlation','Boundaries','LoadingMatrix','Joint_parameter_SD','Joint_parameter_covariance'],['EAP','MAP','PosteriorCovariance'],['SEM','IIF','TIF','Directional_TIF','Directional_IIF','DerivedDiagnostics']]):
+ for tab,names in zip(tabs[:4],[['Summary','Fit','Output_scope'],['Parameters','SharedSteps','Pattern','Covariance','Correlation','Boundaries','LoadingMatrix','Joint_parameter_SD','Joint_parameter_covariance'],(['WLE','WLEWeightedCovariance'] if person_method=='WLE' else ['EAP','MAP','PosteriorCovariance']),['SEM','IIF','TIF','Directional_TIF','Directional_IIF','DerivedDiagnostics']]):
   with tab:
    for name in names:
     if name in tables:st.write(name);st.dataframe(tables[name],hide_index=True)
@@ -163,7 +188,8 @@ def render(data=None,item_cols=(),id_col=None):
    m=t.filter(regex='^a[1-5]$')
    st.plotly_chart(go.Figure(go.Heatmap(z=m.to_numpy(),x=m.columns,y=names)).update_layout(title='IRT ayırıcılık vektörleri — standartlaştırılmış FA yükleri değildir'),key='md_loading_heatmap',use_container_width=True)
  with tabs[2]:
-  if 'EAP' in tables and {'F1','F2'}<=set(tables['EAP']):
+  if weighted_error:st.warning(weighted_error)
+  if person_method=='EAP / MAP' and 'EAP' in tables and {'F1','F2'}<=set(tables['EAP']):
    import plotly.graph_objects as go
    t=tables['EAP']
    st.plotly_chart(go.Figure(go.Scattergl(x=t.F1,y=t.F2,mode='markers',text=t.ID.astype(str))).update_layout(title='Koşullu EAP kişi puanları — F1/F2 görünümü',xaxis_title='F1',yaxis_title='F2'),key='md_person_scatter',use_container_width=True)
