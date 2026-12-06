@@ -511,6 +511,7 @@ def runtime_hashes(calls=()):
 # replay silently differs from the app (import failure, or evidence-gated outputs failing closed).
 _MODULE_ASSETS = (
     ('core.irt_rsm_person_methods', ('validation/global_output_batch2/RSM_EVIDENCE.json', 'validation/global_output_closure/MASTER_RSM_EVIDENCE.json', 'core/irt_observed_total.py')),
+    ('core.generalizability_boundary', ('validation/global_output_closure/MASTER_GT_BOUNDARY_EVIDENCE.json',)),
     ('core.generalizability_advanced', ('core/generalizability_boundary.py', 'validation/global_output_closure/MASTER_GT_BOUNDARY_EVIDENCE.json')),
     ('core.irt_mirt_weighted', ('validation/global_output_closure/MASTER_M255_ITEM_POINT.json', 'validation/global_output_closure/MASTER_WLE_EVIDENCE.json', 'validation/global_output_batch2/mirt_wle_kernel.py', 'validation/global_output_closure/MASTER_EFA_ITEM_POINT.json', 'validation/global_output_closure/MASTER_CANONICAL_ROOT_EVIDENCE.json')),
     ('core.equating_intervals', ('validation/global_output_closure/MASTER_EG_COVERAGE_EVIDENCE.json','validation/equating/fixtures/ctt_eg.csv','validation/equating/fixtures/ctt_eg_unequal.csv')),
