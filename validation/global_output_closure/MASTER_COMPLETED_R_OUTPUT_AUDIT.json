@@ -1,0 +1,22 @@
+{
+  "run": 47666773025,
+  "job": 146136433306,
+  "Rrerun": 0,
+  "DIF": {
+    "passed": true,
+    "cases": 225,
+    "max_abs": 5.551115123125783e-16,
+    "max_relative": 3.7425145004427104e-15,
+    "old_formula_gap": 0.0032054375755492526,
+    "input_alignment": "original INPUT coordinates, same completed R outputs/gates; R display LL metadata rounded"
+  },
+  "MFRM": {
+    "information_passed": true,
+    "error": "variable names are limited to 10000 bytes",
+    "R_CPU": 6.585,
+    "Native_CPU": 0.700404345,
+    "Schur_gap": 2.71050543121376e-19,
+    "conditional_block_difference": 0.000166101124628079,
+    "action": "Hash cache key; resume unfinished total scores only, original R/Native information reused"
+  }
+}

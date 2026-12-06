@@ -154,8 +154,15 @@ def mantel_ordinal(y, gf, match):
 
 # ---------------------------------------------------------------- logistic regression
 def _nagelkerke(ll, ll0, n):
-    num = 1 - np.exp(2 * (ll0 - ll) / n); den = 1 - np.exp(2 * ll0 / n)
+    num = -np.expm1(2 * (ll0 - ll) / n); den = -np.expm1(2 * ll0 / n)
     return float(num / den) if den > 0 else np.nan
+
+
+def _nagelkerke_delta(ll_full, ll_restricted, ll0, n):
+    """Exact R2 difference evaluated without subtracting nearly equal R2 values."""
+    den = -np.expm1(2 * ll0 / n)
+    value = np.exp(2 * (ll0 - ll_restricted) / n) * (-np.expm1(2 * (ll_restricted - ll_full) / n))
+    return float(value / den) if den > 0 else np.nan
 
 
 def _logit_ll(y, X):
@@ -212,7 +219,7 @@ def logistic_dif(y, gf, match, ordinal=False):
     lr_u, lr_n, lr_o = (max(v, 0.) for v in (lr_u, lr_n, lr_o))   # only roundoff is clipped
     return {"lr_uniform": lr_u, "p_uniform": float(chi2.sf(lr_u, 1)), "lr_nonuniform": lr_n,
             "p_nonuniform": float(chi2.sf(lr_n, 1)), "lr_omnibus": lr_o, "p_omnibus": float(chi2.sf(lr_o, 2)),
-            "delta_r2": r2["M2"] - r2["M0"], "delta_r2_uniform": r2["M1"] - r2["M0"], "beta_group": beta_group,
+            "delta_r2": _nagelkerke_delta(ll["M2"], ll["M0"], ll_null, n), "delta_r2_uniform": _nagelkerke_delta(ll["M1"], ll["M0"], ll_null, n), "beta_group": beta_group,
             "reason": ""}
 
 
