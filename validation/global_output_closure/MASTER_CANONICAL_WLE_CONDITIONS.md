@@ -1,0 +1,10 @@
+# Source-locked determinant WLE and canonical conditions
+For each retained observed GPCM item, logits are k*a_j' theta+c_jk. With fixed item coefficients, responses are independent canonical exponential-family terms in natural ability coordinates. logL(theta)=theta' sum_j a_j*y_j - A(theta)+constant. Therefore -d²logL=I(theta)=d²A, independent of the realized categories for a fixed observed mask. Third/fourth category cumulants generate dI/dtheta and d²I/dtheta² exactly.
+
+The source-locked target is logL(theta)+.5logdet I(theta). It is the loglikelihood plus Jeffreys log-density in these coordinates, under a proper full-rank local information matrix. This statement does not silently replace it with MLE or a normal-prior MAP objective. It does not claim equality with every scalar/multidimensional Warm implementation. The R and Python definitions must match the full determinant and coordinate convention. A constant invertible linear rotation contributes only a constant log-Jacobian; nonlinear changes of density coordinates can change a mode.
+
+The physical weighted curvature is -d²[logL+.5logdetI], which is not generally I. Its inverse is not expected-Fisher uncertainty or a demonstrated repeated-sampling covariance. No confidence-region or coverage certificate follows.
+
+The new root coordinates u satisfy theta=6*tanh(u). We solve the same physical gradient g_theta(theta(u))=0 with exact Jacobian H_theta*diag(dtheta/du), not a transformed-density MAP problem. Report H_theta and its physical inverse at the solution. Initial points are the archived independently computed R PORT endpoints, including their failed termination codes; the new root API must independently satisfy its own documented criteria and all unchanged external gates.
+
+Old nested-numeric nleqslv, nlm, PORT and original EFA parser/raw-artifact limitations remain separate historical evidence. No failed termination is relabelled as success. One exact-Jacobian route is preregistered under the latest master resume; passing M255 complete data is excluded, cached Python scores are reused and no item calibration occurs.
