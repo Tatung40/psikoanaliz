@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "status": "PROSPECTIVE: no new results observed",
+  "baseline": "0490e7118e2fef5cfcf1e737fb05982d843323f3",
+  "inventory": "validation/mega_scientific_closure_ii/INVENTORY.json",
+  "counts": {
+    "validated": 310,
+    "limited": 135,
+    "numerical": 61,
+    "inferential": 101,
+    "runtime": 57,
+    "undefined": 13,
+    "NA": 22
+  },
+  "maximum_scientific_CPU_seconds": 7200,
+  "threads_per_package": 1,
+  "recording": "Measure R/Python process CPU and monotonic elapsed separately; setup, queue and CI excluded from scientific CPU; no invented active time.",
+  "packages": {
+    "A1": {
+      "novelty": "TAM4.3-25 documented acceleration='none'; old failed attempts used Ramsay. Unchanged MML normal free mean/variance, sum-zero identification,61 equally spaced [-6,6]nodes,conv/convD1e-7,maxiter3000.",
+      "attempts": "At most one none fit each on original four_facet main and interaction_bias item:rater alternative. Each original60s bound; no retry. Original successful main interaction model/independent mfrmr references reused. No interaction bootstrap/no p promotion.",
+      "budget_CPU": 900,
+      "reference": "Reuse validation/mfrm/reference.csv mfrmr0.2.4 full four-facet coefficients and interaction logLik. Inspect pinned mfrmr0.3.2 documentation for new coefficient/covariance references; run new output reference only if needed, never repeat successful old outputs alone.",
+      "gates": "All validation/mfrm/PROTOCOL.json tolerances unchanged. Four-facet numerical recovery requires genuinely converged none TAM plus independent mfrmr parameter/latent/logLik gates and Python identity. Missing-cell and new outputs require own actual matched evidence; no26 blanket promotion."
+    },
+    "A2": {
+      "novelty": "Independent nleqslv3.3.7 root solve using actual mirt1.48 probtrace/dtheta, not fscores/nlm. Nonexploratory fixed object, no rotation or item fitting.",
+      "scope": "Existing32 complete deterministic synthetic patterns for each M255_fixed/EFA_fixed; partial patterns only if complete succeeds AND actual missing-mask reference executed. Never publish person-level score/covariance rows to Git.",
+      "objective": "-log L(theta)-0.5logdet observed-item expected Fisher; original full matrix. Actual mirt probability and theta derivatives produce information. Independent R derivative of scalar weighted objective drives roots; no Python derivative substitution.",
+      "start": "zero; nleqslv method Newton/global dbldog, maxit200,ftol1e-9,xtol1e-10; one solve/pattern, no multistart/retries. Codes1/2 required with independent KKT<=1e-5, interior [-6,6]^2, information and curvaturePD/condition<=1e8.",
+      "budget_CPU": 1800,
+      "wall_seconds": 1800,
+      "gates": "Original theta1e-3,SE1e-5+.001absR,stdcov.001,objective1e-8,prob1e-10,parameter1e-12,derivative audits and all-row conjunction unchanged. Old nlm code3 and EFA failures preserved; no reinterpretation."
+    },
+    "A3": {
+      "status": "ARCHIVE AUDIT FIRST / NO new fit yet authorized by this protocol",
+      "scope": "Only unresolved partial GPCM ML and3PL ML. GRM/other successful MEGAI/II scopes reused, not rerun. No MAR/MNAR inference.",
+      "novelty_prerequisite": "Inspect actual saved endpoints/configs/bounds first. Prospectively amend with a documented genuinely new computational mechanism before any bounded attempt. Old optim/EM failures never repeated.",
+      "budget_CPU": 2700
+    },
+    "A4": {
+      "scope": "Known-item conditional exact score-distribution inversion only. Monotone exponential family proof and independent R exact distribution/inversion; estimated-item unconditional coverage remains separate. No promotion unless SAME existing inventory estimand and interval construction match.",
+      "budget_CPU": 300
+    },
+    "A5": {
+      "scope": "Reuse actual matched form-specific joint ML sampling covariance and verified binary R API only. Old poly API discovery reused. No new calibration, diagonal placeholders, MAP substitute or fabricated R formula.",
+      "budget_CPU": 300
+    },
+    "B": {
+      "scope": "All101 inferential rows retained with shared endpoint-level prospective planning. Original gates verbatim; MCSE=sd(dataset-cluster endpoint)/sqrtR. No expensive MC. R>=ceil(V/epsilon²), conservative V<=.25 for bounded[0,1] endpoint; p-specific counts only conditional planning, no universal2969.",
+      "budget_CPU": 0
+    }
+  },
+  "reserve_CPU": 1200,
+  "raw": "Save configuration, source/package versions, raw convergence and diagnostics before parsing; upload durable Actions artifacts before compare; failed and successful records retained. Only approved item/aggregate evidence to Git, no private/person-level uploads.",
+  "production": "Only actually passing cells, LIMITED numerical unless same inferential scope independently proved; original runtime stationarity/PD/conditioning/masks retained; genuine firstclick all applicable exports/offline replay/no-refit. One inventory update, onePR, unchanged requiredCI exact-head then squash and mainCI.",
+  "exclusions": [
+    "no4PLWald",
+    "noexpensiveMC",
+    "noarbitraryMAR/MNAR",
+    "nothresholdrelaxation",
+    "nooldevidencedeletion",
+    "nomaintainercontact"
+  ]
+}
