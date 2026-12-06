@@ -15,7 +15,10 @@ def test_actual_boundary_point_exports_and_replay(case,tmp_path,monkeypatch):
  df.score=df.score*settings["score_scale"]+settings["score_center"]
  var=pd.read_csv(io.StringIO(files["python_variance.csv"])).set_index("source")
  settings.update(design="p x (i:r)",columns={f:f for f in ("p","r","i")},score="score")
- def nofit(*a,**k):raise AssertionError("Unexpected new R/fit")
+ transport=subprocess.run
+ def nofit(*a,**k):
+  if a and isinstance(a[0],(list,tuple))and Path(str(a[0][0])).name in ("R","Rscript"):raise AssertionError("Unexpected R fit")
+  return transport(*a,**k)
  monkeypatch.setattr(ga.subprocess,"run",nofit)
  rec=cap.Recorder("G ve D");token=cap._ACTIVE.set(rec)
  try:result=cap.public_call("core.generalizability_boundary","retained_point",df,var,settings,{"p":[8],"r":[3,6],"i":[4,8]})
@@ -34,7 +37,7 @@ def test_actual_boundary_point_exports_and_replay(case,tmp_path,monkeypatch):
  with zipfile.ZipFile(io.BytesIO(bundle(manifest,code)))as z:
   assert "runtime/validation/global_output_closure/MASTER_GT_BOUNDARY_EVIDENCE.json"in z.namelist()
   z.extractall(tmp_path)
- (tmp_path/"analysis.py").write_text("import subprocess\nsubprocess.run=lambda *a,**k:(_ for _ in ()).throw(AssertionError('R/fit forbidden'))\n"+code+"\nresults[0]['d'].to_csv('actual.csv',index=False)\n")
+ (tmp_path/"analysis.py").write_text("import subprocess\n_transport=subprocess.run\ndef _no_R(*a,**k):\n if a and isinstance(a[0],(list,tuple)) and str(a[0][0]).split('/')[-1] in ('R','Rscript'): raise AssertionError('R/fit forbidden')\n return _transport(*a,**k)\nsubprocess.run=_no_R\n"+code+"\nresults[0]['d'].to_csv('actual.csv',index=False)\n")
  # Restore only subprocess transport for the fresh process; its internal R call remains forbidden.
  monkeypatch.undo()
  done=subprocess.run([sys.executable,"analysis.py"],cwd=tmp_path,env=dict(os.environ,PYTHONPATH=""),capture_output=True,text=True,timeout=60)

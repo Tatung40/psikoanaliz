@@ -1,0 +1,1 @@
+{"run":47667112360,"job":146137527032,"passed":0,"cases_failed":2,"error":"Test-only all-subprocess ban blocked matplotlib fc-list; no production scientific failure, no fit occurred","fix":"Forbid R/Rscript while allowing actual font discovery and Python fresh process"}
