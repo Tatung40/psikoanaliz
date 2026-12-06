@@ -1,0 +1,47 @@
+name: Global R parity master bounded reference tranche
+on:
+  push:
+    branches: [development/global-r-parity-final]
+    paths: ['validation/global_output_closure/MASTER_REQUEST.json']
+permissions: {contents: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', MKL_NUM_THREADS: '1', RAYON_NUM_THREADS: '1'}
+jobs:
+  production-source-census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python validation/global_output_closure/master_inventory.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: master-source-census, path: validation-output/master/inventory}
+  RSM-observed-total:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - uses: r-lib/actions/setup-r@v2
+        with: {r-version: '4.6.1', use-public-rspm: true}
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with: {packages: "any::mirt@1.48\nany::jsonlite", cache-version: 2}
+      - run: python -m pip install -r requirements.txt
+      - name: Reuse archived point and parse before fixed reference
+        run: |
+          python -m py_compile core/irt_observed_total.py validation/global_output_closure/master_*.py
+          Rscript -e 'parse(file="validation/global_output_closure/master_rsm_reference.R")'
+          python validation/global_output_closure/master_prepare.py
+      - name: One bounded partial-total reference; zero item calibrations
+        run: timeout 300s Rscript validation/global_output_closure/master_rsm_reference.R validation-output/master/rsm
+      - name: Persist raw before any comparison
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: master-RSM-raw, path: validation-output/master/rsm, if-no-files-found: error}
+      - name: Apply unchanged posterior and probability gates
+        run: python validation/global_output_closure/master_compare_rsm.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: master-RSM-comparison, path: validation-output/master/rsm/COMPARISON.json}

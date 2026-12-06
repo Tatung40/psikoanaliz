@@ -1,0 +1,11 @@
+{
+  "phase": "PROSPECTIVE_SOURCE_CENSUS_AND_FIRST_REFERENCE",
+  "baseline": "166873ab36dac123c62d9993dc75dd216d3d1f93",
+  "branch": "development/global-r-parity-final",
+  "scientific_CPU_budget": 7200,
+  "scientific_CPU_charged": 0,
+  "scientific_attempts": 0,
+  "RSM": "NOT_EXECUTED",
+  "production_activation": false,
+  "merge_requires_owner_authorization": true
+}
