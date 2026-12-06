@@ -7,18 +7,22 @@
   "known_measured_scientific_CPU_seconds": 10.993,
   "measured_processes": [
     {
+      "phase": "Independent PCM analytic R Newton",
       "run": 47699085037,
-      "phase": "Independent R analytic PCM Newton, two methods",
       "CPU_seconds": 10.993,
-      "new_itemfits": 0,
-      "MC": 0,
-      "previous_successful_native_CPU_reused_not_recharged": 0.226304173
+      "calibrations": 0,
+      "MC": 0
     }
   ],
-  "conservative_reservations": [],
+  "conservative_reservations": [
+    {
+      "phase": "Independent NRM explicit weighted total convolution, all255masks",
+      "seconds": 480
+    }
+  ],
   "remaining_before_scientific_execution": 7200,
   "ordinary_CI_and_infrastructure_separate": true,
   "claude_experimental_MG4PL_excluded": true,
-  "unencumbered_seconds": 7189.007,
+  "unencumbered_seconds": 6709.007,
   "remaining_measured_seconds": 7189.007
 }

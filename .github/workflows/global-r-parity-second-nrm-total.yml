@@ -1,0 +1,29 @@
+name: Global R parity explicit nominal total posterior independent R no item fits
+on:
+  push:
+    branches: [development/global-r-parity-final]
+    paths: ['validation/global_output_closure/MASTER_SECOND_NRM_TOTAL_REQUEST.json']
+permissions: {contents: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', MKL_NUM_THREADS: '1'}
+jobs:
+  independent-R:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - uses: r-lib/actions/setup-r@v2
+        with: {r-version: '4.6.1', use-public-rspm: true}
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with: {packages: 'any::mirt, any::jsonlite', cache-version: 3}
+      - run: python -m pip install numpy scipy
+      - run: timeout 90s python validation/global_output_closure/second_nrm_total_native.py
+      - run: timeout 390s Rscript validation/global_output_closure/second_nrm_total_reference.R
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: master-second-nominal-total-raw, path: validation-output/master/second_nrm_total}
+      - run: python validation/global_output_closure/second_nrm_total_compare.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: master-second-nominal-total-comparison, path: validation-output/master/second_nrm_total/COMPARISON.json}
