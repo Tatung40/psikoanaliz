@@ -1,0 +1,22 @@
+{
+  "status": "PROSPECTIVE START AFTER CHEAP NUMERICAL PILOT PASS",
+  "parent_protocol": "MASTER_EG_CI_PROTOCOL.json",
+  "pilot_run": 47635917973,
+  "pilot_job": 146038950474,
+  "pilot_artifact": 15981588689,
+  "pilot_RSEE_max": 7.771561172376096e-16,
+  "pilot_CPU": {
+    "Python": 0.07085907899999999,
+    "R": 0.83
+  },
+  "confirmation_R_per_design": 4300,
+  "designs": 4,
+  "independent_dataset_pairs": 17200,
+  "stream": 1,
+  "no_gate_change": true,
+  "optional_stopping": false,
+  "reserve_CPU_seconds": 60,
+  "old_SEE_experiments_not_rerun": true,
+  "new_R_calibrations": 0,
+  "bootstrap": 0
+}

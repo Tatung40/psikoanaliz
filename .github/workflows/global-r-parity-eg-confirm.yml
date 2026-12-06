@@ -1,0 +1,25 @@
+name: Global parity fixed EG-linear coverage confirmation
+on:
+  push:
+    branches: [development/global-r-parity-final]
+    paths: ['validation/global_output_closure/MASTER_EG_CONFIRM_REQUEST.json']
+permissions: {contents: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1'}
+jobs:
+  confirmation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: python -m pip install numpy pandas scipy
+      - run: timeout 60s python validation/global_output_closure/master_confirm_eg.py
+      - name: Raw completed datasets persisted before gates
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: master-EG-confirmation-raw, path: validation-output/master/eg/confirmation, if-no-files-found: error}
+      - run: python validation/global_output_closure/master_gate_eg.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: master-EG-confirmation-decision, path: validation-output/master/eg/confirmation/DECISION.json}
