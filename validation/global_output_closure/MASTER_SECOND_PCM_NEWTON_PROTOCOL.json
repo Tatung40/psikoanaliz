@@ -1,0 +1,39 @@
+{
+  "prospective": true,
+  "new_budget_seconds": 7200,
+  "CPU_reservation": 120,
+  "reused_campaign": 47668874206,
+  "reused_completed_forms": "MASTER_PCM_LINK_EVIDENCE.json: both Native and independent R full24x24ML information reused, no calibrations",
+  "new_mechanism": "Independent analytic Newton for the identical plink HB/SL objective, exact probability-moment Hessian, Armijo backtracking. Cold mean/mean start; no Python/the old optimizer endpoint seeding.",
+  "R_API": "plink1.5-1 gpcm actual category probabilities; numDeriv independent gradient/Hessian/physicalJac/implicit-derivative checks. Reuse completed actual plink point output, never differentiate rounded constants.",
+  "controls": {
+    "GH": 30,
+    "D": 1,
+    "asymmetric_to_Y": true,
+    "all_eight_anchors": true,
+    "independent_cohorts": true,
+    "max_Newton_iterations": 30,
+    "max_backtracks": 25,
+    "R_bound_seconds": 120,
+    "threads": 1
+  },
+  "gates": {
+    "original_coordinate_gradient": 1e-10,
+    "gradient_and_Hessian_check": 1e-8,
+    "physical_and_delta_Jacobian": 1e-8,
+    "AB": 0.00001,
+    "SE_abs": 0.00001,
+    "SE_rel": 0.001,
+    "stdcov": 0.001,
+    "probability": 1e-10,
+    "condition": 100000000,
+    "Richardson": 0.001,
+    "PD": true
+  },
+  "old_nlminb_failure_not_reclassified": true,
+  "new_pass_requires_all_gates": true,
+  "no_new_coverage_or_CI_certificate": true,
+  "new_itemfits": 0,
+  "MC": 0,
+  "raw_before_parsing": true
+}

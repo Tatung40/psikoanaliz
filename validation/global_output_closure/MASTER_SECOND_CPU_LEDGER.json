@@ -6,8 +6,14 @@
   "previous_tranche_not_reset": true,
   "known_measured_scientific_CPU_seconds": 0,
   "measured_processes": [],
-  "conservative_reservations": [],
+  "conservative_reservations": [
+    {
+      "phase": "Independent analytic PCM Newton reference, zero repeated calibration/information",
+      "seconds": 120
+    }
+  ],
   "remaining_before_scientific_execution": 7200,
   "ordinary_CI_and_infrastructure_separate": true,
-  "claude_experimental_MG4PL_excluded": true
+  "claude_experimental_MG4PL_excluded": true,
+  "unencumbered_seconds": 7080
 }
