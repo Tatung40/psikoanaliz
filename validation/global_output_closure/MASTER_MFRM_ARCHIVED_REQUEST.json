@@ -1,1 +1,1 @@
-{"revision":1,"phase":"ONE_FIXED_OLD_MFRMR024_POINT_JOINT_AND_TOTALS","newfits":0,"MC":0,"CPU_reservation":300,"no_TAM_retry":true}
+{"revision":2,"phase":"READER_KEY_FIX_BEFORE_FIRST_NUMERICAL_AUDIT","prior_R_calls":0,"prior_itemfits":0,"same_CPU_reservation":300,"same_gates":true}

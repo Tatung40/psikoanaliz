@@ -10,7 +10,8 @@ ref=pd.read_csv("validation/mfrm/reference.csv");ref=ref[(ref.fixture=="four_fac
 raw=pd.read_csv("examples/mfrm/four_facet.csv");d,report=M.prepare(raw,"person_id","item_id","rater_id","score",extra=("task_id",))
 d.to_csv(root/"canonical.csv",index=False);contexts=d[["item","rater","facet1"]].drop_duplicates().sort_values(["item","rater","facet1"]).reset_index(drop=True);contexts.to_csv(root/"contexts.csv",index=False)
 key=lambda z:z.astype(str).agg("|".join,axis=1)
-lookup={k:i for i,k in enumerate(key(contexts))};tmp=d.assign(context=key(d).map(lookup))
+lookup={k:i for i,k in enumerate(key(contexts))};tmp=d.assign(context=key(d[["item","rater","facet1"]]).map(lookup))
+assert tmp.context.notna().all(),"Context-key mapping must not depend on person or response values"
 y=tmp.pivot(index="person",columns="context",values="score").reindex(columns=range(24)).to_numpy()
 assert y.shape==(250,24)and np.isfinite(y).all()
 pd.DataFrame(y,columns=["C%02d"%i for i in range(24)]).to_csv(root/"wide.csv",index=False)

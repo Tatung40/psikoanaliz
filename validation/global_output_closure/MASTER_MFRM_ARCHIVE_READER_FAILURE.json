@@ -1,0 +1,12 @@
+{
+  "run": 47664811637,
+  "job": 146130250137,
+  "cause": "Context lookup incorrectly included person and score columns. All keys mapped to NA, so pivot refused duplicate (person,NA) combinations.",
+  "data_not_duplicate": true,
+  "stage": "before point construction, likelihood, gradient/Hessian or R reference",
+  "new_itemfits": 0,
+  "new_R_scientific_calls": 0,
+  "numerical_reference_repeated": false,
+  "fix": "Construct keys from exactly item/rater/facet1, assert complete mapping. Original data, coefficients, quadrature and gates unchanged.",
+  "budget_not_reset": true
+}

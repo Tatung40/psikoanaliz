@@ -1,0 +1,20 @@
+{
+  "status": "PROSPECTIVE deterministic scalar adjudication before production patch",
+  "finding": "Nagelkerke uses1-exp and delta subtracts two nearly equal R2 values; cancellation expected near zero log-likelihood ratios. Existing normal-fixture difR numerical certificates remain valid.",
+  "source": "core/dif_classical.py _nagelkerke/logistic_dif",
+  "estimand": "Same Nagelkerke R² and signed nested-model delta R²; no matching/population/CI/Type-I/FWER change",
+  "R_reference": "Actual Rmpfr 256-bit arithmetic on the exact same IEEE logLik inputs, converted via mpfr(double,256); independent high precision expm1 definition.",
+  "cases": "5scalar N values ×3event proportions ×3restricted improvement fractions ×5full increments; at most225 cases. No datasets of sizeN allocated, no optimizer/MC.",
+  "gates": {
+    "relative_error": 1e-12,
+    "absolute_floor": 1e-300,
+    "original_difR_regression_tolerances_unchanged": true
+  },
+  "missing_scope": "Actual _prepare rejects any selected-group response NA; excludes unselected groups before checking responses; n=len(y) counts the same admitted rows as all three fits. No new missing-response method or MAR/MNAR claim.",
+  "patch_if_PASS": "Use-expm1 for numerator/denominator; exact algebraic delta via exp*expm1 instead of subtracting R2. Preserve sign, nestedLL refusal, all p/effect/selection gates and thresholds.",
+  "CPU_reservation": 30,
+  "new_fits": 0,
+  "MC": 0,
+  "one_R_reference": true,
+  "raw_before_compare": true
+}
