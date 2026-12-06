@@ -22,7 +22,8 @@ def test_actual_first_score_exports_and_genuine_replay_no_refit(partial,tmp_path
  x=np.vstack([x,np.full(8,np.nan)]);ids=["mathematical-"+str(i)for i in range(len(x))]
  rec=cap.Recorder("MTK NRM");token=cap._ACTIVE.set(rec)
  try:
-  point=cap.public_call("core.irt_nominal_total","archived_point")
+  raw=json.loads((ROOT/N.ASSETS[1]).read_text())["fit"]["parameters"]
+  point=cap.public_call("core.irt_nominal_total","archived_point",item_parameters={k:np.asarray(v)for k,v in raw.items()})
   saved=dict(key=("completed-NRM-item-point",),outcome=point)
   result=UI._person_table(saved,x,"NRM",ids,"EAPsum",score_weights=weights())
   assert UI._person_table(saved,x,"NRM",ids,"EAPsum",score_weights=weights())is result
