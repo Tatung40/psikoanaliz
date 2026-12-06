@@ -30,9 +30,18 @@ def audit():
    if isinstance(n,ast.ImportFrom)and n.module and n.module.startswith("validation."):names=[n.module]
    elif isinstance(n,ast.Import):names=[a.name for a in n.names if a.name.startswith("validation.")]
    for module in names:
-    target=ROOT/(module.replace(".","/")+".py")
-    records.append(dict(production_source=str(path.relative_to(ROOT)),line=n.lineno,validation_import=module,exists=target.exists(),sha256=hashlib.sha256(target.read_bytes()).hexdigest()if target.exists()else None,classification="Existing/new numerical kernel dependency; runtime asset/proof mapping requires explicit preservation, not automatic source/evidence deletion"))
- assert all(x["exists"]for x in records)
+    base=ROOT/module.replace(".","/");target=base.with_suffix(".py");resolved=[]
+    if target.is_file():resolved=[target]
+    elif(base/"__init__.py").is_file():resolved=[base/"__init__.py"]
+    elif base.is_dir()and isinstance(n,ast.ImportFrom):
+     for alias in n.names:
+      child=base/(alias.name+".py");init=base/alias.name/"__init__.py"
+      if child.is_file():resolved.append(child)
+      elif init.is_file():resolved.append(init)
+      else:resolved=[];break
+    hashes={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest()for p in resolved}
+    records.append(dict(production_source=str(path.relative_to(ROOT)),line=n.lineno,validation_import=module,exists=bool(resolved),resolved_files=hashes,sha256=hashlib.sha256(json.dumps(hashes,sort_keys=True).encode()).hexdigest()if resolved else None,classification="Resolved module or actual namespace-package imported child; dependency preserved, no deletion/relocation"))
+ assert all(x["exists"]for x in records),[x for x in records if not x["exists"]]
  return dict(imports=records,public_source_only=True,new_R=0,new_itemfits=0,rule="No dependency deleted or relocated; existence/hash audit is not universal scientific certification")
 if __name__=="__main__":
  if len(sys.argv)>1:

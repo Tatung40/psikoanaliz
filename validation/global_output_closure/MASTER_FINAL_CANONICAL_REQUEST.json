@@ -1,1 +1,1 @@
-{"revision":1,"phase":"targeted_guards_then_actual_canonical_once","R":0,"new_itemfits":0,"new_MC":0,"source_checkpoint":"2d37bb316c5c19bd2af4f2b0473994d0e7476baa"}
+{"revision":2,"phase":"actual_namespace_resolution_then_unfinished_canonical","R":0,"itemfits":0,"MC":0,"prior_run":47670143169,"prior_guards_pass":3,"generators_not_yet_executed":true}
