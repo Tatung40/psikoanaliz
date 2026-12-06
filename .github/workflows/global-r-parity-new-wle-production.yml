@@ -1,0 +1,21 @@
+name: Global parity new scoped EFA and partial WLE production acceptance
+on:
+  push:
+    branches: [development/global-r-parity-final]
+    paths: ['validation/global_output_closure/MASTER_NEW_WLE_PRODUCTION_REQUEST.json']
+  pull_request:
+    paths: ['core/irt_mirt_weighted.py','ui/irt_multidim_view.py','validation/global_output_closure/**','.github/workflows/global-r-parity-new-wle-production.yml']
+permissions: {contents: read, actions: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', MPLBACKEND: Agg}
+jobs:
+  new-masks-no-calibration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - uses: actions/download-artifact@v4
+        with: {name: master-canonical-root-original-raw, run-id: 47663852846, github-token: "${{ github.token }}", path: validation-output/master/canonical_root}
+      - run: python -m pip install -r requirements.txt pytest
+      - run: python -m pytest -q --import-mode=importlib validation/global_output_closure/master_new_wle_production_contract.py --tb=short -s

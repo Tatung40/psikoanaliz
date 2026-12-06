@@ -1,0 +1,115 @@
+{
+  "report": {
+    "cases": {
+      "M255_native_partial": {
+        "passed": true,
+        "gates": {
+          "all_rows": true,
+          "probability": true,
+          "coordinates": true,
+          "theta": true,
+          "covariance": true,
+          "objective": true,
+          "uncertainty": true
+        },
+        "rows": 32,
+        "refusals": 0,
+        "R_code_counts": {
+          "1": 32
+        },
+        "theta_max": 2.1572958475157833e-8,
+        "SD_max": 2.5169064610253145e-9,
+        "standardized_covariance_max": 1.0319708411054154e-8,
+        "objective_max": 5.3290705182007514e-14,
+        "probability_max": 1.1102230246251565e-15,
+        "R_KKT_max": 9.871150563611764e-10,
+        "Python_KKT_max": 9.066724376838309e-8,
+        "timing": {
+          "CPU_seconds": 3.159,
+          "elapsed_seconds": 3.168,
+          "calibrations": 0,
+          "Monte_Carlo": 0
+        }
+      },
+      "EFA_native_complete": {
+        "passed": true,
+        "gates": {
+          "all_rows": true,
+          "probability": true,
+          "coordinates": true,
+          "theta": true,
+          "covariance": true,
+          "objective": true,
+          "uncertainty": true
+        },
+        "rows": 32,
+        "refusals": 0,
+        "R_code_counts": {
+          "1": 32
+        },
+        "theta_max": 4.858469138113719e-8,
+        "SD_max": 5.02686314796108e-9,
+        "standardized_covariance_max": 1.9979868904106512e-8,
+        "objective_max": 4.618527782440651e-14,
+        "probability_max": 6.661338147750939e-16,
+        "R_KKT_max": 6.472969035775655e-10,
+        "Python_KKT_max": 2.1554142801138987e-7,
+        "timing": {
+          "CPU_seconds": 7.608,
+          "elapsed_seconds": 7.674,
+          "calibrations": 0,
+          "Monte_Carlo": 0
+        }
+      },
+      "EFA_native_partial": {
+        "passed": true,
+        "gates": {
+          "all_rows": true,
+          "probability": true,
+          "coordinates": true,
+          "theta": true,
+          "covariance": true,
+          "objective": true,
+          "uncertainty": true
+        },
+        "rows": 32,
+        "refusals": 0,
+        "R_code_counts": {
+          "1": 32
+        },
+        "theta_max": 3.800124337427491e-8,
+        "SD_max": 5.1240731657742344e-9,
+        "standardized_covariance_max": 1.9052969710332492e-8,
+        "objective_max": 5.3290705182007514e-14,
+        "probability_max": 6.661338147750939e-16,
+        "R_KKT_max": 9.037495751762492e-10,
+        "Python_KKT_max": 1.501232997913604e-7,
+        "timing": {
+          "CPU_seconds": 11.443,
+          "elapsed_seconds": 11.514,
+          "calibrations": 0,
+          "Monte_Carlo": 0
+        }
+      }
+    },
+    "new_calibrations": 0,
+    "new_Python_scoring": 0,
+    "Monte_Carlo": 0,
+    "passed": true
+  },
+  "run": 47663852846,
+  "job": 146127272014,
+  "protocol": "MASTER_CANONICAL_ROOT_PROTOCOL.json",
+  "R_CPU_cumulative_once": 11.443,
+  "new_Python_scoring": 0,
+  "itemfits": 0,
+  "MC": 0,
+  "source_reference": "Actual mirt1.48 probtrace/iteminfo; nleqslv3.3.7 exact canonical Jacobian; archived R PORT endpoints used as independent R starts",
+  "previous_failed_runs_preserved": [
+    47594019176,
+    47595024920,
+    47635491325
+  ],
+  "interpretation": "New root success never relabels old solver failures. Full determinant weighting, physical weighted curvature covariance; no Fisher/sampling/coverage substitution.",
+  "raw_location": "Actions only; no new person-score/covariance rows in Git"
+}
