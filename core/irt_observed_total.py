@@ -1,6 +1,6 @@
 """Exact observed-item total-score posterior; no pattern-EAP substitution or fitting."""
 import numpy as np
-from scipy.special import logsumexp
+from scipy.special import logsumexp, roots_hermitenorm
 
 def rsm_total_grid(steps, sigma, masks, n_quadpts=241):
     b=np.asarray(steps,float);sigma=float(sigma)
@@ -11,7 +11,7 @@ def rsm_total_grid(steps, sigma, masks, n_quadpts=241):
         raise ValueError("Unsupported exact-convolution dimensions/quadrature.")
     masks=sorted(set(map(int,masks)))
     if any(k<=0 or k>=2**J for k in masks):raise ValueError("Nonempty observed-item masks required.")
-    z,w=np.polynomial.hermite.hermgauss(n_quadpts);theta=np.sqrt(2)*sigma*z;w=w/np.sqrt(np.pi)
+    z,w=roots_hermitenorm(n_quadpts);theta=sigma*z;w=w/np.sqrt(2*np.pi)
     cum=np.c_[np.zeros(J),np.cumsum(b,axis=1)]
     eta=theta[:,None,None]*np.arange(m+1)[None,None,:]-cum[None,:,:]
     p=np.exp(eta-logsumexp(eta,axis=2,keepdims=True))

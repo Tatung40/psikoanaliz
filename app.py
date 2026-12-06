@@ -858,6 +858,7 @@ elif selected_page == "7. Güvenirlik & Ölçme Hatası":
             {"Metrik": "İki-Yarı (Tek-Çift) Spearman-Brown", "Değer": rel.get("spearman_brown_odd_even"), "Açıklama": "Test yarısı eşdeğerlik kestirimi"},
             {"Metrik": "Guttman Split-Half (λ4)", "Değer": rel.get("guttman_lambda4"), "Açıklama": "Yarı-test varyans temelli güvenirlik"},
             {"Metrik": "McDonald Omega (ω_t)", "Değer": rel.get("mcdonald_omega") if rel.get("mcdonald_omega") else "-", "Açıklama": "Standardize maddelerde tek faktörlü ML faktör analizi; Heywood/yakınsamama durumunda raporlanmaz. Sayısal; sertifikalı değildir"},
+            {"Metrik": "McDonald Omega — ham toplam (ω_t)", "Değer": rel.get("mcdonald_omega_raw") if rel.get("mcdonald_omega_raw") is not None else "-", "Açıklama": "Tam yanıtların ham toplamına ait tek faktörlü omega; standartlaştırılmış omega ile farklıdır. Heywood/yakınsamama durumunda bastırılır; kategorik omega veya GA değildir."},
             {"Metrik": "Maddeler Arası Ort. Korelasyon", "Değer": rel.get("mean_inter_item_r"), "Açıklama": "Tüm madde ikililerinin Pearson korelasyon ortalaması"},
             {"Metrik": "Ölçmenin Standart Hatası (SEM)", "Değer": rel.get("sem"), "Açıklama": "Bireysel ölçüm hatası standart sapması"},
             {"Metrik": "Feldt (1969) %95 Alfa Güven Aralığı", "Değer": f"[{rel.get('alpha_ci_lower')}, {rel.get('alpha_ci_upper')}]", "Açıklama": "F-dağılımı temelli kuramsal güven aralığı"}

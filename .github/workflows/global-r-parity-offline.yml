@@ -1,0 +1,37 @@
+name: Global parity cached recovery and archived evidence, no R
+on:
+  push:
+    branches: [development/global-r-parity-final]
+    paths: ['validation/global_output_closure/MASTER_OFFLINE_REQUEST.json']
+permissions: {contents: read, actions: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1'}
+jobs:
+  cached-RSM-and-archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 337532e544c7a35b44ea6fe800fb90601e3d35ca
+          path: q4-archive
+          sparse-checkout: |
+            validation/evidence/p9_1pl_common_se
+            core/irt_common_a_inference.py
+            validation/common_a_se_study.py
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - uses: actions/download-artifact@v4
+        with: {name: master-RSM-raw, run-id: 47632717491, github-token: "${{ github.token }}", path: validation-output/master/rsm}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'ctt-*', run-id: 45826745448, github-token: "${{ github.token }}", path: validation-output/master/ctt, merge-multiple: true}
+      - run: python -m pip install -r requirements.txt pytest
+      - name: Offline only; completed R never rerun
+        run: |
+          python validation/global_output_closure/master_compare_rsm.py
+          python validation/global_output_closure/master_archive_audit.py
+          python -m pytest -q tests/test_master_ctt_raw_omega.py --tb=short
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: master-offline-recovery, path: "validation-output/master"}

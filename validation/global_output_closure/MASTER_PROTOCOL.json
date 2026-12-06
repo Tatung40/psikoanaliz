@@ -67,5 +67,10 @@
   "expensive_MIRT_campaign_requires_approval": true,
   "no_external_communications": true,
   "no_private_person_publication": true,
-  "platform_exhaustive": false
+  "platform_exhaustive": false,
+  "archived_reuse": {
+    "PR144": "Verify4300existingrawrecords+hashes+sourcecompatibility; nofit/simulation/rerun",
+    "PR201_203": "ReadexistingCTT12x1000datasetrecords and independentRreference; port only rawomega sameFA transform, numerical test against existingR; no blanketCERTIFIED promotion without dependency/source/scopeproof"
+  },
+  "audit_reservation_CPU_seconds": 120
 }
