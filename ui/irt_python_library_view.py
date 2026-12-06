@@ -26,12 +26,15 @@ def _data_fingerprint(frame):
 def _csv(frame):return safe_frame(frame).to_csv(index=False).encode('utf-8-sig')
 
 
-def _person_table(saved, responses, model, identifiers=None, method='EAP'):
+def _person_table(saved, responses, model, identifiers=None, method='EAP', *, score_weights=None):
     """Session-local derived scores; person controls never enter the item-fit key."""
     key=(saved['key'],SCORING_VERSION,model,method,id(saved['outcome'].fit))
     if model in ('GRM','PCM','GPCM','NRM') and method!='EAP':
         from core.irt_polytomous_methods import SCORING_VERSION as poly_version
         key+=(poly_version,)
+    if model=='NRM' and method=='EAPsum':
+        from core.irt_nominal_total import fingerprint
+        key+=('nominal-weighted-total',fingerprint(),repr(np.asarray(score_weights).tolist()),repr(list(identifiers)if identifiers is not None else None),hashlib.sha256(np.asarray(responses,float).tobytes()).hexdigest())
     cache=st.session_state.setdefault('python_mirt_person_scores',{})
     sources=st.session_state.setdefault('python_mirt_person_score_sources',{})
     from core.reproducible import _ACTIVE
@@ -48,7 +51,10 @@ def _person_table(saved, responses, model, identifiers=None, method='EAP'):
         # from the existing fitted outcome; never re-run item calibration.
         cache.pop(key,None)
         sources.pop(key,None)
-    if method=='EAP' and getattr(saved['outcome'],'masked_profile',None):
+    if model=='NRM' and method=='EAPsum':
+        from core.reproducible import public_call
+        people=public_call('core.irt_nominal_total','person_scores',saved['outcome'],responses,score_weights=np.asarray(score_weights,float),identifiers=identifiers)
+    elif method=='EAP' and getattr(saved['outcome'],'masked_profile',None):
         from core.reproducible import public_call
         people=public_call('core.irt_masked_univariate','observed_EAP',saved['outcome'],responses,identifiers=identifiers)
     elif method=='EAP':
@@ -102,7 +108,7 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
                 for name,label in chart_options.items()}
     estimation='ML';categories=None;labels=();multi=False
     common_discrimination=model=='1PL'
-    person_method='EAP'
+    person_method='EAP';score_weights=None
     if model=='1PL':
         profile=st.radio('1PL tanımlaması',['Ortak a','Sabit a = 1'],key='python_mirt_profile_1PL',horizontal=True)
         common_discrimination=profile=='Ortak a'
@@ -110,7 +116,7 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
         estimation=st.radio('Madde Parametresi Kestirimi',['ML','MAP'],key=f'python_mirt_estimation_{model}',horizontal=True)
     if model in ('1PL','2PL','3PL','4PL'):
         person_method=st.radio('Birey Yetenek Kestirimi',['EAP','MAP','MLE','WLE','EAPsum'],key=f'python_mirt_person_method_{model}',horizontal=True)
-    if model in ('GRM','PCM','GPCM','NRM'):
+    if model in ('GRM','PCM','GPCM'):
         from core.irt_polytomous_methods import supported_methods
         person_method=st.radio('Birey Yetenek Kestirimi',supported_methods(model),key=f'python_mirt_person_method_{model}',horizontal=True)
     if model=='Rasch':st.info('Rasch: a=1; θ~N(0,1). Yerel serbest-σ Rasch ekranından ayrıdır.')
@@ -128,6 +134,16 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
     if model=='NRM':
         raw_labels=st.text_input('Nominal kategoriler (kod sırası; başarı sırası değil)',value='A,B,C,D',key='python_mirt_nominal_labels')
         labels=tuple(v.strip().upper() for v in raw_labels.split(','));categories=len(labels)
+        from core.irt_polytomous_methods import supported_methods
+        from core.irt_nominal_total import available as nominal_total_available
+        methods=supported_methods(model)
+        if len(cols)==8 and len(labels)==4 and nominal_total_available() and st.checkbox('Kategorilere ait anlamlı puanları açıkça tanımlamak istiyorum',key='python_mirt_nominal_score_declared'):
+            supplied=st.data_editor(pd.DataFrame(np.nan,index=cols,columns=labels),key='python_mirt_nominal_score_weights')
+            candidate=supplied.to_numpy(float)
+            if np.array_equal(np.sort(candidate,axis=1),np.tile([0,1,3,4],(8,1))):
+                score_weights=candidate;methods=methods+['EAPsum']
+            else:st.warning('Her madde için kategori sırasındaki 0, 1, 3 ve 4 puanlarını açıkça girin; boş değerlerden sıra puanı üretilmez.')
+        person_method=st.radio('Birey Yetenek Kestirimi',methods,key='python_mirt_person_method_NRM',horizontal=True)
     elif model not in BINARY:
         numeric=data[cols].apply(pd.to_numeric,errors='coerce') if cols else pd.DataFrame()
         maximum=numeric.max().max() if not numeric.empty else 2
@@ -358,7 +374,7 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
                     'Yetenek (θ)':raw_people['θ'],'SH (θ)':raw_people['Posterior SD'],'Yöntem':'EAP','Model':model})
             elif model in ('1PL','2PL','3PL','4PL','GRM','PCM','GPCM','NRM'):
                 # Same fit + same scoring version -> reuse the scored table so a plain rerun keeps the Word cache.
-                people=_person_table(saved,x.to_numpy(),model,ids,person_method)
+                people=_person_table(saved,x.to_numpy(),model,ids,person_method,score_weights=score_weights)
             else:people=person_abilities(x.to_numpy(),report.curves,model=model,identifiers=ids)
             st.dataframe(safe_frame(people).round(4),hide_index=True,use_container_width=True)
             st.download_button('Birey yetenekleri — CSV',_csv(people),
@@ -473,6 +489,9 @@ def _binary_extras(saved,report,data,x,cols,id_col,model,rasch_tables,*,people=N
         store=st.session_state.setdefault('python_mirt_bundle',{})
         entry=store.get(model)
         bundle_key=(saved['key'],SCORING_VERSION,person_method) if model in ('1PL','2PL','3PL','4PL','GRM','PCM','GPCM','NRM') else saved['key']
+        if model=='NRM' and person_method=='EAPsum':
+            from core.irt_nominal_total import fingerprint as nominal_fingerprint
+            bundle_key+=('nominal-weighted-total',nominal_fingerprint(),_data_fingerprint(people)if people is not None else None)
         if _additional_map(saved['outcome']):
             from core.irt_binary_map_curvature import cache_fingerprint as map_fingerprint
             bundle_key+=('map-curvature-v1',map_fingerprint())
