@@ -1,0 +1,31 @@
+name: Global R parity completed MFRM item latent proofs archive only
+on:
+  push:
+    branches: [development/global-r-parity-final]
+    paths: ['validation/global_output_closure/MASTER_SECOND_MFRM_SAFE_ARCHIVE_REQUEST.json']
+permissions: {contents: read, actions: read}
+jobs:
+  cached-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - uses: actions/download-artifact@v4
+        with: {name: master-second-new-MFRM-analytic-raw, run-id: 47703082878, github-token: "${{ github.token }}", path: validation-output/master/second_mfrm_archive/three_complete}
+      - uses: actions/download-artifact@v4
+        with: {name: master-second-new-MFRM-analytic-comparison, run-id: 47703082878, github-token: "${{ github.token }}", path: validation-output/master/second_mfrm_archive/three_complete}
+      - uses: actions/download-artifact@v4
+        with: {name: master-second-MFRM-three_missing-raw, run-id: 47703715487, github-token: "${{ github.token }}", path: validation-output/master/second_mfrm_archive/three_missing}
+      - uses: actions/download-artifact@v4
+        with: {name: master-second-MFRM-three_missing-comparison, run-id: 47703715487, github-token: "${{ github.token }}", path: validation-output/master/second_mfrm_archive/three_missing}
+      - uses: actions/download-artifact@v4
+        with: {name: master-second-MFRM-four_complete-raw, run-id: 47703715487, github-token: "${{ github.token }}", path: validation-output/master/second_mfrm_archive/four_complete}
+      - uses: actions/download-artifact@v4
+        with: {name: master-second-MFRM-four_complete-comparison, run-id: 47703715487, github-token: "${{ github.token }}", path: validation-output/master/second_mfrm_archive/four_complete}
+      - uses: actions/download-artifact@v4
+        with: {name: master-second-MFRM-four_missing-raw, run-id: 47703715487, github-token: "${{ github.token }}", path: validation-output/master/second_mfrm_archive/four_missing}
+      - uses: actions/download-artifact@v4
+        with: {name: master-second-MFRM-four_missing-comparison, run-id: 47703715487, github-token: "${{ github.token }}", path: validation-output/master/second_mfrm_archive/four_missing}
+      - run: python validation/global_output_closure/second_mfrm_safe_archive.py
