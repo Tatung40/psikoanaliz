@@ -58,6 +58,7 @@ def test_real_GPCM_first_click_downloads_replay_and_no_refit(tmp_path,monkeypatc
  app.run();app.button(key="python_mirt_start_GPCM").click().run()
  assert not app.exception,[e.value for e in app.exception];assert calls==["GPCM"]
  saved=app.session_state["python_mirt_fit_GPCM"];out=saved["outcome"];trace=out.masked_profile["joint_refinement"]
+ assert saved["global_calibration_profile"]["selection"]=="registered observed-ML joint continuation"
  assert trace["accepted"]and not trace["original_EM_converged"]and trace["iterations"]<=200 and trace["score_per_person"]<=1e-5
  assert out.fit.aic==pytest.approx(-2*out.fit.log_likelihood+2*out.fit.n_parameters,abs=1e-10)
  assert out.fit.n_iterations==trace["original_EM_iterations"]+trace["iterations"]

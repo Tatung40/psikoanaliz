@@ -212,6 +212,8 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
                     outcome,refinement=public_call('core.irt_4pl_ml_refine','refine_outcome',outcome,x.to_numpy())
             saved=dict(key=key,outcome=outcome,multistart=multistart_result,refinement_4pl_ml=refinement,
                        global_calibration_profile={"start":"native default","acceleration":"none","selection":"single fit"} if not multi else None)
+            if partial and model=='GPCM':
+                saved['global_calibration_profile']={'start':'native default EM endpoint','acceleration':'none','selection':'registered observed-ML joint continuation','refinement':getattr(outcome,'masked_profile',{}).get('joint_refinement')}
             st.session_state[f'python_mirt_fit_{model}']=saved
         except Exception as e:
             saved=None;st.error(f'Kestirim yapılamadı: {e}')

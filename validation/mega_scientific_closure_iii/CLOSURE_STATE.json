@@ -1,8 +1,8 @@
 {
-  "phase": "PRODUCTION_ACCEPTANCE_REQUESTED",
+  "phase": "PRODUCTION_COLLECTION_RECOVERY_REQUESTED",
   "baseline": "0490e7118e2fef5cfcf1e737fb05982d843323f3",
   "branch": "development/mega-scientific-closure-iii",
-  "own_parent": "fe903ec6b5e9ac791ec9f330929d68c0951c2f95",
+  "own_parent": "33ba20a0e91f55f1cfe2947bb0a044853ddc5150",
   "protocol": "09a874815f89207fc6adbc4ca51c90405061c2ce",
   "reference_run": 47594019176,
   "WLE_job": 145906707157,
@@ -54,6 +54,17 @@
     "Native_joint_plus_information": 8.187234136,
     "R_PORT_process": 57.921219
   },
-  "threePL_reference": "No completed R_INFORMATION after bounded PORT run; WITHHELD, no retry. Cached exact diagnostics requested.",
-  "inventory_generation": "Only after actual production acceptance. Baseline699 unchanged until generator."
+  "threePL_reference": "Actual360s process timeout; no completed R_INFORMATION or optimizer termination record, UNKNOWN optimizer outcome, WITHHELD/no retry",
+  "inventory_generation": "Only after actual production acceptance. Baseline699 unchanged until generator.",
+  "initial_production_run": 47607999916,
+  "initial_production_job": 145950929685,
+  "initial_acceptance_tests_executed": 0,
+  "initial_software_fit_calls": 0,
+  "initial_failure": "pytest imported same-basename production_contract.py from two validation directories; collection error before tests; importlib mode fixes namespace only",
+  "production_request_revision": 2,
+  "threePL_diag_archive_run": 47607999894,
+  "threePL_diag_archive_job": 145950929764,
+  "total_measured_reference_CPU_seconds": 486.25230347799993,
+  "charged_CPU_ceiling": 518,
+  "remaining_original_CPU_seconds": 6682
 }

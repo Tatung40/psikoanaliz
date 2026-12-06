@@ -2,7 +2,7 @@
 import json,os,subprocess,time,xml.etree.ElementTree as ET
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];d=ROOT/"validation-output/megaIII-software";d.mkdir(parents=True,exist_ok=True)
-cmd=["python","-m","pytest","-q","-x","validation/mega_scientific_closure_iii/production_contract.py","validation/mega_scientific_closure_ii/production_contract.py::test_preserved_unsupported_profiles_and_inference","--junitxml="+str(d/"junit.xml"),"--tb=short"]
+cmd=["python","-m","pytest","-q","-x","--import-mode=importlib","validation/mega_scientific_closure_iii/production_contract.py","validation/mega_scientific_closure_ii/production_contract.py::test_preserved_unsupported_profiles_and_inference","--junitxml="+str(d/"junit.xml"),"--tb=short"]
 t=time.perf_counter()
 with(d/"pytest.log").open("w")as f:
  p=subprocess.run(cmd,cwd=ROOT,stdout=f,stderr=subprocess.STDOUT,timeout=600)

@@ -1,8 +1,8 @@
 {
   "original_CPU_seconds": 7200,
   "reference_CPU_measured": 60.162027342,
-  "accounted_CPU_ceiling": 81,
-  "remaining_CPU_conservative": 7119,
+  "accounted_CPU_ceiling": 518,
+  "remaining_CPU_conservative": 6682,
   "ledger": [
     {
       "run": 47595024920,
@@ -78,5 +78,71 @@
     }
   ],
   "note": "Use cumulative WLE max50.966 only once; preserve all prior costs. Single-thread named step wall time is a conservative upper bound, not measured active time.",
-  "timestamp_resolution_reserve_seconds": 12
+  "timestamp_resolution_reserve_seconds": 12,
+  "A3_measured_CPU_seconds": 426.09027613599994,
+  "total_measured_reference_CPU_seconds": 486.25230347799993,
+  "A3": {
+    "Native_GPCM_joint_and_information_CPU": 8.187234136,
+    "R_GPCM_PORT_process_CPU": 57.921219,
+    "R_3PL_PORT_process_CPU": 359.98182299999996,
+    "threePL_timed_out": true
+  },
+  "A3_budget_charge": 437,
+  "A3_ledger": [
+    {
+      "run": 47605497231,
+      "job": 145943035714,
+      "steps": [
+        {
+          "name": "Reuse only original saved unsuccessful profile, no old R outputs as new",
+          "wall_seconds": 1,
+          "timestamp_resolution_reserve": 1,
+          "charged_CPU_ceiling": 2
+        },
+        {
+          "name": "One independent documented R PORT calibration if prerequisite passes",
+          "wall_seconds": 360,
+          "timestamp_resolution_reserve": 1,
+          "charged_CPU_ceiling": 361
+        },
+        {
+          "name": "Run python validation/mega_scientific_closure_iii/compare_port.py",
+          "wall_seconds": 1,
+          "timestamp_resolution_reserve": 1,
+          "charged_CPU_ceiling": 2
+        }
+      ]
+    },
+    {
+      "run": 47605497231,
+      "job": 145943036179,
+      "steps": [
+        {
+          "name": "Reuse only original saved unsuccessful profile, no old R outputs as new",
+          "wall_seconds": 0,
+          "timestamp_resolution_reserve": 1,
+          "charged_CPU_ceiling": 1
+        },
+        {
+          "name": "One bounded GPCM marginal continuation only; reuse successful 3PL Native fit",
+          "wall_seconds": 10,
+          "timestamp_resolution_reserve": 1,
+          "charged_CPU_ceiling": 11
+        },
+        {
+          "name": "One independent documented R PORT calibration if prerequisite passes",
+          "wall_seconds": 58,
+          "timestamp_resolution_reserve": 1,
+          "charged_CPU_ceiling": 59
+        },
+        {
+          "name": "Run python validation/mega_scientific_closure_iii/compare_port.py",
+          "wall_seconds": 0,
+          "timestamp_resolution_reserve": 1,
+          "charged_CPU_ceiling": 1
+        }
+      ]
+    }
+  ],
+  "science_closed": true
 }

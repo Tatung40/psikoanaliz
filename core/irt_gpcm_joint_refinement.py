@@ -44,7 +44,7 @@ def refine(fit,responses):
  opt=minimize(objective,v,jac="3-point",method="L-BFGS-B",bounds=bounds,callback=callback,options=dict(maxiter=200,ftol=1e-12,gtol=1e-8,maxls=30))
  value=fun(opt.x);residual=score(opt.x)
  if not opt.success or value<before-1e-10 or residual>1e-5 or not np.isfinite(opt.x).all():raise ValueError("Ortak ML yakınsama/olabilirlik/durağanlık kapısı geçmedi; yeni sonuç gösterilmez.")
- apply(cfg,m,opt.x);out=FitResult.from_dict(fit.to_dict(include_standard_errors=False));out.model=m
+ apply(cfg,m,opt.x);m._is_fitted=True;out=FitResult.from_dict(fit.to_dict(include_standard_errors=False));out.model=m
  out.log_likelihood=float(value);out.converged=True;out.n_iterations=int(fit.n_iterations)+int(opt.nit)
  out.aic=-2*value+2*out.n_parameters;out.bic=-2*value+np.log(out.n_observations)*out.n_parameters
  trace=dict(accepted=True,path="Aynı gözlenen ML: arşivlenmiş EM son noktasından sınırlı ortak iyileştirme",original_EM_converged=bool(fit.converged),original_EM_iterations=int(fit.n_iterations),iterations=int(opt.nit),max_iter=200,max_seconds=120,logLik_gain=float(value-before),score_per_person=residual,optimizer_calls=1,CPU_seconds=time.process_time()-cpu)
