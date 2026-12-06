@@ -50,6 +50,8 @@ st.session_state["_master_rec"]=rec
  np.testing.assert_allclose(pd.read_csv(tmp_path/"actual_cov.csv",index_col=0),V,atol=1e-8,rtol=0)
  np.testing.assert_allclose(pd.read_csv(tmp_path/"actual_people.csv").select_dtypes("number"),people.select_dtypes("number"),atol=1e-8,rtol=0)
  # Rerun uses the actual session result; no extra point computation.
+ import ui.mfrm_archived_view as view
+ monkeypatch.setattr(view,"exports",lambda *a,**k:(_ for _ in ()).throw(AssertionError("Unexpected export regeneration")))
  app.run();assert not app.exception
  assert app.session_state["mfrm_archived_result"][1]is result
 

@@ -4,6 +4,8 @@ from pathlib import Path
 import numpy as np,pandas as pd
 from core import mfrm as M
 ROOT=Path(__file__).resolve().parents[1]
+def fingerprint():
+ return tuple(hashlib.sha256(p.read_bytes()).hexdigest()for p in(Path(__file__),ROOT/"validation/global_output_closure/MASTER_MFRM_ARCHIVED_EVIDENCE.json",ROOT/"examples/mfrm/four_facet.csv"))
 def archived_point(data, person="person_id",item="item_id",rater="rater_id",score="score",task="task_id",show_ids=False):
  """Only the exact public complete fixture; no automatic engine substitution."""
  d,report=M.prepare(data,person,item,rater,score,extra=(task,))

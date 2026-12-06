@@ -38,16 +38,18 @@ def render():
  if not st.checkbox("Mevcut dört yüzeyli örneğin doğrulanmış nokta çıktılarını göster",value=False,key="mfrm_archived_mode"):return False
  st.warning("Bu seçenek yalnız mevcut örneğin önceden kestirilmiş parametrelerini kullanır. Yeni veri kalibrasyonu, güven aralığı veya etkileşim sonucu üretmez.")
  show=st.checkbox("Örnek birey kimliklerini göster",value=False,key="mfrm_archived_ids")
+ key=(show,mfrm_archived.fingerprint())
  if st.button("Örnek çıktıları oluştur",key="mfrm_archived_run"):
   from core.reproducible import public_call
   data=pd.read_csv(ROOT/"examples/mfrm/four_facet.csv")
-  st.session_state["mfrm_archived_result"]=(show,public_call("core.mfrm_archived","archived_point",data,show_ids=show))
+  packet=public_call("core.mfrm_archived","archived_point",data,show_ids=show)
+  st.session_state["mfrm_archived_result"]=(key,packet,exports(packet))
  saved=st.session_state.get("mfrm_archived_result")
- if saved and saved[0]==show:
+ if saved and saved[0]==key:
   packet=saved[1]
   for note in packet["metadata"]["notes"]:st.warning(note)
   for name,t in packet["tables"].items():st.dataframe(t)
-  files=exports(packet)
+  files=saved[2]
   st.image(files["category_probabilities.png"])
   st.download_button("CSV indir",files["Parameters.csv"],"mfrm_parameters.csv",key="mfrm_archived_csv",on_click="ignore")
   st.download_button("XLSX indir",files["mfrm_archived.xlsx"],"mfrm_archived.xlsx",key="mfrm_archived_xlsx",on_click="ignore")
