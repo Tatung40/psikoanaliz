@@ -1,0 +1,80 @@
+{
+  "original_R_run": 47594019176,
+  "original_R_job": 145906707157,
+  "raw_before_compare_artifact": 15963508326,
+  "cached_only_summary_run": 47595024920,
+  "cached_only_summary_job": 145909884274,
+  "no_R_rerun": true,
+  "original_numpy_bool_failure_preserved": true,
+  "decision": "BOTH WITHHELD; no partial reference after failed complete prerequisite; no new WLE numerical/inferential cell",
+  "summary": {
+    "cases": {
+      "M255_fixed": {
+        "passed": false,
+        "gates": {
+          "all_rows": false,
+          "probability": true,
+          "coordinates": true,
+          "theta": true,
+          "covariance": true,
+          "objective": true,
+          "uncertainty": true
+        },
+        "rows": 32,
+        "refusals": 1,
+        "R_code_counts": {
+          "1": 31
+        },
+        "theta_max": 1.1348930462062867e-7,
+        "SD_max": 0.000006990703003639798,
+        "standardized_covariance_max": 0.000033976928804022444,
+        "objective_max": 6.217248937900877e-14,
+        "probability_max": 9.992007221626409e-16,
+        "R_KKT_max": 9.405214385083127e-10,
+        "Python_KKT_max": 0.0000010627437052601607,
+        "timing": {
+          "CPU_seconds": 21.951,
+          "elapsed_seconds": 22.267,
+          "calibrations": 0,
+          "Monte_Carlo": 0
+        }
+      },
+      "EFA_fixed": {
+        "passed": false,
+        "gates": {
+          "all_rows": false,
+          "probability": true,
+          "coordinates": true,
+          "theta": true,
+          "covariance": false,
+          "objective": true,
+          "uncertainty": false
+        },
+        "rows": 32,
+        "refusals": 5,
+        "R_code_counts": {
+          "1": 27,
+          "3": 5
+        },
+        "theta_max": 4.8584259726425216e-8,
+        "SD_max": 0.0046842643538280715,
+        "standardized_covariance_max": 0.021817021801605958,
+        "objective_max": 4.618527782440651e-14,
+        "probability_max": 8.881784197001252e-16,
+        "R_KKT_max": 5.051495121505267e-9,
+        "Python_KKT_max": 2.155370025513914e-7,
+        "timing": {
+          "CPU_seconds": 50.966,
+          "elapsed_seconds": 51.511,
+          "calibrations": 0,
+          "Monte_Carlo": 0
+        }
+      }
+    },
+    "new_calibrations": 0,
+    "new_Python_scoring": 0,
+    "Monte_Carlo": 0,
+    "passed": false
+  },
+  "timing_note": "R TIMING cumulative across profiles; total referenceCPU50.966s, do not sum cumulative entries. Original nlm/EFA negative evidence retained."
+}

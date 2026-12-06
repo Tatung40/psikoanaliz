@@ -1,0 +1,82 @@
+{
+  "original_CPU_seconds": 7200,
+  "reference_CPU_measured": 60.162027342,
+  "accounted_CPU_ceiling": 81,
+  "remaining_CPU_conservative": 7119,
+  "ledger": [
+    {
+      "run": 47595024920,
+      "job": 145909884274,
+      "steps": [
+        {
+          "name": "Repair scalar numpy bool summary only, original raw R and all gates reused",
+          "seconds": 0
+        }
+      ]
+    },
+    {
+      "run": 47594336064,
+      "job": 145907693771,
+      "steps": [
+        {
+          "name": "Restore immutable item-only center",
+          "seconds": 0
+        },
+        {
+          "name": "Run timeout 150s Rscript validation/mega_scientific_closure_iii/exact_intervals.R validation-output/megaIII/exact",
+          "seconds": 0
+        },
+        {
+          "name": "Raw before comparison",
+          "seconds": 2
+        },
+        {
+          "name": "Run timeout 150s python validation/mega_scientific_closure_iii/compare_exact.py",
+          "seconds": 0
+        }
+      ]
+    },
+    {
+      "run": 47594019176,
+      "job": 145906707157,
+      "steps": [
+        {
+          "name": "Reuse original Python scores, fixed item parameters and synthetic inputs",
+          "seconds": 0
+        },
+        {
+          "name": "One independent root solver reference, no fits or optimizer retries",
+          "seconds": 53
+        },
+        {
+          "name": "Persist raw before comparison",
+          "seconds": 1
+        },
+        {
+          "name": "Run python validation/mega_scientific_closure_iii/compare_wle.py",
+          "seconds": 1
+        }
+      ]
+    },
+    {
+      "run": 47594019176,
+      "job": 145906707590,
+      "steps": [
+        {
+          "name": "Parse then one none attempt per failed original TAM profile, original 60s bound",
+          "seconds": 10
+        },
+        {
+          "name": "Persist raw before comparison",
+          "seconds": 2
+        },
+        {
+          "name": "Run python validation/mega_scientific_closure_iii/compare_mfrm.py",
+          "seconds": 0
+        }
+      ]
+    }
+  ],
+  "note": "Use cumulative WLE max50.966 only once; preserve all prior costs. Single-thread named step wall time is a conservative upper bound, not measured active time.",
+  "timestamp_resolution_reserve_seconds": 12
+}
