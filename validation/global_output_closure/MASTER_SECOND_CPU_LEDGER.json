@@ -4,7 +4,7 @@
   "opened_at": "2026-12-06 20:15:38 UTC",
   "previous_tranche_ledger": "MASTER_CPU_LEDGER.json",
   "previous_tranche_not_reset": true,
-  "known_measured_scientific_CPU_seconds": 13.033646978,
+  "known_measured_scientific_CPU_seconds": 20.456008704,
   "measured_processes": [
     {
       "phase": "Independent PCM analytic R Newton",
@@ -20,17 +20,32 @@
       "R_CPU": 1.995,
       "itemfits": 0,
       "MC": 0
+    },
+    {
+      "phase": "New3facet pilot",
+      "run": 47702090057,
+      "Native_CPU": 0.264361726,
+      "R_CPU": 5.054,
+      "Native_calibrations": 1,
+      "R_calibrations": 1,
+      "summary_failure_preserved": true
+    },
+    {
+      "phase": "Different analytic full information recovery only",
+      "run": 47703082878,
+      "R_CPU": 2.104,
+      "new_calibrations": 0
     }
   ],
   "conservative_reservations": [
     {
-      "phase": "Novel native GH-MML MFRM cheap pilot independent R",
-      "seconds": 240
+      "phase": "Three novel connected MFRM expansion profiles",
+      "seconds": 720
     }
   ],
   "remaining_before_scientific_execution": 7200,
   "ordinary_CI_and_infrastructure_separate": true,
   "claude_experimental_MG4PL_excluded": true,
-  "unencumbered_seconds": 6946.966353022,
-  "remaining_measured_seconds": 7186.966353022
+  "unencumbered_seconds": 6459.543991296,
+  "remaining_measured_seconds": 7179.543991296
 }

@@ -1,0 +1,55 @@
+{
+  "pilot_run": 47702090057,
+  "pilot_analytic_recovery": 47703082878,
+  "pilot_pass": {
+    "SE": 2.6040281042583047e-13,
+    "stdcov": 5.9443026199783795e-12
+  },
+  "no_pilot_repeat": true,
+  "cases": [
+    {
+      "id": "three_missing",
+      "seed": 219408,
+      "N": 105,
+      "levels": [
+        4,
+        3
+      ],
+      "missing": "20% connected deterministic cells"
+    },
+    {
+      "id": "four_complete",
+      "seed": 219409,
+      "N": 120,
+      "levels": [
+        4,
+        3,
+        2
+      ],
+      "missing": false
+    },
+    {
+      "id": "four_missing",
+      "seed": 219410,
+      "N": 120,
+      "levels": [
+        4,
+        3,
+        2
+      ],
+      "missing": "20% connected deterministic cells"
+    }
+  ],
+  "methods": "Same prospective GH61 MML and analytic full joint R information; actual mirt probtrace and cold nlminb",
+  "unchanged_original_gates": true,
+  "per_case_CPU_bound": 240,
+  "parallel_cases": 3,
+  "single_thread_each": true,
+  "new_calibrations_per_case": {
+    "Native": 1,
+    "R": 1
+  },
+  "MC": 0,
+  "raw_before_parse": true,
+  "new_interaction_optimization": false
+}

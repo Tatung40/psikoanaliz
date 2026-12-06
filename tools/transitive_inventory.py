@@ -27,12 +27,15 @@ class Audit:
    pkg=current.rsplit(".",1)[0]if "."in current else""
    sibling=(pkg+"."if pkg else"")+name
    if sibling in self.files:return [sibling],True,"script-local"
+  candidates=[n for n in self.files if n.endswith("."+name)]
+  if candidates:return sorted(candidates),True,"search-path-candidates"
   return [],False,"unresolved"
  def add(self,source,name,line,kind,context):
   if not name:return False
   targets,exists,mode=self.resolve(name,source)
   if exists:
    for target in targets:self.edges.append(dict(source=source,target=target,line=line,kind=kind,resolution=mode,context=context))
+   if mode=="search-path-candidates":self.risks.append(dict(source=source,line=line,kind="repository basename candidates require invocation-path adjudication",expression=name,candidates=targets,confirmed_defect=False))
    if mode=="script-local":self.risks.append(dict(source=source,line=line,kind="script-local import depends on invocation path",expression=name,confirmed_defect=False))
    return True
   if name.split(".")[0]in self.top:
