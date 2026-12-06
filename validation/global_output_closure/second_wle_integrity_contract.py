@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 from types import SimpleNamespace
 import numpy as np,pytest
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path(__file__).resolve().parents[2]
 def test_all128_existing_R_roots_in_original_coordinates_no_solver_rerun():
  from core.irt_mirt_weighted import archived_point
  from validation.global_output_batch2.mirt_wle_kernel import objective
