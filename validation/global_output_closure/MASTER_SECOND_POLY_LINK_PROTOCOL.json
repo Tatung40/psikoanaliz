@@ -1,0 +1,51 @@
+{
+  "models": [
+    "GRM",
+    "GPCM"
+  ],
+  "cohorts": "Reuse actual two public independent complete cohorts from successful PCM run47639444985; their PCM calibrations are not repeated. New GRM/GPCM calibrations are distinct necessary models.",
+  "profile": {
+    "N": 500,
+    "J": 8,
+    "C": 4,
+    "estimation": "ML",
+    "latent": "fixed N01",
+    "GH": 61,
+    "max_iter": 1000,
+    "tol": 1e-8,
+    "priors": null
+  },
+  "new_Native_calibrations_max": 4,
+  "new_R_calibrations": 0,
+  "reference": "Actual mirt1.48 probtrace and numDeriv full marginal-ML information at actual new stationary centers, independent analytic R Newton curve optimization, implicit full covariance derivative",
+  "methods": [
+    "Haebara",
+    "Stocking-Lord"
+  ],
+  "all_anchors": 8,
+  "D": 1,
+  "curve_grid": "GH30 N01",
+  "cross_form_covariance": "0 only because existing public cohorts independent, runtime explicit owner declaration still required",
+  "gates": {
+    "center": 1e-12,
+    "probability": 1e-10,
+    "Jacobian": 1e-8,
+    "score_per_person": 0.00001,
+    "condition": 100000000,
+    "SE_abs": 0.00001,
+    "SE_rel": 0.001,
+    "stdcov": 0.001,
+    "Richardson": 0.001,
+    "AB": 0.00001,
+    "link_gradient": 1e-8,
+    "independent_R_link_gradient": 1e-10
+  },
+  "model_CPU_bound": 420,
+  "total_CPU_reservation": 840,
+  "parallel_models": 2,
+  "single_thread": true,
+  "stop_failed_shared_prerequisite": true,
+  "no_R_calibration_equivalence_claim": true,
+  "no_CI_SEE_claim_without_separate_reference": true,
+  "raw_before_parse": true
+}

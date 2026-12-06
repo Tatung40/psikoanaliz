@@ -41,11 +41,15 @@
     {
       "phase": "Three novel connected MFRM expansion profiles",
       "seconds": 720
+    },
+    {
+      "phase": "Two new GRM/GPCM matched full-ML form covariance and independent R curve references",
+      "seconds": 840
     }
   ],
   "remaining_before_scientific_execution": 7200,
   "ordinary_CI_and_infrastructure_separate": true,
   "claude_experimental_MG4PL_excluded": true,
-  "unencumbered_seconds": 6459.543991296,
+  "unencumbered_seconds": 5619.543991296,
   "remaining_measured_seconds": 7179.543991296
 }
