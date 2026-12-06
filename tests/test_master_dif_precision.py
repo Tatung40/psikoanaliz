@@ -26,3 +26,13 @@ def test_effective_N_and_selected_response_missing_refusal():
     assert len(x)==40 and g.sum()==20 and len(names)==3
     data[1,0]=np.nan
     with pytest.raises(ValueError,match="eksiksiz"):_prepare(data,groups,"R","F",False)
+
+def test_all225_completed_independent_Rmpfr_values():
+    import json
+    from pathlib import Path
+    raw=json.loads((Path(__file__).resolve().parents[1]/"validation/global_output_closure/MASTER_DIF_R_REFERENCE.json").read_text())
+    assert raw["version"]=="1.1.3"and len(raw["rows"])==225
+    for r in raw["rows"]:
+        got=(_nagelkerke(r["LL_full"],r["LL_null"],r["N"]),_nagelkerke_delta(r["LL_full"],r["LL_restricted"],r["LL_null"],r["N"]))
+        for value,key in zip(got,("R2","delta_R2")):
+            assert abs(value-r[key])<=1e-300+1e-12*abs(r[key])

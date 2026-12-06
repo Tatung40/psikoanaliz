@@ -7,8 +7,8 @@ def inventory():
  historical=json.loads((ROOT/"validation/mega_scientific_closure_iii/INVENTORY.json").read_text())
  assert historical["total_cells"]==699
  modules=[];candidates=[];parse_errors=[]
- source_paths=set([ROOT/"app.py"])
- for folder in ("core","ui","reports","scripts"):
+ source_paths=set(ROOT.glob("*.py"))
+ for folder in ("core","ui","pages","reports","scripts"):
   source_paths.update(p for p in (ROOT/folder).rglob("*")if p.is_file())
  for path in sorted(source_paths):
   if True:
@@ -57,7 +57,7 @@ def inventory():
  for p in sorted((ROOT/"validation").rglob("*")):
   if p.is_file()and p.suffix in(".json",".md")and not p.name.startswith("INVENTORY")and any(k in p.name.upper()for k in("EVIDENCE","CERTIFICATION","REPORT","PROTOCOL")):
    registry.append(dict(path=str(p.relative_to(ROOT)),bytes=p.stat().st_size,sha256=hashlib.sha256(p.read_bytes()).hexdigest()))
- return dict(schema="production-source-census-v2",baseline="166873ab36dac123c62d9993dc75dd216d3d1f93",platform_exhaustive=False,source_file_coverage_complete=not parse_errors,semantic_scope_review_complete=False,source_candidate_unclassified=len(unique),historical699_independent_denominator=True,historical699_counts=historical["counts_after"],historical699_total=699,expanded_reviewed_output_cells=0,source_candidate_count=len(unique),source_candidates=list(unique.values()),modules=modules,parse_errors=parse_errors,evidence_registry=registry,rule="Source completeness is not semantic/output-cell completeness. Unreviewed entries are NOT certificates or recovered cells. Historical699 denominator never silently enlarged.",classification_corrections=dict(ML_prior_defect="Not applicable without prior terms",Raju="IRT-based DIF; not observed-score matching",missing_calibration="Separate numerical support from interval coverage",singular_variance="Assess projected covariance kernel rank independently of boundaryzero",uncertainty="Separate posterior curvature SD, sampling SE, confidence coverage"))
+ return dict(schema="production-source-census-v2",baseline="166873ab36dac123c62d9993dc75dd216d3d1f93",platform_exhaustive=False,source_file_coverage_complete=not parse_errors,source_discovery_roots=["root*.py","core","ui","pages","reports","scripts"],semantic_scope_review_complete=False,source_candidate_unclassified=len(unique),historical699_independent_denominator=True,historical699_counts=historical["counts_after"],historical699_total=699,expanded_reviewed_output_cells=0,source_candidate_count=len(unique),source_candidates=list(unique.values()),modules=modules,parse_errors=parse_errors,evidence_registry=registry,rule="Source completeness is not semantic/output-cell completeness. Unreviewed entries are NOT certificates or recovered cells. Historical699 denominator never silently enlarged.",classification_corrections=dict(ML_prior_defect="Not applicable without prior terms",Raju="IRT-based DIF; not observed-score matching",missing_calibration="Separate numerical support from interval coverage",singular_variance="Assess projected covariance kernel rank independently of boundaryzero",uncertainty="Separate posterior curvature SD, sampling SE, confidence coverage"))
 if __name__=="__main__":
  start=time.process_time();d=inventory();OUT.mkdir(parents=True,exist_ok=True);(OUT/"PLATFORM_INVENTORY.json").write_text(json.dumps(d,indent=2))
  summary={k:v for k,v in d.items()if k not in("source_candidates","modules","evidence_registry")}

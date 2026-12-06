@@ -1,0 +1,31 @@
+name: Global R parity master actual production and replay no R
+on:
+  pull_request:
+    paths:
+      - 'core/**'
+      - 'ui/**'
+      - 'reports/**'
+      - 'app.py'
+      - 'validation/global_output_closure/**'
+      - 'tests/test_master*'
+      - 'tests/conftest.py'
+      - '.github/workflows/global-r-parity-master-production-ci.yml'
+permissions: {contents: read, actions: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1'}
+jobs:
+  actual-production-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - uses: actions/download-artifact@v4
+        with: {name: master-native-WLE-raw, run-id: 47634231767, github-token: "${{ github.token }}", path: validation-output/master/native_wle}
+      - uses: actions/download-artifact@v4
+        with: {name: master-canonical-root-original-raw, run-id: 47663852846, github-token: "${{ github.token }}", path: validation-output/master/canonical_root}
+      - uses: actions/download-artifact@v4
+        with: {name: master-PCM-link-Native-raw, run-id: 47639444985, github-token: "${{ github.token }}", path: validation-output/master/pcm_link}
+      - run: python -m pip install -r requirements.txt
+      - name: All original eight heavy producer exports and numerical replay contracts
+        run: python -m pytest -q --import-mode=importlib validation/global_output_closure/master_wle_production_contract.py validation/global_output_closure/master_new_wle_production_contract.py validation/global_output_closure/master_pcm_production_contract.py

@@ -9,6 +9,7 @@ import streamlit as st
 from core import generalizability as gt
 from core import generalizability_advanced as ga
 from core.python_mirt_dif import fingerprint
+from core.generalizability_boundary import fingerprint as boundary_fingerprint
 from core.reproducible import capture_view
 from ui.dimensionality_localfit_view import _safe, _xlsx, _zip, _png_lines
 
@@ -120,7 +121,7 @@ def render(data, item_cols=()):
             st.error(str(exc))
             return
         target = float(st.number_input('Hedef güvenirlik (Eρ² ve Φ)', 0.01, 0.99, 0.80, 0.01, key='gt_target'))
-        key = fingerprint(data, (form, design, columns, score, scenarios, target, engine, chosen, profile, '0.1.2',
+        key = fingerprint(data, (form, design, columns, score, scenarios, target, engine, chosen, profile, '0.1.2', boundary_fingerprint(),
                                  (person, tuple(items)) if form.startswith('Geniş') else ()))
         if st.session_state.get('gt_key') != key:
             st.session_state.pop('gt_result', None)

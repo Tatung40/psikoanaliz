@@ -32,6 +32,9 @@ def audit(df,variance,design):
  except (OSError,ValueError,KeyError,np.linalg.LinAlgError)as exc:return dict(passed=False,reason=str(exc))
 
 
+def fingerprint():
+ import hashlib
+ return tuple(hashlib.sha256(p.read_bytes()).hexdigest()for p in(Path(__file__),ROOT/"core/generalizability_advanced.py",ROOT/"validation/global_output_closure/MASTER_GT_BOUNDARY_EVIDENCE.json"))
 def retained_point(data, variance, settings, scenarios=None):
  """Recheck an existing constrained REML point; never calibrates or fabricates convergence."""
  import pandas as pd
