@@ -76,10 +76,15 @@
       "original_R_nlminb_termination_preserved": 1
     }
   ],
-  "conservative_reservations": [],
+  "conservative_reservations": [
+    {
+      "phase": "New fixed-item conditional MFRM scoring, all mathematical totals, existing calibrations",
+      "seconds": 120
+    }
+  ],
   "remaining_before_scientific_execution": 7200,
   "ordinary_CI_and_infrastructure_separate": true,
   "claude_experimental_MG4PL_excluded": true,
-  "unencumbered_seconds": 7009.199337003,
+  "unencumbered_seconds": 6889.199337003,
   "remaining_measured_seconds": 7009.199337003
 }

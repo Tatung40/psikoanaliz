@@ -1,0 +1,49 @@
+{
+  "profiles": [
+    "three_complete",
+    "three_missing",
+    "four_complete",
+    "four_missing"
+  ],
+  "reused_native_runs": [
+    47702090057,
+    47703715487
+  ],
+  "independent_calibration_prerequisites": "Three original R successes; three_missing originalnlminb1 preserved then saved-endpoint bounded analyticNewton47705207185PASS. No calibration repeated.",
+  "estimands": {
+    "EAP": "Known item/facet/threshold/latent-normal-point conditional posterior of observed sum, mask retained",
+    "posterior_SD": "Conditional known-item posterior SD, not sampling SE",
+    "WLE": "Canonical RSM Warm root Lprime+.5Iprime/I; no prior",
+    "WLE_SE": "1/sqrt expected information, not weighted curvature"
+  },
+  "mathematical_totals": "ALL integer totals 0..3*observedcontexts per actual distinct fixture mask; no participant score rows",
+  "Native_EAP_GH": [
+    241,
+    481
+  ],
+  "R_EAP_normal_trapezoid": [
+    2001,
+    4001
+  ],
+  "range_prior_SD": 12,
+  "Native_Warm": "Vectorized Newton, original-coordinate score, at most200 clippedsteps1, strictinteriorabsTheta<12",
+  "R_Warm": "stats::uniroot on actual mirt1.48 probtrace expected moments, interval[-12,12], tol1e-10; fail if no bracket",
+  "gates": {
+    "EAP": 0.000001,
+    "posterior_SD": 0.000001,
+    "grid_sensitivity": 0.000001,
+    "WLE": 0.0001,
+    "WLE_SE": 0.0001,
+    "Native_Warm_score": 1e-8,
+    "probability": 1e-10,
+    "center_drift": 1e-12
+  },
+  "total_CPU_bound": 120,
+  "Native_bound": 20,
+  "R_bound": 100,
+  "calibrations": 0,
+  "MC": 0,
+  "raw_before_parse": true,
+  "no_CI_coverage_claim": true,
+  "no_private_MIRT_WLE_publication": true
+}
