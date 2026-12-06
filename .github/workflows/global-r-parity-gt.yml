@@ -1,0 +1,29 @@
+name: Global parity fixed REML boundary identification audit
+on:
+  push:
+    branches: [development/global-r-parity-final]
+    paths: ['validation/global_output_closure/MASTER_GT_REQUEST.json']
+permissions: {contents: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1'}
+jobs:
+  fixed-boundary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - uses: r-lib/actions/setup-r@v2
+        with: {r-version: '4.6.1', use-public-rspm: true}
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with: {packages: 'any::jsonlite', cache-version: 2}
+      - run: python -m pip install numpy pandas scipy
+      - run: python validation/global_output_closure/master_gt_prepare.py
+      - run: timeout 30s Rscript validation/global_output_closure/master_gt_reference.R validation-output/master/gt
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: master-GT-raw, path: validation-output/master/gt}
+      - run: python validation/global_output_closure/master_compare_gt.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: master-GT-comparison, path: validation-output/master/gt/COMPARISON.json}
