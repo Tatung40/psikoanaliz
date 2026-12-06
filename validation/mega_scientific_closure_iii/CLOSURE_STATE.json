@@ -1,8 +1,8 @@
 {
-  "phase": "PRODUCTION_COLLECTION_RECOVERY_REQUESTED",
+  "phase": "READY_FOR_PR",
   "baseline": "0490e7118e2fef5cfcf1e737fb05982d843323f3",
   "branch": "development/mega-scientific-closure-iii",
-  "own_parent": "33ba20a0e91f55f1cfe2947bb0a044853ddc5150",
+  "own_parent": "f32f1af81f17a229d8eb224536cb4cfe33d58cd0",
   "protocol": "09a874815f89207fc6adbc4ca51c90405061c2ce",
   "reference_run": 47594019176,
   "WLE_job": 145906707157,
@@ -14,17 +14,8 @@
   "cached_audit_run": 47594512783,
   "exact_reference_run": 47594336064,
   "exact_known_item_reference": "PASS, no matching historical inferential cells",
-  "missing_profiles": "Saved GPCMnonconv/3PLNativeconverged audited; original bound source audit pending; no new scalar fits",
+  "missing_profiles": "GPCM bounded joint continuation and independent PORT PASS; 3PL PORT incomplete/withheld; science closed",
   "scientific_CPU_budget_seconds": 7200,
-  "counts_unchanged": {
-    "validated": 310,
-    "limited": 135,
-    "numerical": 61,
-    "inferential": 101,
-    "runtime": 57,
-    "undefined": 13,
-    "NA": 22
-  },
   "production_patch_applied": true,
   "PR": null,
   "environment": "Cloud failed; no restart needed. GitHub Actions only.",
@@ -43,7 +34,7 @@
   "A3_reserved_max_CPU_seconds": 960,
   "unreserved_remaining_CPU_at_worst": 6159,
   "scientific_reference_campaign_closed": true,
-  "production_acceptance": "not started yet; REQUEST_PRODUCTION revision1",
+  "production_acceptance": "PASS 5 tests/29.12s and 3 integrity guards/.03s; actual first-click exports, fresh-process replay1e-8 and no-refit",
   "GPCM_reference": "PASS all original gates; dataN500J8C4/full32 item coords",
   "GPCM_source_run": 47605497231,
   "GPCM_source_job": 145943036179,
@@ -55,7 +46,7 @@
     "R_PORT_process": 57.921219
   },
   "threePL_reference": "Actual360s process timeout; no completed R_INFORMATION or optimizer termination record, UNKNOWN optimizer outcome, WITHHELD/no retry",
-  "inventory_generation": "Only after actual production acceptance. Baseline699 unchanged until generator.",
+  "inventory_generation": "Actual successful production run generated all six canonical files; exact bytes archived",
   "initial_production_run": 47607999916,
   "initial_production_job": 145950929685,
   "initial_acceptance_tests_executed": 0,
@@ -66,5 +57,31 @@
   "threePL_diag_archive_job": 145950929764,
   "total_measured_reference_CPU_seconds": 486.25230347799993,
   "charged_CPU_ceiling": 518,
-  "remaining_original_CPU_seconds": 6682
+  "remaining_original_CPU_seconds": 6682,
+  "production_run": 47609034455,
+  "production_job": 145954206166,
+  "production_source": "f32f1af81f17a229d8eb224536cb4cfe33d58cd0",
+  "targeted_software_fit_API_calls": 2,
+  "targeted_joint_refinements": 2,
+  "counts_before": {
+    "validated": 310,
+    "limited": 135,
+    "numerical": 61,
+    "inferential": 101,
+    "runtime": 57,
+    "undefined": 13,
+    "NA": 22
+  },
+  "counts_after": {
+    "validated": 310,
+    "limited": 138,
+    "numerical": 61,
+    "inferential": 101,
+    "runtime": 54,
+    "undefined": 13,
+    "NA": 22
+  },
+  "scoped_avoidable_withholding": 0,
+  "platform_exhaustive": false,
+  "global_avoidable_withholding": "UNKNOWN"
 }

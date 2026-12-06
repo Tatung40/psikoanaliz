@@ -1,4 +1,4 @@
-# MEGA III — scientific references closed; production acceptance pending
+# MEGA III — scientific references and targeted production acceptance complete
 
 Baseline0490e7118e2fef5cfcf1e737fb05982d843323f3 main CI green2519passed39skip. Original prospective protocol09a874815f89207fc6adbc4ca51c90405061c2ce; original120CPU-minute budget is NOT reset.
 
@@ -12,13 +12,15 @@ Baseline0490e7118e2fef5cfcf1e737fb05982d843323f3 main CI green2519passed39skip. 
 - B: all101inferential cells mapped in INFERENCE_PLANNING.json. Minimum replication depends on actual dataset-cluster endpoint variance, MCSE and unchanged original gates.2969 only for p=.95/.05 and MCSE.004; conservative unknown bounded endpoint15625 for MCSE alone, not simultaneous certification. No MonteCarlo/resampling executed.
 
 ## Production scope and integrity
-Only three candidate GPCM runtime cells: item_discrimination_SE,item_steps_SE,full_item_covariance at observedN500/J8/C4/ML/GH61/max1000/tol1e-8 plus necessary once-only same-bound200iteration120s marginal continuation. Runtime score/PD/conditioning/stability remain fail closed. LIMITED numerical curvature only; no CI/p/Wald/coverage/MAR/MNAR promotion.
+Three enabled LIMITED GPCM runtime cells: item_discrimination_SE,item_steps_SE,full_item_covariance at observedN500/J8/C4/ML/GH61/max1000/tol1e-8 plus necessary once-only same-bound200iteration120s marginal continuation. Runtime score/PD/conditioning/stability remain fail closed. LIMITED numerical curvature only; no CI/p/Wald/coverage/MAR/MNAR promotion.
 The new continuation records actual failedEM + successful joint provenance and correct candidate AIC/BIC/iteration metadata. No original estimator/default/prior/bounds/PolicyD/certificate is changed. Unsupported partial GPCM EAP theta/SD remain explicitlyWITHHELD; old matched MAP/MLE/WLE scoring is separate and never refits items.
 Actual raw artifacts were persisted before comparisons. WLE/person-row publication restriction preserved; only approved item-coordinate covariance/SE/fit and compact gates copied to Git. R3PL timeout raw retained. GPCM item-only proof exactblob758537eac509ad60953799e7e45e7b64de5ecc02 from cached archive47606340630. No full B/person payload publication.
 
 ## Verification checkpoint
-Production source33ba20a0e91f55f1cfe2947bb0a044853ddc5150/run47607999916 stopped before executing ANY test or fit: pytest same-basename production_contract.py collection collision. Corrected ONLY new runner importlib collection mode, plus explicit GPCM joint-path UI provenance. All numerical assertions preserved. Softwarefit count so far0 for this diagnostic; next request revision2 runs the same5previously-unexecuted acceptance cases and3fastguards, no R.
-Historical699 counts remain310validated135limited61numerical101inferential57runtime13undefined22NA until actual production acceptance and canonical generator succeed; no projected gains recorded.
+Initial run47607999916 stopped during collection before any test or fit (same-basename module collision). New dedicated runner uses importlib collection; all scientific assertions retained. Recovery47609034455/sourcef32f1af81f17a229d8eb224536cb4cfe33d58cd0/job145954206166 passed5tests/29.12s plus3integrity guards/.03s. Actual first-click Word/CSV/XLSX/scripts/ZIP, IDs/masks/order, genuine fresh-process numerical replay1e-8, and zero item refit on rerun/WLE switch passed. Two software fit API calls plus two necessary joint refinements; frozen tests fit0. Mandatory CI software fits separately counted.
+Actual699 BEFORE310validated135limited61numerical101inferential57runtime13undefined22NA; AFTER310validated138limited61numerical101inferential54runtime13undefined22NA. Exactly3runtime-to-LIMITED cells; no numerical/inferential promotion. Exact IDs in RECOVERED_CELLS.json. Scoped avoidable0 only within declared699; platform-global UNKNOWN/nonexhaustive. Six canonical files generated in that successful run and archived byte-for-byte; no repeated generators or successful acceptance during archival.
 Measured scientific/referenceCPU486.252303478s; conservative budget charged518s, original remaining6682s. Measurement definitions and per-job ceilings are in CPU_LEDGER.json; active/passive time not independently metered. Science closed even though budget remains.
 New scientific attempts:TAM2failed, NativeGPCM joint continuation1, independent RPORT2(onePASS/one bounded incomplete); no new NativeEM campaign, no mfrmr repeat. WLE scoring is not item calibration. MonteCarlo0/resampling0. Software acceptance/mandatoryCI fits separate.
 GLOBAL SCIENTIFIC CLOSURE: NO.
+
+Cheapest prospective inference candidate: EG-linear CI coverage using existing analytic SEE (no item fits or inner bootstrap). Freeze the actual DGP, dataset-cluster endpoint variance/MCSE, tails and multiplicity against original gates before calculating replications or executing; no new simulation authorized by this archival step. No fabricated wall-time estimate.

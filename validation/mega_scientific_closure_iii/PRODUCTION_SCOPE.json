@@ -1,5 +1,5 @@
 {
-  "status": "Scientific GPCM reference PASS; production acceptance pending",
+  "status": "Scientific GPCM reference and actual production acceptance PASS; three scoped LIMITED cells enabled",
   "eligible_model": "GPCM",
   "eligible_cell_ids": [
     "IRT|GPCM|ML|other_regular_partial|item_discrimination_SE",
@@ -12,6 +12,6 @@
   "WLE": "New2D roots bothFAILED original all-row gates; no newWLE output; old failures preserved.",
   "MFRM": "Bothnone attempts reached3000 without convergence; no retry/no output.",
   "known_item_exact_intervals": "PASS known-item conditional proof/reference; no matching repeated-calibration inventory inference cell, no promotion.",
-  "threePL": "PORT attempt bounded/incomplete; remains unsupported until actual diagnostics archived; no new3PL activation.",
+  "threePL": "PORT360s incomplete, raw diagnostics retained; no completed reference/no activation/no retry",
   "no_universal_closure": true
 }

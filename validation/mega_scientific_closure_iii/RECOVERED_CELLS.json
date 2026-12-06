@@ -1,0 +1,23 @@
+[
+  {
+    "cell_id": "IRT|GPCM|ML|other_regular_partial|item_discrimination_SE",
+    "before": "UNSUPPORTED RUNTIME",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "scope": "Observed-response GPCM ML N500/J8/C4/GH61/max1000/tol1e-8/N01/no priors; necessary same-box marginal continuation max200/120s, full32item information; actual runtime stationarity/PD/conditioning/stability required. Conditional numerical curvature only; no Wald/CI/p or missingness-mechanism claim.",
+    "evidence": "validation/mega_scientific_closure_iii/GPCM_INFORMATION.json"
+  },
+  {
+    "cell_id": "IRT|GPCM|ML|other_regular_partial|item_steps_SE",
+    "before": "UNSUPPORTED RUNTIME",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "scope": "Observed-response GPCM ML N500/J8/C4/GH61/max1000/tol1e-8/N01/no priors; necessary same-box marginal continuation max200/120s, full32item information; actual runtime stationarity/PD/conditioning/stability required. Conditional numerical curvature only; no Wald/CI/p or missingness-mechanism claim.",
+    "evidence": "validation/mega_scientific_closure_iii/GPCM_INFORMATION.json"
+  },
+  {
+    "cell_id": "IRT|GPCM|ML|other_regular_partial|full_item_covariance",
+    "before": "UNSUPPORTED RUNTIME",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "scope": "Observed-response GPCM ML N500/J8/C4/GH61/max1000/tol1e-8/N01/no priors; necessary same-box marginal continuation max200/120s, full32item information; actual runtime stationarity/PD/conditioning/stability required. Conditional numerical curvature only; no Wald/CI/p or missingness-mechanism claim.",
+    "evidence": "validation/mega_scientific_closure_iii/GPCM_INFORMATION.json"
+  }
+]
