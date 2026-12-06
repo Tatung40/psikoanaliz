@@ -1,0 +1,476 @@
+{
+  "dynamic_and_binding_risks": [
+    {
+      "source": "core.reproducible",
+      "line": 415,
+      "kind": "dynamic import/file-loader risk",
+      "expression": "importlib.import_module(module)",
+      "confirmed_defect": false
+    },
+    {
+      "source": "scripts.dif_fixed_anchor_simulation",
+      "line": 21,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, str(ROOT))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "scripts.grm_dif_study",
+      "line": 15,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, str(ROOT))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "scripts.grm_dif_validation",
+      "line": 8,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, str(Path(__file__).resolve().parents[1]))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "scripts.irt_b11_inputs_for_r",
+      "line": 11,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, str(Path(__file__).resolve().parents[1]))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "scripts.polytomous_dif_study",
+      "line": 15,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, str(ROOT))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "scripts.polytomous_dif_validation",
+      "line": 10,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, str(Path(__file__).resolve().parents[1]))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "scripts.rasch_b9_inputs_for_r",
+      "line": 12,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, str(Path(__file__).resolve().parents[1]))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "scripts.rasch_b9_simulation",
+      "line": 15,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, str(Path(__file__).resolve().parents[1]))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "scripts.rsm_dif_reference",
+      "line": 12,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, str(Path(__file__).resolve().parents[1]))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "ui.irt_python_library_view",
+      "line": 59,
+      "kind": "dynamic import/file-loader risk",
+      "expression": "public_call(module, 'person_scores', saved['outcome'], responses, method=method, identifiers=identifiers)",
+      "confirmed_defect": false
+    },
+    {
+      "source": "ui.presentation",
+      "line": 117,
+      "kind": "dynamic import/file-loader risk",
+      "expression": "importlib.import_module(f'core.{f.stem}')",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.binary_certification.b2_4pl",
+      "line": 17,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, str(ROOT))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.binary_certification.c1_combine",
+      "line": 14,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, str(ROOT))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.binary_certification.r_equivalence",
+      "line": 17,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, str(ROOT))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.binary_certification.sx2_identity",
+      "line": 3,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, '/home/claude/psikoanaliz')",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.browser_binary_methods_integration",
+      "line": 8,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, str(ROOT))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.browser_e2e_answer_key",
+      "line": 12,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, str(ROOT))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.browser_e2e_clean_ui",
+      "line": 8,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, str(ROOT))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.browser_e2e_irt_single_click_mobile",
+      "line": 11,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, str(ROOT))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.browser_e2e_missing_roundtrip",
+      "line": 11,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, str(ROOT))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.browser_e2e_polytomous_dif",
+      "line": 22,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, str(ROOT))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.browser_e2e_ribbon_routes",
+      "line": 9,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, str(Path(__file__).resolve().parents[1]))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.browser_first_run_matrix",
+      "line": 13,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, str(ROOT))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.browser_irt_smoke",
+      "line": 21,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, str(ROOT))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.browser_producer_first",
+      "line": 4,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, str(ROOT))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.browser_producer_live",
+      "line": 6,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, str(ROOT))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.equating.compare_ctt",
+      "line": 4,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, str(Path(__file__).resolve().parents[2]))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.equating.compare_final",
+      "line": 11,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, str(Path(__file__).resolve().parents[2]))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.equating.compare_gap",
+      "line": 5,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, str(Path(__file__).resolve().parents[2]))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.equating.compare_irt",
+      "line": 4,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, str(Path(__file__).resolve().parents[2]))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.equating.iterative_dependency_probe",
+      "line": 20,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, str(_EQ.parents[1]))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.equating.iterative_dependency_probe",
+      "line": 20,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, str(_EQ))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.equating.iterative_dependency_probe",
+      "line": 22,
+      "kind": "dynamic import/file-loader risk",
+      "expression": "runpy.run_path(script, run_name='__main__')",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.evidence.p4_4pl_ml_bound.compare_tight",
+      "line": 2,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, '/home/claude/psikoanaliz')",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.evidence.p4_4pl_ml_bound.compare_tight",
+      "line": 2,
+      "kind": "path/code-execution binding risk",
+      "expression": "exec(open('/tmp/irt/probe4.py').read().split('out={}')[0])",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.evidence.p4_4pl_ml_bound.probe4b",
+      "line": 1,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, '/home/claude/psikoanaliz')",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.evidence.p4_4pl_ml_bound.probe4b",
+      "line": 1,
+      "kind": "path/code-execution binding risk",
+      "expression": "exec(open('/tmp/irt/probe4.py').read().split('out={}')[0])",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.evidence.p4_4pl_ml_bound.validate_fix",
+      "line": 2,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, '/home/claude/psikoanaliz')",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.evidence.p4_4pl_ml_bound.validate_fix",
+      "line": 2,
+      "kind": "path/code-execution binding risk",
+      "expression": "exec(open('/tmp/irt/probe4.py').read().split('out={}')[0])",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.global_output_batch3.item_covariance_compare",
+      "line": 44,
+      "kind": "dynamic import/file-loader risk",
+      "expression": "importlib.import_module(estimate_covariance.__module__)",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.library_polytomous_recovery",
+      "line": 11,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, str(Path(__file__).resolve().parents[1]))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.mirt_advanced.phase2",
+      "line": 17,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, str(ROOT))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.mirt_advanced.phase2",
+      "line": 17,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, str(ROOT / 'validation/mirt_stage1'))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.mirt_advanced.precision_loop",
+      "line": 12,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'mirt_stage1'))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.p1_4pl_score_perf.equivalence",
+      "line": 8,
+      "kind": "dynamic import/file-loader risk",
+      "expression": "importlib.util.spec_from_file_location('frozen_k', 'validation/p1_4pl_score_perf/frozen_k.py')",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.p1_4pl_score_perf.high_precision",
+      "line": 10,
+      "kind": "dynamic import/file-loader risk",
+      "expression": "importlib.util.spec_from_file_location('F', 'validation/p1_4pl_score_perf/frozen_k.py')",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.p4_confirm.confirm",
+      "line": 4,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, 'validation')",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.parameter_uncertainty_h.runner",
+      "line": 11,
+      "kind": "dynamic import/file-loader risk",
+      "expression": "importlib.util.spec_from_file_location('frozen_g', os.environ.get('G_REFERENCE', os.path.join(os.path.dirname(__file__), 'frozen_g_runner.py')))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.producer_cache_proof",
+      "line": 4,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, str(ROOT))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.producer_first_run_probe",
+      "line": 4,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, str(ROOT))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.producer_lifecycle.identity_probe",
+      "line": 4,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, str(ROOT))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.producer_paths_probe",
+      "line": 4,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, str(ROOT))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.r_mirt_34.compare",
+      "line": 40,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, str(ROOT))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.r_mirt_phase1.harness",
+      "line": 16,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, str(ROOT))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.r_mirt_polytomous.compare",
+      "line": 78,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, str(ROOT))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.r_mirt_rsm.compare",
+      "line": 28,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, str(ROOT))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.raschpy_mfrm.diagnose_v19",
+      "line": 11,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, str(ROOT / 'examples/mfrm'))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.raschpy_mfrm.familywise_v18",
+      "line": 12,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, str(ROOT / 'examples/mfrm'))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.raschpy_mfrm.holdout_v17",
+      "line": 11,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, str(ROOT / 'examples/mfrm'))",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.rater_reliability.cert_amend_run",
+      "line": 5,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, 'validation/rater_reliability')",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.rater_reliability.cert_amend_run",
+      "line": 6,
+      "kind": "script-local import depends on invocation path",
+      "expression": "cert_run",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.rater_reliability.cert_kendall_perm",
+      "line": 5,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, 'validation/rater_reliability')",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.rater_reliability.cert_kendall_perm",
+      "line": 6,
+      "kind": "script-local import depends on invocation path",
+      "expression": "cert_run",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.real_data_reference.compare",
+      "line": 6,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, '/home/claude/psikoanaliz')",
+      "confirmed_defect": false
+    },
+    {
+      "source": "validation.real_data_reference.polytomous_gh_reconciliation",
+      "line": 4,
+      "kind": "path/code-execution binding risk",
+      "expression": "sys.path.insert(0, '/home/claude/psikoanaliz')",
+      "confirmed_defect": false
+    },
+    {
+      "source": "tests.test_polytomous_person_methods",
+      "line": 177,
+      "kind": "path/code-execution binding risk",
+      "expression": "exec(compile(code, str(script), 'exec'), namespace)",
+      "confirmed_defect": false
+    }
+  ],
+  "missing_evidence_paths": [],
+  "distribution_missing": [],
+  "source_candidates_are_defects": false
+}

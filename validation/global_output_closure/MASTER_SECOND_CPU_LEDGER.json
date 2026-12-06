@@ -4,16 +4,21 @@
   "opened_at": "2026-12-06 20:15:38 UTC",
   "previous_tranche_ledger": "MASTER_CPU_LEDGER.json",
   "previous_tranche_not_reset": true,
-  "known_measured_scientific_CPU_seconds": 0,
-  "measured_processes": [],
-  "conservative_reservations": [
+  "known_measured_scientific_CPU_seconds": 10.993,
+  "measured_processes": [
     {
-      "phase": "Independent analytic PCM Newton reference, zero repeated calibration/information",
-      "seconds": 120
+      "run": 47699085037,
+      "phase": "Independent R analytic PCM Newton, two methods",
+      "CPU_seconds": 10.993,
+      "new_itemfits": 0,
+      "MC": 0,
+      "previous_successful_native_CPU_reused_not_recharged": 0.226304173
     }
   ],
+  "conservative_reservations": [],
   "remaining_before_scientific_execution": 7200,
   "ordinary_CI_and_infrastructure_separate": true,
   "claude_experimental_MG4PL_excluded": true,
-  "unencumbered_seconds": 7080
+  "unencumbered_seconds": 7189.007,
+  "remaining_measured_seconds": 7189.007
 }

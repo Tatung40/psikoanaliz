@@ -15,7 +15,7 @@ raw=zlib.decompress(base64.b64decode(rec["zlib_base64"]));assert hashlib.sha256(
 fit=json.loads(raw)
 # Discovery is shapes/field names ONLY. No responses, theta, person scores or rows.
 def shape(x):
- if isinstance(x,list):return [len(x)]+(shape(x[0])if x else[])
+ if isinstance(x,list):return dict(length=len(x),element=shape(x[0])if x else None)
  if isinstance(x,dict):return {k:shape(v)for k,v in x.items()if k in("model","parameters","slopes","intercepts","fit","model_name","n_items","n_categories","converged","log_likelihood","n_parameters","n_observations","n_iterations")}
  return type(x).__name__
 print("SECOND_NRM_ITEM_SCHEMA="+json.dumps(dict(source_run=archive["source_run"],file_sha256=rec["sha256"],root_keys=list(fit),allowed_shapes=shape(fit))),flush=True)
