@@ -1,0 +1,7 @@
+{
+  "sha256": "45e5f73d21d8372b286dbe99ec717b7c2cc2abdc3aebd4f1ed09d2a9dac0f5bd",
+  "source_commit": "4c7702af18ebf8dd978f766992e2113fbaab6b0c",
+  "source_git_blob": "0c4b1828db2686469f5258381e93ee81f969155b",
+  "reference_run": 47701648714,
+  "scope": "Exact validated grid/validation prefix; public wrapper may evolve with acceptance, numerical kernel must remain source-locked."
+}

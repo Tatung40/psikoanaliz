@@ -33,14 +33,16 @@ def grid(slopes,intercepts,weights,masks,n_quadpts=481):
 from pathlib import Path
 import hashlib,json,pandas as pd
 ROOT=Path(__file__).resolve().parents[1]
-ASSETS=("validation/global_output_closure/MASTER_SECOND_NRM_TOTAL_EVIDENCE.json","validation/global_output_closure/MASTER_SECOND_NRM_ITEM_POINT.json")
+ASSETS=("validation/global_output_closure/MASTER_SECOND_NRM_TOTAL_EVIDENCE.json","validation/global_output_closure/MASTER_SECOND_NRM_ITEM_POINT.json","validation/global_output_closure/MASTER_SECOND_NRM_KERNEL_LOCK.json")
 WARNING="Açık kategori puanlarıyla gözlenen toplam puana koşullu EAP ve posterior SS; örüntü EAP, örnekleme SH veya güven aralığı değildir. Maddelerin bilindiği varsayımına koşulludur."
 def fingerprint():
  return tuple(hashlib.sha256(p.read_bytes()).hexdigest()if p.is_file()else"MISSING"for p in(Path(__file__),*(ROOT/x for x in ASSETS)))
 def available():
  from importlib.metadata import version
  try:
-  p=json.loads((ROOT/ASSETS[0]).read_text());return bool(version("mirt")=="1.2.0"and p["passed"]and p["comparison"]["passed"]and all(p["comparison"]["gates"].values()))
+  p=json.loads((ROOT/ASSETS[0]).read_text());lock=json.loads((ROOT/ASSETS[2]).read_text())
+  if hashlib.sha256(Path(__file__).read_bytes().split(b"\nfrom pathlib import Path")[0]).hexdigest()!=lock["sha256"]:return False
+  return bool(version("mirt")=="1.2.0"and p["passed"]and p["comparison"]["passed"]and all(p["comparison"]["gates"].values()))
  except(OSError,ValueError,KeyError):return False
 def archived_point(item_parameters=None):
  from mirt.results.fit_result import FitResult

@@ -642,6 +642,7 @@ def render_sampling_link():
         x,y=json.loads(first.getvalue()),json.loads(second.getvalue())
         methods=["mean (A=1)"]if x.get("model")=="1PL_fixed"else["mean (A=1)","haebara","stocking-lord"]if x.get("model")=="PCM"else["haebara","stocking-lord"]
         method=st.selectbox("Bağlantılama yöntemi",methods,format_func=LINK_TR.get,key="eq_sampling_method")
+        if x.get("model")=="PCM" and method!="mean (A=1)":st.warning("A serbest eğri hizalamasıdır; dönüştürülmüş eğimler 1/A olur. Sabit eğimli PCM/Rasch bağını koruyan A=1 yönteminin yerine geçmez.")
         independent=st.checkbox("Formlar farklı, bağımsız katılımcı kohortlarından kalibre edildi.",key="eq_sampling_independent")
         if st.button("Bağlantılama ve belirsizliği hesapla",key="eq_sampling_run"):st.session_state["eq_sampling_requested"]=True
         if not st.session_state.get("eq_sampling_requested"):return

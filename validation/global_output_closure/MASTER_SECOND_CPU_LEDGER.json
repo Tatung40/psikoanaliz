@@ -4,7 +4,7 @@
   "opened_at": "2026-12-06 20:15:38 UTC",
   "previous_tranche_ledger": "MASTER_CPU_LEDGER.json",
   "previous_tranche_not_reset": true,
-  "known_measured_scientific_CPU_seconds": 190.191662997,
+  "known_measured_scientific_CPU_seconds": 190.800662997,
   "measured_processes": [
     {
       "phase": "Independent PCM analytic R Newton",
@@ -66,17 +66,20 @@
       ],
       "Native_calibrations": 4,
       "R_calibrations": 0
-    }
-  ],
-  "conservative_reservations": [
+    },
     {
-      "phase": "One bounded analytic R Newton from saved three-missing endpoint",
-      "seconds": 30
+      "phase": "One bounded analytic R continuation, saved failed endpoint",
+      "run": 47705207185,
+      "R_CPU": 0.609,
+      "new_cold_calibrations": 0,
+      "local_refinements": 1,
+      "original_R_nlminb_termination_preserved": 1
     }
   ],
+  "conservative_reservations": [],
   "remaining_before_scientific_execution": 7200,
   "ordinary_CI_and_infrastructure_separate": true,
   "claude_experimental_MG4PL_excluded": true,
-  "unencumbered_seconds": 6979.808337003,
-  "remaining_measured_seconds": 7009.808337003
+  "unencumbered_seconds": 7009.199337003,
+  "remaining_measured_seconds": 7009.199337003
 }

@@ -1,0 +1,53 @@
+{
+  "source_run": 47705207185,
+  "source_job": 146258073669,
+  "proof": {
+    "passed": true,
+    "gates": {
+      "refinement_converged": true,
+      "nondecreasing_LL": true,
+      "parameters": true,
+      "likelihood": true,
+      "score_per_person": true,
+      "positive_full_information": true,
+      "condition": true,
+      "prior_fixed_information": true
+    },
+    "initial_R_nlminb_termination": 1,
+    "initial_R_logLik": -1178.46938807088,
+    "initial_R_score_per_person": 0.0000250235039690293,
+    "center": [
+      -0.633864844989455,
+      -0.191395651120942,
+      0.0628089330054917,
+      -0.542748039404018,
+      -0.096489989212984,
+      -0.758268325375294,
+      0.121947114728887,
+      0.280418589649844,
+      -0.359242289421888
+    ],
+    "logLik": -1178.46938805618,
+    "score_per_person": 2.51151411836826e-11,
+    "reason": "Original physical score and positive full information",
+    "history": [
+      {
+        "iteration": 0,
+        "logLik": -1178.46938807088,
+        "score_per_person": 0.0000250235039690293
+      },
+      {
+        "iteration": 1,
+        "logLik": -1178.46938805618,
+        "score_per_person": 2.51151411836826e-11
+      }
+    ],
+    "CPU_seconds": 0.609,
+    "new_item_calibrations": 0,
+    "local_refinements": 1,
+    "no_repeated_nlminb": true
+  },
+  "no_person_rows": true,
+  "prior_failed_reference": "MASTER_SECOND_MFRM_EVIDENCE.json records.three_missing.R",
+  "old_nlminb_termination_unchanged": 1
+}

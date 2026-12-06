@@ -137,7 +137,7 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
         from core.irt_polytomous_methods import supported_methods
         from core.irt_nominal_total import available as nominal_total_available
         methods=supported_methods(model)
-        if len(cols)==8 and len(labels)==4 and nominal_total_available() and st.checkbox('Kategorilere ait anlamlı puanları açıkça tanımlamak istiyorum',key='python_mirt_nominal_score_declared'):
+        if len(data)==500 and len(cols)==8 and len(labels)==len(set(labels))==4 and solver_options==dict(max_iter=1000,tol=1e-8,n_quadpts=61) and nominal_total_available() and st.checkbox('Kategorilere ait anlamlı puanları açıkça tanımlamak istiyorum',key='python_mirt_nominal_score_declared'):
             supplied=st.data_editor(pd.DataFrame(np.nan,index=cols,columns=labels),key='python_mirt_nominal_score_weights')
             candidate=supplied.to_numpy(float)
             if np.array_equal(np.sort(candidate,axis=1),np.tile([0,1,3,4],(8,1))):
