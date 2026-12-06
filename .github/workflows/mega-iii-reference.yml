@@ -1,0 +1,72 @@
+name: Mega III alternative bounded references
+on:
+  push:
+    branches: [development/mega-scientific-closure-iii]
+    paths: ['validation/mega_scientific_closure_iii/REQUEST.json']
+permissions: {contents: read, actions: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', RAYON_NUM_THREADS: '1', MKL_NUM_THREADS: '1'}
+jobs:
+  MFRM-none:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - uses: r-lib/actions/setup-r@v2
+        with: {r-version: '4.6.1', use-public-rspm: true}
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with: {packages: "any::TAM@4.3-25\nany::jsonlite", cache-version: 2}
+      - run: python -m pip install -r requirements.txt
+      - name: Parse then one none attempt per failed original TAM profile, original 60s bound
+        run: |
+          python -m py_compile validation/mega_scientific_closure_iii/*.py
+          Rscript -e 'parse(file="validation/mega_scientific_closure_iii/mfrm_none.R")'
+          python validation/mega_scientific_closure_iii/run_mfrm.py
+      - name: Persist raw before comparison
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: megaIII-MFRM-raw, path: validation-output/megaIII/mfrm, if-no-files-found: error}
+      - run: python validation/mega_scientific_closure_iii/compare_mfrm.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: megaIII-MFRM-comparison, path: validation-output/megaIII/mfrm/AGGREGATE.json}
+  WLE-root:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - uses: r-lib/actions/setup-r@v2
+        with: {r-version: '4.6.1', use-public-rspm: true}
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with: {packages: "any::mirt@1.48\nany::numDeriv\nany::jsonlite\nany::nleqslv@3.3.7", cache-version: 2}
+      - run: python -m pip install -r requirements.txt
+      - name: Reuse original Python scores, fixed item parameters and synthetic inputs
+        run: |
+          python -m py_compile validation/mega_scientific_closure_iii/*.py
+          Rscript -e 'parse(file="validation/mega_scientific_closure_iii/wle_reference.R")'
+          python validation/mega_scientific_closure_iii/prepare_wle.py
+      - name: One independent root solver reference, no fits or optimizer retries
+        run: timeout 1800s Rscript validation/mega_scientific_closure_iii/wle_reference.R validation-output/megaIII/wle
+      - name: Persist raw before comparison
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: megaIII-WLE-raw, path: validation-output/megaIII/wle, if-no-files-found: error}
+      - run: python validation/mega_scientific_closure_iii/compare_wle.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: megaIII-WLE-comparison, path: validation-output/megaIII/wle/AGGREGATE.json}
+  missing-archive-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - uses: actions/download-artifact@v4
+        with: {name: mega-univariate-R-raw, run-id: 47541868939, github-token: "${{ github.token }}", path: validation-output/mega/univariate}
+      - run: python validation/mega_scientific_closure_iii/audit_missing.py
+      - uses: actions/upload-artifact@v4
+        with: {name: megaIII-missing-audit, path: validation-output/megaIII/MISSING_ARCHIVE_AUDIT.json}
