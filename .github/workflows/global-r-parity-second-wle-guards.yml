@@ -1,0 +1,21 @@
+name: Global R parity WLE original-coordinate source and boundary guards
+on:
+  push:
+    branches: [development/global-r-parity-final]
+    paths: ['validation/global_output_closure/MASTER_SECOND_WLE_GUARD_REQUEST.json']
+permissions: {contents: read, actions: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1'}
+jobs:
+  no-R-no-fit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - uses: actions/download-artifact@v4
+        with: {name: master-native-WLE-raw, run-id: 47634231767, github-token: "${{ github.token }}", path: validation-output/master/native_wle}
+      - uses: actions/download-artifact@v4
+        with: {name: master-canonical-root-original-raw, run-id: 47663852846, github-token: "${{ github.token }}", path: validation-output/master/canonical_root}
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pytest -q -s --import-mode=importlib validation/global_output_closure/second_wle_integrity_contract.py tests/test_second_wle_integrity.py

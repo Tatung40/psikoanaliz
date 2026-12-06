@@ -3,7 +3,7 @@ import hashlib,json
 from pathlib import Path
 import numpy as np,pandas as pd
 ROOT=Path(__file__).resolve().parents[1]
-ASSETS=("validation/global_output_closure/MASTER_M255_ITEM_POINT.json","validation/global_output_closure/MASTER_WLE_EVIDENCE.json","validation/global_output_batch2/mirt_wle_kernel.py","validation/global_output_closure/MASTER_EFA_ITEM_POINT.json","validation/global_output_closure/MASTER_CANONICAL_ROOT_EVIDENCE.json")
+ASSETS=("validation/global_output_closure/MASTER_M255_ITEM_POINT.json","validation/global_output_closure/MASTER_WLE_EVIDENCE.json","validation/global_output_batch2/mirt_wle_kernel.py","validation/global_output_closure/MASTER_EFA_ITEM_POINT.json","validation/global_output_closure/MASTER_CANONICAL_ROOT_EVIDENCE.json","validation/global_output_closure/MASTER_SECOND_WLE_SOURCE_GUARDS.json")
 def fingerprint():
  return tuple(hashlib.sha256((ROOT/p).read_bytes()).hexdigest()for p in(str(Path(__file__).relative_to(ROOT)),*ASSETS))
 def _point(profile):
@@ -22,6 +22,9 @@ def _case_passed(case):
  return bool(p.get("passed")and p.get("gates")and all(p["gates"].values())and p.get("rows")==32 and p.get("refusals")==0)
 def _registered(fit):
  from importlib.metadata import version
+ try:anchor=json.loads((ROOT/ASSETS[5]).read_text())
+ except (OSError,ValueError)as exc:raise ValueError("WLE doğrulanmış kaynak kaydı yok; puan bastırıldı.")from exc
+ if hashlib.sha256((ROOT/ASSETS[2]).read_bytes()).hexdigest()!=anchor["validated_kernel_sha256"]:raise ValueError("WLE sayısal çekirdeği bağımsız R kanıtındaki kaynakla uyuşmuyor.")
  if version("mirt")!="1.2.0"or not fit.converged or fit.model.n_factors!=2:raise ValueError("Bu çok boyutlu WLE profili bağımsız R kapılarını geçmedi.")
  for profile in("M255","EFA"):
   point=_point(profile);ref=point["fit"];actual=fit.model.parameters
@@ -50,8 +53,10 @@ def person_scores(fit,responses,identifiers=None):
   if case is not None and _case_passed(case):
    key=tuple(np.where(observed,y,-1).astype(int))
    if key not in cache:cache[key]=estimate(y,a,b)
-   z=cache[key];kkt=z["KKT"]
-   if z["valid"]:t=np.asarray(z["theta"]);C=np.asarray(z["covariance"]);reason="Hesaplandı; sabit maddelere koşullu"
+   z=cache[key];candidate=np.asarray(z["theta"],float);g=np.asarray(z.get("gradient",[]),float)
+   kkt=float(np.max(abs(g)))if g.shape==(2,)and np.isfinite(g).all()else np.inf
+   original_gate=bool(candidate.shape==(2,)and np.isfinite(candidate).all()and np.max(abs(candidate))<6-1e-4 and kkt<=1e-5)
+   if z["valid"]and original_gate:t=candidate;C=np.asarray(z["covariance"]);reason="Hesaplandı; sabit maddelere koşullu"
    else:reason="WLE yakınsama/KKT/bilgi kapısı geçmedi; puan bastırıldı"
   elif n:reason="Bu katsayı/eksik yanıt maskesi doğrulanmadı; puan bastırıldı"
   rows.append(dict(ID=ident,F1=t[0],F2=t[1],**{"Ağırlıklı eğrilik SS F1":np.sqrt(C[0,0]),"Ağırlıklı eğrilik SS F2":np.sqrt(C[1,1]),"Gözlenen madde":n,"KKT":kkt,"Yöntem":"WLE","Durum":reason}))
