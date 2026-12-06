@@ -1,0 +1,23 @@
+{
+  "status": "PROSPECTIVE",
+  "package": "mfrmr0.3.2",
+  "source": "cran/mfrmr@d4ff3c842297ba7c2647c6c13663f5d097b955b4",
+  "case": "four_facet",
+  "data": "examples/mfrm/four_facet.csv",
+  "data_sha256": "b5f2e01d3fe59f6015ce81f1098aa0e4c4a5375267fcb2a3d9108070cca22132",
+  "novel_mechanism": "Actual documented mfrmr::fit_mfrm MML joint constrained optimizer; no TAM rerun",
+  "model": "RSM; person normal mean and variance free; item/rater/facet1/commonsteps centered; missing rows excluded",
+  "identification": "Sumzero each structuralblock; free normal mean/variance",
+  "quadrature": "FixedGH61 for NEWalternativeengine, not claimed identical to TAM61uniform[-6,6]. Any reference compares sameGH61; original TAM engine/profile stays unchanged.",
+  "one_fit": true,
+  "fit_maxit": 400,
+  "reltol": 1e-9,
+  "CPU_seconds_max": 120,
+  "total_reservation": 240,
+  "independent_python_if_converged": "Matched exact GH61 marginalLL, probabilities, fulljoint information including mean/logsigma. Original scoreN1e-5/PDcond1e8/SE1e-5+.001absR/stdcov.001/stability.001 unchanged. No calibration/uncertainty promotion from convergence alone.",
+  "interaction": "Joint item-rater API verified; defer fit until shared pilot passes, no bootstrap",
+  "no_default_replacement": true,
+  "no_inference": true,
+  "raw_before_parse": true,
+  "permanent_default_replacement_requires_owner": true
+}
