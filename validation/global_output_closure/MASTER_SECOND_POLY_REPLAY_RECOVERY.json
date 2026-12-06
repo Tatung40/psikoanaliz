@@ -1,0 +1,10 @@
+{
+  "initial_run": 47706419208,
+  "job": 146261884948,
+  "actual_failure": "Test-only fresh-process guard imported validation before generated runtime sys.path bootstrap; four reference/export cases reached actual replay step then failed. One numerical source guard passed.",
+  "minimal_fix": "Bootstrap only portable runtime path in harness before guard import; generated calls and numeric equality unchanged.",
+  "actual_archive_warning": "New core kernel was included both by normal core source collection and explicit asset list. Remove redundant explicit asset only, retain fingerprint/lock and automatic core inclusion; assert exactly one actual ZIP entry.",
+  "R_reruns": 0,
+  "itemfits": 0,
+  "threshold_changes": 0
+}

@@ -40,8 +40,8 @@ def test_actual_full_ML_link_producer_exports_replay_no_refit(model,method,key,t
  with zipfile.ZipFile(io.BytesIO(b["zip"]))as z:assert {"sonuclar.csv","sonuclar.xlsx","akademik_rapor.docx","grafik.png","manifest.json"}<=set(z.namelist())
  manifest=replay_manifest(rec);assert not manifest["unsupported"],manifest["unsupported"];code=python_code(manifest)
  with zipfile.ZipFile(io.BytesIO(bundle(manifest,code)))as z:
-  assert "runtime/"+L.POLY_ASSETS[2]in z.namelist()and"runtime/"+L.POLY_ASSETS[0 if model=="GRM"else 1]in z.namelist();z.extractall(tmp_path)
- (tmp_path/"analysis.py").write_text("import mirt\ndef forbidden(*a,**k):raise RuntimeError('no item refit')\nmirt.fit_mirt=forbidden\nfrom validation.mega_scientific_closure import univariate_kernel as U\nU.information=forbidden\n"+code+"\nresults[4]['tables']['Bağlantılama belirsizliği'].to_csv('actual.csv',index=False)\n")
+  assert z.namelist().count("runtime/"+L.POLY_ASSETS[2])==1and"runtime/"+L.POLY_ASSETS[0 if model=="GRM"else 1]in z.namelist();z.extractall(tmp_path)
+ (tmp_path/"analysis.py").write_text("import sys\nfrom pathlib import Path\nsys.path.insert(0,str(Path(__file__).parent/\'runtime\'))\nimport mirt\ndef forbidden(*a,**k):raise RuntimeError('no item refit')\nmirt.fit_mirt=forbidden\nfrom validation.mega_scientific_closure import univariate_kernel as U\nU.information=forbidden\n"+code+"\nresults[4]['tables']['Bağlantılama belirsizliği'].to_csv('actual.csv',index=False)\n")
  done=subprocess.run([sys.executable,"analysis.py"],cwd=tmp_path,env=dict(os.environ,PYTHONPATH=""),capture_output=True,text=True,timeout=60)
  assert done.returncode==0,done.stderr[-2000:]
  np.testing.assert_allclose(pd.read_csv(tmp_path/"actual.csv")[cols],table[cols],rtol=0,atol=1e-8)
