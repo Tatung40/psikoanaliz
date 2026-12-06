@@ -1,0 +1,24 @@
+name: Global R parity completed GRM GPCM item link proofs archive only
+on:
+  push:
+    branches: [development/global-r-parity-final]
+    paths: ['validation/global_output_closure/MASTER_SECOND_POLY_SAFE_ARCHIVE_REQUEST.json']
+permissions: {contents: read, actions: read}
+jobs:
+  cached-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install pandas
+      - uses: actions/download-artifact@v4
+        with: {name: master-second-link-GRM-raw, run-id: 47704138061, github-token: "${{ github.token }}", path: validation-output/master/second_poly_archive/GRM}
+      - uses: actions/download-artifact@v4
+        with: {name: master-second-link-GRM-comparison, run-id: 47704138061, github-token: "${{ github.token }}", path: validation-output/master/second_poly_archive/GRM}
+      - uses: actions/download-artifact@v4
+        with: {name: master-second-link-GPCM-raw, run-id: 47704138061, github-token: "${{ github.token }}", path: validation-output/master/second_poly_archive/GPCM}
+      - uses: actions/download-artifact@v4
+        with: {name: master-second-link-GPCM-comparison, run-id: 47704138061, github-token: "${{ github.token }}", path: validation-output/master/second_poly_archive/GPCM}
+      - run: python validation/global_output_closure/second_poly_link_safe_archive.py

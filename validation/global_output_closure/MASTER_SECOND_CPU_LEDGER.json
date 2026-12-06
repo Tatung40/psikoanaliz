@@ -4,7 +4,7 @@
   "opened_at": "2026-12-06 20:15:38 UTC",
   "previous_tranche_ledger": "MASTER_CPU_LEDGER.json",
   "previous_tranche_not_reset": true,
-  "known_measured_scientific_CPU_seconds": 20.456008704,
+  "known_measured_scientific_CPU_seconds": 190.191662997,
   "measured_processes": [
     {
       "phase": "Independent PCM analytic R Newton",
@@ -35,21 +35,48 @@
       "run": 47703082878,
       "R_CPU": 2.104,
       "new_calibrations": 0
+    },
+    {
+      "phase": "Three MFRM expansion profiles",
+      "run": 47703715487,
+      "Native_CPU": [
+        0.179460755,
+        0.548024051,
+        0.566173931
+      ],
+      "R_CPU": [
+        4.134,
+        10.943,
+        10.608
+      ],
+      "Native_calibrations": 3,
+      "R_calibrations": 3,
+      "three_missing_failed_original_R_score": true
+    },
+    {
+      "phase": "GRM/GPCM full ML form pairs and independent R linking",
+      "run": 47704138061,
+      "Native_CPU": [
+        5.986532584,
+        8.411462972
+      ],
+      "R_CPU": [
+        49.625,
+        78.734
+      ],
+      "Native_calibrations": 4,
+      "R_calibrations": 0
     }
   ],
   "conservative_reservations": [
     {
-      "phase": "Three novel connected MFRM expansion profiles",
-      "seconds": 720
-    },
-    {
-      "phase": "Two new GRM/GPCM matched full-ML form covariance and independent R curve references",
-      "seconds": 840
+      "phase": "One bounded analytic R Newton from saved three-missing endpoint",
+      "seconds": 30
     }
   ],
   "remaining_before_scientific_execution": 7200,
   "ordinary_CI_and_infrastructure_separate": true,
   "claude_experimental_MG4PL_excluded": true,
-  "unencumbered_seconds": 5619.543991296,
-  "remaining_measured_seconds": 7179.543991296
+  "unencumbered_seconds": 6979.808337003,
+  "remaining_measured_seconds": 7009.808337003
 }

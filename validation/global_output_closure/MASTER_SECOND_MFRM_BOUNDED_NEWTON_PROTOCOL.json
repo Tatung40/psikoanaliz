@@ -1,0 +1,17 @@
+{
+  "profile": "three_missing seed219408 N105",
+  "source_run": 47703715487,
+  "actual_blocker": "R nlminb code1; original score/N=2.50235039685444e-5; Native/R fixed information passes. Other3profiles alreadyPASS and never repeated.",
+  "new_mechanism": "Full analytic joint-information Newton from actual saved R endpoint; objective/identification/bounds/GH61/free masks unchanged",
+  "iterations_max": 5,
+  "local_CPU_max": 10,
+  "whole_process_CPU_max": 30,
+  "backtracking_max": 15,
+  "likelihood_nondecreasing": true,
+  "score_per_person_gate": 0.00001,
+  "all_original_gates": true,
+  "no_new_cold_calibration": true,
+  "old_failed_nlminb_code1_preserved": true,
+  "no_info_at_Native_point_recompute": true,
+  "raw_before_parse": true
+}
