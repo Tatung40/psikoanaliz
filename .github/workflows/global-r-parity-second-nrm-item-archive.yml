@@ -1,0 +1,15 @@
+name: Global R parity existing NRM item only archive no calculations
+on:
+  push:
+    branches: [development/global-r-parity-final]
+    paths: ['validation/global_output_closure/MASTER_SECOND_NRM_ITEM_ARCHIVE_REQUEST.json']
+permissions: {contents: read}
+jobs:
+  cached-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python validation/global_output_closure/master_second_nrm_item_archive.py

@@ -640,7 +640,7 @@ def render_sampling_link():
     if first is None or second is None:return
     try:
         x,y=json.loads(first.getvalue()),json.loads(second.getvalue())
-        methods=["mean (A=1)"]if x.get("model")in("1PL_fixed","PCM")else["haebara","stocking-lord"]
+        methods=["mean (A=1)"]if x.get("model")=="1PL_fixed"else["mean (A=1)","haebara","stocking-lord"]if x.get("model")=="PCM"else["haebara","stocking-lord"]
         method=st.selectbox("Bağlantılama yöntemi",methods,format_func=LINK_TR.get,key="eq_sampling_method")
         independent=st.checkbox("Formlar farklı, bağımsız katılımcı kohortlarından kalibre edildi.",key="eq_sampling_independent")
         if st.button("Bağlantılama ve belirsizliği hesapla",key="eq_sampling_run"):st.session_state["eq_sampling_requested"]=True

@@ -1,0 +1,19 @@
+name: Global R parity new PCM HB SL exports replay no itemfit no R
+on:
+  push:
+    branches: [development/global-r-parity-final]
+    paths: ['validation/global_output_closure/MASTER_SECOND_PCM_PRODUCTION_REQUEST.json']
+permissions: {contents: read, actions: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1'}
+jobs:
+  actual-new-output-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - uses: actions/download-artifact@v4
+        with: {name: master-PCM-link-Native-raw, run-id: 47639444985, github-token: "${{ github.token }}", path: validation-output/master/pcm_link}
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pytest -q -s --import-mode=importlib validation/global_output_closure/second_pcm_curve_contract.py

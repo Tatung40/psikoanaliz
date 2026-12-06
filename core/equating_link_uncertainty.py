@@ -3,7 +3,7 @@ import hashlib,json
 from pathlib import Path
 import numpy as np,pandas as pd
 ROOT=Path(__file__).resolve().parents[1]
-ASSETS=("validation/mega_scientific_closure/L_EVIDENCE.json","validation/mega_scientific_closure/U_EVIDENCE.json","validation/mega_scientific_closure/link_kernel.py","validation/mega_scientific_closure/univariate_kernel.py","validation/global_output_batch5/joint_kernel.py","validation/global_output_closure/MASTER_PCM_LINK_EVIDENCE.json","validation/global_output_closure/MASTER_PCM_X_ITEM_POINT.json","validation/global_output_closure/MASTER_PCM_Y_ITEM_POINT.json")
+ASSETS=("validation/mega_scientific_closure/L_EVIDENCE.json","validation/mega_scientific_closure/U_EVIDENCE.json","validation/mega_scientific_closure/link_kernel.py","validation/mega_scientific_closure/univariate_kernel.py","validation/global_output_batch5/joint_kernel.py","validation/global_output_closure/MASTER_PCM_LINK_EVIDENCE.json","validation/global_output_closure/MASTER_PCM_X_ITEM_POINT.json","validation/global_output_closure/MASTER_PCM_Y_ITEM_POINT.json","validation/global_output_closure/MASTER_SECOND_PCM_CURVE_EVIDENCE.json","validation/global_output_closure/master_pcm_curve.py")
 def fingerprint():
  return tuple(hashlib.sha256(p.read_bytes()).hexdigest()if p.is_file()else"MISSING"for p in(Path(__file__),*(ROOT/x for x in ASSETS)))
 def _digest(packet):
@@ -89,7 +89,7 @@ def _pcm_sampling_packet(outcome,responses,item_names):
 def _pcm_link(form_x,form_y,method):
  from core.equating_irt import Item,gauss_normal,tcc
  _pcm_proof();proofhash=hashlib.sha256((ROOT/ASSETS[5]).read_bytes()).hexdigest()
- if method!="mean (A=1)":raise ValueError("PCM için yalnız sabit A=1 ortalama kaydırma belirsizliği doğrulandı.")
+ if method not in("mean (A=1)","haebara","stocking-lord"):raise ValueError("PCM bağlantılama yöntemi doğrulanmadı.")
  for p in(form_x,form_y):
   if p.get("model")!="PCM"or(p.get("N"),p.get("J"),p.get("n_categories"))!=(500,8,4)or p.get("settings")!=dict(max_iter=1000,tol=1e-8,n_quadpts=61)or p.get("proof_sha256")!=proofhash:raise ValueError("PCM formu kayıtlı kapsam/kanıt dışında.")
   if p.get("schema")!="psikoanaliz-full-ML-form-1"or p.get("sha256")!=_digest(p)or p.get("estimation")!="ML"or p.get("latent_mean")!=0 or p.get("latent_variance")!=1 or not(p.get("score_per_person",np.inf)<=1e-5)or not(p.get("condition",np.inf)<=1e8)or not(p.get("stability",np.inf)<=.001):raise ValueError("Değiştirilmiş/kapsam dışı tam PCM ML paketi.")
@@ -99,7 +99,15 @@ def _pcm_link(form_x,form_y,method):
  a=np.asarray(form_x["center"]);b=np.asarray(form_y["center"]);D=np.ones(24)/24
  var=float(D@np.asarray(form_x["covariance"])@D+D@np.asarray(form_y["covariance"])@D)
  if not np.isfinite(var)or var<=0:raise ValueError("Geçersiz PCM bağlama varyansı.")
- B=float(np.mean(b-a));C=np.array([[0.,0.],[0.,var]]);t,w=gauss_normal(30)
+ A=1.;B=float(np.mean(b-a));C=np.array([[0.,0.],[0.,var]]);t,w=gauss_normal(30)
+ if method!="mean (A=1)":
+  proof=json.loads((ROOT/ASSETS[8]).read_text());key={"haebara":"HB","stocking-lord":"SL"}[method];ref=proof["methods"][key]
+  if not proof.get("passed")or not proof["comparison"]["methods"][key]["passed"]or not ref["passed"]or not all(ref["gates"].values()):raise ValueError("Bağımsız PCM eğri bağlantılama R kapıları geçmedi.")
+  from validation.global_output_closure.master_pcm_curve import solve
+  V=np.zeros((48,48));V[:24,:24]=form_x["covariance"];V[24:,24:]=form_y["covariance"]
+  z=solve(np.r_[a,b],V,key,t,w)
+  if not z["passed"]:raise ValueError("PCM bağlantılama durağanlık/bilgi/kararlılık kapısı geçmedi.")
+  A,B=z["AB"];C=np.asarray(z["covariance"])
  X=[Item("gpcm",[1.,*steps],name)for name,steps in zip(form_x["items"],a.reshape(8,3))]
  Y=[Item("gpcm",[1.,*steps],name)for name,steps in zip(form_y["items"],b.reshape(8,3))]
- return dict(meta={"Model ailesi":"PCM","Bağlantılama yöntemi":method,"A":1.,"B":B,"D":1,"Bilimsel durum":"AVAILABLE WITH LIMITED EVIDENCE","Kovaryans":"Tam24 serbest adım ML kovaryansı; açıkça beyan edilen bağımsız kohortlar","Form_X_SHA":form_x["sha256"],"Form_Y_SHA":form_y["sha256"]},tables={"Bağlantılama belirsizliği":pd.DataFrame([dict(A=1.,B=B,SE_A=0.,SE_B=np.sqrt(var),Cov_AB=0.)]),"AB kovaryansı":pd.DataFrame(C,index=["A","B"],columns=["A","B"]).rename_axis("Parametre").reset_index(),"Test karakteristik eğrileri":pd.DataFrame({"theta":t,"X (önce)":tcc(X,t,D=1),"X (Y ölçeğinde)":tcc([i.to_base(1.,B)for i in X],t,D=1),"Y":tcc(Y,t,D=1)})},warnings=["A=1 sabittir; SE(A)=Cov(A,B)=0 yapısal sonuçtur, köşegen kovaryans yaklaşımı değildir.","Sayısal tam ML kovaryans yayılımı; güven aralığı/örnekleme kapsaması doğrulanmadı. Bağımlı kohortlar bu kapsamda değildir."])
+ return dict(meta={"Model ailesi":"PCM","Bağlantılama yöntemi":method,"A":A,"B":B,"D":1,"Bilimsel durum":"AVAILABLE WITH LIMITED EVIDENCE","Kovaryans":"Tam24 serbest adım ML kovaryansı; açıkça beyan edilen bağımsız kohortlar","Form_X_SHA":form_x["sha256"],"Form_Y_SHA":form_y["sha256"]},tables={"Bağlantılama belirsizliği":pd.DataFrame([dict(A=A,B=B,SE_A=np.sqrt(C[0,0]),SE_B=np.sqrt(C[1,1]),Cov_AB=C[0,1])]),"AB kovaryansı":pd.DataFrame(C,index=["A","B"],columns=["A","B"]).rename_axis("Parametre").reset_index(),"Test karakteristik eğrileri":pd.DataFrame({"theta":t,"X (önce)":tcc(X,t,D=1),"X (Y ölçeğinde)":tcc([i.to_base(A,B)for i in X],t,D=1),"Y":tcc(Y,t,D=1)})},warnings=(["A=1 sabittir; SE(A)=Cov(A,B)=0 yapısal sonuçtur, köşegen kovaryans yaklaşımı değildir."]if method=="mean (A=1)"else[])+["Sayısal tam ML kovaryans yayılımı; güven aralığı/örnekleme kapsaması doğrulanmadı. Bağımlı kohortlar bu kapsamda değildir."])
