@@ -173,3 +173,4 @@ tests/test_global_output_batch7.py
 tests/test_global_output_batch8.py
 tests/test_mega_scientific_closure.py
 tests/test_mega_scientific_closure_ii.py
+tests/test_mega_scientific_closure_iii.py

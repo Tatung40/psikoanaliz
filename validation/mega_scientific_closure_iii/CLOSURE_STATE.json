@@ -1,8 +1,8 @@
 {
-  "phase": "A3_PORT_RUNNING",
+  "phase": "PRODUCTION_ACCEPTANCE_REQUESTED",
   "baseline": "0490e7118e2fef5cfcf1e737fb05982d843323f3",
   "branch": "development/mega-scientific-closure-iii",
-  "own_parent": "acd704652f8373f1559108026789f0c58734954a",
+  "own_parent": "fe903ec6b5e9ac791ec9f330929d68c0951c2f95",
   "protocol": "09a874815f89207fc6adbc4ca51c90405061c2ce",
   "reference_run": 47594019176,
   "WLE_job": 145906707157,
@@ -25,7 +25,7 @@
     "undefined": 13,
     "NA": 22
   },
-  "production_patch_applied": false,
+  "production_patch_applied": true,
   "PR": null,
   "environment": "Cloud failed; no restart needed. GitHub Actions only.",
   "WLE_complete": true,
@@ -41,5 +41,19 @@
   "conservative_prior_CPU_charged": 81,
   "remaining_original_CPU_before_A3": 7119,
   "A3_reserved_max_CPU_seconds": 960,
-  "unreserved_remaining_CPU_at_worst": 6159
+  "unreserved_remaining_CPU_at_worst": 6159,
+  "scientific_reference_campaign_closed": true,
+  "production_acceptance": "not started yet; REQUEST_PRODUCTION revision1",
+  "GPCM_reference": "PASS all original gates; dataN500J8C4/full32 item coords",
+  "GPCM_source_run": 47605497231,
+  "GPCM_source_job": 145943036179,
+  "GPCM_item_archive_run": 47606340630,
+  "GPCM_item_archive_job": 145945677236,
+  "GPCM_item_blob": "758537eac509ad60953799e7e45e7b64de5ecc02",
+  "GPCM_scientific_CPU": {
+    "Native_joint_plus_information": 8.187234136,
+    "R_PORT_process": 57.921219
+  },
+  "threePL_reference": "No completed R_INFORMATION after bounded PORT run; WITHHELD, no retry. Cached exact diagnostics requested.",
+  "inventory_generation": "Only after actual production acceptance. Baseline699 unchanged until generator."
 }

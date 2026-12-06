@@ -13,10 +13,10 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
       - uses: actions/download-artifact@v4
-        with: {name: megaIII-PORT-partial_GPCM_ML-raw, run-id: 47605497231, github-token: "${{ github.token }}", path: validation-output/megaIII/scalar}
+        with: {name: megaIII-PORT-partial_3PL_ML-raw, run-id: 47605497231, github-token: "${{ github.token }}", path: validation-output/megaIII/scalar}
       - uses: actions/download-artifact@v4
-        with: {name: megaIII-PORT-partial_GPCM_ML-comparison, run-id: 47605497231, github-token: "${{ github.token }}", path: validation-output/megaIII/scalar}
+        with: {name: megaIII-PORT-partial_3PL_ML-comparison, run-id: 47605497231, github-token: "${{ github.token }}", path: validation-output/megaIII/scalar}
       - name: Preserve genuine item fit and matrices, no person rows, no numerical work
-        run: python validation/mega_scientific_closure_iii/safe_port_archive.py validation-output/megaIII/scalar validation-output/megaIII/GPCM_INFORMATION.json
+        run: python validation/mega_scientific_closure_iii/safe_port_archive.py validation-output/megaIII/scalar validation-output/megaIII/THREEPL_FAILURE.json
       - uses: actions/upload-artifact@v4
-        with: {name: megaIII-item-only-GPCM-proof, path: validation-output/megaIII/GPCM_INFORMATION.json}
+        with: {name: megaIII-item-only-3PL-failure, path: validation-output/megaIII/THREEPL_FAILURE.json}

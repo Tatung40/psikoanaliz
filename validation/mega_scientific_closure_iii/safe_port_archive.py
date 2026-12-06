@@ -13,7 +13,7 @@ for d in sorted(root.glob("partial_*_ML")):
   if p.name in ("Python_INFORMATION.json","R_INFORMATION.json","NATIVE_JOINT_RAW.json","NATIVE_JOINT_DECISION.json","PORT_EXECUTION.json","PORT_SKIPPED.json","R_CALIBRATION_DIAGNOSTICS.json"):
    v=json.loads(raw);rec["records"][p.name]={k:x for k,x in v.items()if k in allowed}
  fit_file=d/("NATIVE_REFINED_FIT.json"if(d/"NATIVE_REFINED_FIT.json").is_file()else"NATIVE_FIT.json")
- if fit_file.is_file():
+ if fit_file.is_file()and rec["passed"]:
   payload=json.loads(fit_file.read_text());fields={"model","parameters","log_likelihood","aic","bic","n_parameters","n_observations","converged","n_iterations","latent_covariance","latent_mean"}
   import re
   def private_key(value):
