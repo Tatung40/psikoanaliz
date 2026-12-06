@@ -1,0 +1,16 @@
+{
+  "run": 47667288369,
+  "job": 146138095408,
+  "files": [
+    {
+      "name": "MASTER_DIF_R_REFERENCE.json",
+      "original_sha256": "f3302f87f1e82640b203e22d0cd996103b3a7ba024508a8dd4fe16aa77df6503"
+    },
+    {
+      "name": "MASTER_MFRM_ARCHIVED_EVIDENCE.json",
+      "original_sha256": "9cc409f294afda1166c10561ba05fe162ce7ac26153babdb8ac87aaa63d59d48"
+    }
+  ],
+  "MFRM_Git_projection": "Explicit item-only: full10coordinate matrices/point/aggregate gates/timings. Total-score arrays retained in Actions only; no response/person rows. Do not retry original full blob.",
+  "DIF_Git_projection": "225 scalar likelihood triples + independent Rmpfr function values, not persons"
+}

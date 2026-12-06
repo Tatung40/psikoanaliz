@@ -519,6 +519,7 @@ _MODULE_ASSETS = (
     ('core.reliability', ('validation/global_output_closure/MASTER_FELDT_EVIDENCE.json',)),
     ('core.equating_link_uncertainty', ('validation/global_output_closure/MASTER_PCM_LINK_EVIDENCE.json','validation/global_output_closure/MASTER_PCM_X_ITEM_POINT.json','validation/global_output_closure/MASTER_PCM_Y_ITEM_POINT.json')),
     ('core.rater_reliability', ('core/rater_methods.json', 'validation/rater_reliability/evidence.json')),
+    ('core.mfrm_archived', ('validation/global_output_closure/MASTER_MFRM_ARCHIVED_EVIDENCE.json','examples/mfrm/four_facet.csv')),
     ('core.mfrm', ('scripts/mfrm_tam.R', 'validation/mfrm/evidence.json')),
     ('core.raschpy_mfrm', ('validation/raschpy_mfrm/evidence.json', 'validation/raschpy_mfrm/simulation.json',
                            'validation/raschpy_mfrm/simulation_v12.json', 'validation/raschpy_mfrm/simulation_v14.json')),
