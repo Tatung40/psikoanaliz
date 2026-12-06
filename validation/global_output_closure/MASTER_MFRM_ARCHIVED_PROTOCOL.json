@@ -1,0 +1,52 @@
+{
+  "status": "PROSPECTIVE zero-fit fixed-point audit",
+  "source": "validation/mfrm/reference.csv and reference.R; actual mfrmr0.2.4 @38f6fe90f4be20f551282aafff59af4f946e7e77",
+  "case": "four_facet",
+  "archived_fit": {
+    "converged": true,
+    "logLik": -6599.0593741348,
+    "mean": 0.0704626477665075,
+    "variance": 1.04006197653809
+  },
+  "new_calibrations": 0,
+  "no_TAM_or_mfrmr_fit": true,
+  "no_timedout_pilot_retry": true,
+  "free_coordinates": "item3+rater2+task1+step2+mean1+logvariance1=10; sumzero effects/steps, full all nuisance cross blocks",
+  "primary_information_profile": "Original archived mfrmr GH61 normal-marginal likelihood and identification; exact independent R probtrace+numDeriv at original point. No quadrature substitution.",
+  "separate_TAM_compatibility": "Uniform61[-6,6] at same point audited separately. If stationarity or likelihood compatibility fails, WITHHOLD TAM compatibility, never reinterpret GH61 point as converged TAM calibration.",
+  "R": "mirt1.48 probtrace for the identical RSM categorical likelihood; numDeriv affine full10Hessian, originalGH61 nodes. BaseR solve exact full inverse/Schur.",
+  "gates": {
+    "center": 1e-12,
+    "probability": 1e-10,
+    "Jacobian": 1e-8,
+    "score_per_person": 0.00001,
+    "condition": 100000000,
+    "SE_absolute": 0.00001,
+    "SE_relative": 0.001,
+    "standardized_covariance": 0.001,
+    "Richardson_stability": 0.001,
+    "old_archived_GH_logLik": 0.00001,
+    "Schur_inverse_identity": 1e-10
+  },
+  "secondary_ModelSE": "Archived per-facet ModelSE comparison recorded separately; no retrospective general tolerance/certificate. New full-joint independent R derivative comparison is primary; do not assume old block layout.",
+  "conditional_person_scores": {
+    "grid": "All73 attainable totals0..72 at identical complete24-context design; deterministic mathematical patterns, not participants/MC",
+    "R": "actual probtrace + normal trapezoid2001/4001; uniroot Warm score with third cumulants, original expected-Fisher SE definition",
+    "Python": "GH241/481 posterior; existing core.mfrm.wle Newton",
+    "gates": {
+      "theta": 0.001,
+      "SE_absolute": 0.00001,
+      "SE_relative": 0.001,
+      "posterior_quadrature": 0.000001,
+      "WLE_theta": 0.0001,
+      "WLE_SE": 0.0001,
+      "KKT": 0.00001
+    },
+    "no_EAPsum_pattern_substitution": "For this canonical complete identical context design, total is sufficient; proof explicit. No nominal/partial generalization."
+  },
+  "aggregate_CPU_reservation": 300,
+  "Native_process_bound": 120,
+  "R_process_bound": 180,
+  "raw_before_parse": true,
+  "production": "Only passing frozen-profile outputs; retain TAM default/failures and withhold any failed compatibility. No automatic four-facet calibration/API replacement or interval/coverage certification."
+}

@@ -1,0 +1,37 @@
+{
+  "run": 47663456518,
+  "job": 146126005280,
+  "source_completed_full_MC_run": 47636548401,
+  "files": [
+    {
+      "path": "validation/global_output_closure/EG_ACCEPTANCE_FIXTURES/RAW_MANIFEST.json",
+      "sha": "9ad13b8acd919930f1d14f18e787d1d02a8c37ec",
+      "sha256": "257bb4127f1c8233393d63c14f1505423a80ca8abe299a3b490f6894da1e8674"
+    },
+    {
+      "path": "validation/global_output_closure/EG_ACCEPTANCE_FIXTURES/cell0.npz",
+      "sha": "1f25514015075557d51ce3f2ec0e849099faeaee",
+      "sha256": "b4562f0e3777dcd7b5aa2ff39e3bc7d89731b233f00b2140f299393f1ab9d69a"
+    },
+    {
+      "path": "validation/global_output_closure/EG_ACCEPTANCE_FIXTURES/cell1.npz",
+      "sha": "0162af32dcab4ce9cef3d53a33bdf2f3d3a64c88",
+      "sha256": "1d07d3e3ef32f7d29027b5bd35756c2b3126621e5396166249145ff48a9d7052"
+    },
+    {
+      "path": "validation/global_output_closure/EG_ACCEPTANCE_FIXTURES/cell2.npz",
+      "sha": "27c84a1b1785d104f5f1b331b2e840623a2a4026",
+      "sha256": "fe119b27e77352a708ea0f805ec9db896d1d70a8cc5267515fcd7b0ddff72625"
+    },
+    {
+      "path": "validation/global_output_closure/EG_ACCEPTANCE_FIXTURES/cell3.npz",
+      "sha": "5b2499ee3f490dc085c9897a002861f43c942388",
+      "sha256": "061d079409baf6574690c628b7e87b0dd0f7f3e6117f212ccaedf7e9677db190"
+    }
+  ],
+  "new_random_draws": 0,
+  "stored_rows_per_design": 1,
+  "full_source_R_per_design": 4300,
+  "role": "Actual first completed draws only for production acceptance inputs. All84-endpoint coverage decisions retain full17200 dataset source; no coverage evidence replacement.",
+  "all_existing_test_files_and_assertions_retained": true
+}

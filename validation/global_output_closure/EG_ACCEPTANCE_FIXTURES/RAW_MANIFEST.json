@@ -1,0 +1,64 @@
+{
+  "cells": [
+    {
+      "cell": 0,
+      "fixture": "ctt_eg",
+      "N": 300,
+      "R": 1,
+      "source_R": 4300,
+      "source_run": 47636548401,
+      "source_sha256": "a86f8d80ff600da5de467a2be5683316f97277cee2e8e5b35953ac6d498cea2a",
+      "path": "cell0.npz",
+      "stored_draw_indices": [
+        0
+      ],
+      "sha256": "b4562f0e3777dcd7b5aa2ff39e3bc7d89731b233f00b2140f299393f1ab9d69a"
+    },
+    {
+      "cell": 1,
+      "fixture": "ctt_eg",
+      "N": 1000,
+      "R": 1,
+      "source_R": 4300,
+      "source_run": 47636548401,
+      "source_sha256": "94844eacefd8b13c8e5ef982964e17327ed1ac7eff269740431adf0575d82691",
+      "path": "cell1.npz",
+      "stored_draw_indices": [
+        0
+      ],
+      "sha256": "1d07d3e3ef32f7d29027b5bd35756c2b3126621e5396166249145ff48a9d7052"
+    },
+    {
+      "cell": 2,
+      "fixture": "ctt_eg_unequal",
+      "N": 300,
+      "R": 1,
+      "source_R": 4300,
+      "source_run": 47636548401,
+      "source_sha256": "c12f33054127dec0c036c92ea9ca00a681a40188d2a6dd55f6b161d435532192",
+      "path": "cell2.npz",
+      "stored_draw_indices": [
+        0
+      ],
+      "sha256": "fe119b27e77352a708ea0f805ec9db896d1d70a8cc5267515fcd7b0ddff72625"
+    },
+    {
+      "cell": 3,
+      "fixture": "ctt_eg_unequal",
+      "N": 1000,
+      "R": 1,
+      "source_R": 4300,
+      "source_run": 47636548401,
+      "source_sha256": "e099a0cbd30bd45ab9bbb5d3a0f700c2e41e8bc9d0471894c20b5046b49b610b",
+      "path": "cell3.npz",
+      "stored_draw_indices": [
+        0
+      ],
+      "sha256": "061d079409baf6574690c628b7e87b0dd0f7f3e6117f212ccaedf7e9677db190"
+    }
+  ],
+  "first_completed_draw_projection_only": true,
+  "not_coverage_dataset_replacement": true,
+  "new_random_draws": 0,
+  "source_run": 47636548401
+}
