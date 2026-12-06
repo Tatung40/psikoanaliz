@@ -1,0 +1,22 @@
+name: Global parity Native WLE cached comparison only
+on:
+  push:
+    branches: [development/global-r-parity-final]
+    paths: ['validation/global_output_closure/MASTER_NATIVE_WLE_CACHED_REQUEST.json']
+permissions: {contents: read, actions: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1'}
+jobs:
+  cached-compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - uses: actions/download-artifact@v4
+        with: {name: master-native-WLE-raw, run-id: 47634231767, github-token: "${{ github.token }}", path: validation-output/master/native_wle}
+      - run: python -m pip install numpy scipy pandas
+      - run: python validation/global_output_closure/master_compare_native_wle.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: master-native-WLE-cached-aggregate, path: validation-output/master/native_wle/AGGREGATE.json}

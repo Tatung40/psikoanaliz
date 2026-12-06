@@ -22,7 +22,7 @@ for name in ("M255_native_complete","M255_native_partial"):
    t=np.asarray(r["theta"]);H=np.asarray(r["Hessian"]);ev=np.linalg.eigvalsh(H)
    val,g,hh=objective(t,y,a,b);k=float(max(abs(t-np.clip(t-g,-6,6))));rK=max(rK,k);pK=max(pK,p["KKT"])
    code=str(r["code"]);codes[code]=codes.get(code,0)+1
-   valid=p["valid"]and r["code"]==0 and r["independent_gradient_error"]<=1e-6 and r["independent_Hessian_error"]<=1e-6and k<=1e-5 and max(abs(t))<6-1e-4 and min(ev)>0 and max(ev)/min(ev)<=1e8
+   valid=p["valid"]and r["code"]==0 and r["independent_gradient_error"]<=1e-6 and r["independent_Hessian_error"]<=1e-6 and k<=1e-5 and max(abs(t))<6-1e-4 and min(ev)>0 and max(ev)/min(ev)<=1e8
    if not valid:refusals+=1;continue
    cov=np.linalg.inv(H);rs=np.sqrt(np.diag(cov));pc=np.asarray(p["covariance"]);ps=np.sqrt(np.diag(pc))
    diffs.append(dict(theta=float(max(abs(t-np.asarray(p["theta"])))),SD=float(max(abs(rs-ps))),cov=float(np.max(abs((cov-pc)/(rs[:,None]*rs[None,:])))),objective=abs(p["objective"]-r["objective"]),identity=abs(val-r["objective"]),SE_gate=bool(np.all(abs(rs-ps)<=1e-5+.001*abs(rs)))))
