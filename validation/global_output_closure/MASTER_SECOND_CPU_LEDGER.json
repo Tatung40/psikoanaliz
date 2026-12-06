@@ -18,11 +18,15 @@
     {
       "phase": "Independent NRM explicit weighted total convolution, all255masks",
       "seconds": 480
+    },
+    {
+      "phase": "Novel native GH-MML MFRM cheap pilot independent R",
+      "seconds": 240
     }
   ],
   "remaining_before_scientific_execution": 7200,
   "ordinary_CI_and_infrastructure_separate": true,
   "claude_experimental_MG4PL_excluded": true,
-  "unencumbered_seconds": 6709.007,
+  "unencumbered_seconds": 6469.007,
   "remaining_measured_seconds": 7189.007
 }

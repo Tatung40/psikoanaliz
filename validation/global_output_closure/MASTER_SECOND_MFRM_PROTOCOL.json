@@ -1,0 +1,42 @@
+{
+  "phase": "CHEAP_PILOT_FIRST",
+  "fixture": {
+    "id": "novel_3facet_complete",
+    "seed": 219407,
+    "N": 90,
+    "item": 4,
+    "rater": 3,
+    "categories": 4
+  },
+  "conditional_expansion": [
+    "new connected3facet missing",
+    "new4facet complete",
+    "new connected4facet missing"
+  ],
+  "estimand": "Normal marginal ML RSM; sumzero each facet and common step; free normal mean and variance; GH61",
+  "Native": "New optional GH-MML, analytic likelihood gradient; L-BFGS-B cold",
+  "R": "Independent mirt1.48 fixed GPCM probtrace likelihood; stats::nlminb cold, numDeriv full joint information",
+  "no_TAM_retry": true,
+  "no_repeated_mfrmr_pilot": true,
+  "no_default_replacement": true,
+  "gates": {
+    "original_parameter": 0.005,
+    "original_logLik": 0.05,
+    "original_center": 1e-12,
+    "probability": 1e-10,
+    "Jacobian": 1e-8,
+    "score_per_person": 0.00001,
+    "condition": 100000000,
+    "SE_abs": 0.00001,
+    "SE_rel": 0.001,
+    "standardized_covariance": 0.001,
+    "Richardson": 0.001,
+    "optimizer_success": true,
+    "interior": 0.0001
+  },
+  "pilot_budget_CPU": 240,
+  "calibration_each_CPU_limit": 60,
+  "no_interaction_fit": true,
+  "raw_before_parse": true,
+  "scope": "New fixed GH61 mechanism, not old TAM quadrature certificate; LIMITED point/full observed ML curvature only, no Wald/coverage."
+}
