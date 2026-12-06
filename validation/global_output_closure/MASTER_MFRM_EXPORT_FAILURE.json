@@ -1,0 +1,1 @@
+{"run":47668109101,"job":146140653160,"passed":1,"failed":1,"error":"Series.item method collided with item column in new graph exporter","fix":"Explicit named column lookups, no numerical or gate changes","scientific_fits":0,"R":0}

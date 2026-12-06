@@ -13,7 +13,7 @@ def exports(packet):
   for name,t in packet["tables"].items():t.to_excel(writer,sheet_name=name[:31],index=True)
  files["mfrm_archived.xlsx"]=buf.getvalue()
  from ui.dimensionality_localfit_view import _png_lines
- q=packet["tables"]["Category_probabilities"];first=q.iloc[0];q=q[(q.item==first.item)&(q.rater==first.rater)&(q.task==first.task)]
+ q=packet["tables"]["Category_probabilities"];first=q.iloc[0];q=q[(q["item"]==first["item"])&(q["rater"]==first["rater"])&(q["task"]==first["task"])]
  files["category_probabilities.png"]=_png_lines(sorted(q.theta.unique()),{str(k):g.probability.to_numpy()for k,g in q.groupby("category")},"Kategori olasılıkları","θ","Olasılık")
  doc=Document();doc.add_heading("Dört yüzeyli mevcut örnek çıktıları",0)
  for note in packet["metadata"]["notes"]:doc.add_paragraph(note)

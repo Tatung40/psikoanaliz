@@ -23,4 +23,15 @@ def _completed_master_reference_inputs(request):
   if not target.exists():
    raw=json.loads(source.read_text());assert raw["package"]=="2.6.9"and len(raw["rows"])==54
    target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,target)
+ if "test_master_mfrm_archived.py"in selected:
+  source=ROOT/"validation/global_output_closure";target=ROOT/"validation-output/master/mfrm_fixed"
+  target.mkdir(parents=True,exist_ok=True)
+  proof=json.loads((source/"MASTER_MFRM_ARCHIVED_EVIDENCE.json").read_text())["proof"]
+  if not(target/"R_INFORMATION.json").exists():
+   item=json.loads((source/"MASTER_MFRM_R_ITEM_PROBABILITIES.json").read_text());assert item["not_participant_data"]
+   information={**proof["R_INFORMATION.json"],"probability":item["probability"]}
+   (target/"R_INFORMATION.json").write_text(json.dumps(information))
+  if not(target/"R_TOTALS.json").exists():
+   math=json.loads((source/"MASTER_MFRM_R_MATHEMATICAL_TOTALS.json").read_text());assert math["not_participant_data"]and math["R_TOTALS"]["total"]==list(range(73))
+   (target/"R_TOTALS.json").write_text(json.dumps(math["R_TOTALS"]))
  yield
