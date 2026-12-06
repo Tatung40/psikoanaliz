@@ -1,0 +1,47 @@
+name: Mega III scoped production and numerical replay, no R
+on:
+  push:
+    branches: [development/mega-scientific-closure-iii]
+    paths: ['validation/mega_scientific_closure_iii/REQUEST_PRODUCTION.json']
+  pull_request:
+    paths: ['core/**','ui/**','reports/**','validation/mega_scientific_closure_iii/**','tests/test_mega_scientific_closure_iii.py','.github/workflows/mega-iii-production.yml']
+permissions: {contents: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', RAYON_NUM_THREADS: '1'}
+jobs:
+  production-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: python -m pip install -r requirements.txt pytest
+      - name: Parse before any software fit; scoped acceptance only, no old33 diagnostic repetition
+        run: |
+          python -m py_compile core/irt_gpcm_joint_refinement.py core/irt_masked_univariate.py core/reproducible.py ui/irt_python_library_view.py validation/mega_scientific_closure_iii/*.py tests/test_mega_scientific_closure_iii.py
+          python validation/mega_scientific_closure_iii/run_acceptance.py
+          python validation/mega_scientific_closure_iii/inventory.py
+          python -m pytest -q tests/test_mega_scientific_closure_iii.py --tb=short
+          python tools/ui_technical_notes.py
+          python tools/inventory_reproducible.py
+      - name: Actual generated canonical bytes
+        run: |
+          python - <<'PY'
+          import base64,hashlib,json
+          from pathlib import Path
+          paths=["docs/UI_TECHNICAL_NOTES.md","validation/REPRODUCIBLE_ANALYSIS_INVENTORY.json"]+["validation/mega_scientific_closure_iii/"+x for x in ("PRODUCTION_EVIDENCE.json","INVENTORY.json","INVENTORY.csv","RECOVERED_CELLS.json")]
+          for name in paths:
+           raw=Path(name).read_bytes();b64=base64.b64encode(raw).decode()
+           for i in range(0,len(b64),10000):print("MEGAIII_GENERATED_CHUNK="+json.dumps(dict(path=name,index=i//10000,sha256=hashlib.sha256(raw).hexdigest(),data=b64[i:i+10000]),separators=(",",":")))
+          PY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: megaIII-production
+          path: |
+            validation-output/megaIII-software/**
+            docs/UI_TECHNICAL_NOTES.md
+            validation/REPRODUCIBLE_ANALYSIS_INVENTORY.json
+            validation/mega_scientific_closure_iii/PRODUCTION_EVIDENCE.json
+            validation/mega_scientific_closure_iii/INVENTORY.*
+            validation/mega_scientific_closure_iii/RECOVERED_CELLS.json

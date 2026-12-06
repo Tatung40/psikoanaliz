@@ -1,0 +1,56 @@
+name: Mega III unfinished masked ML PORT alternatives
+on:
+  push:
+    branches: [development/mega-scientific-closure-iii]
+    paths: ['validation/mega_scientific_closure_iii/REQUEST_PORT.json']
+permissions: {contents: read, actions: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', MKL_NUM_THREADS: '1'}
+jobs:
+  masked-PORT:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        case: [partial_GPCM_ML, partial_3PL_ML]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - uses: r-lib/actions/setup-r@v2
+        with: {r-version: '4.6.1', use-public-rspm: true}
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with: {packages: "any::mirt@1.48\nany::numDeriv\nany::jsonlite", cache-version: 2}
+      - run: python -m pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: {name: mega-univariate-R-raw, run-id: 47541868939, github-token: "${{ github.token }}", path: validation-output/old}
+      - name: Reuse only original saved unsuccessful profile, no old R outputs as new
+        env: {CASE: "${{ matrix.case }}"}
+        run: |
+          python - <<'PY'
+          import os,shutil,json,hashlib
+          from pathlib import Path
+          case=os.environ["CASE"];src=Path("validation-output/old")/case;d=Path("validation-output/megaIII/scalar")/case;d.mkdir(parents=True)
+          names=["CONFIG.json","data.csv","integration.csv","NATIVE_FIT.json","NATIVE_EXECUTION.json","Python_INFORMATION.json"];copied={}
+          for name in names:
+           if(src/name).exists():
+            shutil.copy2(src/name,d/name);copied[name]=hashlib.sha256((src/name).read_bytes()).hexdigest()
+          (d/"SOURCE_MANIFEST.json").write_text(json.dumps(dict(original_run=47541868939,sha256=copied,old_R_outputs_copied=False)))
+          PY
+          python -m py_compile validation/mega_scientific_closure_iii/refine_gpcm.py validation/mega_scientific_closure_iii/run_port.py validation/mega_scientific_closure_iii/prepare_port_reference.py validation/mega_scientific_closure_iii/compare_port.py
+          python validation/mega_scientific_closure_iii/prepare_port_reference.py
+          Rscript -e 'parse(file="validation-output/megaIII/scalar/REFERENCE_PORT.R")'
+      - name: One bounded GPCM marginal continuation only; reuse successful 3PL Native fit
+        if: matrix.case == 'partial_GPCM_ML'
+        run: timeout 245s python validation/mega_scientific_closure_iii/refine_gpcm.py
+      - name: One independent documented R PORT calibration if prerequisite passes
+        run: python validation/mega_scientific_closure_iii/run_port.py "${{ matrix.case }}"
+      - name: Durable actual raw before comparison
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: "megaIII-PORT-${{ matrix.case }}-raw", path: validation-output/megaIII/scalar, if-no-files-found: error}
+      - run: python validation/mega_scientific_closure_iii/compare_port.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: "megaIII-PORT-${{ matrix.case }}-comparison", path: validation-output/megaIII/scalar/PORT_AGGREGATE.json}

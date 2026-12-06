@@ -135,6 +135,8 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 - Rasch: a=1; θ~N(0,1). Yerel serbest-σ Rasch ekranından ayrıdır.
 - MAP: kütüphane varsayılan önselleri; mevcut bilimsel kullanım sınırları geçerlidir.
 - 4PL çoklu başlangıç: standart hassasiyet (tol 1e-4, max_iter 500); seçilen çözüm sertifikalı 4PL çözücü ayarının (tol ≤ 1e-10) dışındadır.
+- GA/p kapalı.
+- Eksik yanıtlı GPCM EAP/SS için eşleşen bağımsız R kanıtı yok: puanlar WITHHELD.
 - 4PL ML: kütüphane EM d ≥ .5 sınırı kaldırıldı; aynı olabilirlik d ∈ [0,1] ile L-BFGS-B yöntemiyle iyileştirildi (ΔLogLik +{…}). EM SH'leri bu noktaya ait olmadığından SH/GA üretilmez. R mirt 1.48 sıkı referansı yakınsamadı; eşik uyumu tam sertifika değildir.
 - Yalnızca bu oturumda aynı madde verisi, kategori kodlaması ve ML yöntemiyle yakınsamış modeller karşılaştırılır. MAP için klasik AIC/BIC karşılaştırması sunulmaz. Düşük AIC/BIC göreli uyumu gösterir, bilimsel geçerlik kanıtı değildir.
 - MAP ve doğrulanmamış 4PL ML analizi klasik ML AIC/BIC karşılaştırmasına dahil edilmez.

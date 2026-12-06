@@ -147,7 +147,7 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
                 _data(values);_profile(model,common_discrimination,estimation,values.shape,solver_options)
             elif not np.isfinite(values).all() or not x.isin([0,1]).all().all():raise ValueError('Eksiksiz 0/1 yanıtlar gerekli; otomatik atama yapılmadı.')
         else:
-            if data[cols].isna().any().any() and model in('PCM','NRM','GRM'):
+            if data[cols].isna().any().any() and model in('PCM','NRM','GRM','GPCM'):
                 if model=='NRM':
                     mapping={str(v).strip().upper():i for i,v in enumerate(labels)}
                     if len(mapping)!=len(labels):raise ValueError('Nominal etiketler benzersiz olmalı.')
@@ -212,11 +212,18 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
                     outcome,refinement=public_call('core.irt_4pl_ml_refine','refine_outcome',outcome,x.to_numpy())
             saved=dict(key=key,outcome=outcome,multistart=multistart_result,refinement_4pl_ml=refinement,
                        global_calibration_profile={"start":"native default","acceleration":"none","selection":"single fit"} if not multi else None)
+            if partial and model=='GPCM':
+                saved['global_calibration_profile']={'start':'native default EM endpoint','acceleration':'none','selection':'registered observed-ML joint continuation','refinement':getattr(outcome,'masked_profile',{}).get('joint_refinement')}
             st.session_state[f'python_mirt_fit_{model}']=saved
         except Exception as e:
             saved=None;st.error(f'Kestirim yapılamadı: {e}')
     if saved is None:return
     record_displayed(saved['outcome'])
+    if partial and model=='GPCM':
+        trace=getattr(saved['outcome'],'masked_profile',{}).get('joint_refinement',{})
+        if trace.get('accepted'):
+            st.caption(f"GPCM ML: aynı gözlenen olabilirlik ve sınırlar korundu; EM sonrası ortak iyileştirme {trace['iterations']} adım, ΔLogLik +{trace['logLik_gain']:.6g}. Madde eğrilik belirsizliği sınırlı sayısal kapsamda; GA/p kapalı.")
+        if person_method=='EAP':st.caption("Eksik yanıtlı GPCM EAP/SS için eşleşen bağımsız R kanıtı yok: puanlar WITHHELD. MAP/MLE/WLE kendi doğrulanmış puanlama kapılarıyla kullanılabilir.")
     if (saved.get('refinement_4pl_ml') or {}).get('accepted'):
         st.caption('4PL ML: kütüphane EM d ≥ .5 sınırı kaldırıldı; aynı olabilirlik d ∈ [0,1] ile L-BFGS-B yöntemiyle iyileştirildi '
                    f"(ΔLogLik +{saved['refinement_4pl_ml']['logLik_gain']:.3f}). EM SH'leri bu noktaya ait olmadığından SH/GA üretilmez. "

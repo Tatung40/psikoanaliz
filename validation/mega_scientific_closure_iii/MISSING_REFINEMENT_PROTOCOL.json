@@ -1,0 +1,116 @@
+{
+  "status": "PROSPECTIVE before any new partial ML refinement/PORT reference",
+  "parent": "09a874815f89207fc6adbc4ca51c90405061c2ce",
+  "unfinished_package": "A3, ONLY original partial_GPCM_ML and partial_3PL_ML, no new model/data scopes",
+  "budget": {
+    "original_CPU_seconds": 7200,
+    "reference_CPU_measured": 60.162027342,
+    "accounted_CPU_ceiling": 81,
+    "remaining_CPU_conservative": 7119,
+    "ledger": [
+      {
+        "run": 47595024920,
+        "job": 145909884274,
+        "steps": [
+          {
+            "name": "Repair scalar numpy bool summary only, original raw R and all gates reused",
+            "seconds": 0
+          }
+        ]
+      },
+      {
+        "run": 47594336064,
+        "job": 145907693771,
+        "steps": [
+          {
+            "name": "Restore immutable item-only center",
+            "seconds": 0
+          },
+          {
+            "name": "Run timeout 150s Rscript validation/mega_scientific_closure_iii/exact_intervals.R validation-output/megaIII/exact",
+            "seconds": 0
+          },
+          {
+            "name": "Raw before comparison",
+            "seconds": 2
+          },
+          {
+            "name": "Run timeout 150s python validation/mega_scientific_closure_iii/compare_exact.py",
+            "seconds": 0
+          }
+        ]
+      },
+      {
+        "run": 47594019176,
+        "job": 145906707157,
+        "steps": [
+          {
+            "name": "Reuse original Python scores, fixed item parameters and synthetic inputs",
+            "seconds": 0
+          },
+          {
+            "name": "One independent root solver reference, no fits or optimizer retries",
+            "seconds": 53
+          },
+          {
+            "name": "Persist raw before comparison",
+            "seconds": 1
+          },
+          {
+            "name": "Run python validation/mega_scientific_closure_iii/compare_wle.py",
+            "seconds": 1
+          }
+        ]
+      },
+      {
+        "run": 47594019176,
+        "job": 145906707590,
+        "steps": [
+          {
+            "name": "Parse then one none attempt per failed original TAM profile, original 60s bound",
+            "seconds": 10
+          },
+          {
+            "name": "Persist raw before comparison",
+            "seconds": 2
+          },
+          {
+            "name": "Run python validation/mega_scientific_closure_iii/compare_mfrm.py",
+            "seconds": 0
+          }
+        ]
+      }
+    ],
+    "note": "Use cumulative WLE max50.966 only once; preserve all prior costs. Single-thread named step wall time is a conservative upper bound, not measured active time.",
+    "timestamp_resolution_reserve_seconds": 12
+  },
+  "novel_mechanism": {
+    "GPCM": "One bounded direct observed marginal-ML L-BFGS-B continuation from archived unsuccessful Native EM endpoint, exact same fixed GH61 normal masses, response mask, free32physical parameters, original Native EM parameter bounds. Local joint marginal optimization is a different computation from failed per-item EM. No new EM run/no reinterpretation of original nonconvergence.",
+    "independent_R": "ONE stats::nlminb (PORT) cold-start calibration per eligible profile using existing independent actual mirt1.48 probtrace observed-response likelihood. This is neither failed stats::optim L-BFGS-B nor failed mirtEM. Same original physical box/identification/free mask/GH61/ML; no priors. Native3PL endpoint/information reused, no Native3PL refit.",
+    "documented_sources": [
+      "R stats::nlminb help and standard PORT convergence code0",
+      "Pinned mirt1.48 R/probtrace.R actual probability API",
+      "mirt1.2.0 estimation/base.py _parameter_bounds and existing validation/mega_scientific_closure/univariate_kernel.py"
+    ],
+    "excluded": "Do NOT use mirtBL.LL/Richardson target already known mismatched. Do not silently adopt different Native BL parameter bounds."
+  },
+  "bounds": {
+    "native": "Read actual installed _parameter_bounds; assert original GPCM slope(.1,5), steps(-6,6); no mutation/monkeypatch. Reference retains original [.1,5] slopes/[-6,6]difficulty/steps/[0,.5]guessing.",
+    "quadrature": "Original integration.csv GH61 nodes/masses; no lower grid or reweighting.",
+    "identification": "mean0/variance1 fixed; no latent nuisance omitted because none free; all original item free coordinates."
+  },
+  "attempt_bounds": {
+    "GPCM_Native_local_maxiter": 200,
+    "GPCM_Native_wall_seconds": 120,
+    "GPCM_information_wall_seconds": 120,
+    "each_R_nlminb_wall_seconds": 360,
+    "R_nlminb_maxiter": 500,
+    "R_nlminb_maxeval": 5000,
+    "maximum_total_new_CPU_seconds": 960,
+    "one_attempt_per_profile": true
+  },
+  "gates": "All original likelihood/parameter/Jacobian/scoreN<=1e-5/PD/cond1e8/SE1e-5+.001absR/stdcov.001/stability.001 gates unchanged. New local fit must have optimizer success and nondecreasing exact marginal likelihood. Failed prerequisite or optimizer stops profile; no second refinement/PORT attempt.",
+  "raw": "Serialize original and candidate item parameters/config/convergence before information/gate comparison; durable raw Actions upload before external comparison. No raw person-level payload copied to Git.",
+  "production": "No estimator/default/production change before all independent gates pass. Any enabled continuation must be explicit and carry original unsuccessful EM plus successful local optimizer provenance; no new CI/p/Wald claim.",
+  "Monte_Carlo": 0
+}

@@ -1,0 +1,24 @@
+{
+  "tests_passed": 5,
+  "test_names": [
+    "test_frozen_full_covariance_actual_R_and_exports_no_fit",
+    "test_real_GPCM_first_click_downloads_replay_and_no_refit",
+    "test_scope_and_actual_stationarity_fail_closed",
+    "test_actual_runtime_contains_proofs_and_joint_source",
+    "test_preserved_unsupported_profiles_and_inference"
+  ],
+  "seconds": 30.22201653700001,
+  "models": {
+    "GPCM": true
+  },
+  "first_click": true,
+  "numerical_fresh_process_replay": true,
+  "replay_tolerance": 1e-08,
+  "zero_refits_on_method_switch": true,
+  "software_primary_fit_calls": 2,
+  "software_joint_refinement_calls": 2,
+  "scientific_R_reexecutions": 0,
+  "scientific_calibrations_in_acceptance": 0,
+  "scope": "One real UI calibration + one real offline replay; frozen adapter/negative guards fit0; no new EAP partial claim.",
+  "source": "f32f1af81f17a229d8eb224536cb4cfe33d58cd0"
+}

@@ -1,0 +1,12 @@
+{
+  "core/irt_multidim.py": "3500c13599e74c78e460fd9c05a012ccde64d5d0",
+  "core/irt_multidim_general.py": "6a7c8d4a4d5a01a4b7dee14fe4493f0ada38e167",
+  "core/irt_python_mirt_adapter.py": "c71a422a7768ddf91544669aad87af30f686baf8",
+  "core/irt_rsm.py": "1b69f5d839bc4d814311d2b89be59b776a66787e",
+  "validation/SCIENTIFIC_CERTIFICATION_POLICY.md": "c87e743ebc897b0aec553c047c517c02fa6968c0",
+  "validation/global_output_batch2/RSM_EVIDENCE.json": "3682680b3bc05c7ab80b59007178f8846e0e7e3b",
+  "core/irt_binary_inference.py": "672848a9e55bd06e42aac4b35f60fa0d05e7954e",
+  "core/polytomous_inference.py": "d46b9597262eea5d0000835cd2e18aba4ef5e60d",
+  "core/mfrm.py": "edccb953584969d3296701f83660c7d324a502b9",
+  "scripts/mfrm_tam.R": "ee3cdf06bfa68bbf03a5d754ca569616ea32a4c3"
+}

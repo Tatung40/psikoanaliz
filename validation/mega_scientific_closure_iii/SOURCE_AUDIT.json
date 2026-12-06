@@ -1,0 +1,33 @@
+{
+  "TAM": {
+    "version": "4.3-25",
+    "source": "ca84c6e6f8c0f4313811a40e59dbe43e6db9eac6",
+    "file": "man/tam.mml.Rd",
+    "finding": "Documented acceleration none; original protocol and script use Ramsay; actual tam.mml.mfr signature verified"
+  },
+  "mirt": {
+    "version": "1.48",
+    "source": "4cde10ce7be9453bacff60d21841f09dac0f9469",
+    "files": [
+      "R/probtrace.R",
+      "R/iteminfo.R",
+      "R/fscores.internal.R"
+    ],
+    "finding": "iteminfo(multidim_matrix=TRUE) uses actual internal probability derivatives; WLE original nlm remains unchanged and historical failures retained"
+  },
+  "nleqslv": {
+    "version": "3.3.7",
+    "source": "b3a89583ce1378bf9acea5d3765e41ec5e699a47",
+    "file": "man/nleqslv.Rd",
+    "finding": "Newton root and dbldog globalization; codes1/2 only with independent KKT/interior/PD acceptance"
+  },
+  "mfrmr": {
+    "version": "0.3.2",
+    "source": "d4ff3c842297ba7c2647c6c13663f5d097b955b4",
+    "file": "man/fit_mfrm.Rd",
+    "finding": "joint facet_interactions documented, MML normal population_formula supported. Existing0.2.4 references reused; no new mfrmr fit until existing raw audit establishes need for previously untested output."
+  },
+  "oldWLE": "All old nlm failures preserved; current R-first independent root is a new mechanism; cached Python complete32 scoring reused, never refitted.",
+  "inventory": "Historical699 denominator unchanged. A4 known-item exact interval cannot by itself validate existing repeated-calibration MAP/MLE/EAPsum95CI cells. A5 previous pinned poly discovery reused.",
+  "private_data": "No private inputs; WLE records remain Actions-only, aggregate-only Git. Earlier explicit no-person-level-WLE-publication restriction retained."
+}

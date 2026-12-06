@@ -1,0 +1,52 @@
+name: Mega III cached diagnostics only
+on:
+  push:
+    branches: [development/mega-scientific-closure-iii]
+    paths: ['validation/mega_scientific_closure_iii/REQUEST_AUDIT.json']
+permissions: {contents: read, actions: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1'}
+jobs:
+  cached-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: python -m pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: {name: megaIII-MFRM-raw, run-id: 47594019176, github-token: "${{ github.token }}", path: validation-output/megaIII/mfrm}
+      - uses: actions/download-artifact@v4
+        with: {name: mega-univariate-R-raw, run-id: 47541868939, github-token: "${{ github.token }}", path: validation-output/mega/univariate}
+      - name: Exact saved failures and Native bounds only, no likelihood or fitting
+        run: |
+          python - <<'PY'
+          import inspect,json
+          from pathlib import Path
+          from mirt.results.fit_result import FitResult
+          out={"MFRM":{},"scalar":{},"new_fits":0,"new_likelihood_evaluations":0}
+          for case in ("four_facet","interaction_bias"):
+           d=Path("validation-output/megaIII/mfrm")/case
+           out["MFRM"][case]={p.name:json.loads(p.read_text())for p in d.glob("*.json")}
+          for case in ("partial_GPCM_ML","partial_3PL_ML"):
+           d=Path("validation-output/mega/univariate")/case
+           payload=json.loads((d/"NATIVE_FIT.json").read_text())
+           fit=FitResult.from_dict(payload);model=fit.model
+           rec={"fit_keys":list(payload),"model_class":type(model).__name__,"bounds_API":{},"parameters":model.parameters}
+           for key in dir(model):
+            if "bound" in key.lower():
+             attr=getattr(model,key)
+             if callable(attr):
+              rec["bounds_API"][key]={"signature":str(inspect.signature(attr)),"source":inspect.getsource(attr)[:8000]}
+             else:rec["bounds_API"][key]=attr
+           out["scalar"][case]=rec
+          def convert(x):
+           if hasattr(x,"tolist"):return x.tolist()
+           if hasattr(x,"item"):return x.item()
+           raise TypeError(type(x).__name__)
+          text=json.dumps(out,default=convert,allow_nan=False)
+          Path("validation-output/megaIII/CACHED_DIAGNOSTIC_AUDIT.json").write_text(text)
+          print("MEGAIII_CACHED_AUDIT="+text)
+          PY
+      - uses: actions/upload-artifact@v4
+        with: {name: megaIII-cached-diagnostic-audit, path: validation-output/megaIII/CACHED_DIAGNOSTIC_AUDIT.json}

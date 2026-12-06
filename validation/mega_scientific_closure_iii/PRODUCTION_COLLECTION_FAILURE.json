@@ -1,0 +1,9 @@
+{
+  "run": 47607999916,
+  "job": 145950929685,
+  "source": "33ba20a0e91f55f1cfe2947bb0a044853ddc5150",
+  "cause": "pytest same-basename import file mismatch between existing MegaII and new MegaIII production_contract.py",
+  "tests_executed": 0,
+  "software_fits": 0,
+  "fix": "Use importlib collection for this new dedicated runner; no test assertion/numerical/R change"
+}

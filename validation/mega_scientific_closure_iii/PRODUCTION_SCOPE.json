@@ -1,0 +1,17 @@
+{
+  "status": "Scientific GPCM reference and actual production acceptance PASS; three scoped LIMITED cells enabled",
+  "eligible_model": "GPCM",
+  "eligible_cell_ids": [
+    "IRT|GPCM|ML|other_regular_partial|item_discrimination_SE",
+    "IRT|GPCM|ML|other_regular_partial|item_steps_SE",
+    "IRT|GPCM|ML|other_regular_partial|full_item_covariance"
+  ],
+  "conditions": "N500/J8/C4/GH61/max1000/tol1e-8/ML/no priors/N01/observed cells; necessary once-only same-bound marginal continuation200iterations120s; original observed likelihood, bounds and all numerical gates unchanged.",
+  "uncertainty": "LIMITED full observed-ML information curvature; not a new frequentist interval, sampling coverage, CI/p or MAR/MNAR certificate.",
+  "missing_EAP": "No matched independent GPCM partial-EAP proof exists. Default EAP theta/SD therefore explicitly withheld; existing independently validated MAP/MLE/WLE scoring remains separately gated. No silent substitution.",
+  "WLE": "New2D roots bothFAILED original all-row gates; no newWLE output; old failures preserved.",
+  "MFRM": "Bothnone attempts reached3000 without convergence; no retry/no output.",
+  "known_item_exact_intervals": "PASS known-item conditional proof/reference; no matching repeated-calibration inventory inference cell, no promotion.",
+  "threePL": "PORT360s incomplete, raw diagnostics retained; no completed reference/no activation/no retry",
+  "no_universal_closure": true
+}

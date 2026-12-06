@@ -19,7 +19,18 @@ def test_unsupported_profiles_and_new_postprocess_without_fit():
  from core.irt_masked_univariate import _profile,SETTINGS
  import pytest
  assert _profile("GRM",False,"ML",(500,8),SETTINGS,4)["case"]=="GRM"
- for m in("GPCM","3PL"):
-  with pytest.raises(ValueError):_profile(m,False,"ML",(500,8),SETTINGS,4)
+ # MEGA III independently validated only this registered GPCM ML profile.
+ assert _profile("GPCM",False,"ML",(500,8),SETTINGS,4)["case"]=="GPCM"
+ for m,est,shape,settings,C in (
+  ("3PL","ML",(500,8),SETTINGS,4),
+  ("GPCM","ML",(499,8),SETTINGS,4),
+  ("GPCM","ML",(500,7),SETTINGS,4),
+  ("GPCM","ML",(500,8),SETTINGS,3),
+  ("GPCM","MAP",(500,8),SETTINGS,4),
+  ("GPCM","ML",(500,8),dict(SETTINGS,n_quadpts=31),4),
+  ("GPCM","ML",(500,8),dict(SETTINGS,tol=1e-7),4),
+  ("GPCM","ML",(500,8),dict(SETTINGS,max_iter=999),4),
+ ):
+  with pytest.raises(ValueError):_profile(m,False,est,shape,settings,C)
  from core.academic_screen_results import POSTPROCESS
  assert"core.irt_mirt_3d_nominal_information"in POSTPROCESS
