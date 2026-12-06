@@ -1,0 +1,59 @@
+{
+  "status": "PROSPECTIVE / FINAL WLE recovery in this tranche",
+  "justification": "Different PORT optimizer with exact R-probtrace gradient AND Hessian after L-BFGSBcode52refusals; no nlm/nleqslvretry or tolerance relaxation",
+  "profiles": [
+    "EFA_R_fixed_complete",
+    "M255_native_partial",
+    "EFA_native_complete",
+    "EFA_native_partial"
+  ],
+  "start": [
+    0,
+    0
+  ],
+  "bounds": [
+    -6,
+    6
+  ],
+  "PORT": {
+    "iter_max": 200,
+    "eval_max": 400,
+    "rel_tol": 1e-12,
+    "x_tol": 1e-10,
+    "success_code": 0
+  },
+  "partial_masks": {
+    "M255": [
+      0,
+      5
+    ],
+    "EFA": [
+      0,
+      1,
+      2
+    ]
+  },
+  "all32rows_required_per_profile": true,
+  "criteria": {
+    "center": 1e-12,
+    "probability": 1e-10,
+    "score_per_person": 0.00001,
+    "jacobian": 1e-8,
+    "condition": 100000000,
+    "SE_absolute": 0.00001,
+    "SE_relative": 0.001,
+    "standardized_covariance": 0.001,
+    "Richardson_stability": 0.001,
+    "posterior_quadrature": 0.000001,
+    "replay": 1e-8
+  },
+  "theta": 0.001,
+  "objective": 1e-8,
+  "derivative_crosscheck": 0.000001,
+  "calibrations": 0,
+  "newPython_scoring": 64,
+  "CPU_reservation": 600,
+  "no_more_WLE_solver_changes_this_tranche": true,
+  "raw_before_compare": true,
+  "privacy": "Synthetic formula attested; Actions raw only; Git aggregate/item-only. Preserve all prior failures."
+}
