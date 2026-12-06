@@ -1,0 +1,14 @@
+{
+  "failed_run": 47610059047,
+  "failed_job": 145957441666,
+  "failed_head": "2c520733bafc4e0316ca574d40402de97c93db35",
+  "test": "tests/test_mega_scientific_closure_ii.py::test_unsupported_profiles_and_new_postprocess_without_fit",
+  "diagnosis": "Stale MEGA II expectation rejected the exact GPCM ML profile independently validated and enabled in MEGA III. Production scope gates unchanged.",
+  "change": "Allow only registered GPCM ML N500/J8/C4/SETTINGS in this test; preserve 3PL refusal and explicitly verify GPCM unsupported shape/category/MAP/quadrature/tolerance/iteration refusals.",
+  "targeted_run": 47611793143,
+  "targeted_source": "34bf11e1276fe0a66c66bd54d900174d0e8b8db1",
+  "targeted_contract": "Six fast MEGA II/III guards only; no fits/scoring/R/generators. Actual GitHub run authoritative.",
+  "canonical_archive": "Existing six actual canonical generated files unchanged; no regeneration for test-only correction.",
+  "scientific_gates_changed": false,
+  "production_sources_changed": false
+}
