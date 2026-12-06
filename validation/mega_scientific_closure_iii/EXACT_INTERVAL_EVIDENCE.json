@@ -1,0 +1,44 @@
+{
+  "run": 47594336064,
+  "source": "c37ecee383bb3ad3eb316ce256af0aef5bee3c73",
+  "raw_artifact": 15964540531,
+  "comparison_artifact": 15964151797,
+  "raw_before_comparison": true,
+  "results": {
+    "complete_RSM": {
+      "passed": true,
+      "endpoint_max": 2.1271873151818e-13,
+      "probability_max": 3.219646771412954e-15,
+      "grid_min_conditional_coverage": 0.9541951455405977,
+      "all_theta_coverage_basis": "Exact discrete-tail inversion proof, not finite grid or Monte Carlo",
+      "known_items_only": true
+    },
+    "partial_known_mask_RSM": {
+      "passed": true,
+      "endpoint_max": 2.2015722578316854e-13,
+      "probability_max": 2.9976021664879227e-15,
+      "grid_min_conditional_coverage": 0.9610534056294021,
+      "all_theta_coverage_basis": "Exact discrete-tail inversion proof, not finite grid or Monte Carlo",
+      "known_items_only": true
+    },
+    "binary_CP": {
+      "passed": true,
+      "endpoint_max": 1.6642243139131097e-13,
+      "probability_max": 1.5543122344752192e-15,
+      "grid_min_conditional_coverage": 0.9626771782804034,
+      "all_theta_coverage_basis": "Exact discrete-tail inversion proof, not finite grid or Monte Carlo",
+      "known_items_only": true,
+      "reference": "stats::binom.test Clopper-Pearson under equal known Rasch difficulties"
+    },
+    "R_timing": {
+      "CPU_seconds": 0.103,
+      "elapsed_seconds": 0.104,
+      "new_item_calibrations": 0,
+      "Monte_Carlo": 0
+    },
+    "Python_CPU_seconds": 0.18602734199999998,
+    "new_inferential_inventory_cells": 0,
+    "scope_refusal": "Historical MAP/MLE/EAPsum cells require repeated-calibration coverage, not known-item conditional inversion; no method/estimand relabel."
+  },
+  "new_inventory_cells": 0
+}

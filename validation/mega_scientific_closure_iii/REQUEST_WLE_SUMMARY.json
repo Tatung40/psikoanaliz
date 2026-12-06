@@ -1,0 +1,1 @@
+{"revision":1,"phase":"CACHED_SUMMARY_ONLY_NO_R","original_R_run":47594019176,"cause":"numpy.bool_ coordinate gate not JSON serializable; convert final scalar to bool only","new_R":0,"new_fits":0,"new_scoring":0}

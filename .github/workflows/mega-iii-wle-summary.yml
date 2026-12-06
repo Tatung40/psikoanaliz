@@ -1,0 +1,41 @@
+name: Mega III cached WLE summary and source audit
+on:
+  push:
+    branches: [development/mega-scientific-closure-iii]
+    paths: ['validation/mega_scientific_closure_iii/REQUEST_WLE_SUMMARY.json']
+permissions: {contents: read, actions: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1'}
+jobs:
+  cached-summary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: python -m pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: {name: megaIII-WLE-raw, run-id: 47594019176, github-token: "${{ github.token }}", path: validation-output/megaIII/wle}
+      - name: Repair scalar numpy bool summary only, original raw R and all gates reused
+        run: python validation/mega_scientific_closure_iii/compare_wle.py
+      - name: Read installed Native estimation source for original bounds, no fitting or likelihood
+        run: |
+          python - <<'PY'
+          import json,mirt,importlib.metadata
+          from pathlib import Path
+          root=Path(mirt.__file__).parent;out={"version":importlib.metadata.version("mirt"),"sources":{},"new_fits":0,"new_likelihood":0}
+          for p in root.rglob("*.py"):
+           lines=p.read_text().splitlines()
+           hits=[i for i,l in enumerate(lines)if any(s in l for s in ("difficulty_bounds","discrimination_bounds","guessing_bounds","parameter_bounds","bounds =","bounds=","bounds:"))]
+           if hits:
+            keep=set()
+            for i in hits:
+             keep.update(range(max(0,i-5),min(len(lines),i+12)))
+            out["sources"][str(p.relative_to(root))]="\n".join(str(i+1)+": "+lines[i]for i in sorted(keep))
+          text=json.dumps(out)
+          Path("validation-output/megaIII/NATIVE_BOUNDS_SOURCE.json").write_text(text)
+          print("MEGAIII_BOUNDS_SOURCE="+text)
+          PY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: megaIII-WLE-summary-recovered, path: "validation-output/megaIII/wle/AGGREGATE.json\nvalidation-output/megaIII/NATIVE_BOUNDS_SOURCE.json"}

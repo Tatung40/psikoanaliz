@@ -1,7 +1,33 @@
 {
-  "phase": "PROSPECTIVE_SOURCE_AUDIT",
+  "phase": "WLE_CACHED_SUMMARY_RECOVERY",
   "baseline": "0490e7118e2fef5cfcf1e737fb05982d843323f3",
-  "new_experiments": 0,
-  "science_CPU_seconds": 0,
-  "no_R_runs_yet": true
+  "branch": "development/mega-scientific-closure-iii",
+  "own_parent": "d58816760fb35939d0456bbc95a762aa0015ce73",
+  "protocol": "09a874815f89207fc6adbc4ca51c90405061c2ce",
+  "reference_run": 47594019176,
+  "WLE_job": 145906707157,
+  "WLE_R_completed": true,
+  "WLE_compare_error": "numpy.bool_ JSON serialization ONLY; no R rerun",
+  "MFRM_decision": "2 actual nonconverged3000 fits; no retry/no promotion",
+  "raw_WLE_artifact": 15963508326,
+  "raw_MFRM_artifact": 15964066570,
+  "cached_audit_run": 47594512783,
+  "exact_reference_run": 47594336064,
+  "exact_known_item_reference": "PASS, no matching historical inferential cells",
+  "missing_profiles": "Saved GPCMnonconv/3PLNativeconverged audited; original bound source audit pending; no new scalar fits",
+  "scientific_CPU_budget_seconds": 7200,
+  "actual_known_scientific_CPU_seconds_conservative": 9.775872342000001,
+  "WLE_CPU": "Pending cached original TIMING.json; do not count unknown as zero",
+  "counts_unchanged": {
+    "validated": 310,
+    "limited": 135,
+    "numerical": 61,
+    "inferential": 101,
+    "runtime": 57,
+    "undefined": 13,
+    "NA": 22
+  },
+  "production_patch_applied": false,
+  "PR": null,
+  "environment": "GitHub Actions supplies all execution; unused Cloud wait released, no Actions cancelled"
 }
