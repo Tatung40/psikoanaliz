@@ -1,0 +1,26 @@
+{
+  "recovered_from_completed_run": 47633822309,
+  "files": [
+    {
+      "path": "validation/global_output_closure/COMPARISON.json",
+      "sha": "ea9ecc320adbb8c0657cac6af546edbb98015784",
+      "sha256": "058887fd92bfb5b8bf5576411f63a3122502455cbbe00a6e2edcf2c5b5e09397",
+      "source_run": 47633822309
+    },
+    {
+      "path": "validation/global_output_closure/MASTER_RSM_EXAMPLES.json",
+      "sha": "cabc2c26bcb8b3166985ba66848fe0df34fe79b0",
+      "sha256": "e29047fc4a7351f8100317c5d8229d6f370992dbec42ceccb2aedec79660e989",
+      "source_run": 47633822309
+    },
+    {
+      "path": "validation/global_output_closure/ARCHIVE_AUDIT.json",
+      "sha": "b23d985a66e8c7922c7f576ef92f82b0b2541db1",
+      "sha256": "b3c131e78ef5d50e5fa68367f830fa1b9d7a8278b7a5dd726486fabfd88c4645",
+      "source_run": 47633822309
+    }
+  ],
+  "R_rerun": 0,
+  "tests_repeated": 0,
+  "mathematical_mask_total_examples_not_personrows": true
+}

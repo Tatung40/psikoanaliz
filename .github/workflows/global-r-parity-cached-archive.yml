@@ -1,0 +1,19 @@
+name: Global parity cached aggregate archival
+on:
+  push:
+    branches: [development/global-r-parity-final]
+    paths: ['validation/global_output_closure/MASTER_CACHED_ARCHIVE_REQUEST.json']
+permissions: {contents: read, actions: read}
+jobs:
+  cached-archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - uses: actions/download-artifact@v4
+        with: {name: master-EG-confirmation-decision, run-id: 47636548401, github-token: "${{ github.token }}", path: validation-output/master/eg_cached}
+      - uses: actions/download-artifact@v4
+        with: {name: master-EG-confirmation-raw, run-id: 47636548401, github-token: "${{ github.token }}", path: validation-output/master/eg_cached}
+      - run: python validation/global_output_closure/master_archive_eg.py
