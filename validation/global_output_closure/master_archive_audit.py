@@ -25,7 +25,7 @@ np.savez_compressed(OUT/"Q4_ITEM_CENTERS.npz",estimate=est[:3],covariance=np.asa
 cdir=ROOT/"validation-output/master/ctt";records=[]
 for path in sorted(cdir.rglob("*.jsonl")):records.extend(json.loads(v)for v in path.read_text().splitlines())
 assert len(records)==12000 and len({(v["cell"],v["r"])for v in records})==12000
-reports=list(cdir.rglob("REPORT_C1.json"));assert len(reports)==1
+reports=list(cdir.rglob("REPORT.json"));assert len(reports)==1
 rep=json.loads(reports[0].read_text());ctt={}
 for cell in rep["cells"]:
  rr=[v for v in records if v["cell"]==cell["cell"]];assert sorted(v["r"]for v in rr)==list(range(1000))

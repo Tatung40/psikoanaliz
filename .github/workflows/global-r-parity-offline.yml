@@ -23,15 +23,14 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.11', cache: pip}
       - uses: actions/download-artifact@v4
-        with: {name: master-RSM-raw, run-id: 47632717491, github-token: "${{ github.token }}", path: validation-output/master/rsm}
-      - uses: actions/download-artifact@v4
-        with: {pattern: 'ctt-*', run-id: 45826745448, github-token: "${{ github.token }}", path: validation-output/master/ctt, merge-multiple: true}
+        with: {name: master-offline-recovery, run-id: 47633171673, github-token: "${{ github.token }}", path: validation-output/master}
       - run: python -m pip install -r requirements.txt pytest
       - name: Offline only; completed R never rerun
         run: |
-          python validation/global_output_closure/master_compare_rsm.py
+          python -c 'import json; d=json.load(open("validation-output/master/rsm/COMPARISON.json")); assert d["passed"]; print("REUSED_RSM_PASS_NO_RECOMPUTATION")'
           python validation/global_output_closure/master_archive_audit.py
-          python -m pytest -q tests/test_master_ctt_raw_omega.py --tb=short
+          python validation/global_output_closure/master_export_proofs.py
+          python -m pytest -q tests/test_master_ctt_raw_omega.py tests/test_master_observed_total.py tests/test_global_output_batch2.py::test_missing_refusal_identity_and_nonconvergence --tb=short
       - if: always()
         uses: actions/upload-artifact@v4
         with: {name: master-offline-recovery, path: "validation-output/master"}

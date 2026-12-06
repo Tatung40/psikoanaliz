@@ -1,0 +1,36 @@
+{
+  "report": {
+    "passed": true,
+    "gates": {
+      "center": true,
+      "probability": true,
+      "theta": true,
+      "SD": true,
+      "Python_quadrature": true,
+      "R_quadrature": true,
+      "all_masks": true,
+      "no_calibration": true
+    },
+    "max_theta": 9.325873406851315e-15,
+    "max_SD": 1.8207657603852567e-14,
+    "max_mass": 1.5543122344752192e-15,
+    "max_probability": 1.1102230246251565e-15,
+    "Python_quadrature": 9.992007221626409e-15,
+    "R_quadrature": 1.67643676718399e-14,
+    "masks": 254,
+    "mathematical_total_rows": 3302,
+    "Python_CPU": 0.04466996499999998,
+    "R_CPU": 2.902,
+    "scientific_item_calibrations": 0,
+    "Monte_Carlo": 0,
+    "scope": "Known frozen RSM coefficients, observed-mask total score; no frequentist coverage or pattern-EAP claim"
+  },
+  "reference_run": 47632717491,
+  "reference_job": 146028704513,
+  "raw_artifact": 15980228910,
+  "offline_compare_run": 47633171673,
+  "offline_compare_job": 146030158973,
+  "source_point_evidence": "validation/global_output_batch2/RSM_EVIDENCE.json",
+  "source_point_git_blob": "3682680b3bc05c7ab80b59007178f8846e0e7e3b",
+  "scope": "Exact archived J8/C4/delta/tau/sigma fixed coefficient profile. All254 nonempty proper masks/allattainabletotals; no cold calibration or coverage certification."
+}

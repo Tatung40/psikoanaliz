@@ -51,7 +51,8 @@ def test_actual_r_fixed_reference_and_no_item_refit(method,api,monkeypatch):
 def test_missing_refusal_identity_and_nonconvergence():
     from core.irt_rsm_person_methods import person_scores
     f,x=fixed()
-    with pytest.raises(ValueError,match="EAPsum"):person_scores(f,method="EAPsum")
+    outside=copy.deepcopy(f);outside["sd"]+=.01
+    with pytest.raises(ValueError,match="EAPsum"):person_scores(outside,method="EAPsum")
     with pytest.raises(ValueError,match="kimlik"):person_scores(f,identifiers=["same"]*len(x))
     f["converged"]=False
     with pytest.raises(ValueError,match="Yakınsamış"):person_scores(f)
