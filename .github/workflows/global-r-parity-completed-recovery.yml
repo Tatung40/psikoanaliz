@@ -1,0 +1,26 @@
+name: Global parity completed PCM Feldt item-only recovery
+on:
+  push:
+    branches: [development/global-r-parity-final]
+    paths: ['validation/global_output_closure/MASTER_COMPLETED_REQUEST.json']
+permissions: {contents: read, actions: read}
+jobs:
+  cached-item-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - uses: actions/download-artifact@v4
+        with: {name: master-PCM-link-independent-R-raw, run-id: 47639444985, github-token: "${{ github.token }}", path: validation-output/master/completed/pcm}
+      - uses: actions/download-artifact@v4
+        with: {name: master-PCM-link-comparison, run-id: 47639444985, github-token: "${{ github.token }}", path: validation-output/master/completed/pcm}
+      - uses: actions/download-artifact@v4
+        with: {name: master-PCM-link-R-mean-raw, run-id: 47639444985, github-token: "${{ github.token }}", path: validation-output/master/completed/pcm}
+      - uses: actions/download-artifact@v4
+        with: {name: master-Feldt-original-R-raw, run-id: 47639658018, github-token: "${{ github.token }}", path: validation-output/master/completed/feldt}
+      - run: python validation/global_output_closure/master_recover_completed.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: master-completed-item-only, path: validation-output/master/completed/safe, if-no-files-found: error}
