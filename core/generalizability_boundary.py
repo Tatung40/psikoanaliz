@@ -30,3 +30,31 @@ def audit(df,variance,design):
   passed=bool(kkt<=1e-5 and he[0]>0 and condition<=1e8)
   return dict(passed=passed,KKT_per_observation=kkt,projected_kernel_min=float(ev[0]),free_Hessian_min=float(he[0]),free_Hessian_condition=condition,boundary_components=[sources[i]for i in np.flatnonzero(active)],scope="Identified constrained REML boundary point / LIMITED numerical evidence; no SE or interval certificate",new_fits=0)
  except (OSError,ValueError,KeyError,np.linalg.LinAlgError)as exc:return dict(passed=False,reason=str(exc))
+
+
+def retained_point(data, variance, settings, scenarios=None):
+ """Recheck an existing constrained REML point; never calibrates or fabricates convergence."""
+ import pandas as pd
+ from core import generalizability_advanced as ga
+ design=settings.get("design")
+ if design!="p x (i:r)":raise ValueError("Outside independently checked boundary profile")
+ columns=settings.get("columns",{f:f for f in ("p","r","i")});score=settings.get("score","score")
+ df,counts,validation=ga.structure(data,design,columns,score)
+ variance=variance.copy()
+ if not np.array_equal(variance["Variance"],variance["coefficient_variance"]):raise ValueError("Boundary point cannot clip or replace variance components")
+ check=audit(df,variance,design)
+ if not check["passed"]:raise ValueError("Retained boundary point refused: "+check.get("reason","KKT/information gate"))
+ diagnostics=dict(settings.get("convergence",{}))
+ if not diagnostics.get("singular")or diagnostics.get("converged",True):raise ValueError("Original singular/convergence flags required")
+ kept={**settings,"boundary_variance_audit":check,"retained_point_postprocess":True}
+ result=dict(status="BOUNDARY POINT / LIMITED NUMERICAL",variance=variance,counts=counts,settings=kept,
+  method=ga.METHOD+" Tanımlı sıfır-sınır varyansında yalnız nokta G/Phi/SEM/D; SH/GA kapalıdır.",
+  log="Existing constrained REML point reused; no R or new fit.",
+  diagnostics=pd.DataFrame([{k:json.dumps(v)if isinstance(v,(dict,list))else v for k,v in diagnostics.items()}]),
+  random_effects=pd.DataFrame(),profile_ci=pd.DataFrame(columns=["source","lower","upper"]),
+  anova=pd.DataFrame(columns=["SS","df","MS"]),henderson=pd.DataFrame())
+ targets=scenarios or {f:[n]for f,n in counts.items()};kept["scenarios"]=targets
+ result["d"]=ga.d_study(result,targets);row=ga._coefficient_row(variance,design,counts)
+ result["g"]=pd.DataFrame([{k:row[k]for k in ("rho^2","phi^2")}],index=["p"])
+ result["errors"]=pd.DataFrame([{k:v for k,v in row.items()if k not in ("rho^2","phi^2")}],index=["p"])
+ return result
