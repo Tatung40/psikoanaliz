@@ -40,7 +40,7 @@ LINK_TR = {"mean/mean": "Ortalama/Ortalama", "mean/sigma": "Ortalama/Sigma", "me
            "haebara (A=1)": "Haebara (A=1)", "stocking-lord (A=1)": "Stocking–Lord (A=1)"}
 THETA = np.linspace(-4, 4, 41)
 WEIGHTS = np.exp(-THETA ** 2 / 2) / np.exp(-THETA ** 2 / 2).sum()
-NOTE = "SEE kayıtlı yöntem ve örnekleme koşullarına bağlıdır; güven aralığı kapsaması doğrulanmadı."
+NOTE = "SEE ve güven aralıkları yalnız sonuçta belirtilen yöntem, popülasyon ve örnekleme koşullarında geçerlidir."
 
 
 def _hash(*parts):
@@ -240,10 +240,12 @@ def kernel_compute(df, design, method, kernel, kx, ky, kv):
                 tables={"Puan dönüşüm tablosu": tab, "Bant genişlikleri": htab}, warnings=warnings)
 
 
-def ctt_compute(df, design, type_, method, w1, degree, kx, ky, kv, internal=True, kernel=None):
+def ctt_compute(df, design, type_, method, w1, degree, kx, ky, kv, internal=True, kernel=None, ci_profile=None, independent_population=False):
     if type_ == "kernel":
         return kernel_compute(df, design, method, kernel or "gaussian", kx, ky, kv)
     warnings = []
+    if ci_profile is not None and not(design=="EG"and type_=="linear"and degree is None):
+        raise ValueError("GA seçimi yalnız ön düzgünleştirmesiz bağımsız EG doğrusal yönteminde geçerli.")
     if design == "EG":
         if not {"form", "score"} <= set(df.columns):
             raise ValueError("EG verisi 'form' (X/Y) ve 'score' sütunları gerektirir")
@@ -290,6 +292,12 @@ def ctt_compute(df, design, type_, method, w1, degree, kx, ky, kv, internal=True
     if not any(str(column).startswith("SEE (") for column in tab.columns):
         warnings.append("Bu eşitleme profilinde SEE ve güven aralıkları doğrulanmadı; raporlanmaz (WITHHELD).")
     meta={"Desen": design, "Tür": TYPES_TR[type_], "Yöntem": METHODS_TR.get(method, "—"),"Sentetik ağırlık (P)": r.get("w1", "—"), "Bilimsel durum": lbl}
+    if ci_profile is not None:
+        from core.equating_intervals import intervals
+        ci=intervals(fx,fy,ci_profile,independent_population=independent_population)
+        tab["%95 GA alt"]=ci["lower"];tab["%95 GA üst"]=ci["upper"];meta.update(ci["metadata"])
+        warnings=[w for w in warnings if w!="SEE bağımsız eşdeğer gruplar için analitiktir; güven aralığı kapsaması doğrulanmadığından GA raporlanmaz."]
+        warnings.append(ci["metadata"]["GA_uyarı"]);warnings.append(ci["metadata"]["GA_kapsamı"])
     if boot is not None:meta.update(SEE_durumu="AVAILABLE WITH LIMITED EVIDENCE",SEE_yöntemi=boot["uncertainty"],Bootstrap_seed=boot["seed"],Bootstrap_tekrar=boot["reps"],Bootstrap_frekans_sha256=boot["draw_sha256"],Bootstrap_RNG=boot["RNG"])
     return dict(meta=meta,tables={"Puan dönüşüm tablosu": tab},warnings=warnings,raw_bootstrap=boot)
 
@@ -326,14 +334,23 @@ def render_ctt():
     kx = int(c1.number_input("X en yüksek puan", 1, 500, max(xmax, 1), key=f"eq_ctt_kx_{design}"))
     ky = int(c2.number_input("Y en yüksek puan", 1, 500, max(ymax, 1), key=f"eq_ctt_ky_{design}"))
     kv = int(c3.number_input("Ortak test en yüksek puan", 1, 500, max(num("anchor"), 1), key="eq_ctt_kv")) if design == "NEAT" else None
+    ci_profile=None;independent_population=False
+    if design=="EG"and type_=="linear"and degree is None:
+        from core.equating_intervals import PROFILES,population
+        ci_profile=st.selectbox("Noktasal %95 GA için beyan edilen popülasyon", [None,*PROFILES],format_func=lambda v:"GA kapalı"if v is None else PROFILES[v],key="eq_ctt_ci_profile")
+        if ci_profile is not None:
+            st.dataframe(population(ci_profile),hide_index=True)
+            independent_population=st.checkbox("Gruplar bağımsız; gerçek popülasyon puan dağılımları bu tablodakilerle aynıdır.",key="eq_ctt_ci_assumptions")
+            st.warning("Bu varsayımlar örneklemden doğrulanamaz. GA yalnız eşit N300/1000 ve gösterilen popülasyonlarda doğrulandı.")
     if st.button("Eşitlemeyi çalıştır", key="eq_ctt_run", type="primary"):
         st.session_state["eq_ctt_requested"] = True
     if not st.session_state.get("eq_ctt_requested"):
         return
-    args = (design, type_, method, w1, degree, kx, ky, kv, internal, kernel)
+    args = (design, type_, method, w1, degree, kx, ky, kv, internal, kernel,ci_profile,independent_population)
     try:
         from core.equating_shared_uncertainty import _fingerprint
-        entry = _cached(page, _hash(df, args + ("mega-see-v1",_fingerprint())), lambda: ctt_compute(df, *args))
+        from core.equating_intervals import fingerprint as ci_fingerprint
+        entry = _cached(page, _hash(df, args + ("master-scope-v1",_fingerprint(),ci_fingerprint())), lambda: ctt_compute(df, *args))
     except (ValueError, RuntimeError) as e:
         st.error(f"Analiz reddedildi: {e}"); return
     _show(entry["result"]); _exports(page, "KTK Test Eşitleme Raporu", entry, "equating")

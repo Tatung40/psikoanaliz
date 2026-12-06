@@ -1,0 +1,18 @@
+{
+  "reference_run": 47636548401,
+  "passed": true,
+  "actual_dataset_pairs": 17200,
+  "development_dataset_pairs_not_confirmation": 128,
+  "CPU_confirmation": 0.951975794,
+  "CPU_gates": 0.068567441,
+  "restriction": "Four preregistered exact discrete populations with independent equalN300/1000. Pointwise all21score endpoints only. User must explicitly declare identical population distributions and independence; not inferable from empirical frequencies. No simultaneousband/SG/NEAT/kernel/linking/IRT promotion.",
+  "historical699_inferential_rows_not_automatically_closed": true,
+  "expanded_inferential_profiles": 4,
+  "proof_blob": {
+    "sha": "95a006e5ed2bac40dd0ef735d3776e77e24ba567",
+    "sha256": "d6164df0252fe8ca5bc0d58fa4cd1c8e105c21386d90d8b9fdad6a5339d53578"
+  },
+  "Monte_Carlo_unit": "independent dataset pair; scores within dataset form one cluster",
+  "bootstrap": 0,
+  "calibrations": 0
+}
