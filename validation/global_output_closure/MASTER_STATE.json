@@ -1,8 +1,8 @@
 {
-  "phase": "CONFIRMED_FELDT_FIX_TARGETED_ACCEPTANCE_AND_PCM_PRODUCTION_INTEGRATION",
+  "phase": "COMPLETED_RECOVERIES_INTEGRATED_TARGETED_PASS; PCM_CURVE_PREREQUISITES_UNDER_OFFLINE_AUDIT",
   "baseline": "166873ab36dac123c62d9993dc75dd216d3d1f93",
   "branch": "development/global-r-parity-final",
-  "source_checkpoint": "9efc256923b0e596d9ff94f2ce7285db55c3d729",
+  "source_checkpoint": "10b9c7267196bee469c3d3569e417e9b9ac8a2b9",
   "GitHub_branch_head_authoritative": true,
   "no_PR_yet": true,
   "no_automatic_merge": true,
@@ -12,8 +12,8 @@
     "original_scientific_CPU_seconds": 7200,
     "not_reset": true,
     "measured_CPU_ledger": "MASTER_CPU_LEDGER.json",
-    "conservative_encumbrance_pending_raw_CPU_recovery": 3570,
-    "unencumbered_lower_bound_seconds": 3630,
+    "conservative_encumbrance_pending_raw_CPU_recovery": 4260,
+    "unencumbered_lower_bound_seconds": 2940,
     "not_claimed_actual_CPU": 3570
   },
   "completed": {
@@ -38,7 +38,7 @@
         47637754751
       ],
       "item_calibrations": 0,
-      "partial_and_EFA": "strict optimizer failures preserved; no promotion"
+      "partial_and_EFA": "New preregistered exact probability-moment Jacobian nleqslv reference passes all32rows for M255partial and EFAcomplete/partial; old failures retained, no relabeling."
     },
     "GTheory_boundary": {
       "reference_run": 47634653547,
@@ -48,7 +48,11 @@
       ],
       "point_tests_passed": 2,
       "SE_CI": "WITHHELD",
-      "additional_scope_guard_pending": true
+      "additional_scope_guard_pending": false,
+      "production_run": 47667613105,
+      "production_job": 146139089405,
+      "production_tests": 2,
+      "classification_correction": "14 old NA point cells; explicit correction only after actual canonical generator"
     },
     "EG_linear": {
       "confirmation": 47636548401,
@@ -77,7 +81,13 @@
       "SE_max": 2.5665683911491044e-8,
       "stdcov_max": 0.0000012681645918019591,
       "link_SE_B_max": 5.2774979830694235e-8,
-      "production": "PENDING; do not count until actual integration/acceptance"
+      "production": {
+        "run": 47663301943,
+        "job": 146125513020,
+        "tests": 2,
+        "seconds": 8.06,
+        "no_new_fits": true
+      }
     },
     "Feldt": {
       "run": 47639658018,
@@ -85,7 +95,62 @@
       "R_difference": 6.5503158452884236e-15,
       "old_formula_difference": 0.17723507508003744,
       "R_CPU": 0.018,
-      "production": "confirmed patch committed; targeted workflow request revision1"
+      "production": {
+        "run": 47662113549,
+        "job": 146121770382,
+        "tests": 3,
+        "seconds": 2.8
+      }
+    },
+    "CANONICAL_WLE": {
+      "run": 47663852846,
+      "job": 146127272014,
+      "profiles": 3,
+      "rows_per_profile": 32,
+      "all_passed": true,
+      "theta_max": 4.85846914e-8,
+      "SD_max": 5.12407317e-9,
+      "stdcov_max": 1.99798689e-8,
+      "R_CPU": 11.443,
+      "new_Python_scientific_scores": 0,
+      "itemfits": 0,
+      "production_run": 47665262110,
+      "production_tests": 4,
+      "software_person_optimizations": 150
+    },
+    "DIF_precision": {
+      "reference": 47665826526,
+      "offline_adjudication": 47666773025,
+      "cases": 225,
+      "Rmpfr": "1.1.3",
+      "max_abs": 5.551115123125783e-16,
+      "max_relative": 3.7425145004427104e-15,
+      "old_formula_gap": 0.0032054375755492526,
+      "production": 47666985815,
+      "tests": 3,
+      "seconds": 3.05,
+      "new_missing_support": false,
+      "old_256_values_regression_passed": true
+    },
+    "MFRM_archived": {
+      "information_reference": 47665826441,
+      "unfinished_totals_recovery": 47666985918,
+      "SE_max": 1.4723304742059184e-8,
+      "stdcov_max": 4.394852177750784e-7,
+      "EAP_max": 1.354472090042691e-14,
+      "SD_max": 2.964295475749168e-14,
+      "WLE_max": 2.048672342880309e-11,
+      "WLE_SE_max": 1.5692780408471663e-11,
+      "Schur_gap": 2.71050543121376e-19,
+      "conditional_block_difference": 0.000166101124628079,
+      "new_fits": 0,
+      "TAM_compatibility": false,
+      "historical_TAM_cells_promoted": 0,
+      "scope": "Explicit exact archived mfrmr GH61 complete example point only; default TAM unchanged",
+      "production": 47668375321,
+      "tests": 2,
+      "seconds": 7.54,
+      "session_export_cache_followup": 47669023421
     }
   },
   "failed": {
@@ -104,14 +169,27 @@
     "next": "Preregister fixed-point full joint R/Python information and exact Schur audit; zero refit. Verify Yu API/old attempts only if needed; no new timed-out mfrmr retry."
   },
   "remaining": [
-    "Cached recover actual PCM item-only fullcov/raw timing and Feldt raw aggregates; never rerun R/calibrations",
-    "Finish confirmed Feldt targeted tests; preserve old alpha/omega point certs, normal-margin warnings",
-    "Integrate PCM mean-shift SE_B via core/equating_link_uncertainty; full covariance, explicit independence, no MAP/CI substitute",
-    "Old MFRM four-facet fixed-point reuse / full joint covariance prerequisites; no new calibration until archival audit",
-    "DIF stable expm1/deltaR2/effectiveN audit; ICC primary formula constructions adjudication, preserve corrected current certificate",
-    "Expanded stable source inventory + historical699 mapping, actual canonical generation after acceptance",
-    "Remaining original six-part priorities and bounded eligible references; expensive MIRT campaigns need approval",
-    "Performance cold/warm and memory scoped benchmarks using cached fits",
-    "One consolidated PR, full required CI once after targeted passes, owner approval before merge"
-  ]
+    "Observe cached PCM curve actual prerequisite fields and preserve failure; no relaxation/retry",
+    "Finish separate actual699/expanded source census, stable ID mappings and exact recovered IDs; do not predict counts",
+    "Complete source/evidence import integrity audit and scoped performance report, retain exhaustive=false while semantic review incomplete",
+    "Update upstream register new WLE conditional math/solver outcome, exact Feldt formula, mfrmr archived point vs TAM incompatible",
+    "One consolidated PR only after targeted validations/canonical files, one full required exact-head CI cycle, no automatic merge; owner approval required",
+    "Remaining original six-part genuinely unresolved scopes and inference plans stay explicitly classified, not mathematically impossible by missing APIs/failures"
+  ],
+  "pending_PCM_curve": {
+    "run": 47668874206,
+    "job": 146143068514,
+    "Native_CPU": 0.226304173,
+    "R_CPU": 10.246,
+    "numerical_differences": {
+      "AB": 1.908933011662839e-10,
+      "SE": 5.6997772127087565e-8,
+      "stdcov": 0.0000016212377231727399,
+      "Jacobian": 2.752002271899645e-11,
+      "probability": 3.3306690738754696e-15
+    },
+    "prerequisite_gate": false,
+    "no_activation": true,
+    "action": "Read saved R convergence/gradient/physical Jacobian/stability/package point values via cached-only run triggered by MASTER_PCM_CURVE_CACHED_REQUEST; no R/optimizer rerun."
+  }
 }

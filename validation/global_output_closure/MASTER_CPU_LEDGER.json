@@ -44,20 +44,49 @@
     },
     {
       "phase": "PCM two necessary form fits+Native information",
-      "CPU": 3.520665325,
+      "CPU": 3.520585718,
       "run": 47639444985,
-      "R_information_CPU_pending": true
+      "R_information_CPU_pending": false
     },
     {
       "phase": "Feldt54 scalar actual R",
       "CPU": 0.018,
       "run": 47639658018
+    },
+    {
+      "phase": "Completed PCM R information+mean functional",
+      "CPU": 28.759,
+      "run": 47639444985
+    },
+    {
+      "phase": "New exact-Jacobian canonical WLE R cumulative once",
+      "CPU": 11.443,
+      "run": 47663852846
+    },
+    {
+      "phase": "225 scalar Rmpfr values",
+      "CPU": 0.796,
+      "run": 47665826526
+    },
+    {
+      "phase": "Archived four-facet Native info and R information, unfinished mathematical totals",
+      "CPU": 10.197404345,
+      "runs": [
+        47665826441,
+        47666985918
+      ],
+      "itemfits": 0
+    },
+    {
+      "phase": "New PCM HB/SL linking outputs (prerequisite false)",
+      "CPU": 10.472304173,
+      "run": 47668874206,
+      "itemfits": 0
     }
   ],
   "not_yet_metered": [
     "archive hash verification/reaggregation CPU",
-    "new WLE Python person-scoring CPU",
-    "PCM two R full-information process timings + mean-shift CPU (persisted raw; cached recovery pending)"
+    "new WLE Python person-scoring CPU"
   ],
   "bounded_timeout": {
     "phase": "mfrmr0.3.2 only novel fit",
@@ -79,10 +108,14 @@
     "archived_audit": 120,
     "mfrmr": 240,
     "PCM": 600,
-    "Feldt": 30
+    "Feldt": 30,
+    "canonical_WLE_root": 180,
+    "archived_MFRM": 300,
+    "DIF_precision": 30,
+    "PCM_curve": 180
   },
-  "interim_total_encumbrance_seconds": 3570,
-  "unencumbered_lower_bound_seconds": 3630,
+  "interim_total_encumbrance_seconds": 4260,
+  "unencumbered_lower_bound_seconds": 2940,
   "rule": "Encumbrance is a conservative ceiling/reservation, NOT measured consumption. Replace only by recovered actual timing evidence; never reset budget. Ordinary CI, infrastructure and software acceptance counted separately.",
   "counts": {
     "new_Native_item_calibrations": 2,
@@ -92,7 +125,9 @@
     "coverage_MC_pairs": 17200,
     "development_MC_pairs_not_confirmation": 128,
     "bootstrap": 0,
-    "old_successful_R_reruns": 0
+    "old_successful_R_reruns": 0,
+    "canonical_root_R_person_equations": 96,
+    "additional_coverage_MC": 0
   },
-  "known_measured_subtotal": 38.19530683600001
+  "known_measured_subtotal": 99.862935747
 }
