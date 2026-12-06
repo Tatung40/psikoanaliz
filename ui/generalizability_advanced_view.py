@@ -48,13 +48,13 @@ def render(data, result=None):
                    'Sabit yüzeyler, genel çok değişkenli REML ve keyfi evren/hata tanımları UNSUPPORTED. '
                    'PRMSE/VAR: bağımsız yöntem tanımı doğrulanmadı; hesap ve sertifikasyon kapalı.')
         st.caption('Yeni REML G/D sayısal kanıtı: p×i, p×r, p×i×r ve p×(r:i) kayıtlı örnekleri. '
-                   'p×(i:r) örnekleri tekil bulundu; G/Phi doğrulaması NOT CERTIFIED, güvenli ret doğrulandı. '
+                   'p×(i:r) sıfır-sınırında yalnız tanımlanmış kovaryans yapısı ve varyans-KKT kapıları geçerse nokta G/Phi/SEM/D açıktır. '
                    'Diğer veriler için genel geçerlilik iddiası yoktur.')
     if result is not None:
         if 'diagnostics' in result:
             st.subheader('REML tanıları')
             st.dataframe(result['diagnostics'])
-            st.warning('Tekil veya yakınsamayan çözümden katsayı çıkarılmaz. BLUP birey puanı IRT theta değildir; '
+            st.warning('Tanımlanamayan veya durağanlık kapısını geçmeyen çözümde katsayı bastırılır; sıfır sınırı tek başına ret değildir. BLUP birey puanı IRT theta değildir; '
                        'koşullu SD, varyans bileşeninin SE/GA ölçüsü değildir.')
             st.dataframe(result['random_effects'])
             people=result['random_effects'].query("term == 'p'")
@@ -63,7 +63,7 @@ def render(data, result=None):
             if len(result['profile_ci']):
                 st.caption('Varyans bileşenlerinin R profil-olabilirlik GA uçları; SD uçları karesine dönüştürülmüştür.')
                 st.dataframe(result['profile_ci'])
-        if result['status'] in ('LIBRARY TESTED','NUMERICALLY VALIDATED'):
+        if result['status'] in ('LIBRARY TESTED','NUMERICALLY VALIDATED','BOUNDARY POINT / LIMITED NUMERICAL'):
             st.subheader('D tasarım optimizasyonu / duyarlılık')
             upper={f:int(st.number_input(f'Arama üst sınırı {f}',2,100,max(10,n),key='gt_search_'+f))
                    for f,n in result['counts'].items() if f!='p'}

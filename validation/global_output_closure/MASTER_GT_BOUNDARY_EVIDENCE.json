@@ -1,0 +1,71 @@
+{
+  "report": {
+    "cases": {
+      "4": {
+        "passed": true,
+        "gates": {
+          "R_likelihood": true,
+          "archived_lme4_likelihood": true,
+          "R_gradient": true,
+          "R_Hessian": true,
+          "identified": true,
+          "KKT": true,
+          "free_Hessian": true
+        },
+        "variance": [
+          0.870478963420646,
+          0.0113166605462765,
+          0.154154470310772,
+          0,
+          0.0904195389281673
+        ],
+        "kernel_min": 0.2946802376037839,
+        "KKT_per_observation": 3.6428431412124e-7,
+        "boundary_gradient": [
+          1.7495602432964006
+        ],
+        "free_Hessian_min": 4.540073789913202,
+        "free_Hessian_condition": 1037.9091610193882,
+        "logLik": -54.580349843648165
+      },
+      "9": {
+        "passed": true,
+        "gates": {
+          "R_likelihood": true,
+          "archived_lme4_likelihood": true,
+          "R_gradient": true,
+          "R_Hessian": true,
+          "identified": true,
+          "KKT": true,
+          "free_Hessian": true
+        },
+        "variance": [
+          0.904517750574956,
+          0.0150442167613901,
+          0.164110080383907,
+          0,
+          0.0907151349314652
+        ],
+        "kernel_min": 0.2924997757003565,
+        "KKT_per_observation": 6.077515914660247e-8,
+        "boundary_gradient": [
+          37.43926313905126
+        ],
+        "free_Hessian_min": 4.201542053126451,
+        "free_Hessian_condition": 1070.6686947601129,
+        "logLik": -54.23727916131506
+      }
+    },
+    "calibrations": 0,
+    "Monte_Carlo": 0,
+    "Python_CPU": 0.03456923199999995,
+    "R_CPU": 0.085,
+    "no_MoM_substitution": true
+  },
+  "run": 47634653547,
+  "job": 146034876467,
+  "raw_artifact": 15981367669,
+  "comparison_artifact": 15981367677,
+  "source": "validation/gtheory_advanced/evidence.json cases4and9; originalRcoefficients.csv reused",
+  "scope": "p x(i:r), original N96balanced/N93missing3, P8/R3/I4eachR; variance-coordinateKKT/PD/rank checked per result. Pointoutputs only; no varianceinterval/coverage certificate."
+}
