@@ -1,0 +1,8 @@
+{
+  "all_existing_test_files_retained": true,
+  "all_existing_assertions_retained": true,
+  "EG_tests_general_and_dedicated": true,
+  "Feldt_tests_general_and_dedicated": true,
+  "automatic_review_rejected": "Deleting/moving tests/test_master_eg_intervals.py was rejected as possible CI weakening. No deletion or exclusion applied.",
+  "safe_alternative": "Keep original tests and mandatory executions. Supply explicitly labelled exact first-draw projections from already completed public frequency MC; frozen54scalar actual R outputs. No resampling, simulation, fitting or weakened assertion."
+}

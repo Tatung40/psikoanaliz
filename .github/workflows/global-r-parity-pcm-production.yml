@@ -1,0 +1,30 @@
+name: Global parity actual PCM covariance packet and linking acceptance
+on:
+  push:
+    branches: [development/global-r-parity-final]
+    paths: ['validation/global_output_closure/MASTER_PCM_PRODUCTION_REQUEST.json']
+  pull_request:
+    paths: ['core/equating_link_uncertainty.py','ui/equating_view.py','validation/global_output_closure/**','.github/workflows/global-r-parity-pcm-production.yml']
+permissions: {contents: read, actions: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', MPLBACKEND: Agg}
+jobs:
+  no-refit-PCM-production:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - uses: actions/download-artifact@v4
+        with: {name: master-PCM-link-Native-raw, run-id: 47639444985, github-token: "${{ github.token }}", path: validation-output/master/pcm_link}
+      - run: python -m pip install -r requirements.txt pytest
+      - name: Actual immutable item mask API, zero fits
+        run: |
+          python - <<'PY'
+          import numpy as np
+          from core.equating_link_uncertainty import archived_pcm_form
+          for name in ('X','Y'):
+              m=archived_pcm_form(name).fit.model
+              print('PCM_MASK_API',name,type(m).__name__,{k:dict(shape=np.shape(v),free=int(np.asarray(v,bool).sum()))for k,v in m.free_parameter_masks.items()})
+          PY
+      - run: python -m pytest -q --import-mode=importlib validation/global_output_closure/master_pcm_production_contract.py --tb=short

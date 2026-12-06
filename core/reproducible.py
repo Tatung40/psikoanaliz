@@ -516,6 +516,7 @@ _MODULE_ASSETS = (
     ('core.equating_intervals', ('validation/global_output_closure/MASTER_EG_COVERAGE_EVIDENCE.json','validation/equating/fixtures/ctt_eg.csv','validation/equating/fixtures/ctt_eg_unequal.csv')),
     ('ui.equating_view', ('validation/global_output_closure/MASTER_EG_COVERAGE_EVIDENCE.json','validation/equating/fixtures/ctt_eg.csv','validation/equating/fixtures/ctt_eg_unequal.csv')),
     ('core.reliability', ('validation/global_output_closure/MASTER_FELDT_EVIDENCE.json',)),
+    ('core.equating_link_uncertainty', ('validation/global_output_closure/MASTER_PCM_LINK_EVIDENCE.json','validation/global_output_closure/MASTER_PCM_X_ITEM_POINT.json','validation/global_output_closure/MASTER_PCM_Y_ITEM_POINT.json')),
     ('core.rater_reliability', ('core/rater_methods.json', 'validation/rater_reliability/evidence.json')),
     ('core.mfrm', ('scripts/mfrm_tam.R', 'validation/mfrm/evidence.json')),
     ('core.raschpy_mfrm', ('validation/raschpy_mfrm/evidence.json', 'validation/raschpy_mfrm/simulation.json',
