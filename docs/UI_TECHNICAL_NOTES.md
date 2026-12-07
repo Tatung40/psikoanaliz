@@ -134,6 +134,7 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 - Varsayılan seçimler mevcut raporun bütün grafiklerini korur. Seçimler hesaplamayı değil yalnızca sunumu etkiler.
 - Rasch: a=1; θ~N(0,1). Yerel serbest-σ Rasch ekranından ayrıdır.
 - MAP: kütüphane varsayılan önselleri; mevcut bilimsel kullanım sınırları geçerlidir.
+- boş değerlerden sıra puanı üretilmez.
 - 4PL çoklu başlangıç: standart hassasiyet (tol 1e-4, max_iter 500); seçilen çözüm sertifikalı 4PL çözücü ayarının (tol ≤ 1e-10) dışındadır.
 - GA/p kapalı.
 - Eksik yanıtlı GPCM EAP/SS için eşleşen bağımsız R kanıtı yok: puanlar WITHHELD.

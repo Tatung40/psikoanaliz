@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "source_commit": "44457d3d4749ee85ec0b94498268532e123f7e6f",
+  "source_run": "47737570230",
+  "preserved_original_archive_commit": "265b580cc7375507d41d4492f8130fef181e3701",
+  "original_archive_manifest": "MASTER_CANONICAL_ARCHIVE.json",
+  "files": {
+    "docs/UI_TECHNICAL_NOTES.md": {
+      "bytes": 12835,
+      "sha256": "0a9bf59588a9d79c9c565f1d93a2cf1e3d3036c6c5d37fd0f4810fa4e9268e56"
+    },
+    "validation/REPRODUCIBLE_ANALYSIS_INVENTORY.json": {
+      "bytes": 17009,
+      "sha256": "526440aface36db0e99748982daf887969256b20660d29bcbdb5299b8cb308e8"
+    },
+    "validation/global_output_closure/MASTER_INVENTORY.json": {
+      "bytes": 573400,
+      "sha256": "db1dcac912330208f54d235c0714d982005aa75911c95436929d54fdbb71ea8b"
+    },
+    "validation/global_output_closure/MASTER_INVENTORY.csv": {
+      "bytes": 339324,
+      "sha256": "031043509105862a42704ca6e0391b62e4527fecc590b33e89e0982380001059"
+    },
+    "validation/global_output_closure/MASTER_RECOVERED_CELLS.json": {
+      "bytes": 29447,
+      "sha256": "ea3501a5ee9abf4585753a60fac028f5372044a7bd72dbd8a105d69e789e2c2b"
+    },
+    "validation/global_output_closure/MASTER_EXPANDED_INVENTORY.json": {
+      "bytes": 48953,
+      "sha256": "1d6ea60e05caa711860768b28991eecdd26fc73408a01be03f76d3c55aae725f"
+    },
+    "validation/global_output_closure/MASTER_SECOND_RECOVERED_CELLS.json": {
+      "bytes": 8703,
+      "sha256": "a67994d29e245c2557b5f9bc9f84aed751f73d29d1034141291bdf4930fb9961"
+    },
+    "validation/global_output_closure/MASTER_SECOND_REMAINING_CLASSIFICATION.json": {
+      "bytes": 122969,
+      "sha256": "3403675a5b94b25ca5e6280f74b40531634b0db7754210618c4585237d6156df"
+    },
+    "validation/global_output_closure/MASTER_SECOND_PLATFORM_SOURCE_INVENTORY.json.gz": {
+      "bytes": 101301,
+      "sha256": "71843ddc7963e7f3020836b8f2a7d4547dd21399e537419c0ab8208d951a7152"
+    },
+    "validation/global_output_closure/MASTER_SECOND_SOURCE_CENSUS_SUMMARY.json": {
+      "bytes": 1647,
+      "sha256": "34752ab87eca0dfe1f19b8222f602d58bb3fddbe63d012ff64cc1054ef9e9d6e"
+    },
+    "validation/global_output_closure/MASTER_SECOND_CURRENT_IMPORT_SUMMARY.json": {
+      "bytes": 926,
+      "sha256": "eec5f7e11ce177b24b6c7f5947cf86c816b9ee677411bba005867fa7121e5008"
+    },
+    "validation/global_output_closure/MASTER_SECOND_CURRENT_IMPORT_REVIEW.json": {
+      "bytes": 117359,
+      "sha256": "d82e32aaa5cbd4acd111d22823458e29c4bd4bbeebcbc79237bbcbec9a391034"
+    },
+    "validation/global_output_closure/MASTER_SECOND_CURRENT_TRANSITIVE_INVENTORY.json": {
+      "bytes": 1302390,
+      "sha256": "e4c15199b068d89c57c29143863fdcb15f0f65b1fdc51dd4fc69be1ee6cc40ed"
+    }
+  }
+}

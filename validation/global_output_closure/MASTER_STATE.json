@@ -1,10 +1,9 @@
 {
-  "phase": "COMPLETED_RECOVERIES_INTEGRATED_TARGETED_PASS; PCM_CURVE_PREREQUISITES_UNDER_OFFLINE_AUDIT",
+  "phase": "ACTUAL_CANONICAL_ARCHIVED_SINGLE_PR_CI_NEXT",
   "baseline": "166873ab36dac123c62d9993dc75dd216d3d1f93",
   "branch": "development/global-r-parity-final",
   "source_checkpoint": "10b9c7267196bee469c3d3569e417e9b9ac8a2b9",
   "GitHub_branch_head_authoritative": true,
-  "no_PR_yet": true,
   "no_automatic_merge": true,
   "merge_requires_owner_authorization": true,
   "cloud": "failed; no filesystem reset, no claim of inspecting inaccessible uncommitted Cloud files. All work from this execution is committed through GitHub.",
@@ -191,5 +190,21 @@
     "prerequisite_gate": false,
     "no_activation": true,
     "action": "Read saved R convergence/gradient/physical Jacobian/stability/package point values via cached-only run triggered by MASTER_PCM_CURVE_CACHED_REQUEST; no R/optimizer rerun."
-  }
+  },
+  "prior_stage_phase": "COMPLETED_RECOVERIES_INTEGRATED_TARGETED_PASS; PCM_CURVE_PREREQUISITES_UNDER_OFFLINE_AUDIT",
+  "current_continuation": "MASTER_SECOND_STATE.json",
+  "current_report": "MASTER_SECOND_REPORT.md",
+  "second_tranche_ledger": "MASTER_SECOND_CPU_LEDGER.json",
+  "historical_counts": {
+    "AVAILABLE AND VALIDATED": 310,
+    "REQUIRES INFERENTIAL VALIDATION": 101,
+    "NOT APPLICABLE": 8,
+    "METHODOLOGICALLY UNDEFINED": 13,
+    "AVAILABLE WITH LIMITED EVIDENCE": 183,
+    "UNSUPPORTED RUNTIME": 48,
+    "REQUIRES NUMERICAL VALIDATION": 36
+  },
+  "expanded_qualified_scope_records": 52,
+  "canonical_archive": "MASTER_SECOND_CANONICAL_ARCHIVE.json",
+  "canonical_run": 47737570230
 }

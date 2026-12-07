@@ -1,3 +1,7 @@
+# Current continuation
+Read MASTER_SECOND_RESUME.md and MASTER_SECOND_STATE.json first. Actual current branch HEAD/PR metadata is authoritative. No merge without owner approval. Original canonical265b580 preserved.
+
+# Preserved prior-stage checkpoint
 # Exact master continuation — no restart
 Branch development/global-r-parity-final. GitHub ref authoritative. Last source checkpoint 10b9c7267196bee469c3d3569e417e9b9ac8a2b9. Read MASTER_STATE/CPU_LEDGER/unchanged MASTER_PROTOCOL. Original7200 scientific CPU tranche never reset. Known measured subtotal 99.862935747s; encumbrance 4260s is a conservative reservation, NOT measured consumption; unencumbered lower bound 2940s. Pending Python person/reference archival timing remains unmetered; do not fabricate.
 
