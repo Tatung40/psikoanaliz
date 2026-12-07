@@ -240,10 +240,16 @@ def kernel_compute(df, design, method, kernel, kx, ky, kv):
                 tables={"Puan dönüşüm tablosu": tab, "Bant genişlikleri": htab}, warnings=warnings)
 
 
-def ctt_compute(df, design, type_, method, w1, degree, kx, ky, kv, internal=True, kernel=None, ci_profile=None, independent_population=False):
+def ctt_compute(df, design, type_, method, w1, degree, kx, ky, kv, internal=True, kernel=None, ci_profile=None, independent_population=False, frequency_profile=False, frequency_population=False, frequency_seed=None):
     if type_ == "kernel":
         return kernel_compute(df, design, method, kernel or "gaussian", kx, ky, kv)
     warnings = []
+    qualified_frequency=None
+    if frequency_profile:
+        if not(design=="SG"and type_ in("linear","equipercentile")and degree is None and kx==ky==7 and ci_profile is None):
+            raise ValueError("Kayıtlı frekans GA yalnız ön düzgünleştirmesiz SG/0–7 puan kapsamındadır.")
+        from core.frequency_qualified_intervals import compute
+        qualified_frequency=compute(C.bifreq(df.x,df.y,kx,ky),type_,declared=frequency_population,seed=frequency_seed)
     if ci_profile is not None and not(design=="EG"and type_=="linear"and degree is None):
         raise ValueError("GA seçimi yalnız ön düzgünleştirmesiz bağımsız EG doğrusal yönteminde geçerli.")
     if design == "EG":
@@ -262,7 +268,7 @@ def ctt_compute(df, design, type_, method, w1, degree, kx, ky, kv, internal=True
     elif design == "SG":
         if not {"x", "y"} <= set(df.columns):
             raise ValueError("SG verisi aynı kişilere ait 'x' ve 'y' sütunları gerektirir")
-        r = C.single_group(C.bifreq(df.x, df.y, kx, ky), type_, degree)
+        r = qualified_frequency["equating"] if qualified_frequency is not None else C.single_group(C.bifreq(df.x, df.y, kx, ky), type_, degree)
     else:
         if not {"group", "total", "anchor"} <= set(df.columns):
             raise ValueError("NEAT verisi 'group' (P/Q), 'total' ve 'anchor' sütunları gerektirir")
@@ -278,7 +284,7 @@ def ctt_compute(df, design, type_, method, w1, degree, kx, ky, kv, internal=True
     if degree is None and ((design=="SG"and type_ in("linear","equipercentile"))or(design=="EG"and type_=="equipercentile")):
         from core.equating_shared_uncertainty import bootstrap_frequency_see
         try:
-            boot=bootstrap_frequency_see(design,type_,xy=C.bifreq(df.x,df.y,kx,ky))if design=="SG"else bootstrap_frequency_see(design,type_,fx=fx,fy=fy)
+            boot=qualified_frequency["bootstrap"] if qualified_frequency is not None else bootstrap_frequency_see(design,type_,xy=C.bifreq(df.x,df.y,kx,ky))if design=="SG"else bootstrap_frequency_see(design,type_,fx=fx,fy=fy)
             tab["SEE (bootstrap, 64)"]=boot["SEE"]
             warnings.append("Bootstrap SEE64 tekrara koşulludur; GA kapsaması doğrulanmadı.")
         except ValueError as exc:warnings.append(f"Bootstrap SEE raporlanmadı: {exc}")
@@ -298,6 +304,11 @@ def ctt_compute(df, design, type_, method, w1, degree, kx, ky, kv, internal=True
         tab["%95 GA alt"]=ci["lower"];tab["%95 GA üst"]=ci["upper"];meta.update(ci["metadata"])
         warnings=[w for w in warnings if w!="SEE bağımsız eşdeğer gruplar için analitiktir; güven aralığı kapsaması doğrulanmadığından GA raporlanmaz."]
         warnings.append(ci["metadata"]["GA_uyarı"]);warnings.append(ci["metadata"]["GA_kapsamı"])
+    if qualified_frequency is not None:
+        tab["%95 GA alt"]=qualified_frequency["lower"];tab["%95 GA üst"]=qualified_frequency["upper"]
+        meta.update(qualified_frequency["metadata"])
+        warnings=[w for w in warnings if w!="Bootstrap SEE64 tekrara koşulludur; GA kapsaması doğrulanmadı."]
+        warnings.append(qualified_frequency["metadata"]["GA_uyarı"])
     if boot is not None:meta.update(SEE_durumu="AVAILABLE WITH LIMITED EVIDENCE",SEE_yöntemi=boot["uncertainty"],Bootstrap_seed=boot["seed"],Bootstrap_tekrar=boot["reps"],Bootstrap_frekans_sha256=boot["draw_sha256"],Bootstrap_RNG=boot["RNG"])
     return dict(meta=meta,tables={"Puan dönüşüm tablosu": tab},warnings=warnings,raw_bootstrap=boot)
 
@@ -342,15 +353,31 @@ def render_ctt():
             st.dataframe(population(ci_profile),hide_index=True)
             independent_population=st.checkbox("Gruplar bağımsız; gerçek popülasyon puan dağılımları bu tablodakilerle aynıdır.",key="eq_ctt_ci_assumptions")
             st.warning("Bu varsayımlar örneklemden doğrulanamaz. GA yalnız eşit N300/1000 ve gösterilen popülasyonlarda doğrulandı.")
+    frequency_profile=False;frequency_population=False;frequency_seed=None
+    if design=="SG"and type_ in("linear","equipercentile")and degree is None and kx==ky==7:
+        from core.frequency_qualified_intervals import population
+        data_key=_hash(df,kx,ky)
+        if st.session_state.get("_eq_frequency_data")!=data_key:
+            import secrets
+            st.session_state["_eq_frequency_data"]=data_key
+            st.session_state["eq_frequency_population"]=False
+            st.session_state["_eq_frequency_seed"]=secrets.randbits(128)
+        frequency_profile=st.checkbox("Kayıtlı ortak popülasyon için noktasal %95 GA",key="eq_frequency_profile")
+        if frequency_profile:
+            st.dataframe(population(),use_container_width=True)
+            frequency_population=st.checkbox("Kişi çiftleri bağımsız örneklendi; gerçek ortak popülasyon dağılımı gösterilen tabloyla aynıdır.",key="eq_frequency_population")
+            st.warning("Varsayımlar örneklemden doğrulanamaz. Doğrusal GA N300/1000; eşit yüzdelikli GA yalnız N1000 için doğrulandı.")
+            frequency_seed=st.session_state["_eq_frequency_seed"]
     if st.button("Eşitlemeyi çalıştır", key="eq_ctt_run", type="primary"):
         st.session_state["eq_ctt_requested"] = True
     if not st.session_state.get("eq_ctt_requested"):
         return
-    args = (design, type_, method, w1, degree, kx, ky, kv, internal, kernel,ci_profile,independent_population)
+    args = (design, type_, method, w1, degree, kx, ky, kv, internal, kernel,ci_profile,independent_population,frequency_profile,frequency_population,frequency_seed)
     try:
         from core.equating_shared_uncertainty import _fingerprint
         from core.equating_intervals import fingerprint as ci_fingerprint
-        entry = _cached(page, _hash(df, args + ("master-scope-v1",_fingerprint(),ci_fingerprint())), lambda: ctt_compute(df, *args))
+        from core.frequency_qualified_intervals import fingerprint as frequency_fingerprint
+        entry = _cached(page, _hash(df, args + ("master-scope-v1",_fingerprint(),ci_fingerprint(),frequency_fingerprint())), lambda: ctt_compute(df, *args))
     except (ValueError, RuntimeError) as e:
         st.error(f"Analiz reddedildi: {e}"); return
     _show(entry["result"]); _exports(page, "KTK Test Eşitleme Raporu", entry, "equating")
