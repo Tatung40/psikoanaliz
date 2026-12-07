@@ -1,0 +1,29 @@
+name: Global parity EG-linear inference feasibility only
+on:
+  push:
+    branches: [development/global-r-parity-final]
+    paths: ['validation/global_output_closure/MASTER_EG_REQUEST.json']
+permissions: {contents: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1'}
+jobs:
+  EG-pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - uses: r-lib/actions/setup-r@v2
+        with: {r-version: '4.6.1', use-public-rspm: true}
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with: {packages: "any::equate@2.0.9\nany::jsonlite", cache-version: 2}
+      - run: python -m pip install numpy pandas scipy
+      - run: python validation/global_output_closure/master_eg.py
+      - run: timeout 30s Rscript validation/global_output_closure/master_eg_reference.R validation-output/master/eg
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: master-EG-pilot-raw, path: validation-output/master/eg, if-no-files-found: error}
+      - run: python validation/global_output_closure/master_compare_eg.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: master-EG-pilot-comparison, path: validation-output/master/eg/COMPARISON.json}

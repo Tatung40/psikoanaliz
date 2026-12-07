@@ -1,0 +1,38 @@
+{
+  "source_run": 47743760283,
+  "source_job": 146380736818,
+  "artifact": 16026644429,
+  "source_commit": "c4e59c231721e2a5c4e6ce77110b18d8b26d0b3b",
+  "published_safe_summary": {
+    "path": "validation/global_output_closure/MASTER_POST_CI_IMPORT_SUMMARY.json",
+    "sha256": "10cada6d1882db036e3462c576958966c6470f4d68086979e3aa5b0156379d89",
+    "bytes": 926
+  },
+  "derived_minimal_metadata": "MASTER_POST_CI_IMPORT_SAFE_REVIEW.json",
+  "Actions_only_exact_raw_metadata": {
+    "validation/global_output_closure/MASTER_POST_CI_IMPORT_REVIEW.json": {
+      "sha256": "0141e2b2f56abc3a7f9502a316fee1cedd220f6fd47464bf2180264fed6685ec",
+      "bytes": 117359,
+      "artifact_member": "MASTER_POST_CI_IMPORT_REVIEW.json"
+    },
+    "validation/global_output_closure/MASTER_POST_CI_IMPORT_SUMMARY.json": {
+      "sha256": "10cada6d1882db036e3462c576958966c6470f4d68086979e3aa5b0156379d89",
+      "bytes": 926,
+      "artifact_member": "MASTER_POST_CI_IMPORT_SUMMARY.json"
+    },
+    "validation/global_output_closure/MASTER_POST_CI_TRANSITIVE_INVENTORY.json.gz": {
+      "sha256": "d2bb44ab32efc40ddd7be901930d933009789eb61e7eecad7a364034263ec83a",
+      "bytes": 102015,
+      "artifact_member": "MASTER_POST_CI_TRANSITIVE_INVENTORY.json.gz"
+    }
+  },
+  "all_raw_SHA256_verified_before_publication_decision": true,
+  "publication_review": {
+    "rejected_action": "Upload full opaque compressed transitive audit payload to GitHub",
+    "reason": "Large opaque compressed content could not be verified as non-sensitive or within approved scope",
+    "payload_not_retried": true,
+    "safer_alternative": "Keep full existing Actions artifact; publish readable bounded source-only summary and selected module/disposition/hash fields, no raw AST expressions or compressed payload"
+  },
+  "original_canonical_manifest_unchanged": "MASTER_SECOND_CANONICAL_ARCHIVE.json",
+  "new_scientific_computation": false
+}

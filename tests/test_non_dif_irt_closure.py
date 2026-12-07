@@ -30,6 +30,11 @@ def test_original_certificates_adapter_q1_manifest_and_dif_unchanged():
             text=raw.decode()
             for r in reversed(a["replacements"]):assert text.count(r["new"])==1;text=text.replace(r["new"],r["old"],1)
             raw=text.encode()
+        if item["path"]=="core/dif_classical.py":
+            # Global master task: independently verified scalar-only amendment.
+            # Reverse exactly; preserve the original NON_DIF pin and every other byte.
+            from validation.global_output_closure.master_dif_source_amendment import restore_approved_dif
+            raw=restore_approved_dif(raw)
         assert blob(raw)==item["git_blob"],item["path"]
 def test_original_seven_p4_gates_and_two_archived_global_references():
     from core.polytomous_certification import BLOCKS,_confirmed

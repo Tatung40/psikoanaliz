@@ -1,0 +1,21 @@
+{
+  "MFRM": {
+    "run": 47665826441,
+    "job": 146133426374,
+    "Native_GH_preflight": true,
+    "reference_information_completed": true,
+    "missing": "R_TOTALS.json",
+    "action": "Read saved R_FAILURE and reuse information; no Hessian/refit rerun."
+  },
+  "DIF": {
+    "run": 47665826526,
+    "job": 146133427040,
+    "cases": 225,
+    "R_CPU": 0.796,
+    "Rmpfr": "1.1.3",
+    "original_strict_comparison": "FAIL; retained",
+    "max_abs": 2.4424906541753444e-15,
+    "old_R2_max_gap": 0.0032054375755492526,
+    "action": "Check original pre-R INPUT.json rather than R's displayed LL metadata; reuse all completed Rmpfr outputs, same relative gates. No R rerun or post-hoc tolerance change."
+  }
+}

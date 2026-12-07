@@ -1,0 +1,37 @@
+{
+  "status": "PROSPECTIVE",
+  "prior_success": "47633407816 M255 fixed-R coefficientpointall32PASS; reused, NEVERrerun",
+  "new_scope_justification": "Actual archived Native M255 fittedcenter differs from the successful fixed-R center (maxa~1.5e-4). New independent reference needed to enable actual native-point production; no point substitution.",
+  "profile": "M255_native_complete plus M255_native_partial, sameNativepoint",
+  "partial_mask": "Drop item indices0and5, retain4pureitems eachfactor; all32attested mathematical patterns; allrowsrequired",
+  "same_objective": true,
+  "source_native_fit": "global_output_batch2/WLE_FAILED_REFERENCE.json:M255_fixed/Python/fit.json",
+  "new_item_calibrations": 0,
+  "Python_person_scoring": "32newdistinctnativecentercomplete +32partial, not oldRcenterrescore",
+  "R_reference": "actualmirtprobtrace analyticmomentgradient/Hessian crosscheckednumDeriv; oneL-BFGSB/zero pernewprofile",
+  "limits": {
+    "one_attempt_per_profile": 1,
+    "maxit": 200,
+    "CPU_reservation": 600,
+    "process_seconds": 600
+  },
+  "criteria": {
+    "center": 1e-12,
+    "probability": 1e-10,
+    "score_per_person": 0.00001,
+    "jacobian": 1e-8,
+    "condition": 100000000,
+    "SE_absolute": 0.00001,
+    "SE_relative": 0.001,
+    "standardized_covariance": 0.001,
+    "Richardson_stability": 0.001,
+    "posterior_quadrature": 0.000001,
+    "replay": 1e-8
+  },
+  "theta": 0.001,
+  "objective": 1e-8,
+  "R_success_code": 0,
+  "derivative_crosscheck": 0.000001,
+  "old_failures": "Preserved; EFAcode52remainsfailed,no EFAretry",
+  "privacy": "No personrowsinGit. RawActions forsyntheticformula verifiedpublicdiagnostics; Gitaggregates/item-onlysource."
+}

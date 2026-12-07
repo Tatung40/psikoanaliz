@@ -16,6 +16,28 @@
         "evidence_impact": {
           "validation/ordinal_dif_total_rest, validation/ordinal_dif_impact_zero": "assessed from archived records without rerunning: 0 omnibus LR within 1e-4 of the chi2(2) .05 critical value (Newton polish changes LR by ~1e-6, no decision can flip); 6 of 60,000 archived LR values were exactly 0 (clipped); at most those analyses would become invalid instead of non-rejections, changing any archived rate by <= 6/2500 = .0024. Archived FWER/FDR conclusions (ordinal inflation under impact) are unchanged; the records remain evidence for the recorded source only."
         }
+      },
+      {
+        "from_sha256": "33b88e528f09dd6616662406acb967eee29d5602",
+        "to_sha256": "cb80526eea15dc26fc8eb7954c0e7a5f793199d1",
+        "digest": "git blob (sha1)",
+        "branch": "development/global-r-parity-final",
+        "changes": [
+          "Cancellation-stable expm1 Nagelkerke R2 and algebraically identical direct delta_R2 only; independently verified against225completed Rmpfr values.",
+          "No logistic fit, LR/p, matching, missing-response, purification, classification threshold, multiplicity or non-DIF model change."
+        ],
+        "evidence_impact": "MASTER_DIF_SCALAR_SOURCE_AMENDMENT.json records exact reversible replacements to original33b88e5 baseline, SHA256 of the unchanged independent Rmpfr reference, unchanged1e-12relative/1e-300absolute gates, and mandatory negative mutation tests. Historical source/ownership/NON_DIF pins remain untouched; existing256-value independent R regression remains mandatory. No new R/calibration/MC and no inference certificate."
+      },
+      {
+        "from_sha256": "c85d46884d151db6ecf5869e7346e166b29ab1b4f01ad7dff2aebd6b47295b0b",
+        "to_sha256": "dfefe8d2edee5664d31cf6f4cee94f2f4e533358ef78d69e6df06d4903f1d093",
+        "digest": "sha256 bytes",
+        "branch": "development/global-r-parity-final",
+        "changes": [
+          "Cancellation-stable expm1 Nagelkerke R2 and algebraically identical direct delta_R2 only; independently verified against225completed Rmpfr values.",
+          "No logistic fit, LR/p, matching, missing-response, purification, classification threshold, multiplicity or non-DIF model change."
+        ],
+        "evidence_impact": "MASTER_DIF_SCALAR_SOURCE_AMENDMENT.json records exact reversible replacements to original33b88e5 baseline, SHA256 of the unchanged independent Rmpfr reference, unchanged1e-12relative/1e-300absolute gates, and mandatory negative mutation tests. Historical source/ownership/NON_DIF pins remain untouched; existing256-value independent R regression remains mandatory. No new R/calibration/MC and no inference certificate."
       }
     ],
     "core/irt_binary_persons.py": [
@@ -310,6 +332,42 @@
           "Shared report/UI carries explicit experimental scope and native-calibration vs exact-scoring distinction; unsupported inference stays withheld."
         ],
         "evidence_impact": "validation/mirt_numerical_closure/EVIDENCE.json records unchanged R criteria and actual independent fits. API-contract/cached-report tests verify the production continuation's identical engine/settings/start/masks/data without repeating successful calibrations. Existing bifactor and ordinary calibration bodies unchanged, except the isolated GRM prepared-data correction. No historical source digest or negative result is replaced."
+      }
+    ],
+    "core/generalizability_advanced.py": [
+      {
+        "from_sha256": "5dac03e6a67b5638959d6cf839c07d80bb7403f4d599c9947af585e0bc532c26",
+        "to_sha256": "7caaf6860a560024b7a232ca6945a98899164330178e76403bf17dfb395c4224",
+        "digest": "sha256 bytes",
+        "branch": "development/global-r-parity-final",
+        "changes": [
+          "Approved boundary-point source or exact archive-verifier compatibility amendment; original pins and all raw saved R outputs stay unchanged."
+        ],
+        "evidence_impact": "MASTER_GT_SOURCE_AMENDMENT.json provides exact reversible source replacements and immutable original archive hash. The archive verifier rejects any unapproved extra edit, checks unchanged source sets, all original file hashes/DGP/records/profile intervals and retains both old singular failures. New boundary point evidence is separate; no R/calibration/MC or inferential promotion."
+      }
+    ],
+    "validation/gtheory_advanced/archive.py": [
+      {
+        "from_sha256": "837877864e2b2b4457be776c4bc23186dacc69b9be9ab9a91f0f02130fc737a1",
+        "to_sha256": "233b641b0979b21ad03977ab2f0671804cb6f94cbf74ce99e6839f68f643e141",
+        "digest": "sha256 bytes",
+        "branch": "development/global-r-parity-final",
+        "changes": [
+          "Approved boundary-point source or exact archive-verifier compatibility amendment; original pins and all raw saved R outputs stay unchanged."
+        ],
+        "evidence_impact": "MASTER_GT_SOURCE_AMENDMENT.json provides exact reversible source replacements and immutable original archive hash. The archive verifier rejects any unapproved extra edit, checks unchanged source sets, all original file hashes/DGP/records/profile intervals and retains both old singular failures. New boundary point evidence is separate; no R/calibration/MC or inferential promotion."
+      }
+    ],
+    "tests/test_gtheory_advanced.py": [
+      {
+        "from_sha256": "53ab1a469bfb115ef6a6c46a3e0264c1279f78639ded7fc59e383d5d355a52b9",
+        "to_sha256": "3517c2833215053ae4fe3a1464111cca74445c5e9946a0fee68e51bdc075a452",
+        "digest": "sha256 bytes",
+        "branch": "development/global-r-parity-final",
+        "changes": [
+          "Registered boundary-point expectation adds unchanged KKT1e-5/finite point outputs/empty intervals; all original likelihood/variance/coefficients tolerances and the DGP remain unchanged."
+        ],
+        "evidence_impact": "MASTER_GT_SOURCE_AMENDMENT.json exact reversible test change; original executed fixture AST is still verified by the unchanged archive logic. Old archived boundary failures remain failures. No R/calibration/MC rerun or inferential promotion."
       }
     ]
   }

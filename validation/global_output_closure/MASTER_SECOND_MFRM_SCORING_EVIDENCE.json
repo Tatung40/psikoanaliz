@@ -1,0 +1,110 @@
+{
+  "source_run": 47706947230,
+  "source_job": 146263543966,
+  "comparison": {
+    "passed": true,
+    "profiles": {
+      "three_complete": {
+        "passed": true,
+        "gates": {
+          "EAP": true,
+          "SD": true,
+          "WLE": true,
+          "SE": true,
+          "Native_sensitivity": true,
+          "R_sensitivity": true,
+          "Warm_score": true
+        },
+        "max_differences": {
+          "EAP": 6.5503158452884236e-15,
+          "SD": 6.772360450213455e-15,
+          "WLE": 1.84385839929746e-12,
+          "SE": 3.704259121661835e-13,
+          "Native_sensitivity": 8.104628079763643e-15,
+          "R_sensitivity": 9.15933995315754e-15,
+          "Warm_score": 5.384581669432009e-15
+        },
+        "mathematical_total_count": 37,
+        "masks": 1
+      },
+      "three_missing": {
+        "passed": true,
+        "gates": {
+          "EAP": true,
+          "SD": true,
+          "WLE": true,
+          "SE": true,
+          "Native_sensitivity": true,
+          "R_sensitivity": true,
+          "Warm_score": true
+        },
+        "max_differences": {
+          "EAP": 7.66053886991358e-15,
+          "SD": 1.6930901125533637e-14,
+          "WLE": 2.490097017471271e-11,
+          "SE": 1.5004442133204066e-11,
+          "Native_sensitivity": 4.496403249731884e-15,
+          "R_sensitivity": 2.91988655476416e-14,
+          "Warm_score": 9.089951014118469e-15
+        },
+        "mathematical_total_count": 149,
+        "masks": 5
+      },
+      "four_complete": {
+        "passed": true,
+        "gates": {
+          "EAP": true,
+          "SD": true,
+          "WLE": true,
+          "SE": true,
+          "Native_sensitivity": true,
+          "R_sensitivity": true,
+          "Warm_score": true
+        },
+        "max_differences": {
+          "EAP": 8.770761894538737e-15,
+          "SD": 1.6542323066914832e-14,
+          "WLE": 2.4414248400717042e-11,
+          "SE": 7.2373218529264705e-12,
+          "Native_sensitivity": 3.4492408929054363e-12,
+          "R_sensitivity": 2.66453525910038e-14,
+          "Warm_score": 1.0241807402167069e-14
+        },
+        "mathematical_total_count": 73,
+        "masks": 1
+      },
+      "four_missing": {
+        "passed": true,
+        "gates": {
+          "EAP": true,
+          "SD": true,
+          "WLE": true,
+          "SE": true,
+          "Native_sensitivity": true,
+          "R_sensitivity": true,
+          "Warm_score": true
+        },
+        "max_differences": {
+          "EAP": 1.021405182655144e-14,
+          "SD": 3.4083846855992306e-14,
+          "WLE": 2.4779234220062563e-11,
+          "SE": 6.140643549201741e-12,
+          "Native_sensitivity": 3.685385330243207e-13,
+          "R_sensitivity": 3.23074900165921e-14,
+          "Warm_score": 2.6645352591003757e-14
+        },
+        "mathematical_total_count": 293,
+        "masks": 5
+      }
+    },
+    "Native_CPU": 0.09629084399999999,
+    "R_CPU": 5.797,
+    "new_calibrations": 0,
+    "MC": 0,
+    "no_person_rows": true,
+    "no_CI_coverage_claim": true
+  },
+  "source_format": "Actual comparison stdout; original raw artifacts retained",
+  "mathematical_total_count": 552,
+  "no_participant_records": true
+}

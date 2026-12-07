@@ -1,0 +1,14 @@
+{
+  "reference_information": 47665826441,
+  "unfinished_totals_completed": 47666985918,
+  "actual_production": 47668375321,
+  "job": 146141485371,
+  "tests": 2,
+  "seconds": 7.54,
+  "passed": true,
+  "new_item_fits": 0,
+  "R_rerun": 0,
+  "source_cache_followup": "Keep exact first-click Word/XLSX/ZIP in session with source/proof/fixture hash; no regeneration on rerun. New explicit cache check required.",
+  "historical_TAM_cells_promoted": 0,
+  "expanded_frozen_point_only": true
+}

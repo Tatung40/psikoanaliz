@@ -1,0 +1,391 @@
+[
+  {
+    "cell_id": "IRT|RSM|EAPsum|rsm_se_frozen_sigma_point/partial_observed|score_posterior_mean",
+    "stable_cell_id": "h699:f033f7b6e092ac763f8b",
+    "before": "UNSUPPORTED RUNTIME",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "availability_scope": "Exact frozen J8/C4 RSM point and sigma; all254 nonempty proper observed masks; no pattern-EAP substitution, blank persons refused.",
+    "evidence": "validation/global_output_closure/MASTER_RSM_EVIDENCE.json",
+    "reason": "Actual independent R observed-total convolution and genuine production/replay passed."
+  },
+  {
+    "cell_id": "IRT|RSM|EAPsum|rsm_se_frozen_sigma_point/partial_observed|score_posterior_SD",
+    "stable_cell_id": "h699:31461a510e748eb8caec",
+    "before": "UNSUPPORTED RUNTIME",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "availability_scope": "Exact frozen J8/C4 RSM point and sigma; all254 nonempty proper observed masks; no pattern-EAP substitution, blank persons refused.",
+    "evidence": "validation/global_output_closure/MASTER_RSM_EVIDENCE.json",
+    "reason": "Actual independent R observed-total convolution and genuine production/replay passed."
+  },
+  {
+    "cell_id": "MIRT|M255_fixed_GPCM2D|WLE|existing32_complete|theta_vector",
+    "stable_cell_id": "h699:9d82d50bd150ab9b7dbf",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "availability_scope": "Fixed M255 J10 or EFA J15 Native GPCM2D coefficients/covariance; complete or exactly registered observed masks (M255 missing0,5; EFA missing0,1,2). Weighted-objective curvature, NOT Fisher SE or confidence coverage. Unsupported masks/blank refused.",
+    "evidence": "validation/global_output_closure/MASTER_WLE_EVIDENCE.json",
+    "reason": "Exact determinant-WLE at archived Native item point independently matched R with all-row solver/KKT/curvature gates; genuine exports/replay."
+  },
+  {
+    "cell_id": "MIRT|M255_fixed_GPCM2D|WLE|existing32_complete|weighted_curvature_SD_vector",
+    "stable_cell_id": "h699:83e7b8178684595418e2",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "availability_scope": "Fixed M255 J10 or EFA J15 Native GPCM2D coefficients/covariance; complete or exactly registered observed masks (M255 missing0,5; EFA missing0,1,2). Weighted-objective curvature, NOT Fisher SE or confidence coverage. Unsupported masks/blank refused.",
+    "evidence": "validation/global_output_closure/MASTER_WLE_EVIDENCE.json",
+    "reason": "Exact determinant-WLE at archived Native item point independently matched R with all-row solver/KKT/curvature gates; genuine exports/replay."
+  },
+  {
+    "cell_id": "MIRT|M255_fixed_GPCM2D|WLE|existing32_complete|weighted_curvature_covariance",
+    "stable_cell_id": "h699:6219219ac8e56c869194",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "availability_scope": "Fixed M255 J10 or EFA J15 Native GPCM2D coefficients/covariance; complete or exactly registered observed masks (M255 missing0,5; EFA missing0,1,2). Weighted-objective curvature, NOT Fisher SE or confidence coverage. Unsupported masks/blank refused.",
+    "evidence": "validation/global_output_closure/MASTER_WLE_EVIDENCE.json",
+    "reason": "Exact determinant-WLE at archived Native item point independently matched R with all-row solver/KKT/curvature gates; genuine exports/replay."
+  },
+  {
+    "cell_id": "MIRT|M255_fixed_GPCM2D|WLE|partial_observed|theta_vector",
+    "stable_cell_id": "h699:37c881e4860ecde89e4f",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "availability_scope": "Fixed M255 J10 or EFA J15 Native GPCM2D coefficients/covariance; complete or exactly registered observed masks (M255 missing0,5; EFA missing0,1,2). Weighted-objective curvature, NOT Fisher SE or confidence coverage. Unsupported masks/blank refused.",
+    "evidence": "validation/global_output_closure/MASTER_CANONICAL_ROOT_EVIDENCE.json",
+    "reason": "Exact determinant-WLE at archived Native item point independently matched R with all-row solver/KKT/curvature gates; genuine exports/replay."
+  },
+  {
+    "cell_id": "MIRT|M255_fixed_GPCM2D|WLE|partial_observed|weighted_curvature_SD_vector",
+    "stable_cell_id": "h699:7d058242211db04d9cfd",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "availability_scope": "Fixed M255 J10 or EFA J15 Native GPCM2D coefficients/covariance; complete or exactly registered observed masks (M255 missing0,5; EFA missing0,1,2). Weighted-objective curvature, NOT Fisher SE or confidence coverage. Unsupported masks/blank refused.",
+    "evidence": "validation/global_output_closure/MASTER_CANONICAL_ROOT_EVIDENCE.json",
+    "reason": "Exact determinant-WLE at archived Native item point independently matched R with all-row solver/KKT/curvature gates; genuine exports/replay."
+  },
+  {
+    "cell_id": "MIRT|M255_fixed_GPCM2D|WLE|partial_observed|weighted_curvature_covariance",
+    "stable_cell_id": "h699:9ce6613630d66c9745ee",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "availability_scope": "Fixed M255 J10 or EFA J15 Native GPCM2D coefficients/covariance; complete or exactly registered observed masks (M255 missing0,5; EFA missing0,1,2). Weighted-objective curvature, NOT Fisher SE or confidence coverage. Unsupported masks/blank refused.",
+    "evidence": "validation/global_output_closure/MASTER_CANONICAL_ROOT_EVIDENCE.json",
+    "reason": "Exact determinant-WLE at archived Native item point independently matched R with all-row solver/KKT/curvature gates; genuine exports/replay."
+  },
+  {
+    "cell_id": "MIRT|EFA_fixed_GPCM2D|WLE|existing32_complete|theta_vector",
+    "stable_cell_id": "h699:ea75b8b00e1589940448",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "availability_scope": "Fixed M255 J10 or EFA J15 Native GPCM2D coefficients/covariance; complete or exactly registered observed masks (M255 missing0,5; EFA missing0,1,2). Weighted-objective curvature, NOT Fisher SE or confidence coverage. Unsupported masks/blank refused.",
+    "evidence": "validation/global_output_closure/MASTER_CANONICAL_ROOT_EVIDENCE.json",
+    "reason": "Exact determinant-WLE at archived Native item point independently matched R with all-row solver/KKT/curvature gates; genuine exports/replay."
+  },
+  {
+    "cell_id": "MIRT|EFA_fixed_GPCM2D|WLE|existing32_complete|weighted_curvature_SD_vector",
+    "stable_cell_id": "h699:e190b39e7b4c06fa0dee",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "availability_scope": "Fixed M255 J10 or EFA J15 Native GPCM2D coefficients/covariance; complete or exactly registered observed masks (M255 missing0,5; EFA missing0,1,2). Weighted-objective curvature, NOT Fisher SE or confidence coverage. Unsupported masks/blank refused.",
+    "evidence": "validation/global_output_closure/MASTER_CANONICAL_ROOT_EVIDENCE.json",
+    "reason": "Exact determinant-WLE at archived Native item point independently matched R with all-row solver/KKT/curvature gates; genuine exports/replay."
+  },
+  {
+    "cell_id": "MIRT|EFA_fixed_GPCM2D|WLE|existing32_complete|weighted_curvature_covariance",
+    "stable_cell_id": "h699:91da1f28183d34d11bc2",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "availability_scope": "Fixed M255 J10 or EFA J15 Native GPCM2D coefficients/covariance; complete or exactly registered observed masks (M255 missing0,5; EFA missing0,1,2). Weighted-objective curvature, NOT Fisher SE or confidence coverage. Unsupported masks/blank refused.",
+    "evidence": "validation/global_output_closure/MASTER_CANONICAL_ROOT_EVIDENCE.json",
+    "reason": "Exact determinant-WLE at archived Native item point independently matched R with all-row solver/KKT/curvature gates; genuine exports/replay."
+  },
+  {
+    "cell_id": "MIRT|EFA_fixed_GPCM2D|WLE|partial_observed|theta_vector",
+    "stable_cell_id": "h699:f482b00767b6ae583172",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "availability_scope": "Fixed M255 J10 or EFA J15 Native GPCM2D coefficients/covariance; complete or exactly registered observed masks (M255 missing0,5; EFA missing0,1,2). Weighted-objective curvature, NOT Fisher SE or confidence coverage. Unsupported masks/blank refused.",
+    "evidence": "validation/global_output_closure/MASTER_CANONICAL_ROOT_EVIDENCE.json",
+    "reason": "Exact determinant-WLE at archived Native item point independently matched R with all-row solver/KKT/curvature gates; genuine exports/replay."
+  },
+  {
+    "cell_id": "MIRT|EFA_fixed_GPCM2D|WLE|partial_observed|weighted_curvature_SD_vector",
+    "stable_cell_id": "h699:4d4a828d6b4f63e1698e",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "availability_scope": "Fixed M255 J10 or EFA J15 Native GPCM2D coefficients/covariance; complete or exactly registered observed masks (M255 missing0,5; EFA missing0,1,2). Weighted-objective curvature, NOT Fisher SE or confidence coverage. Unsupported masks/blank refused.",
+    "evidence": "validation/global_output_closure/MASTER_CANONICAL_ROOT_EVIDENCE.json",
+    "reason": "Exact determinant-WLE at archived Native item point independently matched R with all-row solver/KKT/curvature gates; genuine exports/replay."
+  },
+  {
+    "cell_id": "MIRT|EFA_fixed_GPCM2D|WLE|partial_observed|weighted_curvature_covariance",
+    "stable_cell_id": "h699:6bac0ffcb88280e7240f",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "availability_scope": "Fixed M255 J10 or EFA J15 Native GPCM2D coefficients/covariance; complete or exactly registered observed masks (M255 missing0,5; EFA missing0,1,2). Weighted-objective curvature, NOT Fisher SE or confidence coverage. Unsupported masks/blank refused.",
+    "evidence": "validation/global_output_closure/MASTER_CANONICAL_ROOT_EVIDENCE.json",
+    "reason": "Exact determinant-WLE at archived Native item point independently matched R with all-row solver/KKT/curvature gates; genuine exports/replay."
+  },
+  {
+    "cell_id": "Equating|PCM|A=1_mean_shift|matched_anchor_complete|link_SE_B",
+    "stable_cell_id": "h699:b18a3f6074ffbf7b9464",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "availability_scope": "Two complete PCM N500/J8/C4, ML/N01/GH61/max1000/tol1e-8, all8 matched anchors, explicit independent cohorts; A1 fixed; no MAP/diagonal/CI substitution.",
+    "evidence": "validation/global_output_closure/MASTER_PCM_LINK_EVIDENCE.json",
+    "reason": "Full form-specific24-coordinate ML covariance, independent public cohorts and exact unrounded R/plink location functional passed; production/replay."
+  },
+  {
+    "cell_id": "GTheory|p x (i:r)|REML|original_balanced|rho_squared",
+    "stable_cell_id": "h699:22607aa9edf1816f1dda",
+    "before": "NOT APPLICABLE",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "availability_scope": "Original P8/R3/I4-within-R, N96 or93, exactly one zero p:r component. Point G/Phi/SEM/D only; no variance SE/profile interval or repeated-sampling certificate.",
+    "evidence": "validation/global_output_closure/MASTER_GT_BOUNDARY_EVIDENCE.json",
+    "reason": "Explicit correction of prior NA classification: identifiable projected covariance kernels, constrained KKT and free Hessian at original lme4 boundary point; old convergence flags unchanged."
+  },
+  {
+    "cell_id": "GTheory|p x (i:r)|REML|original_balanced|phi_squared",
+    "stable_cell_id": "h699:1e066f891d5ce04016b0",
+    "before": "NOT APPLICABLE",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "availability_scope": "Original P8/R3/I4-within-R, N96 or93, exactly one zero p:r component. Point G/Phi/SEM/D only; no variance SE/profile interval or repeated-sampling certificate.",
+    "evidence": "validation/global_output_closure/MASTER_GT_BOUNDARY_EVIDENCE.json",
+    "reason": "Explicit correction of prior NA classification: identifiable projected covariance kernels, constrained KKT and free Hessian at original lme4 boundary point; old convergence flags unchanged."
+  },
+  {
+    "cell_id": "GTheory|p x (i:r)|REML|original_balanced|universe_variance",
+    "stable_cell_id": "h699:55cf6c6684af201791b9",
+    "before": "NOT APPLICABLE",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "availability_scope": "Original P8/R3/I4-within-R, N96 or93, exactly one zero p:r component. Point G/Phi/SEM/D only; no variance SE/profile interval or repeated-sampling certificate.",
+    "evidence": "validation/global_output_closure/MASTER_GT_BOUNDARY_EVIDENCE.json",
+    "reason": "Explicit correction of prior NA classification: identifiable projected covariance kernels, constrained KKT and free Hessian at original lme4 boundary point; old convergence flags unchanged."
+  },
+  {
+    "cell_id": "GTheory|p x (i:r)|REML|original_balanced|relative_error_variance",
+    "stable_cell_id": "h699:6b954111c8fdfff6fd42",
+    "before": "NOT APPLICABLE",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "availability_scope": "Original P8/R3/I4-within-R, N96 or93, exactly one zero p:r component. Point G/Phi/SEM/D only; no variance SE/profile interval or repeated-sampling certificate.",
+    "evidence": "validation/global_output_closure/MASTER_GT_BOUNDARY_EVIDENCE.json",
+    "reason": "Explicit correction of prior NA classification: identifiable projected covariance kernels, constrained KKT and free Hessian at original lme4 boundary point; old convergence flags unchanged."
+  },
+  {
+    "cell_id": "GTheory|p x (i:r)|REML|original_balanced|absolute_error_variance",
+    "stable_cell_id": "h699:a2d7ee752910cdc5cc4c",
+    "before": "NOT APPLICABLE",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "availability_scope": "Original P8/R3/I4-within-R, N96 or93, exactly one zero p:r component. Point G/Phi/SEM/D only; no variance SE/profile interval or repeated-sampling certificate.",
+    "evidence": "validation/global_output_closure/MASTER_GT_BOUNDARY_EVIDENCE.json",
+    "reason": "Explicit correction of prior NA classification: identifiable projected covariance kernels, constrained KKT and free Hessian at original lme4 boundary point; old convergence flags unchanged."
+  },
+  {
+    "cell_id": "GTheory|p x (i:r)|REML|original_balanced|relative_SEM",
+    "stable_cell_id": "h699:6455c5a5920a12d309b9",
+    "before": "NOT APPLICABLE",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "availability_scope": "Original P8/R3/I4-within-R, N96 or93, exactly one zero p:r component. Point G/Phi/SEM/D only; no variance SE/profile interval or repeated-sampling certificate.",
+    "evidence": "validation/global_output_closure/MASTER_GT_BOUNDARY_EVIDENCE.json",
+    "reason": "Explicit correction of prior NA classification: identifiable projected covariance kernels, constrained KKT and free Hessian at original lme4 boundary point; old convergence flags unchanged."
+  },
+  {
+    "cell_id": "GTheory|p x (i:r)|REML|original_balanced|absolute_SEM",
+    "stable_cell_id": "h699:7ddaca905d3aab35509a",
+    "before": "NOT APPLICABLE",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "availability_scope": "Original P8/R3/I4-within-R, N96 or93, exactly one zero p:r component. Point G/Phi/SEM/D only; no variance SE/profile interval or repeated-sampling certificate.",
+    "evidence": "validation/global_output_closure/MASTER_GT_BOUNDARY_EVIDENCE.json",
+    "reason": "Explicit correction of prior NA classification: identifiable projected covariance kernels, constrained KKT and free Hessian at original lme4 boundary point; old convergence flags unchanged."
+  },
+  {
+    "cell_id": "GTheory|p x (i:r)|REML|original_missing_cells|rho_squared",
+    "stable_cell_id": "h699:56294855105b8d196381",
+    "before": "NOT APPLICABLE",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "availability_scope": "Original P8/R3/I4-within-R, N96 or93, exactly one zero p:r component. Point G/Phi/SEM/D only; no variance SE/profile interval or repeated-sampling certificate.",
+    "evidence": "validation/global_output_closure/MASTER_GT_BOUNDARY_EVIDENCE.json",
+    "reason": "Explicit correction of prior NA classification: identifiable projected covariance kernels, constrained KKT and free Hessian at original lme4 boundary point; old convergence flags unchanged."
+  },
+  {
+    "cell_id": "GTheory|p x (i:r)|REML|original_missing_cells|phi_squared",
+    "stable_cell_id": "h699:20958b577750d85fc760",
+    "before": "NOT APPLICABLE",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "availability_scope": "Original P8/R3/I4-within-R, N96 or93, exactly one zero p:r component. Point G/Phi/SEM/D only; no variance SE/profile interval or repeated-sampling certificate.",
+    "evidence": "validation/global_output_closure/MASTER_GT_BOUNDARY_EVIDENCE.json",
+    "reason": "Explicit correction of prior NA classification: identifiable projected covariance kernels, constrained KKT and free Hessian at original lme4 boundary point; old convergence flags unchanged."
+  },
+  {
+    "cell_id": "GTheory|p x (i:r)|REML|original_missing_cells|universe_variance",
+    "stable_cell_id": "h699:8c2c08816628908328e3",
+    "before": "NOT APPLICABLE",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "availability_scope": "Original P8/R3/I4-within-R, N96 or93, exactly one zero p:r component. Point G/Phi/SEM/D only; no variance SE/profile interval or repeated-sampling certificate.",
+    "evidence": "validation/global_output_closure/MASTER_GT_BOUNDARY_EVIDENCE.json",
+    "reason": "Explicit correction of prior NA classification: identifiable projected covariance kernels, constrained KKT and free Hessian at original lme4 boundary point; old convergence flags unchanged."
+  },
+  {
+    "cell_id": "GTheory|p x (i:r)|REML|original_missing_cells|relative_error_variance",
+    "stable_cell_id": "h699:529918676f5d21c92bfa",
+    "before": "NOT APPLICABLE",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "availability_scope": "Original P8/R3/I4-within-R, N96 or93, exactly one zero p:r component. Point G/Phi/SEM/D only; no variance SE/profile interval or repeated-sampling certificate.",
+    "evidence": "validation/global_output_closure/MASTER_GT_BOUNDARY_EVIDENCE.json",
+    "reason": "Explicit correction of prior NA classification: identifiable projected covariance kernels, constrained KKT and free Hessian at original lme4 boundary point; old convergence flags unchanged."
+  },
+  {
+    "cell_id": "GTheory|p x (i:r)|REML|original_missing_cells|absolute_error_variance",
+    "stable_cell_id": "h699:a20a63edb8b4bc4f484f",
+    "before": "NOT APPLICABLE",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "availability_scope": "Original P8/R3/I4-within-R, N96 or93, exactly one zero p:r component. Point G/Phi/SEM/D only; no variance SE/profile interval or repeated-sampling certificate.",
+    "evidence": "validation/global_output_closure/MASTER_GT_BOUNDARY_EVIDENCE.json",
+    "reason": "Explicit correction of prior NA classification: identifiable projected covariance kernels, constrained KKT and free Hessian at original lme4 boundary point; old convergence flags unchanged."
+  },
+  {
+    "cell_id": "GTheory|p x (i:r)|REML|original_missing_cells|relative_SEM",
+    "stable_cell_id": "h699:705ba59c7041bb24d1da",
+    "before": "NOT APPLICABLE",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "availability_scope": "Original P8/R3/I4-within-R, N96 or93, exactly one zero p:r component. Point G/Phi/SEM/D only; no variance SE/profile interval or repeated-sampling certificate.",
+    "evidence": "validation/global_output_closure/MASTER_GT_BOUNDARY_EVIDENCE.json",
+    "reason": "Explicit correction of prior NA classification: identifiable projected covariance kernels, constrained KKT and free Hessian at original lme4 boundary point; old convergence flags unchanged."
+  },
+  {
+    "cell_id": "GTheory|p x (i:r)|REML|original_missing_cells|absolute_SEM",
+    "stable_cell_id": "h699:0957e3bdb111d2542c37",
+    "before": "NOT APPLICABLE",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "availability_scope": "Original P8/R3/I4-within-R, N96 or93, exactly one zero p:r component. Point G/Phi/SEM/D only; no variance SE/profile interval or repeated-sampling certificate.",
+    "evidence": "validation/global_output_closure/MASTER_GT_BOUNDARY_EVIDENCE.json",
+    "reason": "Explicit correction of prior NA classification: identifiable projected covariance kernels, constrained KKT and free Hessian at original lme4 boundary point; old convergence flags unchanged."
+  },
+  {
+    "cell_id": "Equating|GRM|Haebara|matched_anchor_complete|link_SE_A",
+    "stable_cell_id": "h699:4aaf1b762f416029ae57",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_SECOND_GRM_LINK_EVIDENCE.json",
+    "availability_scope": "Two complete independent public ML forms N500/J8/C4; N01/GH61/max1000/tol1e-8; all8 matched anchors; full32-coordinate sampling covariance per form; no MAP, SEE or CI claim."
+  },
+  {
+    "cell_id": "Equating|GRM|Haebara|matched_anchor_complete|link_SE_B",
+    "stable_cell_id": "h699:98e5d805a2294c10a543",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_SECOND_GRM_LINK_EVIDENCE.json",
+    "availability_scope": "Two complete independent public ML forms N500/J8/C4; N01/GH61/max1000/tol1e-8; all8 matched anchors; full32-coordinate sampling covariance per form; no MAP, SEE or CI claim."
+  },
+  {
+    "cell_id": "Equating|GRM|Haebara|matched_anchor_complete|link_covariance_AB",
+    "stable_cell_id": "h699:6f98361dd9561dcc8540",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_SECOND_GRM_LINK_EVIDENCE.json",
+    "availability_scope": "Two complete independent public ML forms N500/J8/C4; N01/GH61/max1000/tol1e-8; all8 matched anchors; full32-coordinate sampling covariance per form; no MAP, SEE or CI claim."
+  },
+  {
+    "cell_id": "Equating|GRM|Stocking-Lord|matched_anchor_complete|link_SE_A",
+    "stable_cell_id": "h699:11576c1d744ea413ba21",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_SECOND_GRM_LINK_EVIDENCE.json",
+    "availability_scope": "Two complete independent public ML forms N500/J8/C4; N01/GH61/max1000/tol1e-8; all8 matched anchors; full32-coordinate sampling covariance per form; no MAP, SEE or CI claim."
+  },
+  {
+    "cell_id": "Equating|GRM|Stocking-Lord|matched_anchor_complete|link_SE_B",
+    "stable_cell_id": "h699:3043d9f7fb76f80a7a82",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_SECOND_GRM_LINK_EVIDENCE.json",
+    "availability_scope": "Two complete independent public ML forms N500/J8/C4; N01/GH61/max1000/tol1e-8; all8 matched anchors; full32-coordinate sampling covariance per form; no MAP, SEE or CI claim."
+  },
+  {
+    "cell_id": "Equating|GRM|Stocking-Lord|matched_anchor_complete|link_covariance_AB",
+    "stable_cell_id": "h699:cd811217504909078d3a",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_SECOND_GRM_LINK_EVIDENCE.json",
+    "availability_scope": "Two complete independent public ML forms N500/J8/C4; N01/GH61/max1000/tol1e-8; all8 matched anchors; full32-coordinate sampling covariance per form; no MAP, SEE or CI claim."
+  },
+  {
+    "cell_id": "Equating|GPCM|Haebara|matched_anchor_complete|link_SE_A",
+    "stable_cell_id": "h699:ef1a359ff6df2911ad6b",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_SECOND_GPCM_LINK_EVIDENCE.json",
+    "availability_scope": "Two complete independent public ML forms N500/J8/C4; N01/GH61/max1000/tol1e-8; all8 matched anchors; full32-coordinate sampling covariance per form; no MAP, SEE or CI claim."
+  },
+  {
+    "cell_id": "Equating|GPCM|Haebara|matched_anchor_complete|link_SE_B",
+    "stable_cell_id": "h699:e9e1cf9c49097f116fc0",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_SECOND_GPCM_LINK_EVIDENCE.json",
+    "availability_scope": "Two complete independent public ML forms N500/J8/C4; N01/GH61/max1000/tol1e-8; all8 matched anchors; full32-coordinate sampling covariance per form; no MAP, SEE or CI claim."
+  },
+  {
+    "cell_id": "Equating|GPCM|Haebara|matched_anchor_complete|link_covariance_AB",
+    "stable_cell_id": "h699:a8bcacbf5dff768aa262",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_SECOND_GPCM_LINK_EVIDENCE.json",
+    "availability_scope": "Two complete independent public ML forms N500/J8/C4; N01/GH61/max1000/tol1e-8; all8 matched anchors; full32-coordinate sampling covariance per form; no MAP, SEE or CI claim."
+  },
+  {
+    "cell_id": "Equating|GPCM|Stocking-Lord|matched_anchor_complete|link_SE_A",
+    "stable_cell_id": "h699:416ee353b57ef4c138d4",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_SECOND_GPCM_LINK_EVIDENCE.json",
+    "availability_scope": "Two complete independent public ML forms N500/J8/C4; N01/GH61/max1000/tol1e-8; all8 matched anchors; full32-coordinate sampling covariance per form; no MAP, SEE or CI claim."
+  },
+  {
+    "cell_id": "Equating|GPCM|Stocking-Lord|matched_anchor_complete|link_SE_B",
+    "stable_cell_id": "h699:6cca86496675f75dfda6",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_SECOND_GPCM_LINK_EVIDENCE.json",
+    "availability_scope": "Two complete independent public ML forms N500/J8/C4; N01/GH61/max1000/tol1e-8; all8 matched anchors; full32-coordinate sampling covariance per form; no MAP, SEE or CI claim."
+  },
+  {
+    "cell_id": "Equating|GPCM|Stocking-Lord|matched_anchor_complete|link_covariance_AB",
+    "stable_cell_id": "h699:e028de35cee80bb6341b",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_SECOND_GPCM_LINK_EVIDENCE.json",
+    "availability_scope": "Two complete independent public ML forms N500/J8/C4; N01/GH61/max1000/tol1e-8; all8 matched anchors; full32-coordinate sampling covariance per form; no MAP, SEE or CI claim."
+  },
+  {
+    "cell_id": "IRT|NRM|EAPsum_with_explicit_score_weights|complete_nominal|theta",
+    "stable_cell_id": "h699:4442ae1ba55a2c49a04e",
+    "before": "UNSUPPORTED RUNTIME",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_SECOND_NRM_TOTAL_EVIDENCE.json",
+    "availability_scope": "Exact archived ML N500/J8/C4 point and N01 prior; explicit per-item permutation of score weights [0,1,3,4]; exact observed-total convolution, all255 nonempty masks. Conditional posterior, not pattern EAP, sampling SE or CI. Blank persons refused."
+  },
+  {
+    "cell_id": "IRT|NRM|EAPsum_with_explicit_score_weights|complete_nominal|posterior_SD",
+    "stable_cell_id": "h699:f71e2d8f1136bc21930d",
+    "before": "UNSUPPORTED RUNTIME",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_SECOND_NRM_TOTAL_EVIDENCE.json",
+    "availability_scope": "Exact archived ML N500/J8/C4 point and N01 prior; explicit per-item permutation of score weights [0,1,3,4]; exact observed-total convolution, all255 nonempty masks. Conditional posterior, not pattern EAP, sampling SE or CI. Blank persons refused."
+  },
+  {
+    "cell_id": "IRT|NRM|EAPsum_with_explicit_score_weights|partial_nominal|theta",
+    "stable_cell_id": "h699:cafd4aedef2780db4a0c",
+    "before": "UNSUPPORTED RUNTIME",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_SECOND_NRM_TOTAL_EVIDENCE.json",
+    "availability_scope": "Exact archived ML N500/J8/C4 point and N01 prior; explicit per-item permutation of score weights [0,1,3,4]; exact observed-total convolution, all255 nonempty masks. Conditional posterior, not pattern EAP, sampling SE or CI. Blank persons refused."
+  },
+  {
+    "cell_id": "IRT|NRM|EAPsum_with_explicit_score_weights|partial_nominal|posterior_SD",
+    "stable_cell_id": "h699:7a1a2a0ee496c1b17750",
+    "before": "UNSUPPORTED RUNTIME",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_SECOND_NRM_TOTAL_EVIDENCE.json",
+    "availability_scope": "Exact archived ML N500/J8/C4 point and N01 prior; explicit per-item permutation of score weights [0,1,3,4]; exact observed-total convolution, all255 nonempty masks. Conditional posterior, not pattern EAP, sampling SE or CI. Blank persons refused."
+  }
+]

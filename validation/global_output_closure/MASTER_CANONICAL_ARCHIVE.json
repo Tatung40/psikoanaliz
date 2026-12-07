@@ -1,0 +1,65 @@
+{
+  "source_run": 47670413119,
+  "source_job": 146147966327,
+  "source_head": "4fc2af49f0d37bb98bed2a5212efcea5c39f8794",
+  "generators_repeated": 0,
+  "raw_artifact_before_stdout": true,
+  "files": {
+    "docs/UI_TECHNICAL_NOTES.md": {
+      "sha256": "469e01e6b87202a1e7b20ec0f0817c9631941ea4cc1e4e0dd898fddea9185510",
+      "bytes": 12790,
+      "verified": true
+    },
+    "validation/REPRODUCIBLE_ANALYSIS_INVENTORY.json": {
+      "sha256": "ad8c88422c1463d7a8b1b9109b85ddbab55cd984a42099124f7584565c243fac",
+      "bytes": 16689,
+      "verified": true
+    },
+    "validation/global_output_closure/MASTER_INVENTORY.json": {
+      "sha256": "e5ae78155899d282a1e8fd84963f41d320c3986b22387108b5a6eda462a45199",
+      "bytes": 527053,
+      "verified": true
+    },
+    "validation/global_output_closure/MASTER_INVENTORY.csv": {
+      "sha256": "846fb626f8b0a9a849311e9e5bd8ba51f135c251ab7362b03452ce5dd0ca1670",
+      "bytes": 317083,
+      "verified": true
+    },
+    "validation/global_output_closure/MASTER_RECOVERED_CELLS.json": {
+      "sha256": "47e6c34b66e2af2ed95dbdc4fc2202d6de14058542bafda22491102fe264423c",
+      "bytes": 20747,
+      "verified": true
+    },
+    "validation/global_output_closure/MASTER_EXPANDED_INVENTORY.json": {
+      "sha256": "53454f26074d943835be81b6a3d4b57f21338be6ba12a0eb40cdfdacbf8870f0",
+      "bytes": 11038,
+      "verified": true
+    },
+    "validation/global_output_closure/MASTER_PLATFORM_SOURCE_INVENTORY.json.gz": {
+      "sha256": "74dfe2bd8802b33de1eaf102215261a951ebffb0868c04f3d886ef46591b50a2",
+      "bytes": 98867,
+      "verified": true
+    },
+    "validation/global_output_closure/MASTER_SOURCE_CENSUS_SUMMARY.json": {
+      "sha256": "e3add44e8018ff3ec0ea389a6bdabdc5ddae5ed322d96c92ea4f98d4fe815953",
+      "bytes": 1530,
+      "verified": true
+    },
+    "validation/global_output_closure/MASTER_IMPORT_AUDIT.json": {
+      "sha256": "410b7492b25645ef36179b9faa1174ed9a6e16a6c5202bdd0331eecbd8bc7eaa",
+      "bytes": 10945,
+      "verified": true
+    },
+    "validation/global_output_closure/MASTER_PERFORMANCE.json": {
+      "sha256": "32b7f3e0bd0f09475f39913506911440bab68c570383b43dc42bb8fd46ce8762",
+      "bytes": 1107,
+      "verified": true
+    }
+  },
+  "verified_exact_decoded_bytes": true,
+  "verification": "SHA256 of decoded original log payloads, standard abc SHA256 control passed",
+  "historical_total": 699,
+  "expanded_qualified_scopes": 14,
+  "source_candidates": 2491,
+  "source_candidates_are_not_confirmed_defects": true
+}

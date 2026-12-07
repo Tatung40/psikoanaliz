@@ -1,0 +1,21 @@
+name: Global parity existing EG first-draw test-input archival
+on:
+  push:
+    branches: [development/global-r-parity-final]
+    paths: ['validation/global_output_closure/MASTER_EG_SAVED_INPUT_REQUEST.json']
+permissions: {contents: read, actions: read}
+jobs:
+  cached-frequency-inputs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - uses: actions/download-artifact@v4
+        with: {name: master-EG-confirmation-raw, run-id: 47636548401, github-token: "${{ github.token }}", path: validation-output/master/eg_saved_source}
+      - run: python -m pip install numpy
+      - run: python validation/global_output_closure/master_eg_saved_inputs.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: master-EG-saved-first-inputs, path: validation-output/master/eg_saved_inputs, if-no-files-found: error}

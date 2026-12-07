@@ -1,0 +1,92 @@
+{
+  "phase": "TARGETED_COMPATIBILITY_PASS_FINAL_EXACT_HEAD_CI_PENDING",
+  "branch": "development/global-r-parity-final",
+  "source_head": "52fceb7982d44c504a240704506cdb93a855dd68",
+  "baseline": "166873ab36dac123c62d9993dc75dd216d3d1f93",
+  "GitHub_branch_head_authoritative": true,
+  "canonical_run": 47670413119,
+  "canonical_job": 146147966327,
+  "canonical_files_verified": 10,
+  "historical_counts": {
+    "AVAILABLE AND VALIDATED": 310,
+    "REQUIRES INFERENTIAL VALIDATION": 101,
+    "NOT APPLICABLE": 8,
+    "METHODOLOGICALLY UNDEFINED": 13,
+    "AVAILABLE WITH LIMITED EVIDENCE": 183,
+    "UNSUPPORTED RUNTIME": 48,
+    "REQUIRES NUMERICAL VALIDATION": 36
+  },
+  "expanded_qualified_records": 14,
+  "source_candidates_unreviewed": 2491,
+  "no_PR_yet": true,
+  "no_automatic_merge": true,
+  "owner_approval_required": true,
+  "new_budget_ledger": "MASTER_SECOND_CPU_LEDGER.json",
+  "worktree": "Cloud starting; not yet inspected; do not reset existing files",
+  "next": [
+    "Inspect the final actual GitHub PR head and all mandatory CI; old-head results are not substituted",
+    "Keep all scientific/raw/canonical outputs; no R/fits/MC/generator repeats",
+    "No merge without explicit owner approval"
+  ],
+  "actual_runs": {
+    "transitive": 47698784633,
+    "transitive_archive": 47699259311,
+    "PCM_Newton": 47699085037,
+    "WLE_guard_first_failed_path": 47700266208,
+    "WLE_guard_path_recovery": 47700775173,
+    "safe_archive_schema_failure": 47700775234
+  },
+  "transitive": {
+    "files": 584,
+    "edges": 2057,
+    "rounds": 3,
+    "parse_errors": 0,
+    "dynamic_binding_risks": 67,
+    "semantic_exhaustiveness": false
+  },
+  "safe_recovery": "Offline JSON list-shape reader corrected; no numerical rerun",
+  "preserved_archive_commit": "265b580cc7375507d41d4492f8130fef181e3701",
+  "current_import_review": {
+    "run": 47743760283,
+    "job": 146380736818,
+    "files": 628,
+    "edges": 2261,
+    "rounds": 3,
+    "original67_reviewed": 67,
+    "blocking_production": 0,
+    "safe_summary": "MASTER_POST_CI_IMPORT_SUMMARY.json",
+    "safe_records": "MASTER_POST_CI_IMPORT_SAFE_REVIEW.json",
+    "full_raw_location": "Actions artifact16026644429; not republished after auto-review rejection"
+  },
+  "completed_new_production": {
+    "MFRM": 47735545415,
+    "GRM_GPCM": 47707088833,
+    "PCM": 47701282406,
+    "NRM": 47703190596
+  },
+  "remaining_scientific_CPU_seconds": 7003.306046159,
+  "scientific_budget_reset": false,
+  "canonical_request": "MASTER_SECOND_CANONICAL_REQUEST.json",
+  "canonical": {
+    "run": 47737570230,
+    "job": 146361099378,
+    "artifact": 16024563031,
+    "source_commit": "44457d3d4749ee85ec0b94498268532e123f7e6f",
+    "files": 14,
+    "sha256_all_verified": true,
+    "original_archive_preserved": "265b580cc7375507d41d4492f8130fef181e3701"
+  },
+  "expanded_qualified_scopes": 52,
+  "semantic_platform_exhaustive": false,
+  "PR": 265,
+  "PR_url": "https://github.com/Tatung40/psikoanaliz/pull/265",
+  "current_CI_recovery": "MASTER_PR_CI_RECOVERY.json",
+  "last_verified_PR_head": "acd6ed77a485278c887ba5615e01ef31cdfb7c75",
+  "targeted_auxiliary_source": "f3f1774d9a3699cb68832ac2d5a8f0adcc8c280a",
+  "frozen_consumer_regression": {
+    "run": 47745238160,
+    "passed": 4,
+    "no_R": true,
+    "no_fits": true
+  }
+}

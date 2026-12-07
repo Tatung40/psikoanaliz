@@ -1,0 +1,53 @@
+{
+  "status": "PROSPECTIVE; latest owner resume D4 distinct mechanism",
+  "parent_protocols": [
+    "MASTER_WLE_PROTOCOL.json",
+    "MASTER_PORT_WLE_PROTOCOL.json"
+  ],
+  "old_failures_preserved": true,
+  "old_recovery_caps_not_rewritten": true,
+  "new_authorization": "Latest owner D4 requests independently justified remaining EFA investigation; one new bounded analytic-root mechanism, not identical numeric solver retries.",
+  "profiles": [
+    "M255_native_partial",
+    "EFA_native_complete",
+    "EFA_native_partial"
+  ],
+  "excluded_successful_profile": "M255_native_complete never rerun",
+  "new_Python_scoring": 0,
+  "new_itemfits": 0,
+  "MC": 0,
+  "novel_mechanism": "nleqslv3.3.7 Newton with exact canonical probability-moment gradient Jacobian; old nleqslv used nested numeric Richardson gradients/no analyticJac. Seed is independently computed failed R PORT finite endpoint, not Python score. Domain map theta=6*tanh(u) changes root coordinates only, not physical objective/density. Jacobian physicalH times dtheta/du.",
+  "objective": "-logL(theta|observed) -.5logdet full expected item information, same source-locked Native coefficients/masks/rotation/covariance",
+  "canonical_conditions": "Fixed GPCM category logits affine in theta; independent observed items; full-rank information. Here observed likelihood information=expectedI, but weighted-curvature Hessian !=I. Determinant-weighted target equals loglikelihood+Jeffreys log-density only in the stated coordinates; no blanket equivalence to all Warm/library implementations or nonlinear-coordinate posterior modes.",
+  "R": "actual mirt1.48 probtrace/iteminfo; independently audited analytic moment cumulants; nleqslv3.3.7 documented jac/function interface; numDeriv final gradient/Hessian checks",
+  "controls": {
+    "method": "Newton",
+    "global": "dbldog",
+    "maxit": 200,
+    "ftol": 1e-9,
+    "xtol": 1e-10,
+    "allowSingular": false
+  },
+  "convergence": "Only documented nleqslv termcd1/2 AND all unchanged external KKT/bounds/PD/condition gates; never reinterpret previous PORT code1 as success.",
+  "gates": {
+    "all_rows": 32,
+    "theta": 0.001,
+    "uncertainty_abs": 0.00001,
+    "uncertainty_rel": 0.001,
+    "stdcov": 0.001,
+    "objective": 1e-8,
+    "KKT": 0.00001,
+    "condition": 100000000,
+    "physical_interior_margin": 0.0001,
+    "center": 1e-12,
+    "probability": 1e-10,
+    "independent_gradient_error": 0.000001,
+    "independent_Hessian_error": 0.000001
+  },
+  "one_attempt_per_failed_profile": true,
+  "no_solver_or_seed_fallback": true,
+  "aggregate_CPU_reservation": 180,
+  "process_timeout_seconds": 120,
+  "if_FAIL": "Preserve actual blocker and stop this mechanism; no follow-up numerical trial in this tranche.",
+  "privacy": "Raw person score/covariance rows remain existing/new Actions only; no new Git publication or split/encoding workaround. Git proofs aggregate/item-only."
+}

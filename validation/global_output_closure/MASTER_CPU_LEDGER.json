@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "original_CPU_budget_seconds": 7200,
+  "previous_MEGAIII_budget_is_separate": true,
+  "reset": false,
+  "known_measured_seconds": [
+    {
+      "phase": "RSM reference and corrected quadrature comparison",
+      "CPU": 2.9466699650000003,
+      "run": 47632717491,
+      "recovery": 47633171673
+    },
+    {
+      "phase": "fixed-R-center WLE cumulative R once",
+      "CPU": 7.964,
+      "run": 47633407816
+    },
+    {
+      "phase": "Native-point WLE cumulative R once",
+      "CPU": 9.032,
+      "run": 47634231767,
+      "Python_person_CPU_pending": true
+    },
+    {
+      "phase": "final distinct PORT WLE cumulative R once",
+      "CPU": 12.673,
+      "run": 47635491325,
+      "Python_person_CPU_pending": true
+    },
+    {
+      "phase": "REML boundary R+Python",
+      "CPU": 0.119569232,
+      "run": 47634653547
+    },
+    {
+      "phase": "EG numerical development pilot R+Python",
+      "CPU": 0.900859079,
+      "run": 47635917973
+    },
+    {
+      "phase": "EG fixed confirmation+gates",
+      "CPU": 1.0205432349999999,
+      "run": 47636548401
+    },
+    {
+      "phase": "PCM two necessary form fits+Native information",
+      "CPU": 3.520585718,
+      "run": 47639444985,
+      "R_information_CPU_pending": false
+    },
+    {
+      "phase": "Feldt54 scalar actual R",
+      "CPU": 0.018,
+      "run": 47639658018
+    },
+    {
+      "phase": "Completed PCM R information+mean functional",
+      "CPU": 28.759,
+      "run": 47639444985
+    },
+    {
+      "phase": "New exact-Jacobian canonical WLE R cumulative once",
+      "CPU": 11.443,
+      "run": 47663852846
+    },
+    {
+      "phase": "225 scalar Rmpfr values",
+      "CPU": 0.796,
+      "run": 47665826526
+    },
+    {
+      "phase": "Archived four-facet Native info and R information, unfinished mathematical totals",
+      "CPU": 10.197404345,
+      "runs": [
+        47665826441,
+        47666985918
+      ],
+      "itemfits": 0
+    },
+    {
+      "phase": "New PCM HB/SL linking outputs (prerequisite false)",
+      "CPU": 10.472304173,
+      "run": 47668874206,
+      "itemfits": 0
+    }
+  ],
+  "not_yet_metered": [
+    "archive hash verification/reaggregation CPU",
+    "new WLE Python person-scoring CPU"
+  ],
+  "bounded_timeout": {
+    "phase": "mfrmr0.3.2 only novel fit",
+    "run": 47637993622,
+    "actual_CPU": null,
+    "external_elapsed_limit_seconds": 160,
+    "conservative_CPU_charge": 160,
+    "convergence": "UNKNOWN",
+    "no_retry": true
+  },
+  "interim_conservative_reservations": {
+    "RSM": 600,
+    "fixedR_WLE": 600,
+    "Native_WLE": 600,
+    "PORT_WLE": 600,
+    "GT": 60,
+    "EG_pilot": 60,
+    "EG_confirmation": 60,
+    "archived_audit": 120,
+    "mfrmr": 240,
+    "PCM": 600,
+    "Feldt": 30,
+    "canonical_WLE_root": 180,
+    "archived_MFRM": 300,
+    "DIF_precision": 30,
+    "PCM_curve": 180
+  },
+  "interim_total_encumbrance_seconds": 4260,
+  "unencumbered_lower_bound_seconds": 2940,
+  "rule": "Encumbrance is a conservative ceiling/reservation, NOT measured consumption. Replace only by recovered actual timing evidence; never reset budget. Ordinary CI, infrastructure and software acceptance counted separately.",
+  "counts": {
+    "new_Native_item_calibrations": 2,
+    "new_R_calibration_attempts": 1,
+    "new_R_calibration_completed": 0,
+    "new_WLE_Python_person_evaluations": 128,
+    "coverage_MC_pairs": 17200,
+    "development_MC_pairs_not_confirmation": 128,
+    "bootstrap": 0,
+    "old_successful_R_reruns": 0,
+    "canonical_root_R_person_equations": 96,
+    "additional_coverage_MC": 0
+  },
+  "known_measured_subtotal": 99.862935747
+}

@@ -1,0 +1,40 @@
+{
+  "cells": [
+    {
+      "cell": 0,
+      "fixture": "ctt_eg",
+      "N": 300,
+      "R": 4300,
+      "path": "cell0.npz",
+      "sha256": "a86f8d80ff600da5de467a2be5683316f97277cee2e8e5b35953ac6d498cea2a"
+    },
+    {
+      "cell": 1,
+      "fixture": "ctt_eg",
+      "N": 1000,
+      "R": 4300,
+      "path": "cell1.npz",
+      "sha256": "94844eacefd8b13c8e5ef982964e17327ed1ac7eff269740431adf0575d82691"
+    },
+    {
+      "cell": 2,
+      "fixture": "ctt_eg_unequal",
+      "N": 300,
+      "R": 4300,
+      "path": "cell2.npz",
+      "sha256": "c12f33054127dec0c036c92ea9ca00a681a40188d2a6dd55f6b161d435532192"
+    },
+    {
+      "cell": 3,
+      "fixture": "ctt_eg_unequal",
+      "N": 1000,
+      "R": 4300,
+      "path": "cell3.npz",
+      "sha256": "e099a0cbd30bd45ab9bbb5d3a0f700c2e41e8bc9d0471894c20b5046b49b610b"
+    }
+  ],
+  "CPU_seconds": 0.951975794,
+  "new_dataset_pairs": 17200,
+  "calibrations": 0,
+  "bootstrap": 0
+}

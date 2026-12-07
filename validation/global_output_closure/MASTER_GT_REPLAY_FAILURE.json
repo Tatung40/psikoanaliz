@@ -1,0 +1,1 @@
+{"run":47667377755,"job":146138353937,"actual_exports_passed_both":true,"error":"New retained_point direct producer omitted registered boundary proof in ZIP","fix":"Register proof for actual core.generalizability_boundary producer, preserve fail-closed audit"}

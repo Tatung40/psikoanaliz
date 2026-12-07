@@ -117,6 +117,10 @@ def _exports(result, view, config):
 
 
 def render():
+    from ui.mfrm_native_gh_view import render as render_native
+    if render_native():return
+    from ui.mfrm_archived_view import render as render_archived
+    if render_archived():return
     st.header("Çok Yüzeyli Rasch Ölçme (MFRM)")
     st.caption(f"Model: {EQUATION}. Motor: R TAM {M.TAM_VERSION} (MML). FACETS ile tam eşdeğerlik iddia edilmez.")
     with st.expander("1. Veri yapısı ve örnek veriler", expanded="mfrm_source" not in st.session_state):

@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "archive_path": "validation/gtheory_advanced/evidence.json",
+  "archive_sha256": "c4c4057cb90436c2e9190718c236326ff97e02d9ce782ca5f7a993d12cc2b783",
+  "source_files": {
+    "core/generalizability_advanced.py": {
+      "from_sha256": "5dac03e6a67b5638959d6cf839c07d80bb7403f4d599c9947af585e0bc532c26",
+      "to_sha256": "7caaf6860a560024b7a232ca6945a98899164330178e76403bf17dfb395c4224",
+      "replacements": [
+        {
+          "old": "    if result['status'] not in ('LIBRARY TESTED', 'NUMERICALLY VALIDATED'):\n",
+          "new": "    if result['status'] not in ('LIBRARY TESTED', 'NUMERICALLY VALIDATED', 'BOUNDARY POINT / LIMITED NUMERICAL') or (result['status']=='BOUNDARY POINT / LIMITED NUMERICAL' and not result['settings'].get('boundary_variance_audit',{}).get('passed')):\n"
+        },
+        {
+          "old": "    status = 'LIBRARY TESTED' if valid else 'NOT CERTIFIED'\n",
+          "new": "    boundary = {'passed':False}\n    if not valid and diagnostics.get('singular'):\n        from core.generalizability_boundary import audit\n        boundary = audit(df, variance, design)\n    status = 'LIBRARY TESTED' if valid else 'BOUNDARY POINT / LIMITED NUMERICAL' if boundary['passed'] else 'NOT CERTIFIED'\n"
+        },
+        {
+          "old": "",
+          "new": "    settings['boundary_variance_audit'] = boundary\n"
+        },
+        {
+          "old": "    if valid:\n        result['d'] = d_study(result, targets)\n",
+          "new": "    if valid or boundary['passed']:\n        if boundary['passed']:\n            result['method'] += ' Tanımlı sıfır-sınır varyansında yalnız nokta G/Phi/SEM/D; eski yakınsama tanıları korunur, SH/GA kapalıdır.'\n            result['profile_ci'] = result['profile_ci'].iloc[:0].copy()\n        result['d'] = d_study(result, targets)\n"
+        }
+      ]
+    },
+    "validation/gtheory_advanced/archive.py": {
+      "from_sha256": "837877864e2b2b4457be776c4bc23186dacc69b9be9ab9a91f0f02130fc737a1",
+      "to_sha256": "233b641b0979b21ad03977ab2f0671804cb6f94cbf74ce99e6839f68f643e141",
+      "replacements": [
+        {
+          "old": "    assert data['source_sha256']==_digests(SOURCES),'Sources changed; evidence stale'\n    assert data['audit_sha256']==_digests(AUDIT),'Audit implementation changed'\n",
+          "new": "    from validation.global_output_closure.master_gt_source_amendment import scoped_source_matches\n    assert set(data['source_sha256'])==set(SOURCES),'Source set changed'\n    assert set(data['audit_sha256'])==set(AUDIT),'Audit source set changed'\n    for name,pinned in data['source_sha256'].items():\n        assert scoped_source_matches(name,pinned,(ROOT/name).read_bytes()),name\n    for name,pinned in data['audit_sha256'].items():\n        assert scoped_source_matches(name,pinned,(ROOT/name).read_bytes()),name\n"
+        }
+      ]
+    },
+    "tests/test_gtheory_advanced.py": {
+      "from_sha256": "53ab1a469bfb115ef6a6c46a3e0264c1279f78639ded7fc59e383d5d355a52b9",
+      "to_sha256": "3517c2833215053ae4fe3a1464111cca74445c5e9946a0fee68e51bdc075a452",
+      "replacements": [
+        {
+          "old": "    if not diag['converged'] or diag['singular'] or not diag['hessian_pd']:\n",
+          "new": "    if actual['status']=='BOUNDARY POINT / LIMITED NUMERICAL':\n        assert design=='p x (i:r)' and actual['settings']['boundary_variance_audit']['passed']\n        assert actual['settings']['boundary_variance_audit']['KKT_per_observation']<=1e-5\n        assert np.isfinite(actual['g'].to_numpy()).all() and not actual['d'].empty and actual['profile_ci'].empty\n    elif not diag['converged'] or diag['singular'] or not diag['hessian_pd']:\n"
+        },
+        {
+          "old": "    if actual['status']=='LIBRARY TESTED':\n",
+          "new": "    if actual['status'] in ('LIBRARY TESTED','BOUNDARY POINT / LIMITED NUMERICAL'):\n"
+        }
+      ],
+      "impact": "Only registered identified boundary-point result expectation; adds KKT1e-5, finite G/D and empty profile-CI checks. Existing DGP, reference/calibration code, all comparison tolerances and unsupported singular refusals unchanged."
+    }
+  },
+  "scope": "Source compatibility only: approved projected-kernel/KKT boundary-zero point path. Original R fits, non-boundary coefficient equations, source/evidence hashes and frozen safety-rejection records are preserved. No interval promotion.",
+  "boundary_proof": "validation/global_output_closure/MASTER_GT_BOUNDARY_EVIDENCE.json",
+  "boundary_regressions": [
+    "tests/test_master_gt_boundary.py",
+    "tests/test_master_gt_boundary_scope.py"
+  ],
+  "original_boundary_archive_status": "SAFETY REJECTION CONFIRMED",
+  "no_original_pin_rewrite": true,
+  "no_R_rerun": true,
+  "no_fit": true,
+  "no_MC": true,
+  "initial_failed_job": 146372788927,
+  "prior_recovery_failure": {
+    "run": 47743232820,
+    "tests_passed": 5,
+    "tests_failed": 2,
+    "reason": "Missing explicit frozen-test-source amendment; no R or fit"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "protocol": "MASTER_PCM_CURVE_PROTOCOL.json",
+  "run": 47668874206,
+  "job": 146143068514,
+  "cached_audit_run": 47669165737,
+  "cached_audit_job": 146144004249,
+  "passed": false,
+  "HB": {
+    "R_convergence": 1,
+    "gradient": 3.10725249725051e-12,
+    "condition": 2.0952803584302,
+    "stability": 3.66666261425032e-13
+  },
+  "SL": {
+    "R_convergence": 1,
+    "gradient": 7.71135630274535e-9,
+    "condition": 2.27978840985413,
+    "stability": 4.25655119090153e-13
+  },
+  "comparisons_passed_but_prerequisite_failed": true,
+  "new_cells": 0,
+  "action": "WITHHELD, no R/optimizer retry, no retrospective success-code relaxation",
+  "raw_hashes": [
+    {
+      "name": "R_RAW.json",
+      "sha256": "3521bac34c6101b4fa026fe1a9c378e0b69e6e19c0cfb8239c862765cd7506c6"
+    },
+    {
+      "name": "PYTHON_RAW.json",
+      "sha256": "97e25965d27d021f60ca785c2b5d7c911ee53a172fb0736fdc3516be22ff4066"
+    },
+    {
+      "name": "COMPARISON.json",
+      "sha256": "91c6b8f29a8b9f49c09000b3bcc36c802f213d3daf31a36fbf4fe1b8cef4f1dd"
+    }
+  ],
+  "R_CPU": 10.246,
+  "Native_CPU": 0.226304173,
+  "new_itemfits": 0,
+  "MC": 0
+}

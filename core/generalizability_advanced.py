@@ -136,7 +136,7 @@ def _coefficient_row(variance, design, counts):
 
 
 def d_study(result, scenarios):
-    if result['status'] not in ('LIBRARY TESTED', 'NUMERICALLY VALIDATED'):
+    if result['status'] not in ('LIBRARY TESTED', 'NUMERICALLY VALIDATED', 'BOUNDARY POINT / LIMITED NUMERICAL') or (result['status']=='BOUNDARY POINT / LIMITED NUMERICAL' and not result['settings'].get('boundary_variance_audit',{}).get('passed')):
         raise ValueError('Yakınsamayan/tekil modelden D çıkarımı yapılamaz.')
     counts = result['counts']
     if set(scenarios) != set(counts) or scenarios.get('p') != [counts['p']]:
@@ -202,7 +202,11 @@ def analyze(data, design, columns, score, scenarios=None, engine='auto', fixed_f
         if len(ci):
             ci[['lower', 'upper']] *= scale**2
     valid = diagnostics['converged'] and not diagnostics['singular'] and diagnostics['hessian_pd']
-    status = 'LIBRARY TESTED' if valid else 'NOT CERTIFIED'
+    boundary = {'passed':False}
+    if not valid and diagnostics.get('singular'):
+        from core.generalizability_boundary import audit
+        boundary = audit(df, variance, design)
+    status = 'LIBRARY TESTED' if valid else 'BOUNDARY POINT / LIMITED NUMERICAL' if boundary['passed'] else 'NOT CERTIFIED'
     settings = {'design': design, 'columns': columns, 'score': score, 'engine': 'R lme4 REML',
                 'profile': profile, 'fixed_facets': [], 'level_map': validation['levels'],
                 'input_sha256': hashlib.sha256(data.to_csv(index=True).encode()).hexdigest(),
@@ -213,6 +217,7 @@ def analyze(data, design, columns, score, scenarios=None, engine='auto', fixed_f
                 'model_mean': diagnostics['intercept']*scale+center,
                 'seed': 'Not applicable: deterministic REML', 'convergence': diagnostics,
                 'r_script_sha256': hashlib.sha256((ROOT/'scripts/gtheory_reml.R').read_bytes()).hexdigest()}
+    settings['boundary_variance_audit'] = boundary
     result = {'variance': variance, 'counts': counts, 'settings': settings, 'status': status,
               'method': METHOD, 'log': log,
               'diagnostics': pd.DataFrame([{k:json.dumps(v,ensure_ascii=False) if isinstance(v,(dict,list)) else v
@@ -221,7 +226,10 @@ def analyze(data, design, columns, score, scenarios=None, engine='auto', fixed_f
               'anova': pd.DataFrame(columns=['SS','df','MS']), 'henderson': pd.DataFrame()}
     targets = scenarios or {f:[n] for f,n in counts.items()}
     settings['scenarios'] = targets
-    if valid:
+    if valid or boundary['passed']:
+        if boundary['passed']:
+            result['method'] += ' Tanımlı sıfır-sınır varyansında yalnız nokta G/Phi/SEM/D; eski yakınsama tanıları korunur, SH/GA kapalıdır.'
+            result['profile_ci'] = result['profile_ci'].iloc[:0].copy()
         result['d'] = d_study(result, targets)
         row = _coefficient_row(variance, design, counts)
         result['g'] = pd.DataFrame([{'rho^2':row['rho^2'],'phi^2':row['phi^2']}],index=['p'])

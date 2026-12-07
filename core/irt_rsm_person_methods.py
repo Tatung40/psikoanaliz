@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 
 ROOT=Path(__file__).resolve().parents[1]
-SCORING_VERSION="rsm-conditional-person-1"
+SCORING_VERSION="rsm-conditional-person-2-observed-total"
 
 @lru_cache(maxsize=1)
 def supported_methods():
@@ -45,8 +45,13 @@ def person_scores(f,*,method="MAP",identifiers=None):
     ids=pd.Series(list(identifiers)if identifiers is not None else np.arange(1,len(x)+1))
     if len(ids)!=len(x)or ids.isna().any()or ids.duplicated().any():
         raise ValueError("Birey kimlikleri eksiksiz, benzersiz ve özgün satır sırasıyla eşleşmelidir.")
-    if method=="EAPsum"and np.isnan(x).any():
-        raise ValueError("EAPsum için eksiksiz yanıt formu gerekir; eksik yanıtlar atanmaz.")
+    partial_total = method=="EAPsum" and np.isnan(x).any()
+    if partial_total:
+        from core.irt_observed_total import rsm_total_grid
+        proof=json.loads((ROOT/"validation/global_output_closure/MASTER_RSM_EVIDENCE.json").read_text())
+        point=json.loads(json.loads((ROOT/"validation/global_output_batch2/RSM_EVIDENCE.json").read_text())["files"]["point.json"])
+        if not proof["report"]["passed"] or not all(proof["report"]["gates"].values()) or steps.shape!=(8,3) or abs(sigma-point["sigma"])>1e-12 or not np.allclose(steps,np.asarray(point["delta"])[:,None]+np.asarray(point["tau"])[None,:],rtol=0,atol=1e-12):
+            raise ValueError("Bu eksik-form EAPsum katsayı/ölçek profili bağımsız R ile doğrulanmadı; yanıtlar atanmaz.")
     import mirt
     from mirt.models import RatingScaleModel
     from core.irt_rsm import to_mirt_parameterization
@@ -58,7 +63,18 @@ def person_scores(f,*,method="MAP",identifiers=None):
     counts=np.isfinite(x).sum(1);rows=np.flatnonzero(counts>0)
     theta=np.full(len(x),np.nan);uncertainty=theta.copy();residual=theta.copy()
     status=np.full(len(x),"Yanıt yok; puan bastırıldı",object)
-    if len(rows):
+    if len(rows) and partial_total:
+        masks=np.sum(np.isfinite(x[rows]).astype(np.int64)*(1<<np.arange(x.shape[1])),axis=1)
+        totals=np.nansum(x[rows],axis=1).astype(int)
+        a=rsm_total_grid(steps,sigma,masks,241);b=rsm_total_grid(steps,sigma,masks,481)
+        for row,mask,total in zip(rows,masks,totals):
+            v=a[int(mask)];fine=b[int(mask)]
+            gap=max(abs(v["theta"][total]-fine["theta"][total]),abs(v["SD"][total]-fine["SD"][total]))
+            if gap<=1e-6:
+                theta[row]=v["theta"][total];uncertainty[row]=v["SD"][total]
+                status[row]="Hesaplandı; gözlenen form toplamına koşullu"
+            else:status[row]="EAPsum integrasyon denetimi geçmedi; puan bastırıldı"
+    elif len(rows):
         xx=x[rows];api="ML"if method=="MLE"else method
         opts={"n_quadpts":241}if method=="EAPsum"else{"bounds":(-10.,10.)}
         kwargs=dict(prior_mean=np.array([0.]),prior_cov=np.array([[sigma*sigma]]))
@@ -102,5 +118,5 @@ def person_scores(f,*,method="MAP",identifiers=None):
     table=pd.DataFrame({"Birey":ids,"Ham puan":np.where(counts>0,np.nansum(x,1),np.nan),
         "Gözlenen madde":counts,"Yetenek (θ)":theta,"SH (θ)":uncertainty,"Yöntem":method,
         "Belirsizlik türü":terms[method],"Puanlama sonucu":status,"KKT artık":residual})
-    table.attrs["numerical_evidence"]="RSM fixed free-sigma reference, run47098527297; no CI-coverage claim"
+    table.attrs["numerical_evidence"]=("Observed-form exact convolution, R reference47632717491; LIMITED fixed-point numerical evidence" if partial_total else "RSM fixed free-sigma reference, run47098527297; no CI-coverage claim")
     return table

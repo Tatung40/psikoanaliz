@@ -1,0 +1,22 @@
+{
+  "status": "PROSPECTIVE",
+  "source": "validation/gtheory_advanced/evidence.json: original casesmappin4/mappin9",
+  "novel_mechanism": "Variance-coordinate observed REML objective/KKT and projected covariance-kernel rank at original lme4 boundaryzero centers; no refitting, no MoM",
+  "estimand": "Same REML intercept model, p x(i:r), originalnormalizedresponse/rawcomponentcenters",
+  "distinction": "SD-coordinate singular Hessian at variancezero is not itself covariance-kernel nonidentifiability. Do NOT reinterpret old unconvergedflags asPASS without new original-point independent checks.",
+  "R": "basechol/solve exactGaussianREML and covariancekernels, matchedtoarchivedactuallme4logLik",
+  "Python": "Independent scipy.linalg REML derivatives; projected componentkernelGram, active varianceKKT and free-coordinateobservedHessian",
+  "criteria": {
+    "LLgap": 1e-8,
+    "gradient_gap": 1e-8,
+    "projected_kernel_min_eigen": 1e-10,
+    "KKT_per_observation": 0.00001,
+    "free_Hessian_PD": true,
+    "condition": 100000000
+  },
+  "production_if_pass": "Only defensible point variance/G/Phi/SEM/D; preserveNOTCERTIFIEDSE/profileCI/coverage and all genuineconfounding refusals",
+  "calibrations": 0,
+  "MonteCarlo": 0,
+  "CPU_reservation": 60,
+  "one_fixed_point_audit_per_originalcase": true
+}

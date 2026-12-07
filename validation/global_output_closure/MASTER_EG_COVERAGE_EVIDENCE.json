@@ -1,0 +1,2325 @@
+{
+  "passed": true,
+  "cells": [
+    {
+      "cell": 0,
+      "fixture": "ctt_eg",
+      "N": 300,
+      "R": 4300,
+      "path": "cell0.npz",
+      "sha256": "a86f8d80ff600da5de467a2be5683316f97277cee2e8e5b35953ac6d498cea2a",
+      "endpoints": [
+        {
+          "score": 0,
+          "covered": 4064,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9451162790697675,
+          "cluster_MCSE": 0.003473606933494592,
+          "bias": -0.002457072022808738,
+          "bias_MCSE": 0.011107557845899575,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9451162790697675,
+            0.9451162790697675
+          ],
+          "simultaneous_MC_CP95": [
+            0.9322078426558749,
+            0.9563070739696846
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 1,
+          "covered": 4068,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.946046511627907,
+          "cluster_MCSE": 0.003445738270264211,
+          "bias": -0.001724776218348251,
+          "bias_MCSE": 0.010451686451293542,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.946046511627907,
+            0.946046511627907
+          ],
+          "simultaneous_MC_CP95": [
+            0.933231606344738,
+            0.9571400120599417
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 2,
+          "covered": 4062,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9446511627906977,
+          "cluster_MCSE": 0.0034874361089252785,
+          "bias": -0.0009924804138895474,
+          "bias_MCSE": 0.009825320371610274,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9446511627906977,
+            0.9446511627906977
+          ],
+          "simultaneous_MC_CP95": [
+            0.9316963189002601,
+            0.955890244941647
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 3,
+          "covered": 4061,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9444186046511628,
+          "cluster_MCSE": 0.003494324772433043,
+          "bias": -0.00026018460942906174,
+          "bias_MCSE": 0.009234465522480756,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9444186046511628,
+            0.9444186046511628
+          ],
+          "simultaneous_MC_CP95": [
+            0.931440645308822,
+            0.9556817416788532
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 4,
+          "covered": 4055,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9430232558139535,
+          "cluster_MCSE": 0.00353530016341002,
+          "bias": 0.0004721111950296504,
+          "bias_MCSE": 0.008686371447242557,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9430232558139535,
+            0.9430232558139535
+          ],
+          "simultaneous_MC_CP95": [
+            0.9299078182600785,
+            0.9544295013196209
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 5,
+          "covered": 4057,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9434883720930233,
+          "cluster_MCSE": 0.003521708961876465,
+          "bias": 0.0012044069994892376,
+          "bias_MCSE": 0.00818962799555235,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9434883720930233,
+            0.9434883720930233
+          ],
+          "simultaneous_MC_CP95": [
+            0.9304185315118638,
+            0.9548471450474498
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 6,
+          "covered": 4067,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.945813953488372,
+          "cluster_MCSE": 0.003452731989856977,
+          "bias": 0.0019367028039488257,
+          "bias_MCSE": 0.007754110319313101,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.945813953488372,
+            0.945813953488372
+          ],
+          "simultaneous_MC_CP95": [
+            0.9329755750036252,
+            0.9569318684379116
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 7,
+          "covered": 4063,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9448837209302325,
+          "cluster_MCSE": 0.0034805301969044,
+          "bias": 0.002668998608407528,
+          "bias_MCSE": 0.007390650129393224,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9448837209302325,
+            0.9448837209302325
+          ],
+          "simultaneous_MC_CP95": [
+            0.9319520512331113,
+            0.956098689155797
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 8,
+          "covered": 4058,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9437209302325581,
+          "cluster_MCSE": 0.0035148882847445243,
+          "bias": 0.0034012944128680067,
+          "bias_MCSE": 0.007110306194433635,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9437209302325581,
+            0.9437209302325581
+          ],
+          "simultaneous_MC_CP95": [
+            0.9306739735515689,
+            0.9550558810605699
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 9,
+          "covered": 4064,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9451162790697675,
+          "cluster_MCSE": 0.003473606933494592,
+          "bias": 0.0041335902173284915,
+          "bias_MCSE": 0.0069231828933361,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9451162790697675,
+            0.9451162790697675
+          ],
+          "simultaneous_MC_CP95": [
+            0.9322078426558749,
+            0.9563070739696846
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 10,
+          "covered": 4059,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.943953488372093,
+          "cluster_MCSE": 0.0035080507601000367,
+          "bias": 0.004865886021787185,
+          "bias_MCSE": 0.006836938709908184,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.943953488372093,
+            0.943953488372093
+          ],
+          "simultaneous_MC_CP95": [
+            0.9309294729740984,
+            0.9552645593956816
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 11,
+          "covered": 4062,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9446511627906977,
+          "cluster_MCSE": 0.0034874361089252785,
+          "bias": 0.005598181826247671,
+          "bias_MCSE": 0.006855382033408452,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9446511627906977,
+            0.9446511627906977
+          ],
+          "simultaneous_MC_CP95": [
+            0.9316963189002601,
+            0.955890244941647
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 12,
+          "covered": 4062,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9446511627906977,
+          "cluster_MCSE": 0.0034874361089252785,
+          "bias": 0.0063304776307063805,
+          "bias_MCSE": 0.006977682787100379,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9446511627906977,
+            0.9446511627906977
+          ],
+          "simultaneous_MC_CP95": [
+            0.9316963189002601,
+            0.955890244941647
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 13,
+          "covered": 4057,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9434883720930233,
+          "cluster_MCSE": 0.003521708961876465,
+          "bias": 0.007062773435166861,
+          "bias_MCSE": 0.007198549415215086,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9434883720930233,
+            0.9434883720930233
+          ],
+          "simultaneous_MC_CP95": [
+            0.9304185315118638,
+            0.9548471450474498
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 14,
+          "covered": 4055,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9430232558139535,
+          "cluster_MCSE": 0.00353530016341002,
+          "bias": 0.007795069239623782,
+          "bias_MCSE": 0.007509289756139994,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9430232558139535,
+            0.9430232558139535
+          ],
+          "simultaneous_MC_CP95": [
+            0.9299078182600785,
+            0.9544295013196209
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 15,
+          "covered": 4054,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9427906976744186,
+          "cluster_MCSE": 0.0035420708802515696,
+          "bias": 0.00852736504408423,
+          "bias_MCSE": 0.007899304649937471,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9427906976744186,
+            0.9427906976744186
+          ],
+          "simultaneous_MC_CP95": [
+            0.9296525463958825,
+            0.9542205942627224
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 16,
+          "covered": 4055,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9430232558139535,
+          "cluster_MCSE": 0.00353530016341002,
+          "bias": 0.009259660848544715,
+          "bias_MCSE": 0.00835750307303907,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9430232558139535,
+            0.9430232558139535
+          ],
+          "simultaneous_MC_CP95": [
+            0.9299078182600785,
+            0.9544295013196209
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 17,
+          "covered": 4051,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9420930232558139,
+          "cluster_MCSE": 0.0035622846294855203,
+          "bias": 0.009991956653005223,
+          "bias_MCSE": 0.008873328779644666,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9420930232558139,
+            0.9420930232558139
+          ],
+          "simultaneous_MC_CP95": [
+            0.9288870660056119,
+            0.9535935361979118
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 18,
+          "covered": 4058,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9437209302325581,
+          "cluster_MCSE": 0.0035148882847445243,
+          "bias": 0.010724252457465704,
+          "bias_MCSE": 0.009437337124420329,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9437209302325581,
+            0.9437209302325581
+          ],
+          "simultaneous_MC_CP95": [
+            0.9306739735515689,
+            0.9550558810605699
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 19,
+          "covered": 4056,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9432558139534883,
+          "cluster_MCSE": 0.003528512889195467,
+          "bias": 0.01145654826192615,
+          "bias_MCSE": 0.010041412386747847,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9432558139534883,
+            0.9432558139534883
+          ],
+          "simultaneous_MC_CP95": [
+            0.9301631465239354,
+            0.954638351690276
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 20,
+          "covered": 4058,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9437209302325581,
+          "cluster_MCSE": 0.0035148882847445243,
+          "bias": 0.012188844066383103,
+          "bias_MCSE": 0.010678757221417813,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9437209302325581,
+            0.9437209302325581
+          ],
+          "simultaneous_MC_CP95": [
+            0.9306739735515689,
+            0.9550558810605699
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "cell": 1,
+      "fixture": "ctt_eg",
+      "N": 1000,
+      "R": 4300,
+      "path": "cell1.npz",
+      "sha256": "94844eacefd8b13c8e5ef982964e17327ed1ac7eff269740431adf0575d82691",
+      "endpoints": [
+        {
+          "score": 0,
+          "covered": 4094,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9520930232558139,
+          "cluster_MCSE": 0.0032572819389809016,
+          "bias": -0.0008031831260126646,
+          "bias_MCSE": 0.006041730620062486,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9520930232558139,
+            0.9520930232558139
+          ],
+          "simultaneous_MC_CP95": [
+            0.939910953879244,
+            0.9625290879999291
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 1,
+          "covered": 4093,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9518604651162791,
+          "cluster_MCSE": 0.0032647795912171033,
+          "bias": -0.0002876647514917529,
+          "bias_MCSE": 0.0056868453595233575,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9518604651162791,
+            0.9518604651162791
+          ],
+          "simultaneous_MC_CP95": [
+            0.9396532074612867,
+            0.9623226691995657
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 2,
+          "covered": 4087,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9504651162790698,
+          "cluster_MCSE": 0.0033093289797592683,
+          "bias": 0.00022785362302736999,
+          "bias_MCSE": 0.00534819151508755,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9504651162790698,
+            0.9504651162790698
+          ],
+          "simultaneous_MC_CP95": [
+            0.938108214028328,
+            0.9610826624772634
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 3,
+          "covered": 4077,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9481395348837209,
+          "cluster_MCSE": 0.0033819766836106695,
+          "bias": 0.0007433719975482744,
+          "bias_MCSE": 0.005029049204587978,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9481395348837209,
+            0.9481395348837209
+          ],
+          "simultaneous_MC_CP95": [
+            0.9355386737781426,
+            0.9590105041770307
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 4,
+          "covered": 4074,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9474418604651162,
+          "cluster_MCSE": 0.003403396545981833,
+          "bias": 0.001258890372067404,
+          "bias_MCSE": 0.004733366709169056,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9474418604651162,
+            0.9474418604651162
+          ],
+          "simultaneous_MC_CP95": [
+            0.9347690861756162,
+            0.9583875750276512
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 5,
+          "covered": 4072,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9469767441860465,
+          "cluster_MCSE": 0.0034175834667200884,
+          "bias": 0.0017744087465874285,
+          "bias_MCSE": 0.004465806308603545,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9469767441860465,
+            0.9469767441860465
+          ],
+          "simultaneous_MC_CP95": [
+            0.9342563443228548,
+            0.9579719706337331
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 6,
+          "covered": 4065,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9453488372093023,
+          "cluster_MCSE": 0.0034666662147387183,
+          "bias": 0.002289927121107449,
+          "bias_MCSE": 0.0042317056430766714,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9453488372093023,
+            0.9453488372093023
+          ],
+          "simultaneous_MC_CP95": [
+            0.9324636935206945,
+            0.9565153990280015
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 7,
+          "covered": 4062,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9446511627906977,
+          "cluster_MCSE": 0.0034874361089252785,
+          "bias": 0.0028054454956265725,
+          "bias_MCSE": 0.004036889940848162,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9446511627906977,
+            0.9446511627906977
+          ],
+          "simultaneous_MC_CP95": [
+            0.9316963189002601,
+            0.955890244941647
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 8,
+          "covered": 4066,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9455813953488372,
+          "cluster_MCSE": 0.0034597079355822616,
+          "bias": 0.003320963870147503,
+          "bias_MCSE": 0.0038872701501935255,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9455813953488372,
+            0.9455813953488372
+          ],
+          "simultaneous_MC_CP95": [
+            0.9327196041834125,
+            0.9567236639716948
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 9,
+          "covered": 4065,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9453488372093023,
+          "cluster_MCSE": 0.0034666662147387188,
+          "bias": 0.003836482244668402,
+          "bias_MCSE": 0.0037882052647448413,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9453488372093023,
+            0.9453488372093023
+          ],
+          "simultaneous_MC_CP95": [
+            0.9324636935206945,
+            0.9565153990280015
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 10,
+          "covered": 4058,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9437209302325581,
+          "cluster_MCSE": 0.0035148882847445243,
+          "bias": 0.004352000619187531,
+          "bias_MCSE": 0.003743710741535177,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9437209302325581,
+            0.9437209302325581
+          ],
+          "simultaneous_MC_CP95": [
+            0.9306739735515689,
+            0.9550558810605699
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 11,
+          "covered": 4061,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9444186046511628,
+          "cluster_MCSE": 0.003494324772433043,
+          "bias": 0.004867518993708419,
+          "bias_MCSE": 0.003755726585618501,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9444186046511628,
+            0.9444186046511628
+          ],
+          "simultaneous_MC_CP95": [
+            0.931440645308822,
+            0.9556817416788532
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 12,
+          "covered": 4069,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9462790697674418,
+          "cluster_MCSE": 0.0034387266683579137,
+          "bias": 0.005383037368227575,
+          "bias_MCSE": 0.0038237200913178435,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9462790697674418,
+            0.9462790697674418
+          ],
+          "simultaneous_MC_CP95": [
+            0.9334876985740228,
+            0.9573480944671606
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 13,
+          "covered": 4064,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9451162790697675,
+          "cluster_MCSE": 0.003473606933494592,
+          "bias": 0.005898555742748464,
+          "bias_MCSE": 0.003944797785535309,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9451162790697675,
+            0.9451162790697675
+          ],
+          "simultaneous_MC_CP95": [
+            0.9322078426558749,
+            0.9563070739696846
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 14,
+          "covered": 4058,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9437209302325581,
+          "cluster_MCSE": 0.0035148882847445243,
+          "bias": 0.006414074117265822,
+          "bias_MCSE": 0.004114275742092553,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9437209302325581,
+            0.9437209302325581
+          ],
+          "simultaneous_MC_CP95": [
+            0.9306739735515689,
+            0.9550558810605699
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 15,
+          "covered": 4063,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9448837209302325,
+          "cluster_MCSE": 0.0034805301969044,
+          "bias": 0.006929592491786738,
+          "bias_MCSE": 0.0043264698399929444,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9448837209302325,
+            0.9448837209302325
+          ],
+          "simultaneous_MC_CP95": [
+            0.9319520512331113,
+            0.956098689155797
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 16,
+          "covered": 4071,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9467441860465117,
+          "cluster_MCSE": 0.003424649377979221,
+          "bias": 0.0074451108663076086,
+          "bias_MCSE": 0.00457544082597036,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9467441860465117,
+            0.9467441860465117
+          ],
+          "simultaneous_MC_CP95": [
+            0.9340000671858789,
+            0.9577640741347364
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 17,
+          "covered": 4073,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9472093023255814,
+          "cluster_MCSE": 0.003410499227537571,
+          "bias": 0.007960629240828517,
+          "bias_MCSE": 0.004855534708838407,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9472093023255814,
+            0.9472093023255814
+          ],
+          "simultaneous_MC_CP95": [
+            0.9345126838569343,
+            0.9581798043950737
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 18,
+          "covered": 4075,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9476744186046512,
+          "cluster_MCSE": 0.0033962753063464415,
+          "bias": 0.008476147615349471,
+          "bias_MCSE": 0.0051616874127268725,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9476744186046512,
+            0.9476744186046512
+          ],
+          "simultaneous_MC_CP95": [
+            0.9350255516706314,
+            0.9585952821360713
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 19,
+          "covered": 4075,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9476744186046512,
+          "cluster_MCSE": 0.0033962753063464415,
+          "bias": 0.008991665989870341,
+          "bias_MCSE": 0.0054895407518172215,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9476744186046512,
+            0.9476744186046512
+          ],
+          "simultaneous_MC_CP95": [
+            0.9350255516706314,
+            0.9585952821360713
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 20,
+          "covered": 4071,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9467441860465117,
+          "cluster_MCSE": 0.003424649377979221,
+          "bias": 0.009507184364387699,
+          "bias_MCSE": 0.005835438241144477,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9467441860465117,
+            0.9467441860465117
+          ],
+          "simultaneous_MC_CP95": [
+            0.9340000671858789,
+            0.9577640741347364
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "cell": 2,
+      "fixture": "ctt_eg_unequal",
+      "N": 300,
+      "R": 4300,
+      "path": "cell2.npz",
+      "sha256": "c12f33054127dec0c036c92ea9ca00a681a40188d2a6dd55f6b161d435532192",
+      "endpoints": [
+        {
+          "score": 0,
+          "covered": 4075,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9476744186046512,
+          "cluster_MCSE": 0.0033962753063464415,
+          "bias": -0.014142248217089879,
+          "bias_MCSE": 0.009021892955545185,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9476744186046512,
+            0.9476744186046512
+          ],
+          "simultaneous_MC_CP95": [
+            0.9350255516706314,
+            0.9585952821360713
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 1,
+          "covered": 4072,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9469767441860465,
+          "cluster_MCSE": 0.0034175834667200884,
+          "bias": -0.012980886829859593,
+          "bias_MCSE": 0.008477700954313206,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9469767441860465,
+            0.9469767441860465
+          ],
+          "simultaneous_MC_CP95": [
+            0.9342563443228548,
+            0.9579719706337331
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 2,
+          "covered": 4068,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.946046511627907,
+          "cluster_MCSE": 0.0034457382702642115,
+          "bias": -0.01181952544263106,
+          "bias_MCSE": 0.007956677404447839,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.946046511627907,
+            0.946046511627907
+          ],
+          "simultaneous_MC_CP95": [
+            0.933231606344738,
+            0.9571400120599417
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 3,
+          "covered": 4064,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9451162790697675,
+          "cluster_MCSE": 0.003473606933494592,
+          "bias": -0.010658164055401645,
+          "bias_MCSE": 0.007463675906976335,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9451162790697675,
+            0.9451162790697675
+          ],
+          "simultaneous_MC_CP95": [
+            0.9322078426558749,
+            0.9563070739696846
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 4,
+          "covered": 4063,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9448837209302325,
+          "cluster_MCSE": 0.0034805301969044,
+          "bias": -0.009496802668173116,
+          "bias_MCSE": 0.007004615738821632,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9448837209302325,
+            0.9448837209302325
+          ],
+          "simultaneous_MC_CP95": [
+            0.9319520512331113,
+            0.956098689155797
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 5,
+          "covered": 4064,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9451162790697675,
+          "cluster_MCSE": 0.003473606933494592,
+          "bias": -0.008335441280943708,
+          "bias_MCSE": 0.006586597462344038,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9451162790697675,
+            0.9451162790697675
+          ],
+          "simultaneous_MC_CP95": [
+            0.9322078426558749,
+            0.9563070739696846
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 6,
+          "covered": 4067,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.945813953488372,
+          "cluster_MCSE": 0.003452731989856977,
+          "bias": -0.007174079893714278,
+          "bias_MCSE": 0.006217904107623936,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.945813953488372,
+            0.945813953488372
+          ],
+          "simultaneous_MC_CP95": [
+            0.9329755750036252,
+            0.9569318684379116
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 7,
+          "covered": 4075,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9476744186046512,
+          "cluster_MCSE": 0.0033962753063464415,
+          "bias": -0.006012718506484884,
+          "bias_MCSE": 0.005907777731981528,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9476744186046512,
+            0.9476744186046512
+          ],
+          "simultaneous_MC_CP95": [
+            0.9350255516706314,
+            0.9585952821360713
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 8,
+          "covered": 4076,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.947906976744186,
+          "cluster_MCSE": 0.0033891353916488793,
+          "bias": -0.004851357119256348,
+          "bias_MCSE": 0.0056658437013058765,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.947906976744186,
+            0.947906976744186
+          ],
+          "simultaneous_MC_CP95": [
+            0.9352820807380091,
+            0.9588029253205871
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 9,
+          "covered": 4093,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9518604651162791,
+          "cluster_MCSE": 0.0032647795912171033,
+          "bias": -0.003689995732026031,
+          "bias_MCSE": 0.005501106510784775,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9518604651162791,
+            0.9518604651162791
+          ],
+          "simultaneous_MC_CP95": [
+            0.9396532074612867,
+            0.9623226691995657
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 10,
+          "covered": 4087,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9504651162790698,
+          "cluster_MCSE": 0.0033093289797592683,
+          "bias": -0.002528634344797524,
+          "bias_MCSE": 0.005420608980235551,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9504651162790698,
+            0.9504651162790698
+          ],
+          "simultaneous_MC_CP95": [
+            0.938108214028328,
+            0.9610826624772634
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 11,
+          "covered": 4080,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9488372093023256,
+          "cluster_MCSE": 0.003360386596799379,
+          "bias": -0.0013672729575689869,
+          "bias_MCSE": 0.005428100171189037,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9488372093023256,
+            0.9488372093023256
+          ],
+          "simultaneous_MC_CP95": [
+            0.9363088408059126,
+            0.9596328506684805
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 12,
+          "covered": 4079,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9486046511627907,
+          "cluster_MCSE": 0.003367602407796559,
+          "bias": -0.00020591157033867662,
+          "bias_MCSE": 0.005523222075795531,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9486046511627907,
+            0.9486046511627907
+          ],
+          "simultaneous_MC_CP95": [
+            0.9360520534004809,
+            0.959425467266511
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 13,
+          "covered": 4088,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9506976744186046,
+          "cluster_MCSE": 0.003301955346801794,
+          "bias": 0.0009554498168898359,
+          "bias_MCSE": 0.005701590445383482,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9506976744186046,
+            0.9506976744186046
+          ],
+          "simultaneous_MC_CP95": [
+            0.9383655385137871,
+            0.9612895057135147
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 14,
+          "covered": 4086,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9502325581395349,
+          "cluster_MCSE": 0.003316682426673817,
+          "bias": 0.002116811204120155,
+          "bias_MCSE": 0.005955730517196177,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9502325581395349,
+            0.9502325581395349
+          ],
+          "simultaneous_MC_CP95": [
+            0.9378509582284512,
+            0.9608757501545404
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 15,
+          "covered": 4083,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9495348837209302,
+          "cluster_MCSE": 0.0033386229831457678,
+          "bias": 0.0032781725913486473,
+          "bias_MCSE": 0.0062764447944896285,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9495348837209302,
+            0.9495348837209302
+          ],
+          "simultaneous_MC_CP95": [
+            0.9370795984361622,
+            0.960254603218078
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 16,
+          "covered": 4088,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9506976744186046,
+          "cluster_MCSE": 0.0033019553468017935,
+          "bias": 0.004439533978577203,
+          "bias_MCSE": 0.006654114020764189,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9506976744186046,
+            0.9506976744186046
+          ],
+          "simultaneous_MC_CP95": [
+            0.9383655385137871,
+            0.9612895057135147
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 17,
+          "covered": 4097,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9527906976744186,
+          "cluster_MCSE": 0.0032346613759629624,
+          "bias": 0.0056008953658057215,
+          "bias_MCSE": 0.007079629116177319,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9527906976744186,
+            0.9527906976744186
+          ],
+          "simultaneous_MC_CP95": [
+            0.9406846271956518,
+            0.9631479077122876
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 18,
+          "covered": 4087,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9504651162790698,
+          "cluster_MCSE": 0.0033093289797592683,
+          "bias": 0.006762256753034254,
+          "bias_MCSE": 0.007544899225447696,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9504651162790698,
+            0.9504651162790698
+          ],
+          "simultaneous_MC_CP95": [
+            0.938108214028328,
+            0.9610826624772634
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 19,
+          "covered": 4085,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.95,
+          "cluster_MCSE": 0.003324015821513213,
+          "bias": 0.007923618140266353,
+          "bias_MCSE": 0.00804302810513163,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.95,
+            0.95
+          ],
+          "simultaneous_MC_CP95": [
+            0.9375937706609534,
+            0.9606687692030225
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 20,
+          "covered": 4079,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9486046511627907,
+          "cluster_MCSE": 0.0033676024077965586,
+          "bias": 0.009084979527494838,
+          "bias_MCSE": 0.008568286804020619,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9486046511627907,
+            0.9486046511627907
+          ],
+          "simultaneous_MC_CP95": [
+            0.9360520534004809,
+            0.959425467266511
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "cell": 3,
+      "fixture": "ctt_eg_unequal",
+      "N": 1000,
+      "R": 4300,
+      "path": "cell3.npz",
+      "sha256": "e099a0cbd30bd45ab9bbb5d3a0f700c2e41e8bc9d0471894c20b5046b49b610b",
+      "endpoints": [
+        {
+          "score": 0,
+          "covered": 4074,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9474418604651162,
+          "cluster_MCSE": 0.003403396545981833,
+          "bias": -0.004921944123445087,
+          "bias_MCSE": 0.004881553704749747,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9474418604651162,
+            0.9474418604651162
+          ],
+          "simultaneous_MC_CP95": [
+            0.9347690861756162,
+            0.9583875750276512
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 1,
+          "covered": 4079,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9486046511627907,
+          "cluster_MCSE": 0.003367602407796559,
+          "bias": -0.004417387805719979,
+          "bias_MCSE": 0.004587470439712371,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9486046511627907,
+            0.9486046511627907
+          ],
+          "simultaneous_MC_CP95": [
+            0.9360520534004809,
+            0.959425467266511
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 2,
+          "covered": 4076,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.947906976744186,
+          "cluster_MCSE": 0.0033891353916488793,
+          "bias": -0.003912831487996659,
+          "bias_MCSE": 0.004306332892589571,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.947906976744186,
+            0.947906976744186
+          ],
+          "simultaneous_MC_CP95": [
+            0.9352820807380091,
+            0.9588029253205871
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 3,
+          "covered": 4074,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9474418604651162,
+          "cluster_MCSE": 0.003403396545981833,
+          "bias": -0.0034082751702724317,
+          "bias_MCSE": 0.004040844022236955,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9474418604651162,
+            0.9474418604651162
+          ],
+          "simultaneous_MC_CP95": [
+            0.9347690861756162,
+            0.9583875750276512
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 4,
+          "covered": 4072,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9469767441860465,
+          "cluster_MCSE": 0.0034175834667200884,
+          "bias": -0.002903718852549114,
+          "bias_MCSE": 0.0037942900951274945,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9469767441860465,
+            0.9469767441860465
+          ],
+          "simultaneous_MC_CP95": [
+            0.9342563443228548,
+            0.9579719706337331
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 5,
+          "covered": 4072,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9469767441860465,
+          "cluster_MCSE": 0.003417583466720089,
+          "bias": -0.0023991625348248986,
+          "bias_MCSE": 0.0035705957099064437,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9469767441860465,
+            0.9469767441860465
+          ],
+          "simultaneous_MC_CP95": [
+            0.9342563443228548,
+            0.9579719706337331
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 6,
+          "covered": 4076,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.947906976744186,
+          "cluster_MCSE": 0.0033891353916488793,
+          "bias": -0.0018946062171006875,
+          "bias_MCSE": 0.0033743102413541057,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.947906976744186,
+            0.947906976744186
+          ],
+          "simultaneous_MC_CP95": [
+            0.9352820807380091,
+            0.9588029253205871
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 7,
+          "covered": 4069,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9462790697674418,
+          "cluster_MCSE": 0.0034387266683579137,
+          "bias": -0.0013900498993764474,
+          "bias_MCSE": 0.0032104649149145535,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9462790697674418,
+            0.9462790697674418
+          ],
+          "simultaneous_MC_CP95": [
+            0.9334876985740228,
+            0.9573480944671606
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 8,
+          "covered": 4067,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.945813953488372,
+          "cluster_MCSE": 0.003452731989856977,
+          "bias": -0.0008854935816531229,
+          "bias_MCSE": 0.003084234073246165,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.945813953488372,
+            0.945813953488372
+          ],
+          "simultaneous_MC_CP95": [
+            0.9329755750036252,
+            0.9569318684379116
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 9,
+          "covered": 4061,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9444186046511628,
+          "cluster_MCSE": 0.0034943247724330434,
+          "bias": -0.0003809372639280329,
+          "bias_MCSE": 0.003000369002461726,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9444186046511628,
+            0.9444186046511628
+          ],
+          "simultaneous_MC_CP95": [
+            0.931440645308822,
+            0.9556817416788532
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 10,
+          "covered": 4051,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9420930232558139,
+          "cluster_MCSE": 0.0035622846294855203,
+          "bias": 0.0001236190537952808,
+          "bias_MCSE": 0.0029624699098858226,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9420930232558139,
+            0.9420930232558139
+          ],
+          "simultaneous_MC_CP95": [
+            0.9288870660056119,
+            0.9535935361979118
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 11,
+          "covered": 4069,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9462790697674418,
+          "cluster_MCSE": 0.0034387266683579133,
+          "bias": 0.0006281753715186218,
+          "bias_MCSE": 0.0029722956223615913,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9462790697674418,
+            0.9462790697674418
+          ],
+          "simultaneous_MC_CP95": [
+            0.9334876985740228,
+            0.9573480944671606
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 12,
+          "covered": 4070,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9465116279069767,
+          "cluster_MCSE": 0.0034316970745273062,
+          "bias": 0.0011327316892437288,
+          "bias_MCSE": 0.0030293817933905337,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9465116279069767,
+            0.9465116279069767
+          ],
+          "simultaneous_MC_CP95": [
+            0.9337438520626764,
+            0.9575561152849696
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 13,
+          "covered": 4065,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9453488372093023,
+          "cluster_MCSE": 0.0034666662147387188,
+          "bias": 0.001637288006967059,
+          "bias_MCSE": 0.003131144569838229,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9453488372093023,
+            0.9453488372093023
+          ],
+          "simultaneous_MC_CP95": [
+            0.9324636935206945,
+            0.9565153990280015
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 14,
+          "covered": 4078,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9483720930232559,
+          "cluster_MCSE": 0.0033747990626371055,
+          "bias": 0.0021418443246921486,
+          "bias_MCSE": 0.003273419934565992,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9483720930232559,
+            0.9483720930232559
+          ],
+          "simultaneous_MC_CP95": [
+            0.9357953311958574,
+            0.9592180182967446
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 15,
+          "covered": 4071,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9467441860465117,
+          "cluster_MCSE": 0.003424649377979221,
+          "bias": 0.0026464006424154695,
+          "bias_MCSE": 0.0034512011390943043,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9467441860465117,
+            0.9467441860465117
+          ],
+          "simultaneous_MC_CP95": [
+            0.9340000671858789,
+            0.9577640741347364
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 16,
+          "covered": 4074,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9474418604651162,
+          "cluster_MCSE": 0.003403396545981833,
+          "bias": 0.00315095696013878,
+          "bias_MCSE": 0.0036593168789601756,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9474418604651162,
+            0.9474418604651162
+          ],
+          "simultaneous_MC_CP95": [
+            0.9347690861756162,
+            0.9583875750276512
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 17,
+          "covered": 4069,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9462790697674418,
+          "cluster_MCSE": 0.0034387266683579137,
+          "bias": 0.003655513277862147,
+          "bias_MCSE": 0.0038929051134705397,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9462790697674418,
+            0.9462790697674418
+          ],
+          "simultaneous_MC_CP95": [
+            0.9334876985740228,
+            0.9573480944671606
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 18,
+          "covered": 4056,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9432558139534883,
+          "cluster_MCSE": 0.003528512889195467,
+          "bias": 0.004160069595585436,
+          "bias_MCSE": 0.004147664391921375,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9432558139534883,
+            0.9432558139534883
+          ],
+          "simultaneous_MC_CP95": [
+            0.9301631465239354,
+            0.954638351690276
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 19,
+          "covered": 4062,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9446511627906977,
+          "cluster_MCSE": 0.0034874361089252785,
+          "bias": 0.004664625913312348,
+          "bias_MCSE": 0.0044199354155038464,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9446511627906977,
+            0.9446511627906977
+          ],
+          "simultaneous_MC_CP95": [
+            0.9316963189002601,
+            0.955890244941647
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        },
+        {
+          "score": 20,
+          "covered": 4065,
+          "eligible": 4300,
+          "total": 4300,
+          "coverage": 0.9453488372093023,
+          "cluster_MCSE": 0.0034666662147387188,
+          "bias": 0.0051691822310356295,
+          "bias_MCSE": 0.004706680117675623,
+          "refusal": 0.0,
+          "sensitivity": [
+            0.9453488372093023,
+            0.9453488372093023
+          ],
+          "simultaneous_MC_CP95": [
+            0.9324636935206945,
+            0.9565153990280015
+          ],
+          "gates": {
+            "coverage": true,
+            "precision": true,
+            "bias": true,
+            "refusal": true,
+            "failure_sensitivity": true
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "required_all84_endpoints": true,
+  "dataset_pairs": 17200,
+  "dataset_cluster_unit": true,
+  "calibrations": 0,
+  "bootstrap": 0,
+  "CPU_seconds": 0.951975794,
+  "gate_CPU_seconds": 0.068567441,
+  "scope": "Only the four preregistered discrete-population profiles and pointwise EG-linear Wald procedure. No simultaneous-scoreband, SG/NEAT/kernel/IRT or unrestricted coverage claim."
+}

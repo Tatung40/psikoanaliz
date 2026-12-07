@@ -59,7 +59,7 @@ IRT_SCOPE = [
 WITHHELD = {
     "NRM puan eşitleme; NRM Ortalama/Ortalama, Ortalama/Sigma, Stocking–Lord": "Sıralı olmayan kategoriler; anlamlı beklenen puan/konum yok. Sentetik az çapalı fixture'da plink negatif/dejenere A üretti (olumsuz kanıt korundu).",
     "1PL/PCM serbest A (Haebara, Stocking–Lord, Ortalama/Sigma)": "Rasch tanımlamasını bozar; plink serbest A ile eğimleri değiştirmeden ölçekler (tutarsız); WITHHELD.",
-    "Ağırlıklı bisektör ve kapsam dışı standart hata/GA": "Kayıtlı EG/SG/NEAT-CE SEE profilleri hariç kovaryans/kapsama kanıtı yok; tüm GA WITHHELD.",
+    "Ağırlıklı bisektör ve kapsam dışı standart hata/GA": "Kayıtlı EG/SG/NEAT-CE SEE profilleri hariç kovaryans/kapsama kanıtı yok; açıkça beyan edilen dört EG-doğrusal popülasyon tasarımı dışında tüm GA WITHHELD.",
     "CB eşit yüzdelikli": "equate bu yolda iki grubun yalnız X marjinallerini eşler (X→Y değil); belgelenmiş geçerli yöntem değil; KAPSAM DIŞI.",
     "Son düzgünleştirme (kübik spline)": "equate/plink/equateIRT'de yok (yalnız Equating Recipes, C); KAPSAM DIŞI.",
     "Çekirdek eşitleme NEC (ortak değişkenli) deseni": "R desteği var (kequate NEC) ancak ortak değişken veri girişi yok; R DESTEKLİ, UYGULANMADI.",

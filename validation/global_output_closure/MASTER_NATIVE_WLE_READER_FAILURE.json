@@ -1,0 +1,9 @@
+{
+  "run": 47634231767,
+  "job": 146033523410,
+  "R_finished": true,
+  "raw_artifact": 15980394236,
+  "failed_stage": "Workflow called old comparison script name; wrong rootAGGREGATE path",
+  "recovery": "Run intended master_compare_native_wle.py on existingraw only. No R/Nativeperson rescoring.",
+  "scientific_result": "Not evaluated yet; never infer from greenRstep."
+}

@@ -1,0 +1,9 @@
+{
+  "run": 47637613440,
+  "job": 146044320524,
+  "CPU": 0,
+  "actual_R_calibrations": 0,
+  "incorrect_old_diagnostic_counter": 1,
+  "error": "Preregistered data file uses person_id/item_id/rater_id/task_id, not canonical person/item/rater/facet1. Reader failed before fit call.",
+  "fix": "Explicit exact column rename. Estimand/controls/one-fit budget unchanged."
+}

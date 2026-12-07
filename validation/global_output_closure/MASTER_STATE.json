@@ -1,0 +1,212 @@
+{
+  "phase": "TARGETED_COMPATIBILITY_PASS_FINAL_EXACT_HEAD_CI_PENDING",
+  "baseline": "166873ab36dac123c62d9993dc75dd216d3d1f93",
+  "branch": "development/global-r-parity-final",
+  "source_checkpoint": "10b9c7267196bee469c3d3569e417e9b9ac8a2b9",
+  "GitHub_branch_head_authoritative": true,
+  "no_automatic_merge": true,
+  "merge_requires_owner_authorization": true,
+  "cloud": "failed; no filesystem reset, no claim of inspecting inaccessible uncommitted Cloud files. All work from this execution is committed through GitHub.",
+  "budget": {
+    "original_scientific_CPU_seconds": 7200,
+    "not_reset": true,
+    "measured_CPU_ledger": "MASTER_CPU_LEDGER.json",
+    "conservative_encumbrance_pending_raw_CPU_recovery": 4260,
+    "unencumbered_lower_bound_seconds": 2940,
+    "not_claimed_actual_CPU": 3570
+  },
+  "completed": {
+    "RSM": {
+      "masks": 254,
+      "total_scores": 3302,
+      "theta_max": 9.325873406851315e-15,
+      "SD_max": 1.8207657603852567e-14,
+      "reference_R_run": 47632717491,
+      "offline_recovery": 47633171673,
+      "production_run": 47633822309,
+      "production_tests": 5,
+      "R_rerun": 0
+    },
+    "M255_WLE": {
+      "complete_native_center_32rows_pass": true,
+      "reference_run": 47634231767,
+      "cached_comparison": 47634798958,
+      "production_success": 47637993471,
+      "failed_test_runs_retained": [
+        47637351568,
+        47637754751
+      ],
+      "item_calibrations": 0,
+      "partial_and_EFA": "New preregistered exact probability-moment Jacobian nleqslv reference passes all32rows for M255partial and EFAcomplete/partial; old failures retained, no relabeling."
+    },
+    "GTheory_boundary": {
+      "reference_run": 47634653547,
+      "original_points": [
+        4,
+        9
+      ],
+      "point_tests_passed": 2,
+      "SE_CI": "WITHHELD",
+      "additional_scope_guard_pending": false,
+      "production_run": 47667613105,
+      "production_job": 146139089405,
+      "production_tests": 2,
+      "classification_correction": "14 old NA point cells; explicit correction only after actual canonical generator"
+    },
+    "EG_linear": {
+      "confirmation": 47636548401,
+      "dataset_pairs": 17200,
+      "development_pairs_separate": 128,
+      "endpoints": 84,
+      "passed_endpoints": 84,
+      "maximum_MCSE": 0.0035622846294855203,
+      "production_run": 47638411183,
+      "production_tests": 7,
+      "historical699_inferential_promotion": 0,
+      "expanded_exact_DGP_profiles": 4
+    },
+    "CTT_rawomega": {
+      "same_existing_factor_fit": true,
+      "independent_R_reused": true,
+      "point_tests_passed": 2,
+      "archived12000_MC_reaggregation": 47633822309,
+      "no_general_certificate_transfer": true
+    },
+    "PCM_link": {
+      "run": 47639444985,
+      "Native_calibrations": 2,
+      "R_item_calibrations": 0,
+      "full_ML_covariance_both_forms_PASS": true,
+      "SE_max": 2.5665683911491044e-8,
+      "stdcov_max": 0.0000012681645918019591,
+      "link_SE_B_max": 5.2774979830694235e-8,
+      "production": {
+        "run": 47663301943,
+        "job": 146125513020,
+        "tests": 2,
+        "seconds": 8.06,
+        "no_new_fits": true
+      }
+    },
+    "Feldt": {
+      "run": 47639658018,
+      "cases": 54,
+      "R_difference": 6.5503158452884236e-15,
+      "old_formula_difference": 0.17723507508003744,
+      "R_CPU": 0.018,
+      "production": {
+        "run": 47662113549,
+        "job": 146121770382,
+        "tests": 3,
+        "seconds": 2.8
+      }
+    },
+    "CANONICAL_WLE": {
+      "run": 47663852846,
+      "job": 146127272014,
+      "profiles": 3,
+      "rows_per_profile": 32,
+      "all_passed": true,
+      "theta_max": 4.85846914e-8,
+      "SD_max": 5.12407317e-9,
+      "stdcov_max": 1.99798689e-8,
+      "R_CPU": 11.443,
+      "new_Python_scientific_scores": 0,
+      "itemfits": 0,
+      "production_run": 47665262110,
+      "production_tests": 4,
+      "software_person_optimizations": 150
+    },
+    "DIF_precision": {
+      "reference": 47665826526,
+      "offline_adjudication": 47666773025,
+      "cases": 225,
+      "Rmpfr": "1.1.3",
+      "max_abs": 5.551115123125783e-16,
+      "max_relative": 3.7425145004427104e-15,
+      "old_formula_gap": 0.0032054375755492526,
+      "production": 47666985815,
+      "tests": 3,
+      "seconds": 3.05,
+      "new_missing_support": false,
+      "old_256_values_regression_passed": true
+    },
+    "MFRM_archived": {
+      "information_reference": 47665826441,
+      "unfinished_totals_recovery": 47666985918,
+      "SE_max": 1.4723304742059184e-8,
+      "stdcov_max": 4.394852177750784e-7,
+      "EAP_max": 1.354472090042691e-14,
+      "SD_max": 2.964295475749168e-14,
+      "WLE_max": 2.048672342880309e-11,
+      "WLE_SE_max": 1.5692780408471663e-11,
+      "Schur_gap": 2.71050543121376e-19,
+      "conditional_block_difference": 0.000166101124628079,
+      "new_fits": 0,
+      "TAM_compatibility": false,
+      "historical_TAM_cells_promoted": 0,
+      "scope": "Explicit exact archived mfrmr GH61 complete example point only; default TAM unchanged",
+      "production": 47668375321,
+      "tests": 2,
+      "seconds": 7.54,
+      "session_export_cache_followup": 47669023421
+    }
+  },
+  "failed": {
+    "mfrmr_new032": {
+      "run": 47637993622,
+      "status": "160s external timeout, no completed fit; convergenceUNKNOWN",
+      "new_R_fit_attempts": 1,
+      "repeat_forbidden": true
+    },
+    "TAM": "Ramsay and none failures retained; none already tried twice3000. Do not repeat.",
+    "WLE": "Original nlm/nleqslv and new failed PORT EFA/partial results retained; no threshold/code reinterpretation."
+  },
+  "new_archive_discovery": {
+    "mfrmr_four_facet": "validation/mfrm/reference.csv, converged1, logLik-6599.0593741348, free mean.0704626477665075 variance1.04006197653809; item/facet/step points available, full joint covariance not in CSV",
+    "mfrmr_SE": "existing validation/mfrm/evidence.json facet_se max2.9629892345228726e-8 PARTIAL; not retroactively certified",
+    "next": "Preregister fixed-point full joint R/Python information and exact Schur audit; zero refit. Verify Yu API/old attempts only if needed; no new timed-out mfrmr retry."
+  },
+  "remaining": [
+    "Observe cached PCM curve actual prerequisite fields and preserve failure; no relaxation/retry",
+    "Finish separate actual699/expanded source census, stable ID mappings and exact recovered IDs; do not predict counts",
+    "Complete source/evidence import integrity audit and scoped performance report, retain exhaustive=false while semantic review incomplete",
+    "Update upstream register new WLE conditional math/solver outcome, exact Feldt formula, mfrmr archived point vs TAM incompatible",
+    "One consolidated PR only after targeted validations/canonical files, one full required exact-head CI cycle, no automatic merge; owner approval required",
+    "Remaining original six-part genuinely unresolved scopes and inference plans stay explicitly classified, not mathematically impossible by missing APIs/failures"
+  ],
+  "pending_PCM_curve": {
+    "run": 47668874206,
+    "job": 146143068514,
+    "Native_CPU": 0.226304173,
+    "R_CPU": 10.246,
+    "numerical_differences": {
+      "AB": 1.908933011662839e-10,
+      "SE": 5.6997772127087565e-8,
+      "stdcov": 0.0000016212377231727399,
+      "Jacobian": 2.752002271899645e-11,
+      "probability": 3.3306690738754696e-15
+    },
+    "prerequisite_gate": false,
+    "no_activation": true,
+    "action": "Read saved R convergence/gradient/physical Jacobian/stability/package point values via cached-only run triggered by MASTER_PCM_CURVE_CACHED_REQUEST; no R/optimizer rerun."
+  },
+  "prior_stage_phase": "COMPLETED_RECOVERIES_INTEGRATED_TARGETED_PASS; PCM_CURVE_PREREQUISITES_UNDER_OFFLINE_AUDIT",
+  "current_continuation": "MASTER_SECOND_STATE.json",
+  "current_report": "MASTER_SECOND_REPORT.md",
+  "second_tranche_ledger": "MASTER_SECOND_CPU_LEDGER.json",
+  "historical_counts": {
+    "AVAILABLE AND VALIDATED": 310,
+    "REQUIRES INFERENTIAL VALIDATION": 101,
+    "NOT APPLICABLE": 8,
+    "METHODOLOGICALLY UNDEFINED": 13,
+    "AVAILABLE WITH LIMITED EVIDENCE": 183,
+    "UNSUPPORTED RUNTIME": 48,
+    "REQUIRES NUMERICAL VALIDATION": 36
+  },
+  "expanded_qualified_scope_records": 52,
+  "canonical_archive": "MASTER_SECOND_CANONICAL_ARCHIVE.json",
+  "canonical_run": 47737570230,
+  "CI_recovery": "MASTER_PR_CI_RECOVERY.json",
+  "PR": 265
+}

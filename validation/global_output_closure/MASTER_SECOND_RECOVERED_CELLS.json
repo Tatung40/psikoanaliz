@@ -1,0 +1,130 @@
+[
+  {
+    "cell_id": "Equating|GRM|Haebara|matched_anchor_complete|link_SE_A",
+    "stable_cell_id": "h699:4aaf1b762f416029ae57",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_SECOND_GRM_LINK_EVIDENCE.json",
+    "availability_scope": "Two complete independent public ML forms N500/J8/C4; N01/GH61/max1000/tol1e-8; all8 matched anchors; full32-coordinate sampling covariance per form; no MAP, SEE or CI claim."
+  },
+  {
+    "cell_id": "Equating|GRM|Haebara|matched_anchor_complete|link_SE_B",
+    "stable_cell_id": "h699:98e5d805a2294c10a543",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_SECOND_GRM_LINK_EVIDENCE.json",
+    "availability_scope": "Two complete independent public ML forms N500/J8/C4; N01/GH61/max1000/tol1e-8; all8 matched anchors; full32-coordinate sampling covariance per form; no MAP, SEE or CI claim."
+  },
+  {
+    "cell_id": "Equating|GRM|Haebara|matched_anchor_complete|link_covariance_AB",
+    "stable_cell_id": "h699:6f98361dd9561dcc8540",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_SECOND_GRM_LINK_EVIDENCE.json",
+    "availability_scope": "Two complete independent public ML forms N500/J8/C4; N01/GH61/max1000/tol1e-8; all8 matched anchors; full32-coordinate sampling covariance per form; no MAP, SEE or CI claim."
+  },
+  {
+    "cell_id": "Equating|GRM|Stocking-Lord|matched_anchor_complete|link_SE_A",
+    "stable_cell_id": "h699:11576c1d744ea413ba21",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_SECOND_GRM_LINK_EVIDENCE.json",
+    "availability_scope": "Two complete independent public ML forms N500/J8/C4; N01/GH61/max1000/tol1e-8; all8 matched anchors; full32-coordinate sampling covariance per form; no MAP, SEE or CI claim."
+  },
+  {
+    "cell_id": "Equating|GRM|Stocking-Lord|matched_anchor_complete|link_SE_B",
+    "stable_cell_id": "h699:3043d9f7fb76f80a7a82",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_SECOND_GRM_LINK_EVIDENCE.json",
+    "availability_scope": "Two complete independent public ML forms N500/J8/C4; N01/GH61/max1000/tol1e-8; all8 matched anchors; full32-coordinate sampling covariance per form; no MAP, SEE or CI claim."
+  },
+  {
+    "cell_id": "Equating|GRM|Stocking-Lord|matched_anchor_complete|link_covariance_AB",
+    "stable_cell_id": "h699:cd811217504909078d3a",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_SECOND_GRM_LINK_EVIDENCE.json",
+    "availability_scope": "Two complete independent public ML forms N500/J8/C4; N01/GH61/max1000/tol1e-8; all8 matched anchors; full32-coordinate sampling covariance per form; no MAP, SEE or CI claim."
+  },
+  {
+    "cell_id": "Equating|GPCM|Haebara|matched_anchor_complete|link_SE_A",
+    "stable_cell_id": "h699:ef1a359ff6df2911ad6b",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_SECOND_GPCM_LINK_EVIDENCE.json",
+    "availability_scope": "Two complete independent public ML forms N500/J8/C4; N01/GH61/max1000/tol1e-8; all8 matched anchors; full32-coordinate sampling covariance per form; no MAP, SEE or CI claim."
+  },
+  {
+    "cell_id": "Equating|GPCM|Haebara|matched_anchor_complete|link_SE_B",
+    "stable_cell_id": "h699:e9e1cf9c49097f116fc0",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_SECOND_GPCM_LINK_EVIDENCE.json",
+    "availability_scope": "Two complete independent public ML forms N500/J8/C4; N01/GH61/max1000/tol1e-8; all8 matched anchors; full32-coordinate sampling covariance per form; no MAP, SEE or CI claim."
+  },
+  {
+    "cell_id": "Equating|GPCM|Haebara|matched_anchor_complete|link_covariance_AB",
+    "stable_cell_id": "h699:a8bcacbf5dff768aa262",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_SECOND_GPCM_LINK_EVIDENCE.json",
+    "availability_scope": "Two complete independent public ML forms N500/J8/C4; N01/GH61/max1000/tol1e-8; all8 matched anchors; full32-coordinate sampling covariance per form; no MAP, SEE or CI claim."
+  },
+  {
+    "cell_id": "Equating|GPCM|Stocking-Lord|matched_anchor_complete|link_SE_A",
+    "stable_cell_id": "h699:416ee353b57ef4c138d4",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_SECOND_GPCM_LINK_EVIDENCE.json",
+    "availability_scope": "Two complete independent public ML forms N500/J8/C4; N01/GH61/max1000/tol1e-8; all8 matched anchors; full32-coordinate sampling covariance per form; no MAP, SEE or CI claim."
+  },
+  {
+    "cell_id": "Equating|GPCM|Stocking-Lord|matched_anchor_complete|link_SE_B",
+    "stable_cell_id": "h699:6cca86496675f75dfda6",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_SECOND_GPCM_LINK_EVIDENCE.json",
+    "availability_scope": "Two complete independent public ML forms N500/J8/C4; N01/GH61/max1000/tol1e-8; all8 matched anchors; full32-coordinate sampling covariance per form; no MAP, SEE or CI claim."
+  },
+  {
+    "cell_id": "Equating|GPCM|Stocking-Lord|matched_anchor_complete|link_covariance_AB",
+    "stable_cell_id": "h699:e028de35cee80bb6341b",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_SECOND_GPCM_LINK_EVIDENCE.json",
+    "availability_scope": "Two complete independent public ML forms N500/J8/C4; N01/GH61/max1000/tol1e-8; all8 matched anchors; full32-coordinate sampling covariance per form; no MAP, SEE or CI claim."
+  },
+  {
+    "cell_id": "IRT|NRM|EAPsum_with_explicit_score_weights|complete_nominal|theta",
+    "stable_cell_id": "h699:4442ae1ba55a2c49a04e",
+    "before": "UNSUPPORTED RUNTIME",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_SECOND_NRM_TOTAL_EVIDENCE.json",
+    "availability_scope": "Exact archived ML N500/J8/C4 point and N01 prior; explicit per-item permutation of score weights [0,1,3,4]; exact observed-total convolution, all255 nonempty masks. Conditional posterior, not pattern EAP, sampling SE or CI. Blank persons refused."
+  },
+  {
+    "cell_id": "IRT|NRM|EAPsum_with_explicit_score_weights|complete_nominal|posterior_SD",
+    "stable_cell_id": "h699:f71e2d8f1136bc21930d",
+    "before": "UNSUPPORTED RUNTIME",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_SECOND_NRM_TOTAL_EVIDENCE.json",
+    "availability_scope": "Exact archived ML N500/J8/C4 point and N01 prior; explicit per-item permutation of score weights [0,1,3,4]; exact observed-total convolution, all255 nonempty masks. Conditional posterior, not pattern EAP, sampling SE or CI. Blank persons refused."
+  },
+  {
+    "cell_id": "IRT|NRM|EAPsum_with_explicit_score_weights|partial_nominal|theta",
+    "stable_cell_id": "h699:cafd4aedef2780db4a0c",
+    "before": "UNSUPPORTED RUNTIME",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_SECOND_NRM_TOTAL_EVIDENCE.json",
+    "availability_scope": "Exact archived ML N500/J8/C4 point and N01 prior; explicit per-item permutation of score weights [0,1,3,4]; exact observed-total convolution, all255 nonempty masks. Conditional posterior, not pattern EAP, sampling SE or CI. Blank persons refused."
+  },
+  {
+    "cell_id": "IRT|NRM|EAPsum_with_explicit_score_weights|partial_nominal|posterior_SD",
+    "stable_cell_id": "h699:7a1a2a0ee496c1b17750",
+    "before": "UNSUPPORTED RUNTIME",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_SECOND_NRM_TOTAL_EVIDENCE.json",
+    "availability_scope": "Exact archived ML N500/J8/C4 point and N01 prior; explicit per-item permutation of score weights [0,1,3,4]; exact observed-total convolution, all255 nonempty masks. Conditional posterior, not pattern EAP, sampling SE or CI. Blank persons refused."
+  }
+]

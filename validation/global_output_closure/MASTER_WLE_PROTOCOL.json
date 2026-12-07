@@ -1,0 +1,39 @@
+{
+  "status": "PROSPECTIVE",
+  "baseline": "4c1cd7221b64fa1b5b1e6cab2510cdaf544ae56a",
+  "source": "fixed oldWLEsyntheticattested coefficients and32diagnosticpatterns perprofile; originalNative scores reused",
+  "novelty": "Rprobtrace categorical moments analytic log-determinant gradient/Hessian, independently checked vs numDeriv affine gradient/Jacobian; one bounded statsoptimL-BFGS-B fromzero, not oldnlm/nleqslv",
+  "objective": "Exact same -logL-.5logdet(expectedobserved-iteminformation); fullmatrixweightedcurvaturecovariance",
+  "solver_contract": "statsoptim documented code0SUCCESS required; never reinterpret prior nlm/nleqslv code3",
+  "maximum_attempts_per_profile": 1,
+  "bounds": [
+    -6,
+    6
+  ],
+  "maxit": 200,
+  "factr": 10,
+  "pgtol": 1e-9,
+  "gradient_and_Hessian_crosscheck": 0.000001,
+  "unchanged_gates": {
+    "center": 1e-12,
+    "probability": 1e-10,
+    "score_per_person": 0.00001,
+    "jacobian": 1e-8,
+    "condition": 100000000,
+    "SE_absolute": 0.00001,
+    "SE_relative": 0.001,
+    "standardized_covariance": 0.001,
+    "Richardson_stability": 0.001,
+    "posterior_quadrature": 0.000001,
+    "replay": 1e-8
+  },
+  "theta_tolerance": 0.001,
+  "objective_gap": 1e-8,
+  "all32rows_required": true,
+  "raw_before_compare": true,
+  "reservation_CPU_seconds": 600,
+  "old_failures": "Preserved; no selectedrowpromotion",
+  "privacy": "Synthetic formula attestation required; rawActions only; Gitaggregateonly; no additional WLEpersonrows/cov published toGit",
+  "item_calibrations": 0,
+  "newPython_scoring": 0
+}

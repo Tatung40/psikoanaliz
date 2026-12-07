@@ -1,0 +1,37 @@
+name: Global R parity master actual production and replay no R
+on:
+  pull_request:
+    paths:
+      - 'core/**'
+      - 'ui/**'
+      - 'reports/**'
+      - 'app.py'
+      - 'validation/global_output_closure/**'
+      - 'tests/test_master*'
+      - 'tests/conftest.py'
+      - '.github/workflows/global-r-parity-master-production-ci.yml'
+permissions: {contents: read, actions: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1'}
+jobs:
+  actual-production-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - uses: actions/download-artifact@v4
+        with: {name: master-native-WLE-raw, run-id: 47634231767, github-token: "${{ github.token }}", path: validation-output/master/native_wle}
+      - uses: actions/download-artifact@v4
+        with: {name: master-canonical-root-original-raw, run-id: 47663852846, github-token: "${{ github.token }}", path: validation-output/master/canonical_root}
+      - uses: actions/download-artifact@v4
+        with: {name: master-PCM-link-Native-raw, run-id: 47639444985, github-token: "${{ github.token }}", path: validation-output/master/pcm_link}
+      - uses: actions/download-artifact@v4
+        with: {name: master-second-new-MFRM-analytic-raw, run-id: 47703082878, github-token: "${{ github.token }}", path: validation-output/master/mfrm_acceptance/three_complete}
+      - uses: actions/download-artifact@v4
+        with: {name: master-second-MFRM-four_missing-raw, run-id: 47703715487, github-token: "${{ github.token }}", path: validation-output/master/mfrm_acceptance/four_missing}
+      - uses: actions/download-artifact@v4
+        with: {name: master-second-MFRM-conditional-mathematical-raw, run-id: 47706947230, github-token: "${{ github.token }}", path: validation-output/master/mfrm_scores}
+      - run: python -m pip install -r requirements.txt
+      - name: Original and scoped production, numerical replay and fail-closed source guards
+        run: python -m pytest -q --import-mode=importlib validation/global_output_closure/master_wle_production_contract.py validation/global_output_closure/master_new_wle_production_contract.py validation/global_output_closure/master_pcm_production_contract.py validation/global_output_closure/second_wle_integrity_contract.py tests/test_second_wle_integrity.py tests/test_transitive_inventory.py tests/test_transitive_inventory_search_path.py validation/global_output_closure/second_pcm_curve_contract.py validation/global_output_closure/second_poly_link_production_contract.py tests/test_second_nominal_source_guard.py validation/global_output_closure/second_nrm_total_production_contract.py validation/global_output_closure/second_mfrm_production_contract.py tests/test_master_inventory_guards.py tests/test_master_second_inventory_guards.py tests/test_master_dif_source_amendment.py tests/test_master_gt_source_amendment.py

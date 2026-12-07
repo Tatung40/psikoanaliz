@@ -1,0 +1,7 @@
+{
+  "sha256": "b9ddc28d438817d16cfcd2854d6b1e90150dc63bf17199b3b58fda52899335f0",
+  "source_commit": "ed6f44672227c8bbce8ced0b188ba98e59e1c099",
+  "source_path": "validation/global_output_closure/second_poly_curve.py",
+  "copied_exact_bytes_without_math_change": true,
+  "reference_run": 47704138061
+}

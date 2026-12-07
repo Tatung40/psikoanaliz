@@ -1,0 +1,76 @@
+{
+  "status": "PROSPECTIVE / new120CPUminute tranche",
+  "baseline": "166873ab36dac123c62d9993dc75dd216d3d1f93",
+  "policy": "validation/SCIENTIFIC_CERTIFICATION_POLICY.md",
+  "master_parts": 6,
+  "owner_keyword": "TAMAM",
+  "merge_requires_new_owner_authorization": true,
+  "scientific_cpu_budget_seconds": 7200,
+  "previous_MEGAIII_cpu_separate": {
+    "measured": 486.252303478,
+    "charged": 518
+  },
+  "sequence": [
+    "P10actual-sourceinventory",
+    "archivedevidencereuse",
+    "P9/P2/P7/P6/P1/P3/P4/P5",
+    "omittednumerical",
+    "DIF",
+    "feasibleP8",
+    "productionacceptance",
+    "performance"
+  ],
+  "immutable_gates": {
+    "center": 1e-12,
+    "probability": 1e-10,
+    "score_per_person": 0.00001,
+    "jacobian": 1e-8,
+    "condition": 100000000,
+    "SE_absolute": 0.00001,
+    "SE_relative": 0.001,
+    "standardized_covariance": 0.001,
+    "Richardson_stability": 0.001,
+    "posterior_quadrature": 0.000001,
+    "replay": 1e-8
+  },
+  "historical699": {
+    "validated": 310,
+    "limited": 138,
+    "numerical": 61,
+    "inferential": 101,
+    "runtime": 54,
+    "undefined": 13,
+    "NA": 22
+  },
+  "classification_corrections": [
+    "PureML has no MAP priorHessian defect",
+    "Raju IRT-based vs observed-scorematching",
+    "missing-response calibration !=coverage",
+    "boundaryzero !=covarianceconfounding",
+    "posteriorcurvature !=samplingSE !=coverage"
+  ],
+  "first_novel_reference": {
+    "package": "RSMpartialEAPsum",
+    "estimand": "E(theta|observed-itemtotal, observedmask); exact categorical probability convolution, never patternEAP",
+    "source": "global_output_batch2/RSM_EVIDENCE.json originaldelta/tau/sigma, zeroitemfits",
+    "mask_plan": "all255nonempty8-itemmasks EXCEPT alreadyvalidatedcompletefullmask; allattainabletotals per mask; blankmustremainNA",
+    "R": "mirt1.48 probtrace with frozenRSM -> independent discreteconvolution + trapezoidnormal2001/4001 on[-10,10]",
+    "Python": "stableRSMcategorylogprobs -> exact coefficient convolution ->GH241/481 normalposterior",
+    "criteria": "theta<=.001, SD<=1e-5+.001absR, probabilities<=1e-10, bothquadraturedeltas<=1e-6, noimputation/personscoresonblank",
+    "bounds": {
+      "process_seconds": 300,
+      "aggregate_CPU_seconds": 600
+    },
+    "raw_before_compare": true,
+    "completed_fullmask_reference_not_repeated": true
+  },
+  "expensive_MIRT_campaign_requires_approval": true,
+  "no_external_communications": true,
+  "no_private_person_publication": true,
+  "platform_exhaustive": false,
+  "archived_reuse": {
+    "PR144": "Verify4300existingrawrecords+hashes+sourcecompatibility; nofit/simulation/rerun",
+    "PR201_203": "ReadexistingCTT12x1000datasetrecords and independentRreference; port only rawomega sameFA transform, numerical test against existingR; no blanketCERTIFIED promotion without dependency/source/scopeproof"
+  },
+  "audit_reservation_CPU_seconds": 120
+}

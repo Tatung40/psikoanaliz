@@ -1,0 +1,23 @@
+name: Global R parity optional normal MML actual production and replay no R
+on:
+  push:
+    branches: [development/global-r-parity-final]
+    paths: ['validation/global_output_closure/MASTER_SECOND_MFRM_PRODUCTION_REQUEST.json']
+permissions: {contents: read, actions: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1'}
+jobs:
+  actual-production:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - uses: actions/download-artifact@v4
+        with: {name: master-second-new-MFRM-analytic-raw, run-id: 47703082878, github-token: "${{ github.token }}", path: validation-output/master/mfrm_acceptance/three_complete}
+      - uses: actions/download-artifact@v4
+        with: {name: master-second-MFRM-four_missing-raw, run-id: 47703715487, github-token: "${{ github.token }}", path: validation-output/master/mfrm_acceptance/four_missing}
+      - uses: actions/download-artifact@v4
+        with: {name: master-second-MFRM-conditional-mathematical-raw, run-id: 47706947230, github-token: "${{ github.token }}", path: validation-output/master/mfrm_scores}
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pytest -q -s --import-mode=importlib validation/global_output_closure/second_mfrm_production_contract.py

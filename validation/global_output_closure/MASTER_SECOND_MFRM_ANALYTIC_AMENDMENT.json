@@ -1,0 +1,12 @@
+{
+  "before_new_reference": true,
+  "previous_run": 47702090057,
+  "finding": "Both native and independent R cold calibrations succeeded. R summary erroneously abs(grad) on the numDeriv function discarded calculated information output. Full reference UNKNOWN, failure retained.",
+  "reuse": "NATIVE_CALIBRATION_RAW and R_CALIBRATION_RAW; no calibration retry",
+  "new_mechanism": "Analytic full Louis observed information including all item/facet/step/mean/logvariance cross blocks from actual mirt probtrace; independent finite Jacobian of analytic score with two-step Richardson",
+  "forbidden": "No repeated nlminb, Native optimizer or completed numDeriv likelihood Hessian call",
+  "unchanged_original_gates": true,
+  "additional_analytic_relative_H_gate": 0.000001,
+  "CPU_limit": 180,
+  "raw_before_parse": true
+}

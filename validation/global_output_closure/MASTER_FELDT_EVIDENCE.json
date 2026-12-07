@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "cases": 54,
+  "endpoint_max": 6.5503158452884236e-15,
+  "old_formula_max_difference": 0.17723507508003744,
+  "R_CPU": 0.018,
+  "calibrations": 0,
+  "MC": 0,
+  "run": 47639658018,
+  "job": 146050895537,
+  "package": "psych2.6.9",
+  "source": "cran/psych@f0e9e6f5beeaf5206c2b846f45a94edabb294d76 R/alpha.R::alpha.ci",
+  "coverage": "Numerical formula only. Exact F argument requires complete independent multivariate-normal parallel items. Current positive-alpha/refusal gate does not create unrestricted unconditional coverage."
+}

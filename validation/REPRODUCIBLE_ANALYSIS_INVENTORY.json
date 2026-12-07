@@ -130,6 +130,10 @@
     "screen": "ui/equating_view.py",
     "core_imports": [
       "core.equating_ctt",
+      "core.equating_intervals.PROFILES",
+      "core.equating_intervals.fingerprint",
+      "core.equating_intervals.intervals",
+      "core.equating_intervals.population",
       "core.equating_irt",
       "core.equating_kernel",
       "core.equating_kernel_uncertainty.kernel_eg_see",
@@ -165,6 +169,7 @@
     "core_imports": [
       "core.generalizability",
       "core.generalizability_advanced",
+      "core.generalizability_boundary.fingerprint",
       "core.python_mirt_dif.fingerprint"
     ],
     "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
@@ -217,6 +222,7 @@
       "core.irt_mirt_policy.profiles",
       "core.irt_mirt_production.decorate_native",
       "core.irt_mirt_production.refresh_policy",
+      "core.irt_mirt_weighted.fingerprint",
       "core.irt_multidim.BIFACTOR_RECOVERY",
       "core.irt_multidim.LIMITATION",
       "core.irt_multidim.MODELS",
@@ -229,7 +235,8 @@
       "core.irt_multidim_rsm_stack",
       "core.mirt_advanced_report",
       "core.mirt_r_backend.engine_available",
-      "core.python_mirt_dif.fingerprint"
+      "core.python_mirt_dif.fingerprint",
+      "core.reproducible"
     ],
     "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
   },
@@ -265,6 +272,8 @@
       "core.irt_masked_univariate.fingerprint",
       "core.irt_nominal_fit.export_bundle",
       "core.irt_nominal_fit.itemfit_table",
+      "core.irt_nominal_total.available",
+      "core.irt_nominal_total.fingerprint",
       "core.irt_person_abilities.person_abilities",
       "core.irt_polytomous_methods.SCORING_VERSION",
       "core.irt_polytomous_methods.supported_methods",
@@ -296,6 +305,20 @@
   {
     "screen": "ui/irt_solver_controls.py",
     "core_imports": [],
+    "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
+  },
+  {
+    "screen": "ui/mfrm_archived_view.py",
+    "core_imports": [
+      "core.mfrm_archived"
+    ],
+    "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
+  },
+  {
+    "screen": "ui/mfrm_native_gh_view.py",
+    "core_imports": [
+      "core.mfrm_native_gh"
+    ],
     "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
   },
   {

@@ -1,0 +1,13 @@
+{
+  "run": 47633171673,
+  "job": 146030158973,
+  "RSM_PASS_reused": true,
+  "stage": "CTTarchivereportlookup",
+  "actual_standard_upload_name": "REPORT.json",
+  "wrong_expected_name": "REPORT_C1.json",
+  "Q4_hashes4300records_verified_before_failure": true,
+  "refits": 0,
+  "new_MC": 0,
+  "new_R": 0,
+  "fix": "Use actual artifact filename, keep gate assertions and denominator checks."
+}

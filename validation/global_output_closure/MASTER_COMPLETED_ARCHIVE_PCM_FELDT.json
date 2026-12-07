@@ -1,0 +1,37 @@
+{
+  "source_runs": [
+    47639444985,
+    47639658018
+  ],
+  "cached_recovery_run": 47662261655,
+  "files": [
+    {
+      "path": "validation/global_output_closure/MASTER_FELDT_R_RAW.json",
+      "sha": "f10c76e3adf8ceffb8fcd555fc52e74182358367",
+      "sha256": "e50b0e179a0716130d13cad9f9bbc6df53edf3fb1552e1e14092cf04c21d093c"
+    },
+    {
+      "path": "validation/global_output_closure/MASTER_PCM_LINK_EVIDENCE.json",
+      "sha": "944c9de8adb4977a01539672bf83e86288b82965",
+      "sha256": "cd7255b7264b01c3235f4a832c76c900aa0dfcfb63b4fe3c1f70b4eb7d5fecfd"
+    },
+    {
+      "path": "validation/global_output_closure/MASTER_PCM_X_ITEM_POINT.json",
+      "sha": "f4b88c3d08ef76f839b323556d44c2dedfb5b5c1",
+      "sha256": "72e06e33f88c6c3fea8fe0bf2c25e40aac3427884877a44f4a6326d6a3b68cf6"
+    },
+    {
+      "path": "validation/global_output_closure/MASTER_PCM_Y_ITEM_POINT.json",
+      "sha": "119aa3ff4f983805b135ba378650dc9a042d0edf",
+      "sha256": "86075b8fbbce651385c3942c7fc250e1c14b5036fc586243cae150ba4d1a835c"
+    },
+    {
+      "path": "validation/global_output_closure/MASTER_RECOVERED_TIMINGS.json",
+      "sha": "6155ce6801bb8ff7be2782c1e2f7084d031e1e28",
+      "sha256": "f6a76173903e8b47616ca81d54c24a268d0a70e3b4f5bd27b3601f8a1f3740a8"
+    }
+  ],
+  "Rreruns": 0,
+  "newfits": 0,
+  "allowlist": "Only item coefficients/full24 information covariance and scalar Feldt constants; no response/person-score rows."
+}

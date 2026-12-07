@@ -1,0 +1,31 @@
+{
+  "phase": "PROSPECTIVE new outputs, no repeated successful mean-shift reference",
+  "CPU_reservation_seconds": 180,
+  "within_original_7200_tranche": true,
+  "source": "cran/plink@d4ce5351b4dafbb5391a672d8ad27117bec16cfb R/plink.R .CC, R/gpcm.R; installed1.5-1",
+  "scope": "Existing two PCM N500/J8/C4 independent complete cohorts; all eight anchors; A and B free for HB/SL unlike A1 mean-shift",
+  "forms": "Reuse MASTER_PCM_LINK_EVIDENCE exact Native centers/full Native and R24x24 ML sampling covariance; zero new item fits",
+  "objective": "Actual plink public gpcm probabilities, D1, score0:3, asymmetric toY GH30 normal nodes/masses; actual plink HB/SL constants checked, never differentiate rounded outputs",
+  "reference": "Independent R nlminb at mean start with analytic probability-moment gradient checked against numDeriv; implicit Jacobian from numDeriv derivative of full gradient; direct reoptimization perturbation crosscheck",
+  "Python": "Separate vectorized logsumexp probabilities and analytic beta gradient; objective optimization, Richardson derivative of gradient; full block48 covariance only under explicit cohort independence",
+  "gates": {
+    "probability": 1e-10,
+    "physical_Jacobian": 1e-8,
+    "implicit_Jacobian": 1e-8,
+    "point": 0.00001,
+    "link_gradient": 1e-8,
+    "PD": true,
+    "condition": 100000000,
+    "SE_abs": 0.00001,
+    "SE_rel": 0.001,
+    "stdcov": 0.001,
+    "Richardson": 0.001
+  },
+  "bounded_attempts": 1,
+  "Native_seconds": 30,
+  "R_seconds": 150,
+  "raw_before_parse": true,
+  "no_coverage_cert": true,
+  "no_MAP_diagonal_substitute": true,
+  "stop_on_failed_prerequisite": true
+}

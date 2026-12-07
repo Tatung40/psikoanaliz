@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "owner_authorized_new_scientific_CPU_seconds": 7200,
+  "opened_at": "2026-12-06 20:15:38 UTC",
+  "previous_tranche_ledger": "MASTER_CPU_LEDGER.json",
+  "previous_tranche_not_reset": true,
+  "known_measured_scientific_CPU_seconds": 196.693953841,
+  "measured_processes": [
+    {
+      "phase": "Independent PCM analytic R Newton",
+      "run": 47699085037,
+      "CPU_seconds": 10.993,
+      "calibrations": 0,
+      "MC": 0
+    },
+    {
+      "phase": "Fixed-item nominal weighted total independent R",
+      "run": 47701648714,
+      "Native_CPU": 0.045646978,
+      "R_CPU": 1.995,
+      "itemfits": 0,
+      "MC": 0
+    },
+    {
+      "phase": "New3facet pilot",
+      "run": 47702090057,
+      "Native_CPU": 0.264361726,
+      "R_CPU": 5.054,
+      "Native_calibrations": 1,
+      "R_calibrations": 1,
+      "summary_failure_preserved": true
+    },
+    {
+      "phase": "Different analytic full information recovery only",
+      "run": 47703082878,
+      "R_CPU": 2.104,
+      "new_calibrations": 0
+    },
+    {
+      "phase": "Three MFRM expansion profiles",
+      "run": 47703715487,
+      "Native_CPU": [
+        0.179460755,
+        0.548024051,
+        0.566173931
+      ],
+      "R_CPU": [
+        4.134,
+        10.943,
+        10.608
+      ],
+      "Native_calibrations": 3,
+      "R_calibrations": 3,
+      "three_missing_failed_original_R_score": true
+    },
+    {
+      "phase": "GRM/GPCM full ML form pairs and independent R linking",
+      "run": 47704138061,
+      "Native_CPU": [
+        5.986532584,
+        8.411462972
+      ],
+      "R_CPU": [
+        49.625,
+        78.734
+      ],
+      "Native_calibrations": 4,
+      "R_calibrations": 0
+    },
+    {
+      "phase": "One bounded analytic R continuation, saved failed endpoint",
+      "run": 47705207185,
+      "R_CPU": 0.609,
+      "new_cold_calibrations": 0,
+      "local_refinements": 1,
+      "original_R_nlminb_termination_preserved": 1
+    },
+    {
+      "phase": "Conditional MFRM score-grid reference, saved calibrations",
+      "run": 47706947230,
+      "Native_CPU": 0.096290844,
+      "R_CPU": 5.797,
+      "new_calibrations": 0,
+      "MC": 0
+    }
+  ],
+  "conservative_reservations": [],
+  "remaining_before_scientific_execution": 7200,
+  "ordinary_CI_and_infrastructure_separate": true,
+  "claude_experimental_MG4PL_excluded": true,
+  "unencumbered_seconds": 7003.306046159,
+  "remaining_measured_seconds": 7003.306046159
+}

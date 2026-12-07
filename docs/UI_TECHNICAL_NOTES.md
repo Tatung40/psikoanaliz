@@ -80,7 +80,7 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 
 - Deterministik örnekler ve bilimsel kapsam
 - Yerel R yoksa REML NOT EXECUTED. facet doğrudan kurulmaz: zorunlu dışlanan bağımlılıkları vardır. Sabit yüzeyler, genel çok değişkenli REML ve keyfi evren/hata tanımları UNSUPPORTED. PRMSE/VAR: bağımsız yöntem tanımı doğrulanmadı; hesap ve sertifikasyon kapalı.
-- Yeni REML G/D sayısal kanıtı: p×i, p×r, p×i×r ve p×(r:i) kayıtlı örnekleri. p×(i:r) örnekleri tekil bulundu; G/Phi doğrulaması NOT CERTIFIED, güvenli ret doğrulandı. Diğer veriler için genel geçerlilik iddiası yoktur.
+- Yeni REML G/D sayısal kanıtı: p×i, p×r, p×i×r ve p×(r:i) kayıtlı örnekleri. p×(i:r) sıfır-sınırında yalnız tanımlanmış kovaryans yapısı ve varyans-KKT kapıları geçerse nokta G/Phi/SEM/D açıktır. Diğer veriler için genel geçerlilik iddiası yoktur.
 - evrensel tasarım sertifikası değildir.
 - Katsayı güven aralığı ve genel sertifika verilmez;
 - bağımsız sayısal kanıt yalnız kayıtlı fikstür kapsamındadır.
@@ -134,6 +134,7 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 - Varsayılan seçimler mevcut raporun bütün grafiklerini korur. Seçimler hesaplamayı değil yalnızca sunumu etkiler.
 - Rasch: a=1; θ~N(0,1). Yerel serbest-σ Rasch ekranından ayrıdır.
 - MAP: kütüphane varsayılan önselleri; mevcut bilimsel kullanım sınırları geçerlidir.
+- boş değerlerden sıra puanı üretilmez.
 - 4PL çoklu başlangıç: standart hassasiyet (tol 1e-4, max_iter 500); seçilen çözüm sertifikalı 4PL çözücü ayarının (tol ≤ 1e-10) dışındadır.
 - GA/p kapalı.
 - Eksik yanıtlı GPCM EAP/SS için eşleşen bağımsız R kanıtı yok: puanlar WITHHELD.

@@ -1,0 +1,16 @@
+{
+  "git_blob_sha1": {
+    "core/mfrm_native_gh_kernel.py": "7e5e91518ff7dde2b444ce9f5c0e570ad9700ad4",
+    "core/mfrm_native_person_kernel.py": "ba7567673775ba1a0fdf241b5bc8fcdbedd7432f",
+    "core/irt_observed_total.py": "1f6170c4bf589f11e70f65923fc4230ca47de652"
+  },
+  "reference_runs": [
+    47702090057,
+    47703082878,
+    47703715487,
+    47705207185,
+    47706947230
+  ],
+  "only_runtime_kernel_change": "Remove diagnostic archive write, preserve every computational AST statement",
+  "old_TAM_default_unchanged": true
+}

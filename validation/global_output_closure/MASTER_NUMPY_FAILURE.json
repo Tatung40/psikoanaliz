@@ -1,0 +1,15 @@
+{
+  "run": 47632717491,
+  "job": 146028704513,
+  "raw_artifact": 15980228910,
+  "R_completed": true,
+  "failed_stage": "Python comparison at481node numpy.polynomial.hermite.hermgauss, nonfiniteweights",
+  "warnings": [
+    "dividebyzero",
+    "overflow",
+    "invalidmultiply"
+  ],
+  "fix": "scipy.special.roots_hermitenorm with same241/481-point normal quadrature; no point-count/tolerance change",
+  "R_rerun": false,
+  "old_failed_result_retained": true
+}

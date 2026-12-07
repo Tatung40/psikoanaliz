@@ -1,0 +1,50 @@
+name: Global R parity second actual canonical archive and integrity
+on:
+  push:
+    branches: [development/global-r-parity-final]
+    paths: ['validation/global_output_closure/MASTER_SECOND_CANONICAL_REQUEST.json']
+permissions: {contents: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1'}
+jobs:
+  actual-canonical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: python -m pip install -r requirements.txt
+      - name: Frozen prior inventory and new evidence integrity, no fits
+        run: python -m pytest -q tests/test_master_inventory_guards.py tests/test_master_second_inventory_guards.py
+      - name: Actual evidence-gated counts and honest unresolved classification
+        run: |
+          python validation/global_output_closure/master_second_inventory.py
+          python validation/global_output_closure/master_second_classification.py
+      - name: Current transitive source closure, no analytical execution
+        run: python validation/global_output_closure/second_review_imports.py
+      - name: Necessary current production canonical generators
+        run: |
+          python tools/inventory_reproducible.py
+          python tools/ui_technical_notes.py
+          python validation/global_output_closure/master_second_canonical.py
+      - name: Persist exact bytes before serialization
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: master-second-final-canonical
+          path: |
+            docs/UI_TECHNICAL_NOTES.md
+            validation/REPRODUCIBLE_ANALYSIS_INVENTORY.json
+            validation/global_output_closure/MASTER_INVENTORY.*
+            validation/global_output_closure/MASTER_RECOVERED_CELLS.json
+            validation/global_output_closure/MASTER_EXPANDED_INVENTORY.json
+            validation/global_output_closure/MASTER_SECOND_*INVENTORY*
+            validation/global_output_closure/MASTER_SECOND_*SUMMARY*
+            validation/global_output_closure/MASTER_SECOND_*REVIEW.json
+            validation/global_output_closure/MASTER_SECOND_RECOVERED_CELLS.json
+            validation/global_output_closure/MASTER_SECOND_REMAINING_CLASSIFICATION.json
+            validation/global_output_closure/MASTER_SECOND_CANONICAL_ARCHIVE.json
+            validation-output/master/second_review
+            validation-output/master/second_canonical
+      - name: Exact complete base64 chunks with SHA256
+        run: python validation/global_output_closure/master_second_canonical.py emit

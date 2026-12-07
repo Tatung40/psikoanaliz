@@ -141,13 +141,17 @@ def test_independent_r_reml_mapping_and_balanced_mom(design,missing,tmp_path):
     direct=pd.read_csv(tmp_path/'reference/fit.csv').iloc[0]
     assert diag['converged']==(int(direct.convergence_messages)==0)
     assert diag['singular']==bool(direct.singular)
-    if not diag['converged'] or diag['singular'] or not diag['hessian_pd']:
+    if actual['status']=='BOUNDARY POINT / LIMITED NUMERICAL':
+        assert design=='p x (i:r)' and actual['settings']['boundary_variance_audit']['passed']
+        assert actual['settings']['boundary_variance_audit']['KKT_per_observation']<=1e-5
+        assert np.isfinite(actual['g'].to_numpy()).all() and not actual['d'].empty and actual['profile_ci'].empty
+    elif not diag['converged'] or diag['singular'] or not diag['hessian_pd']:
         assert actual['status']=='NOT CERTIFIED'
         assert actual['g'].isna().all().all() and actual['d'].empty
     assert abs(diag['standardized_logLik']-direct.logLik)<1e-8
     assert abs(diag['logLik']-(direct.logLik-(len(d)-1)*np.log(scale)))<1e-8
     coefficient_status='SUPPRESSED: singular/nonconverged/invalid information'
-    if actual['status']=='LIBRARY TESTED':
+    if actual['status'] in ('LIBRARY TESTED','BOUNDARY POINT / LIMITED NUMERICAL'):
         counts=actual['counts'];scenarios={f:[n] if f=='p' else [n,n*2] for f,n in counts.items()}
         predictions=ga.d_study(actual,scenarios)
         for ref in pd.read_csv(tmp_path/'reference/coefficients.csv').itertuples():

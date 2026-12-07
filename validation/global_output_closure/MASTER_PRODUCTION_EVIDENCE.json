@@ -1,0 +1,95 @@
+{
+  "status": "Listed targeted production scopes PASS; final consolidated CI pending",
+  "no_automatic_merge": true,
+  "tests_not_deleted_or_skipped": true,
+  "targets": {
+    "CTT_RSM": {
+      "run": 47633822309,
+      "tests": 5,
+      "seconds": 2.77
+    },
+    "M255_complete": {
+      "run": 47637993471,
+      "tests": 1,
+      "seconds": 4.49,
+      "earlier_successful_cases_reused": true
+    },
+    "new_WLE": {
+      "run": 47665262110,
+      "tests": 4,
+      "seconds": 8.59
+    },
+    "GT_boundary": {
+      "run": 47667613105,
+      "job": 146139089405,
+      "tests": 2,
+      "seconds": 4
+    },
+    "EG": {
+      "run": 47638411183,
+      "tests": 7,
+      "seconds": 14.82
+    },
+    "Feldt_and_GT_guard": {
+      "run": 47662113549,
+      "tests": 3,
+      "seconds": 2.8
+    },
+    "PCM_mean": {
+      "run": 47663301943,
+      "tests": 2,
+      "seconds": 8.06
+    },
+    "DIF": {
+      "run": 47666985815,
+      "tests": 3,
+      "seconds": 3.05
+    },
+    "MFRM_archived": {
+      "run": 47668375321,
+      "tests": 2,
+      "seconds": 7.54,
+      "cache_followup": 47669023421,
+      "cache_followup_success": true
+    }
+  },
+  "old_failures_preserved": true,
+  "historical_TAM_cells_promoted": 0,
+  "historical_inferential_promotions": 0,
+  "new_tranche_targets": {
+    "PCM_HB_SL": {
+      "run": 47701282406,
+      "tests": 3,
+      "seconds": 3.52,
+      "passed": true,
+      "itemfits": 0
+    },
+    "NRM_weighted_total": {
+      "run": 47703190596,
+      "tests": 2,
+      "reused_guard_run": 47702806454,
+      "reused_guard_tests": 1,
+      "unique_tests": 3,
+      "seconds": 2.47,
+      "passed": true,
+      "itemfits": 0
+    },
+    "GRM_GPCM_full_ML_link": {
+      "run": 47707088833,
+      "tests": 4,
+      "seconds": 8.19,
+      "reused_source_guard_run": 47706419208,
+      "passed": true,
+      "itemfits": 0
+    },
+    "MFRM_normal_MML": {
+      "run": 47735545415,
+      "job": 146354605061,
+      "tests": 4,
+      "seconds": 7,
+      "passed": true,
+      "software_fit_calls": 4,
+      "R_calls": 0
+    }
+  }
+}

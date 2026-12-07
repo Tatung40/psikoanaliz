@@ -59,8 +59,13 @@ def collect(folder):
 
 def audit(path):
     data=json.loads(Path(path).read_text())
-    assert data['source_sha256']==_digests(SOURCES),'Sources changed; evidence stale'
-    assert data['audit_sha256']==_digests(AUDIT),'Audit implementation changed'
+    from validation.global_output_closure.master_gt_source_amendment import scoped_source_matches
+    assert set(data['source_sha256'])==set(SOURCES),'Source set changed'
+    assert set(data['audit_sha256'])==set(AUDIT),'Audit source set changed'
+    for name,pinned in data['source_sha256'].items():
+        assert scoped_source_matches(name,pinned,(ROOT/name).read_bytes()),name
+    for name,pinned in data['audit_sha256'].items():
+        assert scoped_source_matches(name,pinned,(ROOT/name).read_bytes()),name
     assert data['monte_carlo']==0 and data['protocol_commit']=='29dd0c2bede3e9cd29114537321bffdb9843aed5'
     for p,h in data['execution_sources_sha256'].items():
         if p!='tests/test_gtheory_advanced.py':assert h==data['source_sha256'][p],p
