@@ -333,6 +333,30 @@
         ],
         "evidence_impact": "validation/mirt_numerical_closure/EVIDENCE.json records unchanged R criteria and actual independent fits. API-contract/cached-report tests verify the production continuation's identical engine/settings/start/masks/data without repeating successful calibrations. Existing bifactor and ordinary calibration bodies unchanged, except the isolated GRM prepared-data correction. No historical source digest or negative result is replaced."
       }
+    ],
+    "core/generalizability_advanced.py": [
+      {
+        "from_sha256": "5dac03e6a67b5638959d6cf839c07d80bb7403f4d599c9947af585e0bc532c26",
+        "to_sha256": "7caaf6860a560024b7a232ca6945a98899164330178e76403bf17dfb395c4224",
+        "digest": "sha256 bytes",
+        "branch": "development/global-r-parity-final",
+        "changes": [
+          "Approved boundary-point source or exact archive-verifier compatibility amendment; original pins and all raw saved R outputs stay unchanged."
+        ],
+        "evidence_impact": "MASTER_GT_SOURCE_AMENDMENT.json provides exact reversible source replacements and immutable original archive hash. The archive verifier rejects any unapproved extra edit, checks unchanged source sets, all original file hashes/DGP/records/profile intervals and retains both old singular failures. New boundary point evidence is separate; no R/calibration/MC or inferential promotion."
+      }
+    ],
+    "validation/gtheory_advanced/archive.py": [
+      {
+        "from_sha256": "837877864e2b2b4457be776c4bc23186dacc69b9be9ab9a91f0f02130fc737a1",
+        "to_sha256": "233b641b0979b21ad03977ab2f0671804cb6f94cbf74ce99e6839f68f643e141",
+        "digest": "sha256 bytes",
+        "branch": "development/global-r-parity-final",
+        "changes": [
+          "Approved boundary-point source or exact archive-verifier compatibility amendment; original pins and all raw saved R outputs stay unchanged."
+        ],
+        "evidence_impact": "MASTER_GT_SOURCE_AMENDMENT.json provides exact reversible source replacements and immutable original archive hash. The archive verifier rejects any unapproved extra edit, checks unchanged source sets, all original file hashes/DGP/records/profile intervals and retains both old singular failures. New boundary point evidence is separate; no R/calibration/MC or inferential promotion."
+      }
     ]
   }
 }
