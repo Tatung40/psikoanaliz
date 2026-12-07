@@ -1,0 +1,24 @@
+{
+  "source": "0509db9aad9d38ad6288d027c9a92098db21ac19",
+  "run": "47944477963",
+  "passed": true,
+  "tests": 6,
+  "seconds": 16.98,
+  "software": [
+    {
+      "firstclick_bootstrap_calls": 1,
+      "new_item_fits": 0
+    }
+  ],
+  "replay": [
+    {
+      "fresh_process": true,
+      "actual_numeric_replay": true,
+      "tolerance": 1e-8,
+      "new_item_fits": 0
+    }
+  ],
+  "R": 0,
+  "scientific_fits": 0,
+  "simulation_repetitions": 0
+}

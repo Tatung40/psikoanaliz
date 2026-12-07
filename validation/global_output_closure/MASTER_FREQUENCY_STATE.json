@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "phase": "CONFIRMATION_COMPLETE_THREE_PASS_THREE_FAIL_PRODUCTION_PENDING",
+  "phase": "PRODUCTION_ACCEPTANCE_PASS_CANONICAL_PENDING",
   "confirmation_run": 47934488038,
   "CPU": {
     "spent": 3490.3556551300003,
@@ -18,5 +18,7 @@
     "EG_equipercentile_N1000"
   ],
   "new_recoveries": [],
-  "next": "Integrate only three prospectively registered PASS scope blocks; preserve all failed endpoints. No simulation/R rerun. Qualify exact DGP/N/paired sampling/64-inner-bootstrap pointwise inference only, no generic parent promotion."
+  "next": "Actual canonical generation once,exact artifact archival,one consolidated PR and required CI; no R/MC/acceptance repeat.",
+  "production_run": 47944477963,
+  "production_passed": true
 }
