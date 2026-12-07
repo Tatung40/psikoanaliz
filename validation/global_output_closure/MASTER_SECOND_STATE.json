@@ -1,5 +1,5 @@
 {
-  "phase": "ACTUAL_CANONICAL_ARCHIVED_SINGLE_PR_CI_NEXT",
+  "phase": "TARGETED_COMPATIBILITY_PASS_FINAL_EXACT_HEAD_CI_PENDING",
   "branch": "development/global-r-parity-final",
   "source_head": "52fceb7982d44c504a240704506cdb93a855dd68",
   "baseline": "166873ab36dac123c62d9993dc75dd216d3d1f93",
@@ -24,9 +24,8 @@
   "new_budget_ledger": "MASTER_SECOND_CPU_LEDGER.json",
   "worktree": "Cloud starting; not yet inspected; do not reset existing files",
   "next": [
-    "Create one consolidated PR, all mandatory exact-head CI once",
-    "Do not rerun completed science/generators",
-    "Report pending/failed checks honestly; minimal proved compatibility fix only if needed",
+    "Inspect the final actual GitHub PR head and all mandatory CI; old-head results are not substituted",
+    "Keep all scientific/raw/canonical outputs; no R/fits/MC/generator repeats",
     "No merge without explicit owner approval"
   ],
   "actual_runs": {
@@ -48,13 +47,16 @@
   "safe_recovery": "Offline JSON list-shape reader corrected; no numerical rerun",
   "preserved_archive_commit": "265b580cc7375507d41d4492f8130fef181e3701",
   "current_import_review": {
-    "run": 47737570230,
-    "job": 146361099378,
-    "files": 626,
-    "edges": 2260,
+    "run": 47743760283,
+    "job": 146380736818,
+    "files": 628,
+    "edges": 2261,
     "rounds": 3,
     "original67_reviewed": 67,
-    "blocking_production": 0
+    "blocking_production": 0,
+    "safe_summary": "MASTER_POST_CI_IMPORT_SUMMARY.json",
+    "safe_records": "MASTER_POST_CI_IMPORT_SAFE_REVIEW.json",
+    "full_raw_location": "Actions artifact16026644429; not republished after auto-review rejection"
   },
   "completed_new_production": {
     "MFRM": 47735545415,
@@ -75,5 +77,16 @@
     "original_archive_preserved": "265b580cc7375507d41d4492f8130fef181e3701"
   },
   "expanded_qualified_scopes": 52,
-  "semantic_platform_exhaustive": false
+  "semantic_platform_exhaustive": false,
+  "PR": 265,
+  "PR_url": "https://github.com/Tatung40/psikoanaliz/pull/265",
+  "current_CI_recovery": "MASTER_PR_CI_RECOVERY.json",
+  "last_verified_PR_head": "acd6ed77a485278c887ba5615e01ef31cdfb7c75",
+  "targeted_auxiliary_source": "f3f1774d9a3699cb68832ac2d5a8f0adcc8c280a",
+  "frozen_consumer_regression": {
+    "run": 47745238160,
+    "passed": 4,
+    "no_R": true,
+    "no_fits": true
+  }
 }

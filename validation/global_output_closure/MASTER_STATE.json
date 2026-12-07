@@ -1,5 +1,5 @@
 {
-  "phase": "ACTUAL_CANONICAL_ARCHIVED_SINGLE_PR_CI_NEXT",
+  "phase": "TARGETED_COMPATIBILITY_PASS_FINAL_EXACT_HEAD_CI_PENDING",
   "baseline": "166873ab36dac123c62d9993dc75dd216d3d1f93",
   "branch": "development/global-r-parity-final",
   "source_checkpoint": "10b9c7267196bee469c3d3569e417e9b9ac8a2b9",
@@ -206,5 +206,7 @@
   },
   "expanded_qualified_scope_records": 52,
   "canonical_archive": "MASTER_SECOND_CANONICAL_ARCHIVE.json",
-  "canonical_run": 47737570230
+  "canonical_run": 47737570230,
+  "CI_recovery": "MASTER_PR_CI_RECOVERY.json",
+  "PR": 265
 }
