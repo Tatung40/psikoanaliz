@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "phase": "POST_MERGE_MAIN_SOURCE_CONTRACT_RECOVERY",
+  "phase": "TARGETED_SOURCE_REGRESSION_PASS_REQUIRED_CI_NEXT",
   "base": "771129000ab121240bc6685f0c228bcb2fee1e25",
   "branch": "development/global-r-parity-recovery-84",
   "main_ci": {
@@ -8,10 +8,16 @@
     "job": 146404433869,
     "passed": 2565,
     "failed": 1,
-    "skipped": 39,
-    "failure": "test_both_production_person_export_calls_use_public_scoring_path: exact text count excludes new explicit score_weights keyword"
+    "skipped": 39
   },
-  "confirmed_cause": "Both calls retain identical five positional arguments; first-click call additionally passes explicit nominal score_weights. Production source unchanged; test now checks both AST calls and the exact keyword difference.",
+  "targeted": {
+    "run": 47775943668,
+    "job": 146483112749,
+    "status": "success",
+    "test_count": 3,
+    "scientific_fits": 0
+  },
+  "confirmed_cause": "Stale exact-source-string count excludes first-click explicit nominal score_weights; both public-scoring calls retain identical positional arguments. AST test preserves two-call requirement and checks keyword exactly.",
   "scientific_cpu_spent_seconds": 196.693953841,
   "scientific_cpu_remaining_seconds": 7003.306046159,
   "new_scientific_computation_seconds": 0,
@@ -26,15 +32,14 @@
   },
   "new_recovered_cells": [],
   "next": [
-    "Targeted three no-fit source/registry regressions",
-    "Restore green main only through reviewed PR and owner-approved merge",
-    "Preregister eligible remaining numerical/runtime recovery; do not rerun successes",
-    "Audit existing 2530 semantic candidates using safe source-only metadata"
+    "Required exact-head PR CI",
+    "Owner approval before merge; verify post-merge main green",
+    "Preregister remaining numerical/runtime mechanisms and audit existing 2530 candidates without defect presumption"
   ],
-  "restrictions": [
-    "No automatic merge",
-    "No 4PL research interference",
+  "constraints": [
     "No blocked graph upload retry",
-    "Preserve archived failures, hashes, tolerances and inference scopes"
+    "No repeated successful references",
+    "No 4PL research interference",
+    "No numerical or inference gate changes"
   ]
 }
