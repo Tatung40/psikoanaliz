@@ -365,6 +365,15 @@
     "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
   },
   {
+    "screen": "ui/pcm_coverage_view.py",
+    "core_imports": [
+      "core.pcm_qualified_intervals.fingerprint",
+      "core.pcm_qualified_intervals.population",
+      "core.pcm_qualified_intervals.profile"
+    ],
+    "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
+  },
+  {
     "screen": "ui/polytomous_dif_view.py",
     "core_imports": [
       "core.polytomous_dif"

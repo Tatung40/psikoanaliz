@@ -1,0 +1,62 @@
+{
+  "source": "e0c6a2667ff5ffb85c7fd2bd925af3b7e3c90407",
+  "run": "47907184302",
+  "preserved_original_commit": "265b580cc7375507d41d4492f8130fef181e3701",
+  "prior_manifests": {
+    "MASTER_CANONICAL_ARCHIVE.json": "888e525e2c977aba72fc8ff93a5a1bdbfd3c826a7ee5ea850ac9a1cf1e17ba75",
+    "MASTER_SECOND_CANONICAL_ARCHIVE.json": "95b08c3821053d352cf6a6a74f72072de43411cf65f37a6f301dfb1ebe263a9b",
+    "MASTER_THIRD_CANONICAL_ARCHIVE.json": "8e84ddb6d54b3cdec9216c1afa76884ea6faa410d71c83184c5a252bd2e8b19c"
+  },
+  "files": {
+    "docs/UI_TECHNICAL_NOTES.md": {
+      "bytes": 12835,
+      "sha256": "0a9bf59588a9d79c9c565f1d93a2cf1e3d3036c6c5d37fd0f4810fa4e9268e56",
+      "git_blob_sha1": "6201f4a088afd979eebbba3bf12288936f939f04"
+    },
+    "validation/REPRODUCIBLE_ANALYSIS_INVENTORY.json": {
+      "bytes": 17903,
+      "sha256": "c684fad4d83e67c4d72b6e80dde6495822341cfc8e87b06cdd27d76577d117b3",
+      "git_blob_sha1": "616acd47cd63569a26ed0f06f6bf576ab4f034aa"
+    },
+    "validation/global_output_closure/MASTER_INVENTORY.json": {
+      "bytes": 632454,
+      "sha256": "29f6a555f646cdfccf887c9b0a3bebb37465db1c0bae6686dc403947e0da1077",
+      "git_blob_sha1": "3926840ed66d093559dcfc2e8858c710080e1b9b"
+    },
+    "validation/global_output_closure/MASTER_INVENTORY.csv": {
+      "bytes": 375043,
+      "sha256": "8a501fd04ee02c8279694612f77580b3419e4345749b96f1813c36fd60b434cc",
+      "git_blob_sha1": "a81e7e2118121eb9ce0815bef80292e4b9ab6be1"
+    },
+    "validation/global_output_closure/MASTER_EXPANDED_INVENTORY.json": {
+      "bytes": 50972,
+      "sha256": "d1c1b2873651575c49c81218c46ffebcd8c582127ee245f139212e033ce9f2dc",
+      "git_blob_sha1": "7bd3bd149e730791102f4f537b3378ce67b00e86"
+    },
+    "validation/global_output_closure/MASTER_FOURTH_RECOVERED_CELLS.json": {
+      "bytes": 1924,
+      "sha256": "c30bf2942362fd333fc5893ef11ce8f355b14f5809c1e13cc7317e56f8f9b4d2",
+      "git_blob_sha1": "3bbf0991e1f2c17019adb72462f18517006cc2d1"
+    },
+    "validation/global_output_closure/MASTER_FOURTH_STATE.json": {
+      "bytes": 2223,
+      "sha256": "a0e67ccba92695837e75acdbf282894fd93b6f3d5a9e6e9ee13481fc47c83384",
+      "git_blob_sha1": "7d0f4af3db387201bb929e54a225ef62ba1039a3"
+    },
+    "validation/global_output_closure/MASTER_FOURTH_REPORT.md": {
+      "bytes": 1969,
+      "sha256": "98873a963224d5e00bb9d678c71d0acd7f00ca18f67121b6f314474f2f758cb3",
+      "git_blob_sha1": "2bbd12d9f015f2bb2fc99fc18ff0e35716f46037"
+    },
+    "validation/global_output_closure/MASTER_FOURTH_SOURCE_CENSUS_SUMMARY.json": {
+      "bytes": 208,
+      "sha256": "cae3499d864633e22f2fa1a3a6c32c293845944ef4d3d71718b222ca4c6bde67",
+      "git_blob_sha1": "231a9a6e57ab8d1eedb7553e72ace437e5ae99d8"
+    },
+    "validation/global_output_closure/MASTER_FOURTH_CURRENT_IMPORT_SUMMARY.json": {
+      "bytes": 927,
+      "sha256": "730cb4bea3e3cf31703ffde1beace1ffe97bcdedebefa506cde57cd4d9b2d754",
+      "git_blob_sha1": "a81957df7d5e9adea3eeacda1af389acc8c9a901"
+    }
+  }
+}
