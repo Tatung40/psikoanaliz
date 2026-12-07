@@ -31,6 +31,9 @@ def test_genuine_first_click_fullcov_persons_exports_replay_and_cache(case,tmp_p
  assert [call["function"]for call in rec.calls]==(["analyze","enrich_native"]if not extra else["analyze"])
  assert r["metadata"]["GA/p"]=="WITHHELD"and r["technical"]["fit_calls"]==1 and r["technical"]["Schur_gap"]<1e-8
  people=r["tables"]["Bireyler"];assert not people.Birey.str.contains("original-").any()
+ if not extra:
+  from core.mfrm_zstd import TABLE,NOTE
+  assert TABLE in r["tables"]and NOTE in r["warnings"]
  assert people.iloc[-1][["EAP","Sonsal SS","WLE","WLE SS (beklenen bilgi)"]].isna().all()
  ref=json.loads((d/"R_ANALYTIC_RAW.json").read_text());C=np.array(ref["covariance"]);S=np.sqrt(np.diag(C));V=r["tables"]["Ortak serbest kovaryans"].iloc[:,1:].to_numpy()
  assert np.max(abs(V-C)/np.outer(S,S))<=.001
@@ -46,14 +49,19 @@ def test_genuine_first_click_fullcov_persons_exports_replay_and_cache(case,tmp_p
  code=python_code(manifest);script=bundle(manifest,code);out=exports(r,recipe=script)
  book=pd.read_excel(io.BytesIO(out["files"]["mml_sonuclari.xlsx"]),sheet_name="Bireyler")
  np.testing.assert_allclose(book[["EAP","Sonsal SS","WLE"]],people[["EAP","Sonsal SS","WLE"]],atol=1e-12,rtol=0,equal_nan=True)
+ if not extra:
+  zbook=pd.read_excel(io.BytesIO(out["files"]["mml_sonuclari.xlsx"]),sheet_name=TABLE[:31])
+  pd.testing.assert_frame_equal(zbook,r["tables"][TABLE],check_dtype=False,atol=1e-12,rtol=0)
  with zipfile.ZipFile(io.BytesIO(out["files"]["mml_raporu.docx"]))as z:assert "örnekleme kapsaması"in z.read("word/document.xml").decode()
  with zipfile.ZipFile(io.BytesIO(out["zip"]))as z:
   assert "Bireyler.csv"in z.namelist()and"reproducible/analysis.py"in z.namelist()
  with zipfile.ZipFile(io.BytesIO(script))as z:z.extractall(tmp_path)
- (tmp_path/"analysis.py").write_text(code+"\nresults[0]['tables']['Bireyler'].to_csv('actual.csv',index=False)\n")
+ extra_code=""if extra else"\nresults[-1]['tables']["+repr(TABLE)+"].to_csv('actual_zstd.csv',index=False)\n"
+ (tmp_path/"analysis.py").write_text(code+"\nresults[0]['tables']['Bireyler'].to_csv('actual.csv',index=False)\n"+extra_code)
  done=subprocess.run([sys.executable,"analysis.py"],cwd=tmp_path,env=dict(os.environ,PYTHONPATH=""),capture_output=True,text=True,timeout=90)
  assert done.returncode==0,done.stderr[-2000:]
  pd.testing.assert_frame_equal(pd.read_csv(tmp_path/"actual.csv"),people,check_dtype=False,atol=1e-8,rtol=0)
+ if not extra:pd.testing.assert_frame_equal(pd.read_csv(tmp_path/"actual_zstd.csv"),r["tables"][TABLE],check_dtype=False,atol=1e-8,rtol=0)
  def forbidden(*a,**k):raise AssertionError("No refit on rerun, graph or export")
  monkeypatch.setattr(M.K,"fit",forbidden)
  assert UI.current_result(data,"person","item","rater","score",extra)is cached
