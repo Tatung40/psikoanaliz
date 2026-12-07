@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "phase": "WAIT_POSTMERGE_MAIN_CI_THEN_SHARED_FOUNDATION_RECOVERY",
+  "branch": "development/global-r-parity-fourth",
+  "base": "75290413d52706f4a80fd125d70be659155804ec",
+  "PR267": {
+    "merged": true,
+    "approved_head": "2dcc5cbe83aff441259024bb6c5baa9450df8dd3",
+    "merge_SHA": "75290413d52706f4a80fd125d70be659155804ec",
+    "tested_and_merged_tree": "2ee242a85f4cf7a5e39f58f4e605395b203b90c7",
+    "PR_workflows_success": 16,
+    "PR_checks_success": 19,
+    "intentional_push_only_skip": 1,
+    "main_runs": [
+      47858729770,
+      47858729812,
+      47858729708
+    ],
+    "main_CI": "IN_PROGRESS last actual observation; not yet certified green"
+  },
+  "inventory_counts": {
+    "AVAILABLE AND VALIDATED": 310,
+    "REQUIRES INFERENTIAL VALIDATION": 101,
+    "NOT APPLICABLE": 8,
+    "METHODOLOGICALLY UNDEFINED": 13,
+    "AVAILABLE WITH LIMITED EVIDENCE": 209,
+    "UNSUPPORTED RUNTIME": 48,
+    "REQUIRES NUMERICAL VALIDATION": 10
+  },
+  "CPU": {
+    "source": "MASTER_THIRD_CPU_LEDGER.json",
+    "original_CPU_seconds": 7200,
+    "spent_CPU_seconds": 365.00104859299995,
+    "remaining_CPU_seconds": 6834.998951407,
+    "new_scientific_CPU_seconds": 0,
+    "no_reset": true
+  },
+  "new_recovered_cells": [],
+  "next": "Verify all mandatory main75290413 CI SUCCESS before any new scientific/production execution. Then select only an actually untried, independently justified, bounded prerequisite route; persist protocol and raw before parsing. No automatic merge of a future PR.",
+  "global_scientific_closure": false
+}

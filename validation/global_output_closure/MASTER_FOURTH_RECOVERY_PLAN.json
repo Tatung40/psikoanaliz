@@ -1,0 +1,280 @@
+{
+  "schema": 1,
+  "status": "PROSPECTIVE_READONLY_TRIAGE; POST-MERGE MAIN CI PENDING; NO NEW SCIENTIFIC EXECUTION",
+  "base": "75290413d52706f4a80fd125d70be659155804ec",
+  "policy": "validation/SCIENTIFIC_CERTIFICATION_POLICY.md",
+  "historical_inventory_counts": {
+    "AVAILABLE AND VALIDATED": 310,
+    "REQUIRES INFERENTIAL VALIDATION": 101,
+    "NOT APPLICABLE": 8,
+    "METHODOLOGICALLY UNDEFINED": 13,
+    "AVAILABLE WITH LIMITED EVIDENCE": 209,
+    "UNSUPPORTED RUNTIME": 48,
+    "REQUIRES NUMERICAL VALIDATION": 10
+  },
+  "historical_inferential_total": 101,
+  "clusters": {
+    "conditional_vs_estimated_item_person_intervals": {
+      "foundation": "Exact exponential-family score-distribution inversion versus nuisance-estimated repeated-calibration coverage.",
+      "reuse": "Existing exact known-item Rasch/RSM endpoint proof and partial-mask convolution; no new R or enumeration.",
+      "analytical_first": "Prove coverage for the actual known-item pivot and refusal/extreme rules; compare target to each historical cell before promotion.",
+      "blocker": "The seven historical cells request different estimators/repeated-calibration coverage. Exact known-item inversion is not their substitute.",
+      "count": 7,
+      "cell_ids": [
+        "IRT|RSM|MAP|rsm_se_frozen_sigma_point/complete_nonextreme|frequentist_person_CI95",
+        "IRT|RSM|MAP|rsm_se_frozen_sigma_point/complete_extreme|frequentist_person_CI95",
+        "IRT|RSM|MAP|rsm_se_frozen_sigma_point/partial_observed|frequentist_person_CI95",
+        "IRT|RSM|MLE|rsm_se_frozen_sigma_point/complete_nonextreme|frequentist_person_CI95",
+        "IRT|RSM|MLE|rsm_se_frozen_sigma_point/partial_observed|frequentist_person_CI95",
+        "IRT|RSM|EAPsum|rsm_se_frozen_sigma_point/complete_nonextreme|frequentist_person_CI95",
+        "IRT|RSM|EAPsum|rsm_se_frozen_sigma_point/complete_extreme|frequentist_person_CI95"
+      ]
+    },
+    "fixed_item_WLE_regions": {
+      "foundation": "Estimating-equation sampling law; Fisher information, weighted curvature and sampling covariance are different objects.",
+      "reuse": "Existing M255 and EFA R numerical evidence at its exact coordinate/estimand scope.",
+      "analytical_first": "Establish the actual estimating equation and sampling target before any region claim.",
+      "blocker": "Numerical WLE agreement alone does not prove finite-sample confidence-region coverage; no person-row uploads.",
+      "count": 2,
+      "cell_ids": [
+        "MIRT|M255_fixed_GPCM2D|WLE|existing32_complete|frequentist_person_confidence_region95",
+        "MIRT|EFA_fixed_GPCM2D|WLE|existing32_complete|frequentist_person_confidence_region95"
+      ]
+    },
+    "unidimensional_item_intervals": {
+      "foundation": "Joint item/nuisance likelihood or posterior, identification and interval estimand.",
+      "reuse": "Existing ML/MAP covariance, profile/one-step/C(alpha) and exact archived coverage only at matching scopes.",
+      "analytical_first": "Separate posterior credible intervals, asymptotic sampling intervals and finite-sample coverage; check boundary/regularity assumptions.",
+      "blocker": "No posterior-curvature-to-sampling substitution. All 4PL c/d and failed Wald restrictions remain closed.",
+      "count": 25,
+      "cell_ids": [
+        "IRT|1PL_fixed|MAP|regular_complete_outside_registered_inference_scope|item_b_Wald_CI95",
+        "IRT|1PL_common|MAP|regular_complete_outside_registered_inference_scope|item_a_Wald_CI95",
+        "IRT|1PL_common|MAP|regular_complete_outside_registered_inference_scope|item_b_Wald_CI95",
+        "IRT|2PL|MAP|regular_complete_outside_registered_inference_scope|item_a_Wald_CI95",
+        "IRT|2PL|MAP|regular_complete_outside_registered_inference_scope|item_b_Wald_CI95",
+        "IRT|3PL|ML|regular_complete_outside_registered_inference_scope|item_a_Wald_CI95",
+        "IRT|3PL|ML|regular_complete_outside_registered_inference_scope|item_b_Wald_CI95",
+        "IRT|3PL|ML|regular_complete_outside_registered_inference_scope|item_c_Wald_CI95",
+        "IRT|3PL|MAP|regular_complete_outside_registered_inference_scope|item_b_Wald_CI95",
+        "IRT|3PL|MAP|regular_complete_outside_registered_inference_scope|item_c_Wald_CI95",
+        "IRT|4PL|ML|regular_complete_outside_registered_inference_scope|item_a_Wald_CI95",
+        "IRT|4PL|ML|regular_complete_outside_registered_inference_scope|item_b_Wald_CI95",
+        "IRT|4PL|ML|regular_complete_outside_registered_inference_scope|item_c_Wald_CI95",
+        "IRT|4PL|ML|regular_complete_outside_registered_inference_scope|item_d_Wald_CI95",
+        "IRT|4PL|MAP|regular_complete_outside_registered_inference_scope|item_a_Wald_CI95",
+        "IRT|4PL|MAP|regular_complete_outside_registered_inference_scope|item_b_Wald_CI95",
+        "IRT|4PL|MAP|regular_complete_outside_registered_inference_scope|item_c_Wald_CI95",
+        "IRT|4PL|MAP|regular_complete_outside_registered_inference_scope|item_d_Wald_CI95",
+        "IRT|GRM|ML|other_regular_complete|item_discrimination_Wald_CI95",
+        "IRT|GRM|ML|other_regular_complete|item_thresholds_Wald_CI95",
+        "IRT|PCM|ML|other_regular_complete|item_steps_Wald_CI95",
+        "IRT|GPCM|ML|other_regular_complete|item_discrimination_Wald_CI95",
+        "IRT|GPCM|ML|other_regular_complete|item_steps_Wald_CI95",
+        "IRT|NRM|ML|other_regular_complete|item_category_slopes_Wald_CI95",
+        "IRT|NRM|ML|other_regular_complete|item_category_intercepts_Wald_CI95"
+      ]
+    },
+    "joint_MIRT_item_intervals": {
+      "foundation": "Full identified item/latent joint information and nuisance elimination.",
+      "reuse": "Validated 2D/3D full covariance and free-correlation masks.",
+      "analytical_first": "Review regularity and target contrasts without rerunning calibrations; shared future designs must preserve identification and missingness.",
+      "blocker": "Covariance equality is not a confidence-region/coverage certificate. Expensive MIRT campaigns need owner approval.",
+      "count": 24,
+      "cell_ids": [
+        "MIRT|M2PL2D_CFA|ML|complete|item_CI95",
+        "MIRT|M2PL2D_CFA|ML|partial|item_CI95",
+        "MIRT|M2PL3D_CFA|ML|complete|item_CI95",
+        "MIRT|M2PL3D_CFA|ML|partial|item_CI95",
+        "MIRT|MGRM2D_CFA|ML|complete|item_CI95",
+        "MIRT|MGRM2D_CFA|ML|partial|item_CI95",
+        "MIRT|MGRM3D_CFA|ML|complete|item_CI95",
+        "MIRT|MGRM3D_CFA|ML|partial|item_CI95",
+        "MIRT|MGPCM2D_CFA|ML|complete|item_CI95",
+        "MIRT|MGPCM2D_CFA|ML|partial|item_CI95",
+        "MIRT|MGPCM3D_CFA|ML|complete|item_CI95",
+        "MIRT|MGPCM3D_CFA|ML|partial|item_CI95",
+        "MIRT|MPCM2D_CFA|ML|complete|item_CI95",
+        "MIRT|MPCM2D_CFA|ML|partial|item_CI95",
+        "MIRT|MPCM3D_CFA|ML|complete|item_CI95",
+        "MIRT|MPCM3D_CFA|ML|partial|item_CI95",
+        "MIRT|MRasch2D_CFA|ML|complete|item_CI95",
+        "MIRT|MRasch2D_CFA|ML|partial|item_CI95",
+        "MIRT|MRasch3D_CFA|ML|complete|item_CI95",
+        "MIRT|MRasch3D_CFA|ML|partial|item_CI95",
+        "MIRT|MNRM2D_CFA|ML|complete|item_CI95",
+        "MIRT|MNRM2D_CFA|ML|partial|item_CI95",
+        "MIRT|MNRM3D_CFA|ML|complete|item_CI95",
+        "MIRT|MNRM3D_CFA|ML|partial|item_CI95"
+      ]
+    },
+    "estimated_item_linking_delta": {
+      "foundation": "Implicit linking estimating equations and genuine form-specific joint sampling covariance.",
+      "reuse": "Actual PCM/GRM/GPCM and binary linking numerical evidence; independent cohorts only where documented.",
+      "analytical_first": "Verify differentiability, anchors, identification and cohort dependence before asymptotic interpretation.",
+      "blocker": "No finite-sample link coverage from the delta identity; 3PL matched-form covariance prerequisite failed. No diagonal/MAP/fabricated cross-form covariance.",
+      "count": 8,
+      "cell_ids": [
+        "Equating|2PL|Haebara|matched_anchor_complete|link_confidence_region95",
+        "Equating|2PL|Stocking-Lord|matched_anchor_complete|link_confidence_region95",
+        "Equating|3PL|Haebara|matched_anchor_complete|link_confidence_region95",
+        "Equating|3PL|Stocking-Lord|matched_anchor_complete|link_confidence_region95",
+        "Equating|GRM|Haebara|matched_anchor_complete|link_confidence_region95",
+        "Equating|GRM|Stocking-Lord|matched_anchor_complete|link_confidence_region95",
+        "Equating|GPCM|Haebara|matched_anchor_complete|link_confidence_region95",
+        "Equating|GPCM|Stocking-Lord|matched_anchor_complete|link_confidence_region95"
+      ]
+    },
+    "observed_score_interval": {
+      "foundation": "Functional of independent or paired frequency tables; endpoint-specific sampling law.",
+      "reuse": "17200 independent EG pairs /84 endpoints and explicit four finite populations, pointwise scopes ONLY; no repeat.",
+      "analytical_first": "Seek exact pivots or finite-population identities; establish scope match. Do not extend independent EG evidence to paired SG, NEAT, kernels or generic populations.",
+      "blocker": "The seven historical rows remain broader than the four qualified EG profiles. No universal promotion or redundant MC.",
+      "count": 7,
+      "cell_ids": [
+        "Equating|observed_score|EG_linear|registered_frequency_input|equated_score_CI95",
+        "Equating|observed_score|SG_linear|registered_frequency_input|equated_score_CI95",
+        "Equating|observed_score|EG_equipercentile|registered_frequency_input|equated_score_CI95",
+        "Equating|observed_score|SG_equipercentile|registered_frequency_input|equated_score_CI95",
+        "Equating|observed_score|kernel_EG|registered_frequency_input|equated_score_CI95",
+        "Equating|observed_score|kernel_SG|registered_frequency_input|equated_score_CI95",
+        "Equating|observed_score|kernel_NEAT|registered_frequency_input|equated_score_CI95"
+      ]
+    },
+    "nested_interaction_LR": {
+      "foundation": "Nested likelihood comparison, model rank and validity of null reference.",
+      "reuse": "New actual complete/missing base/full joint information, exact TAM design constraints and LR identities.",
+      "analytical_first": "First check that the matched fixed-grid objective is a normalized probability likelihood. With weights w_q(eta), summing all response probabilities gives M(eta)=sum_q w_q(eta). An eta-dependent unnormalized mass requires separate null-law justification; ordinary Wilks cannot simply be assumed. This is a prerequisite audit, not a new quadrature-method implementation.",
+      "blocker": "No chi-square p-value from LR numerical agreement/rank6 alone. Finite-sample Type-I gates unchanged; no causal claim or new upstream-defect claim.",
+      "count": 2,
+      "cell_ids": [
+        "MFRM|TAM_three_facet_RSM|MML|connected_complete|interaction_LR_p",
+        "MFRM|TAM_three_facet_RSM|MML|connected_missing_cells|interaction_LR_p"
+      ]
+    },
+    "nominal_fit_null": {
+      "foundation": "Precisely defined nominal goodness-of-fit/score-test null with label invariance and fitted nuisance effects.",
+      "reuse": "Existing distinct fixed-score G2/X2 and category-weighted EAPsum evidence.",
+      "analytical_first": "Find actual documented independent R statistic for the exact requested null before numerical execution.",
+      "blocker": "Ordinal S-X2 or G2 may not replace an unresolved nominal score test; refit/null size gates remain.",
+      "count": 4,
+      "cell_ids": [
+        "IRT|NRM|nominal_G2|complete_nominal|item_fit_p",
+        "IRT|NRM|nominal_score_test|complete_nominal|item_fit_p",
+        "IRT|NRM|nominal_G2|partial_nominal|item_fit_p",
+        "IRT|NRM|nominal_score_test|partial_nominal|item_fit_p"
+      ]
+    },
+    "imputation_sampling_variance": {
+      "foundation": "Observed-data sampling variation and missing-information propagation.",
+      "reuse": "Existing deterministic-imputation numerical certificates only.",
+      "analytical_first": "State which stochastic model/variance target is identified. Deterministic completed-data analysis omits missing-information variability.",
+      "blocker": "No fabricated single-imputation CI; Rubin pooling is a separate implemented/validated feature, not automatic relabeling.",
+      "count": 12,
+      "cell_ids": [
+        "MissingData|single_imputed_analysis|mean|incomplete_input|sampling_SE_after_imputation",
+        "MissingData|single_imputed_analysis|mean|incomplete_input|CI95_after_imputation",
+        "MissingData|single_imputed_analysis|median|incomplete_input|sampling_SE_after_imputation",
+        "MissingData|single_imputed_analysis|median|incomplete_input|CI95_after_imputation",
+        "MissingData|single_imputed_analysis|mode|incomplete_input|sampling_SE_after_imputation",
+        "MissingData|single_imputed_analysis|mode|incomplete_input|CI95_after_imputation",
+        "MissingData|single_imputed_analysis|KNN|incomplete_input|sampling_SE_after_imputation",
+        "MissingData|single_imputed_analysis|KNN|incomplete_input|CI95_after_imputation",
+        "MissingData|single_imputed_analysis|deterministic_regression|incomplete_input|sampling_SE_after_imputation",
+        "MissingData|single_imputed_analysis|deterministic_regression|incomplete_input|CI95_after_imputation",
+        "MissingData|single_imputed_analysis|normal_EM|incomplete_input|sampling_SE_after_imputation",
+        "MissingData|single_imputed_analysis|normal_EM|incomplete_input|CI95_after_imputation"
+      ]
+    },
+    "DIF_null_FWER_power": {
+      "foundation": "Null exchangeability/model specification, nuisance impact, purification and multiplicity.",
+      "reuse": "Existing numerical and screening-only certificates plus exact matching archived inference.",
+      "analytical_first": "Use exact conditional/randomization laws only when their conditioning and exchangeability assumptions truly apply; keep Raju IRT-based.",
+      "blocker": "Heterogeneous discrimination/impact invalidates blanket confirmatory promotion. No borrowing FWER/power across methods.",
+      "count": 10,
+      "cell_ids": [
+        "DIF|binary|MH|impact_heterogeneous_discrimination|confirmatory_DIF_decision",
+        "DIF|binary|LR|impact_heterogeneous_discrimination|confirmatory_DIF_decision",
+        "DIF|ordinal|Mantel|impact_heterogeneous_discrimination|confirmatory_DIF_decision",
+        "DIF|ordinal|ordinal_LR|impact_heterogeneous_discrimination|confirmatory_DIF_decision",
+        "DIF|ordinal|fixed_anchor_GRM_LR|impact_heterogeneous_discrimination|confirmatory_DIF_decision",
+        "DIF|2PL|Wald|impact_heterogeneous_discrimination|confirmatory_DIF_decision",
+        "DIF|1PL_free_sigma|Lord|impact_heterogeneous_discrimination|confirmatory_DIF_decision",
+        "DIF|2PL|Lord|impact_heterogeneous_discrimination|confirmatory_DIF_decision",
+        "DIF|binary|SIBTEST|impact_heterogeneous_discrimination|confirmatory_DIF_decision",
+        "DIF|binary|Raju|impact_heterogeneous_discrimination|confirmatory_DIF_decision"
+      ]
+    }
+  },
+  "partition_invariants": {
+    "all_101_exactly_once": true,
+    "counts_sum": 101,
+    "no_status_changed": true
+  },
+  "priority_queue": [
+    {
+      "rank": 1,
+      "target": "Remaining 10 numerical",
+      "cells": [
+        "MIRT|MNRM3D_CFA|ML|partial|full_item_covariance",
+        "MIRT|MNRM3D_CFA|ML|partial|item_SE_vector",
+        "Equating|3PL|Haebara|matched_anchor_complete|link_SE_A",
+        "Equating|3PL|Haebara|matched_anchor_complete|link_SE_B",
+        "Equating|3PL|Haebara|matched_anchor_complete|link_covariance_AB",
+        "Equating|3PL|Stocking-Lord|matched_anchor_complete|link_SE_A",
+        "Equating|3PL|Stocking-Lord|matched_anchor_complete|link_SE_B",
+        "Equating|3PL|Stocking-Lord|matched_anchor_complete|link_covariance_AB",
+        "IRT|NRM|nominal_score_test|complete_nominal|item_fit_statistic",
+        "IRT|NRM|nominal_score_test|partial_nominal|item_fit_statistic"
+      ],
+      "action": "Read-only prerequisite/source audit first. 6 binary3PL link covariance require new justified valid matched-form evidence; 2 partialMNRM bound failures preserved; 2 nominal score-test targets need documented exact R null. No replay of closed failed attempts."
+    },
+    {
+      "rank": 2,
+      "target": "48 runtime",
+      "cell_count": 48,
+      "groups": {
+        "inference_dependent_Wald_CI": 31,
+        "partial_3PL_4PL_curvature": 14,
+        "GTheory_unvalidated_feature_scopes": 3
+      },
+      "action": "Reuse known covariance/calibration for exact matching scopes. Keep partial3PL failures and all4PL restrictions. New general GTheory feature expansion needs separate design/implementation approval; classify rather than manufacture availability."
+    },
+    {
+      "rank": 3,
+      "target": "101 inference",
+      "action": "Shared foundations above. Analytical proofs first, then exact-scope archived evidence; no new MC merely to fill a count."
+    }
+  ],
+  "precision": {
+    "unit": "Independent dataset/form-pair cluster, not bootstrap replicate/person/score.",
+    "original_gate_source": "validation/mega_scientific_closure_iii/INFERENCE_PLANNING.json",
+    "MCSE_formula": "sd(Z_dataset)/sqrt(R)",
+    "replication_rule": "ceil(Var(Z_dataset)/epsilon^2), plus original acceptance, tail, refusal and simultaneous endpoint rules; precision count alone is not power or certification.",
+    "MCSE_004_worst_case_R": 15625,
+    "MCSE_004_at_p095_example_R": 2969,
+    "universal_replication_requirement": false,
+    "new_MC": 0
+  },
+  "ledger": {
+    "source": "MASTER_THIRD_CPU_LEDGER.json",
+    "original_CPU_seconds": 7200,
+    "spent_CPU_seconds": 365.00104859299995,
+    "remaining_CPU_seconds": 6834.998951407,
+    "new_scientific_CPU_seconds": 0,
+    "no_reset": true
+  },
+  "preservation": {
+    "all_historical_failures": true,
+    "archive_hashes": true,
+    "threshold_relaxations": 0,
+    "inferential_promotions": 0,
+    "new_calibrations": 0,
+    "new_R": 0,
+    "new_MC": 0,
+    "research_theorem_implementation": false,
+    "Claude4PL_untouched": true,
+    "blocked_sensitive_upload_not_retried": true
+  },
+  "next": "Verify all mandatory main75290413 CI SUCCESS before any new scientific/production execution. Then select only an actually untried, independently justified, bounded prerequisite route; persist protocol and raw before parsing. No automatic merge of a future PR."
+}
