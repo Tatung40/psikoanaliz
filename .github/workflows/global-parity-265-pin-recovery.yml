@@ -1,0 +1,49 @@
+name: Global parity265 exact reversible DIF source compatibility no fits
+on:
+  push:
+    branches: [development/global-parity-265-pin-recovery]
+    paths: ['validation/global_output_closure/MASTER_PIN_COMPATIBILITY_REQUEST.json']
+permissions: {contents: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1'}
+jobs:
+  affected-source-guards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: python -m pip install -r requirements.txt
+      - name: Only failed pin regressions plus unchanged cached scalar reference and negative guards
+        run: >-
+          python -m pytest -q --junitxml=validation-output/master/pin_recovery/pytest.xml
+          tests/test_mirt_core_integrity.py::test_all_historical_evidence_and_owned_model_sources_preserved
+          tests/test_mirt_phase3_closure.py::test_reference_configuration_amendment_reverses_exactly_and_all_pins_pass
+          tests/test_non_dif_irt_closure.py::test_original_certificates_adapter_q1_manifest_and_dif_unchanged
+          tests/test_master_dif_precision.py::test_all225_completed_independent_Rmpfr_values
+          tests/test_master_dif_source_amendment.py
+      - name: Current fixed-point audit after validation-only guard changes
+        run: python validation/global_output_closure/second_review_imports.py
+      - name: Collect current audit only, no canonical or numerical rerun
+        run: |
+          python - <<'PY'
+          import gzip,json,hashlib
+          from pathlib import Path
+          source=Path("validation-output/master/second_review");out=Path("validation-output/master/pin_recovery");out.mkdir(parents=True,exist_ok=True)
+          for src,name in (("SUMMARY.json","MASTER_POST_CI_IMPORT_SUMMARY.json"),("DYNAMIC_IMPORT_REVIEW.json","MASTER_POST_CI_IMPORT_REVIEW.json"),("TRANSITIVE_INVENTORY.json","MASTER_POST_CI_TRANSITIVE_INVENTORY.json.gz")):
+           b=(source/src).read_bytes()
+           if name.endswith(".gz"):b=gzip.compress(b,mtime=0)
+           (out/name).write_bytes(b)
+          PY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: master265-pin-compatibility, path: validation-output/master/pin_recovery}
+      - name: Exact audit metadata bytes only
+        run: |
+          python - <<'PY'
+          import base64,hashlib,json
+          from pathlib import Path
+          for p in sorted(Path("validation-output/master/pin_recovery").glob("MASTER*.json*")):
+           b=p.read_bytes();s=base64.b64encode(b).decode();chunks=[s[i:i+48000]for i in range(0,len(s),48000)]
+           for i,c in enumerate(chunks):print("PIN_RECOVERY_CHUNK="+json.dumps(dict(path="validation/global_output_closure/"+p.name,index=i,total=len(chunks),sha256=hashlib.sha256(b).hexdigest(),bytes=len(b),base64=c)),flush=True)
+          PY

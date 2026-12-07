@@ -16,6 +16,28 @@
         "evidence_impact": {
           "validation/ordinal_dif_total_rest, validation/ordinal_dif_impact_zero": "assessed from archived records without rerunning: 0 omnibus LR within 1e-4 of the chi2(2) .05 critical value (Newton polish changes LR by ~1e-6, no decision can flip); 6 of 60,000 archived LR values were exactly 0 (clipped); at most those analyses would become invalid instead of non-rejections, changing any archived rate by <= 6/2500 = .0024. Archived FWER/FDR conclusions (ordinal inflation under impact) are unchanged; the records remain evidence for the recorded source only."
         }
+      },
+      {
+        "from_sha256": "33b88e528f09dd6616662406acb967eee29d5602",
+        "to_sha256": "cb80526eea15dc26fc8eb7954c0e7a5f793199d1",
+        "digest": "git blob (sha1)",
+        "branch": "development/global-r-parity-final",
+        "changes": [
+          "Cancellation-stable expm1 Nagelkerke R2 and algebraically identical direct delta_R2 only; independently verified against225completed Rmpfr values.",
+          "No logistic fit, LR/p, matching, missing-response, purification, classification threshold, multiplicity or non-DIF model change."
+        ],
+        "evidence_impact": "MASTER_DIF_SCALAR_SOURCE_AMENDMENT.json records exact reversible replacements to original33b88e5 baseline, SHA256 of the unchanged independent Rmpfr reference, unchanged1e-12relative/1e-300absolute gates, and mandatory negative mutation tests. Historical source/ownership/NON_DIF pins remain untouched; existing256-value independent R regression remains mandatory. No new R/calibration/MC and no inference certificate."
+      },
+      {
+        "from_sha256": "c85d46884d151db6ecf5869e7346e166b29ab1b4f01ad7dff2aebd6b47295b0b",
+        "to_sha256": "dfefe8d2edee5664d31cf6f4cee94f2f4e533358ef78d69e6df06d4903f1d093",
+        "digest": "sha256 bytes",
+        "branch": "development/global-r-parity-final",
+        "changes": [
+          "Cancellation-stable expm1 Nagelkerke R2 and algebraically identical direct delta_R2 only; independently verified against225completed Rmpfr values.",
+          "No logistic fit, LR/p, matching, missing-response, purification, classification threshold, multiplicity or non-DIF model change."
+        ],
+        "evidence_impact": "MASTER_DIF_SCALAR_SOURCE_AMENDMENT.json records exact reversible replacements to original33b88e5 baseline, SHA256 of the unchanged independent Rmpfr reference, unchanged1e-12relative/1e-300absolute gates, and mandatory negative mutation tests. Historical source/ownership/NON_DIF pins remain untouched; existing256-value independent R regression remains mandatory. No new R/calibration/MC and no inference certificate."
       }
     ],
     "core/irt_binary_persons.py": [

@@ -1,0 +1,13 @@
+{
+  "revision": 1,
+  "phase": "EXACT_REVERSIBLE_DIF_SCALAR_AMENDMENT_ONLY",
+  "source": "acd6ed77a485278c887ba5615e01ef31cdfb7c75",
+  "failed_runs": [
+    47741277140,
+    47741277206
+  ],
+  "no_R": true,
+  "no_fits": true,
+  "no_scoring": true,
+  "historical_hashes_unchanged": true
+}
