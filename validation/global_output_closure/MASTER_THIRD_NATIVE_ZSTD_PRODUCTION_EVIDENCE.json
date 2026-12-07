@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "passed": true,
+  "run": 47800150031,
+  "job": 146563796343,
+  "source": "f7c05cfe9ac4e884380b9e4d5936653b7bd526e8",
+  "tests": 1,
+  "seconds": 4.37,
+  "firstclick_fits": 1,
+  "replay_fits": 1,
+  "checks": [
+    "actual Native GH first click has analyze then proof-locked ZSTD producer",
+    "XLSX cell strings and exact facet IDs; CSV schema",
+    "numeric parameter/covariance/ZSTD fresh-process replay1e-8",
+    "no refit rerun/plot cache"
+  ],
+  "initial_reader_failure_preserved": "MASTER_THIRD_NATIVE_ZSTD_READER_FAILURE.json",
+  "initial_failed_test_fit_calls": 1
+}

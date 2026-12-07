@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "phase": "PROSPECTIVE_ONE_NEW_MATCHED_COMPLETE_3PL_FORM_PAIR",
+  "targets": [
+    "Equating|3PL|Haebara|matched_anchor_complete|link_SE_A",
+    "Equating|3PL|Haebara|matched_anchor_complete|link_SE_B",
+    "Equating|3PL|Haebara|matched_anchor_complete|link_covariance_AB",
+    "Equating|3PL|Stocking-Lord|matched_anchor_complete|link_SE_A",
+    "Equating|3PL|Stocking-Lord|matched_anchor_complete|link_SE_B",
+    "Equating|3PL|Stocking-Lord|matched_anchor_complete|link_covariance_AB"
+  ],
+  "rationale": "Old split N1500/J12 forms failed an actual guessing-bound prerequisite. This is one NEW prospectively fixed, higher-information independent complete-form pair, not a retry or relabeling of old failed data. No successful fit repeated.",
+  "N": 6000,
+  "J": 8,
+  "seed_X": 2026120704,
+  "seed_Y": 2026120705,
+  "true_a": [
+    1.8,
+    1.9,
+    2,
+    2.1,
+    2.2,
+    2.3,
+    2.4,
+    2.5
+  ],
+  "true_b": [
+    -1.4,
+    -1,
+    -0.6,
+    -0.2,
+    0.2,
+    0.6,
+    1,
+    1.4
+  ],
+  "true_c": [
+    0.12,
+    0.13,
+    0.14,
+    0.15,
+    0.16,
+    0.17,
+    0.18,
+    0.19
+  ],
+  "form_B": {
+    "A": 1.15,
+    "B": 0.25,
+    "a": "a/A",
+    "b": "A*b+B",
+    "c": "unchanged"
+  },
+  "calibration": "Independent disjoint synthetic cohorts; fixed N01/GH61/ML/no priors/free all a,b,c/original bounds a[.1,5],b[-6,6],c[0,.5]; Native mirt1.2.0 original EM1000/tol1e-8 once/form. Actual R mirt1.48 probtrace cold analytic-gradient stats::optim L-BFGS-B once/form.",
+  "CPU_reservation_seconds": 900,
+  "Native_CPU_per_form": 120,
+  "R_CPU_per_form": 240,
+  "link_CPU": 60,
+  "serial_prerequisite_stop": true,
+  "gates": {
+    "convergence": true,
+    "strict_interior": true,
+    "calibration_parameter": 0.001,
+    "calibration_objective": 0.001,
+    "score_per_person": 0.00001,
+    "center": 1e-12,
+    "probability": 1e-10,
+    "Jacobian": 1e-8,
+    "condition": 100000000,
+    "SE": "1e-5+.001*abs(R)",
+    "standardized_covariance": 0.001,
+    "Richardson": 0.001
+  },
+  "reference": "Actual equateIRT2.5.2 modIRT(var=,ltparam=FALSE,lparam=FALSE), direc D1/GH30/varAB; exact [c,b,a] package order/full covariance; all8 anchors; cross-form covariance0 justified only by prospective independent generation.",
+  "exclusions": "No MAP/diagonal/cross-form placeholder/CI/SEE/coverage; any calibration or covariance gate failure stops the new pair without retry. Persist all raw BEFORE comparison."
+}

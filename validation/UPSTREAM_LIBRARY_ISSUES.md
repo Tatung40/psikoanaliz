@@ -79,3 +79,12 @@ Scope: the legacy R helper only. Public msq.itemfit calls tam_rcpp_msq_itemfit;
 its compiled implementation has NOT been shown affected. tam.fit has a separate
 posterior-simulation estimand. This finding creates no ZSTD/p-value certificate
 and does not establish a current production defect. No maintainer contacted.
+
+
+## TAM4.3-25 fixed-evaluation API and finite-grid likelihood
+Source pin ca84c6e6f8c0f4313811a40e59dbe43e6db9eac6. Actual fixed-only probes47796809482,47798456939,47799761876 used no optimizer/calibration.
+- `est.variance=FALSE` standardizes the latent variance to1: documented API behavior, not a mathematical defect.
+- R/tam_mml_mstep_regression.R (blob5c89278e584fe594a6a21e463840ee0d28412a72) adds eps1e-10 after setting fixed variance. Observed fixed-entry drift1.00000008274037e-10; the documented userfct.variance callback imposes the intended exact fixed value. This is a narrowly reproduced fixed-constraint perturbation, not evidence that every free-variance fit fails.
+- R/tam_mml_inits_beta.R (bloba322d089a8b894cbc47d55ced7ac6ac8707553c5) initializes beta to0 unless beta.inits is supplied; beta.fixed alone does not initialize the first E-step. A one-E-step fixed likelihood must specify both. API initialization limitation; no forced convergence claim.
+- R/tam_stud_prior.R uses unnormalized dnorm values and likelihood includes thetawidth. Its finite-grid ML objective differs from a prior renormalized over the truncated grid when latent mean/variance vary. A normalized-grid or GH estimator is a different numerical objective, not an interchangeable TAM certificate.
+Correctly initialized all-fixed public TAM::tam.mml: parameter drift0, probability gap4.9960036108132e-16. No failed TAM3000-iteration attempt was rerun. Evidence MASTER_THIRD_TAM_FIXED_EVIDENCE.json and third_tam_fixed_probe.R; maintainer not contacted.

@@ -2,16 +2,16 @@
   "schema": 1,
   "original_authorized_CPU_seconds": 7200,
   "carried_spent_CPU_seconds": 196.693953841,
-  "measured_new_CPU_seconds": 76.41794699999997,
-  "total_spent_CPU_seconds": 273.11190084099997,
-  "remaining_CPU_seconds": 6926.888099159,
+  "measured_new_CPU_seconds": 76.77400700000001,
+  "total_spent_CPU_seconds": 273.46796084100004,
+  "remaining_CPU_seconds": 6926.532039159,
   "reservations": [
     {
-      "id": "finish_correctly_initialized_fixed_TAM_evaluation",
-      "max_CPU_seconds": 9.272473999999999
+      "id": "one_new_complete_3PL_form_pair",
+      "max_CPU_seconds": 900
     }
   ],
-  "unreserved_CPU_seconds": 6917.615625159,
+  "unreserved_CPU_seconds": 6026.532039159,
   "new_native_masked_calibration_attempts": 1,
   "new_R_optimizer_attempts": 1,
   "new_person_scores": 0,
@@ -53,6 +53,11 @@
       "run": 47798456939,
       "CPU_seconds": 0.319083,
       "phase": "Fixed variance correction verified; one-E-step IC still uses zero initial mean because beta.inits absent. Prior variance drift counterexample complete, reuse."
+    },
+    {
+      "run": 47799761876,
+      "CPU_seconds": 0.35606,
+      "phase": "Correct beta.inits and fixed-variance callback; fixed-parameter TAM identity PASS; no optimizer/calibration"
     }
   ],
   "unused_prior_reservations_released": true,

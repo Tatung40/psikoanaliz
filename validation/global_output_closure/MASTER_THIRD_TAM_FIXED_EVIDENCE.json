@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "source_run": 47799761876,
+  "raw": {
+    "passed": true,
+    "gates": {
+      "fixed_parameter_drift": true,
+      "probability": true,
+      "likelihood": true,
+      "nodes": true
+    },
+    "TAM": "4.3.25",
+    "API": "TAM::tam.mml with documented A/B and all xsi/beta/variance fixed; one E-step only",
+    "logLik": -6599.06236822889,
+    "existing_native_finite_grid_logLik": -6599.06236766046,
+    "likelihood_gap": 5.68430550629273e-7,
+    "probability_gap": 4.9960036108132e-16,
+    "fixed_parameter_drift": 0,
+    "node_gap": 0,
+    "all_parameters_fixed": true,
+    "convergence_claim": false,
+    "new_calibrations": 0,
+    "baseline_fixed_variance_ridge_drift": 1.00000008274037e-10,
+    "fixed_constructor_calls": 1,
+    "cached_previous_variance_counterexample_reused": true,
+    "no_TAM_failed_configuration_repeated": true
+  },
+  "execution": {
+    "CPU_seconds": 0.35606,
+    "wall_seconds": 0.36558465200000967,
+    "returncode": 0
+  },
+  "classification": "Fixed-only public API compatibility, no new calibration or convergence certificate"
+}
