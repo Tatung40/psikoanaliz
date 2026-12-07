@@ -142,7 +142,17 @@ def test_prior_certification_registry_and_interval_policy_unchanged():
 def test_both_production_person_export_calls_use_public_scoring_path():
     source=(ROOT/"ui/irt_python_library_view.py").read_text()
     # Both person exports route through the session scorer; EAP delegates to the public path.
-    assert source.count("_person_table(saved,x.to_numpy(),model,ids,person_method)")==2
+    import ast
+    calls=[node for node in ast.walk(ast.parse(source))
+           if isinstance(node,ast.Call) and isinstance(node.func,ast.Name)
+           and node.func.id=="_person_table"]
+    assert len(calls)==2
+    expected=("saved","x.to_numpy()","model","ids","person_method")
+    assert all(tuple(ast.unparse(arg) for arg in call.args)==expected for call in calls)
+    # Explicit nominal score weights are required on the first-click path.
+    # They do not change the shared binary scoring route or its inference gates.
+    assert sorted(tuple((kw.arg,ast.unparse(kw.value)) for kw in call.keywords)
+                  for call in calls)==[(),(("score_weights","score_weights"),)]
     assert "people=binary_person_abilities(saved['outcome'],responses,identifiers=identifiers)" in source
     assert "bundle_key=(saved['key'],SCORING_VERSION,person_method)" in source
 

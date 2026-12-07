@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "phase": "TARGETED_SOURCE_REGRESSION_PASS_REQUIRED_CI_NEXT",
+  "base": "771129000ab121240bc6685f0c228bcb2fee1e25",
+  "branch": "development/global-r-parity-recovery-84",
+  "main_ci": {
+    "run": 47751278412,
+    "job": 146404433869,
+    "passed": 2565,
+    "failed": 1,
+    "skipped": 39
+  },
+  "targeted": {
+    "run": 47775943668,
+    "job": 146483112749,
+    "status": "success",
+    "test_count": 3,
+    "scientific_fits": 0
+  },
+  "confirmed_cause": "Stale exact-source-string count excludes first-click explicit nominal score_weights; both public-scoring calls retain identical positional arguments. AST test preserves two-call requirement and checks keyword exactly.",
+  "scientific_cpu_spent_seconds": 196.693953841,
+  "scientific_cpu_remaining_seconds": 7003.306046159,
+  "new_scientific_computation_seconds": 0,
+  "historical_counts": {
+    "VALIDATED": 310,
+    "LIMITED": 183,
+    "numerical_pending": 36,
+    "runtime_restricted": 48,
+    "inferential_pending": 101,
+    "undefined": 13,
+    "NA": 8
+  },
+  "new_recovered_cells": [],
+  "next": [
+    "Required exact-head PR CI",
+    "Owner approval before merge; verify post-merge main green",
+    "Preregister remaining numerical/runtime mechanisms and audit existing 2530 candidates without defect presumption"
+  ],
+  "constraints": [
+    "No blocked graph upload retry",
+    "No repeated successful references",
+    "No 4PL research interference",
+    "No numerical or inference gate changes"
+  ]
+}

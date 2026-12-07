@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "kind": "READ_ONLY_API_PREREQUISITE_AUDIT_NOT_NUMERICAL_CERTIFICATION",
+  "package": "TAM",
+  "source_commit": "ca84c6e6f8c0f4313811a40e59dbe43e6db9eac6",
+  "sources": [
+    {
+      "path": "R/msq.itemfit.R",
+      "blob": "3418ad237630a7f7e8d973261a2f84888b813d57"
+    },
+    {
+      "path": "R/msq.itemfit.R.R",
+      "blob": "c910adb8cce8d06d10c695c8318271800eee3ae0"
+    },
+    {
+      "path": "R/tam.fit.R",
+      "blob": "27e05a853bf7438ddc41309af2b15a2d592b1422"
+    }
+  ],
+  "findings": [
+    "msq.itemfit integrates residual and fourth-moment terms over IRT.posterior and calls tam_rcpp_msq_itemfit; it is not a plug-in EAP residual definition.",
+    "tam.mml.fit simulates posterior node draws (default Nsimul depends on sample size) and returns simulation averages. This is distinct from the deterministic msq.itemfit target.",
+    "The R-only helper contains a fourth-moment reuse pattern in its infit loop; this is a source-review observation, not an independently confirmed numerical defect. The public function uses C++ and requires separate inspection."
+  ],
+  "decision": "WITHHOLD new ZSTD certification until exact production estimand, supported saved-object reconstruction, C++ definition and independent numerical reference match. No calibration or fit-stat computation repeated.",
+  "new_cells": [],
+  "scientific_cpu_seconds": 0
+}
