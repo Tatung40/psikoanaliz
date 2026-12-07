@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "original_protocol": "MASTER_THIRD_3PL_PROTOCOL.json",
+  "initial_run": 47786056883,
+  "scientific_failure": false,
+  "optimizer_attempts_started": 0,
+  "CPU_consumed": 9.422717,
+  "amendment": "Replace missing optional matrixStats::rowMaxs with exactly equivalent base apply(...,1,max); reuse persisted original Jacobian matrix/gap against identical current map. No objective/gradient/estimand/gate change.",
+  "remaining_original_R_CPU_reservation": 410.577283,
+  "resumed_process_hard_CPU": 411,
+  "raw_recovery_artifact": "global-parity-third-3pl-raw",
+  "no_previous_optimizer_or_Hessian_completed": true
+}

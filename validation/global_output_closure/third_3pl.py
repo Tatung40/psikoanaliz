@@ -20,8 +20,8 @@ def prepare():
  write(OUT/"SOURCE_MANIFEST.json",dict(original_run=47541868939,profile=CASE,files=hashes,new_native_calibrations=0,old_R_results_copied=False))
 def run():
  before=resource.getrusage(resource.RUSAGE_CHILDREN);start=time.perf_counter()
- def cap():resource.setrlimit(resource.RLIMIT_CPU,(420,421))
- result=dict(reference_attempted=True,original_budget_reservation_seconds=420,new_native_calibrations=0)
+ def cap():resource.setrlimit(resource.RLIMIT_CPU,(410,411))
+ result=dict(reference_attempted=True,original_budget_reservation_seconds=420,prior_R_CPU_seconds=9.422717,resumed_process_CPU_limit_seconds=410,new_native_calibrations=0)
  try:
   with(OUT/"R_REFERENCE.log").open("w")as log:
    proc=subprocess.run(["Rscript","validation/global_output_closure/third_3pl_reference.R",str(OUT)],stdout=log,stderr=subprocess.STDOUT,timeout=480,preexec_fn=cap)

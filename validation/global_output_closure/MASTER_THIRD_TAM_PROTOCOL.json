@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "package": "TAM",
+  "pinned_source_commit": "ca84c6e6f8c0f4313811a40e59dbe43e6db9eac6",
+  "source_path": "R/msq.itemfit.R.R",
+  "source_blob": "c910adb8cce8d06d10c695c8318271800eee3ae0",
+  "hypothesis": "The legacy R helper reuses the last item's fourth central moment for each item in grouped Infit_t, violating item-order invariance.",
+  "unseen_fixture": "Two four-category items, two posterior nodes, three deterministic mathematical patterns",
+  "independent_reference": "Sum each item's own posterior-integrated kurtosis-minus-variance-squared term, then divide by squared summed posterior variance.",
+  "scope": "Legacy R helper only, not public compiled msq.itemfit; no scientific cell/p-value promotion",
+  "gates": {
+    "point_order_gap": 1e-12,
+    "counterexample_gap_min": 0.000001,
+    "finite_all": true
+  },
+  "max_CPU_seconds": 2,
+  "new_calibrations": 0,
+  "MC": 0
+}

@@ -71,8 +71,13 @@ tryCatch({
    }
   }
  }
- jacobian_gap<-max(abs(A-jacobian(function(z)unlist(map(z)),v)));stopifnot(jacobian_gap<=1e-8)
- save(list(analytic=unname(A),max_gap=jacobian_gap),"R_JACOBIAN.json")
+ if(file.exists(file.path(d,"R_JACOBIAN.json"))){
+  prior_jac<-fromJSON(file.path(d,"R_JACOBIAN.json"));stopifnot(max(abs(A-prior_jac$analytic))<=1e-12,prior_jac$max_gap<=1e-8)
+  jacobian_gap<-prior_jac$max_gap
+ }else{
+  jacobian_gap<-max(abs(A-jacobian(function(z)unlist(map(z)),v)));stopifnot(jacobian_gap<=1e-8)
+  save(list(analytic=unname(A),max_gap=jacobian_gap),"R_JACOBIAN.json")
+ }
 
  patterns<-unique(dat);lookup<-match(apply(dat,1,paste,collapse=":"),apply(patterns,1,paste,collapse=":"));freq<-tabulate(lookup,nbins=nrow(patterns));cache<-new.env(hash=TRUE,parent=emptyenv())
  trace<-function(j,p){
@@ -111,7 +116,7 @@ tryCatch({
    stopifnot(all(is.finite(q)),all(q>=0),max(abs(rowSums(q)-1))<=1e-12)
    P[,j]<-q[,2];ix<-which(obs[,j]==1);logs[ix,]<-logs[ix,,drop=FALSE]+t(log(q[,patterns[ix,j]+1L,drop=FALSE]))
   }
-  zlog<-sweep(logs,2,log(w),"+");mx<-matrixStats::rowMaxs(zlog)
+  zlog<-sweep(logs,2,log(w),"+");mx<-apply(zlog,1,max)
   evidence<-exp(zlog-mx);normalizer<-rowSums(evidence);post<-evidence/normalizer
   value<-sum(freq*(mx+log(normalizer)))
   expected_success<-crossprod(post*freq,success);expected_observed<-crossprod(post*freq,obs)

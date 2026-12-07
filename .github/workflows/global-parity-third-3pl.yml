@@ -26,6 +26,13 @@ jobs:
           path: validation-output/third_old
       - name: Reuse exact successful Native center and information without fit
         run: python validation/global_output_closure/third_3pl.py prepare
+      - name: Recover completed prefix raw without rerunning the Jacobian
+        uses: actions/download-artifact@v4
+        with:
+          name: global-parity-third-3pl-raw
+          run-id: 47786056883
+          github-token: ${{ github.token }}
+          path: validation-output/master/third_3pl
       - name: Single bounded actual R reference
         run: python validation/global_output_closure/third_3pl.py run
       - name: Persist raw evidence before comparison
