@@ -1,5 +1,5 @@
 {
-  "status": "All current eligible numerical profiles integrated and targeted tests passed",
+  "status": "Listed targeted production scopes PASS; final consolidated CI pending",
   "no_automatic_merge": true,
   "tests_not_deleted_or_skipped": true,
   "targets": {
@@ -55,5 +55,41 @@
   },
   "old_failures_preserved": true,
   "historical_TAM_cells_promoted": 0,
-  "historical_inferential_promotions": 0
+  "historical_inferential_promotions": 0,
+  "new_tranche_targets": {
+    "PCM_HB_SL": {
+      "run": 47701282406,
+      "tests": 3,
+      "seconds": 3.52,
+      "passed": true,
+      "itemfits": 0
+    },
+    "NRM_weighted_total": {
+      "run": 47703190596,
+      "tests": 2,
+      "reused_guard_run": 47702806454,
+      "reused_guard_tests": 1,
+      "unique_tests": 3,
+      "seconds": 2.47,
+      "passed": true,
+      "itemfits": 0
+    },
+    "GRM_GPCM_full_ML_link": {
+      "run": 47707088833,
+      "tests": 4,
+      "seconds": 8.19,
+      "reused_source_guard_run": 47706419208,
+      "passed": true,
+      "itemfits": 0
+    },
+    "MFRM_normal_MML": {
+      "run": 47735545415,
+      "job": 146354605061,
+      "tests": 4,
+      "seconds": 7,
+      "passed": true,
+      "software_fit_calls": 4,
+      "R_calls": 0
+    }
+  }
 }

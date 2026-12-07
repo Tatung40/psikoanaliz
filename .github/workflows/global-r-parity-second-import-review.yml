@@ -4,6 +4,7 @@ on:
     branches: [development/global-r-parity-final]
     paths: ['validation/global_output_closure/MASTER_SECOND_IMPORT_REVIEW_REQUEST.json']
 permissions: {contents: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1'}
 jobs:
   static-only:
     runs-on: ubuntu-latest
