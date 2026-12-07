@@ -8,9 +8,9 @@ class SourceInventoryOwnership(unittest.TestCase):
  def test_nested_declarations_belong_to_innermost_function(self):
   source="""outside={"root_marker":1}
 def outer():
- tables={"tables":{"outer_marker":1}}
+ tables={"tables":{},"outer_marker":1}
  def inner():
-  state={"tables":{"inner_marker":1}}
+  state={"tables":{},"inner_marker":1}
   state["coefficients"]=3
   return {"estimate_marker":2}
  return inner()

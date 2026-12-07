@@ -1,0 +1,37 @@
+name: Global parity completed 3PL diagnostic archival only
+on:
+  push:
+    branches: [development/global-r-parity-third]
+    paths: ['validation/global_output_closure/MASTER_THIRD_3PL_ARCHIVE_REQUEST.json']
+permissions: {contents: read, actions: read}
+jobs:
+  cached-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: global-parity-third-3pl-raw
+          run-id: 47786989679
+          github-token: ${{ github.token }}
+          path: validation-output/completed_3pl
+      - name: Read completed diagnostics without numerical work
+        run: |
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          p=Path("validation-output/completed_3pl");records={};hashes={}
+          fields={"R_OPTIM_RAW.json":["convergence","message","counts","seconds","API"],"R_CALIBRATION_DIAGNOSTICS.json":["convergence","parameter_gap","objective_gap","score_at_R","score_at_native","center_gap","likelihood_identity","new_R_calibrations"],"ANALYTIC_GRADIENT_CHECK.json":None,"EXECUTION.json":None,"R_INFORMATION.json":["passed","error"]}
+          for name,keys in fields.items():
+           b=(p/name).read_bytes();hashes[name]=hashlib.sha256(b).hexdigest();d=json.loads(b)
+           records[name]=d if keys is None else{k:d.get(k)for k in keys}
+          out=dict(source_run=47786989679,records=records,sha256=hashes,new_calculations=0)
+          target=Path("validation-output/master/third_3pl_cached");target.mkdir(parents=True)
+          (target/"DIAGNOSTICS.json").write_text(json.dumps(out,indent=2)+"\n")
+          print("THIRD_3PL_CACHED="+json.dumps(out),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: global-parity-third-3pl-safe-diagnostics
+          path: validation-output/master/third_3pl_cached

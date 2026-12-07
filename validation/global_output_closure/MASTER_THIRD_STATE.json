@@ -1,16 +1,17 @@
 {
   "schema": 1,
-  "phase": "SOURCE_AUDIT_COMPLETE_BOUNDED_3PL_PREREGISTERED",
+  "phase": "BOUNDED_MASKED_MNRM3D_PREREGISTERED",
   "branch": "development/global-r-parity-third",
   "base": "382078d9293e63ce15f5a9b7e15765f72d925c6f",
-  "pr266_merged": true,
+  "PR266_merged": true,
   "postmergeCI": {
-    "reference": 47782605262,
-    "MTK": 47782605284,
-    "pytest": 47782605287,
-    "last_observation": "reference and MTK success; pytest in progress"
+    "run": 47782605287,
+    "NativeR": "success",
+    "pytest": "in_progress",
+    "MTK": "success",
+    "psychometrics_reference": "success"
   },
-  "baseline_counts": {
+  "historical_counts": {
     "AVAILABLE AND VALIDATED": 310,
     "REQUIRES INFERENTIAL VALIDATION": 101,
     "NOT APPLICABLE": 8,
@@ -19,54 +20,41 @@
     "UNSUPPORTED RUNTIME": 48,
     "REQUIRES NUMERICAL VALIDATION": 36
   },
+  "canonical_inventory": "MASTER_INVENTORY.json unchanged until actual reference + production PASS",
   "new_recovered_cells": [],
-  "source_audit": {
-    "run": 47784395311,
-    "summary": {
-      "schema": 1,
-      "canonical_source_sha256": "71843ddc7963e7f3020836b8f2a7d4547dd21399e537419c0ab8208d951a7152",
-      "audited_candidates": 2530,
-      "verified_literal_declarations": 2530,
-      "source_modules_verified": 158,
-      "dispositions": {
-        "analytical_or_internal_field_requires_manual_scope_review": 2414,
-        "cache_or_input_metadata": 22,
-        "validity_or_control_metadata": 57,
-        "container_not_independent_output": 35,
-        "rendering_wrapper_requires_underlying_estimand": 2
-      },
-      "function_attribution_differences": 14,
-      "confirmed_defects": 0,
-      "new_certifications": 0,
-      "scientific_computation_seconds": 0,
-      "semantic_scientific_review_complete": false,
-      "platform_exhaustive": false,
-      "warning": "Static declaration verification and provisional classification are not scientific output certification or a platform total.",
-      "artifacts": {
-        "ARCHIVED_3PL_PREREQUISITES.json": {
-          "sha256": "0a5f776321990d8d658d543b9bec43bedee7e4ba0deb28fa9435a7281b786018",
-          "bytes": 7455
-        },
-        "SOURCE_CANDIDATE_AUDIT.json": {
-          "sha256": "941958c0ad4560533fb0e941501bb835f22034d9139a1178079eadef3d9cc106",
-          "bytes": 1523562
-        }
-      }
+  "completed": [
+    {
+      "package": "Existing2530CandidateAudit",
+      "run": 47784395311,
+      "verified_declarations": 2530,
+      "scientific_classification_complete": false
     },
-    "initial_failure": {
-      "run": 47784026858,
-      "cause": "New static reader attempted Module.lineno; corrected before any scientific computation"
+    {
+      "package": "Partial3PLMLAnalyticScore",
+      "run": 47786989679,
+      "passed": false,
+      "reason": "Original independent optimizer convergence gate failed",
+      "retry": false
+    },
+    {
+      "package": "PinnedTAMLegacyHelper",
+      "run": 47786989809,
+      "confirmed_defect": true,
+      "public_Cpp_affected": "UNKNOWN",
+      "new_cells": 0
     }
+  ],
+  "source_census_repair": {
+    "run": 47788772418,
+    "first_test": "One pass, one new fixture mismatch; same assertions retained with correct direct schema declaration fixture",
+    "scientific_status_changes": 0
   },
-  "remaining_scientific_CPU_before": 7003.306046159,
-  "reserved_R_CPU": 420,
-  "no_production_change_before_main_green": true,
-  "raw_before_parse": true,
-  "no_automatic_merge": true,
+  "budget_ledger": "MASTER_THIRD_CPU_LEDGER.json",
   "next": [
-    "Inspect actual analytic-score R attempt without duplicate",
-    "Debit actual R child CPU and release unused reservation",
-    "Passing reference: narrow production integration and real no-refit acceptance; failing mechanism: preserve evidence and move on",
-    "Remaining 84 IDs and 101 inferential scopes remain unchanged until gated integration"
-  ]
+    "Single newly masked MNRM3D continuation + independent R information, no repeated complete reference",
+    "Preserve raw before comparison; promote only after production/export/no-refit/replay acceptance",
+    "Classify remaining numerical/runtime/inferential gaps honestly"
+  ],
+  "sensitive_upload_retry": false,
+  "no_automatic_merge": true
 }

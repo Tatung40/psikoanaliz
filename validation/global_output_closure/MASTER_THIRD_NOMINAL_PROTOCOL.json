@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "targets": [
+    "MIRT|MNRM3D_CFA|ML|partial|full_item_covariance",
+    "MIRT|MNRM3D_CFA|ML|partial|item_SE_vector"
+  ],
+  "base": "382078d9293e63ce15f5a9b7e15765f72d925c6f",
+  "source": "Actual archived Phase2 NRM/Python/fit.json, not preflight or fixed_python",
+  "data": "Original public synthetic N350/J12/C4; prospectively omit exactly item row_index modulo12 in each row; all12 masks and all categories retained; NaN excluded, never zero-coded",
+  "new_mechanism": "One exact observed-data joint ML continuation from complete archived coefficients, actual native nominal probabilities; analytic item and full rho score checked against finite differences. Exact Cholesky-correlation computational coordinates, physical full75 coordinates for uncertainty.",
+  "identification": "Mean0/unit variances, pure4+4+4, category0 reference, three free rho, all GH15^3=3375 nodes, full item/rho crossblocks",
+  "bounds": "Original free item slopes [-5,5], intercepts [-6,6]; exactly positive-definite unit-diagonal covariance via unconstrained Cholesky coordinates; no prior",
+  "budgets": {
+    "native_whole_process_CPU": 180,
+    "native_optimizer_CPU": 120,
+    "optimizer_maxiter": 200,
+    "R_whole_process_CPU": 300,
+    "attempts": 1
+  },
+  "R_reference": "Actual mirt1.48 probtrace/createGroup, mvtnorm::dmvnorm, numDeriv two-step affine Hessian at the new masked stationary point; not Oakes and not independent R calibration",
+  "gates": {
+    "center": 1e-12,
+    "probability": 1e-10,
+    "Jacobian": 1e-8,
+    "score_per_person": 0.00001,
+    "condition": 100000000,
+    "SE": "1e-5+0.001*abs(R)",
+    "stdcov": 0.001,
+    "Richardson": 0.001,
+    "exact_contraction": 1e-8,
+    "likelihood_identity": 0.000001,
+    "analytic_gradient_absolute": 0.0001,
+    "nondecreasing_likelihood": true
+  },
+  "early_stop": "Any original or new preflight/optimizer/PD/conditioning/stability failure: preserve artifacts, withhold, no retry.",
+  "raw_before_comparison": true,
+  "no_new_MC": true,
+  "no_inferential_promotion": true
+}

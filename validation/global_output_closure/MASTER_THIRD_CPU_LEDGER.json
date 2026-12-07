@@ -2,32 +2,39 @@
   "schema": 1,
   "original_authorized_CPU_seconds": 7200,
   "carried_spent_CPU_seconds": 196.693953841,
-  "measured_new_CPU_seconds": 9.422717,
-  "total_spent_CPU_seconds": 206.116670841,
-  "remaining_CPU_seconds": 6993.883329159,
+  "measured_new_CPU_seconds": 61.990301,
+  "total_spent_CPU_seconds": 258.684254841,
+  "remaining_CPU_seconds": 6941.315745159,
   "reservations": [
     {
-      "id": "partial_3PL_ML_analytic_score_remaining",
-      "max_CPU_seconds": 410.577283,
-      "optimizer_attempts_started": 0
-    },
-    {
-      "id": "TAM_legacy_helper_counterexample",
-      "max_CPU_seconds": 2
+      "id": "masked_MNRM3D",
+      "native_CPU": 180,
+      "R_CPU": 300,
+      "total_CPU": 480,
+      "attempts": 1
     }
   ],
-  "unreserved_CPU_seconds": 6581.306046159,
+  "unreserved_CPU_seconds": 6461.315745159,
   "new_native_calibrations": 0,
-  "new_R_optimizer_attempts": 0,
+  "new_R_optimizer_attempts": 1,
   "MC": 0,
   "resampling": 0,
-  "infrastructure_and_ordinary_CI_excluded": true,
-  "previous_ledger": "MASTER_SECOND_CPU_LEDGER.json",
-  "runs": [
+  "scientific_runs": [
     {
       "id": 47786056883,
       "CPU_seconds": 9.422717,
-      "verdict": "Pre-optimizer missing optional matrixStats; completed Jacobian archived and reused"
+      "verdict": "Pre-optimizer optional dependency error; persisted Jacobian reused"
+    },
+    {
+      "id": 47786989679,
+      "CPU_seconds": 52.050626,
+      "verdict": "One optimizer attempt failed original convergence gate; no retry"
+    },
+    {
+      "id": 47786989809,
+      "CPU_seconds": 0.516958,
+      "verdict": "Pinned legacy TAM helper mathematical counterexample confirmed; public compiled API unknown"
     }
-  ]
+  ],
+  "infrastructure_and_ordinary_CI_excluded": true
 }

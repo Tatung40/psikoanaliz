@@ -1,0 +1,67 @@
+name: Global parity one bounded masked MNRM3D reference
+on:
+  push:
+    branches: [development/global-r-parity-third]
+    paths: ['validation/global_output_closure/MASTER_THIRD_NOMINAL_REQUEST.json']
+permissions: {contents: read, actions: read}
+env: {PYTHONPATH: '.', OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', MKL_NUM_THREADS: '1'}
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      eligible: ${{ steps.result.outputs.eligible }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install numpy scipy pandas mirt==1.2.0
+      - name: One new observed-mask joint ML continuation and information
+        run: python validation/global_output_closure/third_nominal_partial_driver.py native
+      - name: Preserve Native raw before independent comparison
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: global-parity-third-nominal-native-raw
+          path: validation-output/master/third_nominal
+      - id: result
+        if: always()
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path("validation-output/master/third_nominal/Python.json")
+          d=json.loads(p.read_text())if p.exists()else{}
+          print("THIRD_NOMINAL_PREFLIGHT="+json.dumps({k:d.get(k)for k in("preflight","error","score_per_person","condition","information_stability","likelihood_identity","acceleration_identity")}),flush=True)
+          with open(os.environ["GITHUB_OUTPUT"],"a")as f:f.write("eligible="+str(d.get("preflight",False)).lower()+"\n")
+          PY
+  independent-R:
+    needs: native
+    if: needs.native.outputs.eligible == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - uses: r-lib/actions/setup-r@v2
+        with: {r-version: '4.6.1', use-public-rspm: true}
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with: {packages: "any::mirt@1.48\nany::numDeriv\nany::jsonlite\nany::mvtnorm", cache-version: 2}
+      - run: python -m pip install numpy
+      - uses: actions/download-artifact@v4
+        with: {name: global-parity-third-nominal-native-raw, path: validation-output/master/third_nominal}
+      - name: Single independent actual R full-joint information
+        run: python validation/global_output_closure/third_nominal_partial_driver.py R
+      - name: Persist actual R raw before comparison
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: global-parity-third-nominal-R-raw
+          path: validation-output/master/third_nominal
+      - run: python validation/global_output_closure/third_nominal_partial_driver.py compare
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: global-parity-third-nominal-comparison
+          path: validation-output/master/third_nominal/COMPARISON.json

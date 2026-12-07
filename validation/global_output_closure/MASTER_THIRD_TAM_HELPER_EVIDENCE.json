@@ -1,0 +1,19 @@
+{
+  "source_run": 47786989809,
+  "proof": {
+    "confirmed": true,
+    "forward_Infit_t": 0.3689602483497637,
+    "reverse_Infit_t": 0.4267245905275382,
+    "independent_Infit_t": 0.3826515320620859,
+    "item_order_gap": 0.057764342177774486,
+    "point_Infit_gap": 0,
+    "scope": "Pinned legacy R helper only; public compiled API not certified affected",
+    "new_calibrations": 0,
+    "MC": 0
+  },
+  "execution": {
+    "CPU_seconds": 0.516958,
+    "wall_seconds": 0.265377505999993,
+    "returncode": 0
+  }
+}
