@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "phase": "PREREGISTERED_NEW_FREQUENCY_R_COST_PILOT_ONLY",
+  "base": "f77b99c31782544ab3804c8cdc3517ffd3146172",
+  "branch": "development/global-r-parity-frequency",
+  "main_verified": "ALL3SUCCESS;2572passed39skip4468.71s",
+  "CPU": {
+    "source": "MASTER_FREQUENCY_CPU_LEDGER.json",
+    "spent": 2408.133474846,
+    "remaining": 4791.866525154001,
+    "reserved": 120
+  },
+  "new_recoveries": [],
+  "next": "Observe new pilot once; persist actual raw/gates/CPU; no confirmation until separate prospective START after numerical/cost and jointpower gates. No oldPCM/EGlinear experiments repeated.",
+  "global_scientific_closure": false
+}

@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "id": "FREQUENCY_SHARED_BOOTSTRAP_COVERAGE_V1",
+  "status": "PROSPECTIVE_NEW_PILOT_ONLY",
+  "baseline": "f77b99c31782544ab3804c8cdc3517ffd3146172",
+  "families": [
+    "SG_linear",
+    "SG_equipercentile",
+    "EG_equipercentile"
+  ],
+  "not_repeated": "Previously qualified EG_linear17200pairs/84endpoints excluded. All old numerical/bootstrap evidence reused; new R comparison uses new outer frequencies.",
+  "population": {
+    "scores": "0:7 all8points; no tail omission",
+    "SG": "P[i,j] proportional to2+(3*i+5*j+i*j)%7 fori,j0..7; paired cohort",
+    "EG": "Independentcohorts: px proportionalto2+(3*s+1)%7,py proportionalto3+(5*s+2)%9",
+    "sample_sizes": [
+      300,
+      1000
+    ],
+    "target": "Actual population linear or equipercentile functional with same frequency/CDF/interpolation/smoothing-none conventions as equate2.0.9. No SG/EG dependence substitution.",
+    "observed_data": "Frequency counts only; no participant rows uploaded."
+  },
+  "estimator": {
+    "point": "Existing core.equating_ctt.single_group/equate_groups",
+    "SEE": "Existing core.equating_shared_uncertainty.bootstrap_frequency_see:64bootstrap SD(ddof1), exactsame resampling/unit/design",
+    "interval": "point +/-1.959963984540054*SEE, no clipping, no biascorrection, no smoothing",
+    "RNG": "NumPy PCG64 and matched common-draw R numerical comparison; NOT identical R/NumPy seed streams.",
+    "sharing": "One SG outer table and64paired draws shared SGlinear/SGep; independent EGcounts/draws. All points and estimators within one outer study cluster dependent."
+  },
+  "pilot": {
+    "N": 300,
+    "outer_R_seed": 2026120755,
+    "bootstrap_R_seed": 2026120756,
+    "native_bootstrap_seed": 2026120757,
+    "development_study_clusters": 1,
+    "independent_new_item_calibrations": 0,
+    "reference": "equate2.0.9::equate(freqtab),bootstrap.freqtab/sample.freqtab actual package functions",
+    "CPU_reservation": 120,
+    "R_CPU_limit": 50,
+    "Python_CPU_limit": 50,
+    "gates": {
+      "point": 1e-8,
+      "population_point": 1e-8,
+      "common_draw_points": 1e-8,
+      "SEE": 1e-9,
+      "bootstrap_reps": 64,
+      "finite_positive_SEE": true
+    },
+    "role": "Numerical API and cost only; no coverage decisions or seed selection. Persist actual new R raw before Python comparison."
+  },
+  "confirmation": {
+    "status": "NOT_EXECUTED; separate prospective START after pilot numerical and cost PASS",
+    "R_per_N": 5000,
+    "outer_seed": "SeedSequence([20261207,5501,1,N,replicate])",
+    "inner_seed": "SeedSequence([20261207,5502,1,N,replicate,design])",
+    "workers": 2,
+    "threads_each": 1,
+    "frozen_stopping": "FixedR/no interimacceptance/extension/seedreplacement/drop failures. Budget stop=INCOMPLETE.",
+    "grids": "All8scorepoints perselectedN/profile",
+    "gates": {
+      "coverage": "Every endpoint .93<=coverage<=.97; primaryfailed-as-uncovered and worstcasefailed-as-covered both inrange",
+      "MCSE": "Independent datasetcluster Bernoulli MCSE<=.004 everyendpoint",
+      "bias": "abs(meanerror)+2.576*MCSE_bias<=.05scoreunits everyendpoint",
+      "refusal": "<=.01, noomissions",
+      "multiplicity": "ALLregisteredendpoints mustpass; reportBonferroni95%ClopperPearson MonteCarlo uncertainty acrossselectedfamily. NOT a simultaneous score-interval band."
+    },
+    "criteria_provenance": "New prospective frequency inference family using existing project pointwise95%equating gates in MASTER_EG_CI_PROTOCOL.json. No retrospective alteration of any old method verdict.",
+    "precision": "R5000; at acceptedcoverage.93..97 Bernoulli MCSE<=sqrt(.93*.07/5000)<.004. ActualclusterMCSE stillmandatory. Notuniversalstudyrequirement.",
+    "power": "For truecoverage.95, Bernstein failureprobability for outside[.93,.97] <=2exp(-5000*.02^2/(2*.0475+2*.02/3))<2e-8 perendpoint; unionbound over<=48endpoints, noindependenceassumption. This doesnot guarantee bias/refusal margins; those requireprospectively frozen explicit target gaps and pilot costonly mustnot claimpowerforunknownalternatives.",
+    "power_gate": "Before START derive whole-family jointpower forcoverage,bias,refusal under stated bounded-score variance/margin assumptions or choose R before anyconfirmation outcomes; noassumed adequate power forundefined margins.",
+    "cost_selection": "Conservative1.5*measured perouter CPU*5000*numberN+120 mustfitremainingledger. Prefer allprofiles at bothN;otherwiseallprofilesN300;otherwisehighestpassed distinctfamilies-perCPUusingpilotcosts only,N300. Waitreleasedbudget/quantifyadditionalbeforeaskingifnonefit.",
+    "CPU_guard": "Mustbeprospectivelyreservedfromactualremainingledger; neverreset/overreserve."
+  },
+  "scope": "Passing outputs qualifiedONLY explicitpopulation distributions/sample sizes/algorithm/smoothing/RNG/bootstrap count; noautomatichistorical7promotion/no kernelNEAT/linking/IRTgeneralization.",
+  "raw_before_parse": true,
+  "threshold_relaxation": 0,
+  "new_coverage_MC_executed": 0
+}
