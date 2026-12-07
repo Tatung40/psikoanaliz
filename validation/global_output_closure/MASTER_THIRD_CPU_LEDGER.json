@@ -5,8 +5,14 @@
   "measured_new_CPU_seconds": 75.69042100000001,
   "total_spent_CPU_seconds": 272.384374841,
   "remaining_CPU_seconds": 6927.615625159,
-  "reservations": [],
-  "unreserved_CPU_seconds": 6927.615625159,
+  "reservations": [
+    {
+      "id": "fixed_TAM_API_prerequisite",
+      "R_CPU": 10,
+      "total": 10
+    }
+  ],
+  "unreserved_CPU_seconds": 6917.615625159,
   "new_native_masked_calibration_attempts": 1,
   "new_R_optimizer_attempts": 1,
   "new_person_scores": 0,
