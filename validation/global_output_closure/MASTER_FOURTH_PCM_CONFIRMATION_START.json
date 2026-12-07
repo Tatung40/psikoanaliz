@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "status": "PROSPECTIVE_CONFIRMATION_START_AFTER_ALL_PILOT_GATES_AND_COST_PASS",
+  "protocol": "MASTER_FOURTH_PCM_WALD_PROTOCOL.json",
+  "pilot_run": 47873086352,
+  "pilot_source": "1bb84dd0088b5c0ac9e4fb92fce40ad1715d94f1",
+  "pilot_item_raw_artifact": 16082219233,
+  "pilot_comparison_artifact": 16082638735,
+  "pilot_passed": true,
+  "pilot_CPU_seconds": 70.25889888100001,
+  "forecast_complete_CPU": 2494.2869325000006,
+  "forecast_partial_CPU": 2345.593964999999,
+  "total_conservative_forecast": 4839.880897499999,
+  "selected_profiles": [
+    "complete",
+    "partial"
+  ],
+  "R": 5000,
+  "workers": 2,
+  "worker_CPU_limit": 2500,
+  "total_CPU_reservation": 5200,
+  "seed_stream": "SeedSequence([20261207,4401,1,replicate])",
+  "fixed_R_no_optional_stopping": true,
+  "new_R": 0,
+  "all_pilot_references_reused": true,
+  "no_gate_change": true,
+  "scope": "Candidate block-level coverage at new explicit PCM N500/J8/C4 DGP/settings and fixed ignorable partial mask only; no generic itemwise/universal/MAR/MNAR guarantee.",
+  "historical_promotion_requires_exact_scope_and_production": true
+}

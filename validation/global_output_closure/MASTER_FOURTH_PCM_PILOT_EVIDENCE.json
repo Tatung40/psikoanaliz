@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "source": "1bb84dd0088b5c0ac9e4fb92fce40ad1715d94f1",
+  "run": "47873086352",
+  "profiles": {
+    "complete": {
+      "passed": true,
+      "gates": {
+        "SE": true,
+        "stdcov": true,
+        "probability": true,
+        "center": true,
+        "Jacobian": true,
+        "score": true,
+        "condition": true,
+        "stability": true
+      },
+      "max_SE": 3.4546424582115876e-8,
+      "max_stdcov": 7.788038187456e-7,
+      "max_probability": 3.6637359812630166e-15,
+      "analytic_pipeline_CPU": 0.3165715910000001,
+      "condition": 7.459953721889914,
+      "score": 0.0000021636156374622574,
+      "confirmation_CPU_prediction_5000": 2494.2869325000006
+    },
+    "partial": {
+      "passed": true,
+      "gates": {
+        "SE": true,
+        "stdcov": true,
+        "probability": true,
+        "center": true,
+        "Jacobian": true,
+        "score": true,
+        "condition": true,
+        "stability": true
+      },
+      "max_SE": 4.971305453405073e-8,
+      "max_stdcov": 0.0000018786556344138447,
+      "max_probability": 3.885780586188048e-15,
+      "analytic_pipeline_CPU": 0.29674586199999986,
+      "condition": 7.233052335990358,
+      "score": 5.928835901962692e-7,
+      "confirmation_CPU_prediction_5000": 2345.593964999999
+    }
+  },
+  "CPU_seconds": 70.25889888100001,
+  "development_simulation_datasets": 1,
+  "confirmation_MC_datasets": 0,
+  "new_inferential_cells": 0,
+  "confirmation_executed": false,
+  "new_Native_calibrations": 2,
+  "new_R_reference_attempts": 2,
+  "completed_R_calibrations": 2,
+  "passed": true
+}

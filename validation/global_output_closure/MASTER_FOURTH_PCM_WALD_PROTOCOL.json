@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "id": "FOURTH_PCM_SHARED_WALD_PILOT_V1",
+  "status": "PREREGISTERED_BEFORE_NEW_SIMULATION",
+  "baseline": "8d8fd2843e1bf263e79636b2b43801f35718f859",
+  "user_strategy": "Python-driven shared calibrations, checkpointed parallel MC where necessary; no per-replication LLM; analytical and archived evidence first.",
+  "targets": [
+    "IRT|PCM|ML|other_regular_complete|item_steps_Wald_CI95",
+    "IRT|PCM|ML|other_regular_partial|item_steps_Wald_CI95"
+  ],
+  "truth": {
+    "N": 500,
+    "J": 8,
+    "C": 4,
+    "model": "PCM",
+    "steps": "linspace(-1,1,8)[:,None]+[-.8,0,.8]",
+    "latent": "independent N(0,1)",
+    "fixed_slopes": 1,
+    "partial_mask": "(row_index+2*item_index)%17==0; deterministic response-independent mask; same complete dataset reused"
+  },
+  "settings": {
+    "ML": true,
+    "priors": null,
+    "n_quadpts": 61,
+    "max_iter": 1000,
+    "tol": 1e-8,
+    "physical_step_bounds": [
+      -6,
+      6
+    ]
+  },
+  "pilot": {
+    "datasets": 1,
+    "seed": [
+      20261207,
+      4401,
+      0,
+      0
+    ],
+    "new_Native_fits": 2,
+    "new_independent_R_calibrations": 2,
+    "R_source": "validation/mega_scientific_closure/univariate_reference.R unchanged; actual mirt1.48 probtrace/stats::optim/numDeriv",
+    "CPU_reserve": 240,
+    "per_Native_CPU_cap": 40,
+    "per_R_CPU_cap": 75,
+    "role": "Numerical equivalence and CPU only. Never count pilot toward confirmation or accept coverage from it.",
+    "early_stop": "Any original convergence/identification/bound/likelihood/SE/covariance/reference gate failure => stop confirmation for that profile; no retries."
+  },
+  "information": {
+    "method": "Exact finite-quadrature observed-information Louis identity in physical free24 PCM steps, including all item cross-blocks. For observed category X, complete score is tail_probability(theta)-1[X>=k]. Missing item contributions zero. Iobs=E[-H_complete|X]-Cov(score_complete|X). Group identical response masks; retain all61nodes.",
+    "checks": "Independent unchanged native numerical Hessian and actual R numDeriv Hessian at pilot; every fit analytic score, two central gradient-Jacobian steps1e-4/5e-5 with Richardson extrapolation and original .001 stability. No diagonal/pseudo-inverse.",
+    "gates": {
+      "center": 1e-12,
+      "probability": 1e-10,
+      "Jacobian": 1e-8,
+      "score_per_person": 0.00001,
+      "positive_definite": true,
+      "condition": 100000000,
+      "SE_absolute": 0.00001,
+      "SE_relative": 0.001,
+      "standardized_covariance": 0.001,
+      "Richardson_stability": 0.001,
+      "likelihood_identity": 0.000001
+    }
+  },
+  "confirmation": {
+    "status": "NOT_AUTHORIZED_TO_EXECUTE_UNTIL_SEPARATE_POSTPILOT_PROSPECTIVE_START_COMMIT",
+    "R": 5000,
+    "seed": "SeedSequence([20261207,4401,1,replicate]); pilot stream0 is disjoint",
+    "unit": "One independent generated dataset is one cluster; complete/masked fits and all24 steps share that cluster. Independent replicates only.",
+    "workers": 2,
+    "threads_each": 1,
+    "CI": "estimate +/-1.96*sqrt(diag(full observed ML covariance))",
+    "gates_source": "validation/p4_confirm/PROTOCOL.json",
+    "gates": {
+      "coverage_block": [
+        0.925,
+        0.975
+      ],
+      "simultaneous": "coverage +/-2.690*dataset-cluster MCSE must lie within[.925,.975]; preserve original 7-block Bonferroni multiplier despite smaller candidate family",
+      "MCSE": 0.004,
+      "refusal": 0.01,
+      "denominator": "All24 parameters of all5000 datasets; all fit/SE/bound/KKT/refusal failures counted uncovered; never replace/drop seeds"
+    },
+    "precision": "FixedR5000 planned using bounded endpoint variance and original accepted coverage range: for mean coverage .925..975, Var(Z)<=mu(1-mu)<=.069375 implies MCSE<=.003725. Actual cluster MCSE gate still mandatory; this is not a universal variance guarantee or power claim. If gate fails, withhold without extension.",
+    "execution_gate": "Separate frozen start commit only if all pilot R/numerical gates pass AND conservative total prediction 1.5*pilot per-dataset CPU*5000 +120 <= min(6000,remaining ledger). If two profiles do not fit, predetermined complete-only first choice, then no campaign if it does not fit. No choice based on observed coverage.",
+    "CPU_guard": 6000,
+    "checkpoint_every": 50,
+    "stopping": "FixedR/no interim acceptance, extension, favorable retry or seed replacement; budget/infra termination yields INCOMPLETE, zero promotion.",
+    "power": {
+      "alternative": "True block-mean coverage .95 and dataset refusal probability<=.005; iid dataset clusters Z in[0,1]. Not a guarantee for alternatives at acceptance boundaries.",
+      "coverage_bound": "If |mean(Z)-.95|<=.01424 and empirical MCSE<=.004 then simultaneous band lies[.925,.975]. On this event empirical MCSE<=sqrt(.93576*.06424/4999)<.004 by bounded-sample variance. Bernstein with Var(Z)<=.0475 gives failure probability <=2*exp(-5000*.01424^2/(2*.0475+2*.01424/3))<.00013.",
+      "refusal_bound": "Bernstein for Bernoulli refusal p<=.005 at threshold.01 gives failure probability<.000083. Union bound power>.99978 at this stated alternative, ignoring separate numerical validity failures (which count as refusals).",
+      "no_boundary_power_claim": true
+    }
+  },
+  "privacy": "Public synthetic responses runner-local. Raw response files persist locally before parsing, NEVER upload person/response rows. Explicit item-only fit/covariance/reference files, version/gate/CPU metadata and dataset-cluster coverage aggregates only.",
+  "historical_failures_preserved": true,
+  "threshold_relaxations": 0,
+  "default_changes": 0,
+  "development_simulation_datasets": 1,
+  "confirmation_MC_datasets": 0
+}

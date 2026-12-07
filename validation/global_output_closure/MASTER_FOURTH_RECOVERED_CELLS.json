@@ -1,0 +1,30 @@
+[
+  {
+    "cell_id": "expanded|IRT|PCM|ML|registered_N500_J8_C4_complete|item_steps_Wald_CI95",
+    "stable_cell_id": "expanded:9b33d60f0f5eeb080189",
+    "historical_parent": "IRT|PCM|ML|other_regular_complete|item_steps_Wald_CI95",
+    "historical_stable_id": "h699:837e9fd14c2bed38ca9b",
+    "numerical_status": "AVAILABLE WITH LIMITED EVIDENCE",
+    "inferential_status": "SCOPED CERTIFIED / registered block-average coverage",
+    "production_status": "TARGETED ACCEPTANCE PASS",
+    "scope": "Only registered population steps=linspace(-1,1,8)+[-.8,0,.8], independent N01 persons, N500/J8/C4; fixed response-independent partial mask. No generic or pointwise/simultaneous-all-parameters coverage claim.",
+    "condition": "complete",
+    "evidence": "MASTER_FOURTH_PCM_COVERAGE_EVIDENCE.json;MASTER_FOURTH_PRODUCTION_EVIDENCE.json",
+    "relation": "Qualified sub-scope; NOT generic historical parent closure",
+    "counts_as_historical_promotion": false
+  },
+  {
+    "cell_id": "expanded|IRT|PCM|ML|registered_N500_J8_C4_partial|item_steps_Wald_CI95",
+    "stable_cell_id": "expanded:3e50b27bab710a818e7a",
+    "historical_parent": "IRT|PCM|ML|other_regular_partial|item_steps_Wald_CI95",
+    "historical_stable_id": "h699:59921c4118ca145f4c64",
+    "numerical_status": "AVAILABLE WITH LIMITED EVIDENCE",
+    "inferential_status": "SCOPED CERTIFIED / registered block-average coverage",
+    "production_status": "TARGETED ACCEPTANCE PASS",
+    "scope": "Only registered population steps=linspace(-1,1,8)+[-.8,0,.8], independent N01 persons, N500/J8/C4; fixed response-independent partial mask. No generic or pointwise/simultaneous-all-parameters coverage claim.",
+    "condition": "partial",
+    "evidence": "MASTER_FOURTH_PCM_COVERAGE_EVIDENCE.json;MASTER_FOURTH_PRODUCTION_EVIDENCE.json",
+    "relation": "Qualified sub-scope; NOT generic historical parent closure",
+    "counts_as_historical_promotion": false
+  }
+]

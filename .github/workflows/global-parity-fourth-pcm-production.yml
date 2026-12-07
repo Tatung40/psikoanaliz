@@ -1,0 +1,42 @@
+name: Global parity fourth qualified PCM production and replay no R
+on:
+  push:
+    branches: [development/global-r-parity-fourth]
+    paths: ['validation/global_output_closure/MASTER_FOURTH_PCM_PRODUCTION_REQUEST.json']
+  pull_request:
+    paths: ['core/**','ui/**','reports/**','validation/global_output_closure/**']
+permissions: {contents: read, actions: read}
+env: {PYTHONPATH: '.', OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1'}
+jobs:
+  scoped-production:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: python -m pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: global-parity-fourth-pcm-pilot-item-raw
+          run-id: 47873086352
+          github-token: ${{ github.token }}
+          path: validation-output/pcm_frozen
+      - run: |
+          set -o pipefail
+          mkdir -p validation-output/master/fourth_pcm_production
+          python -m pytest -q -s --import-mode=importlib validation/global_output_closure/fourth_pcm_production_contract.py | tee validation-output/master/fourth_pcm_production/test.log
+      - if: always()
+        run: |
+          python - <<'PY'
+          import json,os,pathlib,re
+          d=pathlib.Path("validation-output/master/fourth_pcm_production");s=(d/"test.log").read_text()if(d/"test.log").exists()else""
+          m=re.search(r"(\d+) passed(?:,.*?)? in ([0-9.]+)s",s);calls=[json.loads(l.split("FOURTH_PCM_SOFTWARE=")[1])for l in s.splitlines()if"FOURTH_PCM_SOFTWARE={"in l]
+          p=dict(source=os.environ["GITHUB_SHA"],run=os.environ["GITHUB_RUN_ID"],passed=bool(m and int(m[1])==5 and calls and "FAILED"not in s),tests=int(m[1])if m else 0,seconds=float(m[2])if m else None,software=calls,R=0,scientific_fits=0)
+          (d/"PRODUCTION_EVIDENCE.json").write_text(json.dumps(p,indent=2));print("FOURTH_PCM_PRODUCTION="+json.dumps(p))
+          PY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: global-parity-fourth-pcm-software
+          path: validation-output/master/fourth_pcm_production/PRODUCTION_EVIDENCE.json

@@ -1,0 +1,19 @@
+{
+  "source": "bcc3ab73cf8eccbb8dc4685a3fe40b0390c5da83",
+  "run": "47905828787",
+  "passed": true,
+  "tests": 5,
+  "seconds": 24.89,
+  "software": [
+    {
+      "passed": true,
+      "primary_fit_calls": 2,
+      "numeric_replay_atol": 1e-8,
+      "no_refit": true,
+      "R": 0,
+      "scientific_fits": 0
+    }
+  ],
+  "R": 0,
+  "scientific_fits": 0
+}

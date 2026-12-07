@@ -1,0 +1,51 @@
+name: Global parity fourth shared PCM Wald cost and R pilot
+on:
+  push:
+    branches: [development/global-r-parity-fourth]
+    paths: ['validation/global_output_closure/MASTER_FOURTH_PCM_PILOT_REQUEST.json']
+permissions: {contents: read}
+env: {PYTHONPATH: '.', OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', MKL_NUM_THREADS: '1', NUMEXPR_NUM_THREADS: '1'}
+jobs:
+  preregistered-pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - uses: r-lib/actions/setup-r@v2
+        with: {r-version: '4.6.1', use-public-rspm: true}
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with: {packages: "any::mirt@1.48\nany::numDeriv\nany::jsonlite", cache-version: 2}
+      - run: python -m pip install -r requirements.txt
+      - name: One new coupled public dataset; two bounded Native and independent R references
+        run: python validation/global_output_closure/fourth_pcm_pilot.py run
+      - name: Persist raw ITEM-ONLY references before comparison; NO response/person uploads
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: global-parity-fourth-pcm-pilot-item-raw
+          path: |
+            validation-output/master/fourth_pcm_pilot/PILOT_EXECUTION.json
+            validation-output/master/fourth_pcm_pilot/*/CLAIM.json
+            validation-output/master/fourth_pcm_pilot/*/CONFIG.json
+            validation-output/master/fourth_pcm_pilot/*/NATIVE_ITEM_POINT.json
+            validation-output/master/fourth_pcm_pilot/*/NATIVE_EXECUTION.json
+            validation-output/master/fourth_pcm_pilot/*/Python_INFORMATION.json
+            validation-output/master/fourth_pcm_pilot/*/NUMERICAL_INFORMATION.json
+            validation-output/master/fourth_pcm_pilot/*/R_VERSIONS.json
+            validation-output/master/fourth_pcm_pilot/*/R_JACOBIAN.json
+            validation-output/master/fourth_pcm_pilot/*/R_OPTIM_RAW.json
+            validation-output/master/fourth_pcm_pilot/*/R_RAW_HESSIANS.json
+            validation-output/master/fourth_pcm_pilot/*/R_RAW_COVARIANCE.json
+            validation-output/master/fourth_pcm_pilot/*/R_INFORMATION.json
+            validation-output/master/fourth_pcm_pilot/*/EXECUTION.json
+          if-no-files-found: error
+      - name: Original numerical gates and actual cost; NO confirmation or CI promotion
+        run: python validation/global_output_closure/fourth_pcm_pilot.py compare
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: global-parity-fourth-pcm-pilot-comparison
+          path: validation-output/master/fourth_pcm_pilot/COMPARISON.json
+          if-no-files-found: warn
