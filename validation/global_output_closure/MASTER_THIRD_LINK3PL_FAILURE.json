@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "run": 47803615450,
+  "cached_recovery": 47804620988,
+  "passed": false,
+  "Native_converged": true,
+  "iterations": 70,
+  "strict_interior": false,
+  "CPU_seconds": 0.765357,
+  "verdict": "Actual Native point reached original bound. Second form and all R/link references skipped, no retry.",
+  "old_failed_forms_preserved": true
+}

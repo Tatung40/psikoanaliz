@@ -26,7 +26,7 @@ tryCatch({
  probs<-probability(v,py$probability_nodes);pgap<-max(vapply(1:L,function(j)max(abs(probs[[j]]-py$probability[,j,])),0.))
  physical<-function(q)c(q[1:D],q[D+1:(K-1)],-sum(q[D+1:(K-1)]),q[length(q)-1],exp(q[length(q)]))
  Jac<-matrix(0,D+K+2,length(v));Jac[1:D,1:D]<-diag(D);Jac[D+1:(K-1),D+1:(K-1)]<-diag(K-1);Jac[D+K,D+1:(K-1)]<- -1;Jac[D+K+1,length(v)-1]<-1;Jac[D+K+2,length(v)]<-exp(v[length(v)])
- jgap<-max(abs(Jac-jacobian(physical,v)));nodegap<-max(abs(nodes-py$probability_nodes));weightgap<-0
+ jgap<-max(abs(Jac-jacobian(physical,v)));nodegap<-max(abs(nodes-py$probability_nodes));weightgap<-max(abs(.2*dnorm(nodes,unpack(v)$mu,sqrt(unpack(v)$variance))-py$quadrature_weights))
 
  # Actual public TAM fixed-point likelihood/probability check at the NEW calibrated point.
  AA<-array(0,c(L,4,D+K-1));BB<-array(0,c(L,4,1));CT<-rbind(diag(K-1),-rep(1,K-1));TF<-rbind(rep(0,K-1),-apply(CT,2,cumsum))
@@ -38,7 +38,8 @@ tryCatch({
   control=list(nodes=nodes,snodes=0,maxiter=1,acceleration="none",progress=FALSE))
  TAM_LL_gap<-abs(-fixed$ic$deviance/2-ll(v));TAM_prob_gap<-max(vapply(1:L,function(j)max(abs(t(fixed$rprobs[j,,])-probs[[j]])),0.))
  TAM_center_drift<-max(abs(c(fixed$xsi$xsi-v[1:(D+K-1)],as.numeric(fixed$beta)-vv$mu,as.numeric(fixed$variance)-vv$variance)))
+ saveRDS(fixed,file.path(root,"TAM_FIXED_OBJECT.rds"))
  save(list(logLik=-fixed$ic$deviance/2,likelihood_gap=TAM_LL_gap,probability_gap=TAM_prob_gap,center_drift=TAM_center_drift,calibration_claim=FALSE,new_TAM_calibrations=0),"TAM_FIXED_RAW.json")
- gates<-list(TAM_identity=TAM_LL_gap<=1e-8,TAM_probability=TAM_prob_gap<=1e-10,TAM_center=TAM_center_drift<=1e-12,Jacobian=jgap<=1e-8,GH_nodes=nodegap<=1e-12,GH_weights=weightgap<=1e-12,calibration_converged=opt$convergence==0,calibration_parameter=max(abs(rv-v))<=.005,calibration_LL=abs(ll(rv)-py$logLik)<=.05,Rscore=Rscore<=1e-5,center_score=max(abs(g0))/N<=1e-5,PD=min(ev)>0,condition=max(ev)/min(ev)<=1e8,Richardson=stable<=.001,probability=pgap<=1e-10,identity=identity<=1e-5)
- save(list(passed=all(unlist(gates)),gates=gates,center=v,R_calibration=rv,R_termination=opt$convergence,R_message=opt$message,R_logLik=ll(rv),Hessian=unname(H),covariance=unname(V),SE=sqrt(diag(V)),condition=max(ev)/min(ev),stability=stable,score_per_person=max(abs(g0))/N,R_score_per_person=Rscore,probability_gap=pgap,Jacobian_gap=jgap,GH_node_gap=nodegap,GH_weight_gap=weightgap,identity_gap=identity,calibration_CPU=calibration_cpu,CPU_seconds=unname(sum((proc.time()-start)[1:2])),new_item_calibrations=1),"R_RAW.json")
+ gates<-list(TAM_identity=TAM_LL_gap<=1e-8,TAM_probability=TAM_prob_gap<=1e-10,TAM_center=TAM_center_drift<=1e-12,Jacobian=jgap<=1e-8,fixed_nodes=nodegap<=1e-12,fixed_density_weights=weightgap<=1e-12,calibration_converged=opt$convergence==0,calibration_parameter=max(abs(rv-v))<=.005,calibration_LL=abs(ll(rv)-py$logLik)<=.05,Rscore=Rscore<=1e-5,center_score=max(abs(g0))/N<=1e-5,PD=min(ev)>0,condition=max(ev)/min(ev)<=1e8,Richardson=stable<=.001,probability=pgap<=1e-10,identity=identity<=1e-5)
+ save(list(passed=all(unlist(gates)),gates=gates,center=v,R_calibration=rv,R_termination=opt$convergence,R_message=opt$message,R_logLik=ll(rv),Hessian=unname(H),covariance=unname(V),SE=sqrt(diag(V)),condition=max(ev)/min(ev),stability=stable,score_per_person=max(abs(g0))/N,R_score_per_person=Rscore,probability_gap=pgap,Jacobian_gap=jgap,fixed_node_gap=nodegap,fixed_density_weight_gap=weightgap,identity_gap=identity,calibration_CPU=calibration_cpu,CPU_seconds=unname(sum((proc.time()-start)[1:2])),new_item_calibrations=1),"R_RAW.json")
 },error=function(e)save(list(error=conditionMessage(e),CPU_seconds=unname(sum((proc.time()-start)[1:2]))),"R_FAILURE.json"))

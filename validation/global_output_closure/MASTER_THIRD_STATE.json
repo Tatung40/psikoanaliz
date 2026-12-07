@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "phase": "ZSTD_FOUR_PRODUCTION_RECOVERIES_PASS_NEW_3PL_PAIR_PREREGISTERED",
+  "phase": "RESUME_UNFINISHED_SAVED_MFRM_SCORING_AND_ONE_PREDEFINED_MISSING_PROFILE",
   "branch": "development/global-r-parity-third",
   "base": "382078d9293e63ce15f5a9b7e15765f72d925c6f",
   "postmerge_main": "ALL GREEN 2566passed39skip",
@@ -44,14 +44,24 @@
   },
   "failed_mechanisms": {
     "partial_3PL": "Code1 and parameter gap0.00262267>0.001; no retry",
-    "partial_MNRM3D": "Item2/category-slope2 at bound5; no information/R attempted; no retry"
+    "partial_MNRM3D": "Item2/category-slope2 at bound5; no information/R attempted; no retry",
+    "complete_3PL_new_form": "Native EM70 converged; strict item-bound FAIL. FormY and all R/link steps skipped, no retry"
   },
   "budget_ledger": "MASTER_THIRD_CPU_LEDGER.json",
   "next": [
-    "Observe single new 3PL form pair; no retry if failed",
-    "Archive evidence and regenerate final actual canonical inventory",
-    "One consolidated PR/exact-head required CI; no automatic merge"
+    "Read existing new scoring/missing workflow once completed; do not duplicate",
+    "Archive explicit item-only proofs, integrate only passing original profiles",
+    "Actual canonical inventory once, one consolidated PR and exact-head CI; no automatic merge"
   ],
   "blocked_sensitive_upload_not_retried": true,
-  "canonical_counts": "Not yet regenerated; old canonical183limited/36numeric preserved until one final generator"
+  "canonical_counts": "Not yet regenerated; old canonical183limited/36numeric preserved until one final generator",
+  "completed_reference_runs": {
+    "ZSTD": 47793425345,
+    "ZSTD_production": 47796219425,
+    "ZSTD_genuine_lifecycle": 47800150031,
+    "threePL_new_pair": 47803615450,
+    "four_facet_exact_target": 47804419400
+  },
+  "research_audit_closed": true,
+  "experimental_research_not_implemented": true
 }

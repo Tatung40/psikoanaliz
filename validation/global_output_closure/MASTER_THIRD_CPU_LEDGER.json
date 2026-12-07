@@ -2,22 +2,18 @@
   "schema": 1,
   "original_authorized_CPU_seconds": 7200,
   "carried_spent_CPU_seconds": 196.693953841,
-  "measured_new_CPU_seconds": 76.77400700000001,
-  "total_spent_CPU_seconds": 273.46796084100004,
-  "remaining_CPU_seconds": 6926.532039159,
+  "measured_new_CPU_seconds": 96.250642,
+  "total_spent_CPU_seconds": 292.944595841,
+  "remaining_CPU_seconds": 6907.055404159,
   "reservations": [
     {
-      "id": "one_new_complete_3PL_form_pair",
-      "max_CPU_seconds": 900
-    },
-    {
-      "id": "one_exact_TAM_uniform_four_facet_pilot",
-      "max_CPU_seconds": 180
+      "id": "unfinished_MFRM_complete_scoring_and_ONE_connected_mask_profile",
+      "max_CPU_seconds": 270
     }
   ],
-  "unreserved_CPU_seconds": 5846.532039159,
+  "unreserved_CPU_seconds": 6637.055404159,
   "new_native_masked_calibration_attempts": 1,
-  "new_R_optimizer_attempts": 1,
+  "new_R_optimizer_attempts": 2,
   "new_person_scores": 0,
   "MC": 0,
   "resampling": 0,
@@ -62,8 +58,21 @@
       "run": 47799761876,
       "CPU_seconds": 0.35606,
       "phase": "Correct beta.inits and fixed-variance callback; fixed-parameter TAM identity PASS; no optimizer/calibration"
+    },
+    {
+      "run": 47803615450,
+      "CPU_seconds": 0.765357,
+      "phase": "ONE new complete 3PL form X: EM70 converged, strict item-bound gate FAIL; formY/R/link skipped; no retry"
+    },
+    {
+      "run": 47804419400,
+      "Native_CPU_seconds": 1.113528,
+      "R_CPU_seconds": 17.59775,
+      "phase": "New exact TAM-target joint MML: Native/R/full covariance PASS; no default replacement; person quantities unfinished"
     }
   ],
   "unused_prior_reservations_released": true,
-  "infrastructure_and_ordinary_CI_excluded": true
+  "infrastructure_and_ordinary_CI_excluded": true,
+  "new_native_calibration_attempts": 3,
+  "independent_research_CPU_charged_to_this_ledger": 0
 }

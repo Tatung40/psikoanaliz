@@ -1,9 +1,9 @@
-import json,resource,subprocess,sys,time,traceback
+import json,os,resource,subprocess,sys,time,traceback
 from pathlib import Path
 import numpy as np,pandas as pd
 from core import mfrm as M
 from validation.global_output_closure.third_mfrm_uniform_kernel import contrast,evaluate,fit,information
-OUT=Path("validation-output/master/third_mfrm_uniform");OUT.mkdir(parents=True,exist_ok=True)
+OUT=Path("validation-output/master/third_mfrm_uniform")/os.environ.get("MFRM_PROFILE","complete");OUT.mkdir(parents=True,exist_ok=True)
 def save(n,v): (OUT/n).write_text(json.dumps(v,indent=2,allow_nan=False,default=lambda x:x.tolist()if hasattr(x,"tolist")else bool(x))+"\n")
 def native():
  start=time.process_time();rec=dict(passed=False,new_native_calibrations=1)
@@ -15,8 +15,10 @@ def native():
   keys=lambda frame:frame.astype(str).agg("|".join,axis=1);lookup={v:i for i,v in enumerate(keys(contexts))}
   x=d.assign(context=keys(d[fields]).map(lookup)).pivot(index="person",columns="context",values="score").reindex(columns=range(24)).to_numpy(float)
   assert x.shape==(250,24)and np.isfinite(x).all()and np.linalg.matrix_rank(np.c_[np.ones(24),X])==7
+  if os.environ.get("MFRM_PROFILE")=="missing":
+   x[(np.arange(250)[:,None]+2*np.arange(24)[None,:])%5==0]=np.nan
   pd.DataFrame(x).to_csv(OUT/"data.csv",header=False,index=False);np.savetxt(OUT/"design.csv",X,delimiter=",")
-  v=np.array(old["point"]);value,grad=evaluate(v,x,X,gradient=True)
+  v=np.array(json.loads(Path("validation-output/third_uniform_complete/NATIVE_RAW.json").read_text())["center"])if os.environ.get("MFRM_PROFILE")=="missing"else np.array(old["point"]);value,grad=evaluate(v,x,X,gradient=True)
   checks=[]
   for j in range(len(v)):
    h=1e-5*max(1,abs(v[j]));e=np.eye(len(v))[j]*h;checks.append(abs(grad[j]-(evaluate(v+e,x,X)-evaluate(v-e,x,X))/(2*h)))
@@ -29,6 +31,7 @@ def native():
   info=information(point,x,X);rec.update(info);assert info["passed"],"Native information prerequisite failed"
   save("CONFIG.json",dict(N=250,L=24,D=6,K=3,levels=levels,reported_cells="TAM four-facet matched numerical target only; no certification until R/production",mean_free=True,variance_free=True,nodes=np.linspace(-6,6,61).tolist(),variance_floor=.001))
   rec["probability_nodes"]=np.linspace(-6,6,61).tolist()
+  variance=np.exp(point[-1]);rec["quadrature_weights"]=(.2*np.exp(-.5*(np.linspace(-6,6,61)-point[-2])**2/variance)/np.sqrt(2*np.pi*variance)).tolist()
   from scipy.special import softmax
   D=X.shape[1];tau=contrast(3)@point[D:D+2]
   rec["probability"]=softmax((np.linspace(-6,6,61)[:,None,None]-(X@point[:D])[None,:,None])*np.arange(4)-np.r_[0,np.cumsum(tau)],axis=2).tolist()
