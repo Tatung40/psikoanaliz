@@ -4,13 +4,20 @@ import numpy as np,pandas as pd,streamlit as st
 from core import mfrm_native_gh as M
 from core.reproducible import public_call,_ACTIVE,restore_cached_producer
 def current_result(data,person,item,rater,score,extra=()):
+ from core import mfrm_zstd as Z
  cols=[person,item,rater,*extra,score]
  if len(set(cols))!=len(cols):raise ValueError("Roller farklı sütunlar olmalı.")
  x=data[cols].copy();ids=list(pd.unique(x[person].dropna().astype(str)));mapping={p:"Kişi_%04d"%(i+1)for i,p in enumerate(ids)}
  x[person]=x[person].map(lambda v:np.nan if pd.isna(v)else mapping[str(v)])
  key=hashlib.sha256(pd.util.hash_pandas_object(x,index=True).to_numpy().tobytes()+repr((cols,M.fingerprint())).encode()).hexdigest();cache=st.session_state.get("native_mfrm_result");rec=_ACTIVE.get()
- if cache is None or cache["key"]!=key or(rec is not None and not restore_cached_producer(cache["result"],cache.get("recorder"))):
-  result=public_call("core.mfrm_native_gh","analyze",x,person,item,rater,score,extra=tuple(extra));cache=dict(key=key,result=result,recorder=rec,exports={});st.session_state["native_mfrm_result"]=cache
+ zkey=Z.fingerprint()if not extra else None
+ if cache is not None and cache["key"]==key and cache.get("zstd_key")==zkey and (rec is None or restore_cached_producer(cache["result"],cache.get("recorder"))):return cache
+ if cache is None or cache["key"]!=key or (rec is not None and not restore_cached_producer(cache.get("base_result",cache["result"]),cache.get("base_recorder",cache.get("recorder")))):
+  base=public_call("core.mfrm_native_gh","analyze",x,person,item,rater,score,extra=tuple(extra))
+  cache=dict(key=key,base_result=base,base_recorder=rec,exports={})
+ base=cache.get("base_result",cache.get("result"))
+ result=public_call("core.mfrm_zstd","enrich_native",base,x,person,item,rater,score,extra=tuple(extra))if not extra else base
+ cache.update(result=result,recorder=rec,zstd_key=zkey,exports={});st.session_state["native_mfrm_result"]=cache
  return cache
 def render():
  if not st.checkbox("Alternatif normal MML — üç/dört yüzey (sınırlı sayısal kanıt)",value=False,key="native_mfrm_enabled"):return False

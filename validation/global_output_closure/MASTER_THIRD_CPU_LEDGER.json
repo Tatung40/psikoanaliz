@@ -2,18 +2,11 @@
   "schema": 1,
   "original_authorized_CPU_seconds": 7200,
   "carried_spent_CPU_seconds": 196.693953841,
-  "measured_new_CPU_seconds": 74.801806,
-  "total_spent_CPU_seconds": 271.495759841,
-  "remaining_CPU_seconds": 6928.504240159,
-  "reservations": [
-    {
-      "id": "conditional_MFRM_ZSTD",
-      "Native": 15,
-      "R": 20,
-      "total": 35
-    }
-  ],
-  "unreserved_CPU_seconds": 6893.504240159,
+  "measured_new_CPU_seconds": 75.69042100000001,
+  "total_spent_CPU_seconds": 272.384374841,
+  "remaining_CPU_seconds": 6927.615625159,
+  "reservations": [],
+  "unreserved_CPU_seconds": 6927.615625159,
   "new_native_masked_calibration_attempts": 1,
   "new_R_optimizer_attempts": 1,
   "new_person_scores": 0,
@@ -39,6 +32,12 @@
       "run": 47790177515,
       "CPU_seconds": 12.811505,
       "phase": "New masked MNRM3D item-bound regularity gate FAIL; R skipped; no retry"
+    },
+    {
+      "run": 47793425345,
+      "Native_CPU_seconds": 0.542135,
+      "R_CPU_seconds": 0.34648,
+      "phase": "No-fit actual sirt conditional ZSTD 30-group PASS; production pending"
     }
   ],
   "unused_prior_reservations_released": true,

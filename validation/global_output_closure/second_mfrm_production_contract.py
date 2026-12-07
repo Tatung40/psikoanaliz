@@ -25,7 +25,10 @@ def test_genuine_first_click_fullcov_persons_exports_replay_and_cache(case,tmp_p
   cached=UI.current_result(data,"person","item","rater","score",extra);r=cached["result"]
   assert UI.current_result(data,"person","item","rater","score",extra)is cached
  finally:cap._ACTIVE.reset(token)
- assert len(rec.calls)==1 and not rec.errors,rec.errors
+ assert not rec.errors,rec.errors
+ expected_modules=["core.mfrm_native_gh","core.mfrm_zstd"]if not extra else["core.mfrm_native_gh"]
+ assert [call["module"]for call in rec.calls]==expected_modules
+ assert [call["function"]for call in rec.calls]==(["analyze","enrich_native"]if not extra else["analyze"])
  assert r["metadata"]["GA/p"]=="WITHHELD"and r["technical"]["fit_calls"]==1 and r["technical"]["Schur_gap"]<1e-8
  people=r["tables"]["Bireyler"];assert not people.Birey.str.contains("original-").any()
  assert people.iloc[-1][["EAP","Sonsal SS","WLE","WLE SS (beklenen bilgi)"]].isna().all()

@@ -1,17 +1,9 @@
 {
   "schema": 1,
-  "phase": "NO_FIT_MFRM_CONDITIONAL_ZSTD_PREREGISTERED",
+  "phase": "ZSTD_REFERENCE_PASS_PRODUCTION_ACCEPTANCE_RUNNING_NEXT",
   "branch": "development/global-r-parity-third",
   "base": "382078d9293e63ce15f5a9b7e15765f72d925c6f",
-  "PR266_merged": true,
-  "postmerge_main_CI": "ALL SUCCESS",
-  "main_pytest": {
-    "run": 47782605287,
-    "job": 146504944721,
-    "passed": 2566,
-    "skipped": 39,
-    "seconds": 2792.61
-  },
+  "postmerge_main": "ALL GREEN 2566passed39skip",
   "historical_counts": {
     "AVAILABLE AND VALIDATED": 310,
     "REQUIRES INFERENTIAL VALIDATION": 101,
@@ -22,50 +14,30 @@
     "REQUIRES NUMERICAL VALIDATION": 36
   },
   "new_recovered_cells": [],
-  "canonical_inventory_not_changed": true,
-  "completed": [
-    {
-      "package": "Existing2530CandidateAudit",
-      "run": 47784395311,
-      "verified": 2530,
-      "scientific_semantic_review_complete": false
-    },
-    {
-      "package": "SourceFunctionOwnership",
-      "run": 47790177392,
-      "tests": "2 PASS",
-      "source_status_changes": 0
-    },
-    {
-      "package": "Partial3PLML",
-      "run": 47786989679,
-      "passed": false,
-      "optimizer_code": 1,
-      "parameter_gap": 0.00262267014786222,
-      "no_retry": true
-    },
-    {
-      "package": "MaskedMNRM3D",
-      "run": 47790177515,
-      "passed": false,
-      "item_bound_gate_failed": true,
-      "R_executed": false,
-      "no_retry": true
-    },
-    {
-      "package": "PinnedTAMHelper",
-      "run": 47786989809,
-      "confirmed": true,
-      "item_order_gap": 0.057764342177774486,
-      "public_compiled_affected": "UNKNOWN"
-    }
+  "reference_eligible_candidates": [
+    "MFRM|TAM_three_facet_RSM|MML|connected_complete|infit_ZSTD",
+    "MFRM|TAM_three_facet_RSM|MML|connected_complete|outfit_ZSTD",
+    "MFRM|TAM_three_facet_RSM|MML|connected_missing_cells|infit_ZSTD",
+    "MFRM|TAM_three_facet_RSM|MML|connected_missing_cells|outfit_ZSTD"
   ],
-  "CPU_ledger": "MASTER_THIRD_CPU_LEDGER.json",
+  "reference": {
+    "run": 47793425345,
+    "passed": true,
+    "groups": 30,
+    "max_difference": 5.093170329928398e-11,
+    "new_fits": 0,
+    "new_scores": 0
+  },
+  "production": "Not yet passed; no projected counts entered",
+  "failed_mechanisms": {
+    "partial_3PL": "Code1 and parameter gap0.00262267>0.001; no retry",
+    "partial_MNRM3D": "Item2/category-slope2 at bound5; no information/R attempted; no retry"
+  },
+  "budget_ledger": "MASTER_THIRD_CPU_LEDGER.json",
   "next": [
-    "Single no-fit sirt conditional residual ZSTD reference",
-    "If PASS integrate exact numerical definition into real MFRM tables, exports and no-refit replay with warnings",
-    "Regenerate inventories only after actual integration PASS; do not enter projected gains"
+    "Inspect actual targeted production result; fix only proved software defect",
+    "Freeze actual generated canonical 699/expanded/source inventory after acceptance",
+    "One consolidated PR and required exact-head CI; no automatic merge"
   ],
-  "no_automatic_merge": true,
-  "sensitive_graph_upload_retry": false
+  "blocked_sensitive_upload_not_retried": true
 }
