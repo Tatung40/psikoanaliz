@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "source": "cc6e29da5c7f0a6f44176d5345a449d27be82525",
+  "run": "47932561889",
+  "profiles": {
+    "SG_linear": {
+      "passed": true,
+      "gaps": {
+        "point": 4.440892098500626e-15,
+        "truth": 4.884981308350689e-15,
+        "draw_points": 5.329070518200751e-15,
+        "SEE": 3.608224830031759e-16
+      },
+      "gates": {
+        "point": true,
+        "truth": true,
+        "draw_points": true,
+        "SEE": true,
+        "reps": true,
+        "positive_SEE": true
+      },
+      "production_per_outer_CPU_seconds": 0.003997953000000054,
+      "forecast_5000_single_N_CPU": 149.9846475000004
+    },
+    "SG_equipercentile": {
+      "passed": true,
+      "gaps": {
+        "point": 3.552713678800501e-15,
+        "truth": 8.881784197001252e-16,
+        "draw_points": 5.329070518200751e-15,
+        "SEE": 4.579669976578771e-16
+      },
+      "gates": {
+        "point": true,
+        "truth": true,
+        "draw_points": true,
+        "SEE": true,
+        "reps": true,
+        "positive_SEE": true
+      },
+      "production_per_outer_CPU_seconds": 0.006000189999999961,
+      "forecast_5000_single_N_CPU": 165.0014249999997
+    },
+    "EG_equipercentile": {
+      "passed": true,
+      "gaps": {
+        "point": 4.440892098500626e-15,
+        "truth": 4.440892098500626e-15,
+        "draw_points": 5.329070518200751e-15,
+        "SEE": 4.996003610813204e-16
+      },
+      "gates": {
+        "point": true,
+        "truth": true,
+        "draw_points": true,
+        "SEE": true,
+        "reps": true,
+        "positive_SEE": true
+      },
+      "production_per_outer_CPU_seconds": 0.006000409999999956,
+      "forecast_5000_single_N_CPU": 165.00307499999968
+    }
+  },
+  "CPU_seconds": 1.389926686,
+  "new_item_calibrations": 0,
+  "new_coverage_MC_datasets": 0,
+  "development_study_clusters": 1,
+  "R_bootstrap_estimator_replicates": 192,
+  "passed": true,
+  "confirmation_executed": false
+}

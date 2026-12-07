@@ -3,16 +3,18 @@
   "original_authorized_CPU_seconds": 7200,
   "carried_spent_CPU_seconds": 196.693953841,
   "measured_new_CPU_seconds": 168.30709475199998,
-  "total_spent_CPU_seconds": 2408.133474846,
-  "remaining_CPU_seconds": 4791.866525154001,
+  "total_spent_CPU_seconds": 2409.5234015319998,
+  "remaining_CPU_seconds": 4790.476598468,
   "reservations": [
     {
-      "protocol": "FREQUENCY_SHARED_BOOTSTRAP_COVERAGE_V1",
-      "CPU_seconds": 120,
-      "phase": "New frequency R/cost pilot only"
+      "protocol": "FREQUENCY_FIXED_R_CONFIRMATION_V1",
+      "CPU_seconds": 2100,
+      "workers": 2,
+      "per_worker_CPU_limit": 950,
+      "parent_headroom": 200
     }
   ],
-  "unreserved_CPU_seconds": 4671.866525154001,
+  "unreserved_CPU_seconds": 2690.476598468,
   "new_native_masked_calibration_attempts": 1,
   "new_R_optimizer_attempts": 6,
   "new_person_scores": 0,
@@ -135,6 +137,11 @@
       "paired_profile_fits": 10000,
       "new_R": 0,
       "phase": "FixedR5000 complete/partial PCM both frozen block-coverage/MCSE/refusal/simultaneous gates PASS; scope and production integration pending."
+    },
+    {
+      "run": 47932561889,
+      "CPU_seconds": 1.389926686,
+      "phase": "NEWfrequency-onlyR/costpilot3profilesALLnumericgatesPASS;192Rbootstrapmethodreps/1developmentstudy/0coverageconfirmationdatasets."
     }
   ],
   "unused_prior_reservations_released": true,
@@ -149,5 +156,5 @@
   "fourth_native_calibration_attempts": 10002,
   "fourth_R_calibration_attempts": 2,
   "source_carried_ledger": "MASTER_FOURTH_CPU_LEDGER.json",
-  "frequency_tranche_CPU_seconds": 0
+  "frequency_tranche_CPU_seconds": 1.389926686
 }

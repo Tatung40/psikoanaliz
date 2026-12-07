@@ -1,16 +1,14 @@
 {
   "schema": 1,
-  "phase": "PREREGISTERED_NEW_FREQUENCY_R_COST_PILOT_ONLY",
+  "phase": "PROSPECTIVE_FREQUENCY_FIXED_R32000_PER_N_START",
+  "pilot_run": 47932561889,
+  "pilot_passed": true,
   "base": "f77b99c31782544ab3804c8cdc3517ffd3146172",
-  "branch": "development/global-r-parity-frequency",
-  "main_verified": "ALL3SUCCESS;2572passed39skip4468.71s",
   "CPU": {
-    "source": "MASTER_FREQUENCY_CPU_LEDGER.json",
-    "spent": 2408.133474846,
-    "remaining": 4791.866525154001,
-    "reserved": 120
+    "spent": 2409.5234015319998,
+    "remaining": 4790.476598468,
+    "reserved_confirmation": 2100
   },
   "new_recoveries": [],
-  "next": "Observe new pilot once; persist actual raw/gates/CPU; no confirmation until separate prospective START after numerical/cost and jointpower gates. No oldPCM/EGlinear experiments repeated.",
-  "global_scientific_closure": false
+  "next": "Observe fixedRconfirmation once, preserve raw beforeevaluation, no optionalacceptance; reconcileactualCPU; only eligible scopedPASSprofiles integrate. No R/pilot repeats."
 }
