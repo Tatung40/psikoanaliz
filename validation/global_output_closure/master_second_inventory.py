@@ -59,10 +59,11 @@ def build():
   else:passed(comparison)
   passed(s["comparison"]["profiles"][profile])
   for output in ("item_and_facet_parameters","joint_parameter_covariance","person_EAP","person_posterior_SD","person_WLE","person_WLE_SE","logLik","category_probabilities"):
-   parent="MFRM|TAM_four_facet_RSM|MML|connected_"+("missing"if profile.endswith("missing")else"complete")+"|"+output if profile.startswith("four")else None
+   parent="MFRM|TAM_four_facet_RSM|MML|connected_"+("missing_cells"if profile.endswith("missing")else"complete")+"|"+output if profile.startswith("four")else None
    add("MFRM|native_normal_GH_MML|"+profile+"|"+output,"Optional native normal GH61 MML; sum-zero facets and common steps, free latent mean/variance, full joint nuisance covariance; C4, connected identifiable 3/4-facet registered small-fixture mechanism. Actual runtime KKT/PD/conditioning/stability mandatory; person posterior and Warm expected-Fisher SE conditional on fitted facets. NOT TAM quadrature equivalence, interaction or sampling-coverage certification.","MASTER_SECOND_MFRM_EVIDENCE.json;MASTER_SECOND_MFRM_BOUNDED_NEWTON_EVIDENCE.json;MASTER_SECOND_MFRM_SCORING_EVIDENCE.json",parent)
  expanded.update(schema="master-expanded-qualified-scopes-v2",qualified_scope_records=len(expanded["records"]),new_second_tranche_qualifications=38,independent_output_total=None,semantic_review_complete=False)
  assert len(expanded["records"])==52 and len({r["stable_cell_id"]for r in expanded["records"]})==52
+ assert all(not r.get("historical_parent")or r["historical_parent"]in {c["cell_id"]for c in d["cells"]}for r in expanded["records"])
  return d,old_changes+changes,expanded,changes
 if __name__=="__main__":
  d,all_changes,expanded,new=build()
