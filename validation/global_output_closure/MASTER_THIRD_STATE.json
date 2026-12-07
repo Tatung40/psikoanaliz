@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "phase": "REFERENCE_PROFILES_PASS_SCOPED_PRODUCTION_ACCEPTANCE_NEXT",
+  "phase": "TWENTY_REFERENCE_PRODUCTION_RECOVERIES_PASS_ORIGINAL_INTERACTION_REFERENCE_NEXT",
   "branch": "development/global-r-parity-third",
   "base": "382078d9293e63ce15f5a9b7e15765f72d925c6f",
   "postmerge_main": "ALL GREEN 2566passed39skip",
@@ -17,7 +17,23 @@
     "MFRM|TAM_three_facet_RSM|MML|connected_complete|infit_ZSTD",
     "MFRM|TAM_three_facet_RSM|MML|connected_complete|outfit_ZSTD",
     "MFRM|TAM_three_facet_RSM|MML|connected_missing_cells|infit_ZSTD",
-    "MFRM|TAM_three_facet_RSM|MML|connected_missing_cells|outfit_ZSTD"
+    "MFRM|TAM_three_facet_RSM|MML|connected_missing_cells|outfit_ZSTD",
+    "MFRM|TAM_four_facet_RSM|MML|connected_complete|item_and_facet_parameters",
+    "MFRM|TAM_four_facet_RSM|MML|connected_complete|joint_parameter_covariance",
+    "MFRM|TAM_four_facet_RSM|MML|connected_complete|person_EAP",
+    "MFRM|TAM_four_facet_RSM|MML|connected_complete|person_posterior_SD",
+    "MFRM|TAM_four_facet_RSM|MML|connected_complete|person_WLE",
+    "MFRM|TAM_four_facet_RSM|MML|connected_complete|person_WLE_SE",
+    "MFRM|TAM_four_facet_RSM|MML|connected_complete|logLik",
+    "MFRM|TAM_four_facet_RSM|MML|connected_complete|category_probabilities",
+    "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|item_and_facet_parameters",
+    "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|joint_parameter_covariance",
+    "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|person_EAP",
+    "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|person_posterior_SD",
+    "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|person_WLE",
+    "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|person_WLE_SE",
+    "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|logLik",
+    "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|category_probabilities"
   ],
   "reference_eligible_candidates": [
     "MFRM|TAM_three_facet_RSM|MML|connected_complete|infit_ZSTD",
@@ -50,12 +66,12 @@
   },
   "budget_ledger": "MASTER_THIRD_CPU_LEDGER.json",
   "next": [
-    "Observe new 5-case production acceptance without any R/calibration-reference repeat",
-    "Archive actual software evidence and regenerate canonical historical699/expanded counts",
-    "One consolidated PR and exact-head CI, no automatic merge"
+    "Observe one new complete/missing interaction references; stop failed profile without retry",
+    "Integrate only passing outputs, minimal acceptance and one canonical generation",
+    "One consolidated PR and exact-head mandatory CI; no automatic merge"
   ],
   "blocked_sensitive_upload_not_retried": true,
-  "canonical_counts": "Not yet regenerated; old canonical183limited/36numeric preserved until one final generator",
+  "canonical_counts": "Not yet regenerated: original183limited/36numeric snapshot retained until one final generator;20 new numerically eligible+production-passing IDs separately recorded.",
   "completed_reference_runs": {
     "ZSTD": 47793425345,
     "ZSTD_production": 47796219425,
@@ -94,5 +110,27 @@
     "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|person_WLE_SE",
     "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|logLik",
     "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|category_probabilities"
-  ]
+  ],
+  "production_four_facet": {
+    "schema": 1,
+    "source": "faedc9b487735b139b2f371bcd05dbddb2c96a41",
+    "run": 47841850702,
+    "passed": true,
+    "tests": 5,
+    "seconds": 8.14,
+    "software": [
+      {
+        "passed": true,
+        "primary_fit_calls": 2,
+        "calibration_replays": 1,
+        "scientific_fits": 0,
+        "R": 0,
+        "numeric_replay_atol": 1e-8,
+        "no_refit": true
+      }
+    ],
+    "new_scientific_fits": 0,
+    "new_R": 0,
+    "private_or_person_rows_uploaded": false
+  }
 }

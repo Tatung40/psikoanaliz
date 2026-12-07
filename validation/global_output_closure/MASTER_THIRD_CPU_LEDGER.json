@@ -2,16 +2,16 @@
   "schema": 1,
   "original_authorized_CPU_seconds": 7200,
   "carried_spent_CPU_seconds": 196.693953841,
-  "measured_new_CPU_seconds": 117.530039752,
-  "total_spent_CPU_seconds": 314.223993593,
-  "remaining_CPU_seconds": 6885.776006407,
+  "measured_new_CPU_seconds": 117.821474752,
+  "total_spent_CPU_seconds": 314.515428593,
+  "remaining_CPU_seconds": 6885.484571407,
   "reservations": [
     {
-      "id": "documented_TAM_interaction_design_API_prerequisite_no_fit",
-      "max_CPU_seconds": 10
+      "id": "original_three_facet_interaction_new_direct_MML_profiles",
+      "max_CPU_seconds": 540
     }
   ],
-  "unreserved_CPU_seconds": 6875.776006407,
+  "unreserved_CPU_seconds": 6345.484571407,
   "new_native_masked_calibration_attempts": 1,
   "new_R_optimizer_attempts": 3,
   "new_person_scores": 0,
@@ -98,6 +98,11 @@
       "R_person_CPU_seconds": 0.270478,
       "Native_person_CPU_seconds": 0.050890190999999974,
       "phase": "Saved missing item fit reused; fixed TAM and Native conditional EAP/SD/WLE/expected-info SE PASS"
+    },
+    {
+      "run": 47842324054,
+      "CPU_seconds": 0.291435,
+      "phase": "Documented TAM design API only: base rank7(+mean8), interaction rank13(+mean14), exact Native/TAM coordinate map gap0; no fit/score"
     }
   ],
   "unused_prior_reservations_released": true,
