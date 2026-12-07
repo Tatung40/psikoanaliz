@@ -1,0 +1,39 @@
+name: Global parity cached nominal boundary archival only
+on:
+  push:
+    branches: [development/global-r-parity-third]
+    paths: ['validation/global_output_closure/MASTER_THIRD_NOMINAL_ARCHIVE_REQUEST.json']
+permissions: {contents: read, actions: read}
+jobs:
+  cached-boundary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: global-parity-third-nominal-native-raw
+          run-id: 47790177515
+          github-token: ${{ github.token }}
+          path: validation-output/completed_nominal
+      - run: |
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          p=Path("validation-output/completed_nominal")
+          raw=(p/"NATIVE_OPTIM_RAW.json").read_bytes();d=json.loads(raw);v=d.pop("center");bounds=[]
+          for index,value in enumerate(v[:72]):
+           limit=5 if index%6<3 else 6
+           if abs(value)>=limit-.0001:bounds.append(dict(item=index//6+1,coordinate=("slope"if index%6<3 else"intercept")+str(index%3+1),value=value,limit=limit))
+          out=dict(source_run=47790177515,optimizer=d,bound_coordinates=bounds,
+           original_gate="Free item |slope|<4.9999 and |intercept|<5.9999",gate_passed=False,R_executed=False,
+           information_covariance_NOT_computed=True,nonidentifiability_NOT_established=True,
+           source_sha256=hashlib.sha256(raw).hexdigest(),new_calculations=0)
+          target=Path("validation-output/master/third_nominal_cached");target.mkdir(parents=True)
+          (target/"BOUNDARY.json").write_text(json.dumps(out,indent=2)+"\n")
+          print("THIRD_NOMINAL_BOUNDARY="+json.dumps(out),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: global-parity-third-nominal-safe-boundary
+          path: validation-output/master/third_nominal_cached

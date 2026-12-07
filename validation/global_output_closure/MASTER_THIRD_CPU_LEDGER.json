@@ -2,39 +2,45 @@
   "schema": 1,
   "original_authorized_CPU_seconds": 7200,
   "carried_spent_CPU_seconds": 196.693953841,
-  "measured_new_CPU_seconds": 61.990301,
-  "total_spent_CPU_seconds": 258.684254841,
-  "remaining_CPU_seconds": 6941.315745159,
+  "measured_new_CPU_seconds": 74.801806,
+  "total_spent_CPU_seconds": 271.495759841,
+  "remaining_CPU_seconds": 6928.504240159,
   "reservations": [
     {
-      "id": "masked_MNRM3D",
-      "native_CPU": 180,
-      "R_CPU": 300,
-      "total_CPU": 480,
-      "attempts": 1
+      "id": "conditional_MFRM_ZSTD",
+      "Native": 15,
+      "R": 20,
+      "total": 35
     }
   ],
-  "unreserved_CPU_seconds": 6461.315745159,
-  "new_native_calibrations": 0,
+  "unreserved_CPU_seconds": 6893.504240159,
+  "new_native_masked_calibration_attempts": 1,
   "new_R_optimizer_attempts": 1,
+  "new_person_scores": 0,
   "MC": 0,
   "resampling": 0,
-  "scientific_runs": [
+  "runs": [
     {
-      "id": 47786056883,
+      "run": 47786056883,
       "CPU_seconds": 9.422717,
-      "verdict": "Pre-optimizer optional dependency error; persisted Jacobian reused"
+      "phase": "Pre-optimizer dependency failure; cached Jacobian reused"
     },
     {
-      "id": 47786989679,
+      "run": 47786989679,
       "CPU_seconds": 52.050626,
-      "verdict": "One optimizer attempt failed original convergence gate; no retry"
+      "phase": "3PL original optimizer and parameter gates FAIL; no retry"
     },
     {
-      "id": 47786989809,
+      "run": 47786989809,
       "CPU_seconds": 0.516958,
-      "verdict": "Pinned legacy TAM helper mathematical counterexample confirmed; public compiled API unknown"
+      "phase": "Pinned TAM legacy helper counterexample PASS"
+    },
+    {
+      "run": 47790177515,
+      "CPU_seconds": 12.811505,
+      "phase": "New masked MNRM3D item-bound regularity gate FAIL; R skipped; no retry"
     }
   ],
+  "unused_prior_reservations_released": true,
   "infrastructure_and_ordinary_CI_excluded": true
 }

@@ -1,15 +1,16 @@
 {
   "schema": 1,
-  "phase": "BOUNDED_MASKED_MNRM3D_PREREGISTERED",
+  "phase": "NO_FIT_MFRM_CONDITIONAL_ZSTD_PREREGISTERED",
   "branch": "development/global-r-parity-third",
   "base": "382078d9293e63ce15f5a9b7e15765f72d925c6f",
   "PR266_merged": true,
-  "postmergeCI": {
+  "postmerge_main_CI": "ALL SUCCESS",
+  "main_pytest": {
     "run": 47782605287,
-    "NativeR": "success",
-    "pytest": "in_progress",
-    "MTK": "success",
-    "psychometrics_reference": "success"
+    "job": 146504944721,
+    "passed": 2566,
+    "skipped": 39,
+    "seconds": 2792.61
   },
   "historical_counts": {
     "AVAILABLE AND VALIDATED": 310,
@@ -20,41 +21,51 @@
     "UNSUPPORTED RUNTIME": 48,
     "REQUIRES NUMERICAL VALIDATION": 36
   },
-  "canonical_inventory": "MASTER_INVENTORY.json unchanged until actual reference + production PASS",
   "new_recovered_cells": [],
+  "canonical_inventory_not_changed": true,
   "completed": [
     {
       "package": "Existing2530CandidateAudit",
       "run": 47784395311,
-      "verified_declarations": 2530,
-      "scientific_classification_complete": false
+      "verified": 2530,
+      "scientific_semantic_review_complete": false
     },
     {
-      "package": "Partial3PLMLAnalyticScore",
+      "package": "SourceFunctionOwnership",
+      "run": 47790177392,
+      "tests": "2 PASS",
+      "source_status_changes": 0
+    },
+    {
+      "package": "Partial3PLML",
       "run": 47786989679,
       "passed": false,
-      "reason": "Original independent optimizer convergence gate failed",
-      "retry": false
+      "optimizer_code": 1,
+      "parameter_gap": 0.00262267014786222,
+      "no_retry": true
     },
     {
-      "package": "PinnedTAMLegacyHelper",
+      "package": "MaskedMNRM3D",
+      "run": 47790177515,
+      "passed": false,
+      "item_bound_gate_failed": true,
+      "R_executed": false,
+      "no_retry": true
+    },
+    {
+      "package": "PinnedTAMHelper",
       "run": 47786989809,
-      "confirmed_defect": true,
-      "public_Cpp_affected": "UNKNOWN",
-      "new_cells": 0
+      "confirmed": true,
+      "item_order_gap": 0.057764342177774486,
+      "public_compiled_affected": "UNKNOWN"
     }
   ],
-  "source_census_repair": {
-    "run": 47788772418,
-    "first_test": "One pass, one new fixture mismatch; same assertions retained with correct direct schema declaration fixture",
-    "scientific_status_changes": 0
-  },
-  "budget_ledger": "MASTER_THIRD_CPU_LEDGER.json",
+  "CPU_ledger": "MASTER_THIRD_CPU_LEDGER.json",
   "next": [
-    "Single newly masked MNRM3D continuation + independent R information, no repeated complete reference",
-    "Preserve raw before comparison; promote only after production/export/no-refit/replay acceptance",
-    "Classify remaining numerical/runtime/inferential gaps honestly"
+    "Single no-fit sirt conditional residual ZSTD reference",
+    "If PASS integrate exact numerical definition into real MFRM tables, exports and no-refit replay with warnings",
+    "Regenerate inventories only after actual integration PASS; do not enter projected gains"
   ],
-  "sensitive_upload_retry": false,
-  "no_automatic_merge": true
+  "no_automatic_merge": true,
+  "sensitive_graph_upload_retry": false
 }
