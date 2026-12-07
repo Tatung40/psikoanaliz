@@ -5,8 +5,13 @@
   "measured_new_CPU_seconds": 117.530039752,
   "total_spent_CPU_seconds": 314.223993593,
   "remaining_CPU_seconds": 6885.776006407,
-  "reservations": [],
-  "unreserved_CPU_seconds": 6885.776006407,
+  "reservations": [
+    {
+      "id": "documented_TAM_interaction_design_API_prerequisite_no_fit",
+      "max_CPU_seconds": 10
+    }
+  ],
+  "unreserved_CPU_seconds": 6875.776006407,
   "new_native_masked_calibration_attempts": 1,
   "new_R_optimizer_attempts": 3,
   "new_person_scores": 0,
