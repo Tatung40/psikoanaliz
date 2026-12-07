@@ -50,8 +50,14 @@ def test_genuine_first_click_fullcov_persons_exports_replay_and_cache(case,tmp_p
  book=pd.read_excel(io.BytesIO(out["files"]["mml_sonuclari.xlsx"]),sheet_name="Bireyler")
  np.testing.assert_allclose(book[["EAP","Sonsal SS","WLE"]],people[["EAP","Sonsal SS","WLE"]],atol=1e-12,rtol=0,equal_nan=True)
  if not extra:
-  zbook=pd.read_excel(io.BytesIO(out["files"]["mml_sonuclari.xlsx"]),sheet_name=TABLE[:31])
+  zbook=pd.read_excel(io.BytesIO(out["files"]["mml_sonuclari.xlsx"]),sheet_name=TABLE[:31],dtype={"Düzey":str})
   pd.testing.assert_frame_equal(zbook,r["tables"][TABLE],check_dtype=False,atol=1e-12,rtol=0)
+  import openpyxl
+  ws=openpyxl.load_workbook(io.BytesIO(out["files"]["mml_sonuclari.xlsx"]))[TABLE[:31]]
+  assert ws.cell(2,2).data_type=="s"  # The workbook preserves identifier strings; reader inference must not recode them.
+  with zipfile.ZipFile(io.BytesIO(out["zip"]))as z:
+   zcsv=pd.read_csv(io.BytesIO(z.read(TABLE+".csv")),dtype={"Düzey":str})
+   pd.testing.assert_frame_equal(zcsv,r["tables"][TABLE],check_dtype=False,atol=1e-12,rtol=0)
  with zipfile.ZipFile(io.BytesIO(out["files"]["mml_raporu.docx"]))as z:assert "örnekleme kapsaması"in z.read("word/document.xml").decode()
  with zipfile.ZipFile(io.BytesIO(out["zip"]))as z:
   assert "Bireyler.csv"in z.namelist()and"reproducible/analysis.py"in z.namelist()
@@ -61,7 +67,7 @@ def test_genuine_first_click_fullcov_persons_exports_replay_and_cache(case,tmp_p
  done=subprocess.run([sys.executable,"analysis.py"],cwd=tmp_path,env=dict(os.environ,PYTHONPATH=""),capture_output=True,text=True,timeout=90)
  assert done.returncode==0,done.stderr[-2000:]
  pd.testing.assert_frame_equal(pd.read_csv(tmp_path/"actual.csv"),people,check_dtype=False,atol=1e-8,rtol=0)
- if not extra:pd.testing.assert_frame_equal(pd.read_csv(tmp_path/"actual_zstd.csv"),r["tables"][TABLE],check_dtype=False,atol=1e-8,rtol=0)
+ if not extra:pd.testing.assert_frame_equal(pd.read_csv(tmp_path/"actual_zstd.csv",dtype={"Düzey":str}),r["tables"][TABLE],check_dtype=False,atol=1e-8,rtol=0)
  def forbidden(*a,**k):raise AssertionError("No refit on rerun, graph or export")
  monkeypatch.setattr(M.K,"fit",forbidden)
  assert UI.current_result(data,"person","item","rater","score",extra)is cached

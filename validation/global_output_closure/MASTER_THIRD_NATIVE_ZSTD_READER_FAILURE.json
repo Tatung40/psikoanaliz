@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "run": 47798956020,
+  "case": "three_complete",
+  "failure": "New test let read_excel infer numeric-looking level IDs as ints, while actual workbook stores strings.",
+  "passed_before_failure": [
+    "actual first-click ML",
+    "full covariance and person gates",
+    "two genuine producer stages",
+    "ZSTD table present",
+    "private field exclusion",
+    "recipe generation"
+  ],
+  "source_production_math_changed": false,
+  "recovery": "Read Düzey with explicit str dtype in workbook/CSV adapters; additionally assert actual workbook cell type is string. All numerical tolerances and label equality assertions retained.",
+  "successful_fit_calls_before_failure": 1,
+  "replay_not_reached": true,
+  "no_R_or_reference_repeat": true
+}
