@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "phase": "PROSPECTIVE_FIXED_R_PCM_CONFIRMATION_START",
+  "phase": "PCM_FIXED_R_COVERAGE_PASS_PENDING_SCOPED_PRODUCTION",
   "branch": "development/global-r-parity-fourth",
   "base": "75290413d52706f4a80fd125d70be659155804ec",
   "PR267": {
@@ -34,12 +34,12 @@
   },
   "CPU": {
     "source": "MASTER_FOURTH_CPU_LEDGER.json",
-    "spent": 435.25994747399994,
-    "remaining": 6764.740052526,
-    "reserved_confirmation": 5200
+    "spent": 2408.133474846,
+    "remaining": 4791.866525154001,
+    "reservations": []
   },
   "new_recovered_cells": [],
-  "next": "Observe fixedR5000 confirmation once; checkpoint raw before evaluation, no interim statistical acceptance; reconcile actual CPU; integrate only passing exact matched scopes after full frozen gates. No R repeats.",
+  "next": "Integrate exact qualified PCM block-coverage scopes with declaration/refusal/source proof/no-refit/exports/replay. Historical generic cells remain unpromoted until exact-scope and production audit. Then prioritize low-cost frequency coverage using available4791.87CPU seconds.",
   "global_scientific_closure": false,
   "pilot": {
     "run": 47873086352,
@@ -48,5 +48,13 @@
     "new_Native_fits": 2,
     "independent_R_calibrations": 2,
     "development_datasets": 1
+  },
+  "confirmation": {
+    "run": 47875030300,
+    "passed": true,
+    "dataset_clusters": 5000,
+    "fit_API_attempts": 10000,
+    "R": 0,
+    "source": "9b6d7c3deea5d38b2b351c0bb174e174df59f629"
   }
 }

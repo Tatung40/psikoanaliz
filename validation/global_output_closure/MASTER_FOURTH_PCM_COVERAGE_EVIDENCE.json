@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "source": "9b6d7c3deea5d38b2b351c0bb174e174df59f629",
+  "run": "47875030300",
+  "fixed_R": 5000,
+  "complete": true,
+  "profiles": {
+    "complete": {
+      "passed": true,
+      "gates": {
+        "fixed_R": true,
+        "coverage": true,
+        "simultaneous": true,
+        "MCSE": true,
+        "refusal": true
+      },
+      "dataset_clusters": 5000,
+      "parameter_denominator": 120000,
+      "coverage_block": 0.95005,
+      "MCSE": 0.0006594213124349704,
+      "simultaneous_interval": [
+        0.9482761566695499,
+        0.95182384333045
+      ],
+      "refusal_rate": 0,
+      "refusal_reasons": {},
+      "per_parameter_coverage": [
+        0.9584,
+        0.95,
+        0.9448,
+        0.9568,
+        0.9518,
+        0.9456,
+        0.9476,
+        0.9464,
+        0.952,
+        0.9526,
+        0.9492,
+        0.9526,
+        0.9498,
+        0.9528,
+        0.9442,
+        0.9498,
+        0.948,
+        0.947,
+        0.9478,
+        0.9502,
+        0.9462,
+        0.951,
+        0.9496,
+        0.957
+      ],
+      "fit_API_attempts": 5000,
+      "scope": "Registered PCM N500/J8/C4/ML/GH61 truth and complete or fixed ignorable mask; block-mean point-interval coverage, no universal/itemwise simultaneous or MAR/MNAR claim"
+    },
+    "partial": {
+      "passed": true,
+      "gates": {
+        "fixed_R": true,
+        "coverage": true,
+        "simultaneous": true,
+        "MCSE": true,
+        "refusal": true
+      },
+      "dataset_clusters": 5000,
+      "parameter_denominator": 120000,
+      "coverage_block": 0.94985,
+      "MCSE": 0.0006652072359799063,
+      "simultaneous_interval": [
+        0.948060592535214,
+        0.9516394074647859
+      ],
+      "refusal_rate": 0,
+      "refusal_reasons": {},
+      "per_parameter_coverage": [
+        0.9586,
+        0.95,
+        0.9466,
+        0.9562,
+        0.9526,
+        0.947,
+        0.9468,
+        0.9468,
+        0.9478,
+        0.9526,
+        0.9494,
+        0.951,
+        0.9472,
+        0.9516,
+        0.9472,
+        0.9516,
+        0.9494,
+        0.9464,
+        0.9488,
+        0.9482,
+        0.948,
+        0.9462,
+        0.9498,
+        0.9566
+      ],
+      "fit_API_attempts": 5000,
+      "scope": "Registered PCM N500/J8/C4/ML/GH61 truth and complete or fixed ignorable mask; block-mean point-interval coverage, no universal/itemwise simultaneous or MAR/MNAR claim"
+    }
+  },
+  "CPU_seconds": 1972.873527372,
+  "new_R": 0,
+  "confirmation_MC_datasets": 5000,
+  "new_Native_fit_API_attempts": 10000,
+  "new_historical_promotions": 0,
+  "production_integration_pending": true,
+  "all_profiles_passed": true,
+  "archive": {
+    "raw_artifact": 16086271185,
+    "raw_sha256": "68487a56f2bc0fb7b1b21fbfc6fdf21541594969dde370463c9265e60267faee",
+    "summary_artifact": 16085243129,
+    "summary_sha256": "d95dea8fc651d5555b454c1c852b4b40a68e6133d904fe5d6988b84c46b2961b",
+    "raw_before_statistical_evaluation": true,
+    "person_or_response_rows_uploaded": false
+  },
+  "registered_protocol": "MASTER_FOURTH_PCM_WALD_PROTOCOL.json",
+  "prospective_start": "MASTER_FOURTH_PCM_CONFIRMATION_START.json",
+  "scope_qualification": "Only registered population steps=linspace(-1,1,8)+[-.8,0,.8], independent N01 persons, N500/J8/C4; fixed response-independent partial mask. No generic or pointwise/simultaneous-all-parameters coverage claim."
+}
