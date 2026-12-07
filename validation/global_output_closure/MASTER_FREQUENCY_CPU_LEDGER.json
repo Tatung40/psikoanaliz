@@ -3,18 +3,10 @@
   "original_authorized_CPU_seconds": 7200,
   "carried_spent_CPU_seconds": 196.693953841,
   "measured_new_CPU_seconds": 168.30709475199998,
-  "total_spent_CPU_seconds": 2409.5234015319998,
-  "remaining_CPU_seconds": 4790.476598468,
-  "reservations": [
-    {
-      "protocol": "FREQUENCY_FIXED_R_CONFIRMATION_V1",
-      "CPU_seconds": 2100,
-      "workers": 2,
-      "per_worker_CPU_limit": 950,
-      "parent_headroom": 200
-    }
-  ],
-  "unreserved_CPU_seconds": 2690.476598468,
+  "total_spent_CPU_seconds": 3490.3556551300003,
+  "remaining_CPU_seconds": 3709.6443448699997,
+  "reservations": [],
+  "unreserved_CPU_seconds": 3709.6443448699997,
   "new_native_masked_calibration_attempts": 1,
   "new_R_optimizer_attempts": 6,
   "new_person_scores": 0,
@@ -142,6 +134,11 @@
       "run": 47932561889,
       "CPU_seconds": 1.389926686,
       "phase": "NEWfrequency-onlyR/costpilot3profilesALLnumericgatesPASS;192Rbootstrapmethodreps/1developmentstudy/0coverageconfirmationdatasets."
+    },
+    {
+      "run": 47934488038,
+      "CPU_seconds": 1080.8322535980005,
+      "phase": "Fixed R32000 per N,64000 independent study clusters,192000 method cases;3 scope blocks PASS/3 FAIL;no R/item fits; frozen gates unchanged."
     }
   ],
   "unused_prior_reservations_released": true,
@@ -156,5 +153,8 @@
   "fourth_native_calibration_attempts": 10002,
   "fourth_R_calibration_attempts": 2,
   "source_carried_ledger": "MASTER_FOURTH_CPU_LEDGER.json",
-  "frequency_tranche_CPU_seconds": 1.389926686
+  "frequency_tranche_CPU_seconds": 1082.2221802840006,
+  "frequency_confirmation_dataset_clusters": 64000,
+  "frequency_method_bootstrap_evaluations": 12288000,
+  "frequency_distinct_bootstrap_draws": 8192000
 }

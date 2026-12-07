@@ -1,14 +1,22 @@
 {
   "schema": 1,
-  "phase": "PROSPECTIVE_FREQUENCY_FIXED_R32000_PER_N_START",
-  "pilot_run": 47932561889,
-  "pilot_passed": true,
-  "base": "f77b99c31782544ab3804c8cdc3517ffd3146172",
+  "phase": "CONFIRMATION_COMPLETE_THREE_PASS_THREE_FAIL_PRODUCTION_PENDING",
+  "confirmation_run": 47934488038,
   "CPU": {
-    "spent": 2409.5234015319998,
-    "remaining": 4790.476598468,
-    "reserved_confirmation": 2100
+    "spent": 3490.3556551300003,
+    "remaining": 3709.6443448699997,
+    "reserved": 0
   },
+  "passed_scopes": [
+    "SG_linear_N300",
+    "SG_linear_N1000",
+    "SG_equipercentile_N1000"
+  ],
+  "failed_scopes": [
+    "SG_equipercentile_N300",
+    "EG_equipercentile_N300",
+    "EG_equipercentile_N1000"
+  ],
   "new_recoveries": [],
-  "next": "Observe fixedRconfirmation once, preserve raw beforeevaluation, no optionalacceptance; reconcileactualCPU; only eligible scopedPASSprofiles integrate. No R/pilot repeats."
+  "next": "Integrate only three prospectively registered PASS scope blocks; preserve all failed endpoints. No simulation/R rerun. Qualify exact DGP/N/paired sampling/64-inner-bootstrap pointwise inference only, no generic parent promotion."
 }
