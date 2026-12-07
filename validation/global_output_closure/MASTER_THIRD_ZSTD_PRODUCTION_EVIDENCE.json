@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "run": 47796219425,
+  "job": 146550507723,
+  "source": "f67b87cbd2e018df570caa64d02f5870e430f753",
+  "passed": true,
+  "tests": 5,
+  "seconds": 10.76,
+  "new_software_fit_calls": 0,
+  "cached_actual_TAM_calibration_loads": 1,
+  "checks": [
+    "Actual core conditional_table producer",
+    "Old R group agreement",
+    "Anonymized IDs and excluded unrelated private input fields",
+    "Specialized Word/CSV/XLSX/ZIP export equality",
+    "Fresh-process numeric postprocess replay1e-8",
+    "Cached postprocessing/export without calibration",
+    "Unchanged legacy certificate and fail-closed source guard",
+    "Source lexical ownership regression"
+  ],
+  "scientific_reference_run": 47793425345
+}

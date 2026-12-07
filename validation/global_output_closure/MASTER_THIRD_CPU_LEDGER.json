@@ -2,14 +2,13 @@
   "schema": 1,
   "original_authorized_CPU_seconds": 7200,
   "carried_spent_CPU_seconds": 196.693953841,
-  "measured_new_CPU_seconds": 75.69042100000001,
-  "total_spent_CPU_seconds": 272.384374841,
-  "remaining_CPU_seconds": 6927.615625159,
+  "measured_new_CPU_seconds": 76.09886400000002,
+  "total_spent_CPU_seconds": 272.792817841,
+  "remaining_CPU_seconds": 6927.207182159,
   "reservations": [
     {
-      "id": "fixed_TAM_API_prerequisite",
-      "R_CPU": 10,
-      "total": 10
+      "id": "correct_fixed_only_TAM_API_resume",
+      "max_CPU_seconds": 9.591557
     }
   ],
   "unreserved_CPU_seconds": 6917.615625159,
@@ -44,6 +43,11 @@
       "Native_CPU_seconds": 0.542135,
       "R_CPU_seconds": 0.34648,
       "phase": "No-fit actual sirt conditional ZSTD 30-group PASS; production pending"
+    },
+    {
+      "run": 47796809482,
+      "CPU_seconds": 0.408443,
+      "phase": "Wrong fixed-constructor standardization flag; no optimizer, fixed probability PASS, parameter drift FAIL"
     }
   ],
   "unused_prior_reservations_released": true,
