@@ -1,18 +1,12 @@
 {
-  "revision": 3,
-  "phase": "ONLY_TWO_FAILED_GT_ARCHIVE_GUARDS_AND_NEW_MUTATION_GUARD",
-  "completed_DIF": {
-    "run": 47742379121,
-    "tests": 10,
-    "seconds": 0.83
-  },
-  "preserved_GT_failure": {
-    "run": 47743232820,
-    "passed": 5,
-    "failed": 2
-  },
+  "revision": 4,
+  "phase": "ONLY_FOUR_NEWLY_OBSERVED_FAILED_ARCHIVE_CONSUMERS",
+  "source_python_unchanged_since": "c4e59c231721e2a5c4e6ce77110b18d8b26d0b3b",
+  "DIF_source_guards_passed": 10,
+  "GT_unique_guards_passed": 8,
   "no_R": true,
   "no_fits": true,
   "no_scoring": true,
-  "historical_hashes_unchanged": true
+  "no_canonical_rerun": true,
+  "no_static_audit_repeat": true
 }

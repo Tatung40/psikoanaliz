@@ -14,34 +14,13 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.11', cache: pip}
       - run: python -m pip install -r requirements.txt
-      - name: Only two failed GT guards and one new test-source mutation guard
+      - name: Only newly observed frozen-ledger and GT export consumers, no fits or R
         run: >-
           python -m pytest -q --junitxml=validation-output/master/pin_recovery/pytest.xml
-          tests/test_master_gt_source_amendment.py::test_original_R_archive_with_documented_reversible_boundary_source
-          tests/test_master_gt_source_amendment.py::test_unchanged_reference_and_DGP_sources_remain_exactly_pinned
-          'tests/test_master_gt_source_amendment.py::test_extra_GT_or_auditor_edits_fail_closed[tests/test_gtheory_advanced.py]'
-      - name: Current fixed-point audit after validation-only guard changes
-        run: python validation/global_output_closure/second_review_imports.py
-      - name: Collect current audit only, no canonical or numerical rerun
-        run: |
-          python - <<'PY'
-          import gzip,json,hashlib
-          from pathlib import Path
-          source=Path("validation-output/master/second_review");out=Path("validation-output/master/pin_recovery");out.mkdir(parents=True,exist_ok=True)
-          for src,name in (("SUMMARY.json","MASTER_POST_CI_IMPORT_SUMMARY.json"),("DYNAMIC_IMPORT_REVIEW.json","MASTER_POST_CI_IMPORT_REVIEW.json"),("TRANSITIVE_INVENTORY.json","MASTER_POST_CI_TRANSITIVE_INVENTORY.json.gz")):
-           b=(source/src).read_bytes()
-           if name.endswith(".gz"):b=gzip.compress(b,mtime=0)
-           (out/name).write_bytes(b)
-          PY
+          tests/test_ordinal_dif_total_rest.py::test_stored_evidence_integrity_summary_and_paired_raw_families
+          tests/test_ordinal_dif_impact_zero.py::test_saved_control_evidence_pairing_and_immutable_negative_results
+          tests/test_gtheory_advanced_evidence.py::test_all_saved_native_references_and_scientific_failures_are_preserved
+          tests/test_gtheory_advanced_evidence.py::test_actual_reml_report_exports_include_diagnostics_and_profile_intervals
       - if: always()
         uses: actions/upload-artifact@v4
         with: {name: master265-pin-compatibility, path: validation-output/master/pin_recovery}
-      - name: Exact audit metadata bytes only
-        run: |
-          python - <<'PY'
-          import base64,hashlib,json
-          from pathlib import Path
-          for p in sorted(Path("validation-output/master/pin_recovery").glob("MASTER*.json*")):
-           b=p.read_bytes();s=base64.b64encode(b).decode();chunks=[s[i:i+48000]for i in range(0,len(s),48000)]
-           for i,c in enumerate(chunks):print("PIN_RECOVERY_CHUNK="+json.dumps(dict(path="validation/global_output_closure/"+p.name,index=i,total=len(chunks),sha256=hashlib.sha256(b).hexdigest(),bytes=len(b),base64=c)),flush=True)
-          PY
