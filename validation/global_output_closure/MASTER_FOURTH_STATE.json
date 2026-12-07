@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "phase": "PREREGISTERED_SHARED_PCM_WALD_COST_AND_R_PILOT",
+  "phase": "PROSPECTIVE_FIXED_R_PCM_CONFIRMATION_START",
   "branch": "development/global-r-parity-fourth",
   "base": "75290413d52706f4a80fd125d70be659155804ec",
   "PR267": {
@@ -34,11 +34,19 @@
   },
   "CPU": {
     "source": "MASTER_FOURTH_CPU_LEDGER.json",
-    "spent": 365.00104859299995,
-    "remaining": 6834.998951407,
-    "reserved_pilot": 240
+    "spent": 435.25994747399994,
+    "remaining": 6764.740052526,
+    "reserved_confirmation": 5200
   },
   "new_recovered_cells": [],
-  "next": "Observe pilot once; archive raw before parsing, reconcile actualCPU. Only on all original gates+cost PASS may a SEPARATE prospective confirmation start be committed. Do not rerun successful profiles.",
-  "global_scientific_closure": false
+  "next": "Observe fixedR5000 confirmation once; checkpoint raw before evaluation, no interim statistical acceptance; reconcile actual CPU; integrate only passing exact matched scopes after full frozen gates. No R repeats.",
+  "global_scientific_closure": false,
+  "pilot": {
+    "run": 47873086352,
+    "passed": true,
+    "CPU_seconds": 70.25889888100001,
+    "new_Native_fits": 2,
+    "independent_R_calibrations": 2,
+    "development_datasets": 1
+  }
 }

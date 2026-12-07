@@ -1,0 +1,40 @@
+name: Global parity fourth fixed-R shared PCM Wald confirmation
+on:
+  push:
+    branches: [development/global-r-parity-fourth]
+    paths: ['validation/global_output_closure/MASTER_FOURTH_PCM_CONFIRM_REQUEST.json']
+permissions: {contents: read}
+env: {PYTHONPATH: '.', OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', MKL_NUM_THREADS: '1', NUMEXPR_NUM_THREADS: '1'}
+jobs:
+  fixed-R-confirmation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: python -m pip install -r requirements.txt
+      - name: Fixed5000 independent clusters; shared complete/partial data; bounded2workers
+        run: python validation/global_output_closure/fourth_pcm_confirmation.py run
+      - name: Preserve item-estimate and dataset-cluster raw BEFORE statistical evaluation
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: global-parity-fourth-pcm-confirmation-raw
+          path: |
+            validation-output/master/fourth_pcm_confirmation/worker0.jsonl
+            validation-output/master/fourth_pcm_confirmation/worker1.jsonl
+            validation-output/master/fourth_pcm_confirmation/WORKER0_STATE.json
+            validation-output/master/fourth_pcm_confirmation/WORKER1_STATE.json
+            validation-output/master/fourth_pcm_confirmation/PENDING_WORKER0.json
+            validation-output/master/fourth_pcm_confirmation/PENDING_WORKER1.json
+            validation-output/master/fourth_pcm_confirmation/CAMPAIGN_EXECUTION.json
+          if-no-files-found: error
+      - name: Frozen block coverage/cluster MCSE/refusal/simultaneous gates; no interim acceptance
+        run: python validation/global_output_closure/fourth_pcm_confirmation.py evaluate
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: global-parity-fourth-pcm-confirmation-summary
+          path: validation-output/master/fourth_pcm_confirmation/CONFIRMATION_SUMMARY.json
+          if-no-files-found: warn
