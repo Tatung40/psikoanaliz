@@ -9,7 +9,7 @@ jobs:
   only-unfinished-reference:
     strategy:
       fail-fast: false
-      matrix: {profile: [complete, missing]}
+      matrix: {profile: [missing]}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

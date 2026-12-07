@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "phase": "RESUME_UNFINISHED_SAVED_MFRM_SCORING_AND_ONE_PREDEFINED_MISSING_PROFILE",
+  "phase": "COMPLETE_MFRM_SCORES_PASS_ONLY_MISSING_ARRAY_COPY_RECOVERY",
   "branch": "development/global-r-parity-third",
   "base": "382078d9293e63ce15f5a9b7e15765f72d925c6f",
   "postmerge_main": "ALL GREEN 2566passed39skip",
@@ -45,13 +45,14 @@
   "failed_mechanisms": {
     "partial_3PL": "Code1 and parameter gap0.00262267>0.001; no retry",
     "partial_MNRM3D": "Item2/category-slope2 at bound5; no information/R attempted; no retry",
-    "complete_3PL_new_form": "Native EM70 converged; strict item-bound FAIL. FormY and all R/link steps skipped, no retry"
+    "complete_3PL_new_form": "Native EM70 converged; strict item-bound FAIL. FormY and all R/link steps skipped, no retry",
+    "missing_preparation": "Pandas to_numpy readonly view BEFORE any calibration; explicit copy fixes ownership only, original failed proof retained"
   },
   "budget_ledger": "MASTER_THIRD_CPU_LEDGER.json",
   "next": [
-    "Read existing new scoring/missing workflow once completed; do not duplicate",
-    "Archive explicit item-only proofs, integrate only passing original profiles",
-    "Actual canonical inventory once, one consolidated PR and exact-head CI; no automatic merge"
+    "Observe missing-only recovery; do not repeat complete calibration/information/scoring",
+    "Production only for actually passing original profiles",
+    "One actual canonical inventory and PR/CI, no automatic merge"
   ],
   "blocked_sensitive_upload_not_retried": true,
   "canonical_counts": "Not yet regenerated; old canonical183limited/36numeric preserved until one final generator",
@@ -63,5 +64,17 @@
     "four_facet_exact_target": 47804419400
   },
   "research_audit_closed": true,
-  "experimental_research_not_implemented": true
+  "experimental_research_not_implemented": true,
+  "actual_reference_eligible_facet_profiles": {
+    "complete": {
+      "information": true,
+      "person_scores": true,
+      "production": false
+    },
+    "missing": {
+      "information": false,
+      "person_scores": false,
+      "production": false
+    }
+  }
 }

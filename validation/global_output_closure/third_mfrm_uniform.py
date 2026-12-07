@@ -6,14 +6,14 @@ from validation.global_output_closure.third_mfrm_uniform_kernel import contrast,
 OUT=Path("validation-output/master/third_mfrm_uniform")/os.environ.get("MFRM_PROFILE","complete");OUT.mkdir(parents=True,exist_ok=True)
 def save(n,v): (OUT/n).write_text(json.dumps(v,indent=2,allow_nan=False,default=lambda x:x.tolist()if hasattr(x,"tolist")else bool(x))+"\n")
 def native():
- start=time.process_time();rec=dict(passed=False,new_native_calibrations=1)
+ start=time.process_time();rec=dict(passed=False,new_native_calibrations=0,fit_started=False)
  try:
   old=json.loads(Path("validation/global_output_closure/MASTER_MFRM_ARCHIVED_EVIDENCE.json").read_text())["proof"]["POINT.json"]
   raw=pd.read_csv("examples/mfrm/four_facet.csv");d,report=M.prepare(raw,"person_id","item_id","rater_id","score",extra=("task_id",))
   fields=["item","rater","facet1"];levels=old["levels"];contexts=d[fields].drop_duplicates().sort_values(fields).reset_index(drop=True)
   X=np.column_stack([contrast(len(levels[f]))[[levels[f].index(v)for v in contexts[f]]]for f in fields])
   keys=lambda frame:frame.astype(str).agg("|".join,axis=1);lookup={v:i for i,v in enumerate(keys(contexts))}
-  x=d.assign(context=keys(d[fields]).map(lookup)).pivot(index="person",columns="context",values="score").reindex(columns=range(24)).to_numpy(float)
+  x=d.assign(context=keys(d[fields]).map(lookup)).pivot(index="person",columns="context",values="score").reindex(columns=range(24)).to_numpy(float,copy=True)
   assert x.shape==(250,24)and np.isfinite(x).all()and np.linalg.matrix_rank(np.c_[np.ones(24),X])==7
   if os.environ.get("MFRM_PROFILE")=="missing":
    x[(np.arange(250)[:,None]+2*np.arange(24)[None,:])%5==0]=np.nan
@@ -24,6 +24,7 @@ def native():
    h=1e-5*max(1,abs(v[j]));e=np.eye(len(v))[j]*h;checks.append(abs(grad[j]-(evaluate(v+e,x,X)-evaluate(v-e,x,X))/(2*h)))
   save("NATIVE_GRADIENT_CHECK.json",dict(max_gap=max(checks),passed=max(checks)<=1e-5))
   assert max(checks)<=1e-5,"Native analytic score check failed"
+  rec.update(new_native_calibrations=1,fit_started=True)
   rec.update(fit(x,X,v));save("NATIVE_CALIBRATION_RAW.json",rec)
   assert rec["converged"],"Native optimizer gate failed"
   point=np.array(rec["center"]);assert np.exp(point[-1])>.0011

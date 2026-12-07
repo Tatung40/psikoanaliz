@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "proof": {
+    "schema": 1,
+    "profile": "missing",
+    "run": 47838632025,
+    "source": "3bc79b74ef321e4f0b6a778e5ec0b1fa95a6cc96",
+    "Native": {
+      "passed": false,
+      "new_native_calibrations": 1,
+      "error": "Traceback (most recent call last):\n  File \"/home/runner/work/psikoanaliz/psikoanaliz/validation/global_output_closure/third_mfrm_uniform.py\", line 19, in native\n    x[(np.arange(250)[:,None]+2*np.arange(24)[None,:])%5==0]=np.nan\n    ~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: assignment destination is read-only\n",
+      "CPU_seconds": 0.425915002
+    },
+    "R": {},
+    "comparison": {
+      "passed": false,
+      "R_error": null,
+      "Native_error": "Traceback (most recent call last):\n  File \"/home/runner/work/psikoanaliz/psikoanaliz/validation/global_output_closure/third_mfrm_uniform.py\", line 19, in native\n    x[(np.arange(250)[:,None]+2*np.arange(24)[None,:])%5==0]=np.nan\n    ~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: assignment destination is read-only\n"
+    },
+    "TAM_fixed": {},
+    "person_comparison": {},
+    "person_failure": {
+      "reference_incomplete": false
+    },
+    "item_executions": {
+      "Native_EXECUTION.json": {
+        "CPU_limit": 45,
+        "returncode": 0,
+        "CPU_seconds": 1.033267,
+        "wall_seconds": 1.0727876139999921
+      },
+      "R_EXECUTION.json": {}
+    },
+    "new_R_person_execution": {},
+    "raw_manifest": {
+      "NATIVE_RAW.json": "f0eb2f55a7beabbff03b62d3364529fbb25c8242f4a39fa4450f3d420453651f"
+    },
+    "calibration_reused": false,
+    "no_new_person_rows_uploaded": true,
+    "person_raw_retention": "Runner-local only before comparison; not externally archived. No person-row payload can be recovered from these aggregate proofs."
+  },
+  "actual_new_Native_fits": 0,
+  "R_references": 0,
+  "diagnosis": "Pandas NumPy view was readonly before the first optimizer; original raw attempted-fit counter was premature.",
+  "fix": "Explicit copy, unchanged values/mask/objective/controls. Missing only; successful complete computations excluded."
+}

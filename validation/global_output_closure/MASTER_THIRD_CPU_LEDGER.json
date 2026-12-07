@@ -2,13 +2,13 @@
   "schema": 1,
   "original_authorized_CPU_seconds": 7200,
   "carried_spent_CPU_seconds": 196.693953841,
-  "measured_new_CPU_seconds": 96.250642,
-  "total_spent_CPU_seconds": 292.944595841,
-  "remaining_CPU_seconds": 6907.055404159,
+  "measured_new_CPU_seconds": 97.67630056099999,
+  "total_spent_CPU_seconds": 294.370254402,
+  "remaining_CPU_seconds": 6905.629745598,
   "reservations": [
     {
-      "id": "unfinished_MFRM_complete_scoring_and_ONE_connected_mask_profile",
-      "max_CPU_seconds": 270
+      "id": "same_unfinished_MFRM_missing_profile_after_copy_only_harness_fix",
+      "max_CPU_seconds": 268.574341439
     }
   ],
   "unreserved_CPU_seconds": 6637.055404159,
@@ -69,10 +69,25 @@
       "Native_CPU_seconds": 1.113528,
       "R_CPU_seconds": 17.59775,
       "phase": "New exact TAM-target joint MML: Native/R/full covariance PASS; no default replacement; person quantities unfinished"
+    },
+    {
+      "run": 47838632025,
+      "profile": "complete",
+      "R_person_CPU_seconds": 0.375806,
+      "Native_person_CPU_seconds": 0.01658556099999997,
+      "CPU_seconds": 0.39239156099999994,
+      "phase": "Saved complete item calibration reused. New fixed-point TAM person EAP/SD/WLE/SE PASS. No item fit."
+    },
+    {
+      "run": 47838632025,
+      "profile": "missing",
+      "CPU_seconds": 1.033267,
+      "phase": "Preparation-only pandas readonly-view error BEFORE fitting/R; nominal attempted-fit flag in original raw was premature, actual item fits0"
     }
   ],
   "unused_prior_reservations_released": true,
   "infrastructure_and_ordinary_CI_excluded": true,
   "new_native_calibration_attempts": 3,
-  "independent_research_CPU_charged_to_this_ledger": 0
+  "independent_research_CPU_charged_to_this_ledger": 0,
+  "new_fixed_calibration_R_person_profiles": 1
 }
