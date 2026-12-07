@@ -1,0 +1,38 @@
+name: Global parity exact-target four-facet production and replay no R
+on:
+  push:
+    branches: [development/global-r-parity-third]
+    paths: ['validation/global_output_closure/MASTER_THIRD_UNIFORM_PRODUCTION_REQUEST.json']
+  pull_request:
+    paths: ['core/**', 'ui/**', 'reports/**', 'validation/global_output_closure/**', '.github/workflows/global-parity-third-uniform-production.yml']
+permissions: {contents: read}
+env: {PYTHONPATH: '.', OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', MKL_NUM_THREADS: '1'}
+jobs:
+  scoped-production:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: python -m pip install -r requirements.txt
+      - name: Cached presentations plus ONE genuine first-click and full numerical replay
+        run: |
+          set -o pipefail
+          mkdir -p validation-output/master/third_uniform_production
+          python -m pytest -q -s --import-mode=importlib validation/global_output_closure/third_mfrm_uniform_production_contract.py | tee validation-output/master/third_uniform_production/test.log
+      - name: Actual scalar software evidence only; no input/person/export payload uploads
+        if: always()
+        run: |
+          python - <<'PY'
+          import json,os,pathlib,re
+          d=pathlib.Path("validation-output/master/third_uniform_production");text=(d/"test.log").read_text()if(d/"test.log").exists()else""
+          match=re.search(r"(\d+) passed(?:,.*?)? in ([0-9.]+)s",text)
+          markers=[json.loads(s.split("THIRD_UNIFORM_SOFTWARE=")[1])for s in text.splitlines()if "THIRD_UNIFORM_SOFTWARE="in s]
+          record=dict(schema=1,source=os.environ["GITHUB_SHA"],run=int(os.environ["GITHUB_RUN_ID"]),passed=bool(match and int(match[1])==5 and markers and "FAILED"not in text),
+              tests=int(match[1])if match else 0,seconds=float(match[2])if match else None,software=markers,new_scientific_fits=0,new_R=0,private_or_person_rows_uploaded=False)
+          print("THIRD_UNIFORM_PRODUCTION="+json.dumps(record));(d/"PRODUCTION_EVIDENCE.json").write_text(json.dumps(record,indent=2)+"\n")
+          PY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: master-third-uniform-software-evidence, path: validation-output/master/third_uniform_production/PRODUCTION_EVIDENCE.json, if-no-files-found: error}

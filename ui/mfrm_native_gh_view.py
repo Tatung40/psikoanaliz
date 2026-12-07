@@ -20,7 +20,9 @@ def current_result(data,person,item,rater,score,extra=()):
  cache.update(result=result,recorder=rec,zstd_key=zkey,exports={});st.session_state["native_mfrm_result"]=cache
  return cache
 def render():
- if not st.checkbox("Alternatif normal MML — üç/dört yüzey (sınırlı sayısal kanıt)",value=False,key="native_mfrm_enabled"):return False
+ if not st.checkbox("Alternatif normal MML — üç/dört yüzey (sınırlı sayısal kanıt)",value=False,key="native_mfrm_enabled"):
+  from ui.mfrm_native_uniform_view import render as render_uniform
+  return render_uniform()
  st.header("Çok yüzeyli normal MML")
  up=st.file_uploader("Uzun biçimli puanlama verisi",type=["csv","xlsx"],key="native_mfrm_upload")
  if up is None:st.info("Birey, madde, puanlayıcı ve puan sütunlarıyla uzun biçimli veri yükleyin.");return True

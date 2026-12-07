@@ -2,18 +2,13 @@
   "schema": 1,
   "original_authorized_CPU_seconds": 7200,
   "carried_spent_CPU_seconds": 196.693953841,
-  "measured_new_CPU_seconds": 97.67630056099999,
-  "total_spent_CPU_seconds": 294.370254402,
-  "remaining_CPU_seconds": 6905.629745598,
-  "reservations": [
-    {
-      "id": "same_unfinished_MFRM_missing_profile_after_copy_only_harness_fix",
-      "max_CPU_seconds": 268.574341439
-    }
-  ],
-  "unreserved_CPU_seconds": 6637.055404159,
+  "measured_new_CPU_seconds": 117.530039752,
+  "total_spent_CPU_seconds": 314.223993593,
+  "remaining_CPU_seconds": 6885.776006407,
+  "reservations": [],
+  "unreserved_CPU_seconds": 6885.776006407,
   "new_native_masked_calibration_attempts": 1,
-  "new_R_optimizer_attempts": 2,
+  "new_R_optimizer_attempts": 3,
   "new_person_scores": 0,
   "MC": 0,
   "resampling": 0,
@@ -83,11 +78,26 @@
       "profile": "missing",
       "CPU_seconds": 1.033267,
       "phase": "Preparation-only pandas readonly-view error BEFORE fitting/R; nominal attempted-fit flag in original raw was premature, actual item fits0"
+    },
+    {
+      "run": 47840061356,
+      "profile": "missing",
+      "Native_CPU_seconds": 1.4552100000000001,
+      "R_CPU_seconds": 18.077160999999997,
+      "phase": "First actual missing-data Native/R ML calibration/full covariance PASS; preparation retry had no preceding fit"
+    },
+    {
+      "run": 47840061356,
+      "profile": "missing_scoring",
+      "CPU_seconds": 0.32136819099999997,
+      "R_person_CPU_seconds": 0.270478,
+      "Native_person_CPU_seconds": 0.050890190999999974,
+      "phase": "Saved missing item fit reused; fixed TAM and Native conditional EAP/SD/WLE/expected-info SE PASS"
     }
   ],
   "unused_prior_reservations_released": true,
   "infrastructure_and_ordinary_CI_excluded": true,
-  "new_native_calibration_attempts": 3,
+  "new_native_calibration_attempts": 4,
   "independent_research_CPU_charged_to_this_ledger": 0,
-  "new_fixed_calibration_R_person_profiles": 1
+  "new_fixed_calibration_R_person_profiles": 2
 }

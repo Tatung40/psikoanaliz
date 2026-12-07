@@ -588,7 +588,17 @@
     "CPU_seconds": 16.326,
     "new_item_calibrations": 1
   },
-  "comparison": {},
+  "comparison": {
+    "passed": true,
+    "source_run": 47804419400,
+    "gates": {
+      "R": true,
+      "SE": true,
+      "stdcov": true
+    },
+    "max_SE": 7.556643019657194e-9,
+    "max_stdcov": 1.9162008159978754e-7
+  },
   "TAM_fixed": {
     "logLik": -6599.06236173358,
     "likelihood_gap": 0,

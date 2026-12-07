@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "phase": "COMPLETE_MFRM_SCORES_PASS_ONLY_MISSING_ARRAY_COPY_RECOVERY",
+  "phase": "REFERENCE_PROFILES_PASS_SCOPED_PRODUCTION_ACCEPTANCE_NEXT",
   "branch": "development/global-r-parity-third",
   "base": "382078d9293e63ce15f5a9b7e15765f72d925c6f",
   "postmerge_main": "ALL GREEN 2566passed39skip",
@@ -50,9 +50,9 @@
   },
   "budget_ledger": "MASTER_THIRD_CPU_LEDGER.json",
   "next": [
-    "Observe missing-only recovery; do not repeat complete calibration/information/scoring",
-    "Production only for actually passing original profiles",
-    "One actual canonical inventory and PR/CI, no automatic merge"
+    "Observe new 5-case production acceptance without any R/calibration-reference repeat",
+    "Archive actual software evidence and regenerate canonical historical699/expanded counts",
+    "One consolidated PR and exact-head CI, no automatic merge"
   ],
   "blocked_sensitive_upload_not_retried": true,
   "canonical_counts": "Not yet regenerated; old canonical183limited/36numeric preserved until one final generator",
@@ -72,9 +72,27 @@
       "production": false
     },
     "missing": {
-      "information": false,
-      "person_scores": false,
+      "information": true,
+      "person_scores": true,
       "production": false
     }
-  }
+  },
+  "pending_historical_candidates": [
+    "MFRM|TAM_four_facet_RSM|MML|connected_complete|item_and_facet_parameters",
+    "MFRM|TAM_four_facet_RSM|MML|connected_complete|joint_parameter_covariance",
+    "MFRM|TAM_four_facet_RSM|MML|connected_complete|person_EAP",
+    "MFRM|TAM_four_facet_RSM|MML|connected_complete|person_posterior_SD",
+    "MFRM|TAM_four_facet_RSM|MML|connected_complete|person_WLE",
+    "MFRM|TAM_four_facet_RSM|MML|connected_complete|person_WLE_SE",
+    "MFRM|TAM_four_facet_RSM|MML|connected_complete|logLik",
+    "MFRM|TAM_four_facet_RSM|MML|connected_complete|category_probabilities",
+    "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|item_and_facet_parameters",
+    "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|joint_parameter_covariance",
+    "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|person_EAP",
+    "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|person_posterior_SD",
+    "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|person_WLE",
+    "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|person_WLE_SE",
+    "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|logLik",
+    "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|category_probabilities"
+  ]
 }
