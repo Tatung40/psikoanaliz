@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "phase": "POST_MERGE_MAIN_SOURCE_CONTRACT_RECOVERY",
+  "base": "771129000ab121240bc6685f0c228bcb2fee1e25",
+  "branch": "development/global-r-parity-recovery-84",
+  "main_ci": {
+    "run": 47751278412,
+    "job": 146404433869,
+    "passed": 2565,
+    "failed": 1,
+    "skipped": 39,
+    "failure": "test_both_production_person_export_calls_use_public_scoring_path: exact text count excludes new explicit score_weights keyword"
+  },
+  "confirmed_cause": "Both calls retain identical five positional arguments; first-click call additionally passes explicit nominal score_weights. Production source unchanged; test now checks both AST calls and the exact keyword difference.",
+  "scientific_cpu_spent_seconds": 196.693953841,
+  "scientific_cpu_remaining_seconds": 7003.306046159,
+  "new_scientific_computation_seconds": 0,
+  "historical_counts": {
+    "VALIDATED": 310,
+    "LIMITED": 183,
+    "numerical_pending": 36,
+    "runtime_restricted": 48,
+    "inferential_pending": 101,
+    "undefined": 13,
+    "NA": 8
+  },
+  "new_recovered_cells": [],
+  "next": [
+    "Targeted three no-fit source/registry regressions",
+    "Restore green main only through reviewed PR and owner-approved merge",
+    "Preregister eligible remaining numerical/runtime recovery; do not rerun successes",
+    "Audit existing 2530 semantic candidates using safe source-only metadata"
+  ],
+  "restrictions": [
+    "No automatic merge",
+    "No 4PL research interference",
+    "No blocked graph upload retry",
+    "Preserve archived failures, hashes, tolerances and inference scopes"
+  ]
+}
