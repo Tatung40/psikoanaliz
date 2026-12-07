@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "phase": "TWENTY_REFERENCE_PRODUCTION_RECOVERIES_PASS_ORIGINAL_INTERACTION_REFERENCE_NEXT",
+  "phase": "ORIGINAL_INTERACTION_REFERENCES_PASS_PRODUCTION_TARGETED_ACCEPTANCE_NEXT",
   "branch": "development/global-r-parity-third",
   "base": "382078d9293e63ce15f5a9b7e15765f72d925c6f",
   "postmerge_main": "ALL GREEN 2566passed39skip",
@@ -66,9 +66,9 @@
   },
   "budget_ledger": "MASTER_THIRD_CPU_LEDGER.json",
   "next": [
-    "Observe one new complete/missing interaction references; stop failed profile without retry",
-    "Integrate only passing outputs, minimal acceptance and one canonical generation",
-    "One consolidated PR and exact-head mandatory CI; no automatic merge"
+    "Observe actual new5case interaction software acceptance; no R reference reruns",
+    "Archive actual public-reference cache proof metadata, one final canonical generator/guards",
+    "One consolidated PR and all required exact-head CI; no automatic merge"
   ],
   "blocked_sensitive_upload_not_retried": true,
   "canonical_counts": "Not yet regenerated: original183limited/36numeric snapshot retained until one final generator;20 new numerically eligible+production-passing IDs separately recorded.",
@@ -132,5 +132,13 @@
     "new_scientific_fits": 0,
     "new_R": 0,
     "private_or_person_rows_uploaded": false
+  },
+  "interaction_reference": {
+    "run": 47844617740,
+    "complete": true,
+    "missing": true,
+    "new_Native_fits": 3,
+    "new_R_optimizer_fits": 3,
+    "no_person_scores": true
   }
 }

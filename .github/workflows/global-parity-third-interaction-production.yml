@@ -1,0 +1,48 @@
+name: Global parity scoped MFRM interaction production and replay no R
+on:
+  push:
+    branches: [development/global-r-parity-third]
+    paths: ['validation/global_output_closure/MASTER_THIRD_INTERACTION_PRODUCTION_REQUEST.json']
+  pull_request:
+    paths: ['core/**', 'ui/**', 'reports/**', 'validation/global_output_closure/**', '.github/workflows/global-parity-third-interaction-production.yml']
+permissions: {contents: read}
+env: {PYTHONPATH: '.', OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', MKL_NUM_THREADS: '1'}
+jobs:
+  scoped-production:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: python -m pip install -r requirements.txt
+      - name: Public-reference cache identity only, zero fits or information calculations
+        run: python validation/global_output_closure/third_interaction_cache_prepare.py
+      - name: Two saved-point contracts plus one cold genuine producer/replay and guards
+        run: |
+          set -o pipefail
+          mkdir -p validation-output/master/third_interaction_production
+          python -m pytest -q -s --import-mode=importlib validation/global_output_closure/third_interaction_production_contract.py | tee validation-output/master/third_interaction_production/test.log
+      - name: Actual scalar software record, no person/data/export uploads
+        if: always()
+        run: |
+          python - <<'PY'
+          import json,os,pathlib,re
+          d=pathlib.Path("validation-output/master/third_interaction_production");text=(d/"test.log").read_text()if(d/"test.log").exists()else""
+          m=re.search(r"(\d+) passed(?:,.*?)? in ([0-9.]+)s",text)
+          markers=[json.loads(s.split("THIRD_INTERACTION_SOFTWARE=")[1])for s in text.splitlines()if"THIRD_INTERACTION_SOFTWARE="in s]
+          out=dict(schema=1,source=os.environ["GITHUB_SHA"],run=int(os.environ["GITHUB_RUN_ID"]),passed=bool(m and int(m[1])==5 and markers and "FAILED"not in text),tests=int(m[1])if m else 0,seconds=float(m[2])if m else None,software=markers,scientific_fits=0,R=0,person_rows_uploaded=False)
+          print("THIRD_INTERACTION_PRODUCTION="+json.dumps(out));(d/"PRODUCTION_EVIDENCE.json").write_text(json.dumps(out,indent=2)+"\n")
+          PY
+      - name: Emit exact item-only proof bytes after public cache-metadata generation
+        if: success()
+        run: python validation/global_output_closure/third_interaction_cache_prepare.py emit
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: master-third-interaction-software-evidence
+          path: |
+            validation-output/master/third_interaction_production/PRODUCTION_EVIDENCE.json
+            validation/global_output_closure/MASTER_THIRD_INTERACTION_COMPLETE_PROOF.json
+            validation/global_output_closure/MASTER_THIRD_INTERACTION_MISSING_PROOF.json
+          if-no-files-found: error

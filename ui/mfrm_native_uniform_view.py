@@ -6,14 +6,16 @@ from core.reproducible import public_call,_ACTIVE,restore_cached_producer
 def current_result(data,person,item,rater,score,extra=()):
  cols=[person,item,rater,*extra,score]
  if len(set(cols))!=len(cols):raise ValueError("Roller farklı sütunlar olmalı.")
- x=data[cols].copy();ids=list(pd.unique(x[person].dropna().astype(str)));mapping={p:"Kişi_%04d"%(i+1)for i,p in enumerate(ids)}
+ x=data[cols].copy().reset_index(drop=True);ids=list(pd.unique(x[person].dropna().astype(str)));mapping={p:"Kişi_%04d"%(i+1)for i,p in enumerate(ids)}
  x[person]=x[person].map(lambda v:np.nan if pd.isna(v)else mapping[str(v)])
  key=hashlib.sha256(pd.util.hash_pandas_object(x,index=True).to_numpy().tobytes()+repr((cols,M.fingerprint())).encode()).hexdigest();cache=st.session_state.get("uniform_mfrm_result");rec=_ACTIVE.get()
  if cache is not None and cache["key"]==key and(rec is None or restore_cached_producer(cache["result"],cache.get("recorder"))):return cache
  result=public_call("core.mfrm_native_uniform","analyze",x,person,item,rater,score,extra=tuple(extra))
  cache=dict(key=key,result=result,recorder=rec,exports={});st.session_state["uniform_mfrm_result"]=cache;return cache
 def render():
- if not st.checkbox("Dört yüzeyli ortak MML (sınırlı sayısal kanıt)",value=False,key="uniform_mfrm_enabled"):return False
+ if not st.checkbox("Dört yüzeyli ortak MML (sınırlı sayısal kanıt)",value=False,key="uniform_mfrm_enabled"):
+  from ui.mfrm_interaction_joint_view import render as render_interaction
+  return render_interaction()
  st.header("Dört yüzeyli ortak MML")
  up=st.file_uploader("Uzun biçimli puanlama verisi",type=["csv","xlsx"],key="uniform_mfrm_upload")
  if up is None:st.info("Birey, madde, puanlayıcı ve puan sütunlarıyla uzun biçimli veri yükleyin.");return True
