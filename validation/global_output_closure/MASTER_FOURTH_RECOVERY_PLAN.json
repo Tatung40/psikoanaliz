@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "PROSPECTIVE_READONLY_TRIAGE; POST-MERGE MAIN CI PENDING; NO NEW SCIENTIFIC EXECUTION",
+  "status": "MAIN_CI_GREEN; CLAUDE_PRIORITY_AUDIT_INTEGRATED; PREREGISTERED_PCM_SHARED_WALD_PILOT_ONLY",
   "base": "75290413d52706f4a80fd125d70be659155804ec",
   "policy": "validation/SCIENTIFIC_CERTIFICATION_POLICY.md",
   "historical_inventory_counts": {
@@ -262,7 +262,8 @@
     "spent_CPU_seconds": 365.00104859299995,
     "remaining_CPU_seconds": 6834.998951407,
     "new_scientific_CPU_seconds": 0,
-    "no_reset": true
+    "no_reset": true,
+    "reserved_pilot_CPU_seconds": 240
   },
   "preservation": {
     "all_historical_failures": true,
@@ -276,5 +277,77 @@
     "Claude4PL_untouched": true,
     "blocked_sensitive_upload_not_retried": true
   },
-  "next": "Verify all mandatory main75290413 CI SUCCESS before any new scientific/production execution. Then select only an actually untried, independently justified, bounded prerequisite route; persist protocol and raw before parsing. No automatic merge of a future PR."
+  "next": "Verify all mandatory main75290413 CI SUCCESS before any new scientific/production execution. Then select only an actually untried, independently justified, bounded prerequisite route; persist protocol and raw before parsing. No automatic merge of a future PR.",
+  "audit_integration": {
+    "provenance": "User-supplied independent Claude recovery-audit priorities; no additional unseen audit results assumed.",
+    "requested_priority_order": [
+      "RSM exact conditional7",
+      "observed-score frequency coverage7",
+      "3PL frozen-center independent R information6",
+      "shared NRM bootstrap2numerical+4inferential",
+      "shared IRT/MIRT Wald up to32"
+    ],
+    "ceiling_not_recovery_count": true,
+    "eligibility_decisions": [
+      {
+        "priority": 1,
+        "target": "RSM7",
+        "verdict": "REUSE_EXISTING_EXACT_PROOF; NO_RERUN; HISTORICAL_PROMOTION_NOT_YET_ELIGIBLE",
+        "evidence": [
+          "validation/mega_scientific_closure_iii/EXACT_CONDITIONAL_PROTOCOL.md",
+          "validation/mega_scientific_closure_iii/EXACT_INTERVAL_EVIDENCE.json",
+          "validation/global_output_batch2/PROTOCOL.json",
+          "ui/irt_rsm_view.py"
+        ],
+        "basis": "Existing all-theta discrete-tail inversion covers known fixed items and ignorable fixed masks; endpoint max2.2015722578e-13. Current production RSM calibrates items, and seven MAP/MLE/EAPsum historical intervals are not automatically the exact-inversion interval. Keep prior protocol decision; no silent method or nuisance-uncertainty substitution.",
+        "grid": "Reuse all score support0..24 and0..21, existing all-theta proof and61 diagnostic theta[-6,6]; no duplicate enumeration."
+      },
+      {
+        "priority": 2,
+        "target": "observed-score7",
+        "verdict": "REUSE_17200_PAIRS_84_ENDPOINTS; NO_UNIVERSAL_OR_PAIRED_PROMOTION",
+        "evidence": [
+          "MASTER_EG_PRODUCTION_SCOPE.json",
+          "MASTER_EG_CI_PROTOCOL.json"
+        ],
+        "basis": "Qualified4independent finite populations/N300or1000/all21pointwise endpoints already validated. SG/NEAT/kernel smoothing/bandwidth/dependence and generic registered_frequency_input are different targets.",
+        "grid": "Existing4designs/all21score endpoints; original simultaneous/refusal/MCSE gates frozen. No repeated MC."
+      },
+      {
+        "priority": 3,
+        "target": "3PL6",
+        "verdict": "FROZEN_CENTER_REFERENCE_ONLY_IF_SAMPLING_COVARIANCE_PREREQUISITES_EXIST",
+        "evidence": [
+          "validation/mega_scientific_closure/PROTOCOL.json",
+          "MASTER_THIRD_LINK3PL_PROTOCOL.json",
+          "MASTER_THIRD_LINK3PL_FAILURE.json"
+        ],
+        "basis": "Old split-form points and new formX failed strict interior prerequisites. No regular matched independent form pair presently verified. Evaluating Hessians at an arbitrary or bound frozen point cannot manufacture a form sampling covariance. Fixed-center numerical agreement remains conditional only.",
+        "grid": "Retain GH61 marginal ML/GH30 link/all anchors/full physical a,b,c masks; center1e-12,prob1e-10,Jac1e-8,KKT1e-5,PDcond1e8,SE1e-5+.001R,stdcov.001,stability.001. No retries of closed failed pairs."
+      },
+      {
+        "priority": 4,
+        "target": "NRM2+4",
+        "verdict": "BOOTSTRAP_NULL_PREREQUISITE_REQUIRED_BEFORE_REPLICATION",
+        "evidence": [
+          "core/irt_nominal_fit.py",
+          "validation/global_output_batch4/PROTOCOL.json"
+        ],
+        "basis": "Existing G2 has defined fixed-score numerical target, but unresolved nominal score-test statistic/null is not supplied by resampling. Freeze actual R statistic, label-invariant null, grouping/refit/missing rules and TypeI/FWER/power gates first; no ordinal S-X2 relabeling. Bootstrap draws within a dataset are not outer independent datasets.",
+        "grid": "Existing completeN300/J8/C4/10groups and deterministic partial mask only where R target supports it; no unseen null or arbitrary bootstrap count invented."
+      },
+      {
+        "priority": 5,
+        "target": "sharedWald<=32",
+        "verdict": "CHEAPEST_ELIGIBLE_NEW_PILOT_PCM_COMPLETE_PARTIAL; CEILING_NOT_PROMOTION",
+        "evidence": [
+          "validation/p4_confirm/PROTOCOL.json",
+          "MASTER_FOURTH_PCM_WALD_PROTOCOL.json"
+        ],
+        "basis": "No exact finite-sample estimated-item Wald pivot or matching archived N500/J8/C4coverage. New shared analytical observed-information kernel can reduce per-dataset CPU; independently verify it before deciding whether fixedR confirmation fits remaining budget. No4PL reopening."
+      }
+    ],
+    "new_protocol": "MASTER_FOURTH_PCM_WALD_PROTOCOL.json",
+    "analytic_before_MC": true
+  }
 }

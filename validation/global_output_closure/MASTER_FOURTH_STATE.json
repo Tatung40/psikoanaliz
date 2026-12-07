@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "phase": "WAIT_POSTMERGE_MAIN_CI_THEN_SHARED_FOUNDATION_RECOVERY",
+  "phase": "PREREGISTERED_SHARED_PCM_WALD_COST_AND_R_PILOT",
   "branch": "development/global-r-parity-fourth",
   "base": "75290413d52706f4a80fd125d70be659155804ec",
   "PR267": {
@@ -16,7 +16,12 @@
       47858729812,
       47858729708
     ],
-    "main_CI": "IN_PROGRESS last actual observation; not yet certified green"
+    "main_CI": "ALL3WORKFLOWS_COMPLETED_SUCCESS",
+    "main_pytest": {
+      "passed": 2570,
+      "skipped": 39,
+      "seconds": 2766.23
+    }
   },
   "inventory_counts": {
     "AVAILABLE AND VALIDATED": 310,
@@ -28,14 +33,12 @@
     "REQUIRES NUMERICAL VALIDATION": 10
   },
   "CPU": {
-    "source": "MASTER_THIRD_CPU_LEDGER.json",
-    "original_CPU_seconds": 7200,
-    "spent_CPU_seconds": 365.00104859299995,
-    "remaining_CPU_seconds": 6834.998951407,
-    "new_scientific_CPU_seconds": 0,
-    "no_reset": true
+    "source": "MASTER_FOURTH_CPU_LEDGER.json",
+    "spent": 365.00104859299995,
+    "remaining": 6834.998951407,
+    "reserved_pilot": 240
   },
   "new_recovered_cells": [],
-  "next": "Verify all mandatory main75290413 CI SUCCESS before any new scientific/production execution. Then select only an actually untried, independently justified, bounded prerequisite route; persist protocol and raw before parsing. No automatic merge of a future PR.",
+  "next": "Observe pilot once; archive raw before parsing, reconcile actualCPU. Only on all original gates+cost PASS may a SEPARATE prospective confirmation start be committed. Do not rerun successful profiles.",
   "global_scientific_closure": false
 }
