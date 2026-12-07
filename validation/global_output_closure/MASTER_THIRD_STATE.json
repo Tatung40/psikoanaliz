@@ -1,45 +1,72 @@
 {
   "schema": 1,
-  "phase": "TARGETED_SOURCE_REGRESSION_PASS_REQUIRED_CI_NEXT",
-  "base": "771129000ab121240bc6685f0c228bcb2fee1e25",
-  "branch": "development/global-r-parity-recovery-84",
-  "main_ci": {
-    "run": 47751278412,
-    "job": 146404433869,
-    "passed": 2565,
-    "failed": 1,
-    "skipped": 39
+  "phase": "SOURCE_AUDIT_COMPLETE_BOUNDED_3PL_PREREGISTERED",
+  "branch": "development/global-r-parity-third",
+  "base": "382078d9293e63ce15f5a9b7e15765f72d925c6f",
+  "pr266_merged": true,
+  "postmergeCI": {
+    "reference": 47782605262,
+    "MTK": 47782605284,
+    "pytest": 47782605287,
+    "last_observation": "reference and MTK success; pytest in progress"
   },
-  "targeted": {
-    "run": 47775943668,
-    "job": 146483112749,
-    "status": "success",
-    "test_count": 3,
-    "scientific_fits": 0
-  },
-  "confirmed_cause": "Stale exact-source-string count excludes first-click explicit nominal score_weights; both public-scoring calls retain identical positional arguments. AST test preserves two-call requirement and checks keyword exactly.",
-  "scientific_cpu_spent_seconds": 196.693953841,
-  "scientific_cpu_remaining_seconds": 7003.306046159,
-  "new_scientific_computation_seconds": 0,
-  "historical_counts": {
-    "VALIDATED": 310,
-    "LIMITED": 183,
-    "numerical_pending": 36,
-    "runtime_restricted": 48,
-    "inferential_pending": 101,
-    "undefined": 13,
-    "NA": 8
+  "baseline_counts": {
+    "AVAILABLE AND VALIDATED": 310,
+    "REQUIRES INFERENTIAL VALIDATION": 101,
+    "NOT APPLICABLE": 8,
+    "METHODOLOGICALLY UNDEFINED": 13,
+    "AVAILABLE WITH LIMITED EVIDENCE": 183,
+    "UNSUPPORTED RUNTIME": 48,
+    "REQUIRES NUMERICAL VALIDATION": 36
   },
   "new_recovered_cells": [],
+  "source_audit": {
+    "run": 47784395311,
+    "summary": {
+      "schema": 1,
+      "canonical_source_sha256": "71843ddc7963e7f3020836b8f2a7d4547dd21399e537419c0ab8208d951a7152",
+      "audited_candidates": 2530,
+      "verified_literal_declarations": 2530,
+      "source_modules_verified": 158,
+      "dispositions": {
+        "analytical_or_internal_field_requires_manual_scope_review": 2414,
+        "cache_or_input_metadata": 22,
+        "validity_or_control_metadata": 57,
+        "container_not_independent_output": 35,
+        "rendering_wrapper_requires_underlying_estimand": 2
+      },
+      "function_attribution_differences": 14,
+      "confirmed_defects": 0,
+      "new_certifications": 0,
+      "scientific_computation_seconds": 0,
+      "semantic_scientific_review_complete": false,
+      "platform_exhaustive": false,
+      "warning": "Static declaration verification and provisional classification are not scientific output certification or a platform total.",
+      "artifacts": {
+        "ARCHIVED_3PL_PREREQUISITES.json": {
+          "sha256": "0a5f776321990d8d658d543b9bec43bedee7e4ba0deb28fa9435a7281b786018",
+          "bytes": 7455
+        },
+        "SOURCE_CANDIDATE_AUDIT.json": {
+          "sha256": "941958c0ad4560533fb0e941501bb835f22034d9139a1178079eadef3d9cc106",
+          "bytes": 1523562
+        }
+      }
+    },
+    "initial_failure": {
+      "run": 47784026858,
+      "cause": "New static reader attempted Module.lineno; corrected before any scientific computation"
+    }
+  },
+  "remaining_scientific_CPU_before": 7003.306046159,
+  "reserved_R_CPU": 420,
+  "no_production_change_before_main_green": true,
+  "raw_before_parse": true,
+  "no_automatic_merge": true,
   "next": [
-    "Required exact-head PR CI",
-    "Owner approval before merge; verify post-merge main green",
-    "Preregister remaining numerical/runtime mechanisms and audit existing 2530 candidates without defect presumption"
-  ],
-  "constraints": [
-    "No blocked graph upload retry",
-    "No repeated successful references",
-    "No 4PL research interference",
-    "No numerical or inference gate changes"
+    "Inspect actual analytic-score R attempt without duplicate",
+    "Debit actual R child CPU and release unused reservation",
+    "Passing reference: narrow production integration and real no-refit acceptance; failing mechanism: preserve evidence and move on",
+    "Remaining 84 IDs and 101 inferential scopes remain unchanged until gated integration"
   ]
 }

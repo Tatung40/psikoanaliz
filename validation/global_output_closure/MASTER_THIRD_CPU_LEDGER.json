@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "original_authorized_CPU_seconds": 7200,
+  "carried_spent_CPU_seconds": 196.693953841,
+  "measured_new_CPU_seconds": 0,
+  "remaining_before_reservations": 7003.306046159,
+  "reservations": [
+    {
+      "id": "partial_3PL_ML_analytic_score",
+      "max_CPU_seconds": 420,
+      "attempts": 1
+    }
+  ],
+  "unreserved_CPU_seconds": 6583.306046159,
+  "new_native_calibrations": 0,
+  "new_R_reference_attempts": 0,
+  "MC": 0,
+  "resampling": 0,
+  "infrastructure_and_ordinary_CI_excluded": true,
+  "previous_ledger": "MASTER_SECOND_CPU_LEDGER.json"
+}

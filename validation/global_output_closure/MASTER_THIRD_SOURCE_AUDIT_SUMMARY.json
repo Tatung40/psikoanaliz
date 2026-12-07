@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "canonical_source_sha256": "71843ddc7963e7f3020836b8f2a7d4547dd21399e537419c0ab8208d951a7152",
+  "audited_candidates": 2530,
+  "verified_literal_declarations": 2530,
+  "source_modules_verified": 158,
+  "dispositions": {
+    "analytical_or_internal_field_requires_manual_scope_review": 2414,
+    "cache_or_input_metadata": 22,
+    "validity_or_control_metadata": 57,
+    "container_not_independent_output": 35,
+    "rendering_wrapper_requires_underlying_estimand": 2
+  },
+  "function_attribution_differences": 14,
+  "confirmed_defects": 0,
+  "new_certifications": 0,
+  "scientific_computation_seconds": 0,
+  "semantic_scientific_review_complete": false,
+  "platform_exhaustive": false,
+  "warning": "Static declaration verification and provisional classification are not scientific output certification or a platform total.",
+  "artifacts": {
+    "ARCHIVED_3PL_PREREQUISITES.json": {
+      "sha256": "0a5f776321990d8d658d543b9bec43bedee7e4ba0deb28fa9435a7281b786018",
+      "bytes": 7455
+    },
+    "SOURCE_CANDIDATE_AUDIT.json": {
+      "sha256": "941958c0ad4560533fb0e941501bb835f22034d9139a1178079eadef3d9cc106",
+      "bytes": 1523562
+    }
+  }
+}
