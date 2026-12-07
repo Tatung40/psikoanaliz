@@ -1,0 +1,28 @@
+{
+  "original_risks_reviewed": 67,
+  "original_production_reachable": 3,
+  "dispositions": {
+    "TRUSTED_PYTHON_DISPATCH_BOUNDARY": 1,
+    "REPOSITORY_INVOCATION_PATH_BOUNDARY": 49,
+    "FINITE_PRODUCTION_TARGETS_CLOSED": 1,
+    "FINITE_PRODUCTION_POLICY_GLOB_CLOSED": 1,
+    "HISTORICAL_NONPORTABLE_INVOCATION_PATH": 6,
+    "CLI_PERTURBATION_RUNNER_ARGUMENT_BOUNDARY": 1,
+    "ARCHIVED_EPHEMERAL_REFERENCE_DEPENDENCY": 3,
+    "VERSIONED_EXTERNAL_API_BOUNDARY": 1,
+    "LITERAL_FROZEN_REFERENCE_FILE_CLOSED": 2,
+    "PINNED_DEFAULT_WITH_EXPLICIT_REFERENCE_OVERRIDE": 1,
+    "GENERATED_TEST_CODE_EXECUTION_BOUNDARY": 1
+  },
+  "blocking_current_production": [],
+  "parse_errors": [],
+  "files": 654,
+  "edges": 2435,
+  "rounds": 3,
+  "unvisited_resolved_targets": [],
+  "candidates_are_defects": false,
+  "no_scientific_fits": true,
+  "no_R": true,
+  "no_4PL_research_execution": true,
+  "semantic_platform_exhaustive": false
+}

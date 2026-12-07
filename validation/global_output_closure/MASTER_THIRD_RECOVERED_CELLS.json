@@ -1,0 +1,210 @@
+[
+  {
+    "cell_id": "MFRM|TAM_three_facet_RSM|MML|connected_complete|interaction_LR",
+    "stable_cell_id": "h699:10e3075ffa0868bb5d72",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_THIRD_INTERACTION_COMPLETE_PROOF.json",
+    "availability_scope": "Explicit opt-in same documented TAM MML finite61 density target; N300/item4/rater3/C4 complete or registered5 connected missing masks. Exact actual TAM item/rater/step/row-column-zero interaction constraints; base9/full15 free coordinates including latent mean/variance and all nuisance cross blocks. Actual runtime convergence/KKT/PD/conditioning/stability. Coefficients/SS and LR statistic only; df6 is model-rank difference, not a chi-square p/CI/coverage certificate. Prior failed TAM/mfrmr fits remain failed; defaults unchanged."
+  },
+  {
+    "cell_id": "MFRM|TAM_three_facet_RSM|MML|connected_complete|interaction_coefficients",
+    "stable_cell_id": "h699:feca1c9176227cb53df6",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_THIRD_INTERACTION_COMPLETE_PROOF.json",
+    "availability_scope": "Explicit opt-in same documented TAM MML finite61 density target; N300/item4/rater3/C4 complete or registered5 connected missing masks. Exact actual TAM item/rater/step/row-column-zero interaction constraints; base9/full15 free coordinates including latent mean/variance and all nuisance cross blocks. Actual runtime convergence/KKT/PD/conditioning/stability. Coefficients/SS and LR statistic only; df6 is model-rank difference, not a chi-square p/CI/coverage certificate. Prior failed TAM/mfrmr fits remain failed; defaults unchanged."
+  },
+  {
+    "cell_id": "MFRM|TAM_three_facet_RSM|MML|connected_complete|interaction_SE",
+    "stable_cell_id": "h699:8557d5bf86e8916467d9",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_THIRD_INTERACTION_COMPLETE_PROOF.json",
+    "availability_scope": "Explicit opt-in same documented TAM MML finite61 density target; N300/item4/rater3/C4 complete or registered5 connected missing masks. Exact actual TAM item/rater/step/row-column-zero interaction constraints; base9/full15 free coordinates including latent mean/variance and all nuisance cross blocks. Actual runtime convergence/KKT/PD/conditioning/stability. Coefficients/SS and LR statistic only; df6 is model-rank difference, not a chi-square p/CI/coverage certificate. Prior failed TAM/mfrmr fits remain failed; defaults unchanged."
+  },
+  {
+    "cell_id": "MFRM|TAM_three_facet_RSM|MML|connected_complete|infit_ZSTD",
+    "stable_cell_id": "h699:0c2e64b314a742576f4b",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_THIRD_ZSTD_EVIDENCE.json",
+    "availability_scope": "Given finite EAP measures: C4 additive RSM conditional residual cube-root ZSTD, matched actual sirt4.2-133::pcm.fit. Missing responses excluded; |adjusted theta|<=12 and |step|<=6, positive moment variances. Estimated measures/repeated ratings do NOT have certified standard-normal/p/CI/coverage validity."
+  },
+  {
+    "cell_id": "MFRM|TAM_three_facet_RSM|MML|connected_complete|outfit_ZSTD",
+    "stable_cell_id": "h699:decec785dbf41e9f6240",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_THIRD_ZSTD_EVIDENCE.json",
+    "availability_scope": "Given finite EAP measures: C4 additive RSM conditional residual cube-root ZSTD, matched actual sirt4.2-133::pcm.fit. Missing responses excluded; |adjusted theta|<=12 and |step|<=6, positive moment variances. Estimated measures/repeated ratings do NOT have certified standard-normal/p/CI/coverage validity."
+  },
+  {
+    "cell_id": "MFRM|TAM_four_facet_RSM|MML|connected_complete|item_and_facet_parameters",
+    "stable_cell_id": "h699:549df3828753616b0979",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_THIRD_MFRM_COMPLETE_PROOF.json",
+    "availability_scope": "Explicit opt-in Native joint ML at actual documented TAM fixed61 theta[-6,6], width.2*normal-density likelihood; N250/item4/rater3/task2/C4, sum-zero facets/common steps, free mean/variance, complete or registered5 connected missing masks (19–20/24 contexts). Full10-coordinate nuisance covariance; runtime convergence/KKT/PD/condition/stability required. Default TAM and failed EM attempts unchanged. Person EAP/SD and Warm expected-Fisher SE conditional on fitted facets; no sampling coverage/CI/p/MAR/MNAR certification."
+  },
+  {
+    "cell_id": "MFRM|TAM_four_facet_RSM|MML|connected_complete|joint_parameter_covariance",
+    "stable_cell_id": "h699:3187b3ced79e2dfaa8c0",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_THIRD_MFRM_COMPLETE_PROOF.json",
+    "availability_scope": "Explicit opt-in Native joint ML at actual documented TAM fixed61 theta[-6,6], width.2*normal-density likelihood; N250/item4/rater3/task2/C4, sum-zero facets/common steps, free mean/variance, complete or registered5 connected missing masks (19–20/24 contexts). Full10-coordinate nuisance covariance; runtime convergence/KKT/PD/condition/stability required. Default TAM and failed EM attempts unchanged. Person EAP/SD and Warm expected-Fisher SE conditional on fitted facets; no sampling coverage/CI/p/MAR/MNAR certification."
+  },
+  {
+    "cell_id": "MFRM|TAM_four_facet_RSM|MML|connected_complete|person_EAP",
+    "stable_cell_id": "h699:cc8fcac57ee27c72df84",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_THIRD_MFRM_COMPLETE_PROOF.json",
+    "availability_scope": "Explicit opt-in Native joint ML at actual documented TAM fixed61 theta[-6,6], width.2*normal-density likelihood; N250/item4/rater3/task2/C4, sum-zero facets/common steps, free mean/variance, complete or registered5 connected missing masks (19–20/24 contexts). Full10-coordinate nuisance covariance; runtime convergence/KKT/PD/condition/stability required. Default TAM and failed EM attempts unchanged. Person EAP/SD and Warm expected-Fisher SE conditional on fitted facets; no sampling coverage/CI/p/MAR/MNAR certification."
+  },
+  {
+    "cell_id": "MFRM|TAM_four_facet_RSM|MML|connected_complete|person_posterior_SD",
+    "stable_cell_id": "h699:db953a3ecb3ee88fc8bb",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_THIRD_MFRM_COMPLETE_PROOF.json",
+    "availability_scope": "Explicit opt-in Native joint ML at actual documented TAM fixed61 theta[-6,6], width.2*normal-density likelihood; N250/item4/rater3/task2/C4, sum-zero facets/common steps, free mean/variance, complete or registered5 connected missing masks (19–20/24 contexts). Full10-coordinate nuisance covariance; runtime convergence/KKT/PD/condition/stability required. Default TAM and failed EM attempts unchanged. Person EAP/SD and Warm expected-Fisher SE conditional on fitted facets; no sampling coverage/CI/p/MAR/MNAR certification."
+  },
+  {
+    "cell_id": "MFRM|TAM_four_facet_RSM|MML|connected_complete|person_WLE",
+    "stable_cell_id": "h699:43b5cf8a932f5c19e9df",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_THIRD_MFRM_COMPLETE_PROOF.json",
+    "availability_scope": "Explicit opt-in Native joint ML at actual documented TAM fixed61 theta[-6,6], width.2*normal-density likelihood; N250/item4/rater3/task2/C4, sum-zero facets/common steps, free mean/variance, complete or registered5 connected missing masks (19–20/24 contexts). Full10-coordinate nuisance covariance; runtime convergence/KKT/PD/condition/stability required. Default TAM and failed EM attempts unchanged. Person EAP/SD and Warm expected-Fisher SE conditional on fitted facets; no sampling coverage/CI/p/MAR/MNAR certification."
+  },
+  {
+    "cell_id": "MFRM|TAM_four_facet_RSM|MML|connected_complete|person_WLE_SE",
+    "stable_cell_id": "h699:aba9a0617ba628c9add5",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_THIRD_MFRM_COMPLETE_PROOF.json",
+    "availability_scope": "Explicit opt-in Native joint ML at actual documented TAM fixed61 theta[-6,6], width.2*normal-density likelihood; N250/item4/rater3/task2/C4, sum-zero facets/common steps, free mean/variance, complete or registered5 connected missing masks (19–20/24 contexts). Full10-coordinate nuisance covariance; runtime convergence/KKT/PD/condition/stability required. Default TAM and failed EM attempts unchanged. Person EAP/SD and Warm expected-Fisher SE conditional on fitted facets; no sampling coverage/CI/p/MAR/MNAR certification."
+  },
+  {
+    "cell_id": "MFRM|TAM_four_facet_RSM|MML|connected_complete|logLik",
+    "stable_cell_id": "h699:08653cfdd633c7907feb",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_THIRD_MFRM_COMPLETE_PROOF.json",
+    "availability_scope": "Explicit opt-in Native joint ML at actual documented TAM fixed61 theta[-6,6], width.2*normal-density likelihood; N250/item4/rater3/task2/C4, sum-zero facets/common steps, free mean/variance, complete or registered5 connected missing masks (19–20/24 contexts). Full10-coordinate nuisance covariance; runtime convergence/KKT/PD/condition/stability required. Default TAM and failed EM attempts unchanged. Person EAP/SD and Warm expected-Fisher SE conditional on fitted facets; no sampling coverage/CI/p/MAR/MNAR certification."
+  },
+  {
+    "cell_id": "MFRM|TAM_four_facet_RSM|MML|connected_complete|category_probabilities",
+    "stable_cell_id": "h699:a7d11e4e3fb59a201272",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_THIRD_MFRM_COMPLETE_PROOF.json",
+    "availability_scope": "Explicit opt-in Native joint ML at actual documented TAM fixed61 theta[-6,6], width.2*normal-density likelihood; N250/item4/rater3/task2/C4, sum-zero facets/common steps, free mean/variance, complete or registered5 connected missing masks (19–20/24 contexts). Full10-coordinate nuisance covariance; runtime convergence/KKT/PD/condition/stability required. Default TAM and failed EM attempts unchanged. Person EAP/SD and Warm expected-Fisher SE conditional on fitted facets; no sampling coverage/CI/p/MAR/MNAR certification."
+  },
+  {
+    "cell_id": "MFRM|TAM_three_facet_RSM|MML|connected_missing_cells|interaction_LR",
+    "stable_cell_id": "h699:a0abdf1b9aa5af447af8",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_THIRD_INTERACTION_MISSING_PROOF.json",
+    "availability_scope": "Explicit opt-in same documented TAM MML finite61 density target; N300/item4/rater3/C4 complete or registered5 connected missing masks. Exact actual TAM item/rater/step/row-column-zero interaction constraints; base9/full15 free coordinates including latent mean/variance and all nuisance cross blocks. Actual runtime convergence/KKT/PD/conditioning/stability. Coefficients/SS and LR statistic only; df6 is model-rank difference, not a chi-square p/CI/coverage certificate. Prior failed TAM/mfrmr fits remain failed; defaults unchanged."
+  },
+  {
+    "cell_id": "MFRM|TAM_three_facet_RSM|MML|connected_missing_cells|interaction_coefficients",
+    "stable_cell_id": "h699:a55a68ca8f8bcb4756d7",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_THIRD_INTERACTION_MISSING_PROOF.json",
+    "availability_scope": "Explicit opt-in same documented TAM MML finite61 density target; N300/item4/rater3/C4 complete or registered5 connected missing masks. Exact actual TAM item/rater/step/row-column-zero interaction constraints; base9/full15 free coordinates including latent mean/variance and all nuisance cross blocks. Actual runtime convergence/KKT/PD/conditioning/stability. Coefficients/SS and LR statistic only; df6 is model-rank difference, not a chi-square p/CI/coverage certificate. Prior failed TAM/mfrmr fits remain failed; defaults unchanged."
+  },
+  {
+    "cell_id": "MFRM|TAM_three_facet_RSM|MML|connected_missing_cells|interaction_SE",
+    "stable_cell_id": "h699:0b04587abec25b3e5e60",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_THIRD_INTERACTION_MISSING_PROOF.json",
+    "availability_scope": "Explicit opt-in same documented TAM MML finite61 density target; N300/item4/rater3/C4 complete or registered5 connected missing masks. Exact actual TAM item/rater/step/row-column-zero interaction constraints; base9/full15 free coordinates including latent mean/variance and all nuisance cross blocks. Actual runtime convergence/KKT/PD/conditioning/stability. Coefficients/SS and LR statistic only; df6 is model-rank difference, not a chi-square p/CI/coverage certificate. Prior failed TAM/mfrmr fits remain failed; defaults unchanged."
+  },
+  {
+    "cell_id": "MFRM|TAM_three_facet_RSM|MML|connected_missing_cells|infit_ZSTD",
+    "stable_cell_id": "h699:b6ea9c0986f35c9d53d1",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_THIRD_ZSTD_EVIDENCE.json",
+    "availability_scope": "Given finite EAP measures: C4 additive RSM conditional residual cube-root ZSTD, matched actual sirt4.2-133::pcm.fit. Missing responses excluded; |adjusted theta|<=12 and |step|<=6, positive moment variances. Estimated measures/repeated ratings do NOT have certified standard-normal/p/CI/coverage validity."
+  },
+  {
+    "cell_id": "MFRM|TAM_three_facet_RSM|MML|connected_missing_cells|outfit_ZSTD",
+    "stable_cell_id": "h699:c1ca3a469eaacbeec36a",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_THIRD_ZSTD_EVIDENCE.json",
+    "availability_scope": "Given finite EAP measures: C4 additive RSM conditional residual cube-root ZSTD, matched actual sirt4.2-133::pcm.fit. Missing responses excluded; |adjusted theta|<=12 and |step|<=6, positive moment variances. Estimated measures/repeated ratings do NOT have certified standard-normal/p/CI/coverage validity."
+  },
+  {
+    "cell_id": "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|item_and_facet_parameters",
+    "stable_cell_id": "h699:09268694507347b27717",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_THIRD_MFRM_MISSING_PROOF.json",
+    "availability_scope": "Explicit opt-in Native joint ML at actual documented TAM fixed61 theta[-6,6], width.2*normal-density likelihood; N250/item4/rater3/task2/C4, sum-zero facets/common steps, free mean/variance, complete or registered5 connected missing masks (19–20/24 contexts). Full10-coordinate nuisance covariance; runtime convergence/KKT/PD/condition/stability required. Default TAM and failed EM attempts unchanged. Person EAP/SD and Warm expected-Fisher SE conditional on fitted facets; no sampling coverage/CI/p/MAR/MNAR certification."
+  },
+  {
+    "cell_id": "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|joint_parameter_covariance",
+    "stable_cell_id": "h699:c32a492e74c41f6aad9a",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_THIRD_MFRM_MISSING_PROOF.json",
+    "availability_scope": "Explicit opt-in Native joint ML at actual documented TAM fixed61 theta[-6,6], width.2*normal-density likelihood; N250/item4/rater3/task2/C4, sum-zero facets/common steps, free mean/variance, complete or registered5 connected missing masks (19–20/24 contexts). Full10-coordinate nuisance covariance; runtime convergence/KKT/PD/condition/stability required. Default TAM and failed EM attempts unchanged. Person EAP/SD and Warm expected-Fisher SE conditional on fitted facets; no sampling coverage/CI/p/MAR/MNAR certification."
+  },
+  {
+    "cell_id": "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|person_EAP",
+    "stable_cell_id": "h699:ff4c1361ba0b438f605b",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_THIRD_MFRM_MISSING_PROOF.json",
+    "availability_scope": "Explicit opt-in Native joint ML at actual documented TAM fixed61 theta[-6,6], width.2*normal-density likelihood; N250/item4/rater3/task2/C4, sum-zero facets/common steps, free mean/variance, complete or registered5 connected missing masks (19–20/24 contexts). Full10-coordinate nuisance covariance; runtime convergence/KKT/PD/condition/stability required. Default TAM and failed EM attempts unchanged. Person EAP/SD and Warm expected-Fisher SE conditional on fitted facets; no sampling coverage/CI/p/MAR/MNAR certification."
+  },
+  {
+    "cell_id": "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|person_posterior_SD",
+    "stable_cell_id": "h699:4c81ae341a87e2ef0834",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_THIRD_MFRM_MISSING_PROOF.json",
+    "availability_scope": "Explicit opt-in Native joint ML at actual documented TAM fixed61 theta[-6,6], width.2*normal-density likelihood; N250/item4/rater3/task2/C4, sum-zero facets/common steps, free mean/variance, complete or registered5 connected missing masks (19–20/24 contexts). Full10-coordinate nuisance covariance; runtime convergence/KKT/PD/condition/stability required. Default TAM and failed EM attempts unchanged. Person EAP/SD and Warm expected-Fisher SE conditional on fitted facets; no sampling coverage/CI/p/MAR/MNAR certification."
+  },
+  {
+    "cell_id": "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|person_WLE",
+    "stable_cell_id": "h699:99fa6651bc1553b93556",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_THIRD_MFRM_MISSING_PROOF.json",
+    "availability_scope": "Explicit opt-in Native joint ML at actual documented TAM fixed61 theta[-6,6], width.2*normal-density likelihood; N250/item4/rater3/task2/C4, sum-zero facets/common steps, free mean/variance, complete or registered5 connected missing masks (19–20/24 contexts). Full10-coordinate nuisance covariance; runtime convergence/KKT/PD/condition/stability required. Default TAM and failed EM attempts unchanged. Person EAP/SD and Warm expected-Fisher SE conditional on fitted facets; no sampling coverage/CI/p/MAR/MNAR certification."
+  },
+  {
+    "cell_id": "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|person_WLE_SE",
+    "stable_cell_id": "h699:11842b4b68067bf090c8",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_THIRD_MFRM_MISSING_PROOF.json",
+    "availability_scope": "Explicit opt-in Native joint ML at actual documented TAM fixed61 theta[-6,6], width.2*normal-density likelihood; N250/item4/rater3/task2/C4, sum-zero facets/common steps, free mean/variance, complete or registered5 connected missing masks (19–20/24 contexts). Full10-coordinate nuisance covariance; runtime convergence/KKT/PD/condition/stability required. Default TAM and failed EM attempts unchanged. Person EAP/SD and Warm expected-Fisher SE conditional on fitted facets; no sampling coverage/CI/p/MAR/MNAR certification."
+  },
+  {
+    "cell_id": "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|logLik",
+    "stable_cell_id": "h699:a3b2b510dae77184ba80",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_THIRD_MFRM_MISSING_PROOF.json",
+    "availability_scope": "Explicit opt-in Native joint ML at actual documented TAM fixed61 theta[-6,6], width.2*normal-density likelihood; N250/item4/rater3/task2/C4, sum-zero facets/common steps, free mean/variance, complete or registered5 connected missing masks (19–20/24 contexts). Full10-coordinate nuisance covariance; runtime convergence/KKT/PD/condition/stability required. Default TAM and failed EM attempts unchanged. Person EAP/SD and Warm expected-Fisher SE conditional on fitted facets; no sampling coverage/CI/p/MAR/MNAR certification."
+  },
+  {
+    "cell_id": "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|category_probabilities",
+    "stable_cell_id": "h699:e685cd7f6334979175fd",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "evidence": "validation/global_output_closure/MASTER_THIRD_MFRM_MISSING_PROOF.json",
+    "availability_scope": "Explicit opt-in Native joint ML at actual documented TAM fixed61 theta[-6,6], width.2*normal-density likelihood; N250/item4/rater3/task2/C4, sum-zero facets/common steps, free mean/variance, complete or registered5 connected missing masks (19–20/24 contexts). Full10-coordinate nuisance covariance; runtime convergence/KKT/PD/condition/stability required. Default TAM and failed EM attempts unchanged. Person EAP/SD and Warm expected-Fisher SE conditional on fitted facets; no sampling coverage/CI/p/MAR/MNAR certification."
+  }
+]
