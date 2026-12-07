@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "source": "1378319e5006620f814fde161974ab4fbf9575b9",
+  "run": 47848171774,
+  "passed": true,
+  "tests": 5,
+  "seconds": 4.21,
+  "software": [
+    {
+      "passed": true,
+      "primary_fit_calls": 4,
+      "fresh_calibration_replays": 2,
+      "numeric_replay_atol": 1e-8,
+      "no_refit": true,
+      "R": 0,
+      "scientific_fits": 0
+    }
+  ],
+  "scientific_fits": 0,
+  "R": 0,
+  "person_rows_uploaded": false
+}

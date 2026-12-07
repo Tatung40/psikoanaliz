@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "phase": "ORIGINAL_INTERACTION_REFERENCES_PASS_PRODUCTION_TARGETED_ACCEPTANCE_NEXT",
+  "phase": "TWENTY_SIX_SCIENCE_AND_PRODUCTION_PASS_CANONICAL_NEXT",
   "branch": "development/global-r-parity-third",
   "base": "382078d9293e63ce15f5a9b7e15765f72d925c6f",
   "postmerge_main": "ALL GREEN 2566passed39skip",
@@ -33,7 +33,13 @@
     "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|person_WLE",
     "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|person_WLE_SE",
     "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|logLik",
-    "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|category_probabilities"
+    "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|category_probabilities",
+    "MFRM|TAM_three_facet_RSM|MML|connected_complete|interaction_LR",
+    "MFRM|TAM_three_facet_RSM|MML|connected_complete|interaction_coefficients",
+    "MFRM|TAM_three_facet_RSM|MML|connected_complete|interaction_SE",
+    "MFRM|TAM_three_facet_RSM|MML|connected_missing_cells|interaction_LR",
+    "MFRM|TAM_three_facet_RSM|MML|connected_missing_cells|interaction_coefficients",
+    "MFRM|TAM_three_facet_RSM|MML|connected_missing_cells|interaction_SE"
   ],
   "reference_eligible_candidates": [
     "MFRM|TAM_three_facet_RSM|MML|connected_complete|infit_ZSTD",
@@ -66,9 +72,9 @@
   },
   "budget_ledger": "MASTER_THIRD_CPU_LEDGER.json",
   "next": [
-    "Observe actual new5case interaction software acceptance; no R reference reruns",
-    "Archive actual public-reference cache proof metadata, one final canonical generator/guards",
-    "One consolidated PR and all required exact-head CI; no automatic merge"
+    "One actual canonical699/source/replay-document generation and new integrity guards",
+    "One consolidated PR and all exact-head mandatory CI",
+    "No automatic merge; owner approval required"
   ],
   "blocked_sensitive_upload_not_retried": true,
   "canonical_counts": "Not yet regenerated: original183limited/36numeric snapshot retained until one final generator;20 new numerically eligible+production-passing IDs separately recorded.",
@@ -140,5 +146,29 @@
     "new_Native_fits": 3,
     "new_R_optimizer_fits": 3,
     "no_person_scores": true
-  }
+  },
+  "interaction_production": {
+    "schema": 1,
+    "source": "1378319e5006620f814fde161974ab4fbf9575b9",
+    "run": 47848171774,
+    "passed": true,
+    "tests": 5,
+    "seconds": 4.21,
+    "software": [
+      {
+        "passed": true,
+        "primary_fit_calls": 4,
+        "fresh_calibration_replays": 2,
+        "numeric_replay_atol": 1e-8,
+        "no_refit": true,
+        "R": 0,
+        "scientific_fits": 0
+      }
+    ],
+    "scientific_fits": 0,
+    "R": 0,
+    "person_rows_uploaded": false
+  },
+  "owner_approval_required_for_merge": true,
+  "no_new_scientific_experiments_pending": true
 }
