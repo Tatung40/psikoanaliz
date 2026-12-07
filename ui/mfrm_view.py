@@ -117,6 +117,8 @@ def _exports(result, view, config):
 
 
 def render():
+    from ui.mfrm_native_gh_view import render as render_native
+    if render_native():return
     from ui.mfrm_archived_view import render as render_archived
     if render_archived():return
     st.header("Çok Yüzeyli Rasch Ölçme (MFRM)")
