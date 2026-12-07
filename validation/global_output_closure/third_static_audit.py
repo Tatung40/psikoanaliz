@@ -26,8 +26,8 @@ def run():
    b=(ROOT/p).read_bytes()
    assert sha(b)==modules[p]["sha256"],"Candidate module changed: "+p
    tree=ast.parse(b)
-   roots[p]=(tree,{n.lineno:n for n in ast.walk(tree)})
-  tree,byline=roots[p];node=byline.get(c["line"])
+   roots[p]=tree
+  tree=roots[p]
   # AST line numbers can coincide; inspect every declaration on that line.
   nodes=[n for n in ast.walk(tree)if getattr(n,"lineno",None)==c["line"]]
   key=c["output_key"]
