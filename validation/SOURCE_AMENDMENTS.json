@@ -357,6 +357,18 @@
         ],
         "evidence_impact": "MASTER_GT_SOURCE_AMENDMENT.json provides exact reversible source replacements and immutable original archive hash. The archive verifier rejects any unapproved extra edit, checks unchanged source sets, all original file hashes/DGP/records/profile intervals and retains both old singular failures. New boundary point evidence is separate; no R/calibration/MC or inferential promotion."
       }
+    ],
+    "tests/test_gtheory_advanced.py": [
+      {
+        "from_sha256": "53ab1a469bfb115ef6a6c46a3e0264c1279f78639ded7fc59e383d5d355a52b9",
+        "to_sha256": "3517c2833215053ae4fe3a1464111cca74445c5e9946a0fee68e51bdc075a452",
+        "digest": "sha256 bytes",
+        "branch": "development/global-r-parity-final",
+        "changes": [
+          "Registered boundary-point expectation adds unchanged KKT1e-5/finite point outputs/empty intervals; all original likelihood/variance/coefficients tolerances and the DGP remain unchanged."
+        ],
+        "evidence_impact": "MASTER_GT_SOURCE_AMENDMENT.json exact reversible test change; original executed fixture AST is still verified by the unchanged archive logic. Old archived boundary failures remain failures. No R/calibration/MC rerun or inferential promotion."
+      }
     ]
   }
 }

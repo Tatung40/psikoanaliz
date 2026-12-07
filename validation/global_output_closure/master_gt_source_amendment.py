@@ -8,7 +8,7 @@ def scoped_source_matches(name,pinned,raw):
  if actual==pinned:return True
  try:
   document=json.loads(PROOF.read_text());entry=document["source_files"][name]
-  if name not in("core/generalizability_advanced.py","validation/gtheory_advanced/archive.py")or entry["from_sha256"]!=pinned or entry["to_sha256"]!=actual:return False
+  if name not in("core/generalizability_advanced.py","validation/gtheory_advanced/archive.py","tests/test_gtheory_advanced.py")or entry["from_sha256"]!=pinned or entry["to_sha256"]!=actual:return False
   text=raw.decode("utf-8")
   for change in reversed(entry["replacements"]):
    if text.count(change["new"])!=1:return False

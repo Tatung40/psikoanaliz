@@ -1,12 +1,16 @@
 {
-  "revision": 2,
-  "phase": "GT_ARCHIVE_SOURCE_COMPATIBILITY_ONLY",
-  "completed_DIF_recovery": {
+  "revision": 3,
+  "phase": "ONLY_TWO_FAILED_GT_ARCHIVE_GUARDS_AND_NEW_MUTATION_GUARD",
+  "completed_DIF": {
     "run": 47742379121,
     "tests": 10,
     "seconds": 0.83
   },
-  "failed_job": 146372788927,
+  "preserved_GT_failure": {
+    "run": 47743232820,
+    "passed": 5,
+    "failed": 2
+  },
   "no_R": true,
   "no_fits": true,
   "no_scoring": true,

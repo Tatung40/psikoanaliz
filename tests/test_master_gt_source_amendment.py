@@ -14,7 +14,7 @@ def test_original_R_archive_with_documented_reversible_boundary_source():
   old=next(c["result"]for c in d["comparisons"]if c["case"]=="test_independent_r_reml_mappin"+str(i))
   assert old["status"]=="SAFETY REJECTION CONFIRMED"and old["singular"]and not old["converged"]
  assert d["profile_intervals"]
-@pytest.mark.parametrize("name",["core/generalizability_advanced.py","validation/gtheory_advanced/archive.py"])
+@pytest.mark.parametrize("name",["core/generalizability_advanced.py","validation/gtheory_advanced/archive.py","tests/test_gtheory_advanced.py"])
 def test_extra_GT_or_auditor_edits_fail_closed(name):
  from validation.global_output_closure.master_gt_source_amendment import scoped_source_matches
  p=json.loads((ROOT/"validation/global_output_closure/MASTER_GT_SOURCE_AMENDMENT.json").read_text())
