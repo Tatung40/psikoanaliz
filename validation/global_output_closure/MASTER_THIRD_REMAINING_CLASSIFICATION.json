@@ -1,0 +1,1735 @@
+{
+  "schema": 1,
+  "records": [
+    {
+      "cell_id": "IRT|RSM|MAP|rsm_se_frozen_sigma_point/complete_nonextreme|frequentist_person_CI95",
+      "stable_cell_id": "h699:e58e42262b3604adaf5d",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Conditional curvature/posterior SD is not repeated-calibration coverage evidence.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|RSM|MAP|rsm_se_frozen_sigma_point/complete_extreme|frequentist_person_CI95",
+      "stable_cell_id": "h699:e21526b6decc5ccd585f",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Conditional curvature/posterior SD is not repeated-calibration coverage evidence.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|RSM|MAP|rsm_se_frozen_sigma_point/partial_observed|frequentist_person_CI95",
+      "stable_cell_id": "h699:7c2e16042f7656aa8777",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Conditional curvature/posterior SD is not repeated-calibration coverage evidence.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|RSM|MLE|rsm_se_frozen_sigma_point/complete_nonextreme|frequentist_person_CI95",
+      "stable_cell_id": "h699:3dff9e97933a6694b549",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Conditional curvature/posterior SD is not repeated-calibration coverage evidence.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|RSM|MLE|rsm_se_frozen_sigma_point/complete_extreme|likelihood_mode",
+      "stable_cell_id": "h699:66afd2939bb1efefd184",
+      "status": "METHODOLOGICALLY UNDEFINED",
+      "classification": "ESTIMAND_UNDEFINED_IN_DECLARED_CONDITION",
+      "reason": "Finite MLE is infinite at ordinal extremes or unidentified without responses.",
+      "evidence": "validation/global_output_batch2/RSM_EVIDENCE.json",
+      "original_reason": "Finite MLE is infinite at ordinal extremes or unidentified without responses.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|RSM|MLE|rsm_se_frozen_sigma_point/complete_extreme|expected_Fisher_SE",
+      "stable_cell_id": "h699:658ab6dc558f416e9860",
+      "status": "METHODOLOGICALLY UNDEFINED",
+      "classification": "ESTIMAND_UNDEFINED_IN_DECLARED_CONDITION",
+      "reason": "Finite MLE is infinite at ordinal extremes or unidentified without responses.",
+      "evidence": "validation/global_output_batch2/RSM_EVIDENCE.json",
+      "original_reason": "Finite MLE is infinite at ordinal extremes or unidentified without responses.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|RSM|MLE|rsm_se_frozen_sigma_point/partial_observed|frequentist_person_CI95",
+      "stable_cell_id": "h699:4b73056e50de208a596c",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Conditional curvature/posterior SD is not repeated-calibration coverage evidence.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|RSM|MLE|rsm_se_frozen_sigma_point/fully_missing|likelihood_mode",
+      "stable_cell_id": "h699:2264b22528fba1e6c013",
+      "status": "METHODOLOGICALLY UNDEFINED",
+      "classification": "ESTIMAND_UNDEFINED_IN_DECLARED_CONDITION",
+      "reason": "Finite MLE is infinite at ordinal extremes or unidentified without responses.",
+      "evidence": "validation/global_output_batch2/RSM_EVIDENCE.json",
+      "original_reason": "Finite MLE is infinite at ordinal extremes or unidentified without responses.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|RSM|MLE|rsm_se_frozen_sigma_point/fully_missing|expected_Fisher_SE",
+      "stable_cell_id": "h699:435610be576900b5f8b6",
+      "status": "METHODOLOGICALLY UNDEFINED",
+      "classification": "ESTIMAND_UNDEFINED_IN_DECLARED_CONDITION",
+      "reason": "Finite MLE is infinite at ordinal extremes or unidentified without responses.",
+      "evidence": "validation/global_output_batch2/RSM_EVIDENCE.json",
+      "original_reason": "Finite MLE is infinite at ordinal extremes or unidentified without responses.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|RSM|EAPsum|rsm_se_frozen_sigma_point/complete_nonextreme|frequentist_person_CI95",
+      "stable_cell_id": "h699:cde6ec204b1e0c439b84",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Conditional curvature/posterior SD is not repeated-calibration coverage evidence.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|RSM|EAPsum|rsm_se_frozen_sigma_point/complete_extreme|frequentist_person_CI95",
+      "stable_cell_id": "h699:3efcf1a434940b2073e8",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Conditional curvature/posterior SD is not repeated-calibration coverage evidence.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MIRT|M255_fixed_GPCM2D|WLE|fully_missing|theta_vector",
+      "stable_cell_id": "h699:ccf09a95e3fa458ec1a1",
+      "status": "METHODOLOGICALLY UNDEFINED",
+      "classification": "ESTIMAND_UNDEFINED_IN_DECLARED_CONDITION",
+      "reason": "WLE remains withheld: strict R convergence/metric gates failed; partial rows not independently compared; no-data estimates undefined.",
+      "evidence": "validation/global_output_batch2/WLE_AGGREGATE.json",
+      "original_reason": "WLE remains withheld: strict R convergence/metric gates failed; partial rows not independently compared; no-data estimates undefined.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MIRT|M255_fixed_GPCM2D|WLE|fully_missing|weighted_curvature_SD_vector",
+      "stable_cell_id": "h699:47ca755d7a33d1527f56",
+      "status": "METHODOLOGICALLY UNDEFINED",
+      "classification": "ESTIMAND_UNDEFINED_IN_DECLARED_CONDITION",
+      "reason": "WLE remains withheld: strict R convergence/metric gates failed; partial rows not independently compared; no-data estimates undefined.",
+      "evidence": "validation/global_output_batch2/WLE_AGGREGATE.json",
+      "original_reason": "WLE remains withheld: strict R convergence/metric gates failed; partial rows not independently compared; no-data estimates undefined.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MIRT|M255_fixed_GPCM2D|WLE|fully_missing|weighted_curvature_covariance",
+      "stable_cell_id": "h699:4275f7e5969bcebf98e5",
+      "status": "METHODOLOGICALLY UNDEFINED",
+      "classification": "ESTIMAND_UNDEFINED_IN_DECLARED_CONDITION",
+      "reason": "WLE remains withheld: strict R convergence/metric gates failed; partial rows not independently compared; no-data estimates undefined.",
+      "evidence": "validation/global_output_batch2/WLE_AGGREGATE.json",
+      "original_reason": "WLE remains withheld: strict R convergence/metric gates failed; partial rows not independently compared; no-data estimates undefined.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MIRT|M255_fixed_GPCM2D|WLE|existing32_complete|frequentist_person_confidence_region95",
+      "stable_cell_id": "h699:2b5e66b577058d625802",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Numerical weighted Hessian is not confidence-region coverage.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MIRT|EFA_fixed_GPCM2D|WLE|fully_missing|theta_vector",
+      "stable_cell_id": "h699:30e729cdcd7b896cae31",
+      "status": "METHODOLOGICALLY UNDEFINED",
+      "classification": "ESTIMAND_UNDEFINED_IN_DECLARED_CONDITION",
+      "reason": "WLE remains withheld: strict R convergence/metric gates failed; partial rows not independently compared; no-data estimates undefined.",
+      "evidence": "validation/global_output_batch2/WLE_AGGREGATE.json",
+      "original_reason": "WLE remains withheld: strict R convergence/metric gates failed; partial rows not independently compared; no-data estimates undefined.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MIRT|EFA_fixed_GPCM2D|WLE|fully_missing|weighted_curvature_SD_vector",
+      "stable_cell_id": "h699:1ebd1fffab7a7c70f432",
+      "status": "METHODOLOGICALLY UNDEFINED",
+      "classification": "ESTIMAND_UNDEFINED_IN_DECLARED_CONDITION",
+      "reason": "WLE remains withheld: strict R convergence/metric gates failed; partial rows not independently compared; no-data estimates undefined.",
+      "evidence": "validation/global_output_batch2/WLE_AGGREGATE.json",
+      "original_reason": "WLE remains withheld: strict R convergence/metric gates failed; partial rows not independently compared; no-data estimates undefined.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MIRT|EFA_fixed_GPCM2D|WLE|fully_missing|weighted_curvature_covariance",
+      "stable_cell_id": "h699:fbcaaf872d16539991d2",
+      "status": "METHODOLOGICALLY UNDEFINED",
+      "classification": "ESTIMAND_UNDEFINED_IN_DECLARED_CONDITION",
+      "reason": "WLE remains withheld: strict R convergence/metric gates failed; partial rows not independently compared; no-data estimates undefined.",
+      "evidence": "validation/global_output_batch2/WLE_AGGREGATE.json",
+      "original_reason": "WLE remains withheld: strict R convergence/metric gates failed; partial rows not independently compared; no-data estimates undefined.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MIRT|EFA_fixed_GPCM2D|WLE|existing32_complete|frequentist_person_confidence_region95",
+      "stable_cell_id": "h699:d7f3a7494011e2bee7c5",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Numerical weighted Hessian is not confidence-region coverage.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|1PL_fixed|ML|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
+      "stable_cell_id": "h699:b41931ee94a2802cedff",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "INFERENCE_PREREQUISITE_NOT_NUMERICAL_COVARIANCE",
+      "reason": "Numerical curvature is not sampling coverage; preserve original inferential requirements.",
+      "evidence": null,
+      "original_reason": "Actual adapter/runtime and Wald gates; 4PL ML always closed and old4PL c/d Wald stays closed. Scoped one-step/C(alpha) records are separate estimands, preserved.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|1PL_fixed|MAP|regular_complete_outside_registered_inference_scope|item_b_Wald_CI95",
+      "stable_cell_id": "h699:34e7ff462d82a4cfc406",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Actual adapter/runtime and Wald gates; 4PL ML always closed and old4PL c/d Wald stays closed. Scoped one-step/C(alpha) records are separate estimands, preserved.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|1PL_fixed|MAP|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
+      "stable_cell_id": "h699:42442cb9110bbd9d00cb",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "INFERENCE_PREREQUISITE_NOT_NUMERICAL_COVARIANCE",
+      "reason": "Numerical curvature is not sampling coverage; preserve original inferential requirements.",
+      "evidence": null,
+      "original_reason": "Actual adapter/runtime and Wald gates; 4PL ML always closed and old4PL c/d Wald stays closed. Scoped one-step/C(alpha) records are separate estimands, preserved.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|1PL_common|ML|regular_partial_outside_registered_inference_scope|item_a_Wald_CI95",
+      "stable_cell_id": "h699:8c2f2118fdc0d400ef88",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "INFERENCE_PREREQUISITE_NOT_NUMERICAL_COVARIANCE",
+      "reason": "Numerical curvature is not sampling coverage; preserve original inferential requirements.",
+      "evidence": null,
+      "original_reason": "Actual adapter/runtime and Wald gates; 4PL ML always closed and old4PL c/d Wald stays closed. Scoped one-step/C(alpha) records are separate estimands, preserved.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|1PL_common|ML|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
+      "stable_cell_id": "h699:9c1cca67b9fb7c3d00d5",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "INFERENCE_PREREQUISITE_NOT_NUMERICAL_COVARIANCE",
+      "reason": "Numerical curvature is not sampling coverage; preserve original inferential requirements.",
+      "evidence": null,
+      "original_reason": "Actual adapter/runtime and Wald gates; 4PL ML always closed and old4PL c/d Wald stays closed. Scoped one-step/C(alpha) records are separate estimands, preserved.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|1PL_common|MAP|regular_complete_outside_registered_inference_scope|item_a_Wald_CI95",
+      "stable_cell_id": "h699:fa95151a877e77f633c2",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Actual adapter/runtime and Wald gates; 4PL ML always closed and old4PL c/d Wald stays closed. Scoped one-step/C(alpha) records are separate estimands, preserved.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|1PL_common|MAP|regular_complete_outside_registered_inference_scope|item_b_Wald_CI95",
+      "stable_cell_id": "h699:5598165f5c5a5c52e5c7",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Actual adapter/runtime and Wald gates; 4PL ML always closed and old4PL c/d Wald stays closed. Scoped one-step/C(alpha) records are separate estimands, preserved.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|1PL_common|MAP|regular_partial_outside_registered_inference_scope|item_a_Wald_CI95",
+      "stable_cell_id": "h699:63856fa7fd4ce9624946",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "INFERENCE_PREREQUISITE_NOT_NUMERICAL_COVARIANCE",
+      "reason": "Numerical curvature is not sampling coverage; preserve original inferential requirements.",
+      "evidence": null,
+      "original_reason": "Actual adapter/runtime and Wald gates; 4PL ML always closed and old4PL c/d Wald stays closed. Scoped one-step/C(alpha) records are separate estimands, preserved.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|1PL_common|MAP|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
+      "stable_cell_id": "h699:f6bb65485ddff0c78a28",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "INFERENCE_PREREQUISITE_NOT_NUMERICAL_COVARIANCE",
+      "reason": "Numerical curvature is not sampling coverage; preserve original inferential requirements.",
+      "evidence": null,
+      "original_reason": "Actual adapter/runtime and Wald gates; 4PL ML always closed and old4PL c/d Wald stays closed. Scoped one-step/C(alpha) records are separate estimands, preserved.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|2PL|ML|regular_partial_outside_registered_inference_scope|item_a_Wald_CI95",
+      "stable_cell_id": "h699:aa9bb4950bdd1c1792ab",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "INFERENCE_PREREQUISITE_NOT_NUMERICAL_COVARIANCE",
+      "reason": "Numerical curvature is not sampling coverage; preserve original inferential requirements.",
+      "evidence": null,
+      "original_reason": "Actual adapter/runtime and Wald gates; 4PL ML always closed and old4PL c/d Wald stays closed. Scoped one-step/C(alpha) records are separate estimands, preserved.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|2PL|ML|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
+      "stable_cell_id": "h699:385dca3ca96a0e269062",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "INFERENCE_PREREQUISITE_NOT_NUMERICAL_COVARIANCE",
+      "reason": "Numerical curvature is not sampling coverage; preserve original inferential requirements.",
+      "evidence": null,
+      "original_reason": "Actual adapter/runtime and Wald gates; 4PL ML always closed and old4PL c/d Wald stays closed. Scoped one-step/C(alpha) records are separate estimands, preserved.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|2PL|MAP|regular_complete_outside_registered_inference_scope|item_a_Wald_CI95",
+      "stable_cell_id": "h699:4cc52c5444b67754e599",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Actual adapter/runtime and Wald gates; 4PL ML always closed and old4PL c/d Wald stays closed. Scoped one-step/C(alpha) records are separate estimands, preserved.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|2PL|MAP|regular_complete_outside_registered_inference_scope|item_b_Wald_CI95",
+      "stable_cell_id": "h699:6a6281552c076d55c95f",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Actual adapter/runtime and Wald gates; 4PL ML always closed and old4PL c/d Wald stays closed. Scoped one-step/C(alpha) records are separate estimands, preserved.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|2PL|MAP|regular_partial_outside_registered_inference_scope|item_a_Wald_CI95",
+      "stable_cell_id": "h699:bfbf8eafb5cf11d622bc",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "INFERENCE_PREREQUISITE_NOT_NUMERICAL_COVARIANCE",
+      "reason": "Numerical curvature is not sampling coverage; preserve original inferential requirements.",
+      "evidence": null,
+      "original_reason": "Actual adapter/runtime and Wald gates; 4PL ML always closed and old4PL c/d Wald stays closed. Scoped one-step/C(alpha) records are separate estimands, preserved.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|2PL|MAP|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
+      "stable_cell_id": "h699:4ceebdcc63aa7858e350",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "INFERENCE_PREREQUISITE_NOT_NUMERICAL_COVARIANCE",
+      "reason": "Numerical curvature is not sampling coverage; preserve original inferential requirements.",
+      "evidence": null,
+      "original_reason": "Actual adapter/runtime and Wald gates; 4PL ML always closed and old4PL c/d Wald stays closed. Scoped one-step/C(alpha) records are separate estimands, preserved.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|3PL|ML|regular_complete_outside_registered_inference_scope|item_a_Wald_CI95",
+      "stable_cell_id": "h699:b5bcf8f2fb3d1b387557",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Actual adapter/runtime and Wald gates; 4PL ML always closed and old4PL c/d Wald stays closed. Scoped one-step/C(alpha) records are separate estimands, preserved.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|3PL|ML|regular_complete_outside_registered_inference_scope|item_b_Wald_CI95",
+      "stable_cell_id": "h699:bde4327ed5797c3016f7",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Actual adapter/runtime and Wald gates; 4PL ML always closed and old4PL c/d Wald stays closed. Scoped one-step/C(alpha) records are separate estimands, preserved.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|3PL|ML|regular_complete_outside_registered_inference_scope|item_c_Wald_CI95",
+      "stable_cell_id": "h699:304054013bf54f98c59f",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Actual adapter/runtime and Wald gates; 4PL ML always closed and old4PL c/d Wald stays closed. Scoped one-step/C(alpha) records are separate estimands, preserved.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|3PL|ML|regular_partial_outside_registered_inference_scope|item_a_curvature_SE",
+      "stable_cell_id": "h699:c38191f91f3d8596391f",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "INDEPENDENT_R_CALIBRATION_GATE_FAILED",
+      "reason": "Analytic-gradient R code1/parameter gap.00262267>.001; old EM/PORT failures retained. No completed passing full partial3PL ML R information.",
+      "evidence": "MASTER_THIRD_3PL_FAILURE.json",
+      "original_reason": "Incomplete item calibration is rejected by the adapter. MAP1/2 SE is explicitly gated pending validation (vcov may exist); other complete-data curvature is available with limits.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|3PL|ML|regular_partial_outside_registered_inference_scope|item_a_Wald_CI95",
+      "stable_cell_id": "h699:a614c640fa6e185c38a0",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "INDEPENDENT_R_CALIBRATION_GATE_FAILED",
+      "reason": "Analytic-gradient R code1/parameter gap.00262267>.001; old EM/PORT failures retained. No completed passing full partial3PL ML R information.",
+      "evidence": "MASTER_THIRD_3PL_FAILURE.json",
+      "original_reason": "Actual adapter/runtime and Wald gates; 4PL ML always closed and old4PL c/d Wald stays closed. Scoped one-step/C(alpha) records are separate estimands, preserved.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|3PL|ML|regular_partial_outside_registered_inference_scope|item_b_curvature_SE",
+      "stable_cell_id": "h699:5ca889e0db14e935625b",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "INDEPENDENT_R_CALIBRATION_GATE_FAILED",
+      "reason": "Analytic-gradient R code1/parameter gap.00262267>.001; old EM/PORT failures retained. No completed passing full partial3PL ML R information.",
+      "evidence": "MASTER_THIRD_3PL_FAILURE.json",
+      "original_reason": "Incomplete item calibration is rejected by the adapter. MAP1/2 SE is explicitly gated pending validation (vcov may exist); other complete-data curvature is available with limits.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|3PL|ML|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
+      "stable_cell_id": "h699:f7f778a3c5891c73f0bf",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "INDEPENDENT_R_CALIBRATION_GATE_FAILED",
+      "reason": "Analytic-gradient R code1/parameter gap.00262267>.001; old EM/PORT failures retained. No completed passing full partial3PL ML R information.",
+      "evidence": "MASTER_THIRD_3PL_FAILURE.json",
+      "original_reason": "Actual adapter/runtime and Wald gates; 4PL ML always closed and old4PL c/d Wald stays closed. Scoped one-step/C(alpha) records are separate estimands, preserved.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|3PL|ML|regular_partial_outside_registered_inference_scope|item_c_curvature_SE",
+      "stable_cell_id": "h699:262e3fc305a402670891",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "INDEPENDENT_R_CALIBRATION_GATE_FAILED",
+      "reason": "Analytic-gradient R code1/parameter gap.00262267>.001; old EM/PORT failures retained. No completed passing full partial3PL ML R information.",
+      "evidence": "MASTER_THIRD_3PL_FAILURE.json",
+      "original_reason": "Incomplete item calibration is rejected by the adapter. MAP1/2 SE is explicitly gated pending validation (vcov may exist); other complete-data curvature is available with limits.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|3PL|ML|regular_partial_outside_registered_inference_scope|item_c_Wald_CI95",
+      "stable_cell_id": "h699:7b2162fa1d0d599ca292",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "INDEPENDENT_R_CALIBRATION_GATE_FAILED",
+      "reason": "Analytic-gradient R code1/parameter gap.00262267>.001; old EM/PORT failures retained. No completed passing full partial3PL ML R information.",
+      "evidence": "MASTER_THIRD_3PL_FAILURE.json",
+      "original_reason": "Actual adapter/runtime and Wald gates; 4PL ML always closed and old4PL c/d Wald stays closed. Scoped one-step/C(alpha) records are separate estimands, preserved.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|3PL|MAP|regular_complete_outside_registered_inference_scope|item_b_Wald_CI95",
+      "stable_cell_id": "h699:d8d4e8560e06d88a0e9b",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Actual adapter/runtime and Wald gates; 4PL ML always closed and old4PL c/d Wald stays closed. Scoped one-step/C(alpha) records are separate estimands, preserved.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|3PL|MAP|regular_complete_outside_registered_inference_scope|item_c_Wald_CI95",
+      "stable_cell_id": "h699:9fa38b732e0cac8ed934",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Actual adapter/runtime and Wald gates; 4PL ML always closed and old4PL c/d Wald stays closed. Scoped one-step/C(alpha) records are separate estimands, preserved.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|3PL|MAP|regular_partial_outside_registered_inference_scope|item_a_curvature_SE",
+      "stable_cell_id": "h699:adc543494f257998a3a9",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "ORIGINAL_SCOPE_EVIDENCE_REMAINS_INSUFFICIENT",
+      "reason": "Incomplete item calibration is rejected by the adapter. MAP1/2 SE is explicitly gated pending validation (vcov may exist); other complete-data curvature is available with limits.",
+      "evidence": "core/irt_binary_inference.py",
+      "original_reason": "Incomplete item calibration is rejected by the adapter. MAP1/2 SE is explicitly gated pending validation (vcov may exist); other complete-data curvature is available with limits.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|3PL|MAP|regular_partial_outside_registered_inference_scope|item_a_Wald_CI95",
+      "stable_cell_id": "h699:0a6d905b4e97c875abf6",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "INFERENCE_PREREQUISITE_NOT_NUMERICAL_COVARIANCE",
+      "reason": "Numerical curvature is not sampling coverage; preserve original inferential requirements.",
+      "evidence": null,
+      "original_reason": "Actual adapter/runtime and Wald gates; 4PL ML always closed and old4PL c/d Wald stays closed. Scoped one-step/C(alpha) records are separate estimands, preserved.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|3PL|MAP|regular_partial_outside_registered_inference_scope|item_b_curvature_SE",
+      "stable_cell_id": "h699:c575dae6ba8019e2ac0c",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "ORIGINAL_SCOPE_EVIDENCE_REMAINS_INSUFFICIENT",
+      "reason": "Incomplete item calibration is rejected by the adapter. MAP1/2 SE is explicitly gated pending validation (vcov may exist); other complete-data curvature is available with limits.",
+      "evidence": "core/irt_binary_inference.py",
+      "original_reason": "Incomplete item calibration is rejected by the adapter. MAP1/2 SE is explicitly gated pending validation (vcov may exist); other complete-data curvature is available with limits.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|3PL|MAP|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
+      "stable_cell_id": "h699:0027ceded1c204af8e13",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "INFERENCE_PREREQUISITE_NOT_NUMERICAL_COVARIANCE",
+      "reason": "Numerical curvature is not sampling coverage; preserve original inferential requirements.",
+      "evidence": null,
+      "original_reason": "Actual adapter/runtime and Wald gates; 4PL ML always closed and old4PL c/d Wald stays closed. Scoped one-step/C(alpha) records are separate estimands, preserved.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|3PL|MAP|regular_partial_outside_registered_inference_scope|item_c_curvature_SE",
+      "stable_cell_id": "h699:f01acf517bbf7db00aab",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "ORIGINAL_SCOPE_EVIDENCE_REMAINS_INSUFFICIENT",
+      "reason": "Incomplete item calibration is rejected by the adapter. MAP1/2 SE is explicitly gated pending validation (vcov may exist); other complete-data curvature is available with limits.",
+      "evidence": "core/irt_binary_inference.py",
+      "original_reason": "Incomplete item calibration is rejected by the adapter. MAP1/2 SE is explicitly gated pending validation (vcov may exist); other complete-data curvature is available with limits.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|3PL|MAP|regular_partial_outside_registered_inference_scope|item_c_Wald_CI95",
+      "stable_cell_id": "h699:3b42af5b6107cef2176a",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "INFERENCE_PREREQUISITE_NOT_NUMERICAL_COVARIANCE",
+      "reason": "Numerical curvature is not sampling coverage; preserve original inferential requirements.",
+      "evidence": null,
+      "original_reason": "Actual adapter/runtime and Wald gates; 4PL ML always closed and old4PL c/d Wald stays closed. Scoped one-step/C(alpha) records are separate estimands, preserved.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|4PL|ML|regular_complete_outside_registered_inference_scope|item_a_Wald_CI95",
+      "stable_cell_id": "h699:60d5b92e766dbf183270",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Actual adapter/runtime and Wald gates; 4PL ML always closed and old4PL c/d Wald stays closed. Scoped one-step/C(alpha) records are separate estimands, preserved.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|4PL|ML|regular_complete_outside_registered_inference_scope|item_b_Wald_CI95",
+      "stable_cell_id": "h699:4aecf2f4523b88078bd0",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Actual adapter/runtime and Wald gates; 4PL ML always closed and old4PL c/d Wald stays closed. Scoped one-step/C(alpha) records are separate estimands, preserved.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|4PL|ML|regular_complete_outside_registered_inference_scope|item_c_Wald_CI95",
+      "stable_cell_id": "h699:6460003033f5bb8e0540",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Actual adapter/runtime and Wald gates; 4PL ML always closed and old4PL c/d Wald stays closed. Scoped one-step/C(alpha) records are separate estimands, preserved.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|4PL|ML|regular_complete_outside_registered_inference_scope|item_d_Wald_CI95",
+      "stable_cell_id": "h699:eeb8609a3de445c1cb03",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Actual adapter/runtime and Wald gates; 4PL ML always closed and old4PL c/d Wald stays closed. Scoped one-step/C(alpha) records are separate estimands, preserved.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|4PL|ML|regular_partial_outside_registered_inference_scope|item_a_curvature_SE",
+      "stable_cell_id": "h699:cad1881d80a732811a8e",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "PROTECTED_4PL_RESTRICTIONS",
+      "reason": "Old c/d and regularity restrictions retained. Separate Claude/Psychometrika research not executed, inspected or integrated.",
+      "evidence": null,
+      "original_reason": "Incomplete item calibration is rejected by the adapter. MAP1/2 SE is explicitly gated pending validation (vcov may exist); other complete-data curvature is available with limits.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|4PL|ML|regular_partial_outside_registered_inference_scope|item_a_Wald_CI95",
+      "stable_cell_id": "h699:049172a2d1e759a0712c",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "PROTECTED_4PL_RESTRICTIONS",
+      "reason": "Old c/d and regularity restrictions retained. Separate Claude/Psychometrika research not executed, inspected or integrated.",
+      "evidence": null,
+      "original_reason": "Actual adapter/runtime and Wald gates; 4PL ML always closed and old4PL c/d Wald stays closed. Scoped one-step/C(alpha) records are separate estimands, preserved.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|4PL|ML|regular_partial_outside_registered_inference_scope|item_b_curvature_SE",
+      "stable_cell_id": "h699:732125edb13b98bc95bf",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "PROTECTED_4PL_RESTRICTIONS",
+      "reason": "Old c/d and regularity restrictions retained. Separate Claude/Psychometrika research not executed, inspected or integrated.",
+      "evidence": null,
+      "original_reason": "Incomplete item calibration is rejected by the adapter. MAP1/2 SE is explicitly gated pending validation (vcov may exist); other complete-data curvature is available with limits.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|4PL|ML|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
+      "stable_cell_id": "h699:24d1b69dbc4bb7ae2e3e",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "PROTECTED_4PL_RESTRICTIONS",
+      "reason": "Old c/d and regularity restrictions retained. Separate Claude/Psychometrika research not executed, inspected or integrated.",
+      "evidence": null,
+      "original_reason": "Actual adapter/runtime and Wald gates; 4PL ML always closed and old4PL c/d Wald stays closed. Scoped one-step/C(alpha) records are separate estimands, preserved.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|4PL|ML|regular_partial_outside_registered_inference_scope|item_c_curvature_SE",
+      "stable_cell_id": "h699:cc3b5bfcaa3fec8fd4c7",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "PROTECTED_4PL_RESTRICTIONS",
+      "reason": "Old c/d and regularity restrictions retained. Separate Claude/Psychometrika research not executed, inspected or integrated.",
+      "evidence": null,
+      "original_reason": "Incomplete item calibration is rejected by the adapter. MAP1/2 SE is explicitly gated pending validation (vcov may exist); other complete-data curvature is available with limits.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|4PL|ML|regular_partial_outside_registered_inference_scope|item_c_Wald_CI95",
+      "stable_cell_id": "h699:d791930b86c9cce85adf",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "PROTECTED_4PL_RESTRICTIONS",
+      "reason": "Old c/d and regularity restrictions retained. Separate Claude/Psychometrika research not executed, inspected or integrated.",
+      "evidence": null,
+      "original_reason": "Actual adapter/runtime and Wald gates; 4PL ML always closed and old4PL c/d Wald stays closed. Scoped one-step/C(alpha) records are separate estimands, preserved.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|4PL|ML|regular_partial_outside_registered_inference_scope|item_d_curvature_SE",
+      "stable_cell_id": "h699:e5b1395741edbc8565e6",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "PROTECTED_4PL_RESTRICTIONS",
+      "reason": "Old c/d and regularity restrictions retained. Separate Claude/Psychometrika research not executed, inspected or integrated.",
+      "evidence": null,
+      "original_reason": "Incomplete item calibration is rejected by the adapter. MAP1/2 SE is explicitly gated pending validation (vcov may exist); other complete-data curvature is available with limits.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|4PL|ML|regular_partial_outside_registered_inference_scope|item_d_Wald_CI95",
+      "stable_cell_id": "h699:1cf8c0711a0c10f63908",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "PROTECTED_4PL_RESTRICTIONS",
+      "reason": "Old c/d and regularity restrictions retained. Separate Claude/Psychometrika research not executed, inspected or integrated.",
+      "evidence": null,
+      "original_reason": "Actual adapter/runtime and Wald gates; 4PL ML always closed and old4PL c/d Wald stays closed. Scoped one-step/C(alpha) records are separate estimands, preserved.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|4PL|MAP|regular_complete_outside_registered_inference_scope|item_a_Wald_CI95",
+      "stable_cell_id": "h699:eacac703890e4b57f922",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Actual adapter/runtime and Wald gates; 4PL ML always closed and old4PL c/d Wald stays closed. Scoped one-step/C(alpha) records are separate estimands, preserved.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|4PL|MAP|regular_complete_outside_registered_inference_scope|item_b_Wald_CI95",
+      "stable_cell_id": "h699:e37f6807cb549a396024",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Actual adapter/runtime and Wald gates; 4PL ML always closed and old4PL c/d Wald stays closed. Scoped one-step/C(alpha) records are separate estimands, preserved.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|4PL|MAP|regular_complete_outside_registered_inference_scope|item_c_Wald_CI95",
+      "stable_cell_id": "h699:978443b0f693cbbec398",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Actual adapter/runtime and Wald gates; 4PL ML always closed and old4PL c/d Wald stays closed. Scoped one-step/C(alpha) records are separate estimands, preserved.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|4PL|MAP|regular_complete_outside_registered_inference_scope|item_d_Wald_CI95",
+      "stable_cell_id": "h699:cc6736884eb4596d6516",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Actual adapter/runtime and Wald gates; 4PL ML always closed and old4PL c/d Wald stays closed. Scoped one-step/C(alpha) records are separate estimands, preserved.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|4PL|MAP|regular_partial_outside_registered_inference_scope|item_a_curvature_SE",
+      "stable_cell_id": "h699:d220921ef5e9ae653520",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "PROTECTED_4PL_RESTRICTIONS",
+      "reason": "Old c/d and regularity restrictions retained. Separate Claude/Psychometrika research not executed, inspected or integrated.",
+      "evidence": null,
+      "original_reason": "Incomplete item calibration is rejected by the adapter. MAP1/2 SE is explicitly gated pending validation (vcov may exist); other complete-data curvature is available with limits.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|4PL|MAP|regular_partial_outside_registered_inference_scope|item_a_Wald_CI95",
+      "stable_cell_id": "h699:c96f239253a86fb04777",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "PROTECTED_4PL_RESTRICTIONS",
+      "reason": "Old c/d and regularity restrictions retained. Separate Claude/Psychometrika research not executed, inspected or integrated.",
+      "evidence": null,
+      "original_reason": "Actual adapter/runtime and Wald gates; 4PL ML always closed and old4PL c/d Wald stays closed. Scoped one-step/C(alpha) records are separate estimands, preserved.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|4PL|MAP|regular_partial_outside_registered_inference_scope|item_b_curvature_SE",
+      "stable_cell_id": "h699:f3a8ba49e1f2626f85c6",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "PROTECTED_4PL_RESTRICTIONS",
+      "reason": "Old c/d and regularity restrictions retained. Separate Claude/Psychometrika research not executed, inspected or integrated.",
+      "evidence": null,
+      "original_reason": "Incomplete item calibration is rejected by the adapter. MAP1/2 SE is explicitly gated pending validation (vcov may exist); other complete-data curvature is available with limits.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|4PL|MAP|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
+      "stable_cell_id": "h699:2f985a583bec51d8d16b",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "PROTECTED_4PL_RESTRICTIONS",
+      "reason": "Old c/d and regularity restrictions retained. Separate Claude/Psychometrika research not executed, inspected or integrated.",
+      "evidence": null,
+      "original_reason": "Actual adapter/runtime and Wald gates; 4PL ML always closed and old4PL c/d Wald stays closed. Scoped one-step/C(alpha) records are separate estimands, preserved.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|4PL|MAP|regular_partial_outside_registered_inference_scope|item_c_curvature_SE",
+      "stable_cell_id": "h699:838b676a9bfd6fa3b80d",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "PROTECTED_4PL_RESTRICTIONS",
+      "reason": "Old c/d and regularity restrictions retained. Separate Claude/Psychometrika research not executed, inspected or integrated.",
+      "evidence": null,
+      "original_reason": "Incomplete item calibration is rejected by the adapter. MAP1/2 SE is explicitly gated pending validation (vcov may exist); other complete-data curvature is available with limits.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|4PL|MAP|regular_partial_outside_registered_inference_scope|item_c_Wald_CI95",
+      "stable_cell_id": "h699:c76e72bcab2293a5f7a0",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "PROTECTED_4PL_RESTRICTIONS",
+      "reason": "Old c/d and regularity restrictions retained. Separate Claude/Psychometrika research not executed, inspected or integrated.",
+      "evidence": null,
+      "original_reason": "Actual adapter/runtime and Wald gates; 4PL ML always closed and old4PL c/d Wald stays closed. Scoped one-step/C(alpha) records are separate estimands, preserved.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|4PL|MAP|regular_partial_outside_registered_inference_scope|item_d_curvature_SE",
+      "stable_cell_id": "h699:c4e9cee2e8368b40f81a",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "PROTECTED_4PL_RESTRICTIONS",
+      "reason": "Old c/d and regularity restrictions retained. Separate Claude/Psychometrika research not executed, inspected or integrated.",
+      "evidence": null,
+      "original_reason": "Incomplete item calibration is rejected by the adapter. MAP1/2 SE is explicitly gated pending validation (vcov may exist); other complete-data curvature is available with limits.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|4PL|MAP|regular_partial_outside_registered_inference_scope|item_d_Wald_CI95",
+      "stable_cell_id": "h699:e374b097fc7f4709cbdd",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "PROTECTED_4PL_RESTRICTIONS",
+      "reason": "Old c/d and regularity restrictions retained. Separate Claude/Psychometrika research not executed, inspected or integrated.",
+      "evidence": null,
+      "original_reason": "Actual adapter/runtime and Wald gates; 4PL ML always closed and old4PL c/d Wald stays closed. Scoped one-step/C(alpha) records are separate estimands, preserved.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|GRM|ML|other_regular_complete|item_discrimination_Wald_CI95",
+      "stable_cell_id": "h699:6883642ca31964f67122",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "No incomplete-data calibration in this adapter; no extrapolation of coverage beyond P4-C1; do not turn a Hessian match into coverage.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|GRM|ML|other_regular_partial|item_discrimination_Wald_CI95",
+      "stable_cell_id": "h699:32447ae8bcc085bd937d",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "INFERENCE_PREREQUISITE_NOT_NUMERICAL_COVARIANCE",
+      "reason": "Numerical curvature is not sampling coverage; preserve original inferential requirements.",
+      "evidence": null,
+      "original_reason": "No incomplete-data calibration in this adapter; no extrapolation of coverage beyond P4-C1; do not turn a Hessian match into coverage.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|GRM|ML|other_regular_complete|item_thresholds_Wald_CI95",
+      "stable_cell_id": "h699:87ad2f293b3d56c5180d",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "No incomplete-data calibration in this adapter; no extrapolation of coverage beyond P4-C1; do not turn a Hessian match into coverage.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|GRM|ML|other_regular_partial|item_thresholds_Wald_CI95",
+      "stable_cell_id": "h699:86fb1a3f26ce05b57f10",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "INFERENCE_PREREQUISITE_NOT_NUMERICAL_COVARIANCE",
+      "reason": "Numerical curvature is not sampling coverage; preserve original inferential requirements.",
+      "evidence": null,
+      "original_reason": "No incomplete-data calibration in this adapter; no extrapolation of coverage beyond P4-C1; do not turn a Hessian match into coverage.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|PCM|ML|other_regular_complete|item_steps_Wald_CI95",
+      "stable_cell_id": "h699:837e9fd14c2bed38ca9b",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "No incomplete-data calibration in this adapter; no extrapolation of coverage beyond P4-C1; do not turn a Hessian match into coverage.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|PCM|ML|other_regular_partial|item_steps_Wald_CI95",
+      "stable_cell_id": "h699:59921c4118ca145f4c64",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "INFERENCE_PREREQUISITE_NOT_NUMERICAL_COVARIANCE",
+      "reason": "Numerical curvature is not sampling coverage; preserve original inferential requirements.",
+      "evidence": null,
+      "original_reason": "No incomplete-data calibration in this adapter; no extrapolation of coverage beyond P4-C1; do not turn a Hessian match into coverage.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|GPCM|ML|other_regular_complete|item_discrimination_Wald_CI95",
+      "stable_cell_id": "h699:0a601f914b637116ae91",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "No incomplete-data calibration in this adapter; no extrapolation of coverage beyond P4-C1; do not turn a Hessian match into coverage.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|GPCM|ML|other_regular_partial|item_discrimination_Wald_CI95",
+      "stable_cell_id": "h699:a2990c3a6c7d32c98a53",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "INFERENCE_PREREQUISITE_NOT_NUMERICAL_COVARIANCE",
+      "reason": "Numerical curvature is not sampling coverage; preserve original inferential requirements.",
+      "evidence": null,
+      "original_reason": "No incomplete-data calibration in this adapter; no extrapolation of coverage beyond P4-C1; do not turn a Hessian match into coverage.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|GPCM|ML|other_regular_complete|item_steps_Wald_CI95",
+      "stable_cell_id": "h699:f83a310e81181e8178d7",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "No incomplete-data calibration in this adapter; no extrapolation of coverage beyond P4-C1; do not turn a Hessian match into coverage.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|GPCM|ML|other_regular_partial|item_steps_Wald_CI95",
+      "stable_cell_id": "h699:f398779f8f509798dd11",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "INFERENCE_PREREQUISITE_NOT_NUMERICAL_COVARIANCE",
+      "reason": "Numerical curvature is not sampling coverage; preserve original inferential requirements.",
+      "evidence": null,
+      "original_reason": "No incomplete-data calibration in this adapter; no extrapolation of coverage beyond P4-C1; do not turn a Hessian match into coverage.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|NRM|ML|other_regular_complete|item_category_slopes_Wald_CI95",
+      "stable_cell_id": "h699:d8462b9776ca20a2375b",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "No incomplete-data calibration in this adapter; no extrapolation of coverage beyond P4-C1; do not turn a Hessian match into coverage.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|NRM|ML|other_regular_partial|item_category_slopes_Wald_CI95",
+      "stable_cell_id": "h699:87f914d0d3798a20860c",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "INFERENCE_PREREQUISITE_NOT_NUMERICAL_COVARIANCE",
+      "reason": "Numerical curvature is not sampling coverage; preserve original inferential requirements.",
+      "evidence": null,
+      "original_reason": "No incomplete-data calibration in this adapter; no extrapolation of coverage beyond P4-C1; do not turn a Hessian match into coverage.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|NRM|ML|other_regular_complete|item_category_intercepts_Wald_CI95",
+      "stable_cell_id": "h699:ff3c696923486f99f6c4",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "No incomplete-data calibration in this adapter; no extrapolation of coverage beyond P4-C1; do not turn a Hessian match into coverage.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|NRM|ML|other_regular_partial|item_category_intercepts_Wald_CI95",
+      "stable_cell_id": "h699:d0353a4b494206a48b7f",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "INFERENCE_PREREQUISITE_NOT_NUMERICAL_COVARIANCE",
+      "reason": "Numerical curvature is not sampling coverage; preserve original inferential requirements.",
+      "evidence": null,
+      "original_reason": "No incomplete-data calibration in this adapter; no extrapolation of coverage beyond P4-C1; do not turn a Hessian match into coverage.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MIRT|M2PL2D_CFA|ML|complete|item_CI95",
+      "stable_cell_id": "h699:c670ef64fac4192db509",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Numerical covariance alone cannot support interval coverage.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MIRT|M2PL2D_CFA|ML|partial|item_CI95",
+      "stable_cell_id": "h699:092a3ae04b5b79febd8e",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Numerical covariance alone cannot support interval coverage.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MIRT|M2PL3D_CFA|ML|complete|item_CI95",
+      "stable_cell_id": "h699:74a9ff84a96ac8dd5f72",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Numerical covariance alone cannot support interval coverage.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MIRT|M2PL3D_CFA|ML|partial|item_CI95",
+      "stable_cell_id": "h699:4f28dabfe5fdd6e712d4",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Numerical covariance alone cannot support interval coverage.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MIRT|MGRM2D_CFA|ML|complete|item_CI95",
+      "stable_cell_id": "h699:142abf81ff4a27f0fc58",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Numerical covariance alone cannot support interval coverage.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MIRT|MGRM2D_CFA|ML|partial|item_CI95",
+      "stable_cell_id": "h699:93e86bffbeab51a171dd",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Numerical covariance alone cannot support interval coverage.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MIRT|MGRM3D_CFA|ML|complete|item_CI95",
+      "stable_cell_id": "h699:e8e648da94406ee03ada",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Numerical covariance alone cannot support interval coverage.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MIRT|MGRM3D_CFA|ML|partial|item_CI95",
+      "stable_cell_id": "h699:4cccfccd3dcf18b5f0fc",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Numerical covariance alone cannot support interval coverage.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MIRT|MGPCM2D_CFA|ML|complete|item_CI95",
+      "stable_cell_id": "h699:d27f7f736145cb1936ce",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Numerical covariance alone cannot support interval coverage.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MIRT|MGPCM2D_CFA|ML|partial|item_CI95",
+      "stable_cell_id": "h699:8158f8e4d34490c4dbb0",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Numerical covariance alone cannot support interval coverage.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MIRT|MGPCM3D_CFA|ML|complete|item_CI95",
+      "stable_cell_id": "h699:274f9f9147781241c453",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Numerical covariance alone cannot support interval coverage.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MIRT|MGPCM3D_CFA|ML|partial|item_CI95",
+      "stable_cell_id": "h699:39b0944143d33c4344a8",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Numerical covariance alone cannot support interval coverage.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MIRT|MPCM2D_CFA|ML|complete|item_CI95",
+      "stable_cell_id": "h699:ab00227dd0c09a16d3af",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Numerical covariance alone cannot support interval coverage.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MIRT|MPCM2D_CFA|ML|partial|item_CI95",
+      "stable_cell_id": "h699:9c189b6a4ea6423e2785",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Numerical covariance alone cannot support interval coverage.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MIRT|MPCM3D_CFA|ML|complete|item_CI95",
+      "stable_cell_id": "h699:36ec003ac245d9bced64",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Numerical covariance alone cannot support interval coverage.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MIRT|MPCM3D_CFA|ML|partial|item_CI95",
+      "stable_cell_id": "h699:2ab565d3d0214cde18b0",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Numerical covariance alone cannot support interval coverage.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MIRT|MRasch2D_CFA|ML|complete|item_CI95",
+      "stable_cell_id": "h699:6c79d6017ebd20b975c9",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Numerical covariance alone cannot support interval coverage.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MIRT|MRasch2D_CFA|ML|partial|item_CI95",
+      "stable_cell_id": "h699:8adec017c45cd05eaeaf",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Numerical covariance alone cannot support interval coverage.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MIRT|MRasch3D_CFA|ML|complete|item_CI95",
+      "stable_cell_id": "h699:01f34d2fdc8d5f370fa4",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Numerical covariance alone cannot support interval coverage.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MIRT|MRasch3D_CFA|ML|partial|item_CI95",
+      "stable_cell_id": "h699:6691a55005d9bb821ab4",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Numerical covariance alone cannot support interval coverage.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MIRT|MNRM2D_CFA|ML|complete|item_CI95",
+      "stable_cell_id": "h699:2adcca6dd7373e4a582a",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Numerical covariance alone cannot support interval coverage.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MIRT|MNRM2D_CFA|ML|partial|item_CI95",
+      "stable_cell_id": "h699:22376775b08fa27c29d4",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Numerical covariance alone cannot support interval coverage.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MIRT|MNRM3D_CFA|ML|complete|item_CI95",
+      "stable_cell_id": "h699:ecd1d6ae13e7312e7fa2",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Numerical covariance alone cannot support interval coverage.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MIRT|MNRM3D_CFA|ML|partial|full_item_covariance",
+      "stable_cell_id": "h699:a7e96ba1baf141f7e781",
+      "status": "REQUIRES NUMERICAL VALIDATION",
+      "classification": "REGISTERED_NATIVE_INTERIOR_GATE_FAILED",
+      "reason": "One masked archived-center continuation reached original slope bound5. Information/R reference not attempted. Not proof of nonidentifiability; no retry.",
+      "evidence": "MASTER_THIRD_NOMINAL_FAILURE.json",
+      "original_reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MIRT|MNRM3D_CFA|ML|partial|item_SE_vector",
+      "stable_cell_id": "h699:5a2aa8815711a2d2f930",
+      "status": "REQUIRES NUMERICAL VALIDATION",
+      "classification": "REGISTERED_NATIVE_INTERIOR_GATE_FAILED",
+      "reason": "One masked archived-center continuation reached original slope bound5. Information/R reference not attempted. Not proof of nonidentifiability; no retry.",
+      "evidence": "MASTER_THIRD_NOMINAL_FAILURE.json",
+      "original_reason": "No new multidimensional item covariance reference was executed; full identification/Jacobian needed.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MIRT|MNRM3D_CFA|ML|partial|item_CI95",
+      "stable_cell_id": "h699:de4ac7230760d460bdef",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Numerical covariance alone cannot support interval coverage.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "Equating|2PL|Haebara|matched_anchor_complete|link_confidence_region95",
+      "stable_cell_id": "h699:16d9e88a7955a3d76a95",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "No coverage evidence; do not treat a propagation identity as inferential validity.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "Equating|2PL|Stocking-Lord|matched_anchor_complete|link_confidence_region95",
+      "stable_cell_id": "h699:9db5bdb8dc3c696eb52e",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "No coverage evidence; do not treat a propagation identity as inferential validity.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "Equating|3PL|Haebara|matched_anchor_complete|link_SE_A",
+      "stable_cell_id": "h699:a48d24fd4f11312e770d",
+      "status": "REQUIRES NUMERICAL VALIDATION",
+      "classification": "MATCHED_FULL_FORM_COVARIANCE_PREREQUISITE_FAILED",
+      "reason": "Old form boundaries preserved. New prospective formX EM70 converged but strict interior gate failed; formY/R/linking skipped. No diagonal/MAP/dependence substitute; no retry.",
+      "evidence": "MASTER_THIRD_LINK3PL_FAILURE.json",
+      "original_reason": "Actual independent item covariance and anchor uncertainty are required; existing point links are not SE references.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "Equating|3PL|Haebara|matched_anchor_complete|link_SE_B",
+      "stable_cell_id": "h699:844ca1b14bcbf5478cb4",
+      "status": "REQUIRES NUMERICAL VALIDATION",
+      "classification": "MATCHED_FULL_FORM_COVARIANCE_PREREQUISITE_FAILED",
+      "reason": "Old form boundaries preserved. New prospective formX EM70 converged but strict interior gate failed; formY/R/linking skipped. No diagonal/MAP/dependence substitute; no retry.",
+      "evidence": "MASTER_THIRD_LINK3PL_FAILURE.json",
+      "original_reason": "Actual independent item covariance and anchor uncertainty are required; existing point links are not SE references.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "Equating|3PL|Haebara|matched_anchor_complete|link_covariance_AB",
+      "stable_cell_id": "h699:ba6ecd4dd3dbc99f391b",
+      "status": "REQUIRES NUMERICAL VALIDATION",
+      "classification": "MATCHED_FULL_FORM_COVARIANCE_PREREQUISITE_FAILED",
+      "reason": "Old form boundaries preserved. New prospective formX EM70 converged but strict interior gate failed; formY/R/linking skipped. No diagonal/MAP/dependence substitute; no retry.",
+      "evidence": "MASTER_THIRD_LINK3PL_FAILURE.json",
+      "original_reason": "Actual independent item covariance and anchor uncertainty are required; existing point links are not SE references.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "Equating|3PL|Haebara|matched_anchor_complete|link_confidence_region95",
+      "stable_cell_id": "h699:2f2e86f945cc443770e4",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "No coverage evidence; do not treat a propagation identity as inferential validity.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "Equating|3PL|Stocking-Lord|matched_anchor_complete|link_SE_A",
+      "stable_cell_id": "h699:7fe88022cb5863e7ae85",
+      "status": "REQUIRES NUMERICAL VALIDATION",
+      "classification": "MATCHED_FULL_FORM_COVARIANCE_PREREQUISITE_FAILED",
+      "reason": "Old form boundaries preserved. New prospective formX EM70 converged but strict interior gate failed; formY/R/linking skipped. No diagonal/MAP/dependence substitute; no retry.",
+      "evidence": "MASTER_THIRD_LINK3PL_FAILURE.json",
+      "original_reason": "Actual independent item covariance and anchor uncertainty are required; existing point links are not SE references.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "Equating|3PL|Stocking-Lord|matched_anchor_complete|link_SE_B",
+      "stable_cell_id": "h699:17e4fe61119149e984f8",
+      "status": "REQUIRES NUMERICAL VALIDATION",
+      "classification": "MATCHED_FULL_FORM_COVARIANCE_PREREQUISITE_FAILED",
+      "reason": "Old form boundaries preserved. New prospective formX EM70 converged but strict interior gate failed; formY/R/linking skipped. No diagonal/MAP/dependence substitute; no retry.",
+      "evidence": "MASTER_THIRD_LINK3PL_FAILURE.json",
+      "original_reason": "Actual independent item covariance and anchor uncertainty are required; existing point links are not SE references.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "Equating|3PL|Stocking-Lord|matched_anchor_complete|link_covariance_AB",
+      "stable_cell_id": "h699:67b673cc97bb1965434e",
+      "status": "REQUIRES NUMERICAL VALIDATION",
+      "classification": "MATCHED_FULL_FORM_COVARIANCE_PREREQUISITE_FAILED",
+      "reason": "Old form boundaries preserved. New prospective formX EM70 converged but strict interior gate failed; formY/R/linking skipped. No diagonal/MAP/dependence substitute; no retry.",
+      "evidence": "MASTER_THIRD_LINK3PL_FAILURE.json",
+      "original_reason": "Actual independent item covariance and anchor uncertainty are required; existing point links are not SE references.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "Equating|3PL|Stocking-Lord|matched_anchor_complete|link_confidence_region95",
+      "stable_cell_id": "h699:0733b79cc26c87ca0c9f",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "No coverage evidence; do not treat a propagation identity as inferential validity.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "Equating|GRM|Haebara|matched_anchor_complete|link_confidence_region95",
+      "stable_cell_id": "h699:327093773264debb94e3",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "No coverage evidence; do not treat a propagation identity as inferential validity.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "Equating|GRM|Stocking-Lord|matched_anchor_complete|link_confidence_region95",
+      "stable_cell_id": "h699:132f84f73c01adbe4e6f",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "No coverage evidence; do not treat a propagation identity as inferential validity.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "Equating|GPCM|Haebara|matched_anchor_complete|link_confidence_region95",
+      "stable_cell_id": "h699:b113b4bcb3bb76045c1e",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "No coverage evidence; do not treat a propagation identity as inferential validity.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "Equating|GPCM|Stocking-Lord|matched_anchor_complete|link_confidence_region95",
+      "stable_cell_id": "h699:cb3dc35a6b6bf8e226bc",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "No coverage evidence; do not treat a propagation identity as inferential validity.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "Equating|observed_score|EG_linear|registered_frequency_input|equated_score_CI95",
+      "stable_cell_id": "h699:d1708a5b8f609622d92e",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "SEE and interval coverage require separate evidence.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "Equating|observed_score|SG_linear|registered_frequency_input|equated_score_CI95",
+      "stable_cell_id": "h699:d5660f8445cfdeee0df6",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "SEE and interval coverage require separate evidence.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "Equating|observed_score|EG_equipercentile|registered_frequency_input|equated_score_CI95",
+      "stable_cell_id": "h699:a8c298acc88116250152",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "SEE and interval coverage require separate evidence.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "Equating|observed_score|SG_equipercentile|registered_frequency_input|equated_score_CI95",
+      "stable_cell_id": "h699:3676e1101be78c09deb4",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "SEE and interval coverage require separate evidence.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "Equating|observed_score|kernel_EG|registered_frequency_input|equated_score_CI95",
+      "stable_cell_id": "h699:01fae191c0fc6f93e060",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "SEE and interval coverage require separate evidence.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "Equating|observed_score|kernel_SG|registered_frequency_input|equated_score_CI95",
+      "stable_cell_id": "h699:6c964404f6296665e51e",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "SEE and interval coverage require separate evidence.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "Equating|observed_score|kernel_NEAT|registered_frequency_input|equated_score_CI95",
+      "stable_cell_id": "h699:85e3267c36da5731037a",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "SEE and interval coverage require separate evidence.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MFRM|TAM_three_facet_RSM|MML|connected_complete|interaction_LR_p",
+      "stable_cell_id": "h699:d3e9ae2cea9f5fd4d093",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Requires valid nested fits and justified null reference; not automatically chi-square.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MFRM|TAM_three_facet_RSM|MML|connected_missing_cells|interaction_LR_p",
+      "stable_cell_id": "h699:90012c2a4bb861cb7ca4",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Requires valid nested fits and justified null reference; not automatically chi-square.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|NRM|nominal_G2|complete_nominal|item_fit_p",
+      "stable_cell_id": "h699:63cfae30db274e16a458",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Nominal refit-based size/power/cluster MCSE required before inference.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|NRM|nominal_score_test|complete_nominal|item_fit_statistic",
+      "stable_cell_id": "h699:5a6b67f30c2bc611151d",
+      "status": "REQUIRES NUMERICAL VALIDATION",
+      "classification": "NOMINAL_NULL_AND_LABEL_INVARIANT_REFERENCE_UNRESOLVED",
+      "reason": "Requested nominal score-test null and independent R statistic must match; existing distinct fixed-score category G2 and weighted EAPsum do not certify this cell. No ordinal S-X2 relabeling.",
+      "evidence": null,
+      "original_reason": "Must match actual nominal R API/null and label invariance; new statistic is not ordinary ordinal S-X2.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|NRM|nominal_score_test|complete_nominal|item_fit_p",
+      "stable_cell_id": "h699:c17ff3bd0476149330ad",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Nominal refit-based size/power/cluster MCSE required before inference.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|NRM|nominal_G2|partial_nominal|item_fit_p",
+      "stable_cell_id": "h699:16382578c505afaa3749",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Nominal refit-based size/power/cluster MCSE required before inference.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|NRM|nominal_score_test|partial_nominal|item_fit_statistic",
+      "stable_cell_id": "h699:fb58e213ab018a42055d",
+      "status": "REQUIRES NUMERICAL VALIDATION",
+      "classification": "NOMINAL_NULL_AND_LABEL_INVARIANT_REFERENCE_UNRESOLVED",
+      "reason": "Requested nominal score-test null and independent R statistic must match; existing distinct fixed-score category G2 and weighted EAPsum do not certify this cell. No ordinal S-X2 relabeling.",
+      "evidence": null,
+      "original_reason": "Must match actual nominal R API/null and label invariance; new statistic is not ordinary ordinal S-X2.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|NRM|nominal_score_test|partial_nominal|item_fit_p",
+      "stable_cell_id": "h699:b725dc0fa7d62adf2cd1",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Nominal refit-based size/power/cluster MCSE required before inference.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "IRT|NRM|automatic_ordinal_EAPsum|unspecified_nominal_score_weights|label_invariant_total_score_theta",
+      "stable_cell_id": "h699:ea9cc94309ee792648fe",
+      "status": "METHODOLOGICALLY UNDEFINED",
+      "classification": "ESTIMAND_UNDEFINED_IN_DECLARED_CONDITION",
+      "reason": "Unordered category labels do not define an ordinal total-score estimand; not a claim that all scored nominal models are impossible.",
+      "evidence": "core/irt_polytomous_methods.py",
+      "original_reason": "Unordered category labels do not define an ordinal total-score estimand; not a claim that all scored nominal models are impossible.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MissingData|single_imputed_analysis|mean|incomplete_input|sampling_SE_after_imputation",
+      "stable_cell_id": "h699:1ee376fbc890ca8f728e",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Single imputation does not propagate missing-data uncertainty; no Rubin pooling/coverage certificate.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MissingData|single_imputed_analysis|mean|incomplete_input|CI95_after_imputation",
+      "stable_cell_id": "h699:0ad3234748cf06eb5759",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Single imputation does not propagate missing-data uncertainty; no Rubin pooling/coverage certificate.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MissingData|single_imputed_analysis|median|incomplete_input|sampling_SE_after_imputation",
+      "stable_cell_id": "h699:c3ef524ff195d9961c09",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Single imputation does not propagate missing-data uncertainty; no Rubin pooling/coverage certificate.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MissingData|single_imputed_analysis|median|incomplete_input|CI95_after_imputation",
+      "stable_cell_id": "h699:4a244b20633c4c36aed6",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Single imputation does not propagate missing-data uncertainty; no Rubin pooling/coverage certificate.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MissingData|single_imputed_analysis|mode|incomplete_input|sampling_SE_after_imputation",
+      "stable_cell_id": "h699:ccfd656e9ca203860733",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Single imputation does not propagate missing-data uncertainty; no Rubin pooling/coverage certificate.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MissingData|single_imputed_analysis|mode|incomplete_input|CI95_after_imputation",
+      "stable_cell_id": "h699:82e0e8662a5cb00b920c",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Single imputation does not propagate missing-data uncertainty; no Rubin pooling/coverage certificate.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MissingData|single_imputed_analysis|KNN|incomplete_input|sampling_SE_after_imputation",
+      "stable_cell_id": "h699:5fe58a22a4417a2ff51d",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Single imputation does not propagate missing-data uncertainty; no Rubin pooling/coverage certificate.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MissingData|single_imputed_analysis|KNN|incomplete_input|CI95_after_imputation",
+      "stable_cell_id": "h699:b484f9f22283e923ece8",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Single imputation does not propagate missing-data uncertainty; no Rubin pooling/coverage certificate.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MissingData|single_imputed_analysis|deterministic_regression|incomplete_input|sampling_SE_after_imputation",
+      "stable_cell_id": "h699:334dfb0aba6a48a4ca9c",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Single imputation does not propagate missing-data uncertainty; no Rubin pooling/coverage certificate.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MissingData|single_imputed_analysis|deterministic_regression|incomplete_input|CI95_after_imputation",
+      "stable_cell_id": "h699:71ee44c118888fe324f0",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Single imputation does not propagate missing-data uncertainty; no Rubin pooling/coverage certificate.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MissingData|single_imputed_analysis|normal_EM|incomplete_input|sampling_SE_after_imputation",
+      "stable_cell_id": "h699:c47ffbede1bd903be796",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Single imputation does not propagate missing-data uncertainty; no Rubin pooling/coverage certificate.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MissingData|single_imputed_analysis|normal_EM|incomplete_input|CI95_after_imputation",
+      "stable_cell_id": "h699:40d5c3cd08f30ea34a6d",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "Single imputation does not propagate missing-data uncertainty; no Rubin pooling/coverage certificate.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "MissingData|one_deterministic_imputation|Rubin_pooling|m=1|between_imputation_variance",
+      "stable_cell_id": "h699:966dc67ccbc7557b9e07",
+      "status": "METHODOLOGICALLY UNDEFINED",
+      "classification": "ESTIMAND_UNDEFINED_IN_DECLARED_CONDITION",
+      "reason": "Between-imputation variance has denominator m-1=0; multiple imputations are outside this batch.",
+      "evidence": "validation/global_output_closure/NEXT_GAPS.md",
+      "original_reason": "Between-imputation variance has denominator m-1=0; multiple imputations are outside this batch.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "GTheory|PRMSE|PRMSE|other_unvalidated_designs|PRMSE_coefficient",
+      "stable_cell_id": "h699:9874e8c2293eae38cf31",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "EXISTING_UNIMPLEMENTED_OR_UNVALIDATED_SCOPE",
+      "reason": "Broader PRMSE/VAR/multivariate REML mechanism needs exact estimand, identified covariance and independent R API; major new features require owner approval. MoM is not REML.",
+      "evidence": null,
+      "original_reason": "Unexecuted/unimplemented scope, not a proof of mathematical impossibility.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "GTheory|VAR|VAR|other_unvalidated_designs|variance_component",
+      "stable_cell_id": "h699:fe0660b9d82a40bb67e2",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "EXISTING_UNIMPLEMENTED_OR_UNVALIDATED_SCOPE",
+      "reason": "Broader PRMSE/VAR/multivariate REML mechanism needs exact estimand, identified covariance and independent R API; major new features require owner approval. MoM is not REML.",
+      "evidence": null,
+      "original_reason": "Unexecuted/unimplemented scope, not a proof of mathematical impossibility.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "GTheory|general_multivariate_REML|general_multivariate_REML|other_unvalidated_designs|universe_covariance_matrix",
+      "stable_cell_id": "h699:25bc2f18d4bcd90ac4d1",
+      "status": "UNSUPPORTED RUNTIME",
+      "classification": "EXISTING_UNIMPLEMENTED_OR_UNVALIDATED_SCOPE",
+      "reason": "Broader PRMSE/VAR/multivariate REML mechanism needs exact estimand, identified covariance and independent R API; major new features require owner approval. MoM is not REML.",
+      "evidence": null,
+      "original_reason": "Unexecuted/unimplemented scope, not a proof of mathematical impossibility.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "Dimensionality|KMO|KMO|usual_correlation_matrix|conventional_KMO_p",
+      "stable_cell_id": "h699:fdbd7f23a5671c1df4f4",
+      "status": "METHODOLOGICALLY UNDEFINED",
+      "classification": "ESTIMAND_UNDEFINED_IN_DECLARED_CONDITION",
+      "reason": "KMO is an adequacy index; no conventional registered null-test p exists. Bartlett p is a separate statistic.",
+      "evidence": "core/dimensionality.py",
+      "original_reason": "KMO is an adequacy index; no conventional registered null-test p exists. Bartlett p is a separate statistic.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "DIF|binary|MH|impact_heterogeneous_discrimination|confirmatory_DIF_decision",
+      "stable_cell_id": "h699:027ac46250b4cb35a3b9",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "No general FWER certificate; screening-only p-values and concise impact warning retained.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "DIF|binary|LR|impact_heterogeneous_discrimination|confirmatory_DIF_decision",
+      "stable_cell_id": "h699:6268cd8d984a1eb6df67",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "No general FWER certificate; screening-only p-values and concise impact warning retained.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "DIF|ordinal|Mantel|impact_heterogeneous_discrimination|confirmatory_DIF_decision",
+      "stable_cell_id": "h699:468afcbbdc58032da2c6",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "No general FWER certificate; screening-only p-values and concise impact warning retained.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "DIF|ordinal|ordinal_LR|impact_heterogeneous_discrimination|confirmatory_DIF_decision",
+      "stable_cell_id": "h699:7325fad48b24d796cc15",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "No general FWER certificate; screening-only p-values and concise impact warning retained.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "DIF|ordinal|fixed_anchor_GRM_LR|impact_heterogeneous_discrimination|confirmatory_DIF_decision",
+      "stable_cell_id": "h699:30817b91e9d615e05be8",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "No general FWER certificate; screening-only p-values and concise impact warning retained.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "DIF|2PL|Wald|impact_heterogeneous_discrimination|confirmatory_DIF_decision",
+      "stable_cell_id": "h699:d7b68d07e84b8689980a",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "No general FWER certificate; screening-only p-values and concise impact warning retained.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "DIF|1PL_free_sigma|Lord|impact_heterogeneous_discrimination|confirmatory_DIF_decision",
+      "stable_cell_id": "h699:360c45bba01d0d52ec96",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "No general FWER certificate; screening-only p-values and concise impact warning retained.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "DIF|2PL|Lord|impact_heterogeneous_discrimination|confirmatory_DIF_decision",
+      "stable_cell_id": "h699:f7afe081cf08786c0a8a",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "No general FWER certificate; screening-only p-values and concise impact warning retained.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "DIF|binary|SIBTEST|impact_heterogeneous_discrimination|confirmatory_DIF_decision",
+      "stable_cell_id": "h699:ed5e9e11eb118a39305c",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "No general FWER certificate; screening-only p-values and concise impact warning retained.",
+      "mathematical_impossibility_claim": false
+    },
+    {
+      "cell_id": "DIF|binary|Raju|impact_heterogeneous_discrimination|confirmatory_DIF_decision",
+      "stable_cell_id": "h699:992be5d725616798f955",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "classification": "ORIGINAL_INFERENTIAL_GATES_UNCHANGED",
+      "reason": "Reuse archived evidence only for exact DGP/endpoints. Dataset-cluster MCSE, coverage/TypeI/FWER/power gates unchanged; no new coverageMC.2969 is not universal.",
+      "evidence": null,
+      "original_reason": "No general FWER certificate; screening-only p-values and concise impact warning retained.",
+      "mathematical_impossibility_claim": false
+    }
+  ],
+  "counts": {
+    "REQUIRES INFERENTIAL VALIDATION": 101,
+    "METHODOLOGICALLY UNDEFINED": 13,
+    "UNSUPPORTED RUNTIME": 48,
+    "REQUIRES NUMERICAL VALIDATION": 10
+  },
+  "classified_blockers": 172,
+  "new_MC": 0,
+  "global_avoidable_count": null,
+  "platform_exhaustive": false
+}

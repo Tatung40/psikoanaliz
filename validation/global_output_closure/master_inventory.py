@@ -3,6 +3,9 @@ import ast,hashlib,json,re,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];OUT=ROOT/"validation-output/master/inventory"
 FAMILIES={"ctt":("ctt","item_analysis","reliability","test_statistics"),"MFRM":("mfrm",),"GTheory":("generalizability",),"equating":("equating","linking"),"DIF":("dif",),"dimensionality":("dimensionality","factor_"),"missing":("missing",),"multiple_group":("irt_mg",),"local_dependence":("q3","local_fit"),"distractors":("distractor",),"MIRT":("mirt","multidim"),"IRT":("irt","rasch","polytomous")}
+def _enclosing_function(functions,line):
+ matches=[f for f in functions if f.lineno<=line<=getattr(f,"end_lineno",f.lineno)]
+ return min(matches,key=lambda f:getattr(f,"end_lineno",f.lineno)-f.lineno)if matches else None
 def inventory():
  historical=json.loads((ROOT/"validation/mega_scientific_closure_iii/INVENTORY.json").read_text())
  assert historical["total_cells"]==699
@@ -23,14 +26,14 @@ def inventory():
      if isinstance(node,(ast.FunctionDef,ast.AsyncFunctionDef)):
       rec["functions"].append(dict(name=node.name,line=node.lineno))
       for child in ast.walk(node):
-       if isinstance(child,ast.Dict):
+       if isinstance(child,ast.Dict) and _enclosing_function(function_nodes,child.lineno) is node:
         strings=[x.value for x in child.keys if isinstance(x,ast.Constant)and isinstance(x.value,str)]
         # Existing literal keys only; never cartesian products/model inventions.
         if any(x in strings for x in("tables","metadata","Parameters","Summary","components","coefficients")):
          for key in strings:
           candidates.append(dict(id=rel+"|"+node.name+"|"+key,source=rel,line=child.lineno,function=node.name,output_key=key,family=family,numerical_status="UNREVIEWED",inferential_status="UNREVIEWED",production_status="SOURCE_DECLARED",scope="Actual literal declaration; dynamic scopes must be reviewed",R_reference=None))
      if isinstance(node,(ast.Assign,ast.AnnAssign,ast.Return)):
-      val=getattr(node,"value",None);func=next((f.name for f in function_nodes if f.lineno<=getattr(node,"lineno",0)<=getattr(f,"end_lineno",f.lineno)),"<module>")
+      val=getattr(node,"value",None);owner=_enclosing_function(function_nodes,getattr(node,"lineno",0));func=owner.name if owner else "<module>"
       keys=[];kind=None
       if isinstance(val,ast.Dict):keys=[k.value for k in val.keys if isinstance(k,ast.Constant)and isinstance(k.value,str)];kind="literal_dict"
       targets=getattr(node,"targets",[getattr(node,"target",None)])

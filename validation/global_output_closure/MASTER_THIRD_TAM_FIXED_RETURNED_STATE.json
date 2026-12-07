@@ -1,0 +1,23 @@
+{
+  "passed": false,
+  "gates": {
+    "fixed_parameter_drift": true,
+    "probability": true,
+    "likelihood": false,
+    "nodes": true
+  },
+  "TAM": "4.3.25",
+  "API": "TAM::tam.mml with documented A/B and all xsi/beta/variance fixed; one E-step only",
+  "logLik": -6599.61301284315,
+  "existing_native_finite_grid_logLik": -6599.06236766046,
+  "likelihood_gap": 0.55064518268864,
+  "probability_gap": 4.9960036108132e-16,
+  "fixed_parameter_drift": 0,
+  "node_gap": 0,
+  "all_parameters_fixed": true,
+  "convergence_claim": false,
+  "new_calibrations": 0,
+  "baseline_fixed_variance_ridge_drift": 1.00000008274037e-10,
+  "fixed_constructor_calls": 2,
+  "no_TAM_failed_configuration_repeated": true
+}

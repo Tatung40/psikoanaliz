@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "base": "382078d9293e63ce15f5a9b7e15765f72d925c6f",
+  "remaining_budget_before": 7003.306046159,
+  "reservation_seconds": 420,
+  "package": "Single actual R analytic-score 3PL partial ML cold-reference",
+  "target_cells": [
+    "IRT|3PL|ML|regular_partial_outside_registered_inference_scope|item_a_curvature_SE",
+    "IRT|3PL|ML|regular_partial_outside_registered_inference_scope|item_b_curvature_SE",
+    "IRT|3PL|ML|regular_partial_outside_registered_inference_scope|item_c_curvature_SE"
+  ],
+  "target_ids_must_match_canonical_inventory_before_promotion": true,
+  "mechanism": "Actual mirt1.48 probtrace marginal likelihood and independent analytic score checked against numDeriv at cold and archived Native points; stats::optim L-BFGS-B with analytic gr, identical cold start/box/maxit/factr/pgtol; no Native refit",
+  "reuse": {
+    "run": 47541868939,
+    "artifact": "mega-univariate-R-raw",
+    "files": [
+      "CONFIG.json",
+      "data.csv",
+      "integration.csv",
+      "NATIVE_FIT.json",
+      "NATIVE_EXECUTION.json",
+      "Python_INFORMATION.json"
+    ]
+  },
+  "negative_evidence_preserved": [
+    "Original numerical-gradient optim timeout",
+    "R EM1000 nonconvergence",
+    "PORT360 timeout with incomplete result"
+  ],
+  "scope": "N3000/J12 binary partial ML/GH61/N01/max1000/tol1e-8 and unchanged physical bounds. No MAP, 4PL, Wald, coverage or linking promotion.",
+  "gates": {
+    "center": 1e-12,
+    "probability": 1e-10,
+    "Jacobian": 1e-8,
+    "score_per_person": 0.00001,
+    "condition": 100000000,
+    "SE": "1e-5+0.001*abs(R)",
+    "standardized_covariance": 0.001,
+    "two_step_Richardson": 0.001,
+    "independent_calibration_parameter": 0.001,
+    "independent_calibration_objective": 0.001,
+    "new_analytic_gradient_absolute_agreement": 0.00001,
+    "analytic_objective_identity": 0.000001
+  },
+  "budgets": {
+    "optimizer_CPU_seconds": 120,
+    "whole_R_process_CPU_seconds": 420,
+    "whole_R_wall_seconds": 480
+  },
+  "attempts": 1,
+  "early_stop": "Any prerequisite, gradient, optimizer or existing scientific gate failure: archive and WITHHOLD; no further optimizer attempt.",
+  "raw_before_comparison": true,
+  "new_native_calibrations": 0,
+  "MC": 0
+}

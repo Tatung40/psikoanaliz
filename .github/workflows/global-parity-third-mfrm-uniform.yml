@@ -1,0 +1,31 @@
+name: Global parity exact TAM finite-grid MML pilot
+on:
+  push:
+    branches: [development/global-r-parity-third]
+    paths: ['validation/global_output_closure/MASTER_THIRD_MFRM_UNIFORM_REQUEST.json']
+permissions: {contents: read}
+env: {PYTHONPATH: '.', OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', MKL_NUM_THREADS: '1'}
+jobs:
+  exact-tam-target:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - uses: r-lib/actions/setup-r@v2
+        with: {r-version: '4.6.1', use-public-rspm: true}
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with: {packages: "any::mirt@1.48\nany::numDeriv\nany::jsonlite\nany::TAM@4.3-25", cache-version: 2}
+      - run: python -m pip install -r requirements.txt
+      - name: One new joint target and independent cold reference, stop on failed prerequisite
+        run: python validation/global_output_closure/third_mfrm_uniform.py run
+      - name: Persist exact raw before comparison
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: global-parity-third-mfrm-uniform-raw, path: validation-output/master/third_mfrm_uniform, if-no-files-found: error}
+      - name: Original numerical gates, no further fit
+        run: python validation/global_output_closure/third_mfrm_uniform.py compare
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: global-parity-third-mfrm-uniform-comparison, path: validation-output/master/third_mfrm_uniform/COMPARISON.json}

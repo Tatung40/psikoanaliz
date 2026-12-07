@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "hypothesis": "Public TAM all-fixed custom A/B evaluation has exactly the archived MFRM RSM finite uniform61 objective. This is a prerequisite for any novel direct joint refinement, not a retry of failed EM.",
+  "source": "Archived mfrmr point reused ONLY as fixed coefficient input; existing Native_uniform61 logLik retained as comparator, not a stationarity PASS.",
+  "reference": "TAM4.3-25::tam.mml custom linear A/B: all item/facet/step coefficients, mean and variance fixed; maxiter1, no optimization; equivalent expanded item-context RSM representation",
+  "identification": "Sum-zero item/rater/task/common-step contrasts; fixed archived mean/variance; exactly original nodes seq(-6,6,len61)",
+  "gates": {
+    "parameter_drift": 1e-12,
+    "probability": 1e-10,
+    "logLik_identity": 0.000001,
+    "nodes": 1e-12
+  },
+  "max_CPU": 10,
+  "attempts": 1,
+  "all_original_failure_records_preserved": true,
+  "calibrations": 0,
+  "MC": 0,
+  "decision": "If prerequisite fails stop this mechanism. If it passes, preregister a separate bounded full-joint optimization under this exact objective; no output promotion from this fixed-point test alone."
+}

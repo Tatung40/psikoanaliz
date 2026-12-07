@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "initial_probe_run": 47796809482,
+  "initial_CPU_seconds": 0.408443,
+  "initial_result": "Incorrect constructor flag est.variance=FALSE standardized variance to1 as documented; not evidence that finite-grid model objectives differ.",
+  "source_adjudication": {
+    "file": "R/tam_mml_mstep_regression.R",
+    "blob": "5c89278e584fe594a6a21e463840ee0d28412a72",
+    "documentation": "est.variance=FALSE standardizes rather than freezing nonunit variance. With TRUE, fixed entries are assigned then perturbed by eps=1e-10. Public userfct.variance is applied last."
+  },
+  "corrected_fixed_constructor": "est.variance=TRUE with documented exact fixed-variance userfct.variance constraint. Evaluate ordinary TRUE once to preserve actual fixed-entry drift, then constrained fixed-only target once. No namespace patch or optimizer.",
+  "remaining_original_CPU_reservation": 9.591557,
+  "max_new_CPU_seconds": 9,
+  "new_calibrations": 0,
+  "no_threshold_changes": true,
+  "if_corrected_probe_fails": "Stop; do not try further constructor variants."
+}

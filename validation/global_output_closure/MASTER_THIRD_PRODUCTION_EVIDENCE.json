@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "ZSTD": {
+    "schema": 1,
+    "run": 47796219425,
+    "job": 146550507723,
+    "source": "f67b87cbd2e018df570caa64d02f5870e430f753",
+    "passed": true,
+    "tests": 5,
+    "seconds": 10.76,
+    "new_software_fit_calls": 0,
+    "cached_actual_TAM_calibration_loads": 1,
+    "checks": [
+      "Actual core conditional_table producer",
+      "Old R group agreement",
+      "Anonymized IDs and excluded unrelated private input fields",
+      "Specialized Word/CSV/XLSX/ZIP export equality",
+      "Fresh-process numeric postprocess replay1e-8",
+      "Cached postprocessing/export without calibration",
+      "Unchanged legacy certificate and fail-closed source guard",
+      "Source lexical ownership regression"
+    ],
+    "scientific_reference_run": 47793425345
+  },
+  "ZSTD_genuine_lifecycle": {
+    "schema": 1,
+    "passed": true,
+    "run": 47800150031,
+    "job": 146563796343,
+    "source": "f7c05cfe9ac4e884380b9e4d5936653b7bd526e8",
+    "tests": 1,
+    "seconds": 4.37,
+    "firstclick_fits": 1,
+    "replay_fits": 1,
+    "checks": [
+      "actual Native GH first click has analyze then proof-locked ZSTD producer",
+      "XLSX cell strings and exact facet IDs; CSV schema",
+      "numeric parameter/covariance/ZSTD fresh-process replay1e-8",
+      "no refit rerun/plot cache"
+    ],
+    "initial_reader_failure_preserved": "MASTER_THIRD_NATIVE_ZSTD_READER_FAILURE.json",
+    "initial_failed_test_fit_calls": 1
+  },
+  "four_facet": {
+    "schema": 1,
+    "source": "faedc9b487735b139b2f371bcd05dbddb2c96a41",
+    "run": 47841850702,
+    "passed": true,
+    "tests": 5,
+    "seconds": 8.14,
+    "software": [
+      {
+        "passed": true,
+        "primary_fit_calls": 2,
+        "calibration_replays": 1,
+        "scientific_fits": 0,
+        "R": 0,
+        "numeric_replay_atol": 1e-08,
+        "no_refit": true
+      }
+    ],
+    "new_scientific_fits": 0,
+    "new_R": 0,
+    "private_or_person_rows_uploaded": false
+  },
+  "interaction": {
+    "schema": 1,
+    "source": "1378319e5006620f814fde161974ab4fbf9575b9",
+    "run": 47848171774,
+    "passed": true,
+    "tests": 5,
+    "seconds": 4.21,
+    "software": [
+      {
+        "passed": true,
+        "primary_fit_calls": 4,
+        "fresh_calibration_replays": 2,
+        "numeric_replay_atol": 1e-08,
+        "no_refit": true,
+        "R": 0,
+        "scientific_fits": 0
+      }
+    ],
+    "scientific_fits": 0,
+    "R": 0,
+    "person_rows_uploaded": false
+  },
+  "unique_targeted_cases": 16,
+  "scoped_diagnostic_software_fit_calls": 9,
+  "scientific_MC": 0,
+  "reference_repeats": 0,
+  "legacy_and_future_required_CI_software_fits_separate": true
+}

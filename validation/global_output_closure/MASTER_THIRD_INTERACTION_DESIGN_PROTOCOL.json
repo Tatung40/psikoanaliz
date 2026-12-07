@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "scope": "Unfinished original MFRM interaction prerequisite; no independent-research proposal implemented",
+  "API": "TAM4.3-25::designMatrices.mfr documented man/designMatrices.Rd",
+  "source": "ca84c6e6f8c0f4313811a40e59dbe43e6db9eac6/R/designMatrices.mfr.R",
+  "formulas": [
+    "~ item+rater+step",
+    "~ item+rater+item:rater+step"
+  ],
+  "constraints": "items; exact returned A/B and xsi constraint mapping must be inspected; no row/column-zero equivalence assumed",
+  "fixture": "Deterministic category-complete artificial matrix solely to construct 4-item/3-rater/C4 geometry; not person data/calibration/MC",
+  "CPU_limit": 10,
+  "new_calibrations": 0,
+  "gate": "Inspect actual free masks, rank and mean-location confounding before any independent interaction calibration. No output recovery implied.",
+  "no_failed_TAM_fit_repeated": true
+}

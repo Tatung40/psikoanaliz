@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "original_authorized_CPU_seconds": 7200,
+  "carried_spent_CPU_seconds": 196.693953841,
+  "measured_new_CPU_seconds": 168.30709475199998,
+  "total_spent_CPU_seconds": 365.00104859299995,
+  "remaining_CPU_seconds": 6834.998951407,
+  "reservations": [],
+  "unreserved_CPU_seconds": 6834.998951407,
+  "new_native_masked_calibration_attempts": 1,
+  "new_R_optimizer_attempts": 6,
+  "new_person_scores": 0,
+  "MC": 0,
+  "resampling": 0,
+  "runs": [
+    {
+      "run": 47786056883,
+      "CPU_seconds": 9.422717,
+      "phase": "Pre-optimizer dependency failure; cached Jacobian reused"
+    },
+    {
+      "run": 47786989679,
+      "CPU_seconds": 52.050626,
+      "phase": "3PL original optimizer and parameter gates FAIL; no retry"
+    },
+    {
+      "run": 47786989809,
+      "CPU_seconds": 0.516958,
+      "phase": "Pinned TAM legacy helper counterexample PASS"
+    },
+    {
+      "run": 47790177515,
+      "CPU_seconds": 12.811505,
+      "phase": "New masked MNRM3D item-bound regularity gate FAIL; R skipped; no retry"
+    },
+    {
+      "run": 47793425345,
+      "Native_CPU_seconds": 0.542135,
+      "R_CPU_seconds": 0.34648,
+      "phase": "No-fit actual sirt conditional ZSTD 30-group PASS; production pending"
+    },
+    {
+      "run": 47796809482,
+      "CPU_seconds": 0.408443,
+      "phase": "Wrong fixed-constructor standardization flag; no optimizer, fixed probability PASS, parameter drift FAIL"
+    },
+    {
+      "run": 47798456939,
+      "CPU_seconds": 0.319083,
+      "phase": "Fixed variance correction verified; one-E-step IC still uses zero initial mean because beta.inits absent. Prior variance drift counterexample complete, reuse."
+    },
+    {
+      "run": 47799761876,
+      "CPU_seconds": 0.35606,
+      "phase": "Correct beta.inits and fixed-variance callback; fixed-parameter TAM identity PASS; no optimizer/calibration"
+    },
+    {
+      "run": 47803615450,
+      "CPU_seconds": 0.765357,
+      "phase": "ONE new complete 3PL form X: EM70 converged, strict item-bound gate FAIL; formY/R/link skipped; no retry"
+    },
+    {
+      "run": 47804419400,
+      "Native_CPU_seconds": 1.113528,
+      "R_CPU_seconds": 17.59775,
+      "phase": "New exact TAM-target joint MML: Native/R/full covariance PASS; no default replacement; person quantities unfinished"
+    },
+    {
+      "run": 47838632025,
+      "profile": "complete",
+      "R_person_CPU_seconds": 0.375806,
+      "Native_person_CPU_seconds": 0.01658556099999997,
+      "CPU_seconds": 0.39239156099999994,
+      "phase": "Saved complete item calibration reused. New fixed-point TAM person EAP/SD/WLE/SE PASS. No item fit."
+    },
+    {
+      "run": 47838632025,
+      "profile": "missing",
+      "CPU_seconds": 1.033267,
+      "phase": "Preparation-only pandas readonly-view error BEFORE fitting/R; nominal attempted-fit flag in original raw was premature, actual item fits0"
+    },
+    {
+      "run": 47840061356,
+      "profile": "missing",
+      "Native_CPU_seconds": 1.4552100000000001,
+      "R_CPU_seconds": 18.077160999999997,
+      "phase": "First actual missing-data Native/R ML calibration/full covariance PASS; preparation retry had no preceding fit"
+    },
+    {
+      "run": 47840061356,
+      "profile": "missing_scoring",
+      "CPU_seconds": 0.32136819099999997,
+      "R_person_CPU_seconds": 0.270478,
+      "Native_person_CPU_seconds": 0.050890190999999974,
+      "phase": "Saved missing item fit reused; fixed TAM and Native conditional EAP/SD/WLE/expected-info SE PASS"
+    },
+    {
+      "run": 47842324054,
+      "CPU_seconds": 0.291435,
+      "phase": "Documented TAM design API only: base rank7(+mean8), interaction rank13(+mean14), exact Native/TAM coordinate map gap0; no fit/score"
+    },
+    {
+      "run": 47844617740,
+      "profile": "interaction_complete",
+      "Native_CPU_seconds": 1.880992,
+      "R_CPU_seconds": 29.751565,
+      "new_Native_fits": 1,
+      "new_R_calibrations": 1,
+      "phase": "All original full-joint, actual TAM constraint/Jacobian, coefficient/SE/covariance and strict LR gates PASS; old TAM failures unchanged."
+    },
+    {
+      "run": 47844617740,
+      "profile": "interaction_missing",
+      "Native_CPU_seconds": 1.270503,
+      "R_CPU_seconds": 17.58256,
+      "new_Native_fits": 2,
+      "new_R_calibrations": 2,
+      "phase": "All original full-joint, actual TAM constraint/Jacobian, coefficient/SE/covariance and strict LR gates PASS; old TAM failures unchanged."
+    }
+  ],
+  "unused_prior_reservations_released": true,
+  "infrastructure_and_ordinary_CI_excluded": true,
+  "new_native_calibration_attempts": 7,
+  "independent_research_CPU_charged_to_this_ledger": 0,
+  "new_fixed_calibration_R_person_profiles": 2
+}

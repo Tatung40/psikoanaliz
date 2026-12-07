@@ -52,3 +52,39 @@ Maintainer notes are prepared internally only. Existing negative evidence, exact
 - Current Python Feldt CI used reversed F degrees of freedom. Correct df1=N-1, df2=(N-1)(k-1), independently matched psych2.6.9 alpha.ci at54settings to6.55e-15. See MASTER_FELDT_DERIVATION.md and pinned primary bibliography. The full publisher article was not available; no claim that it was read. This is an application formula fix, not a psych defect or universal coverage certificate.
 - Stable expm1 Nagelkerke R² and direct delta-R² avoid cancellation.225scalar IEEE-input Rmpfr1.1.3/256bit references agree to5.55e-16; the old formula differed by.00320544 in the extreme panel. The initial comparison mistakenly used rounded LL display metadata; offline alignment used original inputs with completed R outputs, unchanged gates, no R rerun. Effective N/missing refusal rules and old256R numerical certificates preserved.
 - PCM HB/SL actual plink1.5-1 point/covariance comparisons numerically agree, but preregistered independent nlminb success-code gate failed (code1 for both). These new outputs remain WITHHELD. A small gradient is not retroactive permission to ignore the recorded termination gate. This is a solver/strict-protocol failure, not a mathematical impossibility or unsupported poly API workaround.
+
+
+## Confirmed TAM4.3-25 legacy R helper defect (2026-12-07)
+Pinned CRAN source commit: ca84c6e6f8c0f4313811a40e59dbe43e6db9eac6;
+R/msq.itemfit.R.R blob c910adb8cce8d06d10c695c8318271800eee3ae0.
+The grouped Infit_t loop reuses kurt.ii from the last item of the preceding
+Outfit loop. Each item's posterior-integrated fourth central moment must instead
+be used in that item's variance contribution. In symbols, q =
+sum_i sum_n sum_t posterior_nt*(kurtosis_nit-variance_nit^2) /
+(sum_i sum_n sum_t posterior_nt*variance_nit)^2.
+Using the final item's kurtosis in all summands violates item-order invariance.
+
+One prospectively registered deterministic fixture (two four-category items,
+two posterior nodes, three mathematical response patterns, no participant data)
+confirmed: forward Infit_t=0.3689602483497637; reversed=0.4267245905275382;
+independent formula=0.3826515320620859; order gap=0.057764342177774486.
+Point Infit and Outfit are invariant. Actual source bytes were verified against
+the Git blob before execution. Run47786989809/job146519539997;
+R CPU0.516958 seconds, zero fits/Monte Carlo.
+Reproducer: global_output_closure/third_tam_helper_repro.R; pinned unchanged
+source: global_output_closure/upstream/TAM_msq_itemfit_R_pinned.R (TAM GPL>=2).
+Protocol: global_output_closure/MASTER_THIRD_TAM_PROTOCOL.json.
+
+Scope: the legacy R helper only. Public msq.itemfit calls tam_rcpp_msq_itemfit;
+its compiled implementation has NOT been shown affected. tam.fit has a separate
+posterior-simulation estimand. This finding creates no ZSTD/p-value certificate
+and does not establish a current production defect. No maintainer contacted.
+
+
+## TAM4.3-25 fixed-evaluation API and finite-grid likelihood
+Source pin ca84c6e6f8c0f4313811a40e59dbe43e6db9eac6. Actual fixed-only probes47796809482,47798456939,47799761876 used no optimizer/calibration.
+- `est.variance=FALSE` standardizes the latent variance to1: documented API behavior, not a mathematical defect.
+- R/tam_mml_mstep_regression.R (blob5c89278e584fe594a6a21e463840ee0d28412a72) adds eps1e-10 after setting fixed variance. Observed fixed-entry drift1.00000008274037e-10; the documented userfct.variance callback imposes the intended exact fixed value. This is a narrowly reproduced fixed-constraint perturbation, not evidence that every free-variance fit fails.
+- R/tam_mml_inits_beta.R (bloba322d089a8b894cbc47d55ced7ac6ac8707553c5) initializes beta to0 unless beta.inits is supplied; beta.fixed alone does not initialize the first E-step. A one-E-step fixed likelihood must specify both. API initialization limitation; no forced convergence claim.
+- R/tam_stud_prior.R uses unnormalized dnorm values and likelihood includes thetawidth. Its finite-grid ML objective differs from a prior renormalized over the truncated grid when latent mean/variance vary. A normalized-grid or GH estimator is a different numerical objective, not an interchangeable TAM certificate.
+Correctly initialized all-fixed public TAM::tam.mml: parameter drift0, probability gap4.9960036108132e-16. No failed TAM3000-iteration attempt was rerun. Evidence MASTER_THIRD_TAM_FIXED_EVIDENCE.json and third_tam_fixed_probe.R; maintainer not contacted.

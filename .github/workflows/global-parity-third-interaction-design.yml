@@ -1,0 +1,41 @@
+name: Global parity documented TAM interaction design audit only
+on:
+  push:
+    branches: [development/global-r-parity-third]
+    paths: ['validation/global_output_closure/MASTER_THIRD_INTERACTION_DESIGN_REQUEST.json']
+permissions: {contents: read}
+env: {OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1'}
+jobs:
+  pure-design-no-fit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with: {r-version: '4.6.1', use-public-rspm: true}
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with: {packages: "any::TAM@4.3-25\nany::jsonlite", cache-version: 2}
+      - name: One bounded public item-design API call per nested model; no optimization
+        run: |
+          python - <<'PY'
+          import json,resource,subprocess,time
+          before=resource.getrusage(resource.RUSAGE_CHILDREN);start=time.perf_counter()
+          def cap():resource.setrlimit(resource.RLIMIT_CPU,(10,11))
+          result={}
+          try:
+              p=subprocess.run(["Rscript","validation/global_output_closure/third_tam_interaction_design.R"],timeout=30,preexec_fn=cap)
+              result["returncode"]=p.returncode
+          except subprocess.TimeoutExpired:result["timeout"]=True
+          after=resource.getrusage(resource.RUSAGE_CHILDREN)
+          result.update(CPU_seconds=after.ru_utime+after.ru_stime-before.ru_utime-before.ru_stime,wall_seconds=time.perf_counter()-start,calibrations=0,scores=0)
+          print("THIRD_TAM_DESIGN_EXECUTION="+json.dumps(result))
+          open("TAM_INTERACTION_DESIGN_EXECUTION.json","w").write(json.dumps(result))
+          PY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: master-third-TAM-interaction-item-design
+          path: |
+            TAM_INTERACTION_DESIGN_RAW.json
+            TAM_INTERACTION_DESIGN_EXECUTION.json
+          if-no-files-found: error

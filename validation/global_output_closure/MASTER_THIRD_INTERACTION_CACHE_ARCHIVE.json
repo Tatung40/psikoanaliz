@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "source_run": 47848171774,
+  "files": {
+    "validation/global_output_closure/MASTER_THIRD_INTERACTION_COMPLETE_PROOF.json": {
+      "bytes": 63417,
+      "sha256": "8bb66b9e65cc8af8a9e9b78c74a314118cd344d0a55fe820675e54a84415b43d",
+      "git_blob_sha1": "6d1b5b928eb905eca4a98c84b1b885f233e4db77"
+    },
+    "validation/global_output_closure/MASTER_THIRD_INTERACTION_MISSING_PROOF.json": {
+      "bytes": 63587,
+      "sha256": "9053266f2efeb45fda29d4dac87715e150e000907a59e972b435a05b08904be1",
+      "git_blob_sha1": "75fb3efe9c30ba76b73912e2fb969e5e4556d323"
+    }
+  },
+  "actual_public_cache_metadata_only": true,
+  "no_reference_repeated": true,
+  "no_person_rows": true
+}

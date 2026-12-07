@@ -1,0 +1,219 @@
+{
+  "schema": 1,
+  "source_run": 47793425345,
+  "source_job": 146541115917,
+  "source_commit": "add0e826774e7184af0e8c1c5d2ebd2c09a5c1ef",
+  "passed": true,
+  "gates": {
+    "matched_counts": true,
+    "all_four_statistics": true
+  },
+  "max_absolute_difference": 5.093170329928398e-11,
+  "groups": 30,
+  "differences": {
+    "balanced_3facet|item|K1": {
+      "infit": 3.3306690738754696e-16,
+      "outfit": 4.440892098500626e-16,
+      "infit_ZSTD": 0,
+      "outfit_ZSTD": 4.884981308350689e-15
+    },
+    "balanced_3facet|item|K2": {
+      "infit": 3.3306690738754696e-16,
+      "outfit": 3.3306690738754696e-16,
+      "infit_ZSTD": 1.021405182655144e-14,
+      "outfit_ZSTD": 3.9968028886505635e-15
+    },
+    "balanced_3facet|item|K3": {
+      "infit": 2.220446049250313e-16,
+      "outfit": 3.3306690738754696e-16,
+      "infit_ZSTD": 3.1086244689504383e-15,
+      "outfit_ZSTD": 5.551115123125783e-15
+    },
+    "balanced_3facet|item|K4": {
+      "infit": 1.1102230246251565e-16,
+      "outfit": 3.3306690738754696e-16,
+      "infit_ZSTD": 2.4424906541753444e-15,
+      "outfit_ZSTD": 6.661338147750939e-16
+    },
+    "balanced_3facet|rater|P1": {
+      "infit": 1.1102230246251565e-16,
+      "outfit": 4.440892098500626e-16,
+      "infit_ZSTD": 1.1102230246251565e-16,
+      "outfit_ZSTD": 1.9984014443252818e-15
+    },
+    "balanced_3facet|rater|P2": {
+      "infit": 1.1102230246251565e-16,
+      "outfit": 2.220446049250313e-16,
+      "infit_ZSTD": 6.217248937900877e-15,
+      "outfit_ZSTD": 8.881784197001252e-16
+    },
+    "balanced_3facet|rater|P3": {
+      "infit": 3.3306690738754696e-16,
+      "outfit": 3.3306690738754696e-16,
+      "infit_ZSTD": 0,
+      "outfit_ZSTD": 4.884981308350689e-15
+    },
+    "interaction_bias|item|K1": {
+      "infit": 1.1102230246251565e-16,
+      "outfit": 0,
+      "infit_ZSTD": 4.440892098500626e-15,
+      "outfit_ZSTD": 4.440892098500626e-16
+    },
+    "interaction_bias|item|K2": {
+      "infit": 4.440892098500626e-16,
+      "outfit": 1.1102230246251565e-16,
+      "infit_ZSTD": 4.884981308350689e-15,
+      "outfit_ZSTD": 9.769962616701378e-15
+    },
+    "interaction_bias|item|K3": {
+      "infit": 0,
+      "outfit": 2.220446049250313e-16,
+      "infit_ZSTD": 3.9968028886505635e-15,
+      "outfit_ZSTD": 1.3322676295501878e-15
+    },
+    "interaction_bias|item|K4": {
+      "infit": 3.3306690738754696e-16,
+      "outfit": 3.3306690738754696e-16,
+      "infit_ZSTD": 2.886579864025407e-15,
+      "outfit_ZSTD": 6.661338147750939e-16
+    },
+    "interaction_bias|rater|P1": {
+      "infit": 1.1102230246251565e-16,
+      "outfit": 1.1102230246251565e-16,
+      "infit_ZSTD": 2.6645352591003757e-15,
+      "outfit_ZSTD": 0
+    },
+    "interaction_bias|rater|P2": {
+      "infit": 3.3306690738754696e-16,
+      "outfit": 3.3306690738754696e-16,
+      "infit_ZSTD": 1.1102230246251565e-14,
+      "outfit_ZSTD": 3.552713678800501e-15
+    },
+    "interaction_bias|rater|P3": {
+      "infit": 3.3306690738754696e-16,
+      "outfit": 3.3306690738754696e-16,
+      "infit_ZSTD": 2.6645352591003757e-15,
+      "outfit_ZSTD": 3.1086244689504383e-15
+    },
+    "unseen_complete|item|i0": {
+      "infit": 4.440892098500626e-16,
+      "outfit": 8.881784197001252e-16,
+      "infit_ZSTD": 3.552713678800501e-15,
+      "outfit_ZSTD": 1.7763568394002505e-15
+    },
+    "unseen_complete|item|i1": {
+      "infit": 4.884981308350689e-15,
+      "outfit": 0,
+      "infit_ZSTD": 1.7763568394002505e-15,
+      "outfit_ZSTD": 0
+    },
+    "unseen_complete|item|i2": {
+      "infit": 1.7763568394002505e-15,
+      "outfit": 8.881784197001252e-16,
+      "infit_ZSTD": 5.329070518200751e-15,
+      "outfit_ZSTD": 3.552713678800501e-15
+    },
+    "unseen_complete|rater|r0": {
+      "infit": 3.1086244689504383e-15,
+      "outfit": 1.7763568394002505e-15,
+      "infit_ZSTD": 1.7763568394002505e-15,
+      "outfit_ZSTD": 5.329070518200751e-15
+    },
+    "unseen_complete|rater|r1": {
+      "infit": 5.329070518200751e-15,
+      "outfit": 2.6645352591003757e-15,
+      "infit_ZSTD": 3.552713678800501e-15,
+      "outfit_ZSTD": 2.3092638912203256e-14
+    },
+    "unseen_missing|item|i0": {
+      "infit": 6.217248937900877e-15,
+      "outfit": 4.884981308350689e-15,
+      "infit_ZSTD": 5.329070518200751e-15,
+      "outfit_ZSTD": 1.7763568394002505e-15
+    },
+    "unseen_missing|item|i1": {
+      "infit": 3.1086244689504383e-15,
+      "outfit": 2.6645352591003757e-15,
+      "infit_ZSTD": 0,
+      "outfit_ZSTD": 1.7763568394002505e-15
+    },
+    "unseen_missing|item|i2": {
+      "infit": 1.7763568394002505e-15,
+      "outfit": 4.884981308350689e-15,
+      "infit_ZSTD": 6.217248937900877e-15,
+      "outfit_ZSTD": 4.440892098500626e-15
+    },
+    "unseen_missing|rater|r0": {
+      "infit": 4.884981308350689e-15,
+      "outfit": 3.1086244689504383e-15,
+      "infit_ZSTD": 3.552713678800501e-15,
+      "outfit_ZSTD": 7.105427357601002e-15
+    },
+    "unseen_missing|rater|r1": {
+      "infit": 6.217248937900877e-15,
+      "outfit": 0,
+      "infit_ZSTD": 5.329070518200751e-15,
+      "outfit_ZSTD": 3.552713678800501e-15
+    },
+    "stress_0_3": {
+      "infit": 4.440892098500626e-15,
+      "outfit": 3.552713678800501e-15,
+      "infit_ZSTD": 3.375077994860476e-14,
+      "outfit_ZSTD": 4.440892098500626e-14
+    },
+    "stress_0_6": {
+      "infit": 3.375077994860476e-14,
+      "outfit": 3.694822225952521e-13,
+      "infit_ZSTD": 1.7763568394002505e-14,
+      "outfit_ZSTD": 2.4868995751603507e-14
+    },
+    "stress_0_12": {
+      "infit": 3.907985046680551e-14,
+      "outfit": 1.0913936421275139e-11,
+      "infit_ZSTD": 2.4868995751603507e-14,
+      "outfit_ZSTD": 3.552713678800501e-14
+    },
+    "stress_1_3": {
+      "infit": 5.329070518200751e-15,
+      "outfit": 2.6645352591003757e-15,
+      "infit_ZSTD": 3.019806626980426e-14,
+      "outfit_ZSTD": 3.552713678800501e-14
+    },
+    "stress_1_6": {
+      "infit": 4.085620730620576e-14,
+      "outfit": 2.842170943040401e-14,
+      "infit_ZSTD": 1.0658141036401503e-14,
+      "outfit_ZSTD": 7.105427357601002e-15
+    },
+    "stress_1_12": {
+      "infit": 3.552713678800501e-14,
+      "outfit": 5.093170329928398e-11,
+      "infit_ZSTD": 4.618527782440651e-14,
+      "outfit_ZSTD": 2.6645352591003757e-14
+    }
+  },
+  "kernel_git_blob_sha1": "e6275376178d535f4731ba67f6c90169839cd5e4",
+  "R_API": "sirt4.2-133::pcm.fit",
+  "R_source_commit": "38c78c42f204a5107a2a290075573dbc7c3a3b6a",
+  "R_source_blob": "0f121e50f0def33884568916837caae16b35bf65",
+  "scope": "Given finite EAP person measures: conditional C4 additive RSM residual ZSTD; complete/connected omitted-response designs. No calibrated normal p, CI, coverage, or MAR/MNAR claim.",
+  "new_calibrations": 0,
+  "new_person_scores": 0,
+  "MC": 0,
+  "execution": {
+    "Native": {
+      "kind": "native",
+      "CPU_limit": 15,
+      "returncode": 0,
+      "CPU_seconds": 0.542135,
+      "wall_seconds": 0.7663813319999946
+    },
+    "R": {
+      "kind": "R",
+      "CPU_limit": 20,
+      "returncode": 0,
+      "CPU_seconds": 0.34648,
+      "wall_seconds": 0.36569559500000537
+    }
+  }
+}

@@ -97,7 +97,7 @@ def _docx(result, view, plots):
     buf = io.BytesIO(); doc.save(buf); return buf.getvalue()
 
 
-def _exports(result, view, config):
+def _exports(result, view, config, recipe=None):
     plots = _plots(result); files = {}
     for name, t in view["tables"].items():
         files[f"{name}.csv"] = _csv(t)
@@ -112,9 +112,35 @@ def _exports(result, view, config):
     z = io.BytesIO()
     with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zf:
         for name, b in files.items(): zf.writestr(name, b)
+        if recipe is not None:
+            with zipfile.ZipFile(io.BytesIO(recipe)) as replay:
+                for name in replay.namelist(): zf.writestr("reproducible/"+name,replay.read(name))
     files["mfrm.zip"] = z.getvalue()
+    if recipe is not None: files["mfrm_tekrar_uretim.zip"] = recipe
     return files
 
+
+def _conditional_residual_view(result,data,person,item,rater,score,view):
+    from core import mfrm_zstd as Z
+    from core.reproducible import public_call,_ACTIVE,restore_cached_producer
+    out={"tables":dict(view["tables"]),"notes":list(view["notes"])}
+    try:
+        d,params,theta=Z.tam_inputs(result,data,person,item,rater,score)
+        key=hashlib.sha256(pd.util.hash_pandas_object(d,index=True).to_numpy().tobytes()+pd.util.hash_pandas_object(theta,index=True).to_numpy().tobytes()+json.dumps(params,sort_keys=True,default=lambda v:v.tolist()).encode()+repr(Z.fingerprint()).encode()).hexdigest()
+        cache=st.session_state.get("mfrm_zstd_postprocess");rec=_ACTIVE.get()
+        if cache is None or cache["key"]!=key or(rec is not None and not restore_cached_producer(cache["table"],cache.get("recorder"))):
+            table=public_call("core.mfrm_zstd","conditional_table",d,params,theta)
+            cache=dict(key=key,table=table,recorder=rec);st.session_state["mfrm_zstd_postprocess"]=cache
+        out["tables"][Z.TABLE]=cache["table"];out["notes"].append(Z.NOTE)
+        if "Kanıt durumu"in out["tables"]:
+            evidence=out["tables"]["Kanıt durumu"].copy();mask=evidence["Çıktı"]==M.OUTPUT_LABELS["fit_zstd"]
+            evidence.loc[mask,"Durum"]="AVAILABLE WITH LIMITED EVIDENCE"
+            evidence.loc[mask,"Kanıt"]=Z.NOTE
+            evidence.loc[mask,"En büyük fark"]=Z._proof()["max_absolute_difference"]
+            out["tables"]["Kanıt durumu"]=evidence
+    except(ValueError,KeyError,TypeError,OSError):
+        out["notes"].append("Koşullu ZSTD, geçerli ölçü/bağımsız kanıt kapsamı sağlanmadığı için raporlanmadı.")
+    return out
 
 def render():
     from ui.mfrm_native_gh_view import render as render_native
@@ -199,12 +225,24 @@ def render():
     if "error" in saved:
         st.error(saved["error"]); return
     res = saved["result"]; view = M.present(res)
+    view = _conditional_residual_view(res,df,person,item,rater,score,view)
     for n in view["notes"]:
         st.warning(n)
     with st.expander("4. Sonuçlar", expanded=True):
         for name, t in view["tables"].items():
             st.markdown(f"**{name}**"); st.dataframe(t, hide_index=True, use_container_width=True)
-    files = _exports(res, view, config)
+    from core import mfrm_zstd as Z
+    from core.reproducible import _ACTIVE
+    recipe=None;active=_ACTIVE.get()
+    if active is not None:
+        from ui.reproducible_capture import replay_manifest,python_code,bundle
+        manifest=replay_manifest(active)
+        if not manifest["unsupported"]:recipe=bundle(manifest,python_code(manifest))
+    export_key=(fp,Z.fingerprint(),hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),recipe is not None)
+    cache=st.session_state.get("mfrm_current_exports")
+    if cache is None or cache["key"]!=export_key:
+        cache=dict(key=export_key,files=_exports(res,view,config,recipe));st.session_state["mfrm_current_exports"]=cache
+    files=cache["files"]
     with st.expander("5. Grafikler", expanded=False):
         for name in [n for n in files if n.endswith(".png")]:
             st.image(files[name], caption=name)

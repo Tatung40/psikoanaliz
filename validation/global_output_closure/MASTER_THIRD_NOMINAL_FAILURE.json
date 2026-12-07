@@ -1,0 +1,32 @@
+{
+  "source_run": 47790177515,
+  "optimizer": {
+    "success": true,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "iterations": 186,
+    "evaluations": 196,
+    "initial_logLik": -5207.866721234945,
+    "logLik": -5202.3126800809105,
+    "likelihood_gain": 5.5540411540341665,
+    "score_per_person": 0.000006580400043696557,
+    "new_masked_item_calibrations": 1,
+    "original_complete_fit_reused": true,
+    "original_complete_iterations": 1116,
+    "computational_rho_Jacobian_gap": 3.221323208180138e-11
+  },
+  "bound_coordinates": [
+    {
+      "item": 2,
+      "coordinate": "slope2",
+      "value": 5,
+      "limit": 5
+    }
+  ],
+  "original_gate": "Free item |slope|<4.9999 and |intercept|<5.9999",
+  "gate_passed": false,
+  "R_executed": false,
+  "information_covariance_NOT_computed": true,
+  "nonidentifiability_NOT_established": true,
+  "source_sha256": "806deddecb080cad339533b4a901644deeef4681a8b55bb68ccff312b4d5249e",
+  "new_calculations": 0
+}

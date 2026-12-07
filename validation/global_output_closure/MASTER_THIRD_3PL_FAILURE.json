@@ -1,0 +1,60 @@
+{
+  "source_run": 47786989679,
+  "records": {
+    "R_OPTIM_RAW.json": {
+      "convergence": 1,
+      "message": "NEW_X",
+      "counts": [
+        532,
+        532
+      ],
+      "seconds": 19.874,
+      "API": "stats::optim L-BFGS-B with independent verified analytic gradient; actual mirt1.48 probtrace ML, cold start, unchanged physical bounds"
+    },
+    "R_CALIBRATION_DIAGNOSTICS.json": {
+      "convergence": 1,
+      "parameter_gap": 0.00262267014786222,
+      "objective_gap": 0.00000139125404530205,
+      "score_at_R": 0.00000313171948434915,
+      "score_at_native": 6.60988221294942e-7,
+      "center_gap": 0,
+      "likelihood_identity": 0,
+      "new_R_calibrations": 1
+    },
+    "ANALYTIC_GRADIENT_CHECK.json": [
+      {
+        "max_gap": 0.00000100981776540721,
+        "objective_gap": 0,
+        "passed": true
+      },
+      {
+        "max_gap": 0.00000109799771134744,
+        "objective_gap": 0,
+        "passed": true
+      }
+    ],
+    "EXECUTION.json": {
+      "reference_attempted": true,
+      "original_budget_reservation_seconds": 420,
+      "prior_R_CPU_seconds": 9.422717,
+      "resumed_process_CPU_limit_seconds": 410,
+      "new_native_calibrations": 0,
+      "returncode": 0,
+      "CPU_seconds": 52.050626,
+      "wall_seconds": 52.05370811899999,
+      "optimizer_result_persisted": true
+    },
+    "R_INFORMATION.json": {
+      "passed": false,
+      "error": "opt$convergence == 0L is not TRUE"
+    }
+  },
+  "sha256": {
+    "R_OPTIM_RAW.json": "94888487c755322385ddcc7bff1ddd9201327b9dddfd3354295ad02a79b548f4",
+    "R_CALIBRATION_DIAGNOSTICS.json": "12b76669c2b3c1d076a88aa119e68ea82a019212e37ef591825cdb9a08862597",
+    "ANALYTIC_GRADIENT_CHECK.json": "dee43a2f66768ac76c5617e32c0d3b8248db83cd0b0059cc4767d116a9dd2328",
+    "EXECUTION.json": "5261a75872368bf5336badcd73a93326615cd9ad766ed9ace3737009eff16316",
+    "R_INFORMATION.json": "85d747ebb26b475d54448f48bf48dd30fd7966e5de661dfe30884ba3e50c609f"
+  },
+  "new_calculations": 0
+}

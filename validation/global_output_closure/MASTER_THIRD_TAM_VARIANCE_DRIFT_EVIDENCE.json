@@ -1,0 +1,8 @@
+{
+  "requested_variance": 1.04006197653809,
+  "returned_variance": 1.04006197663809,
+  "drift": 1.00000008274037e-10,
+  "source": "TAM::tam_mml_mstep_regression enforces variance.fixed then adds eps=1e-10",
+  "fixed_parameter_invariant_violated": true,
+  "new_calibrations": 0
+}

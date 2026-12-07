@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "scope": "Original three-facet RSM interaction numerical recovery only; not independent research proposal",
+  "geometry": {
+    "run": 47842324054,
+    "API": "TAM4.3-25::designMatrices.mfr",
+    "constraint": "items",
+    "Native_TAM_gap": 0,
+    "base_rank": 7,
+    "interaction_rank": 13,
+    "full_with_mean_rank": 14
+  },
+  "source_fixture": "examples/mfrm/interaction_bias.csv public N300/item4/rater3/C4. No generated calibration datasets.",
+  "profiles": {
+    "complete": "Reuse actual archived TAM base calibration from validation/mfrm/tam_output/interaction_bias; 280 iterations/converged. If strict base target identity/KKT/PD/conditioning fails, stop; no base refit.",
+    "missing": "One prospectively fixed connected mask (personidx+2*contextidx)%5==0. No suitable archived partial base/full centers; minimum new Native/R base and interaction calibration once/model."
+  },
+  "new_mechanism": "Native direct full joint ML and independent actual mirt1.48 probtrace/stats::nlminb/numDeriv; exact documented TAM A/B and constraints matched. Never repeat failed TAM Ramsay/none or mfrmr optimizers.",
+  "target": "Exact TAM fixed61 theta[-6,6], dtheta.2*dnorm, no renormalization; sum-zero item/rater/steps plus full sum-row/sum-column-zero interaction, free mean and variance. Base9/full15 coordinates including all nuisance cross blocks. Variance floor.001; no new bounds/priors/default changes.",
+  "gates": {
+    "calibration_success": true,
+    "calibration_parameter": 0.005,
+    "calibration_LL": 0.05,
+    "Native_R_gamma": 0.0001,
+    "LR_gap": 0.00001,
+    "score_per_person": 0.00001,
+    "PD": true,
+    "condition": 100000000,
+    "SE": "1e-5+.001absR",
+    "stdcov": 0.001,
+    "Jacobian": 1e-8,
+    "center": 1e-12,
+    "probability": 1e-10,
+    "Richardson": 0.001
+  },
+  "CPU_reservation": 540,
+  "limits": {
+    "Native_process_per_profile": 75,
+    "Native_optimizer_each": 30,
+    "Native_iterations_each": 200,
+    "R_process_per_profile": 180,
+    "R_nlminb_each_iterations": 300,
+    "R_nlminb_each_evaluations": 1200
+  },
+  "stop_first_failed_gate_in_profile": true,
+  "targets": [
+    "MFRM|TAM_three_facet_RSM|MML|connected_complete|interaction_LR",
+    "MFRM|TAM_three_facet_RSM|MML|connected_complete|interaction_coefficients",
+    "MFRM|TAM_three_facet_RSM|MML|connected_complete|interaction_SE",
+    "MFRM|TAM_three_facet_RSM|MML|connected_missing_cells|interaction_LR",
+    "MFRM|TAM_three_facet_RSM|MML|connected_missing_cells|interaction_coefficients",
+    "MFRM|TAM_three_facet_RSM|MML|connected_missing_cells|interaction_SE"
+  ],
+  "no_p_CI_or_coverage_claim": true,
+  "no_TAM_default_replacement": true,
+  "raw_policy": "Only explicit item parameters/covariances/probability geometry and scalar evidence uploaded before parsing; response/person arrays remain runner-local and never uploaded."
+}

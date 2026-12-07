@@ -1,0 +1,51 @@
+name: Global parity bounded analytic-score 3PL reference
+on:
+  push:
+    branches: [development/global-r-parity-third]
+    paths: ['validation/global_output_closure/MASTER_THIRD_3PL_REQUEST.json']
+permissions: {contents: read, actions: read}
+env: {PYTHONPATH: '.', OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', MKL_NUM_THREADS: '1'}
+jobs:
+  single-new-reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - uses: r-lib/actions/setup-r@v2
+        with: {r-version: '4.6.1', use-public-rspm: true}
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with: {packages: "any::mirt@1.48\nany::numDeriv\nany::jsonlite", cache-version: 2}
+      - run: python -m pip install numpy
+      - uses: actions/download-artifact@v4
+        with:
+          name: mega-univariate-R-raw
+          run-id: 47541868939
+          github-token: ${{ github.token }}
+          path: validation-output/third_old
+      - name: Reuse exact successful Native center and information without fit
+        run: python validation/global_output_closure/third_3pl.py prepare
+      - name: Recover completed prefix raw without rerunning the Jacobian
+        uses: actions/download-artifact@v4
+        with:
+          name: global-parity-third-3pl-raw
+          run-id: 47786056883
+          github-token: ${{ github.token }}
+          path: validation-output/master/third_3pl
+      - name: Single bounded actual R reference
+        run: python validation/global_output_closure/third_3pl.py run
+      - name: Persist raw evidence before comparison
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: global-parity-third-3pl-raw
+          path: validation-output/master/third_3pl
+          if-no-files-found: error
+      - name: Apply all unchanged numerical gates
+        run: python validation/global_output_closure/third_3pl.py compare
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: global-parity-third-3pl-comparison
+          path: validation-output/master/third_3pl/COMPARISON.json

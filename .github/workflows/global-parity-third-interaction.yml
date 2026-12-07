@@ -1,0 +1,62 @@
+name: Global parity bounded original MFRM interaction references
+on:
+  push:
+    branches: [development/global-r-parity-third]
+    paths: ['validation/global_output_closure/MASTER_THIRD_INTERACTION_REQUEST.json']
+permissions: {contents: read}
+env: {PYTHONPATH: '.', OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', MKL_NUM_THREADS: '1'}
+jobs:
+  one-profile:
+    strategy:
+      fail-fast: false
+      matrix: {profile: [complete, missing]}
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env: {MFRM_INTERACTION_PROFILE: "${{ matrix.profile }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - uses: r-lib/actions/setup-r@v2
+        with: {r-version: '4.6.1', use-public-rspm: true}
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with: {packages: "any::mirt@1.48\nany::numDeriv\nany::jsonlite\nany::TAM@4.3-25", cache-version: 2}
+      - run: python -m pip install -r requirements.txt
+      - name: Only new preregistered interaction references, stop on failed prerequisites
+        run: python validation/global_output_closure/third_interaction.py run
+      - name: Preserve explicit item-only raw before comparison; no response/person payload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: "third-interaction-${{ matrix.profile }}-item-raw"
+          path: |
+            validation-output/master/third_interaction/${{ matrix.profile }}/base/NATIVE*RAW.json
+            validation-output/master/third_interaction/${{ matrix.profile }}/base/R*RAW.json
+            validation-output/master/third_interaction/${{ matrix.profile }}/interaction/NATIVE*RAW.json
+            validation-output/master/third_interaction/${{ matrix.profile }}/interaction/R*RAW.json
+            validation-output/master/third_interaction/${{ matrix.profile }}/NATIVE_INTERACTION.json
+            validation-output/master/third_interaction/${{ matrix.profile }}/R_INTERACTION.json
+            validation-output/master/third_interaction/${{ matrix.profile }}/*EXECUTION*.json
+          if-no-files-found: error
+      - name: All original gates plus strict LR and actual TAM-constraint Jacobian
+        run: python validation/global_output_closure/third_interaction.py compare
+      - name: Explicit safe item proof and aggregate verdict
+        if: always()
+        run: |
+          python - <<'PY'
+          import json,os,pathlib
+          d=pathlib.Path("validation-output/master/third_interaction/${{ matrix.profile }}")
+          def read(p):return json.loads((d/p).read_text())if(d/p).exists()else {}
+          def item(p):return {k:v for k,v in read(p).items()if k not in ("probability","probability_nodes","quadrature_weights")}
+          out=dict(schema=1,profile="${{ matrix.profile }}",source=os.environ["GITHUB_SHA"],run=int(os.environ["GITHUB_RUN_ID"]),
+            Native={k:item(k+"/NATIVE_RAW.json")for k in("base","interaction")},R={k:read(k+"/R_RAW.json")for k in("base","interaction")},
+            Native_interaction=read("NATIVE_INTERACTION.json"),R_interaction=read("R_INTERACTION.json"),comparison=read("COMPARISON.json"),
+            executions={k:read(k+"_EXECUTION.json")for k in("Native","R")},Native_detail=read("NATIVE_EXECUTION_DETAIL.json"),person_rows_uploaded=False)
+          print("THIRD_INTERACTION_SAFE_PROOF="+json.dumps(out,allow_nan=False))
+          (d/"SAFE_PROOF.json").write_text(json.dumps(out,indent=2,allow_nan=False)+"\n")
+          PY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: "third-interaction-${{ matrix.profile }}-safe-proof"
+          path: validation-output/master/third_interaction/${{ matrix.profile }}/SAFE_PROOF.json

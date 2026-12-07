@@ -1,0 +1,42 @@
+name: Global parity pinned TAM helper deterministic counterexample
+on:
+  push:
+    branches: [development/global-r-parity-third]
+    paths: ['validation/global_output_closure/MASTER_THIRD_TAM_REQUEST.json']
+permissions: {contents: read}
+jobs:
+  pinned-helper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with: {r-version: '4.6.1', use-public-rspm: true}
+      - name: Verify exact upstream helper bytes
+        run: |
+          python - <<'PY'
+          import hashlib
+          from pathlib import Path
+          b=Path("validation/global_output_closure/upstream/TAM_msq_itemfit_R_pinned.R").read_bytes()
+          assert hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()=="c910adb8cce8d06d10c695c8318271800eee3ae0"
+          PY
+      - name: Single no-fit deterministic counterexample
+        run: |
+          python - <<'PY'
+          import json,resource,subprocess,time
+          from pathlib import Path
+          out=Path("validation-output/master/third_upstream");out.mkdir(parents=True,exist_ok=True)
+          before=resource.getrusage(resource.RUSAGE_CHILDREN);start=time.perf_counter()
+          def cap():resource.setrlimit(resource.RLIMIT_CPU,(2,3))
+          p=subprocess.run(["Rscript","validation/global_output_closure/third_tam_helper_repro.R"],preexec_fn=cap,timeout=15)
+          after=resource.getrusage(resource.RUSAGE_CHILDREN)
+          d=dict(CPU_seconds=after.ru_utime+after.ru_stime-before.ru_utime-before.ru_stime,wall_seconds=time.perf_counter()-start,returncode=p.returncode)
+          (out/"EXECUTION.json").write_text(json.dumps(d,indent=2)+"\n")
+          print("THIRD_TAM_CPU="+json.dumps(d),flush=True)
+          raise SystemExit(p.returncode)
+          PY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: global-parity-third-TAM-helper-raw
+          path: validation-output/master/third_upstream

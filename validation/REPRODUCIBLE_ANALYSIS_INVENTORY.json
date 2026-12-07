@@ -315,15 +315,32 @@
     "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
   },
   {
+    "screen": "ui/mfrm_interaction_joint_view.py",
+    "core_imports": [
+      "core.mfrm_interaction_joint"
+    ],
+    "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
+  },
+  {
     "screen": "ui/mfrm_native_gh_view.py",
     "core_imports": [
-      "core.mfrm_native_gh"
+      "core.mfrm_native_gh",
+      "core.mfrm_zstd"
+    ],
+    "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
+  },
+  {
+    "screen": "ui/mfrm_native_uniform_view.py",
+    "core_imports": [
+      "core.mfrm_native_uniform"
     ],
     "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
   },
   {
     "screen": "ui/mfrm_view.py",
-    "core_imports": [],
+    "core_imports": [
+      "core.mfrm_zstd"
+    ],
     "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
   },
   {

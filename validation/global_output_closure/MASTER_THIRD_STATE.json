@@ -1,45 +1,202 @@
 {
   "schema": 1,
-  "phase": "TARGETED_SOURCE_REGRESSION_PASS_REQUIRED_CI_NEXT",
-  "base": "771129000ab121240bc6685f0c228bcb2fee1e25",
-  "branch": "development/global-r-parity-recovery-84",
-  "main_ci": {
-    "run": 47751278412,
-    "job": 146404433869,
-    "passed": 2565,
-    "failed": 1,
-    "skipped": 39
-  },
-  "targeted": {
-    "run": 47775943668,
-    "job": 146483112749,
-    "status": "success",
-    "test_count": 3,
-    "scientific_fits": 0
-  },
-  "confirmed_cause": "Stale exact-source-string count excludes first-click explicit nominal score_weights; both public-scoring calls retain identical positional arguments. AST test preserves two-call requirement and checks keyword exactly.",
-  "scientific_cpu_spent_seconds": 196.693953841,
-  "scientific_cpu_remaining_seconds": 7003.306046159,
-  "new_scientific_computation_seconds": 0,
+  "phase": "READY_FOR_PR",
+  "branch": "development/global-r-parity-third",
+  "base": "382078d9293e63ce15f5a9b7e15765f72d925c6f",
+  "postmerge_main": "ALL GREEN 2566passed39skip",
   "historical_counts": {
-    "VALIDATED": 310,
-    "LIMITED": 183,
-    "numerical_pending": 36,
-    "runtime_restricted": 48,
-    "inferential_pending": 101,
-    "undefined": 13,
-    "NA": 8
+    "AVAILABLE AND VALIDATED": 310,
+    "REQUIRES INFERENTIAL VALIDATION": 101,
+    "NOT APPLICABLE": 8,
+    "METHODOLOGICALLY UNDEFINED": 13,
+    "AVAILABLE WITH LIMITED EVIDENCE": 183,
+    "UNSUPPORTED RUNTIME": 48,
+    "REQUIRES NUMERICAL VALIDATION": 36
   },
-  "new_recovered_cells": [],
-  "next": [
-    "Required exact-head PR CI",
-    "Owner approval before merge; verify post-merge main green",
-    "Preregister remaining numerical/runtime mechanisms and audit existing 2530 candidates without defect presumption"
+  "new_recovered_cells": [
+    "MFRM|TAM_three_facet_RSM|MML|connected_complete|interaction_LR",
+    "MFRM|TAM_three_facet_RSM|MML|connected_complete|interaction_coefficients",
+    "MFRM|TAM_three_facet_RSM|MML|connected_complete|interaction_SE",
+    "MFRM|TAM_three_facet_RSM|MML|connected_complete|infit_ZSTD",
+    "MFRM|TAM_three_facet_RSM|MML|connected_complete|outfit_ZSTD",
+    "MFRM|TAM_four_facet_RSM|MML|connected_complete|item_and_facet_parameters",
+    "MFRM|TAM_four_facet_RSM|MML|connected_complete|joint_parameter_covariance",
+    "MFRM|TAM_four_facet_RSM|MML|connected_complete|person_EAP",
+    "MFRM|TAM_four_facet_RSM|MML|connected_complete|person_posterior_SD",
+    "MFRM|TAM_four_facet_RSM|MML|connected_complete|person_WLE",
+    "MFRM|TAM_four_facet_RSM|MML|connected_complete|person_WLE_SE",
+    "MFRM|TAM_four_facet_RSM|MML|connected_complete|logLik",
+    "MFRM|TAM_four_facet_RSM|MML|connected_complete|category_probabilities",
+    "MFRM|TAM_three_facet_RSM|MML|connected_missing_cells|interaction_LR",
+    "MFRM|TAM_three_facet_RSM|MML|connected_missing_cells|interaction_coefficients",
+    "MFRM|TAM_three_facet_RSM|MML|connected_missing_cells|interaction_SE",
+    "MFRM|TAM_three_facet_RSM|MML|connected_missing_cells|infit_ZSTD",
+    "MFRM|TAM_three_facet_RSM|MML|connected_missing_cells|outfit_ZSTD",
+    "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|item_and_facet_parameters",
+    "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|joint_parameter_covariance",
+    "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|person_EAP",
+    "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|person_posterior_SD",
+    "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|person_WLE",
+    "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|person_WLE_SE",
+    "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|logLik",
+    "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|category_probabilities"
   ],
-  "constraints": [
-    "No blocked graph upload retry",
-    "No repeated successful references",
-    "No 4PL research interference",
-    "No numerical or inference gate changes"
-  ]
+  "reference_eligible_candidates": [
+    "MFRM|TAM_three_facet_RSM|MML|connected_complete|infit_ZSTD",
+    "MFRM|TAM_three_facet_RSM|MML|connected_complete|outfit_ZSTD",
+    "MFRM|TAM_three_facet_RSM|MML|connected_missing_cells|infit_ZSTD",
+    "MFRM|TAM_three_facet_RSM|MML|connected_missing_cells|outfit_ZSTD"
+  ],
+  "reference": {
+    "run": 47793425345,
+    "passed": true,
+    "groups": 30,
+    "max_difference": 5.093170329928398e-11,
+    "new_fits": 0,
+    "new_scores": 0
+  },
+  "production": {
+    "passed": true,
+    "cached_run": 47796219425,
+    "cached_tests": 5,
+    "native_firstclick_run": 47800150031,
+    "native_firstclick_tests": 1,
+    "software_fit_calls": 3,
+    "numerical_replay": "PASS original1e-8; no refit on rerun"
+  },
+  "failed_mechanisms": {
+    "partial_3PL": "Code1 and parameter gap0.00262267>0.001; no retry",
+    "partial_MNRM3D": "Item2/category-slope2 at bound5; no information/R attempted; no retry",
+    "complete_3PL_new_form": "Native EM70 converged; strict item-bound FAIL. FormY and all R/link steps skipped, no retry",
+    "missing_preparation": "Pandas to_numpy readonly view BEFORE any calibration; explicit copy fixes ownership only, original failed proof retained"
+  },
+  "budget_ledger": "MASTER_THIRD_CPU_LEDGER.json",
+  "next": [
+    "Archive exact generated bytes with hashes",
+    "Create one consolidated PR; all exact-head required CI",
+    "No automatic merge; preserve remaining blockers/ledger"
+  ],
+  "blocked_sensitive_upload_not_retried": true,
+  "canonical_counts": "Not yet regenerated: original183limited/36numeric snapshot retained until one final generator;20 new numerically eligible+production-passing IDs separately recorded.",
+  "completed_reference_runs": {
+    "ZSTD": 47793425345,
+    "ZSTD_production": 47796219425,
+    "ZSTD_genuine_lifecycle": 47800150031,
+    "threePL_new_pair": 47803615450,
+    "four_facet_exact_target": 47804419400
+  },
+  "research_audit_closed": true,
+  "experimental_research_not_implemented": true,
+  "actual_reference_eligible_facet_profiles": {
+    "complete": {
+      "information": true,
+      "person_scores": true,
+      "production": false
+    },
+    "missing": {
+      "information": true,
+      "person_scores": true,
+      "production": false
+    }
+  },
+  "pending_historical_candidates": [
+    "MFRM|TAM_four_facet_RSM|MML|connected_complete|item_and_facet_parameters",
+    "MFRM|TAM_four_facet_RSM|MML|connected_complete|joint_parameter_covariance",
+    "MFRM|TAM_four_facet_RSM|MML|connected_complete|person_EAP",
+    "MFRM|TAM_four_facet_RSM|MML|connected_complete|person_posterior_SD",
+    "MFRM|TAM_four_facet_RSM|MML|connected_complete|person_WLE",
+    "MFRM|TAM_four_facet_RSM|MML|connected_complete|person_WLE_SE",
+    "MFRM|TAM_four_facet_RSM|MML|connected_complete|logLik",
+    "MFRM|TAM_four_facet_RSM|MML|connected_complete|category_probabilities",
+    "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|item_and_facet_parameters",
+    "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|joint_parameter_covariance",
+    "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|person_EAP",
+    "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|person_posterior_SD",
+    "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|person_WLE",
+    "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|person_WLE_SE",
+    "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|logLik",
+    "MFRM|TAM_four_facet_RSM|MML|connected_missing_cells|category_probabilities"
+  ],
+  "production_four_facet": {
+    "schema": 1,
+    "source": "faedc9b487735b139b2f371bcd05dbddb2c96a41",
+    "run": 47841850702,
+    "passed": true,
+    "tests": 5,
+    "seconds": 8.14,
+    "software": [
+      {
+        "passed": true,
+        "primary_fit_calls": 2,
+        "calibration_replays": 1,
+        "scientific_fits": 0,
+        "R": 0,
+        "numeric_replay_atol": 1e-08,
+        "no_refit": true
+      }
+    ],
+    "new_scientific_fits": 0,
+    "new_R": 0,
+    "private_or_person_rows_uploaded": false
+  },
+  "interaction_reference": {
+    "run": 47844617740,
+    "complete": true,
+    "missing": true,
+    "new_Native_fits": 3,
+    "new_R_optimizer_fits": 3,
+    "no_person_scores": true
+  },
+  "interaction_production": {
+    "schema": 1,
+    "source": "1378319e5006620f814fde161974ab4fbf9575b9",
+    "run": 47848171774,
+    "passed": true,
+    "tests": 5,
+    "seconds": 4.21,
+    "software": [
+      {
+        "passed": true,
+        "primary_fit_calls": 4,
+        "fresh_calibration_replays": 2,
+        "numeric_replay_atol": 1e-08,
+        "no_refit": true,
+        "R": 0,
+        "scientific_fits": 0
+      }
+    ],
+    "scientific_fits": 0,
+    "R": 0,
+    "person_rows_uploaded": false
+  },
+  "owner_approval_required_for_merge": true,
+  "no_new_scientific_experiments_pending": true,
+  "canonical_source": "20c923f38bdd4c639ad358e39d2ab1f99acef3e6",
+  "canonical_run": "47853668309",
+  "historical_before": {
+    "AVAILABLE AND VALIDATED": 310,
+    "REQUIRES INFERENTIAL VALIDATION": 101,
+    "NOT APPLICABLE": 8,
+    "METHODOLOGICALLY UNDEFINED": 13,
+    "AVAILABLE WITH LIMITED EVIDENCE": 183,
+    "UNSUPPORTED RUNTIME": 48,
+    "REQUIRES NUMERICAL VALIDATION": 36
+  },
+  "historical_after": {
+    "AVAILABLE AND VALIDATED": 310,
+    "REQUIRES INFERENTIAL VALIDATION": 101,
+    "NOT APPLICABLE": 8,
+    "METHODOLOGICALLY UNDEFINED": 13,
+    "AVAILABLE WITH LIMITED EVIDENCE": 209,
+    "UNSUPPORTED RUNTIME": 48,
+    "REQUIRES NUMERICAL VALIDATION": 10
+  },
+  "new_recoveries": {
+    "numerical": 26,
+    "runtime": 0,
+    "inferential": 0
+  },
+  "expanded_qualified_scopes": 52,
+  "full_CI": "Not yet triggered: one PR campaign after exact archival",
+  "global_scientific_closure": false
 }

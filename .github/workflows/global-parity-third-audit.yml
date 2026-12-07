@@ -1,0 +1,22 @@
+name: Global parity existing-candidate and archived-prerequisite audit
+on:
+  push:
+    branches: [development/global-r-parity-third]
+    paths:
+      - validation/global_output_closure/third_static_audit.py
+      - .github/workflows/global-parity-third-audit.yml
+jobs:
+  existing-source-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python validation/global_output_closure/third_static_audit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: global-parity-third-safe-source-audit
+          path: validation-output/master/third_audit

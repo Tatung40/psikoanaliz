@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "kind": "ORIGINAL_SCIENTIFIC_CLOSURE_UNFINISHED_MFRM_WORK_NOT_RESEARCH_THEOREM",
+  "prerequisite": {
+    "run": 47804419400,
+    "passed": true,
+    "max_SE": 7.556643019657194e-9,
+    "max_stdcov": 1.9162008159978754e-7
+  },
+  "new_work_only": [
+    "Complete saved point: actual TAM EAP/SD/WLE/expected-Fisher SE; no recalibration/Hessian repeated",
+    "ONE missing profile, original public N250/I4/R3/task2/C4 data, predetermined missing mask (personidx+2*contextidx)%5==0. Same exact TAM61 marginal ML target; all10 free item/step/latent mean/logvariance coordinates; reuse complete point as Native start and independent cold R once.",
+    "Reuse missing fixed TAM object for conditional scoring"
+  ],
+  "CPU_reservation": 270,
+  "max_Native_item_CPU": 45,
+  "max_R_item_CPU": 120,
+  "max_R_person_CPU_per_profile": 30,
+  "max_Native_person_CPU_per_profile": 15,
+  "scoring_tolerances": {
+    "EAP": 0.000001,
+    "posterior_SD": 0.000001,
+    "WLE": 0.0001,
+    "WLE_SE": 0.0001,
+    "original_coordinate_Warm_score": 1e-8
+  },
+  "item_gates": "Unchanged MASTER_THIRD_MFRM_UNIFORM_PROTOCOL.json; no inference/MAR/MNAR claims",
+  "stop_failed_profile": true,
+  "no_complete_item_refit": true,
+  "no_TAM_EM_retry": true,
+  "experimental_quadrature_certificate_not_implemented": true,
+  "raw_retention": {
+    "item_parameters_and_covariances": "Explicit item-only raw persisted as artifacts BEFORE parsing",
+    "person_quantities": "Runner-local files before parsing; never externally uploaded or printed. Retain aggregates/counts only; acknowledge raw arrays not externally recoverable.",
+    "prohibited_upload_not_retried": true
+  }
+}

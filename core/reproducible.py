@@ -510,6 +510,8 @@ def runtime_hashes(calls=()):
 # Non-.py files read at runtime by called calculation modules (registry, evidence gates, R scripts). Without them a
 # replay silently differs from the app (import failure, or evidence-gated outputs failing closed).
 _MODULE_ASSETS = (
+    ('core.mfrm_interaction_joint', ('validation/global_output_closure/MASTER_THIRD_INTERACTION_COMPLETE_PROOF.json','validation/global_output_closure/MASTER_THIRD_INTERACTION_MISSING_PROOF.json','validation/global_output_closure/MASTER_THIRD_INTERACTION_PROTOCOL.json','validation/global_output_closure/MASTER_THIRD_TAM_INTERACTION_DESIGN.json')),
+    ('core.mfrm_native_uniform', ('validation/global_output_closure/MASTER_THIRD_MFRM_COMPLETE_PROOF.json','validation/global_output_closure/MASTER_THIRD_MFRM_MISSING_PROOF.json','validation/global_output_closure/MASTER_THIRD_MFRM_UNIFORM_PROTOCOL.json','validation/global_output_closure/MASTER_THIRD_MFRM_EXPANSION_PROTOCOL.json')),
     ('core.irt_rsm_person_methods', ('validation/global_output_batch2/RSM_EVIDENCE.json', 'validation/global_output_closure/MASTER_RSM_EVIDENCE.json', 'core/irt_observed_total.py')),
     ('core.generalizability_boundary', ('validation/global_output_closure/MASTER_GT_BOUNDARY_EVIDENCE.json',)),
     ('core.generalizability_advanced', ('core/generalizability_boundary.py', 'validation/global_output_closure/MASTER_GT_BOUNDARY_EVIDENCE.json')),
@@ -520,6 +522,7 @@ _MODULE_ASSETS = (
     ('core.irt_nominal_total', ('validation/global_output_closure/MASTER_SECOND_NRM_TOTAL_EVIDENCE.json','validation/global_output_closure/MASTER_SECOND_NRM_ITEM_POINT.json','validation/global_output_closure/MASTER_SECOND_NRM_KERNEL_LOCK.json')),
     ('core.equating_link_uncertainty', ('validation/global_output_closure/MASTER_PCM_LINK_EVIDENCE.json','validation/global_output_closure/MASTER_PCM_X_ITEM_POINT.json','validation/global_output_closure/MASTER_PCM_Y_ITEM_POINT.json','validation/global_output_closure/MASTER_SECOND_PCM_CURVE_EVIDENCE.json','validation/global_output_closure/master_pcm_curve.py','validation/global_output_closure/MASTER_SECOND_GRM_LINK_EVIDENCE.json','validation/global_output_closure/MASTER_SECOND_GPCM_LINK_EVIDENCE.json','validation/global_output_closure/MASTER_SECOND_POLY_KERNEL_LOCK.json')),
     ('core.rater_reliability', ('core/rater_methods.json', 'validation/rater_reliability/evidence.json')),
+    ('core.mfrm_zstd', ('validation/global_output_closure/MASTER_THIRD_ZSTD_EVIDENCE.json','validation/global_output_closure/MASTER_THIRD_ZSTD_PROTOCOL.json')),
     ('core.mfrm_native_gh', ('validation/global_output_closure/MASTER_SECOND_MFRM_EVIDENCE.json','validation/global_output_closure/MASTER_SECOND_MFRM_BOUNDED_NEWTON_EVIDENCE.json','validation/global_output_closure/MASTER_SECOND_MFRM_SCORING_EVIDENCE.json','validation/global_output_closure/MASTER_SECOND_MFRM_KERNEL_LOCK.json')),
     ('core.mfrm_archived', ('validation/global_output_closure/MASTER_MFRM_ARCHIVED_EVIDENCE.json','examples/mfrm/four_facet.csv')),
     ('core.mfrm', ('scripts/mfrm_tam.R', 'validation/mfrm/evidence.json')),

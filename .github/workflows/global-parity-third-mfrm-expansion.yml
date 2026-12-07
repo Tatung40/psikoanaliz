@@ -1,0 +1,93 @@
+name: Global parity saved MFRM scores and one connected-mask reference
+on:
+  push:
+    branches: [development/global-r-parity-third]
+    paths: ['validation/global_output_closure/MASTER_THIRD_MFRM_EXPANSION_REQUEST.json']
+permissions: {contents: read, actions: read}
+env: {PYTHONPATH: '.', OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', MKL_NUM_THREADS: '1'}
+jobs:
+  only-unfinished-reference:
+    strategy:
+      fail-fast: false
+      matrix: {profile: [missing]}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - uses: r-lib/actions/setup-r@v2
+        with: {r-version: '4.6.1', use-public-rspm: true}
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with: {packages: "any::mirt@1.48\nany::numDeriv\nany::jsonlite\nany::TAM@4.3-25", cache-version: 2}
+      - run: python -m pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: {name: global-parity-third-mfrm-uniform-raw, run-id: 47804419400, github-token: "${{ github.token }}", path: validation-output/third_uniform_complete}
+      - name: Reuse complete-data calibrations and covariance byte for byte
+        if: matrix.profile == 'complete'
+        run: |
+          mkdir -p validation-output/master/third_mfrm_uniform/complete
+          cp validation-output/third_uniform_complete/* validation-output/master/third_mfrm_uniform/complete/
+      - name: ONE new connected-mask calibration and independent R reference
+        if: matrix.profile == 'missing'
+        env: {MFRM_PROFILE: missing}
+        run: python validation/global_output_closure/third_mfrm_uniform.py run
+      - name: Persist explicit item-only raw before comparison; no response/person files
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: "third-mfrm-${{ matrix.profile }}-item-calibration-raw"
+          path: |
+            validation-output/master/third_mfrm_uniform/${{ matrix.profile }}/NATIVE_CALIBRATION_RAW.json
+            validation-output/master/third_mfrm_uniform/${{ matrix.profile }}/NATIVE_RAW.json
+            validation-output/master/third_mfrm_uniform/${{ matrix.profile }}/R_CALIBRATION_RAW.json
+            validation-output/master/third_mfrm_uniform/${{ matrix.profile }}/R_RAW.json
+            validation-output/master/third_mfrm_uniform/${{ matrix.profile }}/TAM_FIXED_RAW.json
+            validation-output/master/third_mfrm_uniform/${{ matrix.profile }}/Native_EXECUTION.json
+            validation-output/master/third_mfrm_uniform/${{ matrix.profile }}/R_EXECUTION.json
+          if-no-files-found: error
+      - name: Original item covariance gates at new missing-data point
+        if: matrix.profile == 'missing'
+        env: {MFRM_PROFILE: missing}
+        run: python validation/global_output_closure/third_mfrm_uniform.py compare
+      - name: New conditional TAM scores only; no item calibration rerun
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=Path("validation-output/master/third_mfrm_uniform/${{ matrix.profile }}")
+          if not json.loads((d/"NATIVE_RAW.json").read_text()).get("passed"):raise SystemExit("Native prerequisite failed; no scoring")
+          if not json.loads((d/"R_RAW.json").read_text()).get("passed"):raise SystemExit("R prerequisite failed; no scoring")
+          PY
+          python validation/global_output_closure/third_mfrm_scores.py validation-output/master/third_mfrm_uniform/${{ matrix.profile }} R
+      # Person-level arrays are written locally by the reference before comparison.
+      # They are never uploaded, encoded, split, printed or committed.
+      - name: Native conditional quantities and unchanged scoring gates
+        run: python validation/global_output_closure/third_mfrm_scores.py validation-output/master/third_mfrm_uniform/${{ matrix.profile }} compare
+      - name: Explicit item-only and aggregate evidence, no person or response rows
+        if: always()
+        run: |
+          python - <<'PY'
+          import hashlib,json,os,pathlib
+          d=pathlib.Path("validation-output/master/third_mfrm_uniform/${{ matrix.profile }}")
+          def read(n):
+              p=d/n
+              return json.loads(p.read_text())if p.exists()else {}
+          native=read("NATIVE_RAW.json")
+          native={k:v for k,v in native.items()if k in ("passed","center","converged","iterations","message","logLik","initial_logLik","CPU_seconds","Hessian","covariance","condition","stability","score_per_person","error","new_native_calibrations")}
+          proof=dict(schema=1,profile="${{ matrix.profile }}",run=int(os.environ["GITHUB_RUN_ID"]),source=os.environ["GITHUB_SHA"],
+              Native=native,R=read("R_RAW.json"),comparison=read("COMPARISON.json"),TAM_fixed=read("TAM_FIXED_RAW.json"),
+              person_comparison=read("PERSON_COMPARISON.json"),person_failure=dict(reference_incomplete=(d/"R_PERSON_FAILURE.json").exists()),
+              item_executions={n:read(n)for n in ("Native_EXECUTION.json","R_EXECUTION.json")},
+              new_R_person_execution=read("R_PERSON_EXECUTION.json"),
+              raw_manifest={p.name:hashlib.sha256(p.read_bytes()).hexdigest()for p in d.iterdir()if p.name in ("NATIVE_RAW.json","R_RAW.json","TAM_FIXED_RAW.json")},
+              calibration_reused="${{ matrix.profile }}"=="complete",no_new_person_rows_uploaded=True,person_raw_retention="Runner-local only before comparison; not externally archived. No person-row payload can be recovered from these aggregate proofs.")
+          print("THIRD_MFRM_SAFE_PROOF="+json.dumps(proof,allow_nan=False))
+          (d/"SAFE_PROOF.json").write_text(json.dumps(proof,indent=2,allow_nan=False)+"\n")
+          PY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: "third-mfrm-${{ matrix.profile }}-comparison", path: "validation-output/master/third_mfrm_uniform/${{ matrix.profile }}/*COMPARISON.json"}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: "third-mfrm-${{ matrix.profile }}-safe-item-proof", path: "validation-output/master/third_mfrm_uniform/${{ matrix.profile }}/SAFE_PROOF.json"}
