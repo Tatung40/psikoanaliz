@@ -2,13 +2,13 @@
   "schema": 1,
   "original_authorized_CPU_seconds": 7200,
   "carried_spent_CPU_seconds": 196.693953841,
-  "measured_new_CPU_seconds": 76.09886400000002,
-  "total_spent_CPU_seconds": 272.792817841,
-  "remaining_CPU_seconds": 6927.207182159,
+  "measured_new_CPU_seconds": 76.41794699999997,
+  "total_spent_CPU_seconds": 273.11190084099997,
+  "remaining_CPU_seconds": 6926.888099159,
   "reservations": [
     {
-      "id": "correct_fixed_only_TAM_API_resume",
-      "max_CPU_seconds": 9.591557
+      "id": "finish_correctly_initialized_fixed_TAM_evaluation",
+      "max_CPU_seconds": 9.272473999999999
     }
   ],
   "unreserved_CPU_seconds": 6917.615625159,
@@ -48,6 +48,11 @@
       "run": 47796809482,
       "CPU_seconds": 0.408443,
       "phase": "Wrong fixed-constructor standardization flag; no optimizer, fixed probability PASS, parameter drift FAIL"
+    },
+    {
+      "run": 47798456939,
+      "CPU_seconds": 0.319083,
+      "phase": "Fixed variance correction verified; one-E-step IC still uses zero initial mean because beta.inits absent. Prior variance drift counterexample complete, reuse."
     }
   ],
   "unused_prior_reservations_released": true,

@@ -23,14 +23,12 @@ tryCatch({
  dimnames(A)<-list(colnames(resp),as.character(0:3),paste0("coef",1:P))
  mu<-v[length(v)-1];variance<-exp(v[length(v)]);nodes<-seq(-6,6,length.out=61)
  fixed_args<-list(resp=resp,A=A,B=B,xsi.fixed=cbind(1:P,v[1:P]),
-  beta.fixed=matrix(c(1,1,mu),nrow=1),variance.fixed=matrix(c(1,1,variance),nrow=1),
+  beta.fixed=matrix(c(1,1,mu),nrow=1),beta.inits=matrix(c(1,1,mu),nrow=1),variance.fixed=matrix(c(1,1,variance),nrow=1),
   est.variance=TRUE,constraint="cases",verbose=FALSE,
   control=list(nodes=nodes,snodes=0,maxiter=1,acceleration="none",progress=FALSE))
- baseline<-do.call(TAM::tam.mml,fixed_args)
- ridge_drift<-as.numeric(baseline$variance)-variance
- save(list(requested_variance=variance,returned_variance=as.numeric(baseline$variance),
-  drift=ridge_drift,source="TAM::tam_mml_mstep_regression enforces variance.fixed then adds eps=1e-10",
-  fixed_parameter_invariant_violated=abs(ridge_drift)>1e-12,new_calibrations=0),"FIXED_VARIANCE_RAW.json")
+ prior_fixed_variance<-fromJSON(file.path(root,"FIXED_VARIANCE_RAW.json"))
+ ridge_drift<-prior_fixed_variance$drift
+ stopifnot(abs(ridge_drift-1e-10)<=5e-15)
  # Documented userfct.variance imposes the intended exact all-fixed constraint.
  # No installed namespace or target likelihood is patched.
  fixed<-do.call(TAM::tam.mml,c(fixed_args,list(userfct.variance=function(x)matrix(variance,nrow=1))))
@@ -46,5 +44,5 @@ tryCatch({
  save(list(passed=all(unlist(gates)),gates=gates,TAM=as.character(packageVersion("TAM")),API="TAM::tam.mml with documented A/B and all xsi/beta/variance fixed; one E-step only",
   logLik=ll,existing_native_finite_grid_logLik=existing,likelihood_gap=ll_gap,probability_gap=probability_gap,
   fixed_parameter_drift=drift,node_gap=nodegap,all_parameters_fixed=TRUE,convergence_claim=FALSE,
-  new_calibrations=0,baseline_fixed_variance_ridge_drift=ridge_drift,fixed_constructor_calls=2,no_TAM_failed_configuration_repeated=TRUE),"RAW.json")
+  new_calibrations=0,baseline_fixed_variance_ridge_drift=ridge_drift,fixed_constructor_calls=1,cached_previous_variance_counterexample_reused=TRUE,no_TAM_failed_configuration_repeated=TRUE),"RAW.json")
 },error=function(e)save(list(passed=FALSE,error=conditionMessage(e),new_calibrations=0,convergence_claim=FALSE),"RAW.json"))

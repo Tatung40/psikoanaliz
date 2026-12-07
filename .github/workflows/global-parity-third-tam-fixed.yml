@@ -3,7 +3,7 @@ on:
   push:
     branches: [development/global-r-parity-third]
     paths: ['validation/global_output_closure/MASTER_THIRD_TAM_FIXED_REQUEST.json']
-permissions: {contents: read}
+permissions: {contents: read, actions: read}
 env: {OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', MKL_NUM_THREADS: '1'}
 jobs:
   fixed-api-prerequisite:
@@ -15,12 +15,24 @@ jobs:
         with: {r-version: '4.6.1', use-public-rspm: true}
       - uses: r-lib/actions/setup-r-dependencies@v2
         with: {packages: "any::TAM@4.3-25\nany::jsonlite", cache-version: 2}
+      - name: Recover completed fixed-variance counterexample without repeating it
+        uses: actions/download-artifact@v4
+        with:
+          name: global-parity-third-TAM-fixed-raw
+          run-id: 47798456939
+          github-token: ${{ github.token }}
+          path: validation-output/master/third_tam_fixed
       - name: Single no-calibration fixed-parameter API probe
         run: |
           python - <<'PY'
           import json,resource,subprocess,time
           from pathlib import Path
+          import shutil
           out=Path("validation-output/master/third_tam_fixed");out.mkdir(parents=True,exist_ok=True)
+          
+          for name in("RAW.json","EXECUTION.json","R.log"):
+           p=out/name
+           if p.exists():shutil.copy2(p,out/("PRIOR_"+name))
           before=resource.getrusage(resource.RUSAGE_CHILDREN);start=time.perf_counter()
           def cap():resource.setrlimit(resource.RLIMIT_CPU,(9,9))
           with(out/"R.log").open("w")as log:

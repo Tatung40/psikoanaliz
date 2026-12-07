@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "initial_runs": [
+    47796809482,
+    47798456939
+  ],
+  "CPU_used": 0.727526,
+  "remaining_original_10_CPU_reservation": 9.272473999999999,
+  "source_adjudication": {
+    "R_file": "R/tam_mml_inits_beta.R",
+    "blob": "a322d089a8b894cbc47d55ced7ac6ac8707553c5",
+    "finding": "beta.fixed is not copied into the initial beta vector. Initial beta is zero unless beta.inits is provided; one-step IC therefore describes the zero-mean initial E-step while returned beta has the nonzero fixed value."
+  },
+  "last_fixed_constructor": "Specify both beta.fixed and beta.inits at the exact original mean. Preserve documented fixed-variance callback; recover rather than rerun the prior ridge counterexample. One fixed-only evaluation, no optimizer and no new item calibration.",
+  "not_a_solver_retry": true,
+  "no_threshold_change": true,
+  "no_more_constructor_variants": true
+}
