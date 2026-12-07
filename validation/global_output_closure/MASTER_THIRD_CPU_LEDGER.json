@@ -9,9 +9,13 @@
     {
       "id": "one_new_complete_3PL_form_pair",
       "max_CPU_seconds": 900
+    },
+    {
+      "id": "one_exact_TAM_uniform_four_facet_pilot",
+      "max_CPU_seconds": 180
     }
   ],
-  "unreserved_CPU_seconds": 6026.532039159,
+  "unreserved_CPU_seconds": 5846.532039159,
   "new_native_masked_calibration_attempts": 1,
   "new_R_optimizer_attempts": 1,
   "new_person_scores": 0,
