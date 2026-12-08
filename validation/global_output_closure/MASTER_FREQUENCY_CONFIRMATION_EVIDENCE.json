@@ -1,0 +1,1343 @@
+{
+  "schema": 1,
+  "execution": {
+    "source": "1d983b9ab15fd84cba9ef2075be2ec9fa8b08f07",
+    "run": "47934488038",
+    "workers": [
+      {
+        "worker": 0,
+        "CPU_limit": 950,
+        "returncode": 0
+      },
+      {
+        "worker": 1,
+        "CPU_limit": 950,
+        "returncode": 0
+      }
+    ],
+    "CPU_seconds": 1076.2301527300003,
+    "new_R": 0,
+    "new_item_calibrations": 0,
+    "raw_before_evaluation": true
+  },
+  "summary": {
+    "source": "1d983b9ab15fd84cba9ef2075be2ec9fa8b08f07",
+    "run": "47934488038",
+    "complete": true,
+    "R_per_N": 32000,
+    "independent_study_clusters": 64000,
+    "profiles": {
+      "SG_linear_N300": {
+        "passed": true,
+        "dataset_clusters": 32000,
+        "refusals": 0,
+        "endpoints": [
+          {
+            "score": 0,
+            "passed": true,
+            "gates": {
+              "fixed_R": true,
+              "coverage": true,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.94596875,
+            "worst_case_coverage": 0.94596875,
+            "MCSE": 0.0012638417538330328,
+            "bias": -0.0009497416731330779,
+            "MCSE_bias": 0.0012189151021110272,
+            "simultaneous_MC_CP95": [
+              0.9417036038283562,
+              0.9500237196277092
+            ],
+            "moment_diagnostics": {
+              "variance": 0.04754264308291259,
+              "fourth": 0.006858755879124802,
+              "sixth": 0.0016797499923711713,
+              "planning_alternative_supported_descriptively": true
+            }
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "gates": {
+              "fixed_R": true,
+              "coverage": true,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.94540625,
+            "worst_case_coverage": 0.94540625,
+            "MCSE": 0.001270025657050221,
+            "bias": -0.0004997468396266902,
+            "MCSE_bias": 0.0011085697062278629,
+            "simultaneous_MC_CP95": [
+              0.9411209693154308,
+              0.9494816245610803
+            ],
+            "moment_diagnostics": {
+              "variance": 0.0393244284673226,
+              "fourth": 0.004683283887259609,
+              "sixth": 0.000940729759208037,
+              "planning_alternative_supported_descriptively": true
+            }
+          },
+          {
+            "score": 2,
+            "passed": true,
+            "gates": {
+              "fixed_R": true,
+              "coverage": true,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.94525,
+            "worst_case_coverage": 0.94525,
+            "MCSE": 0.0012717366916717293,
+            "bias": -0.00004975200611035202,
+            "MCSE_bias": 0.0010342966677696355,
+            "simultaneous_MC_CP95": [
+              0.9409591483938188,
+              0.9493310205823189
+            ],
+            "moment_diagnostics": {
+              "variance": 0.034231557333102944,
+              "fourth": 0.0035322397485509673,
+              "sixth": 0.0006070144911376929,
+              "planning_alternative_supported_descriptively": true
+            }
+          },
+          {
+            "score": 3,
+            "passed": true,
+            "gates": {
+              "fixed_R": true,
+              "coverage": true,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.945375,
+            "worst_case_coverage": 0.945375,
+            "MCSE": 0.0012703680963860968,
+            "bias": 0.00040024282739577134,
+            "MCSE_bias": 0.001004132678650616,
+            "simultaneous_MC_CP95": [
+              0.941088604369859,
+              0.9494515045271692
+            ],
+            "moment_diagnostics": {
+              "variance": 0.03226402968025363,
+              "fourth": 0.0031226876006487944,
+              "sixth": 0.0004978394606260656,
+              "planning_alternative_supported_descriptively": true
+            }
+          },
+          {
+            "score": 4,
+            "passed": true,
+            "gates": {
+              "fixed_R": true,
+              "coverage": true,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.94584375,
+            "worst_case_coverage": 0.94584375,
+            "MCSE": 0.0012652192419407454,
+            "bias": 0.000850237660902337,
+            "MCSE_bias": 0.0010219908569503928,
+            "simultaneous_MC_CP95": [
+              0.9415741187245822,
+              0.9499032648333486
+            ],
+            "moment_diagnostics": {
+              "variance": 0.03342184550877465,
+              "fourth": 0.003348289663503831,
+              "sixth": 0.0005532434244696698,
+              "planning_alternative_supported_descriptively": true
+            }
+          },
+          {
+            "score": 5,
+            "passed": true,
+            "gates": {
+              "fixed_R": true,
+              "coverage": true,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.9459375,
+            "worst_case_coverage": 0.9459375,
+            "MCSE": 0.001264186302784796,
+            "bias": 0.00130023249440802,
+            "MCSE_bias": 0.0010855036725077364,
+            "simultaneous_MC_CP95": [
+              0.9416712319729128,
+              0.9499936065090744
+            ],
+            "moment_diagnostics": {
+              "variance": 0.03770500481866603,
+              "fourth": 0.004279306239367636,
+              "sixth": 0.0008107708263224629,
+              "planning_alternative_supported_descriptively": true
+            }
+          },
+          {
+            "score": 6,
+            "passed": true,
+            "gates": {
+              "fixed_R": true,
+              "coverage": true,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.945,
+            "worst_case_coverage": 0.945,
+            "MCSE": 0.0012744683238206191,
+            "bias": 0.0017502273279243533,
+            "MCSE_bias": 0.0011873673274715012,
+            "simultaneous_MC_CP95": [
+              0.9407002546480462,
+              0.9490900344721959
+            ],
+            "moment_diagnostics": {
+              "variance": 0.045113507609927744,
+              "fourth": 0.0061625957127925905,
+              "sixth": 0.001423968170190013,
+              "planning_alternative_supported_descriptively": true
+            }
+          },
+          {
+            "score": 7,
+            "passed": true,
+            "gates": {
+              "fixed_R": true,
+              "coverage": true,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.94525,
+            "worst_case_coverage": 0.94525,
+            "MCSE": 0.0012717366916717293,
+            "bias": 0.0022002221614309224,
+            "MCSE_bias": 0.0013187244418934893,
+            "simultaneous_MC_CP95": [
+              0.9409591483938188,
+              0.9493310205823189
+            ],
+            "moment_diagnostics": {
+              "variance": 0.05564735388255981,
+              "fourth": 0.009421614550631896,
+              "sixth": 0.0027226745648909765,
+              "planning_alternative_supported_descriptively": true
+            }
+          }
+        ],
+        "scope": "Registered8scorepopulation/N/fixed64bootstrap algorithm, pointwiseintervals only; no generic/NEAT/kernel claim"
+      },
+      "SG_equipercentile_N300": {
+        "passed": false,
+        "dataset_clusters": 32000,
+        "refusals": 0,
+        "endpoints": [
+          {
+            "score": 0,
+            "passed": true,
+            "gates": {
+              "fixed_R": true,
+              "coverage": true,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.93371875,
+            "worst_case_coverage": 0.93371875,
+            "MCSE": 0.0013907055309301559,
+            "bias": 0.015582560359333295,
+            "MCSE_bias": 0.0007204506415304803,
+            "simultaneous_MC_CP95": [
+              0.9290406946285258,
+              0.938192499299372
+            ],
+            "moment_diagnostics": {
+              "variance": 0.0166090530110869,
+              "fourth": 0.001106403263432004,
+              "sixth": 0.00016487557437415434,
+              "planning_alternative_supported_descriptively": false
+            }
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "gates": {
+              "fixed_R": true,
+              "coverage": true,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.93840625,
+            "worst_case_coverage": 0.93840625,
+            "MCSE": 0.0013439885400615091,
+            "bias": 0.00792867169535206,
+            "MCSE_bias": 0.0012739096300551304,
+            "simultaneous_MC_CP95": [
+              0.9338802081083781,
+              0.9427257436577772
+            ],
+            "moment_diagnostics": {
+              "variance": 0.05192944101176484,
+              "fourth": 0.008618607257414247,
+              "sixth": 0.002519127760604251,
+              "planning_alternative_supported_descriptively": false
+            }
+          },
+          {
+            "score": 2,
+            "passed": true,
+            "gates": {
+              "fixed_R": true,
+              "coverage": true,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.93675,
+            "worst_case_coverage": 0.93675,
+            "MCSE": 0.001360736118599787,
+            "bias": 0.010209128182549782,
+            "MCSE_bias": 0.0016708595316294774,
+            "simultaneous_MC_CP95": [
+              0.9321694574853021,
+              0.9411247870337709
+            ],
+            "moment_diagnostics": {
+              "variance": 0.08933389861041204,
+              "fourth": 0.02466703925184927,
+              "sixth": 0.011890197963728637,
+              "planning_alternative_supported_descriptively": false
+            }
+          },
+          {
+            "score": 3,
+            "passed": true,
+            "gates": {
+              "fixed_R": true,
+              "coverage": true,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.94525,
+            "worst_case_coverage": 0.94525,
+            "MCSE": 0.0012717366916717293,
+            "bias": -0.03828745464817579,
+            "MCSE_bias": 0.0014432386910108543,
+            "simultaneous_MC_CP95": [
+              0.9409591483938188,
+              0.9493310205823189
+            ],
+            "moment_diagnostics": {
+              "variance": 0.06665193047746394,
+              "fourth": 0.015563873634839964,
+              "sixth": 0.0070121981902531655,
+              "planning_alternative_supported_descriptively": false
+            }
+          },
+          {
+            "score": 4,
+            "passed": true,
+            "gates": {
+              "fixed_R": true,
+              "coverage": true,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.96403125,
+            "worst_case_coverage": 0.96403125,
+            "MCSE": 0.001040974343028869,
+            "bias": 0.004160225948788262,
+            "MCSE_bias": 0.0011414609770712162,
+            "simultaneous_MC_CP95": [
+              0.9604922107025199,
+              0.9673513571846799
+            ],
+            "moment_diagnostics": {
+              "variance": 0.04169255825648185,
+              "fourth": 0.006104235485328785,
+              "sixth": 0.0017152727728357534,
+              "planning_alternative_supported_descriptively": true
+            }
+          },
+          {
+            "score": 5,
+            "passed": false,
+            "gates": {
+              "fixed_R": true,
+              "coverage": false,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.91109375,
+            "worst_case_coverage": 0.91109375,
+            "MCSE": 0.0015910340593886932,
+            "bias": -0.002745562333494937,
+            "MCSE_bias": 0.0016035584763785032,
+            "simultaneous_MC_CP95": [
+              0.9057644017036703,
+              0.916229565923057
+            ],
+            "moment_diagnostics": {
+              "variance": 0.08228222178950392,
+              "fourth": 0.018681666964936134,
+              "sixth": 0.006407661050603602,
+              "planning_alternative_supported_descriptively": true
+            }
+          },
+          {
+            "score": 6,
+            "passed": false,
+            "gates": {
+              "fixed_R": true,
+              "coverage": false,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.9271875,
+            "worst_case_coverage": 0.9271875,
+            "MCSE": 0.001452508063912918,
+            "bias": -0.012061732946048686,
+            "MCSE_bias": 0.0013971768439899012,
+            "simultaneous_MC_CP95": [
+              0.9223084167091367,
+              0.931865394507001
+            ],
+            "moment_diagnostics": {
+              "variance": 0.0624653481650772,
+              "fourth": 0.011806351454073232,
+              "sixth": 0.003626190987737137,
+              "planning_alternative_supported_descriptively": false
+            }
+          },
+          {
+            "score": 7,
+            "passed": true,
+            "gates": {
+              "fixed_R": true,
+              "coverage": true,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.93428125,
+            "worst_case_coverage": 0.93428125,
+            "MCSE": 0.0013852088595003229,
+            "bias": -0.016676627182152758,
+            "MCSE_bias": 0.0007252490130012335,
+            "simultaneous_MC_CP95": [
+              0.9296210779645254,
+              0.9387368471379585
+            ],
+            "moment_diagnostics": {
+              "variance": 0.01683103020136557,
+              "fourth": 0.0011359809118940368,
+              "sixth": 0.0001681846415520653,
+              "planning_alternative_supported_descriptively": false
+            }
+          }
+        ],
+        "scope": "Registered8scorepopulation/N/fixed64bootstrap algorithm, pointwiseintervals only; no generic/NEAT/kernel claim"
+      },
+      "EG_equipercentile_N300": {
+        "passed": false,
+        "dataset_clusters": 32000,
+        "refusals": 0,
+        "endpoints": [
+          {
+            "score": 0,
+            "passed": true,
+            "gates": {
+              "fixed_R": true,
+              "coverage": true,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.93446875,
+            "worst_case_coverage": 0.93446875,
+            "MCSE": 0.0013833701938848794,
+            "bias": 0.015567113049670065,
+            "MCSE_bias": 0.0006885549412875513,
+            "simultaneous_MC_CP95": [
+              0.9298145601798836,
+              0.9389182753006466
+            ],
+            "moment_diagnostics": {
+              "variance": 0.015170978921580936,
+              "fourth": 0.0009835334953489335,
+              "sixth": 0.0001537798840925208,
+              "planning_alternative_supported_descriptively": false
+            }
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "gates": {
+              "fixed_R": true,
+              "coverage": true,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.96403125,
+            "worst_case_coverage": 0.96403125,
+            "MCSE": 0.001040974343028869,
+            "bias": 0.00352111809269569,
+            "MCSE_bias": 0.0007718278985455433,
+            "simultaneous_MC_CP95": [
+              0.9604922107025199,
+              0.9673513571846799
+            ],
+            "moment_diagnostics": {
+              "variance": 0.019062390040838376,
+              "fourth": 0.0012244389031836422,
+              "sixth": 0.00016048963132225444,
+              "planning_alternative_supported_descriptively": true
+            }
+          },
+          {
+            "score": 2,
+            "passed": true,
+            "gates": {
+              "fixed_R": true,
+              "coverage": true,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.938375,
+            "worst_case_coverage": 0.938375,
+            "MCSE": 0.0013443070535648451,
+            "bias": 0.03361653103818068,
+            "MCSE_bias": 0.001288309668195468,
+            "simultaneous_MC_CP95": [
+              0.9338479215348585,
+              0.9426955451945087
+            ],
+            "moment_diagnostics": {
+              "variance": 0.05311007789550819,
+              "fourth": 0.011056869488540559,
+              "sixth": 0.0048121110405204,
+              "planning_alternative_supported_descriptively": false
+            }
+          },
+          {
+            "score": 3,
+            "passed": false,
+            "gates": {
+              "fixed_R": true,
+              "coverage": false,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.8915625,
+            "worst_case_coverage": 0.8915625,
+            "MCSE": 0.0017381907790585585,
+            "bias": -0.012169147600452828,
+            "MCSE_bias": 0.0016935788157185132,
+            "simultaneous_MC_CP95": [
+              0.885755384778258,
+              0.8971853428101889
+            ],
+            "moment_diagnostics": {
+              "variance": 0.09177982635241166,
+              "fourth": 0.021195819315736743,
+              "sixth": 0.007391610972028264,
+              "planning_alternative_supported_descriptively": false
+            }
+          },
+          {
+            "score": 4,
+            "passed": true,
+            "gates": {
+              "fixed_R": true,
+              "coverage": true,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.9649375,
+            "worst_case_coverage": 0.9649375,
+            "MCSE": 0.0010282597314732998,
+            "bias": 0.0017313116911799576,
+            "MCSE_bias": 0.0010385252093465737,
+            "simultaneous_MC_CP95": [
+              0.9614399101326668,
+              0.9682157131690609
+            ],
+            "moment_diagnostics": {
+              "variance": 0.034512028999736585,
+              "fourth": 0.0040314563214544265,
+              "sixth": 0.0008795439373027994,
+              "planning_alternative_supported_descriptively": true
+            }
+          },
+          {
+            "score": 5,
+            "passed": true,
+            "gates": {
+              "fixed_R": true,
+              "coverage": true,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.93975,
+            "worst_case_coverage": 0.93975,
+            "MCSE": 0.0013301986097988044,
+            "bias": 0.02088670387069199,
+            "MCSE_bias": 0.0018515117552278153,
+            "simultaneous_MC_CP95": [
+              0.9352688382012887,
+              0.9440239699343611
+            ],
+            "moment_diagnostics": {
+              "variance": 0.10969563685611741,
+              "fourth": 0.054750588097429075,
+              "sixth": 0.05180350399677639,
+              "planning_alternative_supported_descriptively": false
+            }
+          },
+          {
+            "score": 6,
+            "passed": true,
+            "gates": {
+              "fixed_R": true,
+              "coverage": true,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.9610625,
+            "worst_case_coverage": 0.9610625,
+            "MCSE": 0.0010814131459018987,
+            "bias": -0.017243304533331498,
+            "MCSE_bias": 0.0011116819914490546,
+            "simultaneous_MC_CP95": [
+              0.9573916476150154,
+              0.9645158720130677
+            ],
+            "moment_diagnostics": {
+              "variance": 0.039545543366738246,
+              "fourth": 0.010216017133317419,
+              "sixth": 0.008213214797735176,
+              "planning_alternative_supported_descriptively": false
+            }
+          },
+          {
+            "score": 7,
+            "passed": false,
+            "gates": {
+              "fixed_R": true,
+              "coverage": false,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.91040625,
+            "worst_case_coverage": 0.91040625,
+            "MCSE": 0.0015965711207956848,
+            "bias": -0.023355436210376453,
+            "MCSE_bias": 0.0009024742555520358,
+            "simultaneous_MC_CP95": [
+              0.9050589139972967,
+              0.915560380081206
+            ],
+            "moment_diagnostics": {
+              "variance": 0.026061898562112502,
+              "fourth": 0.002380976528673914,
+              "sixth": 0.0003818912563721455,
+              "planning_alternative_supported_descriptively": false
+            }
+          }
+        ],
+        "scope": "Registered8scorepopulation/N/fixed64bootstrap algorithm, pointwiseintervals only; no generic/NEAT/kernel claim"
+      },
+      "SG_linear_N1000": {
+        "passed": true,
+        "dataset_clusters": 32000,
+        "refusals": 0,
+        "endpoints": [
+          {
+            "score": 0,
+            "passed": true,
+            "gates": {
+              "fixed_R": true,
+              "coverage": true,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.944375,
+            "worst_case_coverage": 0.944375,
+            "MCSE": 0.001281265256197667,
+            "bias": -0.000948095738729069,
+            "MCSE_bias": 0.0006645736557931479,
+            "simultaneous_MC_CP95": [
+              0.9400531255832504,
+              0.9484874638161314
+            ],
+            "moment_diagnostics": {
+              "variance": 0.01413261894903265,
+              "fourth": 0.0006041518934128049,
+              "sixth": 0.00004244738272790489,
+              "planning_alternative_supported_descriptively": true
+            }
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "gates": {
+              "fixed_R": true,
+              "coverage": true,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.944125,
+            "worst_case_coverage": 0.944125,
+            "MCSE": 0.0012839712924808705,
+            "bias": -0.0006944123361856331,
+            "MCSE_bias": 0.0006054608562738466,
+            "simultaneous_MC_CP95": [
+              0.9397943156761249,
+              0.9482463938030001
+            ],
+            "moment_diagnostics": {
+              "variance": 0.011730284568507022,
+              "fourth": 0.00041329270087687374,
+              "sixth": 0.000023828070482950242,
+              "planning_alternative_supported_descriptively": true
+            }
+          },
+          {
+            "score": 2,
+            "passed": true,
+            "gates": {
+              "fixed_R": true,
+              "coverage": true,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.94453125,
+            "worst_case_coverage": 0.94453125,
+            "MCSE": 0.001279570302308504,
+            "bias": -0.0004407289336322521,
+            "MCSE_bias": 0.0005657487869437255,
+            "simultaneous_MC_CP95": [
+              0.9402148938330014,
+              0.9486381205073444
+            ],
+            "moment_diagnostics": {
+              "variance": 0.010241974006015574,
+              "fourth": 0.00031249234726719,
+              "sixth": 0.000015589498925538453,
+              "planning_alternative_supported_descriptively": true
+            }
+          },
+          {
+            "score": 3,
+            "passed": true,
+            "gates": {
+              "fixed_R": true,
+              "coverage": true,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.94515625,
+            "worst_case_coverage": 0.94515625,
+            "MCSE": 0.0012727619205988117,
+            "bias": -0.00018704553108908872,
+            "MCSE_bias": 0.0005496586834751018,
+            "simultaneous_MC_CP95": [
+              0.940862060399761,
+              0.949240653632614
+            ],
+            "moment_diagnostics": {
+              "variance": 0.00966768726155831,
+              "fourth": 0.0002766417789778364,
+              "sixth": 0.000013005598160099748,
+              "planning_alternative_supported_descriptively": true
+            }
+          },
+          {
+            "score": 4,
+            "passed": true,
+            "gates": {
+              "fixed_R": true,
+              "coverage": true,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.94565625,
+            "worst_case_coverage": 0.94565625,
+            "MCSE": 0.0012672819442544117,
+            "bias": 0.00006663787145452194,
+            "MCSE_bias": 0.0005592332104352485,
+            "simultaneous_MC_CP95": [
+              0.9413799026306121,
+              0.9497225710710474
+            ],
+            "moment_diagnostics": {
+              "variance": 0.010007424335135223,
+              "fourth": 0.0002960135576617811,
+              "sixth": 0.000014491405317370886,
+              "planning_alternative_supported_descriptively": true
+            }
+          },
+          {
+            "score": 5,
+            "passed": true,
+            "gates": {
+              "fixed_R": true,
+              "coverage": true,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.94690625,
+            "worst_case_coverage": 0.94690625,
+            "MCSE": 0.0012534499248031846,
+            "bias": 0.0003203212739972441,
+            "MCSE_bias": 0.0005932310139656348,
+            "simultaneous_MC_CP95": [
+              0.9426749408182411,
+              0.9509269317166871
+            ],
+            "moment_diagnostics": {
+              "variance": 0.01126118522674632,
+              "fourth": 0.0003762618602308789,
+              "sixth": 0.000020893043469029874,
+              "planning_alternative_supported_descriptively": true
+            }
+          },
+          {
+            "score": 6,
+            "passed": true,
+            "gates": {
+              "fixed_R": true,
+              "coverage": true,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.9468125,
+            "worst_case_coverage": 0.9468125,
+            "MCSE": 0.001254493966691132,
+            "bias": 0.0005740046765506194,
+            "MCSE_bias": 0.000647818203781372,
+            "simultaneous_MC_CP95": [
+              0.9425777912043213,
+              0.9508366264353857
+            ],
+            "moment_diagnostics": {
+              "variance": 0.013428969936391592,
+              "fourth": 0.0005384224788558696,
+              "sixth": 0.00003586385132225944,
+              "planning_alternative_supported_descriptively": true
+            }
+          },
+          {
+            "score": 7,
+            "passed": true,
+            "gates": {
+              "fixed_R": true,
+              "coverage": true,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.9455625,
+            "worst_case_coverage": 0.9455625,
+            "MCSE": 0.001268311712577372,
+            "bias": 0.0008276880790942292,
+            "MCSE_bias": 0.0007183160525236777,
+            "simultaneous_MC_CP95": [
+              0.9412827997680665,
+              0.949632219001401
+            ],
+            "moment_diagnostics": {
+              "variance": 0.01651077846407105,
+              "fourth": 0.0008189128209663794,
+              "sixth": 0.00006732666369423923,
+              "planning_alternative_supported_descriptively": true
+            }
+          }
+        ],
+        "scope": "Registered8scorepopulation/N/fixed64bootstrap algorithm, pointwiseintervals only; no generic/NEAT/kernel claim"
+      },
+      "SG_equipercentile_N1000": {
+        "passed": true,
+        "dataset_clusters": 32000,
+        "refusals": 0,
+        "endpoints": [
+          {
+            "score": 0,
+            "passed": true,
+            "gates": {
+              "fixed_R": true,
+              "coverage": true,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.94559375,
+            "worst_case_coverage": 0.94559375,
+            "MCSE": 0.0012679685734625972,
+            "bias": 0.004234052622094434,
+            "MCSE_bias": 0.0003755658549212108,
+            "simultaneous_MC_CP95": [
+              0.9413151670057142,
+              0.9496623367414502
+            ],
+            "moment_diagnostics": {
+              "variance": 0.004513449714535017,
+              "fourth": 0.00006648189211692932,
+              "sixth": 0.0000018907694629732416,
+              "planning_alternative_supported_descriptively": true
+            }
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "gates": {
+              "fixed_R": true,
+              "coverage": true,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.94765625,
+            "worst_case_coverage": 0.94765625,
+            "MCSE": 0.0012450581312443765,
+            "bias": 0.001584104847574054,
+            "MCSE_bias": 0.0006831337710632987,
+            "simultaneous_MC_CP95": [
+              0.9434522669688764,
+              0.9516492446238336
+            ],
+            "moment_diagnostics": {
+              "variance": 0.01493302930160006,
+              "fourth": 0.0007011681584118774,
+              "sixth": 0.00005738889720769785,
+              "planning_alternative_supported_descriptively": true
+            }
+          },
+          {
+            "score": 2,
+            "passed": true,
+            "gates": {
+              "fixed_R": true,
+              "coverage": true,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.94390625,
+            "worst_case_coverage": 0.94390625,
+            "MCSE": 0.0012863331589242012,
+            "bias": 0.003343998195123256,
+            "MCSE_bias": 0.0009104157354173174,
+            "simultaneous_MC_CP95": [
+              0.9395678763830211,
+              0.9480354381511595
+            ],
+            "moment_diagnostics": {
+              "variance": 0.026522589104643265,
+              "fourth": 0.0021290136682597625,
+              "sixth": 0.00028332185040362497,
+              "planning_alternative_supported_descriptively": true
+            }
+          },
+          {
+            "score": 3,
+            "passed": true,
+            "gates": {
+              "fixed_R": true,
+              "coverage": true,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.95009375,
+            "worst_case_coverage": 0.95009375,
+            "MCSE": 0.0012172856330178049,
+            "bias": -0.0162399865191098,
+            "MCSE_bias": 0.0007639905895746601,
+            "simultaneous_MC_CP95": [
+              0.945980211863043,
+              0.9539951253225228
+            ],
+            "moment_diagnostics": {
+              "variance": 0.01867722818905542,
+              "fourth": 0.0012572719238118832,
+              "sixth": 0.0001599312421395171,
+              "planning_alternative_supported_descriptively": false
+            }
+          },
+          {
+            "score": 4,
+            "passed": true,
+            "gates": {
+              "fixed_R": true,
+              "coverage": true,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.95753125,
+            "worst_case_coverage": 0.95753125,
+            "MCSE": 0.0011273091038404947,
+            "bias": 0.0005177787751049079,
+            "MCSE_bias": 0.0006017086641616247,
+            "simultaneous_MC_CP95": [
+              0.9537108286164632,
+              0.9611359098757428
+            ],
+            "moment_diagnostics": {
+              "variance": 0.011585344075552813,
+              "fourth": 0.0004114697976280575,
+              "sixth": 0.000025953143311838566,
+              "planning_alternative_supported_descriptively": true
+            }
+          },
+          {
+            "score": 5,
+            "passed": true,
+            "gates": {
+              "fixed_R": true,
+              "coverage": true,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.94121875,
+            "worst_case_coverage": 0.94121875,
+            "MCSE": 0.001314911399586801,
+            "bias": -0.0013375515101888146,
+            "MCSE_bias": 0.0008889134935599216,
+            "simultaneous_MC_CP95": [
+              0.9367873458192761,
+              0.9454422583197054
+            ],
+            "moment_diagnostics": {
+              "variance": 0.025284560201853927,
+              "fourth": 0.0019453740604553852,
+              "sixth": 0.0002479128714329125,
+              "planning_alternative_supported_descriptively": true
+            }
+          },
+          {
+            "score": 6,
+            "passed": true,
+            "gates": {
+              "fixed_R": true,
+              "coverage": true,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.94609375,
+            "worst_case_coverage": 0.94609375,
+            "MCSE": 0.0012624623759516088,
+            "bias": -0.0036572362300439573,
+            "MCSE_bias": 0.0007552988656242613,
+            "simultaneous_MC_CP95": [
+              0.9418330951218925,
+              0.9501441682274381
+            ],
+            "moment_diagnostics": {
+              "variance": 0.018254673568849057,
+              "fourth": 0.001045551804271689,
+              "sixth": 0.00010453127328469742,
+              "planning_alternative_supported_descriptively": true
+            }
+          },
+          {
+            "score": 7,
+            "passed": true,
+            "gates": {
+              "fixed_R": true,
+              "coverage": true,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.946875,
+            "worst_case_coverage": 0.946875,
+            "MCSE": 0.0012537980597041747,
+            "bias": -0.004828385724471119,
+            "MCSE_bias": 0.00037631710007701583,
+            "simultaneous_MC_CP95": [
+              0.9426425572174867,
+              0.9508968303526848
+            ],
+            "moment_diagnostics": {
+              "variance": 0.004531524299372181,
+              "fourth": 0.000068557171980839,
+              "sixth": 0.0000020755747665675284,
+              "planning_alternative_supported_descriptively": true
+            }
+          }
+        ],
+        "scope": "Registered8scorepopulation/N/fixed64bootstrap algorithm, pointwiseintervals only; no generic/NEAT/kernel claim"
+      },
+      "EG_equipercentile_N1000": {
+        "passed": false,
+        "dataset_clusters": 32000,
+        "refusals": 0,
+        "endpoints": [
+          {
+            "score": 0,
+            "passed": true,
+            "gates": {
+              "fixed_R": true,
+              "coverage": true,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.9474375,
+            "worst_case_coverage": 0.9474375,
+            "MCSE": 0.0012475130245123737,
+            "bias": 0.003200059638174891,
+            "MCSE_bias": 0.0003553888022082483,
+            "simultaneous_MC_CP95": [
+              0.9432255229750222,
+              0.9514385939117838
+            ],
+            "moment_diagnostics": {
+              "variance": 0.004041512122319696,
+              "fourth": 0.000054796328000494565,
+              "sixth": 0.0000015444637384290772,
+              "planning_alternative_supported_descriptively": true
+            }
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "gates": {
+              "fixed_R": true,
+              "coverage": true,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.94865625,
+            "worst_case_coverage": 0.94865625,
+            "MCSE": 0.001233758124277287,
+            "bias": 0.000304159007144933,
+            "MCSE_bias": 0.0004127998968350703,
+            "simultaneous_MC_CP95": [
+              0.9444890652255927,
+              0.9526119648148326
+            ],
+            "moment_diagnostics": {
+              "variance": 0.005452749750710602,
+              "fourth": 0.00009137670935663024,
+              "sixth": 0.0000026010420230972223,
+              "planning_alternative_supported_descriptively": true
+            }
+          },
+          {
+            "score": 2,
+            "passed": true,
+            "gates": {
+              "fixed_R": true,
+              "coverage": true,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.94984375,
+            "worst_case_coverage": 0.94984375,
+            "MCSE": 0.0012201701905015044,
+            "bias": 0.011146067333933606,
+            "MCSE_bias": 0.0006609300077691231,
+            "simultaneous_MC_CP95": [
+              0.9457208172421563,
+              0.9537546404946112
+            ],
+            "moment_diagnostics": {
+              "variance": 0.01397807437695501,
+              "fourth": 0.0007746941060766827,
+              "sixth": 0.00008691679960690221,
+              "planning_alternative_supported_descriptively": false
+            }
+          },
+          {
+            "score": 3,
+            "passed": false,
+            "gates": {
+              "fixed_R": true,
+              "coverage": false,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.9095625,
+            "worst_case_coverage": 0.9095625,
+            "MCSE": 0.0016033278795021073,
+            "bias": 0.0009806653910906672,
+            "MCSE_bias": 0.000992663259029706,
+            "simultaneous_MC_CP95": [
+              0.9041932150697864,
+              0.9147389795960134
+            ],
+            "moment_diagnostics": {
+              "variance": 0.031531185686133445,
+              "fourth": 0.0027940193884118825,
+              "sixth": 0.0004077562941347491,
+              "planning_alternative_supported_descriptively": true
+            }
+          },
+          {
+            "score": 4,
+            "passed": true,
+            "gates": {
+              "fixed_R": true,
+              "coverage": true,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.953375,
+            "worst_case_coverage": 0.953375,
+            "MCSE": 0.0011786180800462173,
+            "bias": 0.0008538726047938552,
+            "MCSE_bias": 0.0005546495511308863,
+            "simultaneous_MC_CP95": [
+              0.94938741163349,
+              0.9571488410074361
+            ],
+            "moment_diagnostics": {
+              "variance": 0.00984404835010563,
+              "fourth": 0.0002986629135879322,
+              "sixth": 0.000015353635530136577,
+              "planning_alternative_supported_descriptively": true
+            }
+          },
+          {
+            "score": 5,
+            "passed": false,
+            "gates": {
+              "fixed_R": true,
+              "coverage": false,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.9703125,
+            "worst_case_coverage": 0.9703125,
+            "MCSE": 0.0009487994480549918,
+            "bias": 0.0015430791550745818,
+            "MCSE_bias": 0.0008775200767140232,
+            "simultaneous_MC_CP95": [
+              0.9670740034718429,
+              0.9733289659159454
+            ],
+            "moment_diagnostics": {
+              "variance": 0.024640557479672885,
+              "fourth": 0.002454658141884616,
+              "sixth": 0.0005851273202441353,
+              "planning_alternative_supported_descriptively": true
+            }
+          },
+          {
+            "score": 6,
+            "passed": true,
+            "gates": {
+              "fixed_R": true,
+              "coverage": true,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.96453125,
+            "worst_case_coverage": 0.96453125,
+            "MCSE": 0.001033981789185892,
+            "bias": -0.0033707741694792106,
+            "MCSE_bias": 0.0005464107879034473,
+            "simultaneous_MC_CP95": [
+              0.9610150060098429,
+              0.9678283166776608
+            ],
+            "moment_diagnostics": {
+              "variance": 0.00955377340764338,
+              "fourth": 0.00031037368654486525,
+              "sixth": 0.000026865498334224663,
+              "planning_alternative_supported_descriptively": true
+            }
+          },
+          {
+            "score": 7,
+            "passed": true,
+            "gates": {
+              "fixed_R": true,
+              "coverage": true,
+              "MCSE": true,
+              "bias": true,
+              "refusal": true
+            },
+            "coverage": 0.945375,
+            "worst_case_coverage": 0.945375,
+            "MCSE": 0.0012703680963860966,
+            "bias": -0.006894979123423779,
+            "MCSE_bias": 0.00047459621678391594,
+            "simultaneous_MC_CP95": [
+              0.941088604369859,
+              0.9494515045271692
+            ],
+            "moment_diagnostics": {
+              "variance": 0.007207504965970397,
+              "fourth": 0.00018229320584153472,
+              "sixth": 0.000009593114226479988,
+              "planning_alternative_supported_descriptively": false
+            }
+          }
+        ],
+        "scope": "Registered8scorepopulation/N/fixed64bootstrap algorithm, pointwiseintervals only; no generic/NEAT/kernel claim"
+      }
+    },
+    "CPU_seconds": 1080.8322535980005,
+    "new_R": 0,
+    "new_item_calibrations": 0,
+    "all_profiles_passed": false,
+    "no_historical_promotion_without_scope_and_production": true
+  },
+  "raw_artifact": {
+    "id": 16111639526,
+    "zip_sha256": "9b37b0a1ed4eb81da7a3aa5e9dd092d2ff7100f562d854d2d4e5e73f525df034"
+  },
+  "summary_artifact": {
+    "id": 16111963785,
+    "zip_sha256": "92fc72ed61b4dea45c7d3f978f64490d5e3347b9fab199f1788140592fbf827d"
+  },
+  "source": "1d983b9ab15fd84cba9ef2075be2ec9fa8b08f07",
+  "no_historical_promotion": true
+}

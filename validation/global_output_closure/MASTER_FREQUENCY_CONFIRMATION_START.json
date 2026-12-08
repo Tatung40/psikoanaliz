@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "status": "PROSPECTIVE_AMENDMENT_AND_START_BEFORE_ANY_CONFIRMATION_OUTCOMES",
+  "parent_protocol": "MASTER_FREQUENCY_PROTOCOL.json",
+  "pilot_run": 47932561889,
+  "pilot_source": "cc6e29da5c7f0a6f44176d5345a449d27be82525",
+  "pilot_raw_artifact": 16108229892,
+  "pilot_comparison_artifact": 16109657566,
+  "all_pilot_numerical_gates_passed": true,
+  "amendment": "Replace PLANNED R5000 by fixedR32000perN BEFOREconfirmation, for conservative whole-family bias/precision power planning; no threshold change/no optional extension. No previous confirmation data exist.",
+  "N": [
+    300,
+    1000
+  ],
+  "R_per_N": 32000,
+  "profiles": [
+    "SG_linear",
+    "SG_equipercentile",
+    "EG_equipercentile"
+  ],
+  "independent_study_clusters": 64000,
+  "point_endpoints": 48,
+  "workers": 2,
+  "CPU_reservation": 2100,
+  "worker_CPU_limit": 950,
+  "new_R": 0,
+  "measured_pipeline_per_cluster_CPU": 0.01599855299999997,
+  "conservative_CPU_prediction": 1655.8610879999972,
+  "power": {
+    "type": "Prospective conditional power, NOT an unconditional mathematical guarantee for every population.",
+    "stated_alternative": "For each returned point-error endpoint: |true bias|<=.005, variance<=1, centered4thmoment<=10, centered6thmoment<=100; truecoverage.95,refusalprobability<=.001. No claim near acceptance boundaries. Check/report observed moment diagnostics; never manufacture verified population moments from pilot.",
+    "bias_derivation": "For n32000, on S²<=2 and |meanerror-mu|<=t=.05-.005-2.576sqrt(2/n), the frozenbiasgatepasses. Var(S²)<=mu4/n implies P(S²>2)<=10/n. E(meanerror-mu)^6 <=[100n+250n(n-1)+15n(n-1)(n-2)]/n^6, so sixthmomentMarkovmeanfailure<=that/t^6. Sum over48 endpoints <.12. Coverage andrefusalBernstein failurebounds add negligible probability understatedalternative. Jointpower>.88 WITHOUTendpointindependence, conditionalonmomentalternative. These are planning assumptions, not proven DGP moment bounds.",
+    "degeneracy": "Allmarginalpopulationmasses<=.25. Probability any frequencytable/innerbootstrap collapses allresponses into onecategory bounded by binomial Chernoff split atfrequency.5:8*[exp(-N*KL(.5||.25))+.5^N] perdraw. Countallregistered draws; no silentfailuredeletion. Other numericalrefusals remain explicit.",
+    "no_uniform_power_claim": true
+  },
+  "bias_definition": "AllR originalpoint estimates included whenever finite, even ifSEErefuses. IfANYpointestimate undefined, biasgateFAIL for thatprofile/design; no zero/substitute/conditionaldiscard. Everyrefusal countsuncovered andworstcasecoveragebothways.",
+  "gates_unchanged": true,
+  "raw_before_evaluation": true,
+  "seed_streams_frozen_in_parent": true,
+  "no_repeated_R": true
+}

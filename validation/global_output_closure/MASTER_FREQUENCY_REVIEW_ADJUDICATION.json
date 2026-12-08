@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "reviewed_head": "de7e586dbd3137c4b71b8dfa855ed50e22f92de7",
+  "findings": [
+    {
+      "thread": "PRRT_kwDOVMGsys7A8rMy",
+      "disposition": "CONFIRMED SOFTWARE INPUT VALIDATION DEFECT",
+      "fix": "Required x/y column guard before qualified-frequency producer; same ValueError as existing SG path. Three malformed-column regression cases; no computation."
+    },
+    {
+      "thread": "PRRT_kwDOVMGsys7A8rM4",
+      "disposition": "INTENTIONAL CONSERVATIVE FAILURE ACCOUNTING, NOT ESTIMATOR DEFECT",
+      "reason": "An already-attempted interrupted case remains a refusal; missing point fails bias gate. Recalculating it would replace a failed attempt and violate frozen no-failure-omission/no-seed-replacement accounting. Original confirmation completed all64000clusters with zero refusals, so this path did not affect its results.",
+      "protocol": "MASTER_FREQUENCY_PROTOCOL.json: confirmation.frozen_stopping/gates.refusal; MASTER_FREQUENCY_CONFIRMATION_START.json: bias_definition. Prospective source1d983b and preserved checkpoints explicitly forbid repeating interrupted attempts."
+    }
+  ],
+  "scientific_source_changed": false,
+  "thresholds_changed": false,
+  "R_or_MC_repeated": false,
+  "canonical_archive": "Original exact bytes and prior source snapshot retained; narrow input guard changes no statistical output, API signature, scope mapping or certification.",
+  "CPU_seconds_added": 0
+}

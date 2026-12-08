@@ -1,0 +1,63 @@
+{
+  "source": "0c1574b2e0116df1102bd34ce59e5342bf412f19",
+  "run": "47949002608",
+  "preserved_original_commit": "265b580cc7375507d41d4492f8130fef181e3701",
+  "prior_manifests": {
+    "MASTER_CANONICAL_ARCHIVE.json": "888e525e2c977aba72fc8ff93a5a1bdbfd3c826a7ee5ea850ac9a1cf1e17ba75",
+    "MASTER_SECOND_CANONICAL_ARCHIVE.json": "95b08c3821053d352cf6a6a74f72072de43411cf65f37a6f301dfb1ebe263a9b",
+    "MASTER_THIRD_CANONICAL_ARCHIVE.json": "8e84ddb6d54b3cdec9216c1afa76884ea6faa410d71c83184c5a252bd2e8b19c",
+    "MASTER_FOURTH_CANONICAL_ARCHIVE.json": "603ae4d94c20479fd0cceb98ddc1554b3f5bed6232ca14e2d257a0abf1c2ada1"
+  },
+  "files": {
+    "docs/UI_TECHNICAL_NOTES.md": {
+      "bytes": 12835,
+      "sha256": "0a9bf59588a9d79c9c565f1d93a2cf1e3d3036c6c5d37fd0f4810fa4e9268e56",
+      "git_blob_sha1": "6201f4a088afd979eebbba3bf12288936f939f04"
+    },
+    "validation/REPRODUCIBLE_ANALYSIS_INVENTORY.json": {
+      "bytes": 18066,
+      "sha256": "0e4a0d7b6850e8def0fd43bbeeb244f6acea6c80b846c29c5d35b0d5da72a158",
+      "git_blob_sha1": "daa7ded2b701b2ae2a4bb02ca5d3a3cf67877a61"
+    },
+    "validation/global_output_closure/MASTER_INVENTORY.json": {
+      "bytes": 636293,
+      "sha256": "309379372e320e2bebf782af60fdab2384421da34a487f8487834868902adf2d",
+      "git_blob_sha1": "b8b67087c4d885715ecb48c0299a0277a680ffed"
+    },
+    "validation/global_output_closure/MASTER_INVENTORY.csv": {
+      "bytes": 378069,
+      "sha256": "fc824b741d56cc661ea20c191468b3fda2f47e8bbdc5e695a12b09ddba62f016",
+      "git_blob_sha1": "1e94f35c0d70e23157a4392c265892e3bad37a90"
+    },
+    "validation/global_output_closure/MASTER_EXPANDED_INVENTORY.json": {
+      "bytes": 54295,
+      "sha256": "f5259539dfecfc03cc4d928b93e534c42c85dc3af21767d6b393920996d86ee7",
+      "git_blob_sha1": "073a0ceec53713b0bb9a5a9a4d96cbf18c776738"
+    },
+    "validation/global_output_closure/MASTER_FREQUENCY_RECOVERED_CELLS.json": {
+      "bytes": 3199,
+      "sha256": "16dd7bd7f36e5d439d7522c1dc6a678a50276d224a0155a2a2162d761d3ab759",
+      "git_blob_sha1": "85ab7c05d2c33b8433bfc5eddbe5d6a974aa4901"
+    },
+    "validation/global_output_closure/MASTER_FREQUENCY_STATE.json": {
+      "bytes": 1215,
+      "sha256": "ca45acd85f84d29d0c100d39e62d99dc145300a48bca7f93f0c47c4ef1c298ee",
+      "git_blob_sha1": "1bebd0f6feb1b97f8de962bf6218b439fe43bfe3"
+    },
+    "validation/global_output_closure/MASTER_FREQUENCY_REPORT.md": {
+      "bytes": 2345,
+      "sha256": "14746003e2a7ef9c05e02f8c9a538d94bf470e06e6dd817bf4b6670b9e552800",
+      "git_blob_sha1": "319604a4342dfec3764dd59a25ac3d32c17a8ffc"
+    },
+    "validation/global_output_closure/MASTER_FREQUENCY_SOURCE_CENSUS_SUMMARY.json": {
+      "bytes": 208,
+      "sha256": "799ee716723fcb86797f6f5351c52f28f1fb93cfb61ddf1ec371d0987b26f46f",
+      "git_blob_sha1": "c5843637d8bad9335979ad2459176c185f59794b"
+    },
+    "validation/global_output_closure/MASTER_FREQUENCY_CURRENT_IMPORT_SUMMARY.json": {
+      "bytes": 927,
+      "sha256": "d79b3e75afd582056eef354569139c2ed7675d9d5aabd923a45c0232b9504533",
+      "git_blob_sha1": "64077ee0e836cb45e0d764951486c5a3037e79bc"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+name: Global parity frequency fixed-R shared bootstrap coverage
+on:
+  push:
+    branches: [development/global-r-parity-frequency]
+    paths: ['validation/global_output_closure/MASTER_FREQUENCY_CONFIRM_REQUEST.json']
+permissions: {contents: read, actions: read}
+env: {PYTHONPATH: '.', OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1'}
+jobs:
+  fixed-R-confirmation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: python -m pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: global-parity-frequency-pilot-raw
+          run-id: 47932561889
+          github-token: ${{ github.token }}
+          path: validation-output/master/frequency_pilot
+      - run: python validation/global_output_closure/frequency_confirmation.py run
+      - name: Preserve frequency-level raw BEFORE statistical evaluation
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: global-parity-frequency-confirmation-raw
+          path: |
+            validation-output/master/frequency_confirmation/worker0.jsonl
+            validation-output/master/frequency_confirmation/worker1.jsonl
+            validation-output/master/frequency_confirmation/WORKER0_STATE.json
+            validation-output/master/frequency_confirmation/WORKER1_STATE.json
+            validation-output/master/frequency_confirmation/PENDING_WORKER0.json
+            validation-output/master/frequency_confirmation/PENDING_WORKER1.json
+            validation-output/master/frequency_confirmation/EXECUTION.json
+          if-no-files-found: error
+      - run: python validation/global_output_closure/frequency_confirmation.py evaluate
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: global-parity-frequency-confirmation-summary
+          path: validation-output/master/frequency_confirmation/SUMMARY.json
+          if-no-files-found: warn
