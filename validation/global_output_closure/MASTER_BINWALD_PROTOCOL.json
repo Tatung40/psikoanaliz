@@ -1,0 +1,38 @@
+{
+ "schema": 1,
+ "id": "BINARY_PARTIAL_WALD_V1",
+ "status": "PREREGISTERED_BEFORE_ANY_SIMULATION",
+ "baseline": "f9e0dc8bdd6c4c35349c28e3ec90f07b51965078",
+ "authorization": "User-authorized autonomous Python MC campaign, 14400 CPU-s allowance (2026-12-08), separate from the 3378.656 s scientific ledger.",
+ "template": "MASTER_FOURTH_PCM_WALD_PROTOCOL.json (Codex); gates verbatim from validation/p4_confirm/PROTOCOL.json via that protocol",
+ "historical_parents": [
+  "IRT|1PL_fixed|ML|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
+  "IRT|1PL_fixed|MAP|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
+  "IRT|1PL_common|ML|regular_partial_outside_registered_inference_scope|item_a_Wald_CI95",
+  "IRT|1PL_common|ML|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
+  "IRT|1PL_common|MAP|regular_partial_outside_registered_inference_scope|item_a_Wald_CI95",
+  "IRT|1PL_common|MAP|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
+  "IRT|2PL|ML|regular_partial_outside_registered_inference_scope|item_a_Wald_CI95",
+  "IRT|2PL|ML|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
+  "IRT|2PL|MAP|regular_partial_outside_registered_inference_scope|item_a_Wald_CI95",
+  "IRT|2PL|MAP|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95"
+ ],
+ "claim_type": "QUALIFIED SUB-SCOPE ONLY (registered truth/N/J/mask). counts_as_historical_promotion=false; parents stay UNSUPPORTED RUNTIME. Policy D rule 5: no generalization.",
+ "registered_profiles": {
+  "note": "Exactly the R-validated production shapes, GH61/max_iter1000/tol1e-8, and the original response-independent mask np.random.default_rng(2026120502).random((N,J))<.05 (U_EVIDENCE partial_* profiles). Truth = Native partial ML center of the original fixture (R-validated, U_EVIDENCE SE gap<=1.9e-9), rounded 1e-6, fixed before simulation.",
+  "1PL_fixed": {"N": 1000, "J": 10, "free": "b", "truth": [-1.551445, -1.509009, -0.839351, -0.532397, -0.271951, 0.258281, 0.495178, 1.197384, 1.371168, 1.777381]},
+  "1PL_common": {"N": 1000, "J": 10, "free": "a(common),b", "truth": [0.942065, -1.628171, -1.583143, -0.880365, -0.558259, -0.285274, 0.270749, 0.51978, 1.255797, 1.438356, 1.865223]},
+  "2PL": {"N": 1200, "J": 10, "free": "a,b", "truth": [1.237512, 1.739584, 0.95209, 1.652652, 1.404781, 1.779343, 1.207794, 0.686231, 0.606742, 1.915835, -1.563998, -1.572472, -1.091706, -0.639548, -0.290196, 0.182078, 0.517661, 0.989143, 1.482661, 1.704021]},
+  "latent": "independent N(0,1)",
+  "generation": "P=logistic(a(theta-b)); y=1[u<P]; then mask applied; dataset with any item lacking both observed categories is a refusal (counted uncovered)."
+ },
+ "estimators": {"ML": "core.irt_masked_univariate.fit_partial(estimation='ML')", "MAP": "fit_partial(estimation='MAP'): 1PL_fixed b~N(0,2); common/2PL a~LogNormal(0,.5) per item", "shared_cluster": "ML and MAP fitted on the same dataset; each (profile,estimator,block) is evaluated separately"},
+ "interval": "estimate +/-1.96*sqrt(diag(I_obs^-1)) with I_obs from validation/global_output_closure/binwald_information.py (exact Louis + exact prior Hessian, all cross blocks).",
+ "kernel_equivalence_prior_to_protocol": "Fixture centers, all 6 profile/estimator combos: SE gap<=1.13e-9, standardized covariance<=2.53e-8 versus unchanged production numerical kernel (R-validated). Recorded for transparency; formal pilot gates below.",
+ "refusal_rules": "Production curvature gates reproduced: converged, n_parameters, N(0,1) latent, interior |b|<5.9999 and a in(.1001,4.9999), logLik identity 1e-6, score_per_person<=1e-5, PD, condition<=1e8, Richardson stability<=.001, Louis-Richardson identity<=.001. Any failure = refusal = all block parameters uncovered. No retries, seed replacement or dropping.",
+ "pilot": {"datasets": "1 per profile, seed SeedSequence([20261208,7301,0,profile_index])", "Native": "ML and MAP fit + analytic kernel + unchanged production numerical kernel", "R": "validation/mega_scientific_closure/univariate_reference.R UNCHANGED (actual mirt1.48 probtrace/numDeriv) at each Native center: 6 R runs", "gates": {"center": 1e-12, "probability": 1e-10, "Jacobian": 1e-08, "score_per_person": 1e-05, "condition": 100000000, "SE_absolute_relative": "1e-5+.001*|R|", "standardized_covariance": 0.001, "Richardson_stability": 0.001, "analytic_vs_production_SE": "1e-5+.001*|production|"}, "role": "R parity and CPU only; never counted toward confirmation.", "per_R_CPU_cap": 75, "CPU_reserve": 600},
+ "confirmation": {"status": "NOT_AUTHORIZED_UNTIL_PILOT_PASSES_AND_SEPARATE_START_COMMIT", "R": 5000, "seed": "SeedSequence([20261208,7301,1,profile_index,replicate])", "unit": "one independent dataset = one cluster", "gates": {"coverage_block": [0.925, 0.975], "simultaneous": "coverage +/-2.690*dataset-cluster MCSE within [.925,.975] (original 7-block Bonferroni multiplier preserved)", "MCSE": 0.004, "refusal": 0.01, "denominator": "all block parameters of all 5000 datasets; refusals uncovered"}, "execution_gate": "Conservative 1.5*pilot per-dataset CPU*5000+120 per profile; profiles admitted in fixed order 1PL_common, 2PL, 1PL_fixed while cumulative prediction <= 14400 - pilot CPU. Order fixed now, not by observed coverage.", "stopping": "Fixed R; no interim acceptance, extension or favourable retry; infra/budget termination = INCOMPLETE, zero qualification."},
+ "power_note": "Same bounded-variance argument as PCM protocol; no boundary power claim.",
+ "historical_failures_preserved": "All P1/MAP/4PL Wald failures and closed restrictions remain; this campaign does not reopen 3PL/4PL or complete-data MAP.",
+ "threshold_relaxations": 0, "new_historical_promotions_possible": 0
+}
