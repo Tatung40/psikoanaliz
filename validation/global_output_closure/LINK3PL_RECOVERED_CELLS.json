@@ -1,0 +1,44 @@
+[
+  {
+    "cell_id": "Equating|3PL|Haebara|matched_anchor_complete|link_SE_A",
+    "stable_cell_id": "h699:a48d24fd4f11312e770d",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "new_scope": false
+  },
+  {
+    "cell_id": "Equating|3PL|Haebara|matched_anchor_complete|link_SE_B",
+    "stable_cell_id": "h699:844ca1b14bcbf5478cb4",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "new_scope": false
+  },
+  {
+    "cell_id": "Equating|3PL|Haebara|matched_anchor_complete|link_covariance_AB",
+    "stable_cell_id": "h699:ba6ecd4dd3dbc99f391b",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "new_scope": false
+  },
+  {
+    "cell_id": "Equating|3PL|Stocking-Lord|matched_anchor_complete|link_SE_A",
+    "stable_cell_id": "h699:7fe88022cb5863e7ae85",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "new_scope": false
+  },
+  {
+    "cell_id": "Equating|3PL|Stocking-Lord|matched_anchor_complete|link_SE_B",
+    "stable_cell_id": "h699:17e4fe61119149e984f8",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "new_scope": false
+  },
+  {
+    "cell_id": "Equating|3PL|Stocking-Lord|matched_anchor_complete|link_covariance_AB",
+    "stable_cell_id": "h699:67b673cc97bb1965434e",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "new_scope": false
+  }
+]
