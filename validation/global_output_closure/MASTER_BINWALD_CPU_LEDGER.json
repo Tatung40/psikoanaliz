@@ -27,5 +27,29 @@
  "local_development_CPU_note": "Local kernel verification/smoke tests (<60 CPU-s) not separately metered; disclosed in BINWALD_CONFIRMATION_START.json",
  "spent_CPU_seconds": 10389.100011588,
  "remaining_CPU_seconds": 4010.8999884120003,
- "separate_scientific_ledger": "MAP3PL_CPU_LEDGER.json remaining 3378.6558961639994 (unchanged)"
+ "separate_scientific_ledger": "MAP3PL_CPU_LEDGER.json remaining 3378.6558961639994 (unchanged)",
+ "amendment_1": {
+  "authorized_CPU_seconds": 7200,
+  "authorized": "user 2026-12-08 21:34",
+  "runs": [
+   {
+    "run": 48131918639,
+    "case": "1PL_common",
+    "CPU_seconds": 1517.159773509
+   },
+   {
+    "run": 48131918639,
+    "case": "2PL",
+    "CPU_seconds": 2328.395182015
+   },
+   {
+    "run": 48131918639,
+    "case": "1PL_fixed",
+    "CPU_seconds": 43.167341656999994
+   }
+  ],
+  "spent": 3888.722297181,
+  "remaining": 3311.277702819
+ },
+ "path_A_CPU_seconds": 0
 }
