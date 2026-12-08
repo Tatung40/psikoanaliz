@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "protocol": "MAP4PL_V2_PROTOCOL.json",
+ "run": 48176736423,
+ "job": 147868651140,
+ "passed": false,
+ "verdict": "FAIL at calibration parameter gate (.900 > .001); score at R point 2.11/person",
+ "R_optim": {
+  "value": 22156.8158796532,
+  "convergence": 0,
+  "message": "NLOPT_FTOL_REACHED: Optimization stopped because ftol_rel or ftol_abs (above) was reached.",
+  "counts": [
+   3,
+   218
+  ],
+  "seconds": 20.346,
+  "API": "nloptr NLOPT_LD_SLSQP (RECOVERY3PL precedent); independent analytic 4PL posterior score audited vs numDeriv; actual mirt1.48 probtrace + stats priors; 1/N scaling; cold start a=1,b=0,c=.2,d=.8; unchanged original bounds; same 1e100 non-finite convention"
+ },
+ "R_diagnostics": {
+  "convergence": 0,
+  "parameter_gap": 0.900280614902971,
+  "objective_gap": 9.24205415614779,
+  "score_at_R": 2.110899774005,
+  "score_at_native": 1.417202460847e-07,
+  "center_gap": 0,
+  "likelihood_identity": 3.63797880709171e-12,
+  "prior": "a~LogNormal(0,.5), b~N(0,2), c~Beta(2,8), d~Beta(8,2) (mirt1.2 default_priors('4PL'))",
+  "new_R_calibrations": 1
+ },
+ "R_score_audit": {
+  "ICC_vs_probtrace": 2.22e-16,
+  "analytic_vs_numDeriv": [
+   7.46e-07,
+   2.46e-06
+  ]
+ },
+ "CPU_seconds": 61.053398,
+ "diagnosis": "Barrier path-fragility: the physical-coordinate box contains c=0 and d=1 where Beta priors are -Inf; SLSQP trial points hit the 1e100 sentinel (15 times in an NLopt-2.11 Python reproduction of the same algorithm/settings, which happened to reach gap 6.9e-4 while R stopped far away: chaotic dependence on rounding). The sentinel is a discontinuity, not a valid objective/gradient. Independent analytic R score itself verified (above)."
+}
