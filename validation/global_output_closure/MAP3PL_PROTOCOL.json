@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "status": "PROSPECTIVE BEFORE NEW MAP REFERENCE",
+  "base": "eb02109d92f88d164e779af4c823ca2a4d817bcf",
+  "targets": [
+    {
+      "cell_id": "IRT|3PL|MAP|regular_partial_outside_registered_inference_scope|item_a_curvature_SE",
+      "stable_cell_id": "h699:adc543494f257998a3a9",
+      "before": "UNSUPPORTED RUNTIME"
+    },
+    {
+      "cell_id": "IRT|3PL|MAP|regular_partial_outside_registered_inference_scope|item_b_curvature_SE",
+      "stable_cell_id": "h699:c575dae6ba8019e2ac0c",
+      "before": "UNSUPPORTED RUNTIME"
+    },
+    {
+      "cell_id": "IRT|3PL|MAP|regular_partial_outside_registered_inference_scope|item_c_curvature_SE",
+      "stable_cell_id": "h699:f01acf517bbf7db00aab",
+      "before": "UNSUPPORTED RUNTIME"
+    }
+  ],
+  "new_scopes": 0,
+  "archived": {
+    "run": 47541868939,
+    "artifact": 15942002564,
+    "name": "mega-univariate-R-raw",
+    "zip_sha256": "ef15d9a0687d8cb9838b8fc5afc812deb421b0b3c4e44a4c3171f2493f5d8150",
+    "case": "partial_3PL_MAP",
+    "Native_refits": 0
+  },
+  "negative_evidence_preserved": "Old numeric-gradient R calibration parameter gate failed; no identical L-BFGS-B retry.",
+  "scope": "Original N3000/J12 partial3PL MAP/GH61/N01/max1000tol1e-8 and ORIGINAL physical priors a LogNormal(0,.5),b N(0,2),c Beta(2,8). POSTERIOR CURVATURE SD only, not posterior distribution SD or sampling SE/CI/coverage.",
+  "new_mechanism": "ONE independent cold actual-mirt1.48 analytic-score direct SLSQP. Positive1/N objective scaling. Optimize ORIGINAL PHYSICAL logposterior composed with exact c=logistic(eta) on eta<=0; a,b unchanged. Beta(2,8) density zero at c=0, so finite-density domain is c in (0,.5], bijective onto eta in (-Inf,0]. NO density Jacobian added. Original physical bounds/priors/estimand unchanged.",
+  "analytic_prior_score": [
+    "-(1+4log(a))/a",
+    "-b/4",
+    "1/c-7/(1-c)"
+  ],
+  "audit": "Verify identical MAP/ML observed response-file hash before reusing completed cold ML observed-score audit; independently numDeriv-audit prior score at cold/NativeMAP; combined cold error and actual full NativeMAP posterior gradient error<=1e-5; objective1e-6.",
+  "R": {
+    "algorithm": "NLOPT_LD_SLSQP",
+    "independent_physical_cold": {
+      "a": 1,
+      "b": 0,
+      "c": 0.2
+    },
+    "maxeval": 2000,
+    "maxtime": 90,
+    "xtol_rel": 1e-10,
+    "ftol_rel": 1e-12,
+    "accepted_status": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "CPU_cap": 180,
+    "wall_cap": 240
+  },
+  "information": "ALL36physical observed posterior crossblocks via two Richardson Jacobians of physical posterior score, d.01/.005,eps.001/.0005,r4; symmetry additionally checked. SAME Native saved mode. No projection/diagonal/pseudoinverse/covariance/estimand substitution.",
+  "gates": {
+    "calibration_parameter": 0.001,
+    "calibration_objective": 0.001,
+    "score_per_person": 0.00001,
+    "center": 1e-12,
+    "Jacobian": 1e-8,
+    "probability": 1e-10,
+    "SE": "1e-5+.001absR",
+    "full_standardized_covariance": 0.001,
+    "positive_definite": true,
+    "condition": 100000000,
+    "Richardson_stability": 0.001
+  },
+  "reservation_CPU_seconds": 200,
+  "new_Native_fits": 0,
+  "new_MC": 0,
+  "max_new_R_calibrations": 1,
+  "retry": false,
+  "raw_before_comparison": true,
+  "privacy": "Only explicit item-only records; responses,CONFIG,mask,stdout remain runner-local",
+  "success": "Scientific numerical PASS awaits real production/canonical/eligible PR/mainGREEN. Do not count original cells until evidence and exact scope/production pass."
+}

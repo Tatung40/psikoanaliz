@@ -1,0 +1,34 @@
+{
+  "execution": {
+    "new_Native_fits": 0,
+    "new_MC": 0,
+    "new_R_process_attempts": 1,
+    "new_R_optimizer_attempts": 1,
+    "reservation_CPU_seconds": 200,
+    "source": "a6fc6e98c72e297e0fe07ac87f524ee558ec242c",
+    "run": "48065292654",
+    "returncode": 0,
+    "completed_R_calibrations": 1,
+    "CPU_seconds": 17.228443448,
+    "wall_seconds": 17.124383268000003
+  },
+  "comparison": {
+    "passed": false,
+    "numerical_only": true,
+    "uncertainty_estimand": "Posterior curvature SD at physical MAP mode, NOT sampling SE/coverage",
+    "new_scopes": 0,
+    "merged_cells": 0,
+    "reference_error": "rscore <= 1e-05 is not TRUE",
+    "gates": {
+      "execution": true,
+      "Native": true,
+      "R": false
+    },
+    "CPU_seconds": 17.321672645,
+    "scientifically_validated_awaiting_production": false
+  },
+  "run": 48065292654,
+  "raw_artifact": 16169581964,
+  "comparison_artifact": 16169776533,
+  "old_failure_preserved": true
+}

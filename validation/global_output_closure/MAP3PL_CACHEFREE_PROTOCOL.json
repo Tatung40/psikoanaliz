@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "status": "PROSPECTIVE; BEFORE EXECUTION",
+  "parent_protocol": "MAP3PL_ROOT_PROTOCOL.json",
+  "parent_failure": "MAP3PL_ROOT_FAILURE.json",
+  "targets": [
+    "IRT|3PL|MAP|regular_partial_outside_registered_inference_scope|item_a_curvature_SE",
+    "IRT|3PL|MAP|regular_partial_outside_registered_inference_scope|item_b_curvature_SE",
+    "IRT|3PL|MAP|regular_partial_outside_registered_inference_scope|item_c_curvature_SE"
+  ],
+  "reuse": {
+    "archived_Newton_point": "R_ROOT_RAW.json x, artifact map3pl-root-item-raw run 48068829760",
+    "preparation": "R_ROOT_PREPARATION.json same artifact",
+    "calibration": "map3pl-item-raw run 48065292654",
+    "native": "mega-univariate-R-raw run 47541868939"
+  },
+  "method": "Cache-free evaluation of the PHYSICAL posterior score/objective at the archived point. nleqslv's documented termcd=1 condition (max|fvec|<=ftol, ftol=1e-5 as actually passed) is evaluated on the cache-free fvec; the archived termcd=4 is recorded as invalidated, not reinterpreted.",
+  "acceptance": "integrity<=1e-12; iterations<=1; cache-free max score/N<=1e-5; max step<=.001; posterior nondecrease within1e-10; strict original bounds; then ALL unchanged MAP3PL_PROTOCOL Native/R calibration and full36 information gates and unchanged compare gates (SE 1e-5+.001|SE|, standardized covariance .001, probability 1e-10, center 1e-12, Jacobian 1e-8, score 1e-5, condition 1e8, stability .001, calibration gaps .001).",
+  "new_R_root_calls": 0,
+  "new_cold_R_fits": 0,
+  "new_Native_fits": 0,
+  "new_MC": 0,
+  "no_second_step": true,
+  "no_retry": true,
+  "reservation_CPU_seconds": 60,
+  "on_failure": "Record verbatim; no rerun; switch cluster."
+}

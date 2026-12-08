@@ -17,8 +17,8 @@
     "REQUIRES INFERENTIAL VALIDATION": 101,
     "NOT APPLICABLE": 8,
     "METHODOLOGICALLY UNDEFINED": 13,
-    "AVAILABLE WITH LIMITED EVIDENCE": 212,
-    "UNSUPPORTED RUNTIME": 45,
+    "AVAILABLE WITH LIMITED EVIDENCE": 215,
+    "UNSUPPORTED RUNTIME": 42,
     "REQUIRES NUMERICAL VALIDATION": 10
   },
   "changed_to_limited": 71,
@@ -2062,15 +2062,16 @@
       "data_condition": "regular_partial_outside_registered_inference_scope",
       "output": "item_a_curvature_SE",
       "before": "UNSUPPORTED RUNTIME",
-      "after": "UNSUPPORTED RUNTIME",
-      "reason": "Incomplete item calibration is rejected by the adapter. MAP1/2 SE is explicitly gated pending validation (vcov may exist); other complete-data curvature is available with limits.",
-      "evidence": "core/irt_binary_inference.py",
+      "after": "AVAILABLE WITH LIMITED EVIDENCE",
+      "reason": "Cache-free independent R verification of the archived single Newton point of the cold mirt1.48 MAP calibration (no refit, no second step; documented nleqslv termcd1 criterion on physical score) and full36 observed posterior-curvature covariance passed unchanged gates; actual production, exports and fresh replay passed. Only N3000/J12/GH61/MAP default 3PL priors partial binary profile with runtime stationarity/PD/conditioning/stability/interior guards. Numerical posterior-curvature SD only; no sampling coverage/Wald/4PL/EAP promotion.",
+      "evidence": "validation/global_output_closure/MAP3PL_INFORMATION_EVIDENCE.json;MAP3PL_PRODUCTION_EVIDENCE.json",
       "validation_layer": "numerical",
       "availability_scope": "regular_partial_outside_registered_inference_scope",
       "cell_id": "IRT|3PL|MAP|regular_partial_outside_registered_inference_scope|item_a_curvature_SE",
       "stable_cell_id": "h699:adc543494f257998a3a9",
       "before_second_tranche": "UNSUPPORTED RUNTIME",
-      "before_third_tranche": "UNSUPPORTED RUNTIME"
+      "before_third_tranche": "UNSUPPORTED RUNTIME",
+      "before_map3pl": "UNSUPPORTED RUNTIME"
     },
     {
       "module": "IRT",
@@ -2096,15 +2097,16 @@
       "data_condition": "regular_partial_outside_registered_inference_scope",
       "output": "item_b_curvature_SE",
       "before": "UNSUPPORTED RUNTIME",
-      "after": "UNSUPPORTED RUNTIME",
-      "reason": "Incomplete item calibration is rejected by the adapter. MAP1/2 SE is explicitly gated pending validation (vcov may exist); other complete-data curvature is available with limits.",
-      "evidence": "core/irt_binary_inference.py",
+      "after": "AVAILABLE WITH LIMITED EVIDENCE",
+      "reason": "Cache-free independent R verification of the archived single Newton point of the cold mirt1.48 MAP calibration (no refit, no second step; documented nleqslv termcd1 criterion on physical score) and full36 observed posterior-curvature covariance passed unchanged gates; actual production, exports and fresh replay passed. Only N3000/J12/GH61/MAP default 3PL priors partial binary profile with runtime stationarity/PD/conditioning/stability/interior guards. Numerical posterior-curvature SD only; no sampling coverage/Wald/4PL/EAP promotion.",
+      "evidence": "validation/global_output_closure/MAP3PL_INFORMATION_EVIDENCE.json;MAP3PL_PRODUCTION_EVIDENCE.json",
       "validation_layer": "numerical",
       "availability_scope": "regular_partial_outside_registered_inference_scope",
       "cell_id": "IRT|3PL|MAP|regular_partial_outside_registered_inference_scope|item_b_curvature_SE",
       "stable_cell_id": "h699:c575dae6ba8019e2ac0c",
       "before_second_tranche": "UNSUPPORTED RUNTIME",
-      "before_third_tranche": "UNSUPPORTED RUNTIME"
+      "before_third_tranche": "UNSUPPORTED RUNTIME",
+      "before_map3pl": "UNSUPPORTED RUNTIME"
     },
     {
       "module": "IRT",
@@ -2130,15 +2132,16 @@
       "data_condition": "regular_partial_outside_registered_inference_scope",
       "output": "item_c_curvature_SE",
       "before": "UNSUPPORTED RUNTIME",
-      "after": "UNSUPPORTED RUNTIME",
-      "reason": "Incomplete item calibration is rejected by the adapter. MAP1/2 SE is explicitly gated pending validation (vcov may exist); other complete-data curvature is available with limits.",
-      "evidence": "core/irt_binary_inference.py",
+      "after": "AVAILABLE WITH LIMITED EVIDENCE",
+      "reason": "Cache-free independent R verification of the archived single Newton point of the cold mirt1.48 MAP calibration (no refit, no second step; documented nleqslv termcd1 criterion on physical score) and full36 observed posterior-curvature covariance passed unchanged gates; actual production, exports and fresh replay passed. Only N3000/J12/GH61/MAP default 3PL priors partial binary profile with runtime stationarity/PD/conditioning/stability/interior guards. Numerical posterior-curvature SD only; no sampling coverage/Wald/4PL/EAP promotion.",
+      "evidence": "validation/global_output_closure/MAP3PL_INFORMATION_EVIDENCE.json;MAP3PL_PRODUCTION_EVIDENCE.json",
       "validation_layer": "numerical",
       "availability_scope": "regular_partial_outside_registered_inference_scope",
       "cell_id": "IRT|3PL|MAP|regular_partial_outside_registered_inference_scope|item_c_curvature_SE",
       "stable_cell_id": "h699:f01acf517bbf7db00aab",
       "before_second_tranche": "UNSUPPORTED RUNTIME",
-      "before_third_tranche": "UNSUPPORTED RUNTIME"
+      "before_third_tranche": "UNSUPPORTED RUNTIME",
+      "before_map3pl": "UNSUPPORTED RUNTIME"
     },
     {
       "module": "IRT",
@@ -12060,5 +12063,26 @@
       "inferential": 101
     },
     "evidence": "RECOVERY159_RECOVERED_CELLS.json"
+  },
+  "counts_before_map3pl": {
+    "AVAILABLE AND VALIDATED": 310,
+    "REQUIRES INFERENTIAL VALIDATION": 101,
+    "NOT APPLICABLE": 8,
+    "METHODOLOGICALLY UNDEFINED": 13,
+    "AVAILABLE WITH LIMITED EVIDENCE": 212,
+    "UNSUPPORTED RUNTIME": 45,
+    "REQUIRES NUMERICAL VALIDATION": 10
+  },
+  "map3pl_tranche": {
+    "original_runtime_recoveries": 3,
+    "numerical_promotions": 0,
+    "inferential_promotions": 0,
+    "new_scopes": 0,
+    "remaining": {
+      "numerical": 10,
+      "runtime": 42,
+      "inferential": 101
+    },
+    "evidence": "MAP3PL_RECOVERED_CELLS.json"
   }
 }

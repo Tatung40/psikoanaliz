@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "scope": "Original partial 3PL MAP posterior curvature SD at the physical MAP mode; N3000/J12/GH61/max1000/tol1e-8/N01; prior a~LogNormal(0,.5), b~N(0,2), c~Beta(2,8) (Python mirt default_priors('3PL'))",
+  "source": "6dfe1856b21bd1d541ddc595a219629a0500beed",
+  "run": 48102189959,
+  "item_raw": "map3pl-cachefree-item-raw",
+  "summary": "map3pl-cachefree-comparison",
+  "independent_calibration_run": 48065292654,
+  "archived_Newton_point_run": 48068829760,
+  "native_archive_run": 47541868939,
+  "execution": {
+    "new_Native_fits": 0,
+    "new_MC": 0,
+    "new_R_process_attempts": 1,
+    "new_R_optimizer_attempts": 0,
+    "reservation_CPU_seconds": 60,
+    "source": "6dfe1856b21bd1d541ddc595a219629a0500beed",
+    "run": "48102189959",
+    "reused_archived_root_run": 48068829760,
+    "new_R_root_continuation_attempts": 0,
+    "new_cold_R_calibrations": 0,
+    "reused_independent_cold_run": 48065292654,
+    "returncode": 0,
+    "cachefree_root_verified": 1,
+    "CPU_seconds": 24.873203704,
+    "wall_seconds": 24.795384772999967
+  },
+  "comparison": {
+    "passed": true,
+    "numerical_only": true,
+    "uncertainty_estimand": "Posterior curvature SD at physical MAP mode, NOT sampling SE/coverage",
+    "new_scopes": 0,
+    "merged_cells": 0,
+    "reference_error": null,
+    "max_SE_gap": 6.527276269485682e-07,
+    "max_standardized_covariance_gap": 2.8589397817182006e-06,
+    "max_probability_gap": 5.551115123125783e-16,
+    "gates": {
+      "execution": true,
+      "Native": true,
+      "R": true,
+      "SE": true,
+      "standardized_covariance": true,
+      "probability": true,
+      "center": true,
+      "Jacobian": true,
+      "score": true,
+      "condition": true,
+      "stability": true,
+      "calibration_parameter": true,
+      "calibration_objective": true
+    },
+    "previous_R_diagnostics": {
+      "score_at_R": 1.01966737800533e-05,
+      "score_at_native": 9.729560990408e-07,
+      "parameter_gap": 0.000845315669253388,
+      "objective_gap": 6.39694553683512e-06
+    },
+    "archived_root_result_cache_affected": {
+      "termcd": 4,
+      "iterations": 1,
+      "score_before": 1.01966737803336e-05,
+      "score_after": 1.01966737803336e-05,
+      "max_delta": 0.000746286954301789,
+      "objective_gain": 0
+    },
+    "cachefree_root": {
+      "integrity_vs_w0_plus_predicted_delta": 4.66293670342566e-15,
+      "cachefree_score_before": 1.01966737803336e-05,
+      "cachefree_score_after": 3.48769281914111e-08,
+      "max_delta": 0.000746286954300013,
+      "objective_gain": 8.58071143738925e-06,
+      "documented_termcd1_criterion_met": true
+    },
+    "CPU_seconds": 24.964640575,
+    "scientifically_validated_awaiting_production": true
+  },
+  "models": {
+    "partial_3PL_MAP": {
+      "passed": true,
+      "gates": {
+        "execution": true,
+        "Native": true,
+        "R": true,
+        "SE": true,
+        "standardized_covariance": true,
+        "probability": true,
+        "center": true,
+        "Jacobian": true,
+        "score": true,
+        "condition": true,
+        "stability": true,
+        "calibration_parameter": true,
+        "calibration_objective": true
+      }
+    }
+  },
+  "new_scopes": 0,
+  "method": "Independent cold SLSQP R calibration (48065292654) + one archived nleqslv3.3.7 Newton point (48068829760) verified cache-free (MAP3PL_CACHE_DEFECT.json); full36 physical posterior score-Jacobian information at the same archived Native mode.",
+  "numerical_only": true,
+  "uncertainty_estimand": "Posterior curvature SD, NOT sampling SE/CI/coverage",
+  "preserved_failures": [
+    "MAP3PL_SLSQP_FAILURE.json",
+    "MAP3PL_ROOT_TECHNICAL_FAILURE.json",
+    "MAP3PL_ROOT_FAILURE.json"
+  ]
+}

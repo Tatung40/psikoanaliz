@@ -1,0 +1,11 @@
+{
+  "source": "5f609cefd7c9f44dc1a6b1700c5673ba0f3ff167",
+  "run": 48105625060,
+  "job": 147616454377,
+  "artifact": 16185944772,
+  "artifact_digest": "sha256:0e6e2b116b420f0447ec9b39fe8af591a5c795f48c80b9503eb8149ba5f44676",
+  "production_tests": 3,
+  "scientific_R_repeated": 0,
+  "scientific_CPU_charge": 0,
+  "evidence_from": "job log MAP3PL_PRODUCTION= line (artifact host blocked by proxy)"
+}

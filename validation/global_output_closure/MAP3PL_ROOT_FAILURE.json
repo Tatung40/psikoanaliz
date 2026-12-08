@@ -1,0 +1,38 @@
+{
+  "source": "7009b90",
+  "run": 48068829760,
+  "raw_artifact": 16171298000,
+  "comparison_artifact": 16171971546,
+  "comparison_verbatim": {
+    "passed": false,
+    "numerical_only": true,
+    "uncertainty_estimand": "Posterior curvature SD at physical MAP mode, NOT sampling SE/coverage",
+    "new_scopes": 0,
+    "merged_cells": 0,
+    "reference_error": "result$termcd == 1L is not TRUE",
+    "gates": {
+      "execution": true,
+      "Native": true,
+      "R": false
+    },
+    "previous_R_diagnostics": {
+      "score_at_R": 1.01966737800533e-05,
+      "score_at_native": 9.729560990408e-07,
+      "parameter_gap": 0.000845315669253388,
+      "objective_gap": 6.39694553683512e-06
+    },
+    "actual_root_result": {
+      "termcd": 4,
+      "iterations": 1,
+      "score_before": 1.01966737803336e-05,
+      "score_after": 1.01966737803336e-05,
+      "max_delta": 0.000746286954301789,
+      "objective_gain": 0
+    },
+    "CPU_seconds": 24.426578509,
+    "scientifically_validated_awaiting_production": false
+  },
+  "old_failure_preserved": true,
+  "promotion": false,
+  "diagnosis": "Archived termcd=4 and score_after==score_before (bitwise) with max_delta=7.46e-4>0 and objective_gain==0 are jointly impossible for a fresh evaluation; see MAP3PL_CACHE_DEFECT.json."
+}
