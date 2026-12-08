@@ -17,9 +17,9 @@
     "REQUIRES INFERENTIAL VALIDATION": 101,
     "NOT APPLICABLE": 8,
     "METHODOLOGICALLY UNDEFINED": 13,
-    "AVAILABLE WITH LIMITED EVIDENCE": 215,
+    "AVAILABLE WITH LIMITED EVIDENCE": 221,
     "UNSUPPORTED RUNTIME": 42,
-    "REQUIRES NUMERICAL VALIDATION": 10
+    "REQUIRES NUMERICAL VALIDATION": 4
   },
   "changed_to_limited": 71,
   "numerical_recoveries": 51,
@@ -5103,15 +5103,16 @@
       "data_condition": "matched_anchor_complete",
       "output": "link_SE_A",
       "before": "REQUIRES NUMERICAL VALIDATION",
-      "after": "REQUIRES NUMERICAL VALIDATION",
-      "reason": "Actual independent item covariance and anchor uncertainty are required; existing point links are not SE references.",
-      "evidence": "core/equating_scope.py",
+      "after": "AVAILABLE WITH LIMITED EVIDENCE",
+      "reason": "New prospectively registered independent matched complete 3PL ML form pair (N6000/J8, LINK3PL_INSTANCE_PROTOCOL.json): full within-form ML covariance and HB/SL delta link SE/covariance passed unchanged gates against actual mirt1.48 and equateIRT2.5.2; production 3PL link route accepted. Registered profile only; numerical; no CI/coverage. Earlier failed pairs preserved.",
+      "evidence": "validation/global_output_closure/LINK3PL_INSTANCE_EVIDENCE.json;LINK3PL_PRODUCTION_EVIDENCE.json",
       "validation_layer": "numerical",
       "availability_scope": "matched_anchor_complete",
       "cell_id": "Equating|3PL|Haebara|matched_anchor_complete|link_SE_A",
       "stable_cell_id": "h699:a48d24fd4f11312e770d",
       "before_second_tranche": "REQUIRES NUMERICAL VALIDATION",
-      "before_third_tranche": "REQUIRES NUMERICAL VALIDATION"
+      "before_third_tranche": "REQUIRES NUMERICAL VALIDATION",
+      "before_link3pl": "REQUIRES NUMERICAL VALIDATION"
     },
     {
       "module": "Equating",
@@ -5120,15 +5121,16 @@
       "data_condition": "matched_anchor_complete",
       "output": "link_SE_B",
       "before": "REQUIRES NUMERICAL VALIDATION",
-      "after": "REQUIRES NUMERICAL VALIDATION",
-      "reason": "Actual independent item covariance and anchor uncertainty are required; existing point links are not SE references.",
-      "evidence": "core/equating_scope.py",
+      "after": "AVAILABLE WITH LIMITED EVIDENCE",
+      "reason": "New prospectively registered independent matched complete 3PL ML form pair (N6000/J8, LINK3PL_INSTANCE_PROTOCOL.json): full within-form ML covariance and HB/SL delta link SE/covariance passed unchanged gates against actual mirt1.48 and equateIRT2.5.2; production 3PL link route accepted. Registered profile only; numerical; no CI/coverage. Earlier failed pairs preserved.",
+      "evidence": "validation/global_output_closure/LINK3PL_INSTANCE_EVIDENCE.json;LINK3PL_PRODUCTION_EVIDENCE.json",
       "validation_layer": "numerical",
       "availability_scope": "matched_anchor_complete",
       "cell_id": "Equating|3PL|Haebara|matched_anchor_complete|link_SE_B",
       "stable_cell_id": "h699:844ca1b14bcbf5478cb4",
       "before_second_tranche": "REQUIRES NUMERICAL VALIDATION",
-      "before_third_tranche": "REQUIRES NUMERICAL VALIDATION"
+      "before_third_tranche": "REQUIRES NUMERICAL VALIDATION",
+      "before_link3pl": "REQUIRES NUMERICAL VALIDATION"
     },
     {
       "module": "Equating",
@@ -5137,15 +5139,16 @@
       "data_condition": "matched_anchor_complete",
       "output": "link_covariance_AB",
       "before": "REQUIRES NUMERICAL VALIDATION",
-      "after": "REQUIRES NUMERICAL VALIDATION",
-      "reason": "Actual independent item covariance and anchor uncertainty are required; existing point links are not SE references.",
-      "evidence": "core/equating_scope.py",
+      "after": "AVAILABLE WITH LIMITED EVIDENCE",
+      "reason": "New prospectively registered independent matched complete 3PL ML form pair (N6000/J8, LINK3PL_INSTANCE_PROTOCOL.json): full within-form ML covariance and HB/SL delta link SE/covariance passed unchanged gates against actual mirt1.48 and equateIRT2.5.2; production 3PL link route accepted. Registered profile only; numerical; no CI/coverage. Earlier failed pairs preserved.",
+      "evidence": "validation/global_output_closure/LINK3PL_INSTANCE_EVIDENCE.json;LINK3PL_PRODUCTION_EVIDENCE.json",
       "validation_layer": "numerical",
       "availability_scope": "matched_anchor_complete",
       "cell_id": "Equating|3PL|Haebara|matched_anchor_complete|link_covariance_AB",
       "stable_cell_id": "h699:ba6ecd4dd3dbc99f391b",
       "before_second_tranche": "REQUIRES NUMERICAL VALIDATION",
-      "before_third_tranche": "REQUIRES NUMERICAL VALIDATION"
+      "before_third_tranche": "REQUIRES NUMERICAL VALIDATION",
+      "before_link3pl": "REQUIRES NUMERICAL VALIDATION"
     },
     {
       "module": "Equating",
@@ -5171,15 +5174,16 @@
       "data_condition": "matched_anchor_complete",
       "output": "link_SE_A",
       "before": "REQUIRES NUMERICAL VALIDATION",
-      "after": "REQUIRES NUMERICAL VALIDATION",
-      "reason": "Actual independent item covariance and anchor uncertainty are required; existing point links are not SE references.",
-      "evidence": "core/equating_scope.py",
+      "after": "AVAILABLE WITH LIMITED EVIDENCE",
+      "reason": "New prospectively registered independent matched complete 3PL ML form pair (N6000/J8, LINK3PL_INSTANCE_PROTOCOL.json): full within-form ML covariance and HB/SL delta link SE/covariance passed unchanged gates against actual mirt1.48 and equateIRT2.5.2; production 3PL link route accepted. Registered profile only; numerical; no CI/coverage. Earlier failed pairs preserved.",
+      "evidence": "validation/global_output_closure/LINK3PL_INSTANCE_EVIDENCE.json;LINK3PL_PRODUCTION_EVIDENCE.json",
       "validation_layer": "numerical",
       "availability_scope": "matched_anchor_complete",
       "cell_id": "Equating|3PL|Stocking-Lord|matched_anchor_complete|link_SE_A",
       "stable_cell_id": "h699:7fe88022cb5863e7ae85",
       "before_second_tranche": "REQUIRES NUMERICAL VALIDATION",
-      "before_third_tranche": "REQUIRES NUMERICAL VALIDATION"
+      "before_third_tranche": "REQUIRES NUMERICAL VALIDATION",
+      "before_link3pl": "REQUIRES NUMERICAL VALIDATION"
     },
     {
       "module": "Equating",
@@ -5188,15 +5192,16 @@
       "data_condition": "matched_anchor_complete",
       "output": "link_SE_B",
       "before": "REQUIRES NUMERICAL VALIDATION",
-      "after": "REQUIRES NUMERICAL VALIDATION",
-      "reason": "Actual independent item covariance and anchor uncertainty are required; existing point links are not SE references.",
-      "evidence": "core/equating_scope.py",
+      "after": "AVAILABLE WITH LIMITED EVIDENCE",
+      "reason": "New prospectively registered independent matched complete 3PL ML form pair (N6000/J8, LINK3PL_INSTANCE_PROTOCOL.json): full within-form ML covariance and HB/SL delta link SE/covariance passed unchanged gates against actual mirt1.48 and equateIRT2.5.2; production 3PL link route accepted. Registered profile only; numerical; no CI/coverage. Earlier failed pairs preserved.",
+      "evidence": "validation/global_output_closure/LINK3PL_INSTANCE_EVIDENCE.json;LINK3PL_PRODUCTION_EVIDENCE.json",
       "validation_layer": "numerical",
       "availability_scope": "matched_anchor_complete",
       "cell_id": "Equating|3PL|Stocking-Lord|matched_anchor_complete|link_SE_B",
       "stable_cell_id": "h699:17e4fe61119149e984f8",
       "before_second_tranche": "REQUIRES NUMERICAL VALIDATION",
-      "before_third_tranche": "REQUIRES NUMERICAL VALIDATION"
+      "before_third_tranche": "REQUIRES NUMERICAL VALIDATION",
+      "before_link3pl": "REQUIRES NUMERICAL VALIDATION"
     },
     {
       "module": "Equating",
@@ -5205,15 +5210,16 @@
       "data_condition": "matched_anchor_complete",
       "output": "link_covariance_AB",
       "before": "REQUIRES NUMERICAL VALIDATION",
-      "after": "REQUIRES NUMERICAL VALIDATION",
-      "reason": "Actual independent item covariance and anchor uncertainty are required; existing point links are not SE references.",
-      "evidence": "core/equating_scope.py",
+      "after": "AVAILABLE WITH LIMITED EVIDENCE",
+      "reason": "New prospectively registered independent matched complete 3PL ML form pair (N6000/J8, LINK3PL_INSTANCE_PROTOCOL.json): full within-form ML covariance and HB/SL delta link SE/covariance passed unchanged gates against actual mirt1.48 and equateIRT2.5.2; production 3PL link route accepted. Registered profile only; numerical; no CI/coverage. Earlier failed pairs preserved.",
+      "evidence": "validation/global_output_closure/LINK3PL_INSTANCE_EVIDENCE.json;LINK3PL_PRODUCTION_EVIDENCE.json",
       "validation_layer": "numerical",
       "availability_scope": "matched_anchor_complete",
       "cell_id": "Equating|3PL|Stocking-Lord|matched_anchor_complete|link_covariance_AB",
       "stable_cell_id": "h699:67b673cc97bb1965434e",
       "before_second_tranche": "REQUIRES NUMERICAL VALIDATION",
-      "before_third_tranche": "REQUIRES NUMERICAL VALIDATION"
+      "before_third_tranche": "REQUIRES NUMERICAL VALIDATION",
+      "before_link3pl": "REQUIRES NUMERICAL VALIDATION"
     },
     {
       "module": "Equating",
@@ -12241,5 +12247,26 @@
     "inferential_promotions": 0,
     "new_qualified_scopes_amended": 10,
     "reason": "Registered truth/N/J/mask only; amended (post-interim) evidence; parents unchanged."
+  },
+  "counts_before_link3pl": {
+    "AVAILABLE AND VALIDATED": 310,
+    "REQUIRES INFERENTIAL VALIDATION": 101,
+    "NOT APPLICABLE": 8,
+    "METHODOLOGICALLY UNDEFINED": 13,
+    "AVAILABLE WITH LIMITED EVIDENCE": 215,
+    "UNSUPPORTED RUNTIME": 42,
+    "REQUIRES NUMERICAL VALIDATION": 10
+  },
+  "link3pl_tranche": {
+    "original_numerical_recoveries": 6,
+    "failed_new_instances": [
+      "MAP4PL (4 runtime)",
+      "MNRM3D (2 numerical)"
+    ],
+    "remaining": {
+      "numerical": 4,
+      "runtime": 42,
+      "inferential": 101
+    }
   }
 }
