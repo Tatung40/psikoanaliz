@@ -1,0 +1,344 @@
+{
+ "schema": 1,
+ "protocol": "BINARY_PARTIAL_WALD_V1",
+ "run": 48125572952,
+ "source": "8e02a094b88b0d4804ef9a063d41eb1a44c5774e",
+ "status": "INCOMPLETE \u2014 ZERO QUALIFICATION",
+ "rule": "Protocol stopping rule: budget/infra termination = INCOMPLETE, zero qualification; no extension, resumption or retry is performed under this protocol.",
+ "qualified_subscopes": 0,
+ "historical_promotions": 0,
+ "cases": {
+  "1PL_common": {
+   "complete": false,
+   "datasets_completed": 2608,
+   "CPU_seconds": 3425.5181013600004,
+   "termination": "all 4 workers reached the preregistered per-worker CPU cap (SIGXCPU, rc124)",
+   "artifact": {
+    "id": 16198117324,
+    "digest": "sha256:663aac9813966c3e2693a47d9b36009bccae612ae015048146c380da1833625c"
+   },
+   "blocks_NON_QUALIFYING_interim": {
+    "1PL_common|ML|item_a": {
+     "passed": false,
+     "gates": {
+      "fixed_R": false,
+      "coverage": true,
+      "simultaneous": true,
+      "MCSE": false,
+      "refusal": true
+     },
+     "datasets": 2608,
+     "coverage_block": 0.9444018404907976,
+     "MCSE": 0.004487847639559544,
+     "simultaneous_interval": [
+      0.9323295303403824,
+      0.9564741506412128
+     ],
+     "refusal_rate": 0.0,
+     "refusal_reasons": {},
+     "per_parameter_coverage": [
+      0.9444018404907976
+     ]
+    },
+    "1PL_common|ML|item_b": {
+     "passed": false,
+     "gates": {
+      "fixed_R": false,
+      "coverage": true,
+      "simultaneous": true,
+      "MCSE": true,
+      "refusal": true
+     },
+     "datasets": 2608,
+     "coverage_block": 0.9480444785276073,
+     "MCSE": 0.001462876246576087,
+     "simultaneous_interval": [
+      0.9441093414243177,
+      0.951979615630897
+     ],
+     "refusal_rate": 0.0,
+     "refusal_reasons": {},
+     "per_parameter_coverage": [
+      0.9501533742331288,
+      0.9555214723926381,
+      0.9555214723926381,
+      0.9513036809815951,
+      0.9474693251533742,
+      0.9378834355828221,
+      0.941717791411043,
+      0.9486196319018405,
+      0.9440184049079755,
+      0.9482361963190185
+     ]
+    },
+    "1PL_common|MAP|item_a": {
+     "passed": false,
+     "gates": {
+      "fixed_R": false,
+      "coverage": true,
+      "simultaneous": true,
+      "MCSE": false,
+      "refusal": true
+     },
+     "datasets": 2608,
+     "coverage_block": 0.942101226993865,
+     "MCSE": 0.0045741768252758955,
+     "simultaneous_interval": [
+      0.9297966913338729,
+      0.9544057626538571
+     ],
+     "refusal_rate": 0.0,
+     "refusal_reasons": {},
+     "per_parameter_coverage": [
+      0.942101226993865
+     ]
+    },
+    "1PL_common|MAP|item_b": {
+     "passed": false,
+     "gates": {
+      "fixed_R": false,
+      "coverage": true,
+      "simultaneous": true,
+      "MCSE": true,
+      "refusal": true
+     },
+     "datasets": 2608,
+     "coverage_block": 0.949271472392638,
+     "MCSE": 0.0014307828121239811,
+     "simultaneous_interval": [
+      0.9454226666280244,
+      0.9531202781572515
+     ],
+     "refusal_rate": 0.0,
+     "refusal_reasons": {},
+     "per_parameter_coverage": [
+      0.9493865030674846,
+      0.9520705521472392,
+      0.9516871165644172,
+      0.9532208588957055,
+      0.9486196319018405,
+      0.9401840490797546,
+      0.9424846625766872,
+      0.9536042944785276,
+      0.9520705521472392,
+      0.9493865030674846
+     ]
+    }
+   }
+  },
+  "2PL": {
+   "complete": false,
+   "datasets_completed": 3203,
+   "CPU_seconds": 4126.607650355,
+   "termination": "all 4 workers reached the preregistered per-worker CPU cap (SIGXCPU, rc124)",
+   "artifact": {
+    "id": 16197643650,
+    "digest": "sha256:abe373f1c47b01b6f78c7396c83966e6748539cb68773a4fb2abd3b6c5b5f12b"
+   },
+   "blocks_NON_QUALIFYING_interim": {
+    "2PL|ML|item_a": {
+     "passed": false,
+     "gates": {
+      "fixed_R": false,
+      "coverage": true,
+      "simultaneous": true,
+      "MCSE": true,
+      "refusal": true
+     },
+     "datasets": 3203,
+     "coverage_block": 0.9514829847018421,
+     "MCSE": 0.0012222124696499603,
+     "simultaneous_interval": [
+      0.9481952331584838,
+      0.9547707362452005
+     ],
+     "refusal_rate": 0.0,
+     "refusal_reasons": {},
+     "per_parameter_coverage": [
+      0.9509834530128005,
+      0.9531689041523571,
+      0.9487980018732438,
+      0.9484857945675929,
+      0.9544177333749609,
+      0.94754917265064,
+      0.9512956603184515,
+      0.9534811114580081,
+      0.9444270995941305,
+      0.9622229160162348
+     ]
+    },
+    "2PL|ML|item_b": {
+     "passed": false,
+     "gates": {
+      "fixed_R": false,
+      "coverage": true,
+      "simultaneous": true,
+      "MCSE": true,
+      "refusal": true
+     },
+     "datasets": 3203,
+     "coverage_block": 0.9517951920074931,
+     "MCSE": 0.0012132736050270002,
+     "simultaneous_interval": [
+      0.9485314860099704,
+      0.9550588980050158
+     ],
+     "refusal_rate": 0.0,
+     "refusal_reasons": {},
+     "per_parameter_coverage": [
+      0.9469247580393381,
+      0.9522322822354043,
+      0.9559787699032157,
+      0.9463003434280363,
+      0.9512956603184515,
+      0.9544177333749609,
+      0.9500468310958476,
+      0.9559787699032157,
+      0.9447393068997815,
+      0.9600374648766781
+     ]
+    },
+    "2PL|MAP|item_a": {
+     "passed": false,
+     "gates": {
+      "fixed_R": false,
+      "coverage": true,
+      "simultaneous": true,
+      "MCSE": true,
+      "refusal": true
+     },
+     "datasets": 3203,
+     "coverage_block": 0.9426475179519201,
+     "MCSE": 0.001325318174384533,
+     "simultaneous_interval": [
+      0.9390824120628257,
+      0.9462126238410146
+     ],
+     "refusal_rate": 0.0,
+     "refusal_reasons": {},
+     "per_parameter_coverage": [
+      0.9459881361223853,
+      0.9269434904776772,
+      0.9534811114580081,
+      0.9381829534811115,
+      0.9413050265376209,
+      0.9341242585076491,
+      0.9441148922884796,
+      0.9644083671557915,
+      0.9578520137371215,
+      0.9200749297533563
+     ]
+    },
+    "2PL|MAP|item_b": {
+     "passed": false,
+     "gates": {
+      "fixed_R": false,
+      "coverage": true,
+      "simultaneous": true,
+      "MCSE": true,
+      "refusal": true
+     },
+     "datasets": 3203,
+     "coverage_block": 0.9558226662503903,
+     "MCSE": 0.0011624528896334635,
+     "simultaneous_interval": [
+      0.9526956679772762,
+      0.9589496645235043
+     ],
+     "refusal_rate": 0.0,
+     "refusal_reasons": {},
+     "per_parameter_coverage": [
+      0.960349672182329,
+      0.9622229160162348,
+      0.9572275991258196,
+      0.9494224164845457,
+      0.9544177333749609,
+      0.9522322822354043,
+      0.9509834530128005,
+      0.9581642210427724,
+      0.94099281923197,
+      0.9722135497970652
+     ]
+    }
+   }
+  },
+  "1PL_fixed": {
+   "complete": false,
+   "datasets_completed": 4848,
+   "CPU_seconds": 2728.512030941,
+   "termination": "all 4 workers reached the preregistered per-worker CPU cap (SIGXCPU, rc124)",
+   "artifact": {
+    "id": 16197886874,
+    "digest": "sha256:dc9113408dc6134c0349cbc9a397d4bd4f0d3a8d540dd08e4d435cc8b6edbbda"
+   },
+   "blocks_NON_QUALIFYING_interim": {
+    "1PL_fixed|ML|item_b": {
+     "passed": false,
+     "gates": {
+      "fixed_R": false,
+      "coverage": true,
+      "simultaneous": true,
+      "MCSE": true,
+      "refusal": true
+     },
+     "datasets": 4848,
+     "coverage_block": 0.9493605610561056,
+     "MCSE": 0.0010603086350952087,
+     "simultaneous_interval": [
+      0.9465083308276995,
+      0.9522127912845116
+     ],
+     "refusal_rate": 0.0,
+     "refusal_reasons": {},
+     "per_parameter_coverage": [
+      0.9504950495049505,
+      0.9471947194719472,
+      0.9523514851485149,
+      0.9509075907590759,
+      0.9523514851485149,
+      0.9443069306930693,
+      0.9461633663366337,
+      0.9504950495049505,
+      0.948019801980198,
+      0.9513201320132013
+     ]
+    },
+    "1PL_fixed|MAP|item_b": {
+     "passed": false,
+     "gates": {
+      "fixed_R": false,
+      "coverage": true,
+      "simultaneous": true,
+      "MCSE": true,
+      "refusal": true
+     },
+     "datasets": 4848,
+     "coverage_block": 0.9498143564356437,
+     "MCSE": 0.0010506686448611326,
+     "simultaneous_interval": [
+      0.9469880577809673,
+      0.9526406550903201
+     ],
+     "refusal_rate": 0.0,
+     "refusal_reasons": {},
+     "per_parameter_coverage": [
+      0.9500825082508251,
+      0.948019801980198,
+      0.9525577557755776,
+      0.951526402640264,
+      0.9525577557755776,
+      0.9443069306930693,
+      0.9471947194719472,
+      0.9513201320132013,
+      0.9476072607260726,
+      0.9529702970297029
+     ]
+    }
+   }
+  }
+ },
+ "cause": "Per-dataset CI CPU exceeded the pilot-based prediction (1.5x pilot fit+analytic CPU): observed 0.56/1.31/1.29 s vs pilot 0.32/0.41/0.50 s for 1PL_fixed/1PL_common/2PL. Pilot timing omitted per-replicate overhead and fit-iteration variability across generated datasets.",
+ "interim_note": "Interim block coverages are recorded verbatim for transparency only; they are not evidence and must not be used for any claim or for selecting future designs.",
+ "R_parity": "Pilot 48124563912: 6/6 actual mirt1.48 parity PASS (MASTER_BINWALD_PILOT_EVIDENCE.json).",
+ "new_R_defects": 0
+}

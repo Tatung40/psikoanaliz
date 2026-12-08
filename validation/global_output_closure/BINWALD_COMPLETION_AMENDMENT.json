@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "id": "BINARY_PARTIAL_WALD_V1_AMENDMENT_1",
+ "type": "POST-INTERIM BUDGET-ONLY AMENDMENT (user-authorized 2026-12-08 21:34, 7200 simulation CPU-s)",
+ "decided_after_interim_results": true,
+ "scope": "Complete ALL three profiles (no selection) to exactly R=5000 with the unchanged seeds SeedSequence([20261208,7301,1,profile_index,replicate]), unchanged locked kernel/driver/gates (BINWALD_KERNEL_LOCK.json, binwald_confirmation.py blob in BINWALD_CONFIRMATION_START.json).",
+ "remaining": {"1PL_fixed": 152, "1PL_common": 2392, "2PL": 1797},
+ "per_worker_CPU_cap": {"1PL_fixed": 60, "1PL_common": 980, "2PL": 725},
+ "resume_source": {"run": 48125572952, "artifacts": {"1PL_common": 16198117324, "1PL_fixed": 16197886874, "2PL": 16197643650}},
+ "preserved": "MASTER_BINWALD_CONFIRMATION_EVIDENCE.json (INCOMPLETE, zero qualification) is kept unchanged as the original-protocol outcome.",
+ "evidence_class": "AMENDED EVIDENCE — not an independent prospective confirmation. Any resulting qualification must be labelled as obtained under a post-interim budget amendment; the original protocol's own verdict remains INCOMPLETE.",
+ "disclosures": ["Interim block coverages of all profiles were seen before this amendment.", "Pre-start local smoke test executed 38 2PL confirmation-stream replicates (BINWALD_CONFIRMATION_START.json)."],
+ "termination": "If any profile again stops before 5000, it remains INCOMPLETE; no further amendment by the agent.",
+ "gates": "unchanged", "historical_promotions_possible": 0
+}

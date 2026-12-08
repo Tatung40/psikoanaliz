@@ -1,0 +1,474 @@
+{
+ "schema": 1,
+ "amendment": "BINWALD_COMPLETION_AMENDMENT.json",
+ "run": 48131918639,
+ "source": "6bdf9ef",
+ "fixed_R": 5000,
+ "all_complete": true,
+ "all_blocks_passed": true,
+ "original_protocol_verdict_preserved": "MASTER_BINWALD_CONFIRMATION_EVIDENCE.json: INCOMPLETE, zero qualification (unchanged)",
+ "resume_integrity": "Original 4-worker JSONL rows (run 48125572952 artifacts) parsed and hashed in-job before resumption; driver/kernel lock unchanged; duplicate/ownership asserts in evaluate.",
+ "cases": {
+  "1PL_common": {
+   "job": 147710064363,
+   "CPU_seconds_amendment": 1517.159773509,
+   "artifact": {
+    "id": 16200985983,
+    "digest": "sha256:54a33bb9369331d1a6cc0a7b320ba8250156da5ee91512759b44b9f933f9cef7"
+   },
+   "blocks": {
+    "1PL_common|ML|item_a": {
+     "passed": true,
+     "gates": {
+      "fixed_R": true,
+      "coverage": true,
+      "simultaneous": true,
+      "MCSE": true,
+      "refusal": true
+     },
+     "datasets": 5000,
+     "coverage_block": 0.9454,
+     "MCSE": 0.003213383445316374,
+     "simultaneous_interval": [
+      0.936755998532099,
+      0.954044001467901
+     ],
+     "refusal_rate": 0.0,
+     "refusal_reasons": {},
+     "per_parameter_coverage": [
+      0.9454
+     ]
+    },
+    "1PL_common|ML|item_b": {
+     "passed": true,
+     "gates": {
+      "fixed_R": true,
+      "coverage": true,
+      "simultaneous": true,
+      "MCSE": true,
+      "refusal": true
+     },
+     "datasets": 5000,
+     "coverage_block": 0.9480400000000001,
+     "MCSE": 0.0010659544698467928,
+     "simultaneous_interval": [
+      0.9451725824761122,
+      0.950907417523888
+     ],
+     "refusal_rate": 0.0,
+     "refusal_reasons": {},
+     "per_parameter_coverage": [
+      0.9476,
+      0.951,
+      0.9528,
+      0.9476,
+      0.9514,
+      0.9442,
+      0.946,
+      0.947,
+      0.9452,
+      0.9476
+     ]
+    },
+    "1PL_common|MAP|item_a": {
+     "passed": true,
+     "gates": {
+      "fixed_R": true,
+      "coverage": true,
+      "simultaneous": true,
+      "MCSE": true,
+      "refusal": true
+     },
+     "datasets": 5000,
+     "coverage_block": 0.9384,
+     "MCSE": 0.0034005000632459964,
+     "simultaneous_interval": [
+      0.9292526548298683,
+      0.9475473451701317
+     ],
+     "refusal_rate": 0.0,
+     "refusal_reasons": {},
+     "per_parameter_coverage": [
+      0.9384
+     ]
+    },
+    "1PL_common|MAP|item_b": {
+     "passed": true,
+     "gates": {
+      "fixed_R": true,
+      "coverage": true,
+      "simultaneous": true,
+      "MCSE": true,
+      "refusal": true
+     },
+     "datasets": 5000,
+     "coverage_block": 0.9489,
+     "MCSE": 0.0010403722770695972,
+     "simultaneous_interval": [
+      0.9461013985746828,
+      0.9516986014253171
+     ],
+     "refusal_rate": 0.0,
+     "refusal_reasons": {},
+     "per_parameter_coverage": [
+      0.9486,
+      0.9496,
+      0.951,
+      0.9492,
+      0.9526,
+      0.9452,
+      0.9468,
+      0.9474,
+      0.9478,
+      0.9508
+     ]
+    }
+   }
+  },
+  "2PL": {
+   "job": 147710064168,
+   "CPU_seconds_amendment": 2328.395182015,
+   "artifact": {
+    "id": 16200828313,
+    "digest": "sha256:02fa85054896db17398df7bacd94d85de6f6af159e301279cce9d71dccd36f28"
+   },
+   "blocks": {
+    "2PL|ML|item_a": {
+     "passed": true,
+     "gates": {
+      "fixed_R": true,
+      "coverage": true,
+      "simultaneous": true,
+      "MCSE": true,
+      "refusal": true
+     },
+     "datasets": 5000,
+     "coverage_block": 0.9526,
+     "MCSE": 0.0009614743296507271,
+     "simultaneous_interval": [
+      0.9500136340532396,
+      0.9551863659467604
+     ],
+     "refusal_rate": 0.0,
+     "refusal_reasons": {},
+     "per_parameter_coverage": [
+      0.9532,
+      0.9552,
+      0.9506,
+      0.9498,
+      0.9508,
+      0.9486,
+      0.952,
+      0.9526,
+      0.9492,
+      0.964
+     ]
+    },
+    "2PL|ML|item_b": {
+     "passed": true,
+     "gates": {
+      "fixed_R": true,
+      "coverage": true,
+      "simultaneous": true,
+      "MCSE": true,
+      "refusal": true
+     },
+     "datasets": 5000,
+     "coverage_block": 0.9523,
+     "MCSE": 0.0009723842379539293,
+     "simultaneous_interval": [
+      0.949684286399904,
+      0.9549157136000961
+     ],
+     "refusal_rate": 0.0,
+     "refusal_reasons": {},
+     "per_parameter_coverage": [
+      0.9498,
+      0.949,
+      0.9546,
+      0.949,
+      0.9546,
+      0.9542,
+      0.9532,
+      0.9568,
+      0.9486,
+      0.9532
+     ]
+    },
+    "2PL|MAP|item_a": {
+     "passed": true,
+     "gates": {
+      "fixed_R": true,
+      "coverage": true,
+      "simultaneous": true,
+      "MCSE": true,
+      "refusal": true
+     },
+     "datasets": 5000,
+     "coverage_block": 0.9432799999999999,
+     "MCSE": 0.0010472763138424867,
+     "simultaneous_interval": [
+      0.9404628267157636,
+      0.9460971732842361
+     ],
+     "refusal_rate": 0.0,
+     "refusal_reasons": {},
+     "per_parameter_coverage": [
+      0.9488,
+      0.9274,
+      0.9534,
+      0.9362,
+      0.941,
+      0.9344,
+      0.9446,
+      0.9624,
+      0.9612,
+      0.9234
+     ]
+    },
+    "2PL|MAP|item_b": {
+     "passed": true,
+     "gates": {
+      "fixed_R": true,
+      "coverage": true,
+      "simultaneous": true,
+      "MCSE": true,
+      "refusal": true
+     },
+     "datasets": 5000,
+     "coverage_block": 0.9568399999999999,
+     "MCSE": 0.000925858694869024,
+     "simultaneous_interval": [
+      0.9543494401108022,
+      0.9593305598891976
+     ],
+     "refusal_rate": 0.0,
+     "refusal_reasons": {},
+     "per_parameter_coverage": [
+      0.9626,
+      0.9596,
+      0.958,
+      0.9522,
+      0.9546,
+      0.9532,
+      0.9544,
+      0.959,
+      0.945,
+      0.9698
+     ]
+    }
+   }
+  },
+  "1PL_fixed": {
+   "job": 147710064314,
+   "CPU_seconds_amendment": 43.167341656999994,
+   "artifact": {
+    "id": 16199097887,
+    "digest": "sha256:392863c7349f8b6a4c1a357b709fe53a0bbc0100eed691efdd7e3c52f3aa369d"
+   },
+   "blocks": {
+    "1PL_fixed|ML|item_b": {
+     "passed": true,
+     "gates": {
+      "fixed_R": true,
+      "coverage": true,
+      "simultaneous": true,
+      "MCSE": true,
+      "refusal": true
+     },
+     "datasets": 5000,
+     "coverage_block": 0.9492,
+     "MCSE": 0.0010469437512319602,
+     "simultaneous_interval": [
+      0.946383721309186,
+      0.9520162786908141
+     ],
+     "refusal_rate": 0.0,
+     "refusal_reasons": {},
+     "per_parameter_coverage": [
+      0.9512,
+      0.9464,
+      0.9522,
+      0.9504,
+      0.952,
+      0.9444,
+      0.9464,
+      0.9504,
+      0.9482,
+      0.9504
+     ]
+    },
+    "1PL_fixed|MAP|item_b": {
+     "passed": true,
+     "gates": {
+      "fixed_R": true,
+      "coverage": true,
+      "simultaneous": true,
+      "MCSE": true,
+      "refusal": true
+     },
+     "datasets": 5000,
+     "coverage_block": 0.94962,
+     "MCSE": 0.001038935511665416,
+     "simultaneous_interval": [
+      0.9468252634736201,
+      0.95241473652638
+     ],
+     "refusal_rate": 0.0,
+     "refusal_reasons": {},
+     "per_parameter_coverage": [
+      0.9508,
+      0.9472,
+      0.9524,
+      0.951,
+      0.9522,
+      0.9444,
+      0.9474,
+      0.9512,
+      0.9476,
+      0.952
+     ]
+    }
+   }
+  }
+ },
+ "qualified_subscopes": [
+  {
+   "cell_id": "expanded|IRT|1PL_common|ML|registered_N1000_J10_fixed05mask_partial|item_a_Wald_CI95",
+   "historical_parent": "IRT|1PL_common|ML|regular_partial_outside_registered_inference_scope|item_a_Wald_CI95",
+   "passed": true,
+   "coverage_block": 0.9454,
+   "MCSE": 0.003213383445316374,
+   "refusal_rate": 0.0,
+   "evidence_class": "AMENDED (post-interim budget-only amendment 1); not independent prospective confirmation",
+   "inferential_status": "SCOPED (amended) / registered block-average coverage",
+   "production_status": "PENDING \u2014 no production exposure",
+   "counts_as_historical_promotion": false,
+   "scope": "Registered truth (MASTER_BINWALD_PROTOCOL.json), N(0,1) independent persons, exact N/J, fixed original 5% response-independent mask, GH61/tol1e-8; block-mean pointwise coverage only; no generic, itemwise-simultaneous or MAR/MNAR claim."
+  },
+  {
+   "cell_id": "expanded|IRT|1PL_common|ML|registered_N1000_J10_fixed05mask_partial|item_b_Wald_CI95",
+   "historical_parent": "IRT|1PL_common|ML|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
+   "passed": true,
+   "coverage_block": 0.9480400000000001,
+   "MCSE": 0.0010659544698467928,
+   "refusal_rate": 0.0,
+   "evidence_class": "AMENDED (post-interim budget-only amendment 1); not independent prospective confirmation",
+   "inferential_status": "SCOPED (amended) / registered block-average coverage",
+   "production_status": "PENDING \u2014 no production exposure",
+   "counts_as_historical_promotion": false,
+   "scope": "Registered truth (MASTER_BINWALD_PROTOCOL.json), N(0,1) independent persons, exact N/J, fixed original 5% response-independent mask, GH61/tol1e-8; block-mean pointwise coverage only; no generic, itemwise-simultaneous or MAR/MNAR claim."
+  },
+  {
+   "cell_id": "expanded|IRT|1PL_common|MAP|registered_N1000_J10_fixed05mask_partial|item_a_Wald_CI95",
+   "historical_parent": "IRT|1PL_common|MAP|regular_partial_outside_registered_inference_scope|item_a_Wald_CI95",
+   "passed": true,
+   "coverage_block": 0.9384,
+   "MCSE": 0.0034005000632459964,
+   "refusal_rate": 0.0,
+   "evidence_class": "AMENDED (post-interim budget-only amendment 1); not independent prospective confirmation",
+   "inferential_status": "SCOPED (amended) / registered block-average coverage",
+   "production_status": "PENDING \u2014 no production exposure",
+   "counts_as_historical_promotion": false,
+   "scope": "Registered truth (MASTER_BINWALD_PROTOCOL.json), N(0,1) independent persons, exact N/J, fixed original 5% response-independent mask, GH61/tol1e-8; block-mean pointwise coverage only; no generic, itemwise-simultaneous or MAR/MNAR claim."
+  },
+  {
+   "cell_id": "expanded|IRT|1PL_common|MAP|registered_N1000_J10_fixed05mask_partial|item_b_Wald_CI95",
+   "historical_parent": "IRT|1PL_common|MAP|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
+   "passed": true,
+   "coverage_block": 0.9489,
+   "MCSE": 0.0010403722770695972,
+   "refusal_rate": 0.0,
+   "evidence_class": "AMENDED (post-interim budget-only amendment 1); not independent prospective confirmation",
+   "inferential_status": "SCOPED (amended) / registered block-average coverage",
+   "production_status": "PENDING \u2014 no production exposure",
+   "counts_as_historical_promotion": false,
+   "scope": "Registered truth (MASTER_BINWALD_PROTOCOL.json), N(0,1) independent persons, exact N/J, fixed original 5% response-independent mask, GH61/tol1e-8; block-mean pointwise coverage only; no generic, itemwise-simultaneous or MAR/MNAR claim."
+  },
+  {
+   "cell_id": "expanded|IRT|2PL|ML|registered_N1200_J10_fixed05mask_partial|item_a_Wald_CI95",
+   "historical_parent": "IRT|2PL|ML|regular_partial_outside_registered_inference_scope|item_a_Wald_CI95",
+   "passed": true,
+   "coverage_block": 0.9526,
+   "MCSE": 0.0009614743296507271,
+   "refusal_rate": 0.0,
+   "evidence_class": "AMENDED (post-interim budget-only amendment 1); not independent prospective confirmation",
+   "inferential_status": "SCOPED (amended) / registered block-average coverage",
+   "production_status": "PENDING \u2014 no production exposure",
+   "counts_as_historical_promotion": false,
+   "scope": "Registered truth (MASTER_BINWALD_PROTOCOL.json), N(0,1) independent persons, exact N/J, fixed original 5% response-independent mask, GH61/tol1e-8; block-mean pointwise coverage only; no generic, itemwise-simultaneous or MAR/MNAR claim."
+  },
+  {
+   "cell_id": "expanded|IRT|2PL|ML|registered_N1200_J10_fixed05mask_partial|item_b_Wald_CI95",
+   "historical_parent": "IRT|2PL|ML|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
+   "passed": true,
+   "coverage_block": 0.9523,
+   "MCSE": 0.0009723842379539293,
+   "refusal_rate": 0.0,
+   "evidence_class": "AMENDED (post-interim budget-only amendment 1); not independent prospective confirmation",
+   "inferential_status": "SCOPED (amended) / registered block-average coverage",
+   "production_status": "PENDING \u2014 no production exposure",
+   "counts_as_historical_promotion": false,
+   "scope": "Registered truth (MASTER_BINWALD_PROTOCOL.json), N(0,1) independent persons, exact N/J, fixed original 5% response-independent mask, GH61/tol1e-8; block-mean pointwise coverage only; no generic, itemwise-simultaneous or MAR/MNAR claim."
+  },
+  {
+   "cell_id": "expanded|IRT|2PL|MAP|registered_N1200_J10_fixed05mask_partial|item_a_Wald_CI95",
+   "historical_parent": "IRT|2PL|MAP|regular_partial_outside_registered_inference_scope|item_a_Wald_CI95",
+   "passed": true,
+   "coverage_block": 0.9432799999999999,
+   "MCSE": 0.0010472763138424867,
+   "refusal_rate": 0.0,
+   "evidence_class": "AMENDED (post-interim budget-only amendment 1); not independent prospective confirmation",
+   "inferential_status": "SCOPED (amended) / registered block-average coverage",
+   "production_status": "PENDING \u2014 no production exposure",
+   "counts_as_historical_promotion": false,
+   "scope": "Registered truth (MASTER_BINWALD_PROTOCOL.json), N(0,1) independent persons, exact N/J, fixed original 5% response-independent mask, GH61/tol1e-8; block-mean pointwise coverage only; no generic, itemwise-simultaneous or MAR/MNAR claim."
+  },
+  {
+   "cell_id": "expanded|IRT|2PL|MAP|registered_N1200_J10_fixed05mask_partial|item_b_Wald_CI95",
+   "historical_parent": "IRT|2PL|MAP|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
+   "passed": true,
+   "coverage_block": 0.9568399999999999,
+   "MCSE": 0.000925858694869024,
+   "refusal_rate": 0.0,
+   "evidence_class": "AMENDED (post-interim budget-only amendment 1); not independent prospective confirmation",
+   "inferential_status": "SCOPED (amended) / registered block-average coverage",
+   "production_status": "PENDING \u2014 no production exposure",
+   "counts_as_historical_promotion": false,
+   "scope": "Registered truth (MASTER_BINWALD_PROTOCOL.json), N(0,1) independent persons, exact N/J, fixed original 5% response-independent mask, GH61/tol1e-8; block-mean pointwise coverage only; no generic, itemwise-simultaneous or MAR/MNAR claim."
+  },
+  {
+   "cell_id": "expanded|IRT|1PL_fixed|ML|registered_N1000_J10_fixed05mask_partial|item_b_Wald_CI95",
+   "historical_parent": "IRT|1PL_fixed|ML|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
+   "passed": true,
+   "coverage_block": 0.9492,
+   "MCSE": 0.0010469437512319602,
+   "refusal_rate": 0.0,
+   "evidence_class": "AMENDED (post-interim budget-only amendment 1); not independent prospective confirmation",
+   "inferential_status": "SCOPED (amended) / registered block-average coverage",
+   "production_status": "PENDING \u2014 no production exposure",
+   "counts_as_historical_promotion": false,
+   "scope": "Registered truth (MASTER_BINWALD_PROTOCOL.json), N(0,1) independent persons, exact N/J, fixed original 5% response-independent mask, GH61/tol1e-8; block-mean pointwise coverage only; no generic, itemwise-simultaneous or MAR/MNAR claim."
+  },
+  {
+   "cell_id": "expanded|IRT|1PL_fixed|MAP|registered_N1000_J10_fixed05mask_partial|item_b_Wald_CI95",
+   "historical_parent": "IRT|1PL_fixed|MAP|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
+   "passed": true,
+   "coverage_block": 0.94962,
+   "MCSE": 0.001038935511665416,
+   "refusal_rate": 0.0,
+   "evidence_class": "AMENDED (post-interim budget-only amendment 1); not independent prospective confirmation",
+   "inferential_status": "SCOPED (amended) / registered block-average coverage",
+   "production_status": "PENDING \u2014 no production exposure",
+   "counts_as_historical_promotion": false,
+   "scope": "Registered truth (MASTER_BINWALD_PROTOCOL.json), N(0,1) independent persons, exact N/J, fixed original 5% response-independent mask, GH61/tol1e-8; block-mean pointwise coverage only; no generic, itemwise-simultaneous or MAR/MNAR claim."
+  }
+ ],
+ "historical_promotions": 0,
+ "new_R": 0,
+ "CPU_seconds": 3888.722297181,
+ "disclosures": [
+  "Interim coverages seen before amendment",
+  "Pre-start 38-replicate local 2PL smoke test"
+ ]
+}

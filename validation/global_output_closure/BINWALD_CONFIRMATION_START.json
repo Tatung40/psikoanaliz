@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "status": "FROZEN_START",
+ "protocol": "MASTER_BINWALD_PROTOCOL.json",
+ "pilot": 48124563912,
+ "allowance": 14400,
+ "pilot_CPU": 108.462228932,
+ "predictions": {
+  "1PL_fixed": 2488.0053825000005,
+  "1PL_common": 3188.0731949999995,
+  "2PL": 3884.1997950000004
+ },
+ "admitted": {
+  "1PL_common": 858,
+  "2PL": 1032,
+  "1PL_fixed": 683
+ },
+ "admitted_predicted_total": 9560.2783725,
+ "per_worker_CPU_cap": "ceil(prediction/4)+60",
+ "workers": 4,
+ "kernel_lock": {
+  "files": {
+   "validation/global_output_closure/binwald_information.py": "b2ad75981e5c06a91e331b8c08c2fc98adaca8f9",
+   "validation/global_output_closure/binwald_pilot.py": "2a76db995f78a874d8524503a53b20e3bebb622b",
+   "validation/global_output_closure/MASTER_BINWALD_PROTOCOL.json": "a289ba7b8a1ef9342365a3e00df3320b17cafddb",
+   "core/irt_masked_univariate.py": "ad8d3f25f1b13e180d5687e338ab3f77aa8556cc",
+   "validation/mega_scientific_closure/univariate_kernel.py": "32a36378dc96093c3afde269f00e1c9c846cdb75"
+  }
+ },
+ "confirmation_driver_blob": "c95a216f7b275764ed9d3feec66653dcc423479f",
+ "disclosure": "Before this start commit a local 25-second smoke test of the worker executed 38 confirmation-stream replicates of 2PL (worker0, replicates 0..148 step 4) to test the driver; per-replicate refusal flags/CPU and one row were displayed, no block coverage was computed. Admission order, R, gates and seeds were fixed in the protocol beforehand; the CI run regenerates every replicate from seeds. Local outputs deleted."
+}
