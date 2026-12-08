@@ -1,0 +1,50 @@
+{
+  "source": "1638a8d5dffb4601449328651c3ec9fdbc707227",
+  "run": 48063269269,
+  "job": 147466563926,
+  "execution": {
+    "new_Native_fits": 0,
+    "new_R_calibrations": 0,
+    "new_MC": 0,
+    "CPU_reservation": 30,
+    "source": "1638a8d5dffb4601449328651c3ec9fdbc707227",
+    "run": "48063269269",
+    "returncode": 0,
+    "CPU_seconds": 0.878151079,
+    "wall_seconds": 1.3179701069999936
+  },
+  "summary": {
+    "certified_cells": 0,
+    "numerical_equivalence_claim": false,
+    "global_optimality_claim": false,
+    "old_failure_preserved": true,
+    "audit_completed": true,
+    "derivative_agreement": true,
+    "active_bounds": [
+      {
+        "parameter": 16,
+        "kind": "c",
+        "item": 1,
+        "value": 0,
+        "inward_direction": 1,
+        "analytic_inward_score_per_person": -0.00030046341720160535,
+        "feasible_FD_scores_per_person": [
+          -0.00030046264934450545,
+          -0.0003004632283894656
+        ],
+        "FD_step_gap": 5.790449601468343e-10,
+        "analytic_FD_gap": 7.678570998980415e-10
+      }
+    ],
+    "free_score_max_per_person": 2.5413985100437383e-7,
+    "positive_inward_score": false,
+    "interpretation": "Audit does not justify this boundary-escape route; no fit retry. Local KKT evidence is not a global impossibility theorem.",
+    "CPU_seconds": 0.899732227
+  },
+  "raw_artifact": 16168337981,
+  "raw_zip_sha256": "7e9ba78fa77238efad4aafc9eb6d9a0c3eb0cdcadba717d1c7e71f1c4e81e0a3",
+  "summary_artifact": 16168258157,
+  "summary_zip_sha256": "7cec2d23387c1a5b155b4422d742ab092fdd6db2aa815eb32bcd2be337221176",
+  "route_closed": "No failed EM retry or unjustified boundary escape; 6numerical cells remain withheld. Local KKT is not global impossibility.",
+  "new_certified_cells": 0
+}

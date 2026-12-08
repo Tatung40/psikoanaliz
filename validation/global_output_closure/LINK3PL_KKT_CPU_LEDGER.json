@@ -3,15 +3,10 @@
   "original_authorized_CPU_seconds": 7200,
   "carried_spent_CPU_seconds": 196.693953841,
   "measured_new_CPU_seconds": 168.30709475199998,
-  "total_spent_CPU_seconds": 3751.695096039,
-  "remaining_CPU_seconds": 3448.304903961,
-  "reservations": [
-    {
-      "phase": "cached failed 3PL formX KKT audit only",
-      "CPU_seconds": 30
-    }
-  ],
-  "unreserved_CPU_seconds": 3418.304903961,
+  "total_spent_CPU_seconds": 3752.594828266,
+  "remaining_CPU_seconds": 3447.405171734,
+  "reservations": [],
+  "unreserved_CPU_seconds": 3447.405171734,
   "new_native_masked_calibration_attempts": 1,
   "new_R_optimizer_attempts": 6,
   "new_person_scores": 0,
@@ -160,6 +155,14 @@
       "new_R_calibrations": 0,
       "new_MC": 0,
       "phase": "Unfinished information only PASS; calibration reused"
+    },
+    {
+      "run": 48063269269,
+      "CPU_seconds": 0.899732227,
+      "phase": "Fixed-point KKT audit: genuine local boundary stationarity; no escape route/no fits",
+      "new_Native_fits": 0,
+      "new_R": 0,
+      "new_MC": 0
     }
   ],
   "unused_prior_reservations_released": true,
