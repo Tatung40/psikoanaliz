@@ -1,6 +1,5 @@
 {
-  "phase": "PROSPECTIVE_ARCHIVED_3PL_DIRECT_R_START",
-  "base": "eb02109d92f88d164e779af4c823ca2a4d817bcf",
+  "phase": "UNFINISHED_R_INFORMATION_ONLY; NO CALIBRATION REPEAT",
   "original_remaining": {
     "numerical": 10,
     "runtime": 48,
@@ -8,9 +7,18 @@
   },
   "scientifically_validated_awaiting_merge": [],
   "fully_certified_merged": [],
-  "remaining_CPU_seconds": 3709.6443448699997,
-  "reserved_CPU_seconds": 300,
+  "remaining_CPU_seconds": 3468.800806077,
+  "reserved_CPU_seconds": 140,
   "new_scopes": 0,
-  "production_changes": 0,
-  "main_GREEN_required_for_production": true
+  "main_GREEN_verified": {
+    "source": "eb02109",
+    "runs": [
+      48005718673,
+      48005718732,
+      48005718704
+    ],
+    "all": "SUCCESS"
+  },
+  "canonical_original159_exact_ID_equality": true,
+  "parent_run": 48014294883
 }

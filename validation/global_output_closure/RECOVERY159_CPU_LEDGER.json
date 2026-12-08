@@ -3,15 +3,15 @@
   "original_authorized_CPU_seconds": 7200,
   "carried_spent_CPU_seconds": 196.693953841,
   "measured_new_CPU_seconds": 168.30709475199998,
-  "total_spent_CPU_seconds": 3490.3556551300003,
-  "remaining_CPU_seconds": 3709.6443448699997,
+  "total_spent_CPU_seconds": 3731.199193923,
+  "remaining_CPU_seconds": 3468.800806077,
   "reservations": [
     {
-      "phase": "archived 3PL direct observed-ML SLSQP",
-      "CPU_seconds": 300
+      "phase": "unfinished R information only; saved calibration reused",
+      "CPU_seconds": 140
     }
   ],
-  "unreserved_CPU_seconds": 3409.6443448699997,
+  "unreserved_CPU_seconds": 3328.800806077,
   "new_native_masked_calibration_attempts": 1,
   "new_R_optimizer_attempts": 6,
   "new_person_scores": 0,
@@ -144,6 +144,14 @@
       "run": 47934488038,
       "CPU_seconds": 1080.8322535980005,
       "phase": "Fixed R32000 per N,64000 independent study clusters,192000 method cases;3 scope blocks PASS/3 FAIL;no R/item fits; frozen gates unchanged."
+    },
+    {
+      "run": 48014294883,
+      "CPU_seconds": 240.84353879300002,
+      "phase": "Direct SLSQP run CPU limit240; full information incomplete; item-only calibration artifact preserved",
+      "new_Native_fits": 0,
+      "new_R_processes": 1,
+      "new_MC": 0
     }
   ],
   "unused_prior_reservations_released": true,
