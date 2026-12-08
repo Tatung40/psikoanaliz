@@ -1,0 +1,85 @@
+{
+ "schema": 1,
+ "phase": "PREREGISTERED_BEFORE_DATA_GENERATION",
+ "targets": [
+  "Equating|3PL|Haebara|matched_anchor_complete|link_SE_A",
+  "Equating|3PL|Haebara|matched_anchor_complete|link_SE_B",
+  "Equating|3PL|Haebara|matched_anchor_complete|link_covariance_AB",
+  "Equating|3PL|Stocking-Lord|matched_anchor_complete|link_SE_A",
+  "Equating|3PL|Stocking-Lord|matched_anchor_complete|link_SE_B",
+  "Equating|3PL|Stocking-Lord|matched_anchor_complete|link_covariance_AB"
+ ],
+ "rationale": "Documented failure mechanism: the guessing parameter of easy items (true b well below the latent mean) is weakly identified and the ML point moved to the c=0 bound (KKT audit: inward score negative). New design keeps N6000/J8, the a and c ranges, the form-Y transformation, gates and references, and places every item difficulty in [0,1.75] so that at least half of the N(0,1) population lies below each b and the lower asymptote is observed. Chosen from the mechanism, not by screening instances; one pair, no alternative.",
+ "N": 6000,
+ "J": 8,
+ "seed_X": 2026120906,
+ "seed_Y": 2026120907,
+ "true_a": [
+  1.8,
+  1.9,
+  2.0,
+  2.1,
+  2.2,
+  2.3,
+  2.4,
+  2.5
+ ],
+ "true_b": [
+  0.0,
+  0.25,
+  0.5,
+  0.75,
+  1.0,
+  1.25,
+  1.5,
+  1.75
+ ],
+ "true_c": [
+  0.12,
+  0.13,
+  0.14,
+  0.15,
+  0.16,
+  0.17,
+  0.18,
+  0.19
+ ],
+ "form_B": {
+  "A": 1.15,
+  "B": 0.25,
+  "a": "a/A",
+  "b": "A*b+B",
+  "c": "unchanged"
+ },
+ "calibration": "Independent disjoint synthetic cohorts; fixed N01/GH61/ML/no priors/free all a,b,c/original bounds a[.1,5],b[-6,6],c[0,.5]; Native mirt1.2.0 original EM1000/tol1e-8 once/form. Actual R mirt1.48 probtrace cold analytic-gradient stats::optim L-BFGS-B once/form.",
+ "CPU_reservation_seconds": 900,
+ "Native_CPU_per_form": 120,
+ "R_CPU_per_form": 240,
+ "link_CPU": 60,
+ "serial_prerequisite_stop": true,
+ "gates": {
+  "convergence": true,
+  "strict_interior": true,
+  "calibration_parameter": 0.001,
+  "calibration_objective": 0.001,
+  "score_per_person": 1e-05,
+  "center": 1e-12,
+  "probability": 1e-10,
+  "Jacobian": 1e-08,
+  "condition": 100000000,
+  "SE": "1e-5+.001*abs(R)",
+  "standardized_covariance": 0.001,
+  "Richardson": 0.001
+ },
+ "reference": "Actual equateIRT2.5.2 modIRT(var=,ltparam=FALSE,lparam=FALSE), direc D1/GH30/varAB; exact [c,b,a] package order/full covariance; all8 anchors; cross-form covariance0 justified only by prospective independent generation.",
+ "exclusions": "No MAP/diagonal/cross-form placeholder/CI/SEE/coverage; any calibration or covariance gate failure stops the new pair without retry. Persist all raw BEFORE comparison.",
+ "id": "LINK3PL_NEW_INSTANCE_V1",
+ "authorization": "User 2026-12-09 00:05 (prospective new test instances within existing scopes).",
+ "preserved_failures": [
+  "Old split data_irt3pl_ok A/B N1500/J12 guessing-bound failure",
+  "MASTER_THIRD_LINK3PL_FAILURE.json (run 47803615450, N6000/J8 form X Native at c bound)",
+  "LINK3PL_KKT_EVIDENCE.json (run 48063269269, genuine boundary stationarity)"
+ ],
+ "link_stage": "validation/mega_scientific_closure/link_kernel.py (Python HB/SL delta covariance) and validation/mega_scientific_closure/link_reference.R (actual equateIRT 2.5.2 modIRT/direc, var=full within-form ML covariance) UNCHANGED; compare_link gates: point 1e-5, SE 1e-5+.001|R|, standardized covariance .001, R objective stationarity 1e-5, native stability .001.",
+ "failure_policy": "Any calibration, interior, covariance or link gate failure stops the pair; preserved; no retry/new seed/design."
+}
