@@ -1,0 +1,14 @@
+{
+ "schema": 1, "failure": "MAP4PL_FAILURE.json (run 48161678952)",
+ "verdict": "HARNESS DEFECT in our derived R reference calibration call (unchanged-mechanism stats::optim L-BFGS-B, unscaled objective, non-smooth 1e100 barrier); NOT an upstream R/optim defect; NOT a property of the 4PL item point.",
+ "mechanism": [
+  "All 48 coordinates are boxed, so L-BFGS-B (v3.0) takes stp=1 on iteration 1 with B0=I: the generalized Cauchy point is the projection of x0-g.",
+  "Unscaled objective -(logL+logprior) with N=3000: |g|=3520, max|g_i|=1644 at the cold start, so 46/48 coordinates (95.8%) land on bounds (c=0 or .5, d=.5 or 1, a=.1 or 5, b=+-6).",
+  "Beta(2,8)/Beta(8,2) log-densities are -Inf at c=0 / d=1, so the harness returns 1e100.",
+  "dcsrch interpolation with f(1)=1e100 yields a step ~1e-94; x unchanged in floating point; relative reduction 0 <= factr*eps -> 'CONVERGENCE: REL_REDUCTION_OF_F' after 3 evaluations with par == cold start."
+ ],
+ "independent_reproduction": "Python scipy L-BFGS-B (same Fortran 3.0 code) on the exact Python 4PL posterior (map4pl_information.evaluate) with the same numerical-gradient convention: f0=23312.001006472572 (R: 23312.0010064726), nit=1, nfev=3, max|x-x0|=0, identical message. Also stalls with an exact analytic gradient and 1/N scaling (barrier remains).",
+ "falsification_of_corrective_mechanism": "Python scipy SLSQP, analytic gradient, 1/N objective, same cold start/bounds/barrier convention: converged in 239 iterations; max|x-native|=1.34e-4 (<.001), objective gap*N=3.9e-8, score 2.0e-8. Diagnostic only, not evidence.",
+ "upstream_register": "No entry: documented L-BFGS-B behaviour with a discontinuous objective; harness design issue (same mechanism family as preserved 3PL numeric-gradient L-BFGS-B failure).",
+ "CPU_seconds_local": 16
+}
