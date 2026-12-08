@@ -1,0 +1,44 @@
+name: Binary partial Wald amendment-1 completion, no R
+on:
+  push:
+    branches: [development/binwald-campaign]
+    paths: ['validation/global_output_closure/BINWALD_COMPLETION_REQUEST.json']
+permissions: {contents: read, actions: read}
+env: {PYTHONPATH: '.', OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', MKL_NUM_THREADS: '1'}
+jobs:
+  complete:
+    strategy:
+      fail-fast: false
+      matrix: {case: ["1PL_common", "2PL", "1PL_fixed"]}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: python -m pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: binwald-confirmation-${{ matrix.case }}
+          run-id: 48125572952
+          github-token: ${{ github.token }}
+          path: validation-output/master/binwald_confirmation/${{ matrix.case }}
+      - id: cap
+        run: python -c "import json;print('cap=%d'%json.load(open('validation/global_output_closure/BINWALD_COMPLETION_AMENDMENT.json'))['per_worker_CPU_cap']['${{ matrix.case }}'])" >> "$GITHUB_OUTPUT"
+      - name: Resume unchanged seeds to R=5000
+        run: |
+          d=validation-output/master/binwald_confirmation/${{ matrix.case }}
+          python - <<'PY'
+          import json,glob,hashlib
+          for f in sorted(glob.glob("validation-output/master/binwald_confirmation/${{ matrix.case }}/worker*.jsonl")):
+              b=open(f,"rb").read();n=len([l for l in b.splitlines() if l.strip()]);[json.loads(l) for l in b.splitlines() if l.strip()]
+              print("BINWALD_RESUME_INPUT="+json.dumps(dict(file=f,rows=n,sha256=hashlib.sha256(b).hexdigest())),flush=True)
+          PY
+          mv $d/EXECUTION.json $d/EXECUTION_ORIGINAL.json; mv $d/SUMMARY.json $d/SUMMARY_ORIGINAL.json
+          python validation/global_output_closure/binwald_confirmation.py run ${{ matrix.case }} ${{ steps.cap.outputs.cap }}
+          python validation/global_output_closure/binwald_confirmation.py evaluate ${{ matrix.case }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: binwald-amended-${{ matrix.case }}
+          path: validation-output/master/binwald_confirmation/${{ matrix.case }}
