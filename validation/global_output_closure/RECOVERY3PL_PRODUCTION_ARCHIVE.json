@@ -1,0 +1,10 @@
+{
+  "source": "1289f43a0abb2648acb70d5286b24271217ac007",
+  "run": 48060048590,
+  "job": 147455503027,
+  "artifact": 16168470352,
+  "zip_sha256": "af0a7333c527b83036ba4d27a0de5486e535b55e7c38a715b5a5616e960d85d5",
+  "production_tests": 3,
+  "scientific_R_repeated": 0,
+  "scientific_CPU_charge": 0
+}
