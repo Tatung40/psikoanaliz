@@ -44,7 +44,7 @@ def test_archived_actual_R_full_matrix_exports_and_immutable_fit(monkeypatch):
 def test_original_scope_stationarity_and_boundary_guards():
  from core.irt_masked_univariate import _profile,SETTINGS,curvature
  assert _profile("3PL",False,"ML",(3000,12),SETTINGS)["case"]=="3PL"
- for model,est,shape,C in(("3PL","MAP",(3000,12),None),("3PL","ML",(2999,12),None),("3PL","ML",(3000,12),3),("4PL","ML",(3000,12),None)):
+ for model,est,shape,C in(("3PL","MAP",(2999,12),None),("3PL","ML",(2999,12),None),("3PL","ML",(3000,12),3),("4PL","ML",(3000,12),None)):
   with pytest.raises(ValueError):_profile(model,False,est,shape,SETTINGS,C)
  x,out,_=archived();p=out.fit.model.parameters;g=np.asarray(p["guessing"]).copy();g[0]=0
  out.fit.model.set_parameters(discrimination=p["discrimination"],difficulty=p["difficulty"],guessing=g)

@@ -551,7 +551,7 @@ def _runtime_assets(calls):
                 asset=ROOT/relative
                 if asset.is_file() and asset not in assets:assets.append(asset)
     if 'core.irt_masked_univariate' in modules:
-        for relative in ('validation/global_output_closure/RECOVERY3PL_INFORMATION_EVIDENCE.json','validation/mega_scientific_closure_iii/GPCM_INFORMATION.json','core/irt_gpcm_joint_refinement.py','validation/mega_scientific_closure_ii/GRM_INFORMATION.json','validation/mega_scientific_closure_ii/GRM_EAP.json','validation/mega_scientific_closure/U_EVIDENCE.json','validation/mega_scientific_closure/PARTIAL_EAP_EVIDENCE.json','validation/mega_scientific_closure/univariate_kernel.py','validation/global_output_batch5/joint_kernel.py','validation/binary_methods/EVIDENCE.json'):
+        for relative in ('validation/global_output_closure/MAP3PL_INFORMATION_EVIDENCE.json','validation/global_output_closure/RECOVERY3PL_INFORMATION_EVIDENCE.json','validation/mega_scientific_closure_iii/GPCM_INFORMATION.json','core/irt_gpcm_joint_refinement.py','validation/mega_scientific_closure_ii/GRM_INFORMATION.json','validation/mega_scientific_closure_ii/GRM_EAP.json','validation/mega_scientific_closure/U_EVIDENCE.json','validation/mega_scientific_closure/PARTIAL_EAP_EVIDENCE.json','validation/mega_scientific_closure/univariate_kernel.py','validation/global_output_batch5/joint_kernel.py','validation/binary_methods/EVIDENCE.json'):
             asset=ROOT/relative
             if asset.is_file() and asset not in assets:assets.append(asset)
     if modules.intersection({'core.equating_link_uncertainty','ui.equating_view'}):

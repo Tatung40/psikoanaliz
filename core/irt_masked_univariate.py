@@ -6,13 +6,13 @@ import numpy as np,pandas as pd
 from core.irt_python_mirt_adapter import PythonMirtResult,normalize_solver_settings
 ROOT=Path(__file__).resolve().parents[1]
 SETTINGS=dict(max_iter=1000,tol=1e-8,n_quadpts=61)
-ASSETS=("validation/mega_scientific_closure/U_EVIDENCE.json","validation/mega_scientific_closure/univariate_kernel.py","validation/global_output_batch5/joint_kernel.py","validation/binary_methods/EVIDENCE.json","validation/mega_scientific_closure/PARTIAL_EAP_EVIDENCE.json","validation/mega_scientific_closure_ii/GRM_INFORMATION.json","validation/mega_scientific_closure_ii/GRM_EAP.json","validation/mega_scientific_closure_iii/GPCM_INFORMATION.json","core/irt_gpcm_joint_refinement.py","validation/global_output_closure/RECOVERY3PL_INFORMATION_EVIDENCE.json")
+ASSETS=("validation/mega_scientific_closure/U_EVIDENCE.json","validation/mega_scientific_closure/univariate_kernel.py","validation/global_output_batch5/joint_kernel.py","validation/binary_methods/EVIDENCE.json","validation/mega_scientific_closure/PARTIAL_EAP_EVIDENCE.json","validation/mega_scientific_closure_ii/GRM_INFORMATION.json","validation/mega_scientific_closure_ii/GRM_EAP.json","validation/mega_scientific_closure_iii/GPCM_INFORMATION.json","core/irt_gpcm_joint_refinement.py","validation/global_output_closure/RECOVERY3PL_INFORMATION_EVIDENCE.json","validation/global_output_closure/MAP3PL_INFORMATION_EVIDENCE.json")
 def fingerprint():
  return tuple(hashlib.sha256(p.read_bytes()).hexdigest()if p.is_file()else"MISSING"for p in(Path(__file__),*(ROOT/x for x in ASSETS)))
 def _profile(model,common,estimation,shape,settings,n_categories=None):
  case="1PL_common"if model=="1PL"and common else"1PL_fixed"if model=="1PL"else model
- if version("mirt")!="1.2.0"or case not in("1PL_fixed","1PL_common","2PL","3PL","PCM","NRM","GRM","GPCM")or estimation not in(("ML",)if case in("PCM","NRM","GRM","GPCM","3PL")else("ML","MAP"))or settings!=SETTINGS or tuple(shape)!=((3000,12)if case=="3PL"else(500,8)if case in("PCM","NRM","GRM","GPCM")else(1200,10)if case=="2PL"else(1000,10))or(case in("PCM","NRM","GRM","GPCM")and n_categories!=4)or(case=="3PL"and(n_categories not in(None,2)or common)):raise ValueError("Eksik yanıtlı kestirim bu model/örneklem/çözücü profilinde doğrulanmadı.")
- proof=json.loads((ROOT/(ASSETS[9]if case=="3PL"else ASSETS[7]if case=="GPCM"else ASSETS[5]if case=="GRM"else ASSETS[0])).read_text())["models"].get("partial_"+case+"_"+estimation,{})
+ if version("mirt")!="1.2.0"or case not in("1PL_fixed","1PL_common","2PL","3PL","PCM","NRM","GRM","GPCM")or estimation not in(("ML",)if case in("PCM","NRM","GRM","GPCM")else("ML","MAP"))or settings!=SETTINGS or tuple(shape)!=((3000,12)if case=="3PL"else(500,8)if case in("PCM","NRM","GRM","GPCM")else(1200,10)if case=="2PL"else(1000,10))or(case in("PCM","NRM","GRM","GPCM")and n_categories!=4)or(case=="3PL"and(n_categories not in(None,2)or common)):raise ValueError("Eksik yanıtlı kestirim bu model/örneklem/çözücü profilinde doğrulanmadı.")
+ proof=json.loads((ROOT/((ASSETS[10]if estimation=="MAP"else ASSETS[9])if case=="3PL"else ASSETS[7]if case=="GPCM"else ASSETS[5]if case=="GRM"else ASSETS[0])).read_text())["models"].get("partial_"+case+"_"+estimation,{})
  if not proof.get("passed")or not proof.get("gates")or not all(proof["gates"].values()):raise ValueError("Eksik yanıtlı kestirim için bağımsız R kapıları geçmedi.")
  return dict(case=case,model="1PL"if case=="1PL_fixed"else"2PL"if case=="1PL_common"else case,common=case=="1PL_common",fixed=case=="1PL_fixed",estimation=estimation,N=shape[0],J=shape[1],n_categories=4 if case in("PCM","NRM","GRM","GPCM")else 2,settings=settings)
 def _data(responses,C=2):
@@ -27,8 +27,9 @@ def fit_partial(responses,*,model,estimation="ML",common_discrimination=False,n_
  if model in("PCM","NRM","GRM","GPCM"):kwargs.update(n_categories=cfg["n_categories"],se_method="oakes")
  if cfg["common"]:kwargs["constraints"]=[dict(parameter="discrimination",items=list(range(x.shape[1])))]
  if estimation=="MAP":
-  from mirt.estimation.priors import NormalPrior,LogNormalPrior
-  kwargs["priors"]={"difficulty":NormalPrior(mu=0,sigma=2)}if cfg["fixed"]else{"discrimination":LogNormalPrior(mu=0,sigma=.5)}
+  from mirt.estimation.priors import NormalPrior,LogNormalPrior,default_priors
+  # 3PL MAP: the exact archived/validated estimand (a~LogNormal(0,.5), b~N(0,2), c~Beta(2,8)); see MAP3PL_INFORMATION_EVIDENCE.json.
+  kwargs["priors"]={"difficulty":NormalPrior(mu=0,sigma=2)}if cfg["fixed"]else default_priors("3PL")if cfg["case"]=="3PL"else{"discrimination":LogNormalPrior(mu=0,sigma=.5)}
  fit=mirt.fit_mirt(x,**kwargs) # NaN survives; no imputation or deletion.
  refinement=None
  if cfg["case"]=="GPCM":

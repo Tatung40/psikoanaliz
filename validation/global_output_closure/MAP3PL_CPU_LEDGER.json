@@ -2,16 +2,11 @@
   "schema": 2,
   "original_authorized_CPU_seconds": 7200,
   "carried_spent_CPU_seconds": 196.693953841,
-  "measured_new_CPU_seconds": 192.73367326099998,
-  "total_spent_CPU_seconds": 3794.5394632610005,
-  "remaining_CPU_seconds": 3405.4605367389995,
-  "reservations": [
-    {
-      "phase": "cache-free verification of archived Newton point; no root call, no refit",
-      "CPU_seconds": 60
-    }
-  ],
-  "unreserved_CPU_seconds": 3345.4605367389995,
+  "measured_new_CPU_seconds": 217.69831383599998,
+  "total_spent_CPU_seconds": 3819.5041038360005,
+  "remaining_CPU_seconds": 3380.4958961639995,
+  "reservations": [],
+  "unreserved_CPU_seconds": 3380.4958961639995,
   "new_native_masked_calibration_attempts": 1,
   "new_R_optimizer_attempts": 6,
   "new_person_scores": 0,
@@ -193,6 +188,25 @@
       "new_Native_fits": 0,
       "new_R_cold_calibrations": 0,
       "new_R_root_calls": 1,
+      "new_MC": 0
+    },
+    {
+      "run": 48092392911,
+      "CPU_seconds": 0.0,
+      "phase": "Infrastructure: apt mirror stall in setup-r; cancelled before any R process"
+    },
+    {
+      "run": 48095664156,
+      "CPU_seconds": 0.0,
+      "phase": "Infrastructure: same stall; cancelled before any R process"
+    },
+    {
+      "run": 48102189959,
+      "CPU_seconds": 24.964640575,
+      "phase": "Cache-free verification of archived Newton point PASS; all original gates; no root call, no refit",
+      "new_Native_fits": 0,
+      "new_R_cold_calibrations": 0,
+      "new_R_root_calls": 0,
       "new_MC": 0
     }
   ],
