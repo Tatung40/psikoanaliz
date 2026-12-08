@@ -65,6 +65,17 @@
     "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
   },
   {
+    "screen": "ui/binary_coverage_view.py",
+    "core_imports": [
+      "core.binary_qualified_intervals.ASSETS",
+      "core.binary_qualified_intervals.ROOT",
+      "core.binary_qualified_intervals.fingerprint",
+      "core.binary_qualified_intervals.population",
+      "core.binary_qualified_intervals.profile"
+    ],
+    "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
+  },
+  {
     "screen": "ui/charts.py",
     "core_imports": [],
     "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
