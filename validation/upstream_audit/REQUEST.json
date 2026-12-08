@@ -1,1 +1,1 @@
-{"revision":1,"purpose":"zero-fit upstream audit: mirt lognormal prior Hessian at latest CRAN; nleqslv argument aliasing"}
+{"revision":2,"purpose":"zero-fit upstream audit: mirt lognormal prior Hessian at latest CRAN; nleqslv argument aliasing","change":"rev1 harness modified held reference (attr<-) which would force a copy; removed before any result was read"}

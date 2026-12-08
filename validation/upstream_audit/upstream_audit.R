@@ -16,7 +16,7 @@ A$predicted_gap<-abs(2*(log(A$v)-A$mu)/(A$v^2*A$sigma^2))
 out$lognormal<-list(rows=A,max_g_gap=max(A$g_gap),max_h_gap_pkg=max(A$h_gap_pkg),max_h_gap_correct=max(A$h_gap_correct),
  max_gap_minus_predicted=max(abs(abs(A$pkg_h-A$correct_h)-A$predicted_gap)))
 ## B. nleqslv: does the C code mutate the R vector passed to fn after fn returned?
-seen<-list();fn<-function(x){seen[[length(seen)+1L]]<<-x;snap<-x+0;attr(seen[[length(seen)]],"snap")<-NULL;assign("snaps",c(get0("snaps",ifnotfound=list()),list(snap)),envir=globalenv());x-c(1,2)}
+seen<-list();snaps<-list();fn<-function(x){seen[[length(seen)+1L]]<<-x;snaps[[length(snaps)+1L]]<<-x+0;x-c(1,2)}
 r<-nleqslv(c(0,0),fn,jac=function(x)diag(2),method="Newton",global="none",control=list(maxit=3))
 held<-t(sapply(seen,function(z)as.numeric(z)));copied<-t(sapply(snaps,identity))
 out$nleqslv<-list(calls=nrow(held),held_references=held,copies_at_call_time=copied,final_x=r$x,termcd=r$termcd,
