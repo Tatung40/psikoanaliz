@@ -2,16 +2,16 @@
   "schema": 2,
   "original_authorized_CPU_seconds": 7200,
   "carried_spent_CPU_seconds": 196.693953841,
-  "measured_new_CPU_seconds": 168.30709475199998,
-  "total_spent_CPU_seconds": 3770.1128847520004,
-  "remaining_CPU_seconds": 3429.8871152479996,
+  "measured_new_CPU_seconds": 192.73367326099998,
+  "total_spent_CPU_seconds": 3794.5394632610005,
+  "remaining_CPU_seconds": 3405.4605367389995,
   "reservations": [
     {
-      "phase": "one physical-MAP Newton root continuation, no cold refit",
-      "CPU_seconds": 140
+      "phase": "cache-free verification of archived Newton point; no root call, no refit",
+      "CPU_seconds": 60
     }
   ],
-  "unreserved_CPU_seconds": 3289.8871152479996,
+  "unreserved_CPU_seconds": 3345.4605367389995,
   "new_native_masked_calibration_attempts": 1,
   "new_R_optimizer_attempts": 6,
   "new_person_scores": 0,
@@ -184,6 +184,15 @@
       "new_Native_fits": 0,
       "new_R_processes": 0,
       "new_R_root_calls": 0,
+      "new_MC": 0
+    },
+    {
+      "run": 48068829760,
+      "CPU_seconds": 24.426578509,
+      "phase": "Actual one-step nleqslv root; termcd4 caused by own memo aliasing defect (MAP3PL_CACHE_DEFECT.json); gates FAIL, preserved; no promotion",
+      "new_Native_fits": 0,
+      "new_R_cold_calibrations": 0,
+      "new_R_root_calls": 1,
       "new_MC": 0
     }
   ],

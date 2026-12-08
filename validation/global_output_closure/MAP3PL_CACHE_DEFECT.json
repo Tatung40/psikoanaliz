@@ -1,0 +1,13 @@
+{
+  "type": "Software defect in OUR R reference script, not in mirt/nleqslv mathematics",
+  "location": "map3pl_root_reference.R::evaluate memo (identical(memo$v,z) with memo$v<-z holding the argument by reference)",
+  "mechanism": [
+    "hess(w0) leaves memo$v at a numDeriv temporary, so nleqslv's first fn(x0) recomputes correctly and memo$v is bound to nleqslv's working vector",
+    "nleqslv 3.3.7 updates that working vector in place to x0+step; memo$v aliases it, so identical(memo$v,z) is TRUE at x_new",
+    "fn(x_new) therefore returned the x0 score: fvec stale (1.0197e-5 > ftol 1e-5) -> termcd 4 after maxit 1; evaluate(result$x) also stale -> score_after==score_before, objective_gain 0",
+    "max_delta uses the unaliased w0, hence the genuine step 7.46e-4"
+  ],
+  "consequence": "The Newton STEP is valid (computed from a fresh fvec(x0) and the precomputed H0); only post-step diagnostics and termcd are invalid.",
+  "independent_check": "x must equal w0+predicted_delta (R_ROOT_PREPARATION.json, solve(-H0,g)) within 1e-12.",
+  "fix": "Cache removed; every evaluation recomputed from argument values. No change to likelihood, prior, Jacobian, bounds, tolerances or gates."
+}

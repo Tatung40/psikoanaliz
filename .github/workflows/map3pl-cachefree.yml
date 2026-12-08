@@ -1,0 +1,52 @@
+name: Cache-free 3PL MAP verification of archived Newton point
+on:
+  push:
+    branches: [development/global-r-parity-3pl-map-cachefree]
+    paths: ['validation/global_output_closure/MAP3PL_CACHEFREE_REQUEST.json']
+permissions: {contents: read, actions: read}
+env: {PYTHONPATH: '.', OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', MKL_NUM_THREADS: '1'}
+jobs:
+  independent-posterior-reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - uses: r-lib/actions/setup-r@v2
+        with: {r-version: '4.6.1', use-public-rspm: true}
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with: {packages: "any::mirt@1.48\nany::numDeriv\nany::jsonlite\nany::nleqslv@3.3.7", cache-version: 2}
+      - run: python -m pip install numpy
+      - uses: actions/download-artifact@v4
+        with:
+          name: mega-univariate-R-raw
+          run-id: 47541868939
+          github-token: ${{ github.token }}
+          path: validation-output/map3pl_cachefree/archive
+      - uses: actions/download-artifact@v4
+        with:
+          name: map3pl-item-raw
+          run-id: 48065292654
+          github-token: ${{ github.token }}
+          path: validation-output/map3pl_cachefree/previous
+      - uses: actions/download-artifact@v4
+        with:
+          name: map3pl-root-item-raw
+          run-id: 48068829760
+          github-token: ${{ github.token }}
+          path: validation-output/map3pl_cachefree/rootraw
+      - name: Parse before bounded science
+        run: |
+          python -m py_compile validation/global_output_closure/map3pl_cachefree_driver.py
+          Rscript -e 'invisible(parse("validation/global_output_closure/map3pl_cachefree_reference.R"))'
+      - name: Cache-free verification, no root call
+        run: python validation/global_output_closure/map3pl_cachefree_driver.py run
+      - name: Explicit item-only raw BEFORE comparison
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: map3pl-cachefree-item-raw, path: validation-output/map3pl_cachefree/item_raw, if-no-files-found: error}
+      - run: python validation/global_output_closure/map3pl_cachefree_driver.py compare
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: map3pl-cachefree-comparison, path: validation-output/map3pl_cachefree/COMPARISON.json, if-no-files-found: error}
