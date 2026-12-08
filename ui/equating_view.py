@@ -248,6 +248,8 @@ def ctt_compute(df, design, type_, method, w1, degree, kx, ky, kv, internal=True
     if frequency_profile:
         if not(design=="SG"and type_ in("linear","equipercentile")and degree is None and kx==ky==7 and ci_profile is None):
             raise ValueError("Kayıtlı frekans GA yalnız ön düzgünleştirmesiz SG/0–7 puan kapsamındadır.")
+        if not {"x", "y"} <= set(df.columns):
+            raise ValueError("SG verisi aynı kişilere ait 'x' ve 'y' sütunları gerektirir")
         from core.frequency_qualified_intervals import compute
         qualified_frequency=compute(C.bifreq(df.x,df.y,kx,ky),type_,declared=frequency_population,seed=frequency_seed)
     if ci_profile is not None and not(design=="EG"and type_=="linear"and degree is None):
