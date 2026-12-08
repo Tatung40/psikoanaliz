@@ -93,6 +93,9 @@ def verify(args):
  assert skipped==plan["expected_skips"],"Skip inventory changed; no silent skip addition/removal"
  out=dict(inventory_sha256=plan["inventory_sha256"],total=len(covered),outcomes=dict(Counter(outcomes.values())),inventory_exactly_once=True,skip_inventory_unchanged=True,baseline_inventory_equal=plan["baseline_inventory_equal"],baseline_sources_equal=plan["baseline_sources_equal"],shards=costs,CPU_seconds=sum(r["CPU_seconds"]for r in rows),reused_CPU_seconds=sum(r.get("reused_CPU_seconds",0)for r in rows),source_runs=[r.get("source_run")for r in rows],retested_nodeids=[n for r in rows for n in r.get("retested_nodeids",[])],scientific_budget_charged_seconds=0)
  write(args.output,out);print("CI_FULL_EQUIVALENCE="+json.dumps(out))
+class ReportCollector:
+ def __init__(self,reports):self.reports=reports
+ def pytest_runtest_logreport(self,report):self.reports.setdefault(report.nodeid,{})[report.when]=dict(outcome=report.outcome,seconds=report.duration)
 def reuse(args):
  plan=read(args.plan);old=read(args.old_plan);row=read(args.old_result)
  assert old["source"]=="1d58115061bf263219f0ec1a88f527048fcc7fd2"
@@ -109,9 +112,7 @@ def reuse(args):
  assert set(retest)<={"tests/test_raschpy_mfrm.py::test_tam_engine_files_untouched"}
  original_cost=row["CPU_seconds"];start=time.monotonic();cpu=time.process_time();child=resource.getrusage(resource.RUSAGE_CHILDREN);reports={}
  if retest:
-  class Retest:
-   def pytest_runtest_logreport(self,r):reports.setdefault(r.nodeid,{})[r.when]=dict(outcome=r.outcome,seconds=r.duration)
-  code=int(pytest.main(["-q","-rs","--junitxml="+str(Path(args.output).with_suffix(".xml")),*retest],plugins=[Retest()]))
+  code=int(pytest.main(["-q","-rs","--junitxml="+str(Path(args.output).with_suffix(".xml")),*retest],plugins=[ReportCollector(reports)]))
   assert code==0 and set(reports)==set(retest)
   assert all(p.get("call",{}).get("outcome")=="passed"and all(v["outcome"]=="passed"for v in p.values())for p in reports.values())
   row["reports"].update(reports)
@@ -119,6 +120,7 @@ def reuse(args):
  row.update(CPU_seconds=time.process_time()-cpu+children.ru_utime+children.ru_stime-child.ru_utime-child.ru_stime,elapsed_seconds=time.monotonic()-start,reused_CPU_seconds=original_cost,source_run=47987922583,source_head="9340a479693428e4a44362eb68ae7131f51b1e8d",source_equivalence_diff=changed,retested_nodeids=retest,current_source=os.environ.get("GITHUB_SHA"))
  write(args.output,row);print("CI_CACHED_SHARD="+json.dumps({k:v for k,v in row.items()if k not in("reports","selected_nodeids")}))
 def selftest():
+ manager=pytest.PytestPluginManager();manager.register(ReportCollector({})) # actual hookspec validation, no test execution
  ids=["a.py::a","a.py::b","b.py::a","c.py::a"];shards,loads=partition(ids,{"a.py":8,"b.py":5,"c.py":3},2)
  assert Counter(n for s in shards for n in s)==Counter(ids)
  assert any(set(s)=={"a.py::a","a.py::b"}for s in shards)
