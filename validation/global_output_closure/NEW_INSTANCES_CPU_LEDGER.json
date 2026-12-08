@@ -1,0 +1,14 @@
+{
+ "schema": 1,
+ "authorization": "user 2026-12-09 00:05: 6000 CPU-s campaign + scientific ledger",
+ "allowance": 6000,
+ "runs": [
+  {
+   "run": 48161678952,
+   "phase": "MAP4PL native+R (FAIL)",
+   "CPU_seconds": 46.871966246999996
+  }
+ ],
+ "spent": 46.871966246999996,
+ "remaining": 5953.128033753
+}
