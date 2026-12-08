@@ -2,11 +2,11 @@
   "schema": 2,
   "original_authorized_CPU_seconds": 7200,
   "carried_spent_CPU_seconds": 196.693953841,
-  "measured_new_CPU_seconds": 217.69831383599998,
-  "total_spent_CPU_seconds": 3819.5041038360005,
-  "remaining_CPU_seconds": 3380.4958961639995,
+  "measured_new_CPU_seconds": 219.538313836,
+  "total_spent_CPU_seconds": 3821.3441038360006,
+  "remaining_CPU_seconds": 3378.6558961639994,
   "reservations": [],
-  "unreserved_CPU_seconds": 3380.4958961639995,
+  "unreserved_CPU_seconds": 3378.6558961639994,
   "new_native_masked_calibration_attempts": 1,
   "new_R_optimizer_attempts": 6,
   "new_person_scores": 0,
@@ -208,6 +208,11 @@
       "new_R_cold_calibrations": 0,
       "new_R_root_calls": 0,
       "new_MC": 0
+    },
+    {
+      "run": 48121141025,
+      "R_CPU_seconds": 1.84,
+      "phase": "Zero-fit upstream audit (U1 mirt lognormal Hessian, U2 nleqslv aliasing); 0 fits, 0 MC"
     }
   ],
   "unused_prior_reservations_released": true,
