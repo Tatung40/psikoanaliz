@@ -145,7 +145,10 @@
       "core.equating_shared_uncertainty._fingerprint",
       "core.equating_shared_uncertainty.bootstrap_frequency_see",
       "core.equating_shared_uncertainty.joint_kernel_see",
-      "core.equating_uncertainty.eg_linear_see"
+      "core.equating_uncertainty.eg_linear_see",
+      "core.frequency_qualified_intervals.compute",
+      "core.frequency_qualified_intervals.fingerprint",
+      "core.frequency_qualified_intervals.population"
     ],
     "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
   },

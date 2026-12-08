@@ -1,0 +1,47 @@
+[
+  {
+    "cell_id": "expanded|Equating|observed_score|SG_linear|registered_joint8_N300_bootstrap64|equated_score_CI95",
+    "stable_cell_id": "expanded:b9b2dc6b613605bdb830",
+    "historical_parent": "Equating|observed_score|SG_linear|registered_frequency_input|equated_score_CI95",
+    "historical_stable_id": "h699:d5660f8445cfdeee0df6",
+    "numerical_status": "AVAILABLE WITH LIMITED EVIDENCE",
+    "inferential_status": "SCOPED CERTIFIED / registered pointwise coverage",
+    "production_status": "TARGETED ACCEPTANCE PASS",
+    "scope": "Only paired iid samples from P(i,j) proportional to 2+(3i+5j+ij) mod7, i,j=0..7; specified N and 64 bootstrap SD normal intervals. All eight registered pointwise endpoints passed. Not simultaneous/universal coverage; other scopes failed.",
+    "N": 300,
+    "method": "SG_linear",
+    "evidence": "MASTER_FREQUENCY_CONFIRMATION_EVIDENCE.json;MASTER_FREQUENCY_PRODUCTION_EVIDENCE.json",
+    "relation": "Qualified sub-scope; NOT generic historical parent closure",
+    "counts_as_historical_promotion": false
+  },
+  {
+    "cell_id": "expanded|Equating|observed_score|SG_linear|registered_joint8_N1000_bootstrap64|equated_score_CI95",
+    "stable_cell_id": "expanded:511681a7751b700a7cf4",
+    "historical_parent": "Equating|observed_score|SG_linear|registered_frequency_input|equated_score_CI95",
+    "historical_stable_id": "h699:d5660f8445cfdeee0df6",
+    "numerical_status": "AVAILABLE WITH LIMITED EVIDENCE",
+    "inferential_status": "SCOPED CERTIFIED / registered pointwise coverage",
+    "production_status": "TARGETED ACCEPTANCE PASS",
+    "scope": "Only paired iid samples from P(i,j) proportional to 2+(3i+5j+ij) mod7, i,j=0..7; specified N and 64 bootstrap SD normal intervals. All eight registered pointwise endpoints passed. Not simultaneous/universal coverage; other scopes failed.",
+    "N": 1000,
+    "method": "SG_linear",
+    "evidence": "MASTER_FREQUENCY_CONFIRMATION_EVIDENCE.json;MASTER_FREQUENCY_PRODUCTION_EVIDENCE.json",
+    "relation": "Qualified sub-scope; NOT generic historical parent closure",
+    "counts_as_historical_promotion": false
+  },
+  {
+    "cell_id": "expanded|Equating|observed_score|SG_equipercentile|registered_joint8_N1000_bootstrap64|equated_score_CI95",
+    "stable_cell_id": "expanded:1b80a276ff1223a1e6be",
+    "historical_parent": "Equating|observed_score|SG_equipercentile|registered_frequency_input|equated_score_CI95",
+    "historical_stable_id": "h699:3676e1101be78c09deb4",
+    "numerical_status": "AVAILABLE WITH LIMITED EVIDENCE",
+    "inferential_status": "SCOPED CERTIFIED / registered pointwise coverage",
+    "production_status": "TARGETED ACCEPTANCE PASS",
+    "scope": "Only paired iid samples from P(i,j) proportional to 2+(3i+5j+ij) mod7, i,j=0..7; specified N and 64 bootstrap SD normal intervals. All eight registered pointwise endpoints passed. Not simultaneous/universal coverage; other scopes failed.",
+    "N": 1000,
+    "method": "SG_equipercentile",
+    "evidence": "MASTER_FREQUENCY_CONFIRMATION_EVIDENCE.json;MASTER_FREQUENCY_PRODUCTION_EVIDENCE.json",
+    "relation": "Qualified sub-scope; NOT generic historical parent closure",
+    "counts_as_historical_promotion": false
+  }
+]

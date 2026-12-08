@@ -1,0 +1,11 @@
+# Frequency inference: three qualified scopes, three failed scopes
+Source 0c1574b2e0116df1102bd34ce59e5342bf412f19; canonical run 47949002608.
+Historical699 unchanged: {"AVAILABLE AND VALIDATED": 310, "REQUIRES INFERENTIAL VALIDATION": 101, "NOT APPLICABLE": 8, "METHODOLOGICALLY UNDEFINED": 13, "AVAILABLE WITH LIMITED EVIDENCE": 209, "UNSUPPORTED RUNTIME": 48, "REQUIRES NUMERICAL VALIDATION": 10}; expanded57 qualified records are NON-additive; platform_exhaustive=false/global avoidability UNKNOWN.
+Actual R equate2.0.9 point and common-draw bootstrap agreement: maximum point5.3290705182e-15/SEE4.9960036108e-16. Pilot CPU1.389926686s. No R rerun.
+Fixed32000 independent studies per N300/1000,64000 total; paired SG linear/equipercentile share bootstrap frequency draws. 192000 method cases,12288000 method-bootstrap evaluations,8192000 distinct draws; inner draws are not independent coverage datasets. No item calibrations.
+PASS only SGlinearN300,SGlinearN1000,SGequipercentileN1000; all8 score endpoints passed frozen coverage[.93,.97],MCSE<=.004,bias+2.576MCSE<=.05,refusal<=.01. Refusals0. Full six-block family FAILED: SGepN300 scores5/6,EGepN300 scores3/7,EGepN1000 scores3/5 failed coverage. Failures retained; no favorable endpoint omission.
+Raw artifact16111639526 BEFORE summary16111963785; digests in MASTER_FREQUENCY_CONFIRMATION_EVIDENCE.json. Production47944477963:6PASS16.98s,actual artifact full equality; genuine firstclick,one bootstrap call,no rerun recomputation,WordCSVXLSXZIP/scripts/fresh-process numerical replay1e-8.
+Scope only declared paired iid population P(i,j) proportional to 2+(3i+5j+ij) mod7,i,j0..7,specifiedN,64bootstrapSD normal point intervals. Declaration cannot be inferred from sample. Not simultaneous/universal/NEAT/kernel coverage. Prospective power calculation was conditional on stated moment alternatives; diagnostics do not prove population moment bounds or finite-sample TypeI control.
+Scientific CPU total3490.355655130s; remaining3709.644344870s of7200,all reservations released. Confirmation actual1080.832253598s. No reset; ordinary software acceptance separate.
+All historical failures,archive265b580,old manifests,4PLrestrictions preserved. No independent4PLresearch implementation;142/148FAIL,D001,c6 untouched.
+GLOBAL SCIENTIFIC CLOSURE:NO. Required consolidated PR/main CI pending.
