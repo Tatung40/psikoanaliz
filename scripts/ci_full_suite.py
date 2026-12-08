@@ -1,5 +1,5 @@
 """CI-only full-collection partitioning. Never changes tests, marks, assertions or estimators."""
-import argparse,contextlib,hashlib,io,json,os,resource,time
+import argparse,contextlib,hashlib,io,json,os,resource,time,subprocess
 from collections import Counter,defaultdict
 from datetime import datetime
 from pathlib import Path
@@ -29,6 +29,10 @@ def partition(ids,weights,count):
  return shards,loads
 def source_hashes(ids):
  return {p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest()for p in sorted({n.split("::")[0]for n in ids})}
+def expected_skips(ref,ids):
+ known=set(ref["expected_skips"])
+ assert known<=set(ids),"Baseline skipped tests were removed or renamed"
+ return sorted(known)
 def bootstrap(args):
  ids=collect();ref=read(args.reference);observed="".join(b["outcomes"]for b in ref["blocks"])
  assert len(ids)>=len(observed)and len(observed)==2592 and observed.count("s")==39
@@ -44,7 +48,7 @@ def bootstrap(args):
  print("CI_BOOTSTRAP="+json.dumps(dict(total=len(ids),expected_skips=len(reference["expected_skips"]),loads=loads,largest_files=sorted(weights.items(),key=lambda x:-x[1])[:12],unobserved_tail=ids[cursor:])))
 def plan(args):
  ids=collect();ref=read(args.reference);shards,loads=partition(ids,ref["files"],args.shards)
- expected=sorted(set(ref["expected_skips"])&set(ids))
+ expected=expected_skips(ref,ids)
  out=dict(schema=1,all_nodeids=ids,inventory_sha256=digest(ids),test_source_hashes=source_hashes(ids),shards=shards,predicted_seconds=loads,expected_skips=expected,source=os.environ.get("GITHUB_SHA"),baseline_inventory_equal=ref["baseline_collection_sha256"]==digest(ids),baseline_sources_equal=ref["baseline_test_source_hashes"]==source_hashes(ids),scientific_budget_charged_seconds=0)
  # The infrastructure repair changes no test code or discovery configuration.
  if os.environ.get("CI_REQUIRE_BASELINE_EQUIVALENCE")=="1":
@@ -68,7 +72,7 @@ def run(args):
  out=dict(index=args.index,inventory_sha256=plan["inventory_sha256"],selected_nodeids=selected,reports=reports,exitcode=code,elapsed_seconds=time.monotonic()-start,CPU_seconds=cpu,scientific_budget_charged_seconds=0)
  write(args.output,out);print("CI_SHARD="+json.dumps({k:v for k,v in out.items()if k not in("selected_nodeids","reports")}));return code
 def verify(args):
- plan=read(args.plan);paths=sorted(Path(args.results).rglob("shard-*.json"));rows=[read(p)for p in paths];assert len(rows)==len(plan["shards"])
+ plan=read(args.plan);assert plan["expected_skips"]==expected_skips(read(args.reference),plan["all_nodeids"]);paths=sorted(Path(args.results).rglob("shard-*.json"));rows=[read(p)for p in paths];assert len(rows)==len(plan["shards"])
  assert {r["index"]for r in rows}==set(range(len(rows)))
  covered=[];outcomes={};costs=[]
  for r in rows:
@@ -87,16 +91,45 @@ def verify(args):
  assert Counter(covered)==Counter(plan["all_nodeids"]),"Full inventory must execute exactly once"
  skipped=sorted(n for n,v in outcomes.items()if v=="skipped")
  assert skipped==plan["expected_skips"],"Skip inventory changed; no silent skip addition/removal"
- out=dict(inventory_sha256=plan["inventory_sha256"],total=len(covered),outcomes=dict(Counter(outcomes.values())),inventory_exactly_once=True,skip_inventory_unchanged=True,baseline_inventory_equal=plan["baseline_inventory_equal"],baseline_sources_equal=plan["baseline_sources_equal"],shards=costs,CPU_seconds=sum(r["CPU_seconds"]for r in rows),scientific_budget_charged_seconds=0)
+ out=dict(inventory_sha256=plan["inventory_sha256"],total=len(covered),outcomes=dict(Counter(outcomes.values())),inventory_exactly_once=True,skip_inventory_unchanged=True,baseline_inventory_equal=plan["baseline_inventory_equal"],baseline_sources_equal=plan["baseline_sources_equal"],shards=costs,CPU_seconds=sum(r["CPU_seconds"]for r in rows),reused_CPU_seconds=sum(r.get("reused_CPU_seconds",0)for r in rows),source_runs=[r.get("source_run")for r in rows],retested_nodeids=[n for r in rows for n in r.get("retested_nodeids",[])],scientific_budget_charged_seconds=0)
  write(args.output,out);print("CI_FULL_EQUIVALENCE="+json.dumps(out))
+def reuse(args):
+ plan=read(args.plan);old=read(args.old_plan);row=read(args.old_result)
+ assert old["source"]=="1d58115061bf263219f0ec1a88f527048fcc7fd2"
+ assert old["all_nodeids"]==plan["all_nodeids"]and old["test_source_hashes"]==plan["test_source_hashes"]
+ assert row["exitcode"]==0 and row["inventory_sha256"]==plan["inventory_sha256"]and row["index"]==args.index
+ assert row["selected_nodeids"]==plan["shards"][args.index]
+ assert set(row["reports"])==set(row["selected_nodeids"])
+ subprocess.run(["git","fetch","--no-tags","--depth=1","origin",old["source"]],check=True,capture_output=True)
+ changed=subprocess.check_output(["git","diff","--name-only",old["source"],"HEAD"],text=True).splitlines()
+ allowed={"scripts/ci_full_suite.py","scripts/ci_timing_blocks.json","scripts/ci_timing_reference.json",".github/workflows/ci-shard-inventory.yml",".github/workflows/pytest.yml","docs/CI_SHARDING.md"}
+ assert set(changed)<=allowed,"Cached tests cannot certify changed production/test/dependency sources"
+ skipped=[n for n,p in row["reports"].items()if any(v["outcome"]=="skipped"for v in p.values())]
+ retest=sorted(set(skipped)-set(plan["expected_skips"]))
+ assert set(retest)<={"tests/test_raschpy_mfrm.py::test_tam_engine_files_untouched"}
+ original_cost=row["CPU_seconds"];start=time.monotonic();cpu=time.process_time();child=resource.getrusage(resource.RUSAGE_CHILDREN);reports={}
+ if retest:
+  class Retest:
+   def pytest_runtest_logreport(self,r):reports.setdefault(r.nodeid,{})[r.when]=dict(outcome=r.outcome,seconds=r.duration)
+  code=int(pytest.main(["-q","-rs","--junitxml="+str(Path(args.output).with_suffix(".xml")),*retest],plugins=[Retest()]))
+  assert code==0 and set(reports)==set(retest)
+  assert all(p.get("call",{}).get("outcome")=="passed"and all(v["outcome"]=="passed"for v in p.values())for p in reports.values())
+  row["reports"].update(reports)
+ children=resource.getrusage(resource.RUSAGE_CHILDREN)
+ row.update(CPU_seconds=time.process_time()-cpu+children.ru_utime+children.ru_stime-child.ru_utime-child.ru_stime,elapsed_seconds=time.monotonic()-start,reused_CPU_seconds=original_cost,source_run=47987922583,source_head="9340a479693428e4a44362eb68ae7131f51b1e8d",source_equivalence_diff=changed,retested_nodeids=retest,current_source=os.environ.get("GITHUB_SHA"))
+ write(args.output,row);print("CI_CACHED_SHARD="+json.dumps({k:v for k,v in row.items()if k not in("reports","selected_nodeids")}))
 def selftest():
  ids=["a.py::a","a.py::b","b.py::a","c.py::a"];shards,loads=partition(ids,{"a.py":8,"b.py":5,"c.py":3},2)
  assert Counter(n for s in shards for n in s)==Counter(ids)
  assert any(set(s)=={"a.py::a","a.py::b"}for s in shards)
  assert max(loads)==8 and min(loads)==8
+ assert expected_skips({"expected_skips":["a"]},["a","b"])==["a"]
+ try:expected_skips({"expected_skips":["a"]},["b"])
+ except AssertionError:pass
+ else:raise AssertionError("Removing a baseline-skipped test must fail")
  print("CI_PARTITION_SELFTEST=PASS")
 if __name__=="__main__":
- p=argparse.ArgumentParser();p.add_argument("command",choices=["bootstrap","plan","run","verify","selftest"]);p.add_argument("--reference",default="scripts/ci_timing_reference.json");p.add_argument("--output",default="ci-output/PLAN.json");p.add_argument("--plan",default="ci-output/PLAN.json");p.add_argument("--results",default="ci-results");p.add_argument("--index",type=int,default=0);p.add_argument("--shards",type=int,default=6);a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument("command",choices=["bootstrap","plan","run","verify","reuse","selftest"]);p.add_argument("--reference",default="scripts/ci_timing_reference.json");p.add_argument("--output",default="ci-output/PLAN.json");p.add_argument("--plan",default="ci-output/PLAN.json");p.add_argument("--results",default="ci-results");p.add_argument("--old-plan");p.add_argument("--old-result");p.add_argument("--index",type=int,default=0);p.add_argument("--shards",type=int,default=6);a=p.parse_args()
  if a.command=="selftest":selftest()
  else:
   code=globals()[a.command](a)

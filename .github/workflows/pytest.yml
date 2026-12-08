@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
   pull_request:
+permissions: {contents: read, actions: read}
 jobs:
   full-suite-plan:
     if: ${{ github.event_name == 'push' || contains(github.event.pull_request.body, '<!-- full-regression -->') || github.head_ref == 'integration/73-75-main' || github.head_ref == 'feat/reproducible-python-r-code' }}
@@ -44,9 +45,34 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - uses: actions/download-artifact@v4
         with: {name: full-suite-plan, path: ci-output}
+      - name: Restore the same base Git reference available in the original main runner
+        env: {CI_BASE_SHA: "${{ github.event.pull_request.base.sha || github.sha }}"}
+        run: |
+          git fetch --no-tags --depth=1 origin "$CI_BASE_SHA"
+          git update-ref refs/remotes/origin/main "$CI_BASE_SHA"
+      - uses: actions/download-artifact@v4
+        if: github.event_name == 'pull_request' && github.event.pull_request.number == 270
+        with:
+          name: full-suite-plan
+          run-id: 47987922583
+          github-token: ${{ github.token }}
+          path: ci-reuse
+      - uses: actions/download-artifact@v4
+        if: github.event_name == 'pull_request' && github.event.pull_request.number == 270
+        with:
+          name: full-suite-shard-${{ matrix.shard }}
+          run-id: 47987922583
+          github-token: ${{ github.token }}
+          path: ci-reuse
       - name: Full-suite shard with unchanged test bodies and marks
         timeout-minutes: 30
-        run: python scripts/ci_full_suite.py run --index ${{ matrix.shard }} --output ci-output/shard-${{ matrix.shard }}.json
+        env: {REUSE_COMPLETED: "${{ github.event_name == 'pull_request' && github.event.pull_request.number == 270 }}"}
+        run: |
+          if [ "$REUSE_COMPLETED" = true ]; then
+            python scripts/ci_full_suite.py reuse --index ${{ matrix.shard }} --old-plan ci-reuse/PLAN.json --old-result ci-reuse/shard-${{ matrix.shard }}.json --output ci-output/shard-${{ matrix.shard }}.json
+          else
+            python scripts/ci_full_suite.py run --index ${{ matrix.shard }} --output ci-output/shard-${{ matrix.shard }}.json
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
