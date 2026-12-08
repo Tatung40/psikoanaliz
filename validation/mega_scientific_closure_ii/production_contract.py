@@ -127,7 +127,7 @@ def test_nominal_first_click_actual_exports_replay_no_refit(tmp_path,monkeypatch
 
 def test_preserved_unsupported_profiles_and_inference():
  from core.irt_masked_univariate import _profile,SETTINGS
- for model,est,shape,C in(("GPCM","ML",(499,8),4),("3PL","MAP",(3000,12),None),("GRM","MAP",(500,8),4),("GRM","ML",(499,8),4)):
+ for model,est,shape,C in(("GPCM","ML",(499,8),4),("3PL","MAP",(2999,12),None),("GRM","MAP",(500,8),4),("GRM","ML",(499,8),4)):
   with pytest.raises(ValueError):_profile(model,False,est,shape,SETTINGS,C)
  # The exact ML profile now has independent R and real production evidence; MAP remains unsupported.
  assert _profile("3PL",False,"ML",(3000,12),SETTINGS,None)["case"]=="3PL"

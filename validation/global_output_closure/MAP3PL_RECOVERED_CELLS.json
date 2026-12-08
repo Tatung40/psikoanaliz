@@ -1,0 +1,29 @@
+[
+  {
+    "cell_id": "IRT|3PL|MAP|regular_partial_outside_registered_inference_scope|item_a_curvature_SE",
+    "stable_cell_id": "h699:adc543494f257998a3a9",
+    "before": "UNSUPPORTED RUNTIME",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "scope": "Cache-free independent R verification of the archived single Newton point of the cold mirt1.48 MAP calibration (no refit, no second step; documented nleqslv termcd1 criterion on physical score) and full36 observed posterior-curvature covariance passed unchanged gates; actual production, exports and fresh replay passed. Only N3000/J12/GH61/MAP default 3PL priors partial binary profile with runtime stationarity/PD/conditioning/stability/interior guards. Numerical posterior-curvature SD only; no sampling coverage/Wald/4PL/EAP promotion.",
+    "new_scope": false,
+    "evidence": "validation/global_output_closure/MAP3PL_INFORMATION_EVIDENCE.json;MAP3PL_PRODUCTION_EVIDENCE.json"
+  },
+  {
+    "cell_id": "IRT|3PL|MAP|regular_partial_outside_registered_inference_scope|item_b_curvature_SE",
+    "stable_cell_id": "h699:c575dae6ba8019e2ac0c",
+    "before": "UNSUPPORTED RUNTIME",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "scope": "Cache-free independent R verification of the archived single Newton point of the cold mirt1.48 MAP calibration (no refit, no second step; documented nleqslv termcd1 criterion on physical score) and full36 observed posterior-curvature covariance passed unchanged gates; actual production, exports and fresh replay passed. Only N3000/J12/GH61/MAP default 3PL priors partial binary profile with runtime stationarity/PD/conditioning/stability/interior guards. Numerical posterior-curvature SD only; no sampling coverage/Wald/4PL/EAP promotion.",
+    "new_scope": false,
+    "evidence": "validation/global_output_closure/MAP3PL_INFORMATION_EVIDENCE.json;MAP3PL_PRODUCTION_EVIDENCE.json"
+  },
+  {
+    "cell_id": "IRT|3PL|MAP|regular_partial_outside_registered_inference_scope|item_c_curvature_SE",
+    "stable_cell_id": "h699:f01acf517bbf7db00aab",
+    "before": "UNSUPPORTED RUNTIME",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "scope": "Cache-free independent R verification of the archived single Newton point of the cold mirt1.48 MAP calibration (no refit, no second step; documented nleqslv termcd1 criterion on physical score) and full36 observed posterior-curvature covariance passed unchanged gates; actual production, exports and fresh replay passed. Only N3000/J12/GH61/MAP default 3PL priors partial binary profile with runtime stationarity/PD/conditioning/stability/interior guards. Numerical posterior-curvature SD only; no sampling coverage/Wald/4PL/EAP promotion.",
+    "new_scope": false,
+    "evidence": "validation/global_output_closure/MAP3PL_INFORMATION_EVIDENCE.json;MAP3PL_PRODUCTION_EVIDENCE.json"
+  }
+]

@@ -84,7 +84,7 @@ def test_real_GPCM_first_click_downloads_replay_and_no_refit(tmp_path,monkeypatc
  assert not app.session_state["_repro_pages"][page].errors
 def test_scope_and_actual_stationarity_fail_closed():
  from core.irt_masked_univariate import _profile,SETTINGS,curvature
- for model,est,shape,C in(("GPCM","MAP",(500,8),4),("GPCM","ML",(499,8),4),("GPCM","ML",(500,8),5),("3PL","MAP",(3000,12),None)):
+ for model,est,shape,C in(("GPCM","MAP",(500,8),4),("GPCM","ML",(499,8),4),("GPCM","ML",(500,8),5),("3PL","MAP",(2999,12),None)):
   with pytest.raises(ValueError):_profile(model,False,est,shape,SETTINGS,C)
  x,out,_=archived();p=out.fit.model.parameters;bad=np.asarray(p["steps"]).copy();bad[0,0]+=.2
  out.fit.model.set_parameters(discrimination=p["discrimination"],steps=bad)
