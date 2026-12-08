@@ -1,0 +1,120 @@
+{
+ "schema": 1,
+ "run": 48124563912,
+ "job": 147683970050,
+ "source": "cbf8e05",
+ "passed": true,
+ "pilot_CPU_seconds": 108.462228932,
+ "records": {
+  "1PL_fixed_ML": {
+   "passed": true,
+   "gates": {
+    "SE": true,
+    "stdcov": true,
+    "probability": true,
+    "center": true,
+    "Jacobian": true,
+    "score": true,
+    "condition": true,
+    "stability": true,
+    "calibration": true,
+    "production_kernel": true
+   },
+   "max_SE": 8.920734706485689e-10,
+   "max_stdcov": 2.268114608176371e-08,
+   "per_dataset_CPU": 0.11575081400000009
+  },
+  "1PL_fixed_MAP": {
+   "passed": true,
+   "gates": {
+    "SE": true,
+    "stdcov": true,
+    "probability": true,
+    "center": true,
+    "Jacobian": true,
+    "score": true,
+    "condition": true,
+    "stability": true,
+    "calibration": true,
+    "production_kernel": true
+   },
+   "max_SE": 7.756560949090385e-10,
+   "max_stdcov": 2.490919066418855e-08,
+   "per_dataset_CPU": 0.19998323699999998
+  },
+  "1PL_common_ML": {
+   "passed": true,
+   "gates": {
+    "SE": true,
+    "stdcov": true,
+    "probability": true,
+    "center": true,
+    "Jacobian": true,
+    "score": true,
+    "condition": true,
+    "stability": true,
+    "calibration": true,
+    "production_kernel": true
+   },
+   "max_SE": 1.0595025412563075e-09,
+   "max_stdcov": 3.3053361377678264e-08,
+   "per_dataset_CPU": 0.190979982
+  },
+  "1PL_common_MAP": {
+   "passed": true,
+   "gates": {
+    "SE": true,
+    "stdcov": true,
+    "probability": true,
+    "center": true,
+    "Jacobian": true,
+    "score": true,
+    "condition": true,
+    "stability": true,
+    "calibration": true,
+    "production_kernel": true
+   },
+   "max_SE": 1.4385361235547123e-09,
+   "max_stdcov": 3.675009500360796e-08,
+   "per_dataset_CPU": 0.21809644399999994
+  },
+  "2PL_ML": {
+   "passed": true,
+   "gates": {
+    "SE": true,
+    "stdcov": true,
+    "probability": true,
+    "center": true,
+    "Jacobian": true,
+    "score": true,
+    "condition": true,
+    "stability": true,
+    "calibration": true,
+    "production_kernel": true
+   },
+   "max_SE": 2.553578681840918e-09,
+   "max_stdcov": 6.642166944943423e-08,
+   "per_dataset_CPU": 0.18062919200000005
+  },
+  "2PL_MAP": {
+   "passed": true,
+   "gates": {
+    "SE": true,
+    "stdcov": true,
+    "probability": true,
+    "center": true,
+    "Jacobian": true,
+    "score": true,
+    "condition": true,
+    "stability": true,
+    "calibration": true,
+    "production_kernel": true
+   },
+   "max_SE": 3.757298999707004e-09,
+   "max_stdcov": 7.949354473524212e-08,
+   "per_dataset_CPU": 0.321264114
+  }
+ },
+ "R": "actual mirt1.48 univariate_reference.R unchanged: independent cold R calibration + numDeriv posterior Hessian at Native center, 6 runs",
+ "confirmation_MC_datasets": 0
+}
