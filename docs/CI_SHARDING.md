@@ -1,0 +1,14 @@
+# Full regression CI
+
+Infrastructure-only repair for main run47969997841/job147153378729, which timed out after75minutes at2592 reported outcomes(99%),with39observed skips and no reported failure. Coarse72-result timestamps do not identify one slow test. A collection-only bootstrap maps those timing blocks to whole files; deterministic longest-processing-time assignment balances six workers while keeping file fixtures together. Newly collected file costs fall back to test count. Each worker records actual durations for diagnosis.
+
+The mandatory pytest check remains the aggregate gate. Main and opt-in full-regression PRs collect the default full pytest inventory, require every worker to independently collect that exact inventory, and execute its disjoint selection. Aggregation rejects missing/duplicate tests, failures, incomplete calls and any changed skip set. Existing test files, scientific assertions, environments, dependency requirements, Golden Master, LSAT6 and Native R gates are unchanged. Standard PR shard A/B retain their existing selection.
+
+CI artifacts retain the plan, all per-node outcomes/JUnit, measured worker CPU/wall time and full union/skip audit. These costs are CI infrastructure and charge zero seconds to the scientific ledger, whose remaining3709.64434487seconds is preserved. No production or certification change.
+
+Actual collection-only run47987506987/job147211441685 passed:2616 tests and39observed original skips; reference artifact16134858330, SHA256 1029a3d20b3f5da25190ee1e84fd313e962660421232513aa0bf7bb96395f3a8. Six predicted loads are797.37–797.44seconds each. These coarse estimates are not measured per-test times or a completed suite result. Full PR and main execution must pass the exact inventory/outcome audit.
+
+
+First full six-shard execution47987922583 completed every shard with zero failed tests in376.49–788.66testseconds (measured aggregate worker CPU3483.429986000seconds). The aggregate correctly rejected40skips. The extra skip was tests/test_raschpy_mfrm.py::test_tam_engine_files_untouched because PR checkout lacked origin/main; main originally had that local reference. Every runner now explicitly fetches and installs its pinned base commit as local origin/main. No test is changed and no skip is accepted as PASS.
+
+For this repair PR270 only, previously completed shard artifacts are reused after exact node inventory/test-source equality and a Git diff proving only the six infrastructure files changed. Only that previously skipped Git-reference test is newly executed. Its actual passed report must replace the former skip; the other39 original skips remain exact. Original artifacts and measured CPU are retained with explicit provenance, not counted as fresh runs. Main always executes all six shards afresh. Removing or renaming any baseline-skipped node now fails before planning; no intersection may silently shrink the skip audit. The selftest falsifies that deletion case.
