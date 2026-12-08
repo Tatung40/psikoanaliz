@@ -1,0 +1,25 @@
+name: LINK3PL HB/SL numerical production acceptance, no R
+on:
+  pull_request:
+    paths: ['core/equating_link_uncertainty.py','core/reproducible.py','validation/global_output_closure/link3pl_*','validation/global_output_closure/LINK3PL*','.github/workflows/link3pl-production.yml']
+permissions: {contents: read, actions: read}
+env: {PYTHONPATH: '.', OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', MKL_NUM_THREADS: '1'}
+jobs:
+  production-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: python -m pip install -r requirements.txt pytest
+      - uses: actions/download-artifact@v4
+        with:
+          name: link3pl-instance-raw
+          run-id: 48165692094
+          github-token: ${{ github.token }}
+          path: validation-output/link3pl_production/raw
+      - run: python validation/global_output_closure/link3pl_run_production.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: link3pl-production-evidence, path: validation-output/link3pl_production/PRODUCTION_EVIDENCE.json, if-no-files-found: error}

@@ -12,8 +12,13 @@
    "run": 48163482355,
    "phase": "MNRM3D instance native (FAIL; R skipped)",
    "CPU_seconds": 6.49224
+  },
+  {
+   "run": 48165692094,
+   "phase": "LINK3PL instance forms+R+link (PASS)",
+   "CPU_seconds": 43.074847
   }
  ],
- "spent": 53.364206247,
- "remaining": 5946.635793753
+ "spent": 96.43905324699999,
+ "remaining": 5903.560946753
 }
