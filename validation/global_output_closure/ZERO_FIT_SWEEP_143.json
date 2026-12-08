@@ -1,0 +1,20 @@
+{
+  "schema": 1, "base": "f9e0dc8bdd6c4c35349c28e3ec90f07b51965078", "scope": "143 original cells excluding checkpoint 1486596 targets",
+  "CPU_seconds_charged": 0, "new_fits": 0, "new_R": 0, "new_MC": 0, "new_scopes": 0, "certified": 0,
+  "candidates": [
+    {"cells": "NRM nominal_score_test statistic x2", "lever": "analytic score/LM", "verdict": "BLOCKED", "why": "Estimand undefined: no statistic/null in core or registered protocol; original reason requires actual nominal R API; defining one is a new estimand. Ordinal S-X2 substitution forbidden."},
+    {"cells": "MNRM3D partial covariance/SE x2", "lever": "cached covariance", "verdict": "FALSIFIED", "why": "Registered masked fit failed item-bound regularity gate (run 47790177515); no retry."},
+    {"cells": "Wald CI runtime x23 (+4PL MAP Wald x4)", "lever": "validated curvature + normal pivot", "verdict": "BLOCKED", "why": "Coverage needs repeated calibration; Codex precedent (#268 PCM) maps registered-DGP coverage to qualified sub-scope only, never historical parent; 4PL closed."},
+    {"cells": "4PL ML partial curvature x4", "verdict": "POLICY_CLOSED"},
+    {"cells": "GTheory PRMSE/VAR/multivariate REML other_unvalidated_designs x3", "verdict": "BLOCKED", "why": "Unbounded design class; requires new feature implementation/design approval."},
+    {"cells": "RSM frozen-sigma person CI x7", "lever": "exact score-distribution enumeration", "verdict": "FALSIFIED_PATH", "why": "Original requirement is repeated-calibration coverage; known-item exact inversion is a different estimand (eliminated earlier)."},
+    {"cells": "M255/EFA fixed GPCM2D WLE region x2", "lever": "exact convolution of 2D sufficient statistic sum a_j x_j (fixed items) instead of MC", "verdict": "BLOCKED", "why": "Runtime defines no region estimand and no coverage gate is registered (MIRT_WLE_PROTOCOL; INFERENCE_PLANNING forbids inferring missing thresholds). Exact lever retained for a future registered protocol."},
+    {"cells": "MFRM interaction LR p x2", "lever": "normalization audit M(eta)=sum_q w_q(eta)", "verdict": "NON_YIELDING", "why": "Audit outcome cannot promote: finite-sample Type-I gates still require simulation."},
+    {"cells": "observed-score CI x7", "verdict": "BLOCKED", "why": "Historical rows broader than 4 qualified EG populations; paired/NEAT/kernel not covered."},
+    {"cells": "linking delta x8, MIRT joint x24, unidimensional item x25", "verdict": "BLOCKED", "why": "Finite-sample coverage of estimated-item intervals; no exact pivot; MC >= 2969 datasets/profile exceeds budget and yields only qualified scope."},
+    {"cells": "single imputation x12", "verdict": "BLOCKED", "why": "No registered missing-data variance method."},
+    {"cells": "DIF FWER/power x10", "verdict": "BLOCKED", "why": "Impact/heterogeneous-discrimination null not exchangeable; exact conditional MH law inapplicable; FWER MC required."}
+  ],
+  "ranking": "No candidate has positive certifiable yield; recoverable cells per CPU-second = 0 for all.",
+  "remaining_CPU_seconds": 3380.4958961639995
+}
