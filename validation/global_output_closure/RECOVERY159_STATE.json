@@ -1,0 +1,16 @@
+{
+  "phase": "PROSPECTIVE_ARCHIVED_3PL_DIRECT_R_START",
+  "base": "eb02109d92f88d164e779af4c823ca2a4d817bcf",
+  "original_remaining": {
+    "numerical": 10,
+    "runtime": 48,
+    "inferential": 101
+  },
+  "scientifically_validated_awaiting_merge": [],
+  "fully_certified_merged": [],
+  "remaining_CPU_seconds": 3709.6443448699997,
+  "reserved_CPU_seconds": 300,
+  "new_scopes": 0,
+  "production_changes": 0,
+  "main_GREEN_required_for_production": true
+}
