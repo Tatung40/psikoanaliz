@@ -1,0 +1,33 @@
+name: Cached 3PL boundary stationarity audit, zero fits
+on:
+  push:
+    branches: [development/global-r-parity-link3pl-kkt]
+    paths: ['validation/global_output_closure/LINK3PL_KKT_REQUEST.json']
+permissions: {contents: read, actions: read}
+env: {PYTHONPATH: '.', OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', MKL_NUM_THREADS: '1'}
+jobs:
+  cached-score-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: python -m pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: global-parity-third-link3pl-raw
+          run-id: 47803615450
+          github-token: ${{ github.token }}
+          path: validation-output/link3pl_kkt/archive
+      - run: |
+          python -m py_compile validation/global_output_closure/link3pl_kkt_worker.py validation/global_output_closure/link3pl_kkt_driver.py
+          python validation/global_output_closure/link3pl_kkt_driver.py run
+      - name: Persist item-only raw before interpretation
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: link3pl-kkt-item-raw, path: validation-output/link3pl_kkt/item_raw, if-no-files-found: error}
+      - run: python validation/global_output_closure/link3pl_kkt_driver.py interpret
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: link3pl-kkt-summary, path: validation-output/link3pl_kkt/SUMMARY.json, if-no-files-found: error}

@@ -1,0 +1,188 @@
+{
+  "schema": 2,
+  "original_authorized_CPU_seconds": 7200,
+  "carried_spent_CPU_seconds": 196.693953841,
+  "measured_new_CPU_seconds": 168.30709475199998,
+  "total_spent_CPU_seconds": 3751.695096039,
+  "remaining_CPU_seconds": 3448.304903961,
+  "reservations": [
+    {
+      "phase": "cached failed 3PL formX KKT audit only",
+      "CPU_seconds": 30
+    }
+  ],
+  "unreserved_CPU_seconds": 3418.304903961,
+  "new_native_masked_calibration_attempts": 1,
+  "new_R_optimizer_attempts": 6,
+  "new_person_scores": 0,
+  "MC": 0,
+  "resampling": 0,
+  "runs": [
+    {
+      "run": 47786056883,
+      "CPU_seconds": 9.422717,
+      "phase": "Pre-optimizer dependency failure; cached Jacobian reused"
+    },
+    {
+      "run": 47786989679,
+      "CPU_seconds": 52.050626,
+      "phase": "3PL original optimizer and parameter gates FAIL; no retry"
+    },
+    {
+      "run": 47786989809,
+      "CPU_seconds": 0.516958,
+      "phase": "Pinned TAM legacy helper counterexample PASS"
+    },
+    {
+      "run": 47790177515,
+      "CPU_seconds": 12.811505,
+      "phase": "New masked MNRM3D item-bound regularity gate FAIL; R skipped; no retry"
+    },
+    {
+      "run": 47793425345,
+      "Native_CPU_seconds": 0.542135,
+      "R_CPU_seconds": 0.34648,
+      "phase": "No-fit actual sirt conditional ZSTD 30-group PASS; production pending"
+    },
+    {
+      "run": 47796809482,
+      "CPU_seconds": 0.408443,
+      "phase": "Wrong fixed-constructor standardization flag; no optimizer, fixed probability PASS, parameter drift FAIL"
+    },
+    {
+      "run": 47798456939,
+      "CPU_seconds": 0.319083,
+      "phase": "Fixed variance correction verified; one-E-step IC still uses zero initial mean because beta.inits absent. Prior variance drift counterexample complete, reuse."
+    },
+    {
+      "run": 47799761876,
+      "CPU_seconds": 0.35606,
+      "phase": "Correct beta.inits and fixed-variance callback; fixed-parameter TAM identity PASS; no optimizer/calibration"
+    },
+    {
+      "run": 47803615450,
+      "CPU_seconds": 0.765357,
+      "phase": "ONE new complete 3PL form X: EM70 converged, strict item-bound gate FAIL; formY/R/link skipped; no retry"
+    },
+    {
+      "run": 47804419400,
+      "Native_CPU_seconds": 1.113528,
+      "R_CPU_seconds": 17.59775,
+      "phase": "New exact TAM-target joint MML: Native/R/full covariance PASS; no default replacement; person quantities unfinished"
+    },
+    {
+      "run": 47838632025,
+      "profile": "complete",
+      "R_person_CPU_seconds": 0.375806,
+      "Native_person_CPU_seconds": 0.01658556099999997,
+      "CPU_seconds": 0.39239156099999994,
+      "phase": "Saved complete item calibration reused. New fixed-point TAM person EAP/SD/WLE/SE PASS. No item fit."
+    },
+    {
+      "run": 47838632025,
+      "profile": "missing",
+      "CPU_seconds": 1.033267,
+      "phase": "Preparation-only pandas readonly-view error BEFORE fitting/R; nominal attempted-fit flag in original raw was premature, actual item fits0"
+    },
+    {
+      "run": 47840061356,
+      "profile": "missing",
+      "Native_CPU_seconds": 1.4552100000000001,
+      "R_CPU_seconds": 18.077160999999997,
+      "phase": "First actual missing-data Native/R ML calibration/full covariance PASS; preparation retry had no preceding fit"
+    },
+    {
+      "run": 47840061356,
+      "profile": "missing_scoring",
+      "CPU_seconds": 0.32136819099999997,
+      "R_person_CPU_seconds": 0.270478,
+      "Native_person_CPU_seconds": 0.050890190999999974,
+      "phase": "Saved missing item fit reused; fixed TAM and Native conditional EAP/SD/WLE/expected-info SE PASS"
+    },
+    {
+      "run": 47842324054,
+      "CPU_seconds": 0.291435,
+      "phase": "Documented TAM design API only: base rank7(+mean8), interaction rank13(+mean14), exact Native/TAM coordinate map gap0; no fit/score"
+    },
+    {
+      "run": 47844617740,
+      "profile": "interaction_complete",
+      "Native_CPU_seconds": 1.880992,
+      "R_CPU_seconds": 29.751565,
+      "new_Native_fits": 1,
+      "new_R_calibrations": 1,
+      "phase": "All original full-joint, actual TAM constraint/Jacobian, coefficient/SE/covariance and strict LR gates PASS; old TAM failures unchanged."
+    },
+    {
+      "run": 47844617740,
+      "profile": "interaction_missing",
+      "Native_CPU_seconds": 1.270503,
+      "R_CPU_seconds": 17.58256,
+      "new_Native_fits": 2,
+      "new_R_calibrations": 2,
+      "phase": "All original full-joint, actual TAM constraint/Jacobian, coefficient/SE/covariance and strict LR gates PASS; old TAM failures unchanged."
+    },
+    {
+      "run": 47873086352,
+      "CPU_seconds": 70.25889888100001,
+      "phase": "New paired complete/partial PCM pilot: exactLouis/nativeFD and actual independent R calibration/numDeriv ALL original gates PASS;1developmentdataset,2Nativefits,2Rcalibrations,0confirmationdatasets."
+    },
+    {
+      "run": 47875030300,
+      "CPU_seconds": 1972.873527372,
+      "confirmation_dataset_clusters": 5000,
+      "paired_profile_fits": 10000,
+      "new_R": 0,
+      "phase": "FixedR5000 complete/partial PCM both frozen block-coverage/MCSE/refusal/simultaneous gates PASS; scope and production integration pending."
+    },
+    {
+      "run": 47932561889,
+      "CPU_seconds": 1.389926686,
+      "phase": "NEWfrequency-onlyR/costpilot3profilesALLnumericgatesPASS;192Rbootstrapmethodreps/1developmentstudy/0coverageconfirmationdatasets."
+    },
+    {
+      "run": 47934488038,
+      "CPU_seconds": 1080.8322535980005,
+      "phase": "Fixed R32000 per N,64000 independent study clusters,192000 method cases;3 scope blocks PASS/3 FAIL;no R/item fits; frozen gates unchanged."
+    },
+    {
+      "run": 48014294883,
+      "CPU_seconds": 240.84353879300002,
+      "phase": "Direct SLSQP run CPU limit240; full information incomplete; item-only calibration artifact preserved",
+      "new_Native_fits": 0,
+      "new_R_processes": 1,
+      "new_MC": 0
+    },
+    {
+      "run": 48015765545,
+      "CPU_seconds": 20.495902115999996,
+      "new_Native_fits": 0,
+      "new_R_calibrations": 0,
+      "new_MC": 0,
+      "phase": "Unfinished information only PASS; calibration reused"
+    }
+  ],
+  "unused_prior_reservations_released": true,
+  "infrastructure_and_ordinary_CI_excluded": true,
+  "new_native_calibration_attempts": 7,
+  "independent_research_CPU_charged_to_this_ledger": 0,
+  "new_fixed_calibration_R_person_profiles": 2,
+  "carried_source": "MASTER_THIRD_CPU_LEDGER.json",
+  "fourth_tranche_measured_CPU_seconds": 2043.132426253,
+  "fourth_development_simulation_datasets": 1,
+  "fourth_confirmation_datasets": 5000,
+  "fourth_native_calibration_attempts": 10002,
+  "fourth_R_calibration_attempts": 2,
+  "source_carried_ledger": "MASTER_FOURTH_CPU_LEDGER.json",
+  "frequency_tranche_CPU_seconds": 1082.2221802840006,
+  "frequency_confirmation_dataset_clusters": 64000,
+  "frequency_method_bootstrap_evaluations": 12288000,
+  "frequency_distinct_bootstrap_draws": 8192000,
+  "recovery159_new_scientific_CPU_seconds": 261.339440909,
+  "carry_from_scientific_source": "d945345899c7d143dee57efe45f10910d0c28eaa; RECOVERY159_CPU_LEDGER.json",
+  "recovery159_new_R_calibration_attempts": 1,
+  "recovery159_new_R_information_only_processes": 1,
+  "recovery159_new_Native_calibrations": 0,
+  "recovery159_new_MC": 0,
+  "prior_counter_fields_are_historical_tranche_snapshots": true
+}

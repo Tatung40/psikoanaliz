@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "status": "PROSPECTIVE fixed-point audit ONLY",
+  "base": "eb02109d92f88d164e779af4c823ca2a4d817bcf",
+  "targets": [
+    "Equating|3PL|Haebara|matched_anchor_complete|link_SE_A",
+    "Equating|3PL|Haebara|matched_anchor_complete|link_SE_B",
+    "Equating|3PL|Haebara|matched_anchor_complete|link_covariance_AB",
+    "Equating|3PL|Stocking-Lord|matched_anchor_complete|link_SE_A",
+    "Equating|3PL|Stocking-Lord|matched_anchor_complete|link_SE_B",
+    "Equating|3PL|Stocking-Lord|matched_anchor_complete|link_covariance_AB"
+  ],
+  "archive": {
+    "run": 47803615450,
+    "artifact": 16050889335,
+    "zip_sha256": "985f00e8ffa6faa920fca1fed62d73b3ebe9940137f390354097b84c1552f4d5",
+    "case": "X"
+  },
+  "question": "Did the original converged EM endpoint at the parameter bound fail the actual constrained observed-likelihood stationarity condition?",
+  "method": "Exact analytic observed score from binary probabilities/posterior pattern weights; two second-order feasible one-sided finite differences h1e-4/5e-5 at active original bounds; actual likelihood identity<=1e-6. No model/data/parameter changes.",
+  "gates": {
+    "derivative_agreement_per_person": 0.000001,
+    "positive_inward_score_per_person": 0.00001
+  },
+  "interpretation": "Only local computational root-cause evidence; NO numerical cell certification/full covariance/inference/global optimality claim. If no unambiguous feasible ascent, stop this route; never reinterpret prior bound failure as PASS.",
+  "CPU_reservation": 30,
+  "CPU_worker_cap": 20,
+  "wall_cap": 60,
+  "new_Native_fits": 0,
+  "new_R_calibrations": 0,
+  "new_MC": 0,
+  "new_data": 0,
+  "retry": false,
+  "raw_before_interpretation": true,
+  "privacy": "Only item parameters/score rows and aggregate hashes; responses remain runner-local."
+}
