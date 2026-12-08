@@ -1132,7 +1132,22 @@
       "cell_id": "IRT|1PL_fixed|ML|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
       "stable_cell_id": "h699:b41931ee94a2802cedff",
       "before_second_tranche": "UNSUPPORTED RUNTIME",
-      "before_third_tranche": "UNSUPPORTED RUNTIME"
+      "before_third_tranche": "UNSUPPORTED RUNTIME",
+      "qualified_inferential_scopes": [
+        {
+          "cell_id": "expanded|IRT|1PL_fixed|ML|registered_N1000_J10_fixed05mask_partial|item_b_Wald_CI95",
+          "stable_cell_id": "expanded:e86707b97f07366353de",
+          "historical_parent": "IRT|1PL_fixed|ML|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
+          "historical_stable_id": "h699:b41931ee94a2802cedff",
+          "numerical_status": "AVAILABLE WITH LIMITED EVIDENCE",
+          "inferential_status": "AMENDED LIMITED EVIDENCE / registered block-average coverage (post-interim budget amendment; NOT independent prospective confirmation; original protocol INCOMPLETE)",
+          "production_status": "TARGETED ACCEPTANCE PASS",
+          "scope": "Registered truth (MASTER_BINWALD_PROTOCOL.json), N(0,1) independent persons, exact N/J, fixed original 5% response-independent mask, GH61/tol1e-8; block-mean pointwise coverage only; no generic, itemwise-simultaneous or MAR/MNAR claim.",
+          "evidence": "MASTER_BINWALD_AMENDED_EVIDENCE.json;MASTER_BINWALD_CONFIRMATION_EVIDENCE.json;MASTER_BINWALD_PRODUCTION_EVIDENCE.json",
+          "relation": "Qualified sub-scope; NOT historical parent closure",
+          "counts_as_historical_promotion": false
+        }
+      ]
     },
     {
       "module": "IRT",
@@ -1200,7 +1215,22 @@
       "cell_id": "IRT|1PL_fixed|MAP|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
       "stable_cell_id": "h699:42442cb9110bbd9d00cb",
       "before_second_tranche": "UNSUPPORTED RUNTIME",
-      "before_third_tranche": "UNSUPPORTED RUNTIME"
+      "before_third_tranche": "UNSUPPORTED RUNTIME",
+      "qualified_inferential_scopes": [
+        {
+          "cell_id": "expanded|IRT|1PL_fixed|MAP|registered_N1000_J10_fixed05mask_partial|item_b_Wald_CI95",
+          "stable_cell_id": "expanded:7bfb89cc53e9343832d0",
+          "historical_parent": "IRT|1PL_fixed|MAP|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
+          "historical_stable_id": "h699:42442cb9110bbd9d00cb",
+          "numerical_status": "AVAILABLE WITH LIMITED EVIDENCE",
+          "inferential_status": "AMENDED LIMITED EVIDENCE / registered block-average coverage (post-interim budget amendment; NOT independent prospective confirmation; original protocol INCOMPLETE)",
+          "production_status": "TARGETED ACCEPTANCE PASS",
+          "scope": "Registered truth (MASTER_BINWALD_PROTOCOL.json), N(0,1) independent persons, exact N/J, fixed original 5% response-independent mask, GH61/tol1e-8; block-mean pointwise coverage only; no generic, itemwise-simultaneous or MAR/MNAR claim.",
+          "evidence": "MASTER_BINWALD_AMENDED_EVIDENCE.json;MASTER_BINWALD_CONFIRMATION_EVIDENCE.json;MASTER_BINWALD_PRODUCTION_EVIDENCE.json",
+          "relation": "Qualified sub-scope; NOT historical parent closure",
+          "counts_as_historical_promotion": false
+        }
+      ]
     },
     {
       "module": "IRT",
@@ -1302,7 +1332,22 @@
       "cell_id": "IRT|1PL_common|ML|regular_partial_outside_registered_inference_scope|item_a_Wald_CI95",
       "stable_cell_id": "h699:8c2f2118fdc0d400ef88",
       "before_second_tranche": "UNSUPPORTED RUNTIME",
-      "before_third_tranche": "UNSUPPORTED RUNTIME"
+      "before_third_tranche": "UNSUPPORTED RUNTIME",
+      "qualified_inferential_scopes": [
+        {
+          "cell_id": "expanded|IRT|1PL_common|ML|registered_N1000_J10_fixed05mask_partial|item_a_Wald_CI95",
+          "stable_cell_id": "expanded:4dde2a778c1544012d9e",
+          "historical_parent": "IRT|1PL_common|ML|regular_partial_outside_registered_inference_scope|item_a_Wald_CI95",
+          "historical_stable_id": "h699:8c2f2118fdc0d400ef88",
+          "numerical_status": "AVAILABLE WITH LIMITED EVIDENCE",
+          "inferential_status": "AMENDED LIMITED EVIDENCE / registered block-average coverage (post-interim budget amendment; NOT independent prospective confirmation; original protocol INCOMPLETE)",
+          "production_status": "TARGETED ACCEPTANCE PASS",
+          "scope": "Registered truth (MASTER_BINWALD_PROTOCOL.json), N(0,1) independent persons, exact N/J, fixed original 5% response-independent mask, GH61/tol1e-8; block-mean pointwise coverage only; no generic, itemwise-simultaneous or MAR/MNAR claim.",
+          "evidence": "MASTER_BINWALD_AMENDED_EVIDENCE.json;MASTER_BINWALD_CONFIRMATION_EVIDENCE.json;MASTER_BINWALD_PRODUCTION_EVIDENCE.json",
+          "relation": "Qualified sub-scope; NOT historical parent closure",
+          "counts_as_historical_promotion": false
+        }
+      ]
     },
     {
       "module": "IRT",
@@ -1336,7 +1381,22 @@
       "cell_id": "IRT|1PL_common|ML|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
       "stable_cell_id": "h699:9c1cca67b9fb7c3d00d5",
       "before_second_tranche": "UNSUPPORTED RUNTIME",
-      "before_third_tranche": "UNSUPPORTED RUNTIME"
+      "before_third_tranche": "UNSUPPORTED RUNTIME",
+      "qualified_inferential_scopes": [
+        {
+          "cell_id": "expanded|IRT|1PL_common|ML|registered_N1000_J10_fixed05mask_partial|item_b_Wald_CI95",
+          "stable_cell_id": "expanded:1ba8c59910cfe985d078",
+          "historical_parent": "IRT|1PL_common|ML|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
+          "historical_stable_id": "h699:9c1cca67b9fb7c3d00d5",
+          "numerical_status": "AVAILABLE WITH LIMITED EVIDENCE",
+          "inferential_status": "AMENDED LIMITED EVIDENCE / registered block-average coverage (post-interim budget amendment; NOT independent prospective confirmation; original protocol INCOMPLETE)",
+          "production_status": "TARGETED ACCEPTANCE PASS",
+          "scope": "Registered truth (MASTER_BINWALD_PROTOCOL.json), N(0,1) independent persons, exact N/J, fixed original 5% response-independent mask, GH61/tol1e-8; block-mean pointwise coverage only; no generic, itemwise-simultaneous or MAR/MNAR claim.",
+          "evidence": "MASTER_BINWALD_AMENDED_EVIDENCE.json;MASTER_BINWALD_CONFIRMATION_EVIDENCE.json;MASTER_BINWALD_PRODUCTION_EVIDENCE.json",
+          "relation": "Qualified sub-scope; NOT historical parent closure",
+          "counts_as_historical_promotion": false
+        }
+      ]
     },
     {
       "module": "IRT",
@@ -1438,7 +1498,22 @@
       "cell_id": "IRT|1PL_common|MAP|regular_partial_outside_registered_inference_scope|item_a_Wald_CI95",
       "stable_cell_id": "h699:63856fa7fd4ce9624946",
       "before_second_tranche": "UNSUPPORTED RUNTIME",
-      "before_third_tranche": "UNSUPPORTED RUNTIME"
+      "before_third_tranche": "UNSUPPORTED RUNTIME",
+      "qualified_inferential_scopes": [
+        {
+          "cell_id": "expanded|IRT|1PL_common|MAP|registered_N1000_J10_fixed05mask_partial|item_a_Wald_CI95",
+          "stable_cell_id": "expanded:e65944a91d9773584d7a",
+          "historical_parent": "IRT|1PL_common|MAP|regular_partial_outside_registered_inference_scope|item_a_Wald_CI95",
+          "historical_stable_id": "h699:63856fa7fd4ce9624946",
+          "numerical_status": "AVAILABLE WITH LIMITED EVIDENCE",
+          "inferential_status": "AMENDED LIMITED EVIDENCE / registered block-average coverage (post-interim budget amendment; NOT independent prospective confirmation; original protocol INCOMPLETE)",
+          "production_status": "TARGETED ACCEPTANCE PASS",
+          "scope": "Registered truth (MASTER_BINWALD_PROTOCOL.json), N(0,1) independent persons, exact N/J, fixed original 5% response-independent mask, GH61/tol1e-8; block-mean pointwise coverage only; no generic, itemwise-simultaneous or MAR/MNAR claim.",
+          "evidence": "MASTER_BINWALD_AMENDED_EVIDENCE.json;MASTER_BINWALD_CONFIRMATION_EVIDENCE.json;MASTER_BINWALD_PRODUCTION_EVIDENCE.json",
+          "relation": "Qualified sub-scope; NOT historical parent closure",
+          "counts_as_historical_promotion": false
+        }
+      ]
     },
     {
       "module": "IRT",
@@ -1472,7 +1547,22 @@
       "cell_id": "IRT|1PL_common|MAP|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
       "stable_cell_id": "h699:f6bb65485ddff0c78a28",
       "before_second_tranche": "UNSUPPORTED RUNTIME",
-      "before_third_tranche": "UNSUPPORTED RUNTIME"
+      "before_third_tranche": "UNSUPPORTED RUNTIME",
+      "qualified_inferential_scopes": [
+        {
+          "cell_id": "expanded|IRT|1PL_common|MAP|registered_N1000_J10_fixed05mask_partial|item_b_Wald_CI95",
+          "stable_cell_id": "expanded:28d916a3c4c19fed7c0a",
+          "historical_parent": "IRT|1PL_common|MAP|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
+          "historical_stable_id": "h699:f6bb65485ddff0c78a28",
+          "numerical_status": "AVAILABLE WITH LIMITED EVIDENCE",
+          "inferential_status": "AMENDED LIMITED EVIDENCE / registered block-average coverage (post-interim budget amendment; NOT independent prospective confirmation; original protocol INCOMPLETE)",
+          "production_status": "TARGETED ACCEPTANCE PASS",
+          "scope": "Registered truth (MASTER_BINWALD_PROTOCOL.json), N(0,1) independent persons, exact N/J, fixed original 5% response-independent mask, GH61/tol1e-8; block-mean pointwise coverage only; no generic, itemwise-simultaneous or MAR/MNAR claim.",
+          "evidence": "MASTER_BINWALD_AMENDED_EVIDENCE.json;MASTER_BINWALD_CONFIRMATION_EVIDENCE.json;MASTER_BINWALD_PRODUCTION_EVIDENCE.json",
+          "relation": "Qualified sub-scope; NOT historical parent closure",
+          "counts_as_historical_promotion": false
+        }
+      ]
     },
     {
       "module": "IRT",
@@ -1574,7 +1664,22 @@
       "cell_id": "IRT|2PL|ML|regular_partial_outside_registered_inference_scope|item_a_Wald_CI95",
       "stable_cell_id": "h699:aa9bb4950bdd1c1792ab",
       "before_second_tranche": "UNSUPPORTED RUNTIME",
-      "before_third_tranche": "UNSUPPORTED RUNTIME"
+      "before_third_tranche": "UNSUPPORTED RUNTIME",
+      "qualified_inferential_scopes": [
+        {
+          "cell_id": "expanded|IRT|2PL|ML|registered_N1200_J10_fixed05mask_partial|item_a_Wald_CI95",
+          "stable_cell_id": "expanded:9a6b65c74a4825963b26",
+          "historical_parent": "IRT|2PL|ML|regular_partial_outside_registered_inference_scope|item_a_Wald_CI95",
+          "historical_stable_id": "h699:aa9bb4950bdd1c1792ab",
+          "numerical_status": "AVAILABLE WITH LIMITED EVIDENCE",
+          "inferential_status": "AMENDED LIMITED EVIDENCE / registered block-average coverage (post-interim budget amendment; NOT independent prospective confirmation; original protocol INCOMPLETE)",
+          "production_status": "TARGETED ACCEPTANCE PASS",
+          "scope": "Registered truth (MASTER_BINWALD_PROTOCOL.json), N(0,1) independent persons, exact N/J, fixed original 5% response-independent mask, GH61/tol1e-8; block-mean pointwise coverage only; no generic, itemwise-simultaneous or MAR/MNAR claim.",
+          "evidence": "MASTER_BINWALD_AMENDED_EVIDENCE.json;MASTER_BINWALD_CONFIRMATION_EVIDENCE.json;MASTER_BINWALD_PRODUCTION_EVIDENCE.json",
+          "relation": "Qualified sub-scope; NOT historical parent closure",
+          "counts_as_historical_promotion": false
+        }
+      ]
     },
     {
       "module": "IRT",
@@ -1608,7 +1713,22 @@
       "cell_id": "IRT|2PL|ML|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
       "stable_cell_id": "h699:385dca3ca96a0e269062",
       "before_second_tranche": "UNSUPPORTED RUNTIME",
-      "before_third_tranche": "UNSUPPORTED RUNTIME"
+      "before_third_tranche": "UNSUPPORTED RUNTIME",
+      "qualified_inferential_scopes": [
+        {
+          "cell_id": "expanded|IRT|2PL|ML|registered_N1200_J10_fixed05mask_partial|item_b_Wald_CI95",
+          "stable_cell_id": "expanded:b651e8b135fd3d0d689a",
+          "historical_parent": "IRT|2PL|ML|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
+          "historical_stable_id": "h699:385dca3ca96a0e269062",
+          "numerical_status": "AVAILABLE WITH LIMITED EVIDENCE",
+          "inferential_status": "AMENDED LIMITED EVIDENCE / registered block-average coverage (post-interim budget amendment; NOT independent prospective confirmation; original protocol INCOMPLETE)",
+          "production_status": "TARGETED ACCEPTANCE PASS",
+          "scope": "Registered truth (MASTER_BINWALD_PROTOCOL.json), N(0,1) independent persons, exact N/J, fixed original 5% response-independent mask, GH61/tol1e-8; block-mean pointwise coverage only; no generic, itemwise-simultaneous or MAR/MNAR claim.",
+          "evidence": "MASTER_BINWALD_AMENDED_EVIDENCE.json;MASTER_BINWALD_CONFIRMATION_EVIDENCE.json;MASTER_BINWALD_PRODUCTION_EVIDENCE.json",
+          "relation": "Qualified sub-scope; NOT historical parent closure",
+          "counts_as_historical_promotion": false
+        }
+      ]
     },
     {
       "module": "IRT",
@@ -1710,7 +1830,22 @@
       "cell_id": "IRT|2PL|MAP|regular_partial_outside_registered_inference_scope|item_a_Wald_CI95",
       "stable_cell_id": "h699:bfbf8eafb5cf11d622bc",
       "before_second_tranche": "UNSUPPORTED RUNTIME",
-      "before_third_tranche": "UNSUPPORTED RUNTIME"
+      "before_third_tranche": "UNSUPPORTED RUNTIME",
+      "qualified_inferential_scopes": [
+        {
+          "cell_id": "expanded|IRT|2PL|MAP|registered_N1200_J10_fixed05mask_partial|item_a_Wald_CI95",
+          "stable_cell_id": "expanded:4e8358bd098eafe5aae3",
+          "historical_parent": "IRT|2PL|MAP|regular_partial_outside_registered_inference_scope|item_a_Wald_CI95",
+          "historical_stable_id": "h699:bfbf8eafb5cf11d622bc",
+          "numerical_status": "AVAILABLE WITH LIMITED EVIDENCE",
+          "inferential_status": "AMENDED LIMITED EVIDENCE / registered block-average coverage (post-interim budget amendment; NOT independent prospective confirmation; original protocol INCOMPLETE)",
+          "production_status": "TARGETED ACCEPTANCE PASS",
+          "scope": "Registered truth (MASTER_BINWALD_PROTOCOL.json), N(0,1) independent persons, exact N/J, fixed original 5% response-independent mask, GH61/tol1e-8; block-mean pointwise coverage only; no generic, itemwise-simultaneous or MAR/MNAR claim.",
+          "evidence": "MASTER_BINWALD_AMENDED_EVIDENCE.json;MASTER_BINWALD_CONFIRMATION_EVIDENCE.json;MASTER_BINWALD_PRODUCTION_EVIDENCE.json",
+          "relation": "Qualified sub-scope; NOT historical parent closure",
+          "counts_as_historical_promotion": false
+        }
+      ]
     },
     {
       "module": "IRT",
@@ -1744,7 +1879,22 @@
       "cell_id": "IRT|2PL|MAP|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
       "stable_cell_id": "h699:4ceebdcc63aa7858e350",
       "before_second_tranche": "UNSUPPORTED RUNTIME",
-      "before_third_tranche": "UNSUPPORTED RUNTIME"
+      "before_third_tranche": "UNSUPPORTED RUNTIME",
+      "qualified_inferential_scopes": [
+        {
+          "cell_id": "expanded|IRT|2PL|MAP|registered_N1200_J10_fixed05mask_partial|item_b_Wald_CI95",
+          "stable_cell_id": "expanded:c407b7208f39aed922c5",
+          "historical_parent": "IRT|2PL|MAP|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
+          "historical_stable_id": "h699:4ceebdcc63aa7858e350",
+          "numerical_status": "AVAILABLE WITH LIMITED EVIDENCE",
+          "inferential_status": "AMENDED LIMITED EVIDENCE / registered block-average coverage (post-interim budget amendment; NOT independent prospective confirmation; original protocol INCOMPLETE)",
+          "production_status": "TARGETED ACCEPTANCE PASS",
+          "scope": "Registered truth (MASTER_BINWALD_PROTOCOL.json), N(0,1) independent persons, exact N/J, fixed original 5% response-independent mask, GH61/tol1e-8; block-mean pointwise coverage only; no generic, itemwise-simultaneous or MAR/MNAR claim.",
+          "evidence": "MASTER_BINWALD_AMENDED_EVIDENCE.json;MASTER_BINWALD_CONFIRMATION_EVIDENCE.json;MASTER_BINWALD_PRODUCTION_EVIDENCE.json",
+          "relation": "Qualified sub-scope; NOT historical parent closure",
+          "counts_as_historical_promotion": false
+        }
+      ]
     },
     {
       "module": "IRT",
@@ -12084,5 +12234,12 @@
       "inferential": 101
     },
     "evidence": "MAP3PL_RECOVERED_CELLS.json"
+  },
+  "binwald_tranche": {
+    "numerical_promotions": 0,
+    "runtime_promotions": 0,
+    "inferential_promotions": 0,
+    "new_qualified_scopes_amended": 10,
+    "reason": "Registered truth/N/J/mask only; amended (post-interim) evidence; parents unchanged."
   }
 }

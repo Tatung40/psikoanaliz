@@ -1,0 +1,4 @@
+{"run":48121141025,"job":147671725628,"source":"06cfb8c","R":"4.6.1","mirt":"1.48 (latest CRAN at run)","nleqslv":"3.3.7 (latest CRAN)","numDeriv":"2016.8.1.1","R_CPU_seconds":1.84,"fits":0,"MC":0,
+ "lognormal":{"grid":"mu{-.5,0,.5} x sigma{.25,.5,1} x v{.2,.6,1,1.7,3}","max_gradient_gap":8.21614776214119e-10,"max_package_hessian_gap":1687.55032994522,"max_correct_formula_gap":2.06500772037543e-09,"package_minus_correct_equals_2(logv-mu)/(v^2 sigma^2)_residual":1.4210854715202e-14},
+ "nleqslv":{"calls":3,"values_at_call_time":[[0,0],[0,0],[1,2]],"retained_references_after_solve":[[1,2],[1,2],[1,2]],"mutated_after_return":true,"termcd":1},
+ "harness_note":"rev1 (a9b637d) cancelled before execution of the audit step result was read; its attr<- on the held element would have forced a copy. The UPSTREAM_AUDIT.json 'versions.nleqslv' field was overwritten by our own script (out$nleqslv reused); version taken from the setup-r-dependencies log."}

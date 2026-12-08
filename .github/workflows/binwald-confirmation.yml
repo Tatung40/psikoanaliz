@@ -1,0 +1,32 @@
+name: Binary partial Wald fixed-R confirmation, no R
+on:
+  push:
+    branches: [development/binwald-campaign]
+    paths: ['validation/global_output_closure/BINWALD_CONFIRM_REQUEST.json']
+permissions: {contents: read}
+env: {PYTHONPATH: '.', OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', MKL_NUM_THREADS: '1'}
+jobs:
+  confirm:
+    strategy:
+      fail-fast: false
+      matrix: {case: ["1PL_common", "2PL", "1PL_fixed"]}
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: python -m pip install -r requirements.txt
+      - name: Admission from frozen start commit
+        id: admit
+        run: python -c "import json;s=json.load(open('validation/global_output_closure/BINWALD_CONFIRMATION_START.json'));c=s['admitted'].get('${{ matrix.case }}');print('cap=%d'%c if c else 'cap=0')" >> "$GITHUB_OUTPUT"
+      - if: steps.admit.outputs.cap != '0'
+        name: Fixed-R confirmation
+        run: |
+          python validation/global_output_closure/binwald_confirmation.py run ${{ matrix.case }} ${{ steps.admit.outputs.cap }}
+          python validation/global_output_closure/binwald_confirmation.py evaluate ${{ matrix.case }}
+      - if: always() && steps.admit.outputs.cap != '0'
+        uses: actions/upload-artifact@v4
+        with:
+          name: binwald-confirmation-${{ matrix.case }}
+          path: validation-output/master/binwald_confirmation/${{ matrix.case }}

@@ -1,0 +1,69 @@
+{
+ "passed": true,
+ "tests": [
+  {
+   "nodeid": "validation/global_output_closure/binwald_production_contract.py::test_reused_actual_R_parity_on_pilot_data_and_exports[1PL_fixed-ML]",
+   "outcome": "passed",
+   "seconds": 0.6398700700000006
+  },
+  {
+   "nodeid": "validation/global_output_closure/binwald_production_contract.py::test_reused_actual_R_parity_on_pilot_data_and_exports[1PL_fixed-MAP]",
+   "outcome": "passed",
+   "seconds": 0.19002825799999812
+  },
+  {
+   "nodeid": "validation/global_output_closure/binwald_production_contract.py::test_reused_actual_R_parity_on_pilot_data_and_exports[1PL_common-ML]",
+   "outcome": "passed",
+   "seconds": 0.17233704000000216
+  },
+  {
+   "nodeid": "validation/global_output_closure/binwald_production_contract.py::test_reused_actual_R_parity_on_pilot_data_and_exports[1PL_common-MAP]",
+   "outcome": "passed",
+   "seconds": 0.19150482399999902
+  },
+  {
+   "nodeid": "validation/global_output_closure/binwald_production_contract.py::test_reused_actual_R_parity_on_pilot_data_and_exports[2PL-ML]",
+   "outcome": "passed",
+   "seconds": 0.16012824999999964
+  },
+  {
+   "nodeid": "validation/global_output_closure/binwald_production_contract.py::test_reused_actual_R_parity_on_pilot_data_and_exports[2PL-MAP]",
+   "outcome": "passed",
+   "seconds": 0.28344842300000295
+  },
+  {
+   "nodeid": "validation/global_output_closure/binwald_production_contract.py::test_refusals_and_evidence_gate",
+   "outcome": "passed",
+   "seconds": 0.08464281199999846
+  },
+  {
+   "nodeid": "validation/global_output_closure/binwald_production_contract.py::test_kernel_identity_and_runtime_assets",
+   "outcome": "passed",
+   "seconds": 0.004488451000000282
+  },
+  {
+   "nodeid": "validation/global_output_closure/binwald_production_contract.py::test_genuine_firstclick_replay_and_no_refit",
+   "outcome": "passed",
+   "seconds": 9.484132451
+  }
+ ],
+ "seconds": 12.320119898999998,
+ "scientific_R_reexecutions": 0,
+ "new_coverage_MC": 0,
+ "scientific_budget_charge": 0,
+ "scope": "AMENDED limited-evidence registered-population binary partial Wald route; no historical promotion",
+ "reused_R_pilot_run": 48124563912,
+ "R_parity_combos": 6,
+ "first_click": true,
+ "fresh_process_numeric_replay": true,
+ "replay_tolerance": 1e-08,
+ "no_refit_on_rerun": true,
+ "evidence_class": "AMENDED",
+ "new_scopes_qualified": 10,
+ "historical_promotions": 0,
+ "run": 48139959469,
+ "job": 147738555396,
+ "source": "ca6e8ec7390f7325549b6f233e42a2091b436eb4",
+ "artifact": 16204301948,
+ "artifact_digest": "sha256:789921c451da7ef03a7021a8d857ebfe16555b44b6b2d167f65f94b72dff5175"
+}

@@ -1,0 +1,16 @@
+{
+ "schema": 1, "base": "492c9f296975efcd4dd3e04982bf5d35fdec72e2",
+ "targets": ["MIRT|M255_fixed_GPCM2D|WLE|existing32_complete|frequentist_person_confidence_region95", "MIRT|EFA_fixed_GPCM2D|WLE|existing32_complete|frequentist_person_confidence_region95"],
+ "verdict": "PREREQUISITE_FAIL_STOP (0 CPU, 0 R, 0 MC)",
+ "prerequisite_audit": {
+  "historical_region_definition": "ABSENT. Origin global_output_batch2/inventory.py l.44 adds only the label; MIRT_WLE_PROTOCOL.json defines the determinant-WLE objective/derivatives and states 'weighted-objective curvature covariance is neither posterior SD nor demonstrated frequentist coverage'; no region shape, critical value or pivot is registered anywhere (repo-wide search). Runtime exposes no region.",
+  "coverage_gate": "ABSENT. INFERENCE_PLANNING/INFERENTIAL_TRIAGE give only mechanism 'person_conditional_repeated_calibration_coverage', MCSE_target .004 (an MC precision unit) and 'No missing threshold inferred from a different method'. No theta target set, nominal-level tolerance or simultaneity rule exists.",
+  "consequence": "Any region (Wald ellipse from the validated weighted curvature covariance, additive h1+h2<=c, LR, etc.) and any coverage criterion would be invented; forbidden."
+ },
+ "derivations_retained_for_a_future_registered_protocol": {
+  "M255": "Archived point J=10, K=5, between-item (items 1-5 dim1, 6-10 dim2). Expected information is block-diagonal, so det I(theta)=I1(theta1)I2(theta2) and the determinant-WLE objective -logL1-logL2-.5logI1-.5logI2 separates: the 2D WLE equals two 1D Warm WLEs. GPCM sufficient statistic per dimension S_d=sum a_j x_j: 5^5=3125 patterns, at most 3125 atoms. Given fixed items, P(theta_hat_1,theta_hat_2|theta) is an exact product of two discrete laws; for a region additive in the two coordinates, coverage = sum_u p1(u) F2(c-h1(u)) with F2 the sorted cumulative law, O(n log n) by sorting + binary search; ties within interval-arithmetic error are the only ambiguous atoms.",
+  "EFA": "User premise J=10 is false: archived EFA point has J=15, K=5 and within-item (two free loadings) slopes. No factorization; 5^15=3.05e10 patterns and a generic 2D sufficient statistic make exact enumeration infeasible within budget."
+ },
+ "falsified_or_rejected": ["Inventing a region/threshold", "EFA J=10 enumeration premise"],
+ "R_verification": "Not reached (stopped before any computation)."
+}
