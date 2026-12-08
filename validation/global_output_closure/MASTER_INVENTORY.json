@@ -17,8 +17,8 @@
     "REQUIRES INFERENTIAL VALIDATION": 101,
     "NOT APPLICABLE": 8,
     "METHODOLOGICALLY UNDEFINED": 13,
-    "AVAILABLE WITH LIMITED EVIDENCE": 221,
-    "UNSUPPORTED RUNTIME": 42,
+    "AVAILABLE WITH LIMITED EVIDENCE": 225,
+    "UNSUPPORTED RUNTIME": 38,
     "REQUIRES NUMERICAL VALIDATION": 4
   },
   "changed_to_limited": 71,
@@ -2725,15 +2725,16 @@
       "data_condition": "regular_partial_outside_registered_inference_scope",
       "output": "item_a_curvature_SE",
       "before": "UNSUPPORTED RUNTIME",
-      "after": "UNSUPPORTED RUNTIME",
-      "reason": "Incomplete item calibration is rejected by the adapter. MAP1/2 SE is explicitly gated pending validation (vcov may exist); other complete-data curvature is available with limits.",
-      "evidence": "core/irt_binary_inference.py",
+      "after": "AVAILABLE WITH LIMITED EVIDENCE",
+      "reason": "New prospectively registered partial 4PL MAP instance (data_irt4pl_ok N3000/J12, original 5% mask, default 4PL priors, D4 solver tol1e-10): native exact Louis posterior curvature agreed with an independent cold actual-mirt1.48 MAP calibration (v3 logit-coordinate SLSQP; v1/v2 harness failures preserved) and numDeriv full 48x48 covariance under unchanged gates; production, exports and replay passed. Numerical curvature SD only; no Wald/c-d inference.",
+      "evidence": "validation/global_output_closure/MAP4PL_INFORMATION_EVIDENCE.json;MAP4PL_PRODUCTION_EVIDENCE.json",
       "validation_layer": "numerical",
       "availability_scope": "regular_partial_outside_registered_inference_scope",
       "cell_id": "IRT|4PL|MAP|regular_partial_outside_registered_inference_scope|item_a_curvature_SE",
       "stable_cell_id": "h699:d220921ef5e9ae653520",
       "before_second_tranche": "UNSUPPORTED RUNTIME",
-      "before_third_tranche": "UNSUPPORTED RUNTIME"
+      "before_third_tranche": "UNSUPPORTED RUNTIME",
+      "before_map4pl": "UNSUPPORTED RUNTIME"
     },
     {
       "module": "IRT",
@@ -2759,15 +2760,16 @@
       "data_condition": "regular_partial_outside_registered_inference_scope",
       "output": "item_b_curvature_SE",
       "before": "UNSUPPORTED RUNTIME",
-      "after": "UNSUPPORTED RUNTIME",
-      "reason": "Incomplete item calibration is rejected by the adapter. MAP1/2 SE is explicitly gated pending validation (vcov may exist); other complete-data curvature is available with limits.",
-      "evidence": "core/irt_binary_inference.py",
+      "after": "AVAILABLE WITH LIMITED EVIDENCE",
+      "reason": "New prospectively registered partial 4PL MAP instance (data_irt4pl_ok N3000/J12, original 5% mask, default 4PL priors, D4 solver tol1e-10): native exact Louis posterior curvature agreed with an independent cold actual-mirt1.48 MAP calibration (v3 logit-coordinate SLSQP; v1/v2 harness failures preserved) and numDeriv full 48x48 covariance under unchanged gates; production, exports and replay passed. Numerical curvature SD only; no Wald/c-d inference.",
+      "evidence": "validation/global_output_closure/MAP4PL_INFORMATION_EVIDENCE.json;MAP4PL_PRODUCTION_EVIDENCE.json",
       "validation_layer": "numerical",
       "availability_scope": "regular_partial_outside_registered_inference_scope",
       "cell_id": "IRT|4PL|MAP|regular_partial_outside_registered_inference_scope|item_b_curvature_SE",
       "stable_cell_id": "h699:f3a8ba49e1f2626f85c6",
       "before_second_tranche": "UNSUPPORTED RUNTIME",
-      "before_third_tranche": "UNSUPPORTED RUNTIME"
+      "before_third_tranche": "UNSUPPORTED RUNTIME",
+      "before_map4pl": "UNSUPPORTED RUNTIME"
     },
     {
       "module": "IRT",
@@ -2793,15 +2795,16 @@
       "data_condition": "regular_partial_outside_registered_inference_scope",
       "output": "item_c_curvature_SE",
       "before": "UNSUPPORTED RUNTIME",
-      "after": "UNSUPPORTED RUNTIME",
-      "reason": "Incomplete item calibration is rejected by the adapter. MAP1/2 SE is explicitly gated pending validation (vcov may exist); other complete-data curvature is available with limits.",
-      "evidence": "core/irt_binary_inference.py",
+      "after": "AVAILABLE WITH LIMITED EVIDENCE",
+      "reason": "New prospectively registered partial 4PL MAP instance (data_irt4pl_ok N3000/J12, original 5% mask, default 4PL priors, D4 solver tol1e-10): native exact Louis posterior curvature agreed with an independent cold actual-mirt1.48 MAP calibration (v3 logit-coordinate SLSQP; v1/v2 harness failures preserved) and numDeriv full 48x48 covariance under unchanged gates; production, exports and replay passed. Numerical curvature SD only; no Wald/c-d inference.",
+      "evidence": "validation/global_output_closure/MAP4PL_INFORMATION_EVIDENCE.json;MAP4PL_PRODUCTION_EVIDENCE.json",
       "validation_layer": "numerical",
       "availability_scope": "regular_partial_outside_registered_inference_scope",
       "cell_id": "IRT|4PL|MAP|regular_partial_outside_registered_inference_scope|item_c_curvature_SE",
       "stable_cell_id": "h699:838b676a9bfd6fa3b80d",
       "before_second_tranche": "UNSUPPORTED RUNTIME",
-      "before_third_tranche": "UNSUPPORTED RUNTIME"
+      "before_third_tranche": "UNSUPPORTED RUNTIME",
+      "before_map4pl": "UNSUPPORTED RUNTIME"
     },
     {
       "module": "IRT",
@@ -2827,15 +2830,16 @@
       "data_condition": "regular_partial_outside_registered_inference_scope",
       "output": "item_d_curvature_SE",
       "before": "UNSUPPORTED RUNTIME",
-      "after": "UNSUPPORTED RUNTIME",
-      "reason": "Incomplete item calibration is rejected by the adapter. MAP1/2 SE is explicitly gated pending validation (vcov may exist); other complete-data curvature is available with limits.",
-      "evidence": "core/irt_binary_inference.py",
+      "after": "AVAILABLE WITH LIMITED EVIDENCE",
+      "reason": "New prospectively registered partial 4PL MAP instance (data_irt4pl_ok N3000/J12, original 5% mask, default 4PL priors, D4 solver tol1e-10): native exact Louis posterior curvature agreed with an independent cold actual-mirt1.48 MAP calibration (v3 logit-coordinate SLSQP; v1/v2 harness failures preserved) and numDeriv full 48x48 covariance under unchanged gates; production, exports and replay passed. Numerical curvature SD only; no Wald/c-d inference.",
+      "evidence": "validation/global_output_closure/MAP4PL_INFORMATION_EVIDENCE.json;MAP4PL_PRODUCTION_EVIDENCE.json",
       "validation_layer": "numerical",
       "availability_scope": "regular_partial_outside_registered_inference_scope",
       "cell_id": "IRT|4PL|MAP|regular_partial_outside_registered_inference_scope|item_d_curvature_SE",
       "stable_cell_id": "h699:c4e9cee2e8368b40f81a",
       "before_second_tranche": "UNSUPPORTED RUNTIME",
-      "before_third_tranche": "UNSUPPORTED RUNTIME"
+      "before_third_tranche": "UNSUPPORTED RUNTIME",
+      "before_map4pl": "UNSUPPORTED RUNTIME"
     },
     {
       "module": "IRT",
@@ -12266,6 +12270,29 @@
     "remaining": {
       "numerical": 4,
       "runtime": 42,
+      "inferential": 101
+    }
+  },
+  "counts_before_map4pl": {
+    "AVAILABLE AND VALIDATED": 310,
+    "REQUIRES INFERENTIAL VALIDATION": 101,
+    "NOT APPLICABLE": 8,
+    "METHODOLOGICALLY UNDEFINED": 13,
+    "AVAILABLE WITH LIMITED EVIDENCE": 221,
+    "UNSUPPORTED RUNTIME": 42,
+    "REQUIRES NUMERICAL VALIDATION": 4
+  },
+  "map4pl_tranche": {
+    "original_runtime_recoveries": 4,
+    "preserved_failures": [
+      "MAP4PL v1",
+      "MAP4PL v2",
+      "MNRM3D N350",
+      "MNRM3D N1050"
+    ],
+    "remaining": {
+      "numerical": 4,
+      "runtime": 38,
       "inferential": 101
     }
   }
