@@ -1,1 +1,1 @@
-{"revision": 1, "archived_root_run": 48068829760, "max_new_root_calls": 0, "no_cold_refit": true, "protocol": "MAP3PL_CACHEFREE_PROTOCOL.json"}
+{"revision": 2, "archived_root_run": 48068829760, "max_new_root_calls": 0, "no_cold_refit": true, "protocol": "MAP3PL_CACHEFREE_PROTOCOL.json", "technical_resume_of": 48092392911, "infrastructure_failure": "setup-r hung; job cancelled at 15 min; zero R processes, zero scientific CPU", "protocol_unchanged": true}
