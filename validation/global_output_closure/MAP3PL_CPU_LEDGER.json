@@ -3,15 +3,15 @@
   "original_authorized_CPU_seconds": 7200,
   "carried_spent_CPU_seconds": 196.693953841,
   "measured_new_CPU_seconds": 168.30709475199998,
-  "total_spent_CPU_seconds": 3752.594828266,
-  "remaining_CPU_seconds": 3447.405171734,
+  "total_spent_CPU_seconds": 3769.916500911,
+  "remaining_CPU_seconds": 3430.083499089,
   "reservations": [
     {
-      "phase": "archived3PLMAP one independent R posterior reference",
-      "CPU_seconds": 200
+      "phase": "one physical-MAP Newton root continuation, no cold refit",
+      "CPU_seconds": 140
     }
   ],
-  "unreserved_CPU_seconds": 3247.405171734,
+  "unreserved_CPU_seconds": 3290.083499089,
   "new_native_masked_calibration_attempts": 1,
   "new_R_optimizer_attempts": 6,
   "new_person_scores": 0,
@@ -168,6 +168,14 @@
       "new_Native_fits": 0,
       "new_R": 0,
       "new_MC": 0
+    },
+    {
+      "run": 48065292654,
+      "CPU_seconds": 17.321672645,
+      "phase": "SLSQP returned but original physical score gate FAIL; no promotion",
+      "new_Native_fits": 0,
+      "new_R_cold_calibrations": 1,
+      "new_MC": 0
     }
   ],
   "unused_prior_reservations_released": true,
@@ -186,9 +194,9 @@
   "frequency_confirmation_dataset_clusters": 64000,
   "frequency_method_bootstrap_evaluations": 12288000,
   "frequency_distinct_bootstrap_draws": 8192000,
-  "recovery159_new_scientific_CPU_seconds": 261.339440909,
+  "recovery159_new_scientific_CPU_seconds": 279.560845781,
   "carry_from_scientific_source": "229db3b5758295e6890ba8bbbd2e0bdffd3d4baf / LINK3PL_KKT_CPU_LEDGER",
-  "recovery159_new_R_calibration_attempts": 1,
+  "recovery159_new_R_calibration_attempts": 2,
   "recovery159_new_R_information_only_processes": 1,
   "recovery159_new_Native_calibrations": 0,
   "recovery159_new_MC": 0,
