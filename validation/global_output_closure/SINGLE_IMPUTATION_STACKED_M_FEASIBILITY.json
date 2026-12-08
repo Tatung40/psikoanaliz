@@ -1,0 +1,25 @@
+{
+ "schema": 1, "base": "c013404e730b023476771bbb5f773d9cc6188c96",
+ "targets": "12 cells MissingData|single_imputed_analysis|{mean,deterministic_regression,normal_EM,median,mode,KNN}|incomplete_input|{sampling_SE_after_imputation,CI95_after_imputation}",
+ "verdict": "BLOCKED_AT_ESTIMAND (0 CPU, 0 R, 0 MC). No original cell recoverable; preserved REQUIRES INFERENTIAL VALIDATION.",
+ "inspection": {
+  "origin": "global_output_batch2/inventory.py l.114 creates the 12 cells with reason 'Single imputation does not propagate missing-data uncertainty; no Rubin pooling/coverage certificate'. No downstream analysis statistic, parameter, target population or coverage gate is named.",
+  "historical_protocols": "missing_data_completion/PROTOCOL.md + METHOD_AMENDMENT.md (user clarification 2026-11-29): imputation engines are deterministic dataset transformers; 'No p/SE/CI or pooled uncertainty'; MICE/PMM/Rubin pooling OUT OF SCOPE; 'Single imputation remains sensitivity/scoring analysis'. INFERENCE_PLANNING/FOURTH plan: 'Register a valid missing-data variance procedure ... No fabricated single-imputation CI'.",
+  "runtime": "core/missing_imputation.apply, missing_regression.regression_impute, missing_gaussian return imputed data frames only; no downstream estimator or SE exists in runtime."
+ },
+ "consequence": "'SE after imputation' is a property of a downstream functional beta=T(F) that the original cells never define (any IRT/reliability/descriptive analysis can follow imputation). Choosing beta (e.g. column means) would change/define the estimand: forbidden without authorization.",
+ "derivation_retained": {
+  "stacked_M": "Stage-1 imputation parameters eta solve sum g(Z_i,eta)=0; stage-2 beta solves sum h(Z_i,eta,beta)=0 on imputed data. With A_ee=E dg/deta, A_be=E dh/deta, A_bb=E dh/dbeta: IF_beta=-A_bb^{-1}(h - A_be A_ee^{-1} g) (sign convention A=E[d/dtheta]); Var(beta_hat)=n^{-1} A_bb^{-1} E[psi psi^T] A_bb^{-T}, psi=h-A_be A_ee^{-1}g. Requires regularity: identifiable unique zeros, differentiable (or Hadamard-differentiable) estimating maps, nonsingular A, finite second moments.",
+  "falsification_by_method": {
+   "mean": "beta=E Y: after mean fill beta_hat=ybar_obs, IF=R(Y-mu)/pi; Var=sigma^2/(n pi) under MCAR; naive imputed-data SE uses s_imp^2 -> pi sigma^2 (underestimates by factor pi). Consistency holds for the mean only under MCAR; for variances/correlations the imputed estimand converges to pi sigma^2 (inconsistent) — no variance correction can repair a biased estimand.",
+   "deterministic_regression": "Mean target consistent under MAR given the declared predictors AND correct linear conditional mean; cross-stage A_be = -E[(1-R)X^T] nonzero; second-moment targets inconsistent (residual variance omitted).",
+   "normal_EM": "Conditional-mean fill: first moments consistent under MAR+multivariate normality; second moments biased downward by E[(1-R)Var(Y_mis|Y_obs)]; EM score stage-1 is the observed-data normal score (regular when PD, identified).",
+   "median": "Estimating function sign(Y-m) is non-differentiable; regular IF needs continuous density f(m)>0. Psychometric item scores are discrete/ordinal (ties at the median): A_bb undefined -> non-regular.",
+   "mode": "Argmax over categories: no M-estimator influence function; non-regular at ties; excluded.",
+   "KNN": "Donor sets depend on n and on all rows; not a finite-dimensional M-estimator; asymptotic linearity needs smoothing/dimension conditions not established; excluded."
+  },
+  "finite_sample": "Any sandwich result is asymptotic only; finite-sample coverage would still require registered gates and evidence."
+ },
+ "what_would_be_needed": "User authorization of a NEW estimand (e.g. column mean after mean/regression/EM imputation) with declared missingness assumption (MCAR or MAR+model), independent R reference (e.g. sandwich/geex) and coverage gates; this is new methodology, not recovery of the 12 original cells. Median/mode/KNN remain non-regular.",
+ "R_defects_found": 0
+}
