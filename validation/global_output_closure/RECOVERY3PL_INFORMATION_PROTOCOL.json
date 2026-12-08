@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "status": "PROSPECTIVE BEFORE INFORMATION-ONLY EXECUTION",
+  "parent_scientific_run": 48014294883,
+  "parent_outcome": "CPUcap; information not complete; failed outcome preserved",
+  "raw_artifact": 16146954416,
+  "raw_zip_SHA256": "8aac5fc01ebdddfc49d36ff5a17e850f0d268f3cb54c92b9fecbcaf145cdcd27",
+  "require_saved_R_OPTIM_RAW_convergence_zero": true,
+  "new_calibrations": 0,
+  "new_Native_fits": 0,
+  "new_MC": 0,
+  "mechanism": "Observed Hessian = derivative of independently verified analytic Fisher-identity score. numDeriv::jacobian at SAME archived Native physical center, ALL36crossblocks, original two Richardson d=.01/.005,eps=.001/.0005,r4. Positive scaling is coordinate congruence only. No matrix approximation substitution; no optimizer.",
+  "mathematical_identity": "If l is C2 locally interior, H_ab = partial_b score_a. Same actual mirt probability/loglikelihood. Symmetry additionally checked <=.001 standardized before symmetrization; no eigenvalue repair.",
+  "gates": "ALL RECOVERY3PL_PROTOCOL.json numerical/center/calibration gates unchanged; independent saved cold optimum must pass. Score computed from previously numDeriv-audited analytic score. No Wald/inference/newscope.",
+  "only_unfinished_work": true,
+  "CPU_R_cap": 120,
+  "wall_cap": 150,
+  "reservation_CPU_seconds": 140,
+  "success": "Only scientifically validated awaiting production; canonical original counts unchanged until production tests/eligible merge.",
+  "failure": "Stop; no optimizer/refit/retry; retain both outcomes."
+}

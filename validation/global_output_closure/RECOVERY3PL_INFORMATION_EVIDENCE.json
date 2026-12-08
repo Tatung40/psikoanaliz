@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "scope": "ORIGINAL partial 3PL ML curvature runtime cells only; N3000/J12 binary observed responses/GH61/N01/max_iter1000/tol1e-8/original bounds. Numerical limited evidence, no Wald/coverage/4PL/MAP.",
+  "source": "79888640f8065e9b260bdfc7e02f53671b91262a",
+  "run": 48015765545,
+  "job": 147304304110,
+  "independent_calibration_run": 48014294883,
+  "item_raw": {
+    "id": 16146454016,
+    "sha256": "d6eaad5734f36961f6ea3504a9cecf1babb4cd21a25244093f38153dc57329ff"
+  },
+  "summary": {
+    "id": 16148670209,
+    "sha256": "4048dca09f0ebfa1bd4f9e78e2e1f82719c14bbe89fef433841383d843ddc11a"
+  },
+  "comparison": {
+    "passed": true,
+    "original_inventory_before": {
+      "numerical": 10,
+      "runtime": 48,
+      "inferential": 101
+    },
+    "merged_recovered_cells": 0,
+    "new_scopes": 0,
+    "numerical_only": true,
+    "reference_error": null,
+    "max_SE_gap": 0.000001348614588003727,
+    "max_standardized_covariance_gap": 0.000004103773545267601,
+    "max_probability_gap": 7.216449660063518e-16,
+    "gates": {
+      "execution": true,
+      "Native": true,
+      "R": true,
+      "SE": true,
+      "standardized_covariance": true,
+      "probability": true,
+      "center": true,
+      "Jacobian": true,
+      "score": true,
+      "condition": true,
+      "stability": true,
+      "calibration_parameter": true,
+      "calibration_objective": true
+    },
+    "CPU_seconds": 20.495902115999996,
+    "scientifically_validated_awaiting_production": true,
+    "production_and_main_GREEN_required": true
+  },
+  "models": {
+    "partial_3PL_ML": {
+      "passed": true,
+      "gates": {
+        "execution": true,
+        "Native": true,
+        "R": true,
+        "SE": true,
+        "standardized_covariance": true,
+        "probability": true,
+        "center": true,
+        "Jacobian": true,
+        "score": true,
+        "condition": true,
+        "stability": true,
+        "calibration_parameter": true,
+        "calibration_objective": true
+      }
+    }
+  },
+  "new_scopes": 0,
+  "production_acceptance": "PENDING",
+  "prior_CPU_limit_outcome_preserved": "RECOVERY3PL_DIRECT_OUTCOME.json",
+  "method": "Independent mirt1.48 cold direct SLSQP ML; saved calibration reused. Full observed information: two Richardson Jacobians of previously independently verified analytic score. No Native refit, no MC."
+}
