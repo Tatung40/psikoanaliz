@@ -1,24 +1,18 @@
 {
-  "phase": "UNFINISHED_R_INFORMATION_ONLY; NO CALIBRATION REPEAT",
-  "original_remaining": {
+  "phase": "NUMERICAL_PASS_PRODUCTION_ACCEPTANCE_PENDING",
+  "original_inventory_remaining": {
     "numerical": 10,
     "runtime": 48,
     "inferential": 101
   },
-  "scientifically_validated_awaiting_merge": [],
+  "scientifically_validated_awaiting_production": [
+    "h699:c38191f91f3d8596391f",
+    "h699:5ca889e0db14e935625b",
+    "h699:262e3fc305a402670891"
+  ],
   "fully_certified_merged": [],
-  "remaining_CPU_seconds": 3468.800806077,
-  "reserved_CPU_seconds": 140,
+  "remaining_CPU_seconds": 3448.304903961,
   "new_scopes": 0,
-  "main_GREEN_verified": {
-    "source": "eb02109",
-    "runs": [
-      48005718673,
-      48005718732,
-      48005718704
-    ],
-    "all": "SUCCESS"
-  },
-  "canonical_original159_exact_ID_equality": true,
-  "parent_run": 48014294883
+  "main_GREEN": "eb02109; all3mandatorySUCCESS",
+  "production_software_fits_separate": true
 }

@@ -3,15 +3,10 @@
   "original_authorized_CPU_seconds": 7200,
   "carried_spent_CPU_seconds": 196.693953841,
   "measured_new_CPU_seconds": 168.30709475199998,
-  "total_spent_CPU_seconds": 3731.199193923,
-  "remaining_CPU_seconds": 3468.800806077,
-  "reservations": [
-    {
-      "phase": "unfinished R information only; saved calibration reused",
-      "CPU_seconds": 140
-    }
-  ],
-  "unreserved_CPU_seconds": 3328.800806077,
+  "total_spent_CPU_seconds": 3751.695096039,
+  "remaining_CPU_seconds": 3448.304903961,
+  "reservations": [],
+  "unreserved_CPU_seconds": 3448.304903961,
   "new_native_masked_calibration_attempts": 1,
   "new_R_optimizer_attempts": 6,
   "new_person_scores": 0,
@@ -152,6 +147,14 @@
       "new_Native_fits": 0,
       "new_R_processes": 1,
       "new_MC": 0
+    },
+    {
+      "run": 48015765545,
+      "CPU_seconds": 20.495902115999996,
+      "new_Native_fits": 0,
+      "new_R_calibrations": 0,
+      "new_MC": 0,
+      "phase": "Unfinished information only PASS; calibration reused"
     }
   ],
   "unused_prior_reservations_released": true,
@@ -169,5 +172,6 @@
   "frequency_tranche_CPU_seconds": 1082.2221802840006,
   "frequency_confirmation_dataset_clusters": 64000,
   "frequency_method_bootstrap_evaluations": 12288000,
-  "frequency_distinct_bootstrap_draws": 8192000
+  "frequency_distinct_bootstrap_draws": 8192000,
+  "recovery159_new_scientific_CPU_seconds": 261.339440909
 }
