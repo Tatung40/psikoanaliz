@@ -28,7 +28,7 @@ def run():
   write(SAFE/"SOURCE_MANIFEST.json",dict(archive_run=47541868939,artifact=15942002564,files=hashes,same_response_realization_as_completed_ML_cold_gradient_audit=True,new_Native_fits=0,physical_prior_unchanged=True))
   prev=ROOT/"previous";manifest=read(prev/"SOURCE_MANIFEST.json")
   assert manifest["files"]==hashes,"Saved independent calibration source mismatch"
-  for n in("R_OPTIM_RAW.json","R_CALIBRATION_DIAGNOSTICS.json","R_INFORMATION.json","R_ROOT_STARTED.json","R_ROOT_PREPARATION.json","R_ROOT_RAW.json"):
+  for n in("R_OPTIM_RAW.json","R_CALIBRATION_DIAGNOSTICS.json","R_INFORMATION.json"):
    shutil.copyfile(prev/n,D/("PREVIOUS_"+n));shutil.copyfile(prev/n,SAFE/("PREVIOUS_"+n))
   shutil.copyfile(prev/"MAP_GRADIENT_AUDIT.json",D/"MAP_GRADIENT_AUDIT.json")
   ex["new_cold_R_calibrations"]=0;ex["reused_independent_cold_run"]=48065292654
@@ -39,7 +39,7 @@ def run():
  except subprocess.TimeoutExpired:ex["timed_out"]=True
  except Exception as e:ex["technical_error"]=repr(e)
  finally:
-  allowed=("R_VERSIONS.json","R_JACOBIAN.json","MAP_GRADIENT_AUDIT.json","R_OPTIM_STARTED.json","R_OPTIM_RAW.json","R_CALIBRATION_DIAGNOSTICS.json","R_INFORMATION_API.json","R_RAW_HESSIANS.json","R_RAW_COVARIANCE.json","R_INFORMATION.json")
+  allowed=("R_VERSIONS.json","R_JACOBIAN.json","MAP_GRADIENT_AUDIT.json","R_OPTIM_STARTED.json","R_OPTIM_RAW.json","R_CALIBRATION_DIAGNOSTICS.json","R_INFORMATION_API.json","R_RAW_HESSIANS.json","R_RAW_COVARIANCE.json","R_INFORMATION.json","R_ROOT_STARTED.json","R_ROOT_PREPARATION.json","R_ROOT_RAW.json")
   for n in allowed:
    if(D/n).exists():shutil.copyfile(D/n,SAFE/n)
   ex["new_R_optimizer_attempts"]=int((D/"R_ROOT_STARTED.json").exists());ex["new_R_root_continuation_attempts"]=ex["new_R_optimizer_attempts"];ex["returned_R_root_results"]=int((D/"R_ROOT_RAW.json").exists());ex["completed_R_calibrations"]=int((D/"R_OPTIM_RAW.json").exists())

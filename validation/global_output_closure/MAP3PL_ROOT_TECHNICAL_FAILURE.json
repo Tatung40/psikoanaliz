@@ -1,0 +1,48 @@
+{
+  "source": "3e80acba65261c0021fc4f464a79526c3a1876b4",
+  "run": 48067773074,
+  "job": 147482220957,
+  "execution": {
+    "new_Native_fits": 0,
+    "new_MC": 0,
+    "new_R_process_attempts": 0,
+    "new_R_optimizer_attempts": 0,
+    "reservation_CPU_seconds": 140,
+    "source": "3e80acba65261c0021fc4f464a79526c3a1876b4",
+    "run": "48067773074",
+    "technical_error": "FileNotFoundError(2, 'No such file or directory')",
+    "new_R_root_continuation_attempts": 0,
+    "returned_R_root_results": 0,
+    "completed_R_calibrations": 0,
+    "CPU_seconds": 0.098576349,
+    "wall_seconds": 0.007721287999999049
+  },
+  "comparison": {
+    "passed": false,
+    "numerical_only": true,
+    "uncertainty_estimand": "Posterior curvature SD at physical MAP mode, NOT sampling SE/coverage",
+    "new_scopes": 0,
+    "merged_cells": 0,
+    "reference_error": "R information incomplete",
+    "gates": {
+      "execution": false,
+      "Native": true,
+      "R": false
+    },
+    "previous_R_diagnostics": {
+      "score_at_R": 0.0000101966737800533,
+      "score_at_native": 9.729560990408e-7,
+      "parameter_gap": 0.000845315669253388,
+      "objective_gap": 0.00000639694553683512
+    },
+    "CPU_seconds": 0.196383841,
+    "scientifically_validated_awaiting_production": false
+  },
+  "raw_artifact": 16170427455,
+  "comparison_artifact": 16171076035,
+  "root_cause": "The input-copy tuple incorrectly included future R_ROOT output names; FileNotFoundError before R invocation. Output allowlist was not extended. Fix the two exact tuples only.",
+  "proof_no_R_repetition": true,
+  "completed_calibration_reused": true,
+  "scientific_R_reference_unchanged": true,
+  "scientific_gates_unchanged": true
+}

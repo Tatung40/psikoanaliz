@@ -3,15 +3,15 @@
   "original_authorized_CPU_seconds": 7200,
   "carried_spent_CPU_seconds": 196.693953841,
   "measured_new_CPU_seconds": 168.30709475199998,
-  "total_spent_CPU_seconds": 3769.916500911,
-  "remaining_CPU_seconds": 3430.083499089,
+  "total_spent_CPU_seconds": 3770.1128847520004,
+  "remaining_CPU_seconds": 3429.8871152479996,
   "reservations": [
     {
       "phase": "one physical-MAP Newton root continuation, no cold refit",
       "CPU_seconds": 140
     }
   ],
-  "unreserved_CPU_seconds": 3290.083499089,
+  "unreserved_CPU_seconds": 3289.8871152479996,
   "new_native_masked_calibration_attempts": 1,
   "new_R_optimizer_attempts": 6,
   "new_person_scores": 0,
@@ -175,6 +175,15 @@
       "phase": "SLSQP returned but original physical score gate FAIL; no promotion",
       "new_Native_fits": 0,
       "new_R_cold_calibrations": 1,
+      "new_MC": 0
+    },
+    {
+      "run": 48067773074,
+      "CPU_seconds": 0.196383841,
+      "phase": "Proved Python input/output allowlist mix-up BEFORE R; zero root calls; technical resume only",
+      "new_Native_fits": 0,
+      "new_R_processes": 0,
+      "new_R_root_calls": 0,
       "new_MC": 0
     }
   ],
