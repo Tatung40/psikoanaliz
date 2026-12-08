@@ -7,8 +7,13 @@
    "run": 48161678952,
    "phase": "MAP4PL native+R (FAIL)",
    "CPU_seconds": 46.871966246999996
+  },
+  {
+   "run": 48163482355,
+   "phase": "MNRM3D instance native (FAIL; R skipped)",
+   "CPU_seconds": 6.49224
   }
  ],
- "spent": 46.871966246999996,
- "remaining": 5953.128033753
+ "spent": 53.364206247,
+ "remaining": 5946.635793753
 }
