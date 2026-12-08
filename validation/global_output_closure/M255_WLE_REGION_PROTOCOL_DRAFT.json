@@ -1,0 +1,18 @@
+{
+ "schema": 1,
+ "status": "DRAFT — NOT AUTHORIZED, NOT EXECUTED (0 CPU)",
+ "classification": "NEWLY DEFINED METHODOLOGY, not recovery of the original estimand. The historical cell MIRT|M255_fixed_GPCM2D|WLE|existing32_complete|frequentist_person_confidence_region95 has no registered region, pivot, critical value, theta target or gate (WLE_REGION_EXACT_FEASIBILITY.json). Executing this would create a NEW qualified scope; it cannot close the historical cell and requires explicit user authorization.",
+ "fixed_inputs": {"items": "MASTER_M255_ITEM_POINT.json (J=10, K=5 GPCM, items1-5 dim1, 6-10 dim2; frozen, no calibration)", "estimator": "validated determinant-WLE (MASTER_WLE_EVIDENCE.json, MIRT_WLE_PROTOCOL.json objective unchanged)", "uncertainty": "validated weighted_curvature_covariance (inverse weighted-objective Hessian)"},
+ "mathematics": {
+  "separability": "Between-item loadings => I(theta)=diag(I1(theta1),I2(theta2)); det-WLE objective is additive; theta_hat=(Warm1(S1),Warm2(S2)) with S_d=sum_{j in d} a_j x_j. Must be verified numerically against the validated 2D kernel on all atoms before use (falsification gate: max|2D-1D|<=1e-8).",
+  "law": "Given theta and fixed items, S1 and S2 are independent with exact laws computed by convolution over 5 items (3125 patterns -> atoms); no MC.",
+  "region": "R(x)={theta: z1^2+z2^2 <= chi2_{2,.95}=5.991465}, z_d=(theta_hat_d-theta_d)/SE_d(x), SE_d from the validated weighted-curvature covariance (diagonal because block-diagonal; off-diagonal verified 0 within 1e-12). Proposed definition; requires authorization as a new estimand.",
+  "coverage": "C(theta)=sum_u p1(u|theta1)*F2(c-h1(u)) where h_d(u)=z_d(u)^2 and F2 is the cumulative law of h2 sorted ascending: O(n log n) via sorting + binary search.",
+  "certification": "Interval arithmetic (mpmath iv, 80-bit+ working precision) on z_d; atoms whose h1+h2 interval straddles c are ambiguous and give lower/upper coverage bounds; gates are evaluated on BOTH bounds; if they disagree the point is reported AMBIGUOUS (no pass)."
+ },
+ "proposed_theta_targets": "Option T1: the 32 registered existing rows' WLE points (registered diagnostic set). Option T2: prespecified grid theta_d in {-2,-1.5,...,2}^2 (81 points). Choice must be fixed before execution; all points reported, no selection.",
+ "proposed_gate": "Pointwise exact coverage within [.925,.975] at every registered target (the coverage_block range used for registered Wald evidence, applied pointwise because no sampling error exists). This is a NEW gate transcribed from the existing coverage-band convention, not an original gate of this cell; requires authorization. Expected risk: discrete WLE-Wald coverage with 5 items per dimension may fail at extreme targets; failure is reported, not repaired.",
+ "independent_R_verification": "Actual R mirt1.48 fscores(method='WLE', full.scores.SE=TRUE) for every distinct dim-specific atom using the frozen M255 coefficients (fixed-parameter 2D model; patterns built as (dim1 pattern, reference dim2 pattern) and vice versa), plus the 32 archived rows; gates unchanged from MASTER_WLE_EVIDENCE (theta 1e-3, SD 1e-5+.001|R|, KKT 1e-5). No calibration. Estimated R CPU <= 120 s.",
+ "budget": "Python exact enumeration ~seconds; R verification <=120 s; 0 MC.",
+ "EFA": "Not covered: archived EFA point is J=15 within-item; no exact route."
+}

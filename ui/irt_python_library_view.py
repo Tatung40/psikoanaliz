@@ -186,6 +186,9 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
     if model=='PCM' and estimation=='ML' and categories==4 and x.shape==(500,8) and solver_options==dict(max_iter=1000,tol=1e-8,n_quadpts=61):
         from ui.pcm_coverage_view import declaration as declare_pcm_population
         declare_pcm_population(x.to_numpy())
+    if model in ('1PL','2PL') and partial:
+        from ui.binary_coverage_view import declaration as declare_binary_population
+        declare_binary_population(model,common_discrimination,solver_options,x.to_numpy())
     identity_hash=_data_fingerprint(data[[id_col]]) if id_col in data.columns else None
     key=(identity_hash,tuple(cols),_data_fingerprint(x),categories,tuple(labels),estimation,tuple(sorted(solver_options.items())),'nine-model-report-v2',common_discrimination)+(('multistart',) if multi else ())
     if partial:
@@ -434,6 +437,9 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
     if model=='PCM' and report.metadata.get('Yakınsama') is True and not report.errors:
         from ui.pcm_coverage_view import render as render_pcm_coverage
         render_pcm_coverage(saved,x.to_numpy(),cols)
+    if model in ('1PL','2PL') and partial and getattr(saved.get('outcome'),'fit',None) is not None and saved['outcome'].fit.converged:
+        from ui.binary_coverage_view import render as render_binary_coverage
+        render_binary_coverage(saved,x.to_numpy(),cols)
     _charts(report,outputs,charts,cols,model)
     if partial:_masked_outputs(saved,report,x,cols,people if outputs['persons']else None,person_method,data[id_col].tolist()if id_col in data else None)
     else:_academic_word(saved,model,cols,report.global_fit,people=people if outputs['persons'] else None,person_method=person_method)
