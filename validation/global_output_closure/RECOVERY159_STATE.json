@@ -1,0 +1,39 @@
+{
+  "phase": "READY_FOR_PR",
+  "original_inventory_remaining": {
+    "numerical": 10,
+    "runtime": 48,
+    "inferential": 101
+  },
+  "scientifically_validated_awaiting_production": [
+    "h699:c38191f91f3d8596391f",
+    "h699:5ca889e0db14e935625b",
+    "h699:262e3fc305a402670891"
+  ],
+  "fully_certified_merged": [],
+  "remaining_CPU_seconds": 3448.304903961,
+  "new_scopes": 0,
+  "main_GREEN": "eb02109; all3mandatorySUCCESS",
+  "production_software_fits_separate": true,
+  "canonical_source": "34c0c25d00413f6feef91eb4d62335ed51545c72",
+  "canonical_run": "48061206023",
+  "scientifically_validated_awaiting_merge": [
+    "IRT|3PL|ML|regular_partial_outside_registered_inference_scope|item_a_curvature_SE",
+    "IRT|3PL|ML|regular_partial_outside_registered_inference_scope|item_b_curvature_SE",
+    "IRT|3PL|ML|regular_partial_outside_registered_inference_scope|item_c_curvature_SE"
+  ],
+  "original_inventory_merged": {
+    "numerical": 10,
+    "runtime": 48,
+    "inferential": 101
+  },
+  "original_inventory_after_branch_validation": {
+    "numerical": 10,
+    "runtime": 45,
+    "inferential": 101
+  },
+  "production_passed": true,
+  "production_run": 48060048590,
+  "reserved_CPU_seconds": 0,
+  "next": "Archive exact canonical bytes; required PR CI/review/expected-head squash/main verification; then original156 recovery."
+}

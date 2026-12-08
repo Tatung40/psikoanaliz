@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "source": "d945345899c7d143dee57efe45f10910d0c28eaa",
+  "failed_runs": [
+    48062262281,
+    48062261365
+  ],
+  "failed_jobs": [
+    147463101801,
+    147463099301
+  ],
+  "same_failed_function": "validation/mega_scientific_closure_ii/production_contract.py::test_preserved_unsupported_profiles_and_inference",
+  "actual_traceback": "DID NOT RAISE ValueError for independently validated 3PLML N3000J12 profile",
+  "decision": "Obsolete negative test contract, not a production numerical regression. Keep unsupported3PLMAP rejection and explicitly assert new ML eligibility. No tolerance/assertion deletion/no newskip/no scientific/R/MC repeat.",
+  "preserved_successes": "MegaIII4cases andMegaII5cases passed on priorhead; no manualrerun. Required new-head CI follows actual workflow conditions.",
+  "scientific_inventory_effect": 0,
+  "scientific_CPU_charge": 0,
+  "canonical_regeneration_required": false,
+  "reason": "Test-only expectation fix; production/scientific sources and accepted canonical bytes unchanged."
+}

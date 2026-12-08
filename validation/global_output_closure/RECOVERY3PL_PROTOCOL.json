@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "base": "eb02109d92f88d164e779af4c823ca2a4d817bcf",
+  "isolated_research_before_main_GREEN_authorized": true,
+  "production_requires_main_GREEN": true,
+  "targets": [
+    {
+      "cell_id": "IRT|3PL|ML|regular_partial_outside_registered_inference_scope|item_a_curvature_SE",
+      "stable_cell_id": "h699:c38191f91f3d8596391f"
+    },
+    {
+      "cell_id": "IRT|3PL|ML|regular_partial_outside_registered_inference_scope|item_b_curvature_SE",
+      "stable_cell_id": "h699:5ca889e0db14e935625b"
+    },
+    {
+      "cell_id": "IRT|3PL|ML|regular_partial_outside_registered_inference_scope|item_c_curvature_SE",
+      "stable_cell_id": "h699:262e3fc305a402670891"
+    }
+  ],
+  "maximum_original_cells_recoverable": 3,
+  "new_scopes": 0,
+  "archived_Native": {
+    "run": 47605497231,
+    "artifact": 15969586653,
+    "point": "stationary partial 3PL ML N3000 J12 GH61",
+    "new_fits": 0
+  },
+  "previous_failures_preserved": [
+    "numeric-gradient L-BFGS-B",
+    "mirt EM with SLSQP M-steps",
+    "PORT timeout",
+    "analytic-gradient L-BFGS-B code1 / parameter gap .00262267 > .001"
+  ],
+  "new_mechanism": "ONE direct observed-ML NLOPT_LD_SLSQP, same independently verified analytic score from third_3pl_reference.R; NOT EM M-step. Positive 1/N objective scaling; independent cold a=1,b=0,c=.2; original bounds unchanged.",
+  "R": {
+    "mirt": "1.48",
+    "API": "nloptr::nloptr",
+    "algorithm": "NLOPT_LD_SLSQP",
+    "maxeval": 2000,
+    "maxtime": 120,
+    "xtol_rel": 1e-10,
+    "ftol_rel": 1e-12,
+    "accepted_status": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "process_CPU_cap": 240,
+    "wall_cap": 300
+  },
+  "reservation_CPU_seconds": 300,
+  "retry": false,
+  "multistart": false,
+  "new_MC": 0,
+  "successful_Jacobian_and_gradient_audits": "reuse byte-locked archived passing proofs; no successful audit repetition",
+  "gates": {
+    "calibration_parameter_gap": 0.001,
+    "calibration_objective_gap": 0.001,
+    "score_per_person": 0.00001,
+    "center": 1e-12,
+    "Jacobian": 1e-8,
+    "probability": 1e-10,
+    "SE": "1e-5 + .001 * abs(R_SE)",
+    "standardized_full_covariance": 0.001,
+    "condition": 100000000,
+    "Richardson_stability": 0.001,
+    "positive_definite": true
+  },
+  "interpretation": "Numerical curvature evidence only; no Wald coverage promotion. Exact original runtime mapping requires actual production evidence before inventory reduction.",
+  "privacy": "Responses/CONFIG/masks/stdout runner-local. Explicit item-only allowlist raw uploaded BEFORE comparison.",
+  "budget": "Actual aggregate parent+R+evaluation CPU only; planned reservation not spent; infrastructure separate; preserve original7200 ledger."
+}

@@ -1,0 +1,37 @@
+{
+  "execution": {
+    "new_Native_fits": 0,
+    "new_R_calibration_attempts": 1,
+    "new_MC": 0,
+    "reservation_CPU_seconds": 300,
+    "no_retry": true,
+    "returncode": -24,
+    "CPU_seconds": 240.760987757,
+    "wall_seconds": 241.80856253500002,
+    "source": "f85f439ccae0858410e574e6ac8ad18f93a7ad61",
+    "run": "48014294883"
+  },
+  "comparison": {
+    "passed": false,
+    "original_inventory_before": {
+      "numerical": 10,
+      "runtime": 48,
+      "inferential": 101
+    },
+    "merged_recovered_cells": 0,
+    "new_scopes": 0,
+    "numerical_only": true,
+    "reference_error": "R information not completed",
+    "gates": {
+      "execution": false,
+      "Native": true,
+      "R": false
+    },
+    "CPU_seconds": 240.84353879300002,
+    "scientifically_validated_awaiting_production": false,
+    "production_and_main_GREEN_required": true
+  },
+  "raw_artifact": 16146954416,
+  "summary_artifact": 16147298072,
+  "all_failures_preserved": true
+}

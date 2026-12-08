@@ -17,8 +17,8 @@
     "REQUIRES INFERENTIAL VALIDATION": 101,
     "NOT APPLICABLE": 8,
     "METHODOLOGICALLY UNDEFINED": 13,
-    "AVAILABLE WITH LIMITED EVIDENCE": 209,
-    "UNSUPPORTED RUNTIME": 48,
+    "AVAILABLE WITH LIMITED EVIDENCE": 212,
+    "UNSUPPORTED RUNTIME": 45,
     "REQUIRES NUMERICAL VALIDATION": 10
   },
   "changed_to_limited": 71,
@@ -1855,15 +1855,16 @@
       "data_condition": "regular_partial_outside_registered_inference_scope",
       "output": "item_a_curvature_SE",
       "before": "UNSUPPORTED RUNTIME",
-      "after": "UNSUPPORTED RUNTIME",
-      "reason": "Incomplete item calibration is rejected by the adapter. MAP1/2 SE is explicitly gated pending validation (vcov may exist); other complete-data curvature is available with limits.",
-      "evidence": "core/irt_binary_inference.py",
+      "after": "AVAILABLE WITH LIMITED EVIDENCE",
+      "reason": "Independent cold mirt1.48 direct observed-ML calibration and full36 observed score-Jacobian covariance passed unchanged gates; actual production, exports and fresh replay passed. Only N3000/J12/GH61/ML/max1000/tol1e-8/N01 partial binary profile with runtime stationarity/PD/conditioning/stability/interior guards. Numerical curvature SD only; no sampling coverage/Wald/MAP/4PL/EAP promotion.",
+      "evidence": "validation/global_output_closure/RECOVERY3PL_INFORMATION_EVIDENCE.json;RECOVERY3PL_PRODUCTION_EVIDENCE.json",
       "validation_layer": "numerical",
       "availability_scope": "regular_partial_outside_registered_inference_scope",
       "cell_id": "IRT|3PL|ML|regular_partial_outside_registered_inference_scope|item_a_curvature_SE",
       "stable_cell_id": "h699:c38191f91f3d8596391f",
       "before_second_tranche": "UNSUPPORTED RUNTIME",
-      "before_third_tranche": "UNSUPPORTED RUNTIME"
+      "before_third_tranche": "UNSUPPORTED RUNTIME",
+      "before_recovery159": "UNSUPPORTED RUNTIME"
     },
     {
       "module": "IRT",
@@ -1889,15 +1890,16 @@
       "data_condition": "regular_partial_outside_registered_inference_scope",
       "output": "item_b_curvature_SE",
       "before": "UNSUPPORTED RUNTIME",
-      "after": "UNSUPPORTED RUNTIME",
-      "reason": "Incomplete item calibration is rejected by the adapter. MAP1/2 SE is explicitly gated pending validation (vcov may exist); other complete-data curvature is available with limits.",
-      "evidence": "core/irt_binary_inference.py",
+      "after": "AVAILABLE WITH LIMITED EVIDENCE",
+      "reason": "Independent cold mirt1.48 direct observed-ML calibration and full36 observed score-Jacobian covariance passed unchanged gates; actual production, exports and fresh replay passed. Only N3000/J12/GH61/ML/max1000/tol1e-8/N01 partial binary profile with runtime stationarity/PD/conditioning/stability/interior guards. Numerical curvature SD only; no sampling coverage/Wald/MAP/4PL/EAP promotion.",
+      "evidence": "validation/global_output_closure/RECOVERY3PL_INFORMATION_EVIDENCE.json;RECOVERY3PL_PRODUCTION_EVIDENCE.json",
       "validation_layer": "numerical",
       "availability_scope": "regular_partial_outside_registered_inference_scope",
       "cell_id": "IRT|3PL|ML|regular_partial_outside_registered_inference_scope|item_b_curvature_SE",
       "stable_cell_id": "h699:5ca889e0db14e935625b",
       "before_second_tranche": "UNSUPPORTED RUNTIME",
-      "before_third_tranche": "UNSUPPORTED RUNTIME"
+      "before_third_tranche": "UNSUPPORTED RUNTIME",
+      "before_recovery159": "UNSUPPORTED RUNTIME"
     },
     {
       "module": "IRT",
@@ -1923,15 +1925,16 @@
       "data_condition": "regular_partial_outside_registered_inference_scope",
       "output": "item_c_curvature_SE",
       "before": "UNSUPPORTED RUNTIME",
-      "after": "UNSUPPORTED RUNTIME",
-      "reason": "Incomplete item calibration is rejected by the adapter. MAP1/2 SE is explicitly gated pending validation (vcov may exist); other complete-data curvature is available with limits.",
-      "evidence": "core/irt_binary_inference.py",
+      "after": "AVAILABLE WITH LIMITED EVIDENCE",
+      "reason": "Independent cold mirt1.48 direct observed-ML calibration and full36 observed score-Jacobian covariance passed unchanged gates; actual production, exports and fresh replay passed. Only N3000/J12/GH61/ML/max1000/tol1e-8/N01 partial binary profile with runtime stationarity/PD/conditioning/stability/interior guards. Numerical curvature SD only; no sampling coverage/Wald/MAP/4PL/EAP promotion.",
+      "evidence": "validation/global_output_closure/RECOVERY3PL_INFORMATION_EVIDENCE.json;RECOVERY3PL_PRODUCTION_EVIDENCE.json",
       "validation_layer": "numerical",
       "availability_scope": "regular_partial_outside_registered_inference_scope",
       "cell_id": "IRT|3PL|ML|regular_partial_outside_registered_inference_scope|item_c_curvature_SE",
       "stable_cell_id": "h699:262e3fc305a402670891",
       "before_second_tranche": "UNSUPPORTED RUNTIME",
-      "before_third_tranche": "UNSUPPORTED RUNTIME"
+      "before_third_tranche": "UNSUPPORTED RUNTIME",
+      "before_recovery159": "UNSUPPORTED RUNTIME"
     },
     {
       "module": "IRT",
@@ -12036,5 +12039,26 @@
     "inferential_promotions": 0,
     "new_qualified_inferential_scopes": 3,
     "reason": "Exact registered paired population/N/method scopes; historical generic parents remain pending."
+  },
+  "counts_before_recovery159": {
+    "AVAILABLE AND VALIDATED": 310,
+    "REQUIRES INFERENTIAL VALIDATION": 101,
+    "NOT APPLICABLE": 8,
+    "METHODOLOGICALLY UNDEFINED": 13,
+    "AVAILABLE WITH LIMITED EVIDENCE": 209,
+    "UNSUPPORTED RUNTIME": 48,
+    "REQUIRES NUMERICAL VALIDATION": 10
+  },
+  "recovery159_tranche": {
+    "original_runtime_recoveries": 3,
+    "numerical_promotions": 0,
+    "inferential_promotions": 0,
+    "new_scopes": 0,
+    "remaining": {
+      "numerical": 10,
+      "runtime": 45,
+      "inferential": 101
+    },
+    "evidence": "RECOVERY159_RECOVERED_CELLS.json"
   }
 }

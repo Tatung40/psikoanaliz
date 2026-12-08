@@ -1,0 +1,53 @@
+name: Archived 3PL unfinished information only, no fit
+on:
+  push:
+    branches: [development/global-r-parity-3pl-recovery]
+    paths: ['validation/global_output_closure/RECOVERY3PL_INFORMATION_REQUEST.json']
+permissions: {contents: read, actions: read}
+env: {PYTHONPATH: '.', OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', MKL_NUM_THREADS: '1'}
+jobs:
+  unfinished-information:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - uses: r-lib/actions/setup-r@v2
+        with: {r-version: '4.6.1', use-public-rspm: true}
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with: {packages: "any::mirt@1.48\nany::numDeriv\nany::jsonlite\nany::nloptr", cache-version: 2}
+      - run: python -m pip install numpy
+      - uses: actions/download-artifact@v4
+        with:
+          name: megaIII-PORT-partial_3PL_ML-raw
+          run-id: 47605497231
+          github-token: ${{ github.token }}
+          path: validation-output/archived3pl
+      - uses: actions/download-artifact@v4
+        with:
+          name: recovery3pl-direct-item-raw
+          run-id: 48014294883
+          github-token: ${{ github.token }}
+          path: validation-output/recovery3pl_prior
+      - name: Parse and verify supported actual API
+        run: |
+          python -m py_compile validation/global_output_closure/recovery3pl_information.py
+          Rscript -e 'invisible(parse("validation/global_output_closure/recovery3pl_information.R")); stopifnot(all(c("x0","eval_f","lb","ub","opts") %in% names(formals(nloptr::nloptr))))'
+      - name: Complete only unfinished full covariance, no optimizer
+        run: python validation/global_output_closure/recovery3pl_information.py run
+      - name: Persist explicit item-only raw BEFORE evaluation
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: recovery3pl-information-item-raw
+          path: validation-output/recovery3pl/item_raw
+          if-no-files-found: error
+      - name: Apply unchanged original numerical gates
+        run: python validation/global_output_closure/recovery3pl_information.py compare
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: recovery3pl-information-comparison
+          path: validation-output/recovery3pl/COMPARISON.json
+          if-no-files-found: error

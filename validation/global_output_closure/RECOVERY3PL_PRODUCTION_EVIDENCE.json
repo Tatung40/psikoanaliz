@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "tests": [
+    {
+      "nodeid": "validation/global_output_closure/recovery3pl_production_contract.py::test_archived_actual_R_full_matrix_exports_and_immutable_fit",
+      "outcome": "passed",
+      "seconds": 32.54197018100001
+    },
+    {
+      "nodeid": "validation/global_output_closure/recovery3pl_production_contract.py::test_original_scope_stationarity_and_boundary_guards",
+      "outcome": "passed",
+      "seconds": 0.6296742590000122
+    },
+    {
+      "nodeid": "validation/global_output_closure/recovery3pl_production_contract.py::test_real_first_click_all_exports_fresh_replay_and_no_refit",
+      "outcome": "passed",
+      "seconds": 75.09896402199999
+    }
+  ],
+  "seconds": 109.37594100700002,
+  "scientific_R_reexecutions": 0,
+  "new_coverage_MC": 0,
+  "scientific_budget_charge": 0,
+  "scope": "Only original partial3PLML curvature production route; no MAP/4PL/Wald/EAP promotion",
+  "software_primary_fit_calls": 2,
+  "first_click": true,
+  "fresh_process_numeric_replay": true,
+  "replay_tolerance": 1e-8,
+  "no_refit_on_rerun_and_method_switch": true,
+  "actual_R_full36_covariance_comparison": true,
+  "original_recovery_candidates": 3,
+  "new_scopes": 0
+}

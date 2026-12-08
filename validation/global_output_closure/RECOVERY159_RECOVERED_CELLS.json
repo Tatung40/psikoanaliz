@@ -1,0 +1,29 @@
+[
+  {
+    "cell_id": "IRT|3PL|ML|regular_partial_outside_registered_inference_scope|item_a_curvature_SE",
+    "stable_cell_id": "h699:c38191f91f3d8596391f",
+    "before": "UNSUPPORTED RUNTIME",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "scope": "Independent cold mirt1.48 direct observed-ML calibration and full36 observed score-Jacobian covariance passed unchanged gates; actual production, exports and fresh replay passed. Only N3000/J12/GH61/ML/max1000/tol1e-8/N01 partial binary profile with runtime stationarity/PD/conditioning/stability/interior guards. Numerical curvature SD only; no sampling coverage/Wald/MAP/4PL/EAP promotion.",
+    "new_scope": false,
+    "evidence": "validation/global_output_closure/RECOVERY3PL_INFORMATION_EVIDENCE.json;RECOVERY3PL_PRODUCTION_EVIDENCE.json"
+  },
+  {
+    "cell_id": "IRT|3PL|ML|regular_partial_outside_registered_inference_scope|item_b_curvature_SE",
+    "stable_cell_id": "h699:5ca889e0db14e935625b",
+    "before": "UNSUPPORTED RUNTIME",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "scope": "Independent cold mirt1.48 direct observed-ML calibration and full36 observed score-Jacobian covariance passed unchanged gates; actual production, exports and fresh replay passed. Only N3000/J12/GH61/ML/max1000/tol1e-8/N01 partial binary profile with runtime stationarity/PD/conditioning/stability/interior guards. Numerical curvature SD only; no sampling coverage/Wald/MAP/4PL/EAP promotion.",
+    "new_scope": false,
+    "evidence": "validation/global_output_closure/RECOVERY3PL_INFORMATION_EVIDENCE.json;RECOVERY3PL_PRODUCTION_EVIDENCE.json"
+  },
+  {
+    "cell_id": "IRT|3PL|ML|regular_partial_outside_registered_inference_scope|item_c_curvature_SE",
+    "stable_cell_id": "h699:262e3fc305a402670891",
+    "before": "UNSUPPORTED RUNTIME",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "scope": "Independent cold mirt1.48 direct observed-ML calibration and full36 observed score-Jacobian covariance passed unchanged gates; actual production, exports and fresh replay passed. Only N3000/J12/GH61/ML/max1000/tol1e-8/N01 partial binary profile with runtime stationarity/PD/conditioning/stability/interior guards. Numerical curvature SD only; no sampling coverage/Wald/MAP/4PL/EAP promotion.",
+    "new_scope": false,
+    "evidence": "validation/global_output_closure/RECOVERY3PL_INFORMATION_EVIDENCE.json;RECOVERY3PL_PRODUCTION_EVIDENCE.json"
+  }
+]
