@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "base": "f9e0dc8bdd6c4c35349c28e3ec90f07b51965078",
+  "CPU_seconds_charged": 0,
+  "new_fits": 0, "new_R": 0, "new_MC": 0, "new_scopes": 0,
+  "partial_4PL_MAP_curvature_SE": {
+    "targets": ["IRT|4PL|MAP|regular_partial_outside_registered_inference_scope|item_a_curvature_SE","...|item_b_curvature_SE","...|item_c_curvature_SE","...|item_d_curvature_SE"],
+    "verdict": "PREREQUISITE_FAIL_STOP",
+    "reason": "No eligible archived MAP center: original shared univariate campaign (validation/mega_scientific_closure/univariate_prepare.py tasks; UNIVARIATE_R_PROTOCOL 'No4PL') never calibrated a partial 4PL profile in R or Native; no registered partial 4PL data/shape/prior profile exists; native adapter has no 4PL partial kernel. Supplied Louis-identity formulas are not applied without an archived center; defining a new 4PL profile would be a new scope.",
+    "status_after": "UNSUPPORTED RUNTIME (unchanged)"
+  },
+  "matched_complete_3PL_linking": {
+    "targets": 6,
+    "verdict": "NO_ELIGIBLE_ARCHIVED_INDEPENDENT_PAIR",
+    "searched": ["old split data_irt3pl_ok A/B N1500/J12: guessing-bound prerequisite FAIL (preserved)","prospective N6000/J8 X/Y (run 47803615450): Native bound reached; KKT audit 48063269269 genuine boundary stationarity (preserved)","r_mirt_phase1 full N3000 and binary_global_fit first600: same population rows overlap form A, no archived covariance/link reference","r_mirt_phase2 three_checks: MAP, first300/J6, not matched"],
+    "status_after": "REQUIRES NUMERICAL VALIDATION (unchanged); no retry of failed boundary solutions"
+  },
+  "remaining_CPU_seconds": 3380.4958961639995
+}
