@@ -17,8 +17,23 @@
    "run": 48165692094,
    "phase": "LINK3PL instance forms+R+link (PASS)",
    "CPU_seconds": 43.074847
+  },
+  {
+   "run": 48176736423,
+   "phase": "MAP4PL v2 R (FAIL)",
+   "CPU_seconds": 61.053398
+  },
+  {
+   "run": 48178372837,
+   "phase": "MAP4PL v3 R (PASS)",
+   "CPU_seconds": 415.328551
+  },
+  {
+   "run": "local",
+   "phase": "diagnostics: L-BFGS-B/NLopt reproductions, MNRM3D profile, U12 R builds",
+   "CPU_seconds": 120
   }
  ],
- "spent": 96.43905324699999,
- "remaining": 5903.560946753
+ "spent": 692.821002247,
+ "remaining": 5307.178997753
 }

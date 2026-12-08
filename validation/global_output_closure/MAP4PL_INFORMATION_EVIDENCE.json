@@ -1,0 +1,101 @@
+{
+ "schema": 1,
+ "protocols": [
+  "MAP4PL_PROTOCOL.json",
+  "MAP4PL_V3_PROTOCOL.json"
+ ],
+ "run": 48178372837,
+ "job": 147874379091,
+ "source": "fd29b0d",
+ "reused_native_run": 48161678952,
+ "models": {
+  "partial_4PL_MAP": {
+   "passed": true,
+   "gates": {
+    "SE": true,
+    "standardized_covariance": true,
+    "probability": true,
+    "center": true,
+    "Jacobian": true,
+    "score": true,
+    "condition": true,
+    "stability": true,
+    "calibration": true,
+    "interior": true,
+    "native": true
+   }
+  }
+ },
+ "comparison": {
+  "passed": true,
+  "gates": {
+   "SE": true,
+   "standardized_covariance": true,
+   "probability": true,
+   "center": true,
+   "Jacobian": true,
+   "score": true,
+   "condition": true,
+   "stability": true,
+   "calibration": true,
+   "interior": true,
+   "native": true
+  },
+  "max_SE_gap": 9.708331535740466e-06,
+  "max_stdcov": 6.22026898424772e-05,
+  "max_probability": 6.661338147750939e-16,
+  "R_calibration_parameter_gap": 0.000134129267103322,
+  "R_calibration_objective_gap": 3.9548467611894e-08,
+  "CPU_seconds": 415.328551,
+  "source": "fd29b0ded63f5085799f01ba9b0ef6e4df5cfbcb",
+  "run": "48178372837"
+ },
+ "R_calibration": {
+  "convergence": 0,
+  "parameter_gap": 0.000134129267103322,
+  "objective_gap": 3.9548467611894e-08,
+  "score_at_R": 3.88165909015243e-08,
+  "score_at_native": 1.417202460847e-07,
+  "center_gap": 0,
+  "likelihood_identity": 3.63797880709171e-12,
+  "prior": "a~LogNormal(0,.5), b~N(0,2), c~Beta(2,8), d~Beta(8,2) (mirt1.2 default_priors('4PL'))",
+  "new_R_calibrations": 1
+ },
+ "R_optimizer": {
+  "value": 22147.5738254575,
+  "convergence": 0,
+  "message": "NLOPT_XTOL_REACHED: Optimization stopped because xtol_rel or xtol_abs (above) was reached.",
+  "counts": [
+   4,
+   271
+  ],
+  "seconds": 19.897,
+  "API": "v3 nloptr NLOPT_LD_SLSQP in (a,b,logit c,logit d); independent analytic score (chain rule); actual mirt1.48 probtrace + stats priors; 1/N; cold a=1,b=0,c=.2,d=.8; original a/b bounds, c<=.5, d>=.5; xtol_rel1e-12, ftol disabled, maxeval5000"
+ },
+ "R_score_audit": {
+  "ICC_formula_vs_probtrace": 2.22044604925031e-16,
+  "analytic_vs_numDeriv_gradient": [
+   7.46173526522398e-07,
+   2.45749131795032e-06
+  ]
+ },
+ "profile": {
+  "data": "tests/fixtures/irt_b11/data_irt4pl_ok.csv + rng(2026120502)<.05 mask",
+  "N": 3000,
+  "J": 12,
+  "estimation": "MAP",
+  "priors": "default_priors('4PL')",
+  "settings": {
+   "max_iter": 50000,
+   "tol": 1e-10,
+   "n_quadpts": 61
+  }
+ },
+ "preserved_failures": [
+  "MAP4PL_FAILURE.json (v1)",
+  "MAP4PL_V2_FAILURE.json (v2)"
+ ],
+ "numerical_only": true,
+ "new_scopes": 0,
+ "note": "Native v1 point (score/N 1.42e-7) independently reproduced by a cold R MAP calibration (gap 1.34e-4, objective 4.0e-8) and full 48x48 posterior-curvature covariance against actual mirt1.48 probtrace + numDeriv (SE gap 9.7e-6, stdcov 6.2e-5)."
+}

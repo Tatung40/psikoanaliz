@@ -1,0 +1,16 @@
+{
+ "schema": 1,
+ "id": "MAP4PL_PARTIAL_CURVATURE_V3_CORRECTIVE",
+ "status": "PREREGISTERED_BEFORE_EXECUTION",
+ "preserved": [
+  "MAP4PL_FAILURE.json (v1)",
+  "MAP4PL_V2_FAILURE.json (v2)"
+ ],
+ "new_diagnosis": "v1: L-BFGS-B boxed first step to bounds + 1e100 sentinel -> zero step -> REL_REDUCTION 'convergence' (MAP4PL_DIAGNOSIS.json). v2: same sentinel discontinuity makes SLSQP path rounding-chaotic (MAP4PL_V2_FAILURE.json). Root cause common to both: optimizing posterior in physical c,d over a box that contains the prior-singular endpoints c=0, d=1.",
+ "correction": "Optimize over z=(a,b,logit c,logit d) \u2014 mirt's own internal g/u coordinates. Feasible set {c in(0,.5], d in[.5,1)} equals the original box minus the two endpoints where the posterior density is exactly 0, so the mode (estimand) is unchanged and cannot lie there. No sentinel: a non-finite value is a hard error (no artificial value/gradient). Analytic gradient by chain rule dc/dlogit=c(1-c). SLSQP xtol_rel1e-12, ftol_rel disabled (flat 4PL ridge, D4 diagnosis), maxeval5000, maxtime300, cold a=1,b=0,c=.2,d=.8, 1/N.",
+ "python_falsification": "NLopt 2.11 Python, same algorithm/settings on the exact Python posterior: status 4 (XTOL), 261 evaluations, max|x-native|=1.34e-4, objective gap*N 4.0e-8, score/N 3.8e-8; 0 non-finite evaluations. Diagnostic only.",
+ "unchanged": "Native v1 outputs reused (no refit); priors, bounds of a/b, GH61, likelihood (actual mirt1.48 probtrace), Jacobian/center/probability checks, numDeriv Richardson Hessians and ALL MAP4PL_PROTOCOL.json gates (calibration parameter .001, objective .001, score 1e-5, SE, stdcov .001, condition, stability, interior).",
+ "R_CPU_cap": 900,
+ "retry": false,
+ "upstream": "L-BFGS-B behaviour is documented algorithm behaviour (also in scipy's Fortran 3.0 build); no U12."
+}
