@@ -1,17 +1,35 @@
---- lbfgsb.c	2026-12-09 01:50:10.657421342 +0300
-+++ /dev/fd/63	2026-12-09 01:52:11.077428500 +0300
-@@ -2553,6 +2553,14 @@
- 	    }
- 	}
-     } else {
-+	/* U12: a line-search WARNING without any decrease (zero progress) is a
-+	   line-search failure, not a new iterate; route it to the existing
-+	   info!=0 handling (memory refresh, or abnormal termination if col==0).
-+	   Warnings with a genuine decrease (e.g. STP = STPMAX at a bound) are unchanged. */
-+	if (strncmp(csave, "WARN", 4) == 0 && *f >= *fold) {
-+	    *info = -8;
-+	    return;
+Index: src/appl/lbfgsb.c
+===================================================================
+--- src/appl/lbfgsb.c	(revision 91044)
++++ src/appl/lbfgsb.c	(working copy)
+@@ -779,6 +779,30 @@ L666:
+ 	    d[1], &r[1], &t[1], &z[1], &stp, &dnorm, &dtd, &xstep, &
+ 	    stpmx, &iter, &ifun, &iback, &nfgv, &info, task, &boxed, &cnstnd,
+ 	    csave);
++    if (info == 0 && iback < 20 && strncmp(task, "NEW_X", 5) == 0 &&
++	strncmp(csave, "WARN", 4) == 0 && *f >= fold) {
++/*	    The line search stopped with a warning without decreasing f, so
++	    there is no new iterate and the relative-reduction test below
++	    would hold trivially (fold - f <= 0).  Unless the first-order
++	    prediction for the full step, -gdold, is itself within the
++	    tolerance, or the projected-gradient test holds, stop with the
++	    warning (optim() convergence code 51) instead of convergence. */
++	d__1 = fabs(fold), d__2 = fabs(*f), d__1 = max(d__1, d__2);
++	ddum = max(d__1, 1.);
++	if (-gdold > tol * ddum) {
++	    projgr(n, &l[1], &u[1], &nbd[1], &x[1], &g[1], &sbgnrm);
++	    if (sbgnrm > *pgtol) { /* the PGTOL test keeps priority */
++		strcpy(task, csave);
++		if (*f > fold) { /* restore the previous iterate */
++		    F77_CALL(dcopy)(&n, &t[1], &c__1, &x[1], &c__1);
++		    F77_CALL(dcopy)(&n, &r[1], &c__1, &g[1], &c__1);
++		    *f = fold;
++		    projgr(n, &l[1], &u[1], &nbd[1], &x[1], &g[1], &sbgnrm);
++		}
++		goto L999;
++	    }
 +	}
- 	strcpy(task, "NEW_X");
-     }
-     return;
++    }
+     if (info != 0 || iback >= 20) {
+ /*	    restore the previous iterate. */
+ 	F77_CALL(dcopy)(&n, &t[1], &c__1, &x[1], &c__1);

@@ -1,0 +1,31 @@
+diff --git a/src/appl/lbfgsb.c b/src/appl/lbfgsb.c
+index a1e5312..254136d 100644
+--- a/src/appl/lbfgsb.c
++++ b/src/appl/lbfgsb.c
+@@ -779,6 +779,26 @@ L666:
+ 	    d[1], &r[1], &t[1], &z[1], &stp, &dnorm, &dtd, &xstep, &
+ 	    stpmx, &iter, &ifun, &iback, &nfgv, &info, task, &boxed, &cnstnd,
+ 	    csave);
++    if (info == 0 && iback < 20 && strncmp(task, "NEW_X", 5) == 0 &&
++	strncmp(csave, "WARN", 4) == 0 && *f >= fold) {
++/*	    The line search stopped with a warning without decreasing f, so
++	    there is no new iterate and the relative-reduction test below
++	    would hold trivially (fold - f <= 0).  Unless even the predicted
++	    reduction -gdold is within the tolerance, stop with the warning
++	    (optim() convergence code 51) instead of reporting convergence. */
++	d__1 = fabs(fold), d__2 = fabs(*f), d__1 = max(d__1, d__2);
++	ddum = max(d__1, 1.);
++	if (-gdold > tol * ddum) {
++	    strcpy(task, csave);
++	    if (*f > fold) { /* restore the previous iterate */
++		F77_CALL(dcopy)(&n, &t[1], &c__1, &x[1], &c__1);
++		F77_CALL(dcopy)(&n, &r[1], &c__1, &g[1], &c__1);
++		*f = fold;
++	    }
++	    projgr(n, &l[1], &u[1], &nbd[1], &x[1], &g[1], &sbgnrm);
++	    goto L999;
++	}
++    }
+     if (info != 0 || iback >= 20) {
+ /*	    restore the previous iterate. */
+ 	F77_CALL(dcopy)(&n, &t[1], &c__1, &x[1], &c__1);

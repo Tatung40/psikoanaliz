@@ -1,0 +1,4 @@
+## regression_test.R on unpatched R-devel r91044
+Error: identical(r$convergence, 51L) is not TRUE
+Execution halted
+exit=1
