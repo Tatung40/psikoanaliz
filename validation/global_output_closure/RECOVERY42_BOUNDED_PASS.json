@@ -1,0 +1,329 @@
+{
+  "schema": 1,
+  "base": "983426f142218ebcca22d87effcfe9b30184db6d",
+  "bounded_pass": "Archived evidence/source admission only; no research, fits, Monte Carlo, R or numerical recomputation.",
+  "main_ci": "All3 actualSUCCESS observed once",
+  "requested": {
+    "runtime": 38,
+    "numerical": 4
+  },
+  "recovered_ids": [],
+  "recovered_count": 0,
+  "remaining": {
+    "runtime": 38,
+    "numerical": 4,
+    "inferential": 101
+  },
+  "denominator": 699,
+  "counts_after": {
+    "AVAILABLE AND VALIDATED": 310,
+    "REQUIRES INFERENTIAL VALIDATION": 101,
+    "NOT APPLICABLE": 8,
+    "METHODOLOGICALLY UNDEFINED": 13,
+    "AVAILABLE WITH LIMITED EVIDENCE": 225,
+    "UNSUPPORTED RUNTIME": 38,
+    "REQUIRES NUMERICAL VALIDATION": 4
+  },
+  "canonical_changes": 0,
+  "qualification_expansion": 0,
+  "groups": {
+    "inference_dependent": {
+      "count": 31,
+      "reason": "Matching broad partial Wald inference remains unvalidated. Existing10 amended binary sub-scopes are NONadditive and cannot close their outside-registered-scope parents; numerical covariance alone cannot validate Wald coverage.",
+      "evidence": [
+        "core/irt_binary_inference.py",
+        "core/polytomous_inference.py",
+        "MASTER_BINWALD_QUALIFIED_RECORDS.json",
+        "MASTER_FOURTH_RECOVERY_PLAN.json"
+      ]
+    },
+    "closed_4pl_ml": {
+      "count": 4,
+      "reason": "Partial4PL ML curvature route lacks independent matching calibration/full48 information and genuine production eligibility. Existing MAP proof has a different estimand. Preserve closed4PL research/archived failures; no identical retry.",
+      "evidence": [
+        "MAP4PL_INFORMATION_EVIDENCE.json",
+        "RECOVERY159_REMAINING_CLASSIFICATION.json"
+      ]
+    },
+    "general_gtheory": {
+      "count": 3,
+      "reason": "General PRMSE/VAR/multivariate REML scopes remain unimplemented/unexecuted. Restricted existing evidence is not broad-design validation; no MoM substitution or major new feature in this bounded pass.",
+      "evidence": [
+        "NEXT_GAPS.md"
+      ]
+    },
+    "partial_mnrm3d": {
+      "count": 2,
+      "reason": "Archived partial3D instances fail score/interior prerequisites; no matching independent R full covariance. Local boundary tendency does not prove global nonexistence. No arbitrary bound Hessian, changed bounds or MAP substitution.",
+      "evidence": [
+        "MASTER_THIRD_NOMINAL_FAILURE.json",
+        "MNRM3D_INSTANCE_FAILURE.json",
+        "MNRM3D_DIAGNOSIS.json"
+      ]
+    },
+    "nominal_null": {
+      "count": 2,
+      "reason": "Actual label-invariant nominal score-test R target/null remains undefined. Ordinal S-X2, nominal G2 or bootstrap without a defined statistic is not the requested estimand.",
+      "evidence": [
+        "NEXT_GAPS.md"
+      ]
+    }
+  },
+  "records": [
+    {
+      "cell_id": "IRT|1PL_fixed|ML|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
+      "stable_cell_id": "h699:b41931ee94a2802cedff",
+      "status": "UNSUPPORTED RUNTIME",
+      "group": "inference_dependent"
+    },
+    {
+      "cell_id": "IRT|1PL_fixed|MAP|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
+      "stable_cell_id": "h699:42442cb9110bbd9d00cb",
+      "status": "UNSUPPORTED RUNTIME",
+      "group": "inference_dependent"
+    },
+    {
+      "cell_id": "IRT|1PL_common|ML|regular_partial_outside_registered_inference_scope|item_a_Wald_CI95",
+      "stable_cell_id": "h699:8c2f2118fdc0d400ef88",
+      "status": "UNSUPPORTED RUNTIME",
+      "group": "inference_dependent"
+    },
+    {
+      "cell_id": "IRT|1PL_common|ML|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
+      "stable_cell_id": "h699:9c1cca67b9fb7c3d00d5",
+      "status": "UNSUPPORTED RUNTIME",
+      "group": "inference_dependent"
+    },
+    {
+      "cell_id": "IRT|1PL_common|MAP|regular_partial_outside_registered_inference_scope|item_a_Wald_CI95",
+      "stable_cell_id": "h699:63856fa7fd4ce9624946",
+      "status": "UNSUPPORTED RUNTIME",
+      "group": "inference_dependent"
+    },
+    {
+      "cell_id": "IRT|1PL_common|MAP|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
+      "stable_cell_id": "h699:f6bb65485ddff0c78a28",
+      "status": "UNSUPPORTED RUNTIME",
+      "group": "inference_dependent"
+    },
+    {
+      "cell_id": "IRT|2PL|ML|regular_partial_outside_registered_inference_scope|item_a_Wald_CI95",
+      "stable_cell_id": "h699:aa9bb4950bdd1c1792ab",
+      "status": "UNSUPPORTED RUNTIME",
+      "group": "inference_dependent"
+    },
+    {
+      "cell_id": "IRT|2PL|ML|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
+      "stable_cell_id": "h699:385dca3ca96a0e269062",
+      "status": "UNSUPPORTED RUNTIME",
+      "group": "inference_dependent"
+    },
+    {
+      "cell_id": "IRT|2PL|MAP|regular_partial_outside_registered_inference_scope|item_a_Wald_CI95",
+      "stable_cell_id": "h699:bfbf8eafb5cf11d622bc",
+      "status": "UNSUPPORTED RUNTIME",
+      "group": "inference_dependent"
+    },
+    {
+      "cell_id": "IRT|2PL|MAP|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
+      "stable_cell_id": "h699:4ceebdcc63aa7858e350",
+      "status": "UNSUPPORTED RUNTIME",
+      "group": "inference_dependent"
+    },
+    {
+      "cell_id": "IRT|3PL|ML|regular_partial_outside_registered_inference_scope|item_a_Wald_CI95",
+      "stable_cell_id": "h699:a614c640fa6e185c38a0",
+      "status": "UNSUPPORTED RUNTIME",
+      "group": "inference_dependent"
+    },
+    {
+      "cell_id": "IRT|3PL|ML|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
+      "stable_cell_id": "h699:f7f778a3c5891c73f0bf",
+      "status": "UNSUPPORTED RUNTIME",
+      "group": "inference_dependent"
+    },
+    {
+      "cell_id": "IRT|3PL|ML|regular_partial_outside_registered_inference_scope|item_c_Wald_CI95",
+      "stable_cell_id": "h699:7b2162fa1d0d599ca292",
+      "status": "UNSUPPORTED RUNTIME",
+      "group": "inference_dependent"
+    },
+    {
+      "cell_id": "IRT|3PL|MAP|regular_partial_outside_registered_inference_scope|item_a_Wald_CI95",
+      "stable_cell_id": "h699:0a6d905b4e97c875abf6",
+      "status": "UNSUPPORTED RUNTIME",
+      "group": "inference_dependent"
+    },
+    {
+      "cell_id": "IRT|3PL|MAP|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
+      "stable_cell_id": "h699:0027ceded1c204af8e13",
+      "status": "UNSUPPORTED RUNTIME",
+      "group": "inference_dependent"
+    },
+    {
+      "cell_id": "IRT|3PL|MAP|regular_partial_outside_registered_inference_scope|item_c_Wald_CI95",
+      "stable_cell_id": "h699:3b42af5b6107cef2176a",
+      "status": "UNSUPPORTED RUNTIME",
+      "group": "inference_dependent"
+    },
+    {
+      "cell_id": "IRT|4PL|ML|regular_partial_outside_registered_inference_scope|item_a_curvature_SE",
+      "stable_cell_id": "h699:cad1881d80a732811a8e",
+      "status": "UNSUPPORTED RUNTIME",
+      "group": "closed_4pl_ml"
+    },
+    {
+      "cell_id": "IRT|4PL|ML|regular_partial_outside_registered_inference_scope|item_a_Wald_CI95",
+      "stable_cell_id": "h699:049172a2d1e759a0712c",
+      "status": "UNSUPPORTED RUNTIME",
+      "group": "inference_dependent"
+    },
+    {
+      "cell_id": "IRT|4PL|ML|regular_partial_outside_registered_inference_scope|item_b_curvature_SE",
+      "stable_cell_id": "h699:732125edb13b98bc95bf",
+      "status": "UNSUPPORTED RUNTIME",
+      "group": "closed_4pl_ml"
+    },
+    {
+      "cell_id": "IRT|4PL|ML|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
+      "stable_cell_id": "h699:24d1b69dbc4bb7ae2e3e",
+      "status": "UNSUPPORTED RUNTIME",
+      "group": "inference_dependent"
+    },
+    {
+      "cell_id": "IRT|4PL|ML|regular_partial_outside_registered_inference_scope|item_c_curvature_SE",
+      "stable_cell_id": "h699:cc3b5bfcaa3fec8fd4c7",
+      "status": "UNSUPPORTED RUNTIME",
+      "group": "closed_4pl_ml"
+    },
+    {
+      "cell_id": "IRT|4PL|ML|regular_partial_outside_registered_inference_scope|item_c_Wald_CI95",
+      "stable_cell_id": "h699:d791930b86c9cce85adf",
+      "status": "UNSUPPORTED RUNTIME",
+      "group": "inference_dependent"
+    },
+    {
+      "cell_id": "IRT|4PL|ML|regular_partial_outside_registered_inference_scope|item_d_curvature_SE",
+      "stable_cell_id": "h699:e5b1395741edbc8565e6",
+      "status": "UNSUPPORTED RUNTIME",
+      "group": "closed_4pl_ml"
+    },
+    {
+      "cell_id": "IRT|4PL|ML|regular_partial_outside_registered_inference_scope|item_d_Wald_CI95",
+      "stable_cell_id": "h699:1cf8c0711a0c10f63908",
+      "status": "UNSUPPORTED RUNTIME",
+      "group": "inference_dependent"
+    },
+    {
+      "cell_id": "IRT|4PL|MAP|regular_partial_outside_registered_inference_scope|item_a_Wald_CI95",
+      "stable_cell_id": "h699:c96f239253a86fb04777",
+      "status": "UNSUPPORTED RUNTIME",
+      "group": "inference_dependent"
+    },
+    {
+      "cell_id": "IRT|4PL|MAP|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
+      "stable_cell_id": "h699:2f985a583bec51d8d16b",
+      "status": "UNSUPPORTED RUNTIME",
+      "group": "inference_dependent"
+    },
+    {
+      "cell_id": "IRT|4PL|MAP|regular_partial_outside_registered_inference_scope|item_c_Wald_CI95",
+      "stable_cell_id": "h699:c76e72bcab2293a5f7a0",
+      "status": "UNSUPPORTED RUNTIME",
+      "group": "inference_dependent"
+    },
+    {
+      "cell_id": "IRT|4PL|MAP|regular_partial_outside_registered_inference_scope|item_d_Wald_CI95",
+      "stable_cell_id": "h699:e374b097fc7f4709cbdd",
+      "status": "UNSUPPORTED RUNTIME",
+      "group": "inference_dependent"
+    },
+    {
+      "cell_id": "IRT|GRM|ML|other_regular_partial|item_discrimination_Wald_CI95",
+      "stable_cell_id": "h699:32447ae8bcc085bd937d",
+      "status": "UNSUPPORTED RUNTIME",
+      "group": "inference_dependent"
+    },
+    {
+      "cell_id": "IRT|GRM|ML|other_regular_partial|item_thresholds_Wald_CI95",
+      "stable_cell_id": "h699:86fb1a3f26ce05b57f10",
+      "status": "UNSUPPORTED RUNTIME",
+      "group": "inference_dependent"
+    },
+    {
+      "cell_id": "IRT|PCM|ML|other_regular_partial|item_steps_Wald_CI95",
+      "stable_cell_id": "h699:59921c4118ca145f4c64",
+      "status": "UNSUPPORTED RUNTIME",
+      "group": "inference_dependent"
+    },
+    {
+      "cell_id": "IRT|GPCM|ML|other_regular_partial|item_discrimination_Wald_CI95",
+      "stable_cell_id": "h699:a2990c3a6c7d32c98a53",
+      "status": "UNSUPPORTED RUNTIME",
+      "group": "inference_dependent"
+    },
+    {
+      "cell_id": "IRT|GPCM|ML|other_regular_partial|item_steps_Wald_CI95",
+      "stable_cell_id": "h699:f398779f8f509798dd11",
+      "status": "UNSUPPORTED RUNTIME",
+      "group": "inference_dependent"
+    },
+    {
+      "cell_id": "IRT|NRM|ML|other_regular_partial|item_category_slopes_Wald_CI95",
+      "stable_cell_id": "h699:87f914d0d3798a20860c",
+      "status": "UNSUPPORTED RUNTIME",
+      "group": "inference_dependent"
+    },
+    {
+      "cell_id": "IRT|NRM|ML|other_regular_partial|item_category_intercepts_Wald_CI95",
+      "stable_cell_id": "h699:d0353a4b494206a48b7f",
+      "status": "UNSUPPORTED RUNTIME",
+      "group": "inference_dependent"
+    },
+    {
+      "cell_id": "MIRT|MNRM3D_CFA|ML|partial|full_item_covariance",
+      "stable_cell_id": "h699:a7e96ba1baf141f7e781",
+      "status": "REQUIRES NUMERICAL VALIDATION",
+      "group": "partial_mnrm3d"
+    },
+    {
+      "cell_id": "MIRT|MNRM3D_CFA|ML|partial|item_SE_vector",
+      "stable_cell_id": "h699:5a2aa8815711a2d2f930",
+      "status": "REQUIRES NUMERICAL VALIDATION",
+      "group": "partial_mnrm3d"
+    },
+    {
+      "cell_id": "IRT|NRM|nominal_score_test|complete_nominal|item_fit_statistic",
+      "stable_cell_id": "h699:5a6b67f30c2bc611151d",
+      "status": "REQUIRES NUMERICAL VALIDATION",
+      "group": "nominal_null"
+    },
+    {
+      "cell_id": "IRT|NRM|nominal_score_test|partial_nominal|item_fit_statistic",
+      "stable_cell_id": "h699:fb58e213ab018a42055d",
+      "status": "REQUIRES NUMERICAL VALIDATION",
+      "group": "nominal_null"
+    },
+    {
+      "cell_id": "GTheory|PRMSE|PRMSE|other_unvalidated_designs|PRMSE_coefficient",
+      "stable_cell_id": "h699:9874e8c2293eae38cf31",
+      "status": "UNSUPPORTED RUNTIME",
+      "group": "general_gtheory"
+    },
+    {
+      "cell_id": "GTheory|VAR|VAR|other_unvalidated_designs|variance_component",
+      "stable_cell_id": "h699:fe0660b9d82a40bb67e2",
+      "status": "UNSUPPORTED RUNTIME",
+      "group": "general_gtheory"
+    },
+    {
+      "cell_id": "GTheory|general_multivariate_REML|general_multivariate_REML|other_unvalidated_designs|universe_covariance_matrix",
+      "stable_cell_id": "h699:25bc2f18d4bcd90ac4d1",
+      "status": "UNSUPPORTED RUNTIME",
+      "group": "general_gtheory"
+    }
+  ],
+  "policy": "WITHHELD means evidence absent or prerequisite failed, not global mathematical impossibility. Preserve original gates, valid certificates and all historical failures.",
+  "historical_snapshot_note": "RECOVERY159_REMAINING_CLASSIFICATION.json is a historical156-row checkpoint. This new current42-row runtime/numerical admission record does not rewrite it.",
+  "global_scientific_closure": false
+}
