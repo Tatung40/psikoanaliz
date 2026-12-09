@@ -32,7 +32,8 @@ def test_reused_actual_R_parity_on_pilot_data_and_exports(case,est):
  from core.binary_observed_information import unpack
  frozen=copy.deepcopy(out);center=np.asarray(r["center"])
  a,bb=unpack(case,center,x.shape[1])
- frozen.fit.model.set_parameters(discrimination=a,difficulty=bb)
+ kw = dict(difficulty=bb) if case == "1PL_fixed" else dict(discrimination=a, difficulty=bb)
+ frozen.fit.model.set_parameters(**kw)
  py=json.loads((d/"Python_INFORMATION.json").read_text());assert py["preflight"]
  assert np.max(abs(center-np.asarray(py["center"])))<=1e-12
  frozen.fit.log_likelihood=py["common_logLik"]
