@@ -1,12 +1,17 @@
 {
- "schema": 1, "failure": "MNRM3D_INSTANCE_FAILURE.json (run 48163482355); locally reproduced bit-for-bit (same 26 iterations, logLik -15587.03360408682, score/N 6.2452e-4).",
+ "schema": 1,
+ "failure": "MNRM3D_INSTANCE_FAILURE.json (run 48163482355); locally reproduced bit-for-bit (same 26 iterations, logLik -15587.03360408682, score/N 6.2452e-4).",
  "findings": {
   "optimizer": "No barrier evaluations (0/32). L-BFGS-B alternated overshooting trial steps (f up by .3-.4) with tiny accepted reductions; relative-reduction stop at ftol1e-12 while max|grad|=.656 (score/N 6.2e-4). Premature quasi-Newton termination.",
   "boundary": "At the stop, item 11 slope 1 = 4.9329 (bound 5). Profile negative log-likelihood with all other 74 coordinates re-optimized: s=4.6: 15586.98371, s=4.8: 15586.94175, s=5.0: 15586.90829 — strictly decreasing toward the original bound, so the constrained ML point lies on |slope|=5 (outside the strict interior gate |slope|<4.9999).",
   "consistency_with_N350": "The registered N350 masked fit also ended at a slope bound (item2 slope2 = 5).",
-  "conclusion": "The defined estimand (interior regular ML covariance under the original bounds) does not exist for this instance; a better solver (preconditioned/trust-region Newton) would converge to the boundary point and still fail the interior/regularity gate. Changing bounds or adding priors would change the estimand (forbidden)."
+  "conclusion": "The three reported conditional profile values improve toward the original upper bound, consistent with the earlier local boundary result. These limited evaluations do not prove the constrained global optimum is at that bound or that no interior ML solution exists. Current instances fail the registered stationarity/interior prerequisites; regular covariance remains withheld."
  },
  "classification": "F/B: boundary (weakly identified nominal 3D slope under 8.3% masking), not an optimizer-only defect and not an upstream R defect.",
- "action": "STOP; both instances preserved; no corrective run (would be a blind retry with a predictable boundary outcome).",
- "CPU_seconds_local": 40
+ "action": "STOP this failed route; preserve both instances. No retry, changed bounds, prior substitution or claim of global mathematical impossibility.",
+ "CPU_seconds_local": 40,
+ "audit_correction": {
+  "previous_conclusion": "The defined estimand (interior regular ML covariance under the original bounds) does not exist for this instance; a better solver (preconditioned/trust-region Newton) would converge to the boundary point and still fail the interior/regularity gate. Changing bounds or adding priors would change the estimand (forbidden).",
+  "reason": "Three conditional profile values and two failed instances establish a local boundary tendency, not nonexistence of every interior ML solution or a guaranteed outcome for all optimizers."
+ }
 }

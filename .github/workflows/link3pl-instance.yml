@@ -26,4 +26,19 @@ jobs:
           for f in X Y; do python -c "import json;d=json.load(open('validation-output/link3pl_instance/$f/NATIVE_EXECUTION.json'));print('LINK3PL_NATIVE_$f='+json.dumps({k:v for k,v in d.items() if k!='error'}),d.get('error','')[-400:])" || true; done
       - if: always()
         uses: actions/upload-artifact@v4
-        with: {name: link3pl-instance-raw, path: validation-output/link3pl_instance}
+        with:
+          name: link3pl-instance-raw
+          path: |
+            validation-output/link3pl_instance/**/Python_INFORMATION.json
+            validation-output/link3pl_instance/**/R_INFORMATION.json
+            validation-output/link3pl_instance/**/R_RAW_HESSIANS.json
+            validation-output/link3pl_instance/**/R_RAW_COVARIANCE.json
+            validation-output/link3pl_instance/**/R_JACOBIAN.json
+            validation-output/link3pl_instance/**/NATIVE_EXECUTION.json
+            validation-output/link3pl_instance/*_EXECUTION.json
+            validation-output/link3pl_instance/COMPARISON.json
+            validation-output/link3pl_instance/LINK_COMPARISON.json
+            validation-output/link3pl_instance/link/PREREQUISITES.json
+            validation-output/link3pl_instance/link/3PL/INPUT.json
+            validation-output/link3pl_instance/link/3PL/Python.json
+            validation-output/link3pl_instance/link/3PL/R_RAW.json

@@ -101,7 +101,7 @@ def observed_EAP(outcome,responses,identifiers=None):
  x=np.asarray(responses,float);ids=pd.Series(list(identifiers)if identifiers is not None else list(range(1,len(x)+1)))
  if x.ndim!=2 or x.shape[1]!=outcome.n_items or np.isinf(x).any()or not np.isin(x[np.isfinite(x)],range(outcome.n_categories or 2)).all()or len(ids)!=len(x)or ids.isna().any()or ids.duplicated().any():raise ValueError("Yanıt kodları, kimlikler veya madde sırası uyuşmuyor.")
  observed=np.isfinite(x).sum(1);rows=np.flatnonzero(observed>0);t=np.full(len(x),np.nan);sd=t.copy();delta=0.
- if outcome.model in("GPCM","3PL"):
+ if outcome.model in("GPCM","3PL","4PL"):
   return pd.DataFrame({"Birey":ids,"Ham puan":np.where(observed>0,np.nansum(x,1),np.nan),"Gözlenen madde":observed,"Yetenek (θ)":t,"SH (θ)":sd,"Yöntem":"EAP","Model":outcome.model,"Belirsizlik türü":"WITHHELD / bu eksik-yanıt EAP profili için bağımsız R kanıtı yok","Durum":np.where(observed>0,"EAP/SS bastırıldı; yöntem ikame edilmedi","Yanıt yok; puan bastırıldı")})
  if outcome.model in("PCM","NRM","GRM"):
   old=json.loads((ROOT/(ASSETS[6]if outcome.model=="GRM"else ASSETS[4])).read_text())["models"].get(outcome.model,{})
