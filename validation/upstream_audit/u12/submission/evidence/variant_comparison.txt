@@ -5,6 +5,7 @@ variant                                                          status changes 
 A  repo u12.patch logic (WARN & f>=fold -> info!=0 -> restart/52)   39 (38 -> 52, 1 -> maxit)   16
 B  zero step & -gd > tol*sc -> info!=0 path                          10 (-> 52)                  0
 C  WARN & f>=fold -> propagate warning (51), ungated                 47 (-> 51)                  0
-D  FINAL: C gated by -gd > factr*eps*max(|f|,1)                       33 (-> 51)                  0
+D  v2: C gated by -gd > factr*eps*max(|f|,1)                           33 (-> 51)                  0
 All variants: 0 -> nonzero on the reproducer. Runs whose termination did not pass through a
 no-decrease warning are bit-identical in every variant except A (restarts alter trajectories).
+Final v3 = D + PGTOL priority at the evaluated point; re-validated on real optim() (296/296 par/value/counts identical, 35 statuses 0->51).
