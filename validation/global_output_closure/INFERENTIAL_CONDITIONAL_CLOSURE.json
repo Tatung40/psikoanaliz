@@ -1,0 +1,730 @@
+{
+ "schema": 1,
+ "base": "8d90dbc1d7b8799553c475c2c6427aed2d337e3c",
+ "loop1": {
+  "executed": 0,
+  "CPU_seconds": 0,
+  "result": "No path with positive original-cell yield; cheapest qualified campaign (1PL_fixed+2PL complete MAP) ~4650 CPU for 3 qualified sub-scopes, but complete-data MAP Wald is C (historical one-step/MAP failures) - rejected as low-yield/ineligible."
+ },
+ "counts": {
+  "B": 50,
+  "C": 48,
+  "A": 3
+ },
+ "policy": {
+  "A": "Expose within qualified scope (already integrated: PCM #268, EG/SG frequency qualifications).",
+  "B": "Conventional R-style reporting is scientifically defensible under the original method assumptions (regular interior ML, asymptotic normality, independent forms/design assumptions) with an explicit one-line methodological warning; inferential status stays REQUIRES INFERENTIAL VALIDATION; never counted as certification. Implementation requires per-output regression evidence (not performed in this loop).",
+  "C": "Withheld."
+ },
+ "inventory_changes": 0,
+ "denominator": 699,
+ "cells": [
+  {
+   "cell_id": "IRT|RSM|MAP|rsm_se_frozen_sigma_point/complete_nonextreme|frequentist_person_CI95",
+   "stable_cell_id": "h699:e58e42262b3604adaf5d",
+   "category": "B",
+   "basis": "Numerically validated person SE at the frozen point; conventional theta-hat +/- 1.96 SE (as R mirt fscores full.scores.SE) with explicit asymptotic/known-item assumption; no MLE interval for extreme patterns.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "IRT|RSM|MAP|rsm_se_frozen_sigma_point/complete_extreme|frequentist_person_CI95",
+   "stable_cell_id": "h699:e21526b6decc5ccd585f",
+   "category": "B",
+   "basis": "Numerically validated person SE at the frozen point; conventional theta-hat +/- 1.96 SE (as R mirt fscores full.scores.SE) with explicit asymptotic/known-item assumption; no MLE interval for extreme patterns.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "IRT|RSM|MAP|rsm_se_frozen_sigma_point/partial_observed|frequentist_person_CI95",
+   "stable_cell_id": "h699:7c2e16042f7656aa8777",
+   "category": "B",
+   "basis": "Numerically validated person SE at the frozen point; conventional theta-hat +/- 1.96 SE (as R mirt fscores full.scores.SE) with explicit asymptotic/known-item assumption; no MLE interval for extreme patterns.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "IRT|RSM|MLE|rsm_se_frozen_sigma_point/complete_nonextreme|frequentist_person_CI95",
+   "stable_cell_id": "h699:3dff9e97933a6694b549",
+   "category": "B",
+   "basis": "Numerically validated person SE at the frozen point; conventional theta-hat +/- 1.96 SE (as R mirt fscores full.scores.SE) with explicit asymptotic/known-item assumption; no MLE interval for extreme patterns.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "IRT|RSM|MLE|rsm_se_frozen_sigma_point/partial_observed|frequentist_person_CI95",
+   "stable_cell_id": "h699:4b73056e50de208a596c",
+   "category": "B",
+   "basis": "Numerically validated person SE at the frozen point; conventional theta-hat +/- 1.96 SE (as R mirt fscores full.scores.SE) with explicit asymptotic/known-item assumption; no MLE interval for extreme patterns.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "IRT|RSM|EAPsum|rsm_se_frozen_sigma_point/complete_nonextreme|frequentist_person_CI95",
+   "stable_cell_id": "h699:cde6ec204b1e0c439b84",
+   "category": "B",
+   "basis": "Numerically validated person SE at the frozen point; conventional theta-hat +/- 1.96 SE (as R mirt fscores full.scores.SE) with explicit asymptotic/known-item assumption; no MLE interval for extreme patterns.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "IRT|RSM|EAPsum|rsm_se_frozen_sigma_point/complete_extreme|frequentist_person_CI95",
+   "stable_cell_id": "h699:3efcf1a434940b2073e8",
+   "category": "B",
+   "basis": "Numerically validated person SE at the frozen point; conventional theta-hat +/- 1.96 SE (as R mirt fscores full.scores.SE) with explicit asymptotic/known-item assumption; no MLE interval for extreme patterns.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "MIRT|M255_fixed_GPCM2D|WLE|existing32_complete|frequentist_person_confidence_region95",
+   "stable_cell_id": "h699:2b5e66b577058d625802",
+   "category": "C",
+   "basis": "No historical region/pivot/gate (WLE_REGION_EXACT_FEASIBILITY.json).",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "MIRT|EFA_fixed_GPCM2D|WLE|existing32_complete|frequentist_person_confidence_region95",
+   "stable_cell_id": "h699:d7f3a7494011e2bee7c5",
+   "category": "C",
+   "basis": "No historical region/pivot/gate (WLE_REGION_EXACT_FEASIBILITY.json).",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "IRT|1PL_fixed|MAP|regular_complete_outside_registered_inference_scope|item_b_Wald_CI95",
+   "stable_cell_id": "h699:34e7ff462d82a4cfc406",
+   "category": "C",
+   "basis": "Complete-data MAP Wald: archived P1 intervals belong to the one-step estimator, not native MAP; MAP Wald failures preserved.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "IRT|1PL_common|MAP|regular_complete_outside_registered_inference_scope|item_a_Wald_CI95",
+   "stable_cell_id": "h699:fa95151a877e77f633c2",
+   "category": "C",
+   "basis": "Complete-data MAP Wald: archived P1 intervals belong to the one-step estimator, not native MAP; MAP Wald failures preserved.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "IRT|1PL_common|MAP|regular_complete_outside_registered_inference_scope|item_b_Wald_CI95",
+   "stable_cell_id": "h699:5598165f5c5a5c52e5c7",
+   "category": "C",
+   "basis": "Complete-data MAP Wald: archived P1 intervals belong to the one-step estimator, not native MAP; MAP Wald failures preserved.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "IRT|2PL|MAP|regular_complete_outside_registered_inference_scope|item_a_Wald_CI95",
+   "stable_cell_id": "h699:4cc52c5444b67754e599",
+   "category": "C",
+   "basis": "Complete-data MAP Wald: archived P1 intervals belong to the one-step estimator, not native MAP; MAP Wald failures preserved.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "IRT|2PL|MAP|regular_complete_outside_registered_inference_scope|item_b_Wald_CI95",
+   "stable_cell_id": "h699:6a6281552c076d55c95f",
+   "category": "C",
+   "basis": "Complete-data MAP Wald: archived P1 intervals belong to the one-step estimator, not native MAP; MAP Wald failures preserved.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "IRT|3PL|ML|regular_complete_outside_registered_inference_scope|item_a_Wald_CI95",
+   "stable_cell_id": "h699:b5bcf8f2fb3d1b387557",
+   "category": "C",
+   "basis": "Archived 3PL coverage failure (#189) inside the scope; Wald withheld.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "IRT|3PL|ML|regular_complete_outside_registered_inference_scope|item_b_Wald_CI95",
+   "stable_cell_id": "h699:bde4327ed5797c3016f7",
+   "category": "C",
+   "basis": "Archived 3PL coverage failure (#189) inside the scope; Wald withheld.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "IRT|3PL|ML|regular_complete_outside_registered_inference_scope|item_c_Wald_CI95",
+   "stable_cell_id": "h699:304054013bf54f98c59f",
+   "category": "C",
+   "basis": "Archived 3PL coverage failure (#189) inside the scope; Wald withheld.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "IRT|3PL|MAP|regular_complete_outside_registered_inference_scope|item_b_Wald_CI95",
+   "stable_cell_id": "h699:d8d4e8560e06d88a0e9b",
+   "category": "C",
+   "basis": "Archived 3PL coverage failure (#189) inside the scope; Wald withheld.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "IRT|3PL|MAP|regular_complete_outside_registered_inference_scope|item_c_Wald_CI95",
+   "stable_cell_id": "h699:9fa38b732e0cac8ed934",
+   "category": "C",
+   "basis": "Archived 3PL coverage failure (#189) inside the scope; Wald withheld.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "IRT|4PL|ML|regular_complete_outside_registered_inference_scope|item_a_Wald_CI95",
+   "stable_cell_id": "h699:60d5b92e766dbf183270",
+   "category": "C",
+   "basis": "Explicitly excluded (no4PLWald; #193 withdrawal).",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "IRT|4PL|ML|regular_complete_outside_registered_inference_scope|item_b_Wald_CI95",
+   "stable_cell_id": "h699:4aecf2f4523b88078bd0",
+   "category": "C",
+   "basis": "Explicitly excluded (no4PLWald; #193 withdrawal).",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "IRT|4PL|ML|regular_complete_outside_registered_inference_scope|item_c_Wald_CI95",
+   "stable_cell_id": "h699:6460003033f5bb8e0540",
+   "category": "C",
+   "basis": "Explicitly excluded (no4PLWald; #193 withdrawal).",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "IRT|4PL|ML|regular_complete_outside_registered_inference_scope|item_d_Wald_CI95",
+   "stable_cell_id": "h699:eeb8609a3de445c1cb03",
+   "category": "C",
+   "basis": "Explicitly excluded (no4PLWald; #193 withdrawal).",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "IRT|4PL|MAP|regular_complete_outside_registered_inference_scope|item_a_Wald_CI95",
+   "stable_cell_id": "h699:eacac703890e4b57f922",
+   "category": "C",
+   "basis": "Explicitly excluded (no4PLWald; #193 withdrawal).",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "IRT|4PL|MAP|regular_complete_outside_registered_inference_scope|item_b_Wald_CI95",
+   "stable_cell_id": "h699:e37f6807cb549a396024",
+   "category": "C",
+   "basis": "Explicitly excluded (no4PLWald; #193 withdrawal).",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "IRT|4PL|MAP|regular_complete_outside_registered_inference_scope|item_c_Wald_CI95",
+   "stable_cell_id": "h699:978443b0f693cbbec398",
+   "category": "C",
+   "basis": "Explicitly excluded (no4PLWald; #193 withdrawal).",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "IRT|4PL|MAP|regular_complete_outside_registered_inference_scope|item_d_Wald_CI95",
+   "stable_cell_id": "h699:cc6736884eb4596d6516",
+   "category": "C",
+   "basis": "Explicitly excluded (no4PLWald; #193 withdrawal).",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "IRT|GRM|ML|other_regular_complete|item_discrimination_Wald_CI95",
+   "stable_cell_id": "h699:6883642ca31964f67122",
+   "category": "B",
+   "basis": "Numerically validated ML estimate and observed-information SE (R parity); conventional Wald (estimate +/- 1.96 SE, as R mirt coef(printSE)) with asymptotic-normality assumption; finite-sample coverage unconfirmed.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "IRT|GRM|ML|other_regular_complete|item_thresholds_Wald_CI95",
+   "stable_cell_id": "h699:87ad2f293b3d56c5180d",
+   "category": "B",
+   "basis": "Numerically validated ML estimate and observed-information SE (R parity); conventional Wald (estimate +/- 1.96 SE, as R mirt coef(printSE)) with asymptotic-normality assumption; finite-sample coverage unconfirmed.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "IRT|PCM|ML|other_regular_complete|item_steps_Wald_CI95",
+   "stable_cell_id": "h699:837e9fd14c2bed38ca9b",
+   "category": "A",
+   "basis": "Inferentially supported only within its attached qualified sub-scope(s); parent scope remains unconfirmed.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "IRT|GPCM|ML|other_regular_complete|item_discrimination_Wald_CI95",
+   "stable_cell_id": "h699:0a601f914b637116ae91",
+   "category": "B",
+   "basis": "Numerically validated ML estimate and observed-information SE (R parity); conventional Wald (estimate +/- 1.96 SE, as R mirt coef(printSE)) with asymptotic-normality assumption; finite-sample coverage unconfirmed.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "IRT|GPCM|ML|other_regular_complete|item_steps_Wald_CI95",
+   "stable_cell_id": "h699:f83a310e81181e8178d7",
+   "category": "B",
+   "basis": "Numerically validated ML estimate and observed-information SE (R parity); conventional Wald (estimate +/- 1.96 SE, as R mirt coef(printSE)) with asymptotic-normality assumption; finite-sample coverage unconfirmed.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "IRT|NRM|ML|other_regular_complete|item_category_slopes_Wald_CI95",
+   "stable_cell_id": "h699:d8462b9776ca20a2375b",
+   "category": "B",
+   "basis": "Numerically validated ML estimate and observed-information SE (R parity); conventional Wald (estimate +/- 1.96 SE, as R mirt coef(printSE)) with asymptotic-normality assumption; finite-sample coverage unconfirmed.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "IRT|NRM|ML|other_regular_complete|item_category_intercepts_Wald_CI95",
+   "stable_cell_id": "h699:ff3c696923486f99f6c4",
+   "category": "B",
+   "basis": "Numerically validated ML estimate and observed-information SE (R parity); conventional Wald (estimate +/- 1.96 SE, as R mirt coef(printSE)) with asymptotic-normality assumption; finite-sample coverage unconfirmed.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "MIRT|M2PL2D_CFA|ML|complete|item_CI95",
+   "stable_cell_id": "h699:c670ef64fac4192db509",
+   "category": "B",
+   "basis": "Numerically validated joint ML covariance (R parity); conventional Wald item CI; asymptotic only; finite-sample coverage unconfirmed.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "MIRT|M2PL2D_CFA|ML|partial|item_CI95",
+   "stable_cell_id": "h699:092a3ae04b5b79febd8e",
+   "category": "B",
+   "basis": "Numerically validated joint ML covariance (R parity); conventional Wald item CI; asymptotic only; finite-sample coverage unconfirmed.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "MIRT|M2PL3D_CFA|ML|complete|item_CI95",
+   "stable_cell_id": "h699:74a9ff84a96ac8dd5f72",
+   "category": "B",
+   "basis": "Numerically validated joint ML covariance (R parity); conventional Wald item CI; asymptotic only; finite-sample coverage unconfirmed.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "MIRT|M2PL3D_CFA|ML|partial|item_CI95",
+   "stable_cell_id": "h699:4f28dabfe5fdd6e712d4",
+   "category": "B",
+   "basis": "Numerically validated joint ML covariance (R parity); conventional Wald item CI; asymptotic only; finite-sample coverage unconfirmed.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "MIRT|MGRM2D_CFA|ML|complete|item_CI95",
+   "stable_cell_id": "h699:142abf81ff4a27f0fc58",
+   "category": "B",
+   "basis": "Numerically validated joint ML covariance (R parity); conventional Wald item CI; asymptotic only; finite-sample coverage unconfirmed.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "MIRT|MGRM2D_CFA|ML|partial|item_CI95",
+   "stable_cell_id": "h699:93e86bffbeab51a171dd",
+   "category": "B",
+   "basis": "Numerically validated joint ML covariance (R parity); conventional Wald item CI; asymptotic only; finite-sample coverage unconfirmed.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "MIRT|MGRM3D_CFA|ML|complete|item_CI95",
+   "stable_cell_id": "h699:e8e648da94406ee03ada",
+   "category": "B",
+   "basis": "Numerically validated joint ML covariance (R parity); conventional Wald item CI; asymptotic only; finite-sample coverage unconfirmed.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "MIRT|MGRM3D_CFA|ML|partial|item_CI95",
+   "stable_cell_id": "h699:4cccfccd3dcf18b5f0fc",
+   "category": "B",
+   "basis": "Numerically validated joint ML covariance (R parity); conventional Wald item CI; asymptotic only; finite-sample coverage unconfirmed.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "MIRT|MGPCM2D_CFA|ML|complete|item_CI95",
+   "stable_cell_id": "h699:d27f7f736145cb1936ce",
+   "category": "B",
+   "basis": "Numerically validated joint ML covariance (R parity); conventional Wald item CI; asymptotic only; finite-sample coverage unconfirmed.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "MIRT|MGPCM2D_CFA|ML|partial|item_CI95",
+   "stable_cell_id": "h699:8158f8e4d34490c4dbb0",
+   "category": "B",
+   "basis": "Numerically validated joint ML covariance (R parity); conventional Wald item CI; asymptotic only; finite-sample coverage unconfirmed.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "MIRT|MGPCM3D_CFA|ML|complete|item_CI95",
+   "stable_cell_id": "h699:274f9f9147781241c453",
+   "category": "B",
+   "basis": "Numerically validated joint ML covariance (R parity); conventional Wald item CI; asymptotic only; finite-sample coverage unconfirmed.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "MIRT|MGPCM3D_CFA|ML|partial|item_CI95",
+   "stable_cell_id": "h699:39b0944143d33c4344a8",
+   "category": "B",
+   "basis": "Numerically validated joint ML covariance (R parity); conventional Wald item CI; asymptotic only; finite-sample coverage unconfirmed.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "MIRT|MPCM2D_CFA|ML|complete|item_CI95",
+   "stable_cell_id": "h699:ab00227dd0c09a16d3af",
+   "category": "B",
+   "basis": "Numerically validated joint ML covariance (R parity); conventional Wald item CI; asymptotic only; finite-sample coverage unconfirmed.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "MIRT|MPCM2D_CFA|ML|partial|item_CI95",
+   "stable_cell_id": "h699:9c189b6a4ea6423e2785",
+   "category": "B",
+   "basis": "Numerically validated joint ML covariance (R parity); conventional Wald item CI; asymptotic only; finite-sample coverage unconfirmed.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "MIRT|MPCM3D_CFA|ML|complete|item_CI95",
+   "stable_cell_id": "h699:36ec003ac245d9bced64",
+   "category": "B",
+   "basis": "Numerically validated joint ML covariance (R parity); conventional Wald item CI; asymptotic only; finite-sample coverage unconfirmed.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "MIRT|MPCM3D_CFA|ML|partial|item_CI95",
+   "stable_cell_id": "h699:2ab565d3d0214cde18b0",
+   "category": "B",
+   "basis": "Numerically validated joint ML covariance (R parity); conventional Wald item CI; asymptotic only; finite-sample coverage unconfirmed.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "MIRT|MRasch2D_CFA|ML|complete|item_CI95",
+   "stable_cell_id": "h699:6c79d6017ebd20b975c9",
+   "category": "B",
+   "basis": "Numerically validated joint ML covariance (R parity); conventional Wald item CI; asymptotic only; finite-sample coverage unconfirmed.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "MIRT|MRasch2D_CFA|ML|partial|item_CI95",
+   "stable_cell_id": "h699:8adec017c45cd05eaeaf",
+   "category": "B",
+   "basis": "Numerically validated joint ML covariance (R parity); conventional Wald item CI; asymptotic only; finite-sample coverage unconfirmed.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "MIRT|MRasch3D_CFA|ML|complete|item_CI95",
+   "stable_cell_id": "h699:01f34d2fdc8d5f370fa4",
+   "category": "B",
+   "basis": "Numerically validated joint ML covariance (R parity); conventional Wald item CI; asymptotic only; finite-sample coverage unconfirmed.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "MIRT|MRasch3D_CFA|ML|partial|item_CI95",
+   "stable_cell_id": "h699:6691a55005d9bb821ab4",
+   "category": "B",
+   "basis": "Numerically validated joint ML covariance (R parity); conventional Wald item CI; asymptotic only; finite-sample coverage unconfirmed.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "MIRT|MNRM2D_CFA|ML|complete|item_CI95",
+   "stable_cell_id": "h699:2adcca6dd7373e4a582a",
+   "category": "B",
+   "basis": "Numerically validated joint ML covariance (R parity); conventional Wald item CI; asymptotic only; finite-sample coverage unconfirmed.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "MIRT|MNRM2D_CFA|ML|partial|item_CI95",
+   "stable_cell_id": "h699:22376775b08fa27c29d4",
+   "category": "B",
+   "basis": "Numerically validated joint ML covariance (R parity); conventional Wald item CI; asymptotic only; finite-sample coverage unconfirmed.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "MIRT|MNRM3D_CFA|ML|complete|item_CI95",
+   "stable_cell_id": "h699:ecd1d6ae13e7312e7fa2",
+   "category": "B",
+   "basis": "Numerically validated joint ML covariance (R parity); conventional Wald item CI; asymptotic only; finite-sample coverage unconfirmed.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "MIRT|MNRM3D_CFA|ML|partial|item_CI95",
+   "stable_cell_id": "h699:de4ac7230760d460bdef",
+   "category": "B",
+   "basis": "Numerically validated joint ML covariance (R parity); conventional Wald item CI; asymptotic only; finite-sample coverage unconfirmed.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "Equating|2PL|Haebara|matched_anchor_complete|link_confidence_region95",
+   "stable_cell_id": "h699:16d9e88a7955a3d76a95",
+   "category": "B",
+   "basis": "Numerically validated HB/SL delta link covariance (equateIRT parity); conventional Wald/ellipse region; asymptotic, independent-forms assumption.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "Equating|2PL|Stocking-Lord|matched_anchor_complete|link_confidence_region95",
+   "stable_cell_id": "h699:9db5bdb8dc3c696eb52e",
+   "category": "B",
+   "basis": "Numerically validated HB/SL delta link covariance (equateIRT parity); conventional Wald/ellipse region; asymptotic, independent-forms assumption.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "Equating|3PL|Haebara|matched_anchor_complete|link_confidence_region95",
+   "stable_cell_id": "h699:2f2e86f945cc443770e4",
+   "category": "B",
+   "basis": "Numerically validated HB/SL delta link covariance (equateIRT parity); conventional Wald/ellipse region; asymptotic, independent-forms assumption.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "Equating|3PL|Stocking-Lord|matched_anchor_complete|link_confidence_region95",
+   "stable_cell_id": "h699:0733b79cc26c87ca0c9f",
+   "category": "B",
+   "basis": "Numerically validated HB/SL delta link covariance (equateIRT parity); conventional Wald/ellipse region; asymptotic, independent-forms assumption.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "Equating|GRM|Haebara|matched_anchor_complete|link_confidence_region95",
+   "stable_cell_id": "h699:327093773264debb94e3",
+   "category": "B",
+   "basis": "Numerically validated HB/SL delta link covariance (equateIRT parity); conventional Wald/ellipse region; asymptotic, independent-forms assumption.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "Equating|GRM|Stocking-Lord|matched_anchor_complete|link_confidence_region95",
+   "stable_cell_id": "h699:132f84f73c01adbe4e6f",
+   "category": "B",
+   "basis": "Numerically validated HB/SL delta link covariance (equateIRT parity); conventional Wald/ellipse region; asymptotic, independent-forms assumption.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "Equating|GPCM|Haebara|matched_anchor_complete|link_confidence_region95",
+   "stable_cell_id": "h699:b113b4bcb3bb76045c1e",
+   "category": "B",
+   "basis": "Numerically validated HB/SL delta link covariance (equateIRT parity); conventional Wald/ellipse region; asymptotic, independent-forms assumption.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "Equating|GPCM|Stocking-Lord|matched_anchor_complete|link_confidence_region95",
+   "stable_cell_id": "h699:cb3dc35a6b6bf8e226bc",
+   "category": "B",
+   "basis": "Numerically validated HB/SL delta link covariance (equateIRT parity); conventional Wald/ellipse region; asymptotic, independent-forms assumption.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "Equating|observed_score|EG_linear|registered_frequency_input|equated_score_CI95",
+   "stable_cell_id": "h699:d1708a5b8f609622d92e",
+   "category": "B",
+   "basis": "Delta-method SEE as in R equate/kequate under declared design assumptions; finite-sample coverage unconfirmed outside qualified populations.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "Equating|observed_score|SG_linear|registered_frequency_input|equated_score_CI95",
+   "stable_cell_id": "h699:d5660f8445cfdeee0df6",
+   "category": "A",
+   "basis": "Inferentially supported only within its attached qualified sub-scope(s); parent scope remains unconfirmed.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "Equating|observed_score|EG_equipercentile|registered_frequency_input|equated_score_CI95",
+   "stable_cell_id": "h699:a8c298acc88116250152",
+   "category": "B",
+   "basis": "Delta-method SEE as in R equate/kequate under declared design assumptions; finite-sample coverage unconfirmed outside qualified populations.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "Equating|observed_score|SG_equipercentile|registered_frequency_input|equated_score_CI95",
+   "stable_cell_id": "h699:3676e1101be78c09deb4",
+   "category": "A",
+   "basis": "Inferentially supported only within its attached qualified sub-scope(s); parent scope remains unconfirmed.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "Equating|observed_score|kernel_EG|registered_frequency_input|equated_score_CI95",
+   "stable_cell_id": "h699:01fae191c0fc6f93e060",
+   "category": "B",
+   "basis": "Delta-method SEE as in R equate/kequate under declared design assumptions; finite-sample coverage unconfirmed outside qualified populations.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "Equating|observed_score|kernel_SG|registered_frequency_input|equated_score_CI95",
+   "stable_cell_id": "h699:6c964404f6296665e51e",
+   "category": "B",
+   "basis": "Delta-method SEE as in R equate/kequate under declared design assumptions; finite-sample coverage unconfirmed outside qualified populations.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "Equating|observed_score|kernel_NEAT|registered_frequency_input|equated_score_CI95",
+   "stable_cell_id": "h699:85e3267c36da5731037a",
+   "category": "B",
+   "basis": "Delta-method SEE as in R equate/kequate under declared design assumptions; finite-sample coverage unconfirmed outside qualified populations.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "MFRM|TAM_three_facet_RSM|MML|connected_complete|interaction_LR_p",
+   "stable_cell_id": "h699:d3e9ae2cea9f5fd4d093",
+   "category": "C",
+   "basis": "Normalized-likelihood prerequisite unresolved; finite-sample Type-I unknown.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "MFRM|TAM_three_facet_RSM|MML|connected_missing_cells|interaction_LR_p",
+   "stable_cell_id": "h699:90012c2a4bb861cb7ca4",
+   "category": "C",
+   "basis": "Normalized-likelihood prerequisite unresolved; finite-sample Type-I unknown.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "IRT|NRM|nominal_G2|complete_nominal|item_fit_p",
+   "stable_cell_id": "h699:63cfae30db274e16a458",
+   "category": "C",
+   "basis": "Fixed-score G2 validated; chi-square reference p invalid for nominal G2 without a refit-based null.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "IRT|NRM|nominal_score_test|complete_nominal|item_fit_p",
+   "stable_cell_id": "h699:c17ff3bd0476149330ad",
+   "category": "C",
+   "basis": "Statistic undefined.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "IRT|NRM|nominal_G2|partial_nominal|item_fit_p",
+   "stable_cell_id": "h699:16382578c505afaa3749",
+   "category": "C",
+   "basis": "Fixed-score G2 validated; chi-square reference p invalid for nominal G2 without a refit-based null.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "IRT|NRM|nominal_score_test|partial_nominal|item_fit_p",
+   "stable_cell_id": "h699:b725dc0fa7d62adf2cd1",
+   "category": "C",
+   "basis": "Statistic undefined.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "MissingData|single_imputed_analysis|mean|incomplete_input|sampling_SE_after_imputation",
+   "stable_cell_id": "h699:1ee376fbc890ca8f728e",
+   "category": "C",
+   "basis": "Undefined downstream estimand; SE/CI/pooling excluded by 2026-11-29 clarification.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "MissingData|single_imputed_analysis|mean|incomplete_input|CI95_after_imputation",
+   "stable_cell_id": "h699:0ad3234748cf06eb5759",
+   "category": "C",
+   "basis": "Undefined downstream estimand; SE/CI/pooling excluded by 2026-11-29 clarification.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "MissingData|single_imputed_analysis|median|incomplete_input|sampling_SE_after_imputation",
+   "stable_cell_id": "h699:c3ef524ff195d9961c09",
+   "category": "C",
+   "basis": "Undefined downstream estimand; SE/CI/pooling excluded by 2026-11-29 clarification.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "MissingData|single_imputed_analysis|median|incomplete_input|CI95_after_imputation",
+   "stable_cell_id": "h699:4a244b20633c4c36aed6",
+   "category": "C",
+   "basis": "Undefined downstream estimand; SE/CI/pooling excluded by 2026-11-29 clarification.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "MissingData|single_imputed_analysis|mode|incomplete_input|sampling_SE_after_imputation",
+   "stable_cell_id": "h699:ccfd656e9ca203860733",
+   "category": "C",
+   "basis": "Undefined downstream estimand; SE/CI/pooling excluded by 2026-11-29 clarification.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "MissingData|single_imputed_analysis|mode|incomplete_input|CI95_after_imputation",
+   "stable_cell_id": "h699:82e0e8662a5cb00b920c",
+   "category": "C",
+   "basis": "Undefined downstream estimand; SE/CI/pooling excluded by 2026-11-29 clarification.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "MissingData|single_imputed_analysis|KNN|incomplete_input|sampling_SE_after_imputation",
+   "stable_cell_id": "h699:5fe58a22a4417a2ff51d",
+   "category": "C",
+   "basis": "Undefined downstream estimand; SE/CI/pooling excluded by 2026-11-29 clarification.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "MissingData|single_imputed_analysis|KNN|incomplete_input|CI95_after_imputation",
+   "stable_cell_id": "h699:b484f9f22283e923ece8",
+   "category": "C",
+   "basis": "Undefined downstream estimand; SE/CI/pooling excluded by 2026-11-29 clarification.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "MissingData|single_imputed_analysis|deterministic_regression|incomplete_input|sampling_SE_after_imputation",
+   "stable_cell_id": "h699:334dfb0aba6a48a4ca9c",
+   "category": "C",
+   "basis": "Undefined downstream estimand; SE/CI/pooling excluded by 2026-11-29 clarification.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "MissingData|single_imputed_analysis|deterministic_regression|incomplete_input|CI95_after_imputation",
+   "stable_cell_id": "h699:71ee44c118888fe324f0",
+   "category": "C",
+   "basis": "Undefined downstream estimand; SE/CI/pooling excluded by 2026-11-29 clarification.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "MissingData|single_imputed_analysis|normal_EM|incomplete_input|sampling_SE_after_imputation",
+   "stable_cell_id": "h699:c47ffbede1bd903be796",
+   "category": "C",
+   "basis": "Undefined downstream estimand; SE/CI/pooling excluded by 2026-11-29 clarification.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "MissingData|single_imputed_analysis|normal_EM|incomplete_input|CI95_after_imputation",
+   "stable_cell_id": "h699:40d5c3cd08f30ea34a6d",
+   "category": "C",
+   "basis": "Undefined downstream estimand; SE/CI/pooling excluded by 2026-11-29 clarification.",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "DIF|binary|MH|impact_heterogeneous_discrimination|confirmatory_DIF_decision",
+   "stable_cell_id": "h699:027ac46250b4cb35a3b9",
+   "category": "C",
+   "basis": "FWER/power under impact + heterogeneous discrimination not controlled (non-exchangeable null).",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "DIF|binary|LR|impact_heterogeneous_discrimination|confirmatory_DIF_decision",
+   "stable_cell_id": "h699:6268cd8d984a1eb6df67",
+   "category": "C",
+   "basis": "FWER/power under impact + heterogeneous discrimination not controlled (non-exchangeable null).",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "DIF|ordinal|Mantel|impact_heterogeneous_discrimination|confirmatory_DIF_decision",
+   "stable_cell_id": "h699:468afcbbdc58032da2c6",
+   "category": "C",
+   "basis": "FWER/power under impact + heterogeneous discrimination not controlled (non-exchangeable null).",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "DIF|ordinal|ordinal_LR|impact_heterogeneous_discrimination|confirmatory_DIF_decision",
+   "stable_cell_id": "h699:7325fad48b24d796cc15",
+   "category": "C",
+   "basis": "FWER/power under impact + heterogeneous discrimination not controlled (non-exchangeable null).",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "DIF|ordinal|fixed_anchor_GRM_LR|impact_heterogeneous_discrimination|confirmatory_DIF_decision",
+   "stable_cell_id": "h699:30817b91e9d615e05be8",
+   "category": "C",
+   "basis": "FWER/power under impact + heterogeneous discrimination not controlled (non-exchangeable null).",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "DIF|2PL|Wald|impact_heterogeneous_discrimination|confirmatory_DIF_decision",
+   "stable_cell_id": "h699:d7b68d07e84b8689980a",
+   "category": "C",
+   "basis": "FWER/power under impact + heterogeneous discrimination not controlled (non-exchangeable null).",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "DIF|1PL_free_sigma|Lord|impact_heterogeneous_discrimination|confirmatory_DIF_decision",
+   "stable_cell_id": "h699:360c45bba01d0d52ec96",
+   "category": "C",
+   "basis": "FWER/power under impact + heterogeneous discrimination not controlled (non-exchangeable null).",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "DIF|2PL|Lord|impact_heterogeneous_discrimination|confirmatory_DIF_decision",
+   "stable_cell_id": "h699:f7afe081cf08786c0a8a",
+   "category": "C",
+   "basis": "FWER/power under impact + heterogeneous discrimination not controlled (non-exchangeable null).",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "DIF|binary|SIBTEST|impact_heterogeneous_discrimination|confirmatory_DIF_decision",
+   "stable_cell_id": "h699:ed5e9e11eb118a39305c",
+   "category": "C",
+   "basis": "FWER/power under impact + heterogeneous discrimination not controlled (non-exchangeable null).",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  },
+  {
+   "cell_id": "DIF|binary|Raju|impact_heterogeneous_discrimination|confirmatory_DIF_decision",
+   "stable_cell_id": "h699:992be5d725616798f955",
+   "category": "C",
+   "basis": "FWER/power under impact + heterogeneous discrimination not controlled (non-exchangeable null).",
+   "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION"
+  }
+ ]
+}
