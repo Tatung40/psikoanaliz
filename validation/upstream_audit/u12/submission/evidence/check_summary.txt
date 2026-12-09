@@ -1,0 +1,18 @@
+Patched R-devel r91044 + v3 diff (lbfgsb.c sha256 b4ddfa5f...69e1), --without-recommended-packages, Ubuntu container, GCC, x86-64, 2 cores
+make check-devel (v3): exit 0; items OK: 454
+(earlier v2 build: make check exit 0; make check-devel exit 0, 454 OK, same non-OK set)
+Non-OK items (v3):
+      1   comparing 'base-Ex.Rout' to 'base-Ex.Rout.prev' ... NOTE
+      1   comparing 'internet.Rout' to '../../rdev/tests/internet.Rout.save' ... NOTE
+      1   comparing 'stats-Ex.Rout' to 'stats-Ex.Rout.save' ... NOTE
+      1   comparing 'tools-Ex.Rout' to 'tools-Ex.Rout.save' ... NOTE
+      6 Status: 1 NOTE
+      2 Status: 2 NOTEs
+      6 Status: OK
+      1 running code in '../../rdev/tests/reg-plot-latin1.R' ... FAILED
+Diff lines in NOTE comparisons mentioning optim/BFGS: 0
+- reg-plot-latin1.R FAILED: no Latin-1 locale on host; file uses no optim
+- stats-Ex NOTE: htest title line-wrapping only
+- Rd cross-reference NOTEs: recommended packages not installed
+- internet NOTE: sandboxed network
+NO UNPATCHED FULL-SUITE BASELINE WAS RUN: attribution above is by content, not by baseline comparison.

@@ -30,7 +30,7 @@ A mathematically incorrect R result is never reproduced. The reference is then r
 | U9 | mirt 1.48 SIBTEST `signif(ks,1L)` crossing | CONVENTION | n/a |
 | U10 | Python mirt 1.2.0 scalar-sum multidimensional WLE | Different estimand (Python, not R) | n/a |
 | U11 | sirt, difR | No finding in the archived audits | — |
-| U12 | L-BFGS-B (R optim v2.3 C translation; SciPy Fortran 3.0) zero-progress WARNING → CONVERGENCE | CONFIRMED DEFECT (status propagation) | Yes: R trunk 2cd670ed (source), R 4.3.3 (executed) |
+| U12 | L-BFGS-B (R optim v2.3 C translation; SciPy Fortran 3.0) zero-progress WARNING → CONVERGENCE | CONFIRMED DEFECT (status propagation) | Yes: R 4.3.3, 4.6.2, R-devel r91044 (executed); patch v3 validated, not submitted |
 
 ## U1 — mirt lognormal prior Hessian (CONFIRMED)
 **Source.**
@@ -157,16 +157,18 @@ This happens even though the projected-gradient test (l.830) has just failed.
 - SciPy's L-BFGS-B (Fortran 3.0) shows the same 3-evaluation zero-step "success" on the 4PL posterior (`MAP4PL_DIAGNOSIS.json`).
 - An independent ChatGPT reproduction with SciPy 1.17.0 reported the same.
 
-**Patch** (`u12.patch`, 8 lines in `lnsrlb`):
-- If `csave` starts with `WARN` and `*f >= *fold`, set `info` nonzero and return.
-- The existing logic then refreshes memory or, at `col==0`, reports `ERROR: ABNORMAL_TERMINATION_IN_LNSRCH` (R `convergence=52`).
-- Warnings that come with a genuine decrease (e.g. `STP = STPMAX` at a bound) keep `NEW_X`.
-- Before any upstream proposal, the code `-8` should be changed to a code not used elsewhere in the file.
+**Patch (final, v3).** `u12/u12.patch` is identical to `u12/submission/lbfgsb_warning_status.diff` (+24 lines in `mainlb`, against trunk r91044; also applies to 4.6.2). It acts on a no-decrease `WARN` only when the first-order full-step prediction −gᵀd exceeds factr·ε·max(|f|,1) and PGTOL fails at the evaluated point. It then returns `optim()` code 51 with the `dcsrch` message. Superseded versions are in `u12/history/`: v1 (`info=-8`, code collision, changes trajectories) and v2 (no PGTOL priority).
 
-**Regression test** (`test.R`, compiled from the unmodified trunk file versus the patched copy, `patch_test_output.txt`):
-- U12 case: unpatched `fail=0 CONVERGENCE`; patched `fail=52 ABNORMAL_TERMINATION_IN_LNSRCH`.
-- Bound-limited `(x-2)^2` on [0,1], box-constrained Rosenbrock, and a 10-dimensional quadratic: identical x, status and evaluation counts before and after the patch.
+**Validation (2026-12-09).**
+- Reproduced in R 4.6.2 (r90785) and R-devel r91044, both built from source, and in SciPy 1.18.1 / 1.14.1.
+- The logic is present unchanged in every checked R tag from 1.0.1 (r8828, 2000) onward.
+- v3 on 296 `optim()` runs: par, value and counts identical 296/296; 35 status changes, all 0→51; none at the default factr.
+- The regression test fails before the patch and passes after it.
+- The full suite was run on the patched build only; there is no unpatched baseline.
+- Details: `u12/submission/DOSSIER.md`.
+
+**Novelty.** The mechanism and symptom are previously known in the SciPy ecosystem (downstream issues 2015–2026; SciPy #23161 is related). No R report was found. Contribution: the finite R reproducer, the trace, code 51 being unreachable, and the patch. No novelty claim for the mechanism.
 
 **Our exposure.** The MAP4PL v1 independent-R calibration stall was reported as "convergence". The root of that stall was our 1e100 sentinel combined with a boxed first step (`MAP4PL_DIAGNOSIS.json`). The current reference (v3) uses SLSQP in logit coordinates with no sentinel and is unaffected. Rule: never accept L-BFGS-B `convergence=0` without an independent stationarity (score/N) gate; all our protocols already require one.
 
-**Upstream report (draft, not sent).** Title: "L-BFGS-B: zero-progress line-search WARNING reported as REL_REDUCTION_OF_F convergence (R optim and SciPy)". Body: proof, reproducer, patch and regression test as above.
+**Upstream report.** A submission-ready package is in `u12/submission/` (`BUGZILLA_REPORT.txt`, diff, regression test, evidence). It has **not been sent**. Before submission: Bugzilla is searched manually, and the diff is regenerated with `svn diff` on fresh trunk.

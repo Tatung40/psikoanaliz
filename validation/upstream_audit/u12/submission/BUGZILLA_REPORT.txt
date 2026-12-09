@@ -1,0 +1,79 @@
+Summary: optim(method = "L-BFGS-B") reports convergence (0) after a line-search WARNING with no decrease of f; code 51 is unreachable
+
+Component: (as used for stats::optim)    Version: R-devel r91044; also R 4.6.2, 4.3.3
+
+DESCRIPTION
+When the Moré-Thuente line search (dcsrch) stops with a WARNING without
+having decreased f, lnsrlb() in src/appl/lbfgsb.c still returns
+task = "NEW_X" (l. 2543-2556). mainlb() then evaluates the relative
+reduction test on a non-step: fold - f = 0 <= factr*epsmch*max(|f|,1)
+(l. 838). This holds for every factr >= 0, so optim() returns
+convergence = 0 with "CONVERGENCE: REL_REDUCTION_OF_F <= FACTR*EPSMCH",
+although the projected-gradient test has just failed and no step was
+taken. Also, ?optim documents code 51 ("a warning from the L-BFGS-B
+method") and optim.c maps "WARN" to 51, but setulb() never returns a
+WARN task (lnsrlb converts every dcsrch warning to NEW_X), so 51 cannot
+occur.
+
+REPRODUCER (finite, C^1, exact gradient, unique minimiser 0.6)
+fn <- function(x) { z <- min(1, max(0, 4*(x - .75))); 10*(x - .6)^2 + 1e100*z^2*(3 - 2*z) }
+gr <- function(x) { z <- min(1, max(0, 4*(x - .75))); 20*(x - .6) + 24e100*z*(1 - z) }
+r <- optim(.5, fn, gr, method = "L-BFGS-B", lower = 0, upper = 1,
+           control = list(factr = 100, pgtol = 1e-8))
+r$par; r$convergence; r$message; r$counts; gr(r$par)
+## 0.5  0  "CONVERGENCE: REL_REDUCTION_OF_F <= FACTR*EPSMCH"  3 3  -2
+
+CAUSE (trace with control = list(trace = 6) plus instrumentation)
+The Cauchy point is the upper bound, so the first trial is alpha = 1:
+phi(1) = 1e100, phi'(1) = 4; phi(0) = 0.1, phi'(0) = -1.
+In dcstep case 1, theta = -3e100 and gamma = 3e100, so
+p = gamma - dx + theta = 0 exactly (cancellation), stpc = stx = 0 and
+the next trial is alpha = 0. dcsrch then returns
+"WARNING: ROUNDING ERRORS PREVENT PROGRESS" with f == fold, lnsrlb sets
+NEW_X, and the reduction test reports convergence. iback = 1, so the
+existing info = -5 (iback >= 10) warning does not apply. The same logic
+is in the Fortran L-BFGS-B 3.0 lnsrlb and in SciPy (1.14.1 Fortran,
+1.18.1 C), which give success=True at x = 0.5 on the same problem.
+In R the trigger needs large finite values (penalty or sentinel
+objectives), because non-finite fn is an error.
+
+PATCH (attached: lbfgsb_warning_status.diff, +24 lines in mainlb, against trunk r91044)
+The patch acts directly after lnsrlb(). It applies when all of these hold:
+info == 0, iback < 20, task is NEW_X, csave starts with "WARN", and
+f >= fold (no decrease). It also requires
+-gdold > tol*max(|fold|, |f|, 1), where -gdold is the first-order
+prediction of the reduction for the full step. That prediction is not a
+guaranteed reduction; it only serves as a gate consistent with factr.
+Finally, the projected-gradient test must fail at the evaluated point,
+so PGTOL keeps priority. When all of this holds, the run stops with
+task = csave and optim() returns convergence 51 with the dcsrch message.
+x, f and g stay at the evaluated point. The previous iterate is restored
+only if f > fold.
+
+TESTING (R-devel r91044 built from source, GCC, x86-64 Linux)
+- Reproducer: convergence 0 -> 51; par = 0.5 and counts (3, 3) are
+  unchanged. The attached regression test (suitable for
+  tests/reg-tests-1e.R) fails before the patch and passes after it.
+- Deterministic battery, 296 optim() runs: 12 More-Garbow-Hillstrom
+  problems plus the flb example; no, inactive or active bounds; exact or
+  finite-difference gradients; factr in {1e7, 1e2, 1, 0}; pgtol = 0.
+  par, value and counts are identical in 296/296 runs. The 35 status
+  changes are all 0 -> 51, none at the default factr. With exact
+  gradients they occur only at factr = 0. The PGTOL-priority branch was
+  not exercised by these runs (pgtol = 0).
+- The trigger (exact cancellation in dcstep) gives the same result with
+  GCC -O0, -O3 -ffp-contract=fast -mfma, and -ffloat-store. It has not
+  been tested on other architectures or compilers.
+- make check-devel on the patched build: exit status 0 (454 items OK). There was one FAILED item, reg-plot-latin1.R, because the host has no Latin-1 locale. The NOTEs are htest line-wrapping, missing recommended packages and the network; none of their diff lines mentions optim.
+  No unpatched full-suite baseline was run, so the NOTEs are attributed
+  to the environment by their content only.
+
+BEHAVIOUR CHANGE
+At tight factr, runs that ended only through a no-decrease line-search
+warning and fail the PGTOL test now report 51 (with an accurate message)
+instead of 0. In our tests the returned point did not change.
+
+AI DISCLOSURE
+Grok contributed the initial source-level hypothesis identifying the L-BFGS-B line-search warning-to-convergence mechanism. ChatGPT developed the independent finite-valued counterexample, reproduced the SciPy behavior and audited the source transition. Claude performed R reproductions, patch development, regression testing and submission preparation.
+All results come from executing the stated builds and the attached
+scripts.

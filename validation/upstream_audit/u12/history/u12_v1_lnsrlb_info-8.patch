@@ -1,0 +1,17 @@
+--- lbfgsb.c	2026-12-09 01:50:10.657421342 +0300
++++ /dev/fd/63	2026-12-09 01:52:11.077428500 +0300
+@@ -2553,6 +2553,14 @@
+ 	    }
+ 	}
+     } else {
++	/* U12: a line-search WARNING without any decrease (zero progress) is a
++	   line-search failure, not a new iterate; route it to the existing
++	   info!=0 handling (memory refresh, or abnormal termination if col==0).
++	   Warnings with a genuine decrease (e.g. STP = STPMAX at a bound) are unchanged. */
++	if (strncmp(csave, "WARN", 4) == 0 && *f >= *fold) {
++	    *info = -8;
++	    return;
++	}
+ 	strcpy(task, "NEW_X");
+     }
+     return;
