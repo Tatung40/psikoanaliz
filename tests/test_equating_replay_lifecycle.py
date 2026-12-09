@@ -9,14 +9,14 @@ import ui.equating_view as view
 
 ROOT=Path(__file__).resolve().parents[1]
 
-def replay(rec,tmp_path,tail):
+def replay(rec,tmp_path,tail,*,timeout=60):
     manifest=replay_manifest(rec)
     assert not manifest["unsupported"],manifest["unsupported"]
     code=python_code(manifest)
     assert code is not None
     with zipfile.ZipFile(io.BytesIO(bundle(manifest,code)))as archive:archive.extractall(tmp_path)
     script=tmp_path/"analysis.py";script.write_text(code+"\n"+tail,encoding="utf-8")
-    run=subprocess.run([sys.executable,str(script)],cwd=tmp_path,env=dict(os.environ,PYTHONPATH=""),capture_output=True,text=True,timeout=60)
+    run=subprocess.run([sys.executable,str(script)],cwd=tmp_path,env=dict(os.environ,PYTHONPATH=""),capture_output=True,text=True,timeout=timeout)
     assert run.returncode==0,run.stderr
     return manifest
 
