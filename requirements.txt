@@ -22,3 +22,6 @@ mirt==1.2.0
 
 # Generalizability theory: pinned, source-verified Henderson ANOVA engine
 generalizit==0.1.2
+
+# Test dependency: workflow artifact allowlist YAML regression
+PyYAML>=6.0

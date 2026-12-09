@@ -50,6 +50,8 @@ jobs:
         run: |
           git fetch --no-tags --depth=1 origin "$CI_BASE_SHA"
           git update-ref refs/remotes/origin/main "$CI_BASE_SHA"
+          # Exact immutable checkpoint required by the original-inventory audit.
+          git fetch --no-tags --depth=1 origin aaf326e3f6f53f4cbfcde6665f08c78685231292
       - uses: actions/download-artifact@v4
         if: github.event_name == 'pull_request' && github.event.pull_request.number == 270
         with:
