@@ -1,0 +1,19 @@
+{
+ "schema": 1, "base": "8d90dbc1d7b8799553c475c2c6427aed2d337e3c", "cells": 101, "CPU_seconds": 0, "fits": 0, "MC": 0,
+ "reconciliation": "All 101 REQUIRES INFERENTIAL VALIDATION cells are in BLOCKER_MATRIX_153 with unchanged classification.",
+ "clusters": [
+  {"cluster": "Unidimensional item Wald CI (1PL/2PL/GRM/GPCM/NRM/PCM complete; 1PL/2PL MAP complete)", "cells": 14, "class": "C", "original_recovery": "IMPOSSIBLE by finite evidence: scope 'outside_registered_inference_scope' is the unbounded complement of registered profiles; Wald coverage is only asymptotic, and certificates are output-method-scope bound (SCIENTIFIC_CERTIFICATION_POLICY.md 'no generalization'). Exact pivots for marginal-ML item parameters do not exist. Archived precedents: PCM #268 and binary #274 produced qualified sub-scopes only.", "best_path": "registered-DGP fixed-R coverage -> qualified sub-scope (NEW scope; not authorized here)", "expected_original_cells_per_CPU": 0},
+  {"cluster": "3PL item Wald CI (ML/MAP complete)", "cells": 5, "class": "C", "original_recovery": "FALSIFIED for the generic scope: archived 3PL score-sandwich coverage failure (#189) is a counterexample within the scope.", "expected_original_cells_per_CPU": 0},
+  {"cluster": "MIRT joint item CI", "cells": 24, "class": "C", "original_recovery": "IMPOSSIBLE by finite evidence (generic scopes; asymptotic only); costs >=20000 CPU per qualified profile.", "expected_original_cells_per_CPU": 0},
+  {"cluster": "Equating link regions (2PL/3PL/GRM/GPCM HB-SL)", "cells": 8, "class": "C", "original_recovery": "Generic matched-anchor scope; delta-method region is asymptotic; numerical SE/covariance (now incl. 3PL) is not coverage.", "expected_original_cells_per_CPU": 0},
+  {"cluster": "Observed-score equating CI", "cells": 7, "class": "C", "original_recovery": "Generic registered_frequency_input broader than 4 qualified EG populations; exact multinomial moments give exact variances of smooth functionals but not interval coverage (equipercentile functionals are non-smooth at score ties).", "expected_original_cells_per_CPU": 0},
+  {"cluster": "DIF FWER/power", "cells": 10, "class": "C", "original_recovery": "Impact + heterogeneous discrimination: MH null not exchangeable; FWER is a DGP property, not certifiable generically.", "expected_original_cells_per_CPU": 0},
+  {"cluster": "MFRM interaction LR p", "cells": 2, "class": "C", "original_recovery": "Finite-sample Type-I is DGP-specific; qualified only.", "expected_original_cells_per_CPU": 0},
+  {"cluster": "RSM frozen-point person CI", "cells": 7, "class": "C/D", "original_recovery": "STOPPED: RSM_SCOPE_DECISION.json (inferential scope not a specific registered point).", "expected_original_cells_per_CPU": 0},
+  {"cluster": "4PL Wald", "cells": 8, "class": "E", "original_recovery": "Excluded (no4PLWald; #193 withdrawal).", "expected_original_cells_per_CPU": 0},
+  {"cluster": "Undefined estimands (single imputation 12, WLE region 2, NRM score-test p 2)", "cells": 16, "class": "D", "original_recovery": "Undefined; requires authorization of new estimands.", "expected_original_cells_per_CPU": 0}
+ ],
+ "exact_vs_asymptotic": "No cluster admits an exact finite-sample pivot valid over its whole original scope; Louis/Fisher information and implicit-function influence functions give asymptotic Wald/delta intervals only. Deterministic exact coverage exists only for fixed-item discrete person statistics (not an original inferential scope here).",
+ "decision": "No scientifically eligible path recovers any original inferential cell; qualified-sub-scope campaigns would create new scopes (not authorized: 'No new scopes'). Nothing executed.",
+ "if_authorized_qualified_ranking": ["binary partial Wald already done (#274)", "1PL/2PL complete MAP Wald registered profile (~4000 CPU, 5 parents)", "GRM/GPCM partial Wald registered profile (~4000 CPU)", "equating 2PL HB/SL link region (~8000 CPU)"]
+}
