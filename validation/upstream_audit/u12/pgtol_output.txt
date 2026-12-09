@@ -1,0 +1,6 @@
+interior_stationary unpatched x= 0.6 fail= 0 CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL 
+interior_stationary patched x= 0.6 fail= 0 CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL 
+bound_optimal unpatched x= 1 fail= 0 CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL 
+bound_optimal patched x= 1 fail= 0 CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL 
+U12 unpatched x= 0.5 fail= 0 CONVERGENCE: REL_REDUCTION_OF_F <= FACTR*EPSMCH 
+U12 patched x= 0.5 fail= 52 ERROR: ABNORMAL_TERMINATION_IN_LNSRCH 

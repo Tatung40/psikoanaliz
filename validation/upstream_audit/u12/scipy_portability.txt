@@ -1,0 +1,1 @@
+SciPy 1.18.1 reproduces: success=True, x=.5, nfev=3, jac=-2, RELATIVE REDUCTION OF F
