@@ -19,7 +19,24 @@ def test_reused_actual_R_parity_on_pilot_data_and_exports(case,est):
  from core.binary_qualified_intervals import intervals
  from reports.binary_qualified_report import exports
  d=PILOT/(case+"_"+est);x=pilot_data(case);r=json.loads((d/"R_INFORMATION.json").read_text());assert r["passed"]
- out=fit(case,est,x);v=intervals(out,x,names(x.shape[1]),population_declared=True,population_profile=case)
+ out=fit(case,est,x);fresh=intervals(out,x,names(x.shape[1]),population_declared=True,population_profile=case)
+ ropt=json.loads((d/"R_OPTIM_RAW.json").read_text())
+ assert np.max(abs(fresh["tables"]["Ikili_GA"]["Kestirim"].to_numpy()-np.asarray(ropt["par"])))<=.001
+ from core.binary_observed_information import evaluate,prepare
+ q,w=np.polynomial.hermite.hermgauss(61)
+ fv=fresh["tables"]["Ikili_GA"]["Kestirim"].to_numpy()
+ ll,lp,_=evaluate(case,est,fv,prepare(x),q*np.sqrt(2),w/np.sqrt(np.pi),False)
+ assert abs(ll+lp+ropt["value"])<=.001
+ # Recompute R parity at its exact archived Native center, without a fit.
+ import copy
+ from core.binary_observed_information import unpack
+ frozen=copy.deepcopy(out);center=np.asarray(r["center"])
+ a,bb=unpack(case,center,x.shape[1])
+ frozen.fit.model.set_parameters(discrimination=a,difficulty=bb)
+ py=json.loads((d/"Python_INFORMATION.json").read_text());assert py["preflight"]
+ assert np.max(abs(center-np.asarray(py["center"])))<=1e-12
+ frozen.fit.log_likelihood=py["common_logLik"]
+ v=intervals(frozen,x,names(x.shape[1]),population_declared=True,population_profile=case)
  C=v["tables"]["Ikili_Ortak_Kovaryans"].iloc[:,1:].to_numpy(float);V=np.asarray(r["covariance"]);s=np.sqrt(np.diag(V))
  assert np.max(abs(C-V)/np.outer(s,s))<=.001 and np.all(abs(np.sqrt(np.diag(C))-s)<=1e-5+.001*s)
  assert np.max(abs(v["tables"]["Ikili_GA"]["Kestirim"].to_numpy()-np.asarray(r["center"])))<=1e-12

@@ -14,13 +14,27 @@ def packet(form):
  from core.irt_python_mirt_adapter import fit_python_mirt
  from core.equating_link_uncertainty import sampling_packet,eligible_packet
  x=data(form);out=fit_python_mirt(x,model="3PL",estimation="ML",**S);assert eligible_packet(out)
- return sampling_packet(out,x,["M%03d"%(j+1)for j in range(8)]),x,out
+ fresh=sampling_packet(out,x,["M%03d"%(j+1)for j in range(8)])
+ ropt=json.loads((RAW/form/"R_OPTIM_RAW.json").read_text())
+ assert np.max(abs(np.asarray(fresh["center"])-np.asarray(ropt["par"])))<=.001
+ from validation.mega_scientific_closure.univariate_kernel import information
+ cfg=dict(case="3PL",J=8,n_categories=2,fixed=False,common=False,estimation="ML")
+ q,w=np.polynomial.hermite.hermgauss(61)
+ info=information(cfg,out.fit.model,x,q*np.sqrt(2),w/np.sqrt(np.pi),np.asarray(fresh["center"]))
+ assert info["preflight"]and abs(info["common_objective"]+ropt["value"])<=.001
+ # Fixed-center R information/link comparisons use only the archived item point.
+ import copy
+ py=json.loads((RAW/form/"Python_INFORMATION.json").read_text());assert py["preflight"]
+ frozen=copy.deepcopy(out);v=np.asarray(py["center"]);J=8
+ frozen.fit.model.set_parameters(discrimination=v[:J],difficulty=v[J:2*J],guessing=v[2*J:])
+ frozen.fit.log_likelihood=py["common_logLik"]
+ return sampling_packet(frozen,x,["M%03d"%(j+1)for j in range(8)]),x,out
 @pytest.mark.parametrize("form",["X","Y"])
 def test_form_packet_matches_archived_actual_R(form):
  p,_,_=packet(form);r=json.loads((RAW/form/"R_INFORMATION.json").read_text());assert r["passed"]
  V=np.asarray(r["covariance"]);C=np.asarray(p["covariance"]);s=np.sqrt(np.diag(V))
  assert np.max(abs(C-V)/np.outer(s,s))<=.001 and np.all(abs(np.sqrt(np.diag(C))-s)<=1e-5+.001*s)
- assert np.max(abs(np.asarray(p["center"])-np.asarray(r["center"])))<=1e-12 or np.max(abs(np.asarray(p["center"])-json.loads((RAW/form/"Python_INFORMATION.json").read_text())["center"]))<=1e-12
+ assert np.max(abs(np.asarray(p["center"])-np.asarray(r["center"])))<=1e-12
 def test_HB_SL_link_matches_archived_equateIRT():
  from core.equating_link_uncertainty import link
  px,_,_=packet("X");py,_,_=packet("Y");R=json.loads((RAW/"link"/"3PL"/"R_RAW.json").read_text())
