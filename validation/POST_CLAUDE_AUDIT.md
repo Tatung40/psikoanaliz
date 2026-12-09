@@ -36,3 +36,10 @@ This repair changes no original inventory row or certificate. Global scientific 
 
 Decisive no-fit regressions: independent scalar gradients/Hessians, full covariance cross terms, nonstationary refusal, missing evidence-block rejection, unvalidated EAP no-call, all101 inference identities/categories, exact699 inventory equality and artifact allowlists.
 Execution is GitHub Actions because the selected Cloud executor failed startup. PR CI and final main status are authoritative; no local execution is claimed.
+
+## Actual first verification and additional repair
+
+- Run48311868148/job148330864352:20 decisive regressions PASS in1.19s (artifact16290551068; zipSHA256 c5d30472f92b0bd3a839b82d3751516f29cfc1cd1f02efbfc2f2cf25da596005).
+- Run48311867772/job148330863928:4PL production1FAIL/2PASS. Failure was an unchanged demand that a fresh software fit reproduce archived coefficients to1e-10; actual gap7.11164495599e-5. This was before the new withholding assertion. Do not interpret a refit discrepancy as fixed-center R covariance disagreement.
+- Production now separately requires fresh physical parameter/objective agreement against the archived independent cold R calibration at the unchanged.001 gates plus actual runtime stationarity/PD/conditioning/interior/stability gates. Exact original archived Native item point is restored without fitting for the full48 R covariance comparison, retaining center1e-12, SE1e-5+.001|R|, standardized covariance.001. No R rerun or science repeat; this is a software contract correction.
+- The same run exposed duplicate ZIP runtime source entries introduced by bundling core numerical kernels as both core modules and proof assets. Deduplicate archive entry paths at the central bundle writer, retaining exact bytes; add a ZIP uniqueness/source-equality regression. Existing fresh-process numerical replay remains required.

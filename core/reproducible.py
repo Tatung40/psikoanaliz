@@ -691,8 +691,12 @@ def bundle(manifest, python):
         for directory in ('core', 'reports'):
             for path in sorted((ROOT / directory).glob('*.py')):
                 archive.write(path, 'runtime/' + str(path.relative_to(ROOT)))
+        present = set(archive.namelist())
         for path in _runtime_assets(manifest.get('calls',())):
-            archive.write(path, 'runtime/' + str(path.relative_to(ROOT)))
+            name = 'runtime/' + str(path.relative_to(ROOT))
+            if name not in present:
+                archive.write(path, name)
+                present.add(name)
         archive.writestr('README.txt', 'Exact prepared inputs are embedded in analysis.py and analysis-input.json.\n'
                          'Do not reapply category coding, filtering or missing-value preprocessing.\n'
                          'Install requirements-repro.txt in a virtual environment. No packages are installed automatically.\n'

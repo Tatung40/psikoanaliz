@@ -129,3 +129,12 @@ def test_research_artifacts_exclude_masks_person_rows_and_raw_logs():
      paths=step["with"]["path"].splitlines()
      assert paths and all(p.strip().endswith(".json")for p in paths)
      assert all(not any(s in p for s in("CONFIG","DIAGNOSTICS","FIT.json",".log","data.csv"))for p in paths)
+
+def test_replay_bundle_contains_each_runtime_source_once():
+ import io,zipfile
+ from core.reproducible import bundle
+ manifest=dict(packages={},calls=[dict(module="core.irt_masked_univariate",function="curvature")])
+ with zipfile.ZipFile(io.BytesIO(bundle(manifest,"print('no fit')")))as z:
+  names=z.namelist();assert len(names)==len(set(names))
+  key="runtime/core/map4pl_observed_information.py"
+  assert z.read(key)==(ROOT/"core/map4pl_observed_information.py").read_bytes()
