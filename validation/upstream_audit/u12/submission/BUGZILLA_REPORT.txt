@@ -74,6 +74,21 @@ warning and fail the PGTOL test now report 51 (with an accurate message)
 instead of 0. In our tests the returned point did not change.
 
 AI DISCLOSURE
+The following authorship allocation is the maintainer's attribution statement;
+Grok's work and counterexample authorship are not independently recorded in the
+repository. Claude session trailers and a ChatGPT SciPy reproduction are recorded.
 Grok contributed the initial source-level hypothesis identifying the L-BFGS-B line-search warning-to-convergence mechanism. ChatGPT developed the independent finite-valued counterexample, reproduced the SciPy behavior and audited the source transition. Claude performed R reproductions, patch development, regression testing and submission preparation.
 All results come from executing the stated builds and the attached
 scripts.
+
+
+INDEPENDENT READINESS AMENDMENT
+A later stationary-start/bound-optimal-start control does NOT exercise the
+new inner PGTOL branch. A synthetic exact-patch/projgr branch check is prepared
+but PENDING automatic CI. It will not establish natural-trigger portability.
+The patched full-suite command's exit 0 includes one FAILED item; without an
+unpatched baseline its environmental attribution is suggestive, not proven.
+The existing v3 diff is unchanged. It is a limited scale-gated status repair,
+not a convergence theorem. See DOSSIER.md and ../../readiness/SUBMISSION_PACKET.md.
+Manual Bugzilla duplicate clearance and fresh-trunk applicability remain
+pre-filing prerequisites. No report has been sent.

@@ -1,0 +1,15 @@
+--- a/R/fscores.internal.R
++++ b/R/fscores.internal.R
+@@ -402,7 +402,11 @@
+                               function(x) sum(is.na(x)))[keep]
+     			allzero <- (rowSums(tabdata[,itemloc[-length(itemloc)], drop=FALSE]) + isna) == J
+     			allmcat <- (rowSums(tabdata[,itemloc[-1L]-1L, drop=FALSE]) + isna) == J
+-    			scores[allmcat,] <- Inf
++    			if ("nominal" %in% extract.mirt(object, "itemtype")) {
++                    allzero[] <- FALSE
++                    allmcat[] <- FALSE
++                }
++                scores[allmcat,] <- Inf
+                 SEscores[allmcat,] <- NA
+                 scores[allzero,] <- -Inf
+                 SEscores[allzero,] <- NA

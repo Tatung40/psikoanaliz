@@ -1,0 +1,15 @@
+--- a/R/msq.itemfit.R.R
++++ b/R/msq.itemfit.R.R
+@@ -61,6 +61,12 @@
+         v1 <- rep(0,N)
+         for (ii in ind.ff){
+             variance <- res$variance[,,ii]
++            probs.ii <- res$probs.categ[,,,ii]
++            kurt.ii <- array(0, dim=c(N,TP))
++            exp.ii <- res$expected[,,ii]
++            for (kk in 1:K) {
++                kurt.ii <- kurt.ii + probs.ii[,kk,] * (kk - 1 - exp.ii)^4
++            }
+             v0 <- ( kurt.ii - res$variance[,,ii]^2 )
+             v0 <- rowSums( post1 * v0 )
+             v1 <- v1+v0

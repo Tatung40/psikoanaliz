@@ -112,3 +112,25 @@ Patched file sha256 (r91044 + v3 diff): b4ddfa5f…69e1.
 ## Files
 
 `reproducer.R` · `regression_test.R` (for `tests/reg-tests-1e.R`) · `lbfgsb_warning_status.diff` · `battery_optim.R` · `scipy_reproducer.py` · `BUGZILLA_REPORT.txt` · `evidence/` (raw outputs).
+
+## Independent readiness amendment (2026-12-09; controls earlier readiness wording)
+
+See ../../readiness/SUBMISSION_PACKET.md for the source audit and exact CI adjudication.
+The later pgtol_v3_output.txt stationary/bound-optimal START tests pass but exit before
+the new L666 inner branch; they do not close its branch-coverage gap.
+A focused synthetic exact-v3/projgr check has been prepared (GCC/clang); it remains
+PENDING until its automatic CI artifact exists. It is not a real-optim or full-R build.
+The v3 patch and all archived 296-run/full-suite outputs are unchanged.
+
+Submission readiness remains conditional on disclosure of the missing unpatched full-suite
+baseline, limited natural-trigger portability, manual Bugzilla duplicate clearance and
+fresh-trunk diff applicability. A successful check command with a FAILED item is not an
+all-tests-pass claim. Scale-gated v3 is not a general false-convergence or optimality guarantee.
+"No new iterate" in the patch comment means no accepted decrease; equal objective values do
+not prove equal parameter vectors. Source inspection independently confirms the warning
+mechanism still exists in current trunk blob a1e53127128b21451273a4f15de7c8d3e2c3e20d.
+
+This Codex pass reused all successful results, packaged pending targeted checks and
+qualified the submission claims. Existing Grok/ChatGPT authorship allocations remain
+maintainer attestations where repository provenance does not independently establish them.
+No report was sent. No claim of first discovery or exhaustive duplicate search is made.

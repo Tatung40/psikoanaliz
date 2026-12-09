@@ -1,0 +1,21 @@
+{
+  "revision": 1,
+  "base": "d0a95efc6c4370f942b565f08313b4b9dc3132f2",
+  "scope": [
+    "U3 fixed-parameter S4-method regression",
+    "U4 nominal finite-MLE regression + ordinal controls",
+    "U5 legacy-helper patch only",
+    "U12 exact-v3 synthetic inner-PGTOL/failure/scale/restoration coverage"
+  ],
+  "reused_successes": [
+    48121141025,
+    48430351053
+  ],
+  "no_item_calibration": true,
+  "no_simulation": true,
+  "no_R_rebuild": true,
+  "no_battery": true,
+  "no_upstream_submission": true,
+  "no_main_change": true,
+  "new_results": "PENDING_AUTOMATIC_CI"
+}

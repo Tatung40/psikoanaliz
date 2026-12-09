@@ -1,0 +1,19 @@
+{
+  "run": 48433185371,
+  "job": 148764966094,
+  "artifact": 16349146490,
+  "digest": "sha256:7e75846bc5729ec3b01f040268a100c5963080b7651bb1802e2a6b1cd0eae39d",
+  "workflow_success": true,
+  "scientific_regressions_passed": false,
+  "result": {
+    "mirt": "1.48",
+    "U3": {
+      "error": "call to standardGeneric(\"fscores.internal\") apparently not from the body of that generic function",
+      "stage": "U3 patch"
+    },
+    "U4": {
+      "error": "call to standardGeneric(\"fscores.internal\") apparently not from the body of that generic function",
+      "stage": "U4 patch"
+    }
+  }
+}

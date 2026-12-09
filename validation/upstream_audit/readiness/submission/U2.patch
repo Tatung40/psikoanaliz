@@ -1,0 +1,113 @@
+--- a/src/nleqslv.c
++++ b/src/nleqslv.c
+@@ -138,57 +138,59 @@
+ {
+     int i;
+     SEXP sexp_fvec;
+-
+-    for (i = 0; i < *n; i++) {
+-         if (!R_FINITE(x[i]))
+-             error("non-finite value for `x[%d]` supplied to function\n",i+1);
+-         REAL(OS->x)[i] = x[i];
+-    }
+-
+-    SETCADR(OS->fcall, OS->x);
+-    PROTECT(sexp_fvec = eval(OS->fcall, OS->env));
+-    if(!isReal(sexp_fvec)) error("function must return a numeric vector");
+-    if(LENGTH(sexp_fvec) != *n) error("function return should be a vector of length %d but is of length %d\n",
+-                                       LENGTH(sexp_fvec), *n);
+-    for (i = 0; i < *n; i++) {
+-        fc[i] = REAL(sexp_fvec)[i];
+-        if( !R_FINITE(fc[i]) ) {
+-            fc[i] = sqrt(DBL_MAX / (double)(*n)); /* should force backtracking */
+-            if( *flag ) {
+-                if( *flag <= *n )
+-                    error("non-finite value(s) detected in jacobian (row=%d,col=%d)",i+1,*flag);
+-                else
+-                    error("non-finite value(s) detected in banded jacobian (row=%d,col=%d)",i+1,
+-                           findcol(i+1,*n,*flag-*n));
+-            }
+-        }
+-    }
+-
+-    UNPROTECT(1);
+-}
+-
+-void FCNJACDUM(double *rjac, int *ldr, double *x, int *n)
+-{
+-    error("FCNJACDUM should not have been called");
+-}
+-
+-/*
+- * interface to user supplied jacobian function
+- */
+-
+-void fcnjac(double *rjac, int *ldr, double *x, int *n)
+-{
+-    int i, j;
+-    SEXP sexp_fjac;
+-    SEXP jdims;
+-
+-    for (i = 0; i < *n; i++) {
+-         if (!R_FINITE(x[i]))
+-             error("non-finite value for `x[%d]` supplied to jacobian function\n",i+1);
+-         REAL(OS->x)[i] = x[i];
+-    }
+-
+-    SETCADR(OS->jcall, OS->x);
++    SEXP xs = allocVector(REALSXP, *n); /* fresh argument: never mutate a vector fn may retain */
++
++    for (i = 0; i < *n; i++) {
++         if (!R_FINITE(x[i]))
++             error("non-finite value for `x[%d]` supplied to function\n",i+1);
++         REAL(xs)[i] = x[i];
++    }
++
++    SETCADR(OS->fcall, xs);
++    PROTECT(sexp_fvec = eval(OS->fcall, OS->env));
++    if(!isReal(sexp_fvec)) error("function must return a numeric vector");
++    if(LENGTH(sexp_fvec) != *n) error("function return should be a vector of length %d but is of length %d\n",
++                                       LENGTH(sexp_fvec), *n);
++    for (i = 0; i < *n; i++) {
++        fc[i] = REAL(sexp_fvec)[i];
++        if( !R_FINITE(fc[i]) ) {
++            fc[i] = sqrt(DBL_MAX / (double)(*n)); /* should force backtracking */
++            if( *flag ) {
++                if( *flag <= *n )
++                    error("non-finite value(s) detected in jacobian (row=%d,col=%d)",i+1,*flag);
++                else
++                    error("non-finite value(s) detected in banded jacobian (row=%d,col=%d)",i+1,
++                           findcol(i+1,*n,*flag-*n));
++            }
++        }
++    }
++
++    UNPROTECT(1);
++}
++
++void FCNJACDUM(double *rjac, int *ldr, double *x, int *n)
++{
++    error("FCNJACDUM should not have been called");
++}
++
++/*
++ * interface to user supplied jacobian function
++ */
++
++void fcnjac(double *rjac, int *ldr, double *x, int *n)
++{
++    int i, j;
++    SEXP sexp_fjac;
++    SEXP jdims;
++    SEXP xs = allocVector(REALSXP, *n);
++
++    for (i = 0; i < *n; i++) {
++         if (!R_FINITE(x[i]))
++             error("non-finite value for `x[%d]` supplied to jacobian function\n",i+1);
++         REAL(xs)[i] = x[i];
++    }
++
++    SETCADR(OS->jcall, xs);
+     PROTECT(sexp_fjac = eval(OS->jcall, OS->env));
+     PROTECT(jdims = getAttrib(sexp_fjac,R_DimSymbol));
+ 
