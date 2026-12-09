@@ -169,6 +169,12 @@ def render(data=None,item_cols=(),id_col=None):
    result=dict(metadata=dict(result['metadata'],**weighted['metadata']),tables=dict(result['tables'],**weighted['tables']))
    result['metadata']['Limitations']=str(result['metadata'].get('Limitations',''))+' '+weighted['metadata']['WLE_uncertainty']
   except (ValueError,TypeError)as exc:weighted_error=str(exc)
+ if saved.get('outcome') is not None and 'Joint_parameter_SD' in result['tables']:
+  declared=st.checkbox('Show asymptotic item intervals under the stated regular-model and missingness assumptions',value=False,key='md_conditional_wald')
+  from core.mirt_conditional_wald import NOTE
+  from core.reproducible import public_call
+  st.caption(NOTE)
+  if declared:result=public_call('core.mirt_conditional_wald','add',saved['outcome'],result,assumptions_declared=True)
  tables=result['tables'];displayed(result)
  if result['metadata'].get('Missing_cells',0):st.caption('Eksik yanıtlar atanmadan kullanıldı. Tamamen yanıtsız kişilere puan verilmez; kişi tablosunda yanıt sayısı gösterilir.')
  st.info(str(result['metadata'].get('Status','EXPERIMENTAL / NOT CERTIFIED')))
@@ -176,7 +182,7 @@ def render(data=None,item_cols=(),id_col=None):
  if not result['metadata']['Converged']:st.error('NOT CONVERGED — yalnız geçici parametreler; puanlar ve eğriler kapalı.')
  if result['metadata'].get('At_box_bound'):st.warning('Kutu sınırında parametre var (Boundaries tablosu): ilgili yük/eşik ve standart hata yorumlanmamalı; örneklemi büyütün veya yapıyı gözden geçirin.')
  tabs=st.tabs(['Özet / yakınsama','Parametreler / yapı','Kişi puanları','Bilgi / SEM','Eğriler','Raporlar'])
- for tab,names in zip(tabs[:4],[['Summary','Fit','Output_scope'],['Parameters','SharedSteps','Pattern','Covariance','Correlation','Boundaries','LoadingMatrix','Joint_parameter_SD','Joint_parameter_covariance'],(['WLE','WLEWeightedCovariance'] if person_method=='WLE' else ['EAP','MAP','PosteriorCovariance']),['SEM','IIF','TIF','Directional_TIF','Directional_IIF','DerivedDiagnostics']]):
+ for tab,names in zip(tabs[:4],[['Summary','Fit','Output_scope'],['Parameters','SharedSteps','Pattern','Covariance','Correlation','Boundaries','LoadingMatrix','Joint_parameter_SD','Joint_parameter_covariance','Conditional_item_Wald'],(['WLE','WLEWeightedCovariance'] if person_method=='WLE' else ['EAP','MAP','PosteriorCovariance']),['SEM','IIF','TIF','Directional_TIF','Directional_IIF','DerivedDiagnostics']]):
   with tab:
    for name in names:
     if name in tables:st.write(name);st.dataframe(tables[name],hide_index=True)
