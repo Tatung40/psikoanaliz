@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 
 ROOT=Path(__file__).resolve().parents[1]
-SCORING_VERSION="rsm-conditional-person-2-observed-total"
+SCORING_VERSION="rsm-conditional-person-3-qualified-mle-intervals"
 
 @lru_cache(maxsize=1)
 def supported_methods():
@@ -23,7 +23,7 @@ def supported_methods():
     except (OSError,ValueError,KeyError,TypeError,PackageNotFoundError):
         return ()
 
-def person_scores(f,*,method="MAP",identifiers=None):
+def person_scores(f,*,method="MAP",identifiers=None,conditional_intervals=False,known_items_declared=False):
     """Score original rows at an existing RSM fit; missingness is never imputed."""
     if method not in supported_methods():
         raise ValueError("Bu RSM birey yöntemi için bağımsız sayısal doğrulama bulunmuyor.")
@@ -119,4 +119,27 @@ def person_scores(f,*,method="MAP",identifiers=None):
         "Gözlenen madde":counts,"Yetenek (θ)":theta,"SH (θ)":uncertainty,"Yöntem":method,
         "Belirsizlik türü":terms[method],"Puanlama sonucu":status,"KKT artık":residual})
     table.attrs["numerical_evidence"]=("Observed-form exact convolution, R reference47632717491; LIMITED fixed-point numerical evidence" if partial_total else "RSM fixed free-sigma reference, run47098527297; no CI-coverage claim")
+    if conditional_intervals:
+        table=_qualified_mle_intervals(f,table,method,known_items_declared)
     return table
+
+def _qualified_mle_intervals(f,table,method,declared):
+    """Only the archived known-item RSM point; no item estimation, rescore or simulation."""
+    if method!="MLE" or declared is not True:
+        raise ValueError("Known-item MLE assumptions must be explicitly declared; posterior intervals are excluded.")
+    proof=json.loads((ROOT/"validation/global_output_batch2/RSM_EVIDENCE.json").read_text())
+    point=json.loads(proof["files"]["point.json"])
+    expected=np.asarray(point["delta"])[:,None]+np.asarray(point["tau"])[None,:]
+    steps=np.asarray(f["steps"],float)
+    if steps.shape!=(8,3) or not np.isfinite(steps).all() or not np.allclose(steps,expected,rtol=0,atol=1e-12) or abs(float(f["sd"])-point["sigma"])>1e-12:
+        raise ValueError("Only the independently checked frozen RSM item/scale point is eligible.")
+    t=table.copy()
+    v=t["Yetenek (θ)"].to_numpy(float);se=t["SH (θ)"].to_numpy(float);score=t["KKT artık"].to_numpy(float)
+    good=np.isfinite(v)&np.isfinite(se)&(se>0)&np.isfinite(score)&(abs(score)<=1e-5)
+    # Original scorer already refuses extreme/all-missing/boundary/nonstationary rows.
+    v=np.where(good,v,np.nan);se=np.where(good,se,np.nan)
+    note="Asymptotic pointwise MLE Wald interval conditional on known frozen items; finite-test coverage unverified. Item-estimation uncertainty excluded."
+    t["Estimate"]=v;t["Std. Error"]=se
+    t["Lower 95%"]=v-1.96*se;t["Upper 95%"]=v+1.96*se;t["Method"]=note
+    t.attrs["conditional_inference"]=note
+    return t
