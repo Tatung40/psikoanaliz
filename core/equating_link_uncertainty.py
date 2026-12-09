@@ -46,7 +46,7 @@ def sampling_packet(outcome,responses,item_names):
  if not rec["preflight"]or abs(rec["common_logLik"]-fit.log_likelihood)>1e-6:raise ValueError("ML durağanlık/bilgi kapısı geçmedi.")
  packet=dict(schema="psikoanaliz-full-ML-form-1",model=case,N=len(x),J=J,items=names,center=v.tolist(),covariance=rec["covariance"],estimation="ML",latent_mean=0.,latent_variance=1.,settings=outcome.solver_settings,score_per_person=rec["score_per_person"],condition=rec["condition"],stability=rec["information_stability"],response_sha256=hashlib.sha256(x.tobytes()).hexdigest(),status="LIMITED numerical observed ML sampling covariance; no CI coverage",source_note="Full joint item covariance at actual converged ML fit; no MAP/diagonal substitute")
  packet["sha256"]=_digest(packet);return packet
-def link(form_x,form_y,method,*,independent_forms_declared=False):
+def _validated_link(form_x,form_y,method,*,independent_forms_declared=False):
  from validation.mega_scientific_closure.link_kernel import covariance,forms
  from core.equating_irt import gauss_normal,tcc
  if independent_forms_declared is not True:raise ValueError("Kohortların bağımsızlığı açıkça belirtilmeli; bağımlı formlar için çapraz kovaryans referansı gerekir.")
@@ -182,3 +182,10 @@ def _poly_link(form_x,form_y,method):
  A,B=z["AB"];C=np.asarray(z["covariance"]);kind="grm"if family=="GRM"else"gpcm"
  X=[Item(kind,v,name)for v,name in zip(np.array(form_x["center"]).reshape(8,4),form_x["items"])];Y=[Item(kind,v,name)for v,name in zip(np.array(form_y["center"]).reshape(8,4),form_y["items"])]
  return dict(meta={"Model ailesi":family,"Bağlantılama yöntemi":method,"A":A,"B":B,"D":1,"Bilimsel durum":"AVAILABLE WITH LIMITED EVIDENCE","Kovaryans":"Tam32 ortak ML form kovaryansı; tüm8 çapa; yalnız açıkça beyan edilen bağımsız kohortlar","Form_X_SHA":form_x["sha256"],"Form_Y_SHA":form_y["sha256"]},tables={"Bağlantılama belirsizliği":pd.DataFrame([dict(A=A,B=B,SE_A=np.sqrt(C[0,0]),SE_B=np.sqrt(C[1,1]),Cov_AB=C[0,1])]),"AB kovaryansı":pd.DataFrame(C,index=["A","B"],columns=["A","B"]).rename_axis("Parametre").reset_index(),"Test karakteristik eğrileri":pd.DataFrame({"theta":t,"X (önce)":tcc(X,t,D=1),"X (Y ölçeğinde)":tcc([i.to_base(A,B)for i in X],t,D=1),"Y":tcc(Y,t,D=1)})},warnings=["Sayısal tam ML kovaryans yayılımı; GA/örnekleme kapsaması veya SEE sertifikası değildir. MAP/eksik yanıt/bağımlı kohortlar doğrulanmış kapsam dışındadır."])
+
+
+def link(form_x,form_y,method,*,independent_forms_declared=False):
+ """Keep original form/R/runtime gates before any conditional region derivation."""
+ result=_validated_link(form_x,form_y,method,independent_forms_declared=independent_forms_declared)
+ from core.conditional_link_regions import add_link_region
+ return add_link_region(result)
