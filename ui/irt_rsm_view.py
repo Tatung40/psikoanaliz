@@ -38,18 +38,19 @@ def _analyse(frame, identification, points, with_lr):
     return out
 
 
-def _selected_persons(req, method, identifiers):
+def _selected_persons(req, method, identifiers, conditional_intervals=False):
     """Session-owned cache of actual postprocessing producers; never item fitting."""
     from core import reproducible as capture
     from core.irt_rsm_person_methods import SCORING_VERSION
     cache = req.setdefault("conditional_person_cache", {})
     identity = tuple(identifiers) if identifiers is not None else None
-    key = (method, SCORING_VERSION, identity)
+    key = (method, SCORING_VERSION, identity, conditional_intervals)
     entry = cache.get(key)
     if entry is not None and capture.restore_cached_producer(entry["table"], entry["producer"]):
         return entry["table"]
     table = capture.public_call("core.irt_rsm_person_methods", "person_scores",
-                                req["result"].get("person_fit", req["result"]["fit"]), method=method, identifiers=identifiers)
+                                req["result"].get("person_fit", req["result"]["fit"]), method=method, identifiers=identifiers,
+                                conditional_intervals=conditional_intervals, known_items_declared=conditional_intervals)
     cache[key] = dict(table=table, producer=capture._ACTIVE.get())
     return table
 
@@ -141,7 +142,11 @@ def render(data, item_cols=(), id_col=None, group_col=None):
     if person_method != "EAP + WLE":
         try:
             identifiers = data[id_col].tolist() if id_col in data.columns else None
-            pers = _selected_persons(req, person_method, identifiers)
+            conditional_intervals = person_method=="MLE" and st.checkbox(
+                "Known frozen items: show asymptotic MLE intervals (item-estimation uncertainty excluded)",
+                value=False,key="rsm_known_item_mle_intervals")
+            pers = _selected_persons(req, person_method, identifiers, conditional_intervals)
+            if pers.attrs.get("conditional_inference"):st.caption(pers.attrs["conditional_inference"])
         except (ValueError, TypeError) as exc:
             person_error = str(exc)
             pers = pd.DataFrame()
@@ -181,7 +186,7 @@ def render(data, item_cols=(), id_col=None, group_col=None):
         if person_error:
             st.error(person_error)
         else:
-            st.dataframe(pers.head(500).round(4), hide_index=True, use_container_width=True)
+            st.dataframe(pers.head(500).style.format(precision=6,na_rep="NA"), hide_index=True, use_container_width=True)
             if person_method!="EAP + WLE" and pers["Yetenek (θ)"].isna().any():
                 st.warning(f"{int(pers['Yetenek (θ)'].isna().sum())} katılımcı için puan hesaplanamadı; nedenleri Puanlama sonucu sütunundadır.")
         if truncation_note(min(len(pers), 500), len(pers)):
