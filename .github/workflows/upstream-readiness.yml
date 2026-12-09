@@ -15,7 +15,7 @@ jobs:
       - uses: r-lib/actions/setup-r-dependencies@v2
         with: {packages: "any::mirt\nany::TAM\nany::nleqslv\nany::numDeriv\nany::jsonlite\nany::Rcpp", cache-version: 1}
       - working-directory: validation/upstream_audit/readiness
-        run: Rscript readiness.R
+        run: Rscript readiness_u34.R
       - if: always()
         uses: actions/upload-artifact@v4
-        with: {name: upstream-readiness, path: validation/upstream_audit/readiness/READINESS.json}
+        with: {name: upstream-readiness-u34, path: validation/upstream_audit/readiness/READINESS_U34.json}
