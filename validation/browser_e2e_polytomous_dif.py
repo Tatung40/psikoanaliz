@@ -312,8 +312,15 @@ def flow_rsm(browser, outdir, log):
             page = browser.new_page(accept_downloads=True)
             upload(page, srv.port, csv)
             nav(page, "Çok Kategorili Modeller › RSM")
-            page.get_by_role("button", name="▶️ RSM analizini başlat").click(); wait_idle(page)
+            click_ready(page, "▶️ RSM analizini başlat")
+            # wait_idle can return before the click starts its server run. Switching
+            # tabs then can interrupt estimation; require a result-only export first.
+            # It lives in the inactive download tab, so wait for attachment, not visibility.
+            page.get_by_role("button", name="XLSX — tüm RSM tabloları", exact=True,
+                             include_hidden=True).wait_for(state="attached", timeout=180_000)
+            wait_ready(page, timeout=180_000)
             page.get_by_role("tab", name="📈 Grafikler").click()
+            wait_ready(page)
             rec['panels']=verify_result_panels(page,outdir/'RSM_panel_dom.html')
             page.locator("[data-testid=stPlotlyChart]").first.wait_for(timeout=60_000)
             charts = page.locator("[data-testid=stPlotlyChart]").count()
