@@ -1,0 +1,14 @@
+name: Conditional MIRT Wald no-fit contract
+on:
+  pull_request:
+    paths: ['core/mirt_conditional_wald.py','ui/irt_multidim_view.py','tests/test_mirt_conditional_wald.py','.github/workflows/mirt-conditional-wald.yml']
+permissions: {contents: read}
+jobs:
+  conditional-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pytest -q tests/test_mirt_conditional_wald.py
