@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "authorization": "user 2026-12-09 00:05: 6000 CPU-s campaign + scientific ledger",
+ "allowance": 6000,
+ "runs": [
+  {
+   "run": 48161678952,
+   "phase": "MAP4PL native+R (FAIL)",
+   "CPU_seconds": 46.871966246999996
+  },
+  {
+   "run": 48163482355,
+   "phase": "MNRM3D instance native (FAIL; R skipped)",
+   "CPU_seconds": 6.49224
+  },
+  {
+   "run": 48165692094,
+   "phase": "LINK3PL instance forms+R+link (PASS)",
+   "CPU_seconds": 43.074847
+  },
+  {
+   "run": 48176736423,
+   "phase": "MAP4PL v2 R (FAIL)",
+   "CPU_seconds": 61.053398
+  },
+  {
+   "run": 48178372837,
+   "phase": "MAP4PL v3 R (PASS)",
+   "CPU_seconds": 415.328551
+  },
+  {
+   "run": "local",
+   "phase": "diagnostics: L-BFGS-B/NLopt reproductions, MNRM3D profile, U12 R builds",
+   "CPU_seconds": 120
+  }
+ ],
+ "spent": 692.821002247,
+ "remaining": 5307.178997753
+}

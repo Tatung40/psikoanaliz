@@ -1,0 +1,30 @@
+[
+  {
+    "cell_id": "IRT|4PL|MAP|regular_partial_outside_registered_inference_scope|item_a_curvature_SE",
+    "stable_cell_id": "h699:d220921ef5e9ae653520",
+    "before": "UNSUPPORTED RUNTIME",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "new_scope": false
+  },
+  {
+    "cell_id": "IRT|4PL|MAP|regular_partial_outside_registered_inference_scope|item_b_curvature_SE",
+    "stable_cell_id": "h699:f3a8ba49e1f2626f85c6",
+    "before": "UNSUPPORTED RUNTIME",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "new_scope": false
+  },
+  {
+    "cell_id": "IRT|4PL|MAP|regular_partial_outside_registered_inference_scope|item_c_curvature_SE",
+    "stable_cell_id": "h699:838b676a9bfd6fa3b80d",
+    "before": "UNSUPPORTED RUNTIME",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "new_scope": false
+  },
+  {
+    "cell_id": "IRT|4PL|MAP|regular_partial_outside_registered_inference_scope|item_d_curvature_SE",
+    "stable_cell_id": "h699:c4e9cee2e8368b40f81a",
+    "before": "UNSUPPORTED RUNTIME",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "new_scope": false
+  }
+]

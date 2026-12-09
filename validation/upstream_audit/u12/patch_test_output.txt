@@ -1,0 +1,9 @@
+U12 orig x= 0.5 fail= 0 CONVERGENCE: REL_REDUCTION_OF_F <= FACTR*EPSMCH nfg= 3 
+U12 patched x= 0.5 fail= 52 ERROR: ABNORMAL_TERMINATION_IN_LNSRCH nfg= 3 
+bound_limited orig x= 1 fail= 0 CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL nfg= 2 
+bound_limited patched x= 1 fail= 0 CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL nfg= 2 
+rosenbrock_box orig x= 0.8 0.64 fail= 0 CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL nfg= 39 
+rosenbrock_box patched x= 0.8 0.64 fail= 0 CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL nfg= 39 
+quad10 orig x= 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1 fail= 0 CONVERGENCE: REL_REDUCTION_OF_F <= FACTR*EPSMCH nfg= 25 
+quad10 patched x= 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1 fail= 0 CONVERGENCE: REL_REDUCTION_OF_F <= FACTR*EPSMCH nfg= 25 
+R optim: 0.5 0 CONVERGENCE: REL_REDUCTION_OF_F <= FACTR*EPSMCH 

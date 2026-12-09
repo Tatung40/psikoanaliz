@@ -1,0 +1,34 @@
+{
+ "passed": true,
+ "tests": [
+  {
+   "nodeid": "validation/global_output_closure/map4pl_production_contract.py::test_registered_point_actual_R_full_matrix_and_exports",
+   "outcome": "passed",
+   "seconds": 14.018759701999997
+  },
+  {
+   "nodeid": "validation/global_output_closure/map4pl_production_contract.py::test_scope_and_boundary_guards",
+   "outcome": "passed",
+   "seconds": 0.397265061000013
+  },
+  {
+   "nodeid": "validation/global_output_closure/map4pl_production_contract.py::test_real_first_click_exports_replay_no_refit",
+   "outcome": "passed",
+   "seconds": 36.57807001100001
+  }
+ ],
+ "seconds": 51.889549305,
+ "scientific_R_reexecutions": 0,
+ "new_coverage_MC": 0,
+ "scientific_budget_charge": 0,
+ "scope": "Original partial 4PL MAP posterior-curvature route (registered N3000/J12, D4 solver); no Wald/c-d inference",
+ "reused_R_run": 48178372837,
+ "new_R": 0,
+ "original_recovery_candidates": 4,
+ "new_scopes": 0,
+ "run": 48181674403,
+ "job": 147885974449,
+ "source": "bd6f233449069d7fbb2daf69effae4b8a2c4f8ec",
+ "artifact": 16227656783,
+ "artifact_digest": "sha256:0ee17a220a676b162ef6515453ea9203500b898e30f1eacc592845a3e53896da"
+}

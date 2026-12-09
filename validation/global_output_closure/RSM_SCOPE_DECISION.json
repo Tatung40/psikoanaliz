@@ -1,0 +1,10 @@
+{
+ "schema": 1, "targets": 7, "decision": "STOP — historical evidence does NOT establish the inferential scope as a specific registered point; no R=5000 confirmation (0 CPU).",
+ "evidence": {
+  "numerical_scope": "global_output_batch2/inventory.py: scope 'rsm_se_frozen_sigma_point/<condition>' = frozen irt_027 item point (N300/J8/C4, sigma .978298816) evaluated on 'only registered diagnostic patterns; no population coverage' (zero refits, PROTOCOL RSM).",
+  "inferential_requirement": "Same generator gives the 7 frequentist_person_CI95 cells the reason 'Conditional curvature/posterior SD is not repeated-calibration coverage evidence'; INFERENCE_PLANNING mechanism 'person_conditional_repeated_calibration_coverage' (items re-estimated per replicate) — not the frozen point.",
+  "undefined_elements": ["no registered person population/N for coverage (diagnostic rows are 32 selected patterns, not a sample)", "conditions complete_extreme/nonextreme/partial_observed are pattern classes; coverage conditional on them is undefined", "partial_observed = four fixed diagnostic masks, no missingness mechanism", "no person-CI coverage gate registered for these cells"],
+  "Codex_audit": "MASTER_FOURTH_RECOVERY_PLAN eligibility RSM7: HISTORICAL_PROMOTION_NOT_YET_ELIGIBLE; exact known-item inversion is a different estimand."
+ },
+ "classification": "C/D boundary: defined interval, undefined inferential scope; unchanged REQUIRES INFERENTIAL VALIDATION."
+}

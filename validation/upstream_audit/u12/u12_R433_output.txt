@@ -1,0 +1,55 @@
+N = 1, M = 5 machine precision = 2.22045e-16
+L = 0 
+X0 = 0.5 
+U = 1 
+At X0, 0 variables are exactly at the bounds
+At iterate     0  f=          0.1  |proj g|=          0.5
+Iteration     0
+
+---------------- CAUCHY entered-------------------
+
+There are 1  breakpoints
+
+Piece      1 f1, f2 at start point -4.0000e+00  4.0000e+00
+Distance to the next break point =   2.5000e-01
+Distance to the stationary point =   1.0000e+00
+Variable  1  is fixed.
+Cauchy X =  1 
+
+---------------- exit CAUCHY----------------------
+
+0  variables are free at GCP on iteration 1
+LINE SEARCH 1 times; norm of step = 0
+X = 0.5 
+G = -2 
+
+iterations 1
+function evaluations 3
+segments explored during Cauchy searches 1
+BFGS updates skipped 0
+active bounds at final generalized Cauchy point 1
+norm of the final projected gradient 0.5
+final function value 0.1
+
+X = 0.5 
+F = 0.1
+final  value 0.100000 
+converged
+$par
+[1] 0.5
+
+$value
+[1] 0.1
+
+$counts
+function gradient 
+       3        3 
+
+$convergence
+[1] 0
+
+$message
+[1] "CONVERGENCE: REL_REDUCTION_OF_F <= FACTR*EPSMCH"
+
+[1] -2
+[1] "R version 4.3.3 (2024-02-29)"

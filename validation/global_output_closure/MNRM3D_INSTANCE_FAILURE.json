@@ -1,0 +1,28 @@
+{
+ "schema": 1,
+ "protocol": "MNRM3D_INSTANCE_PROTOCOL.json",
+ "run": 48163482355,
+ "job": 147821939406,
+ "passed": false,
+ "verdict": "FAIL at native stationarity gate (score_per_person .000625 > 1e-5) after L-BFGS-B reported success (RELATIVE REDUCTION OF F <= FACTR*EPSMCH, 26 iterations); information/R not computed; targets unchanged; no retry/setting change.",
+ "optimizer": {
+  "success": true,
+  "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+  "iterations": 26,
+  "evaluations": 32,
+  "initial_logLik": -15624.75997803171,
+  "logLik": -15587.033604086822,
+  "likelihood_gain": 37.72637394488811,
+  "score_per_person": 0.0006245229080982586,
+  "new_masked_item_calibrations": 1,
+  "original_complete_fit_reused": false,
+  "start": "data-generating truth",
+  "original_complete_iterations": 1116,
+  "computational_rho_Jacobian_gap": 3.221323208180138e-11
+ },
+ "classification": "B (numerical: premature quasi-Newton termination under the preregistered ftol relative to |logL|~1.56e4); interior status not reached; no identifiability conclusion; no R defect.",
+ "CPU_seconds": 6.49224,
+ "preserved": [
+  "MASTER_THIRD_NOMINAL_FAILURE.json (N350 bound)"
+ ]
+}

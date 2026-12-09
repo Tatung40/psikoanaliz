@@ -1,0 +1,13 @@
+{
+ "schema": 1, "id": "MNRM3D_PARTIAL_NEW_INSTANCE_V1", "status": "PREREGISTERED_BEFORE_DATA_GENERATION",
+ "authorization": "User 2026-12-09 00:05 (prospective new test instances within existing scopes).",
+ "targets": ["MIRT|MNRM3D_CFA|ML|partial|full_item_covariance","MIRT|MNRM3D_CFA|ML|partial|item_SE_vector"],
+ "preserved_failure": "MASTER_THIRD_NOMINAL_FAILURE.json (run 47790177515, N350 masked continuation: item2 slope2 at bound 5). Not retried, not overwritten.",
+ "design": {"truth": "archived actual complete MNRM3D_CFA fit (validation/mirt_cfa_phase2/EVIDENCE.json NRM/Python/fit.json: pure 4+4+4, C4, category-0 reference, max|slope| 3.1, correlations .336/.356/.231)", "N": 1050, "N_rationale": "3x the registered N350 so that per-parameter information triples (SE/sqrt3) under the same J/C/identification; chosen from the documented weak-information bound failure, not from any screening", "persons": "theta~MVN(0,Sigma_truth), SeedSequence([20261209,9301,0])", "responses": "categorical draws from actual native mirt1.2 NRM probabilities at truth", "mask": "original rule: omit item (row_index mod 12) in every row", "category_gate": "every item must show all 4 categories; otherwise FAIL (no redraw)"},
+ "native": "Same observed-data joint ML mechanism as MASTER_THIRD_NOMINAL_PROTOCOL (exact pure-factor kernel, Cholesky-correlation coordinates, analytic score, L-BFGS-B maxiter200 ftol1e-12 gtol1e-6 maxls30, bounds slopes[-5,5] intercepts[-6,6]); deterministic start at the data-generating truth (no complete-data EM, which the masked MLE does not depend on); CPU cap 900 (scaled 3x x2.5 from 120 for N and start distance).",
+ "information": "Unchanged mechanism: numerical Richardson Hessian of the exact objective at steps .01/.005, all 75 coordinates incl. rho cross-blocks.",
+ "R": "third_nominal_partial_reference.R UNCHANGED (actual mirt1.48 probtrace/createGroup, mvtnorm, numDeriv two-step affine Hessian) at the native center; CPU cap 1500.",
+ "gates": "Exactly MASTER_THIRD_NOMINAL_PROTOCOL gates incl. strict interior |slope|<4.9999, |intercept|<5.9999, score_per_person<=1e-5, PD, condition<=1e8, Richardson .001, SE 1e-5+.001|R|, stdcov .001, probability 1e-10, center 1e-12, Jacobian 1e-8, likelihood 1e-6, contraction 1e-8.",
+ "failure_policy": "Any failure => targets unchanged; preserved; no retry/new seed/new N.",
+ "claims": "Numerical recovery of the 2 original numerical cells only; MNRM3D partial item CI (inferential) untouched."
+}

@@ -30,6 +30,7 @@ A mathematically incorrect R result is never reproduced. The reference is then r
 | U9 | mirt 1.48 SIBTEST `signif(ks,1L)` crossing | CONVENTION | n/a |
 | U10 | Python mirt 1.2.0 scalar-sum multidimensional WLE | Different estimand (Python, not R) | n/a |
 | U11 | sirt, difR | No finding in the archived audits | — |
+| U12 | L-BFGS-B (R optim v2.3 C translation; SciPy Fortran 3.0) zero-progress WARNING → CONVERGENCE | CONFIRMED DEFECT (status propagation) | Yes: R trunk 2cd670ed (source), R 4.3.3 (executed) |
 
 ## U1 — mirt lognormal prior Hessian (CONFIRMED)
 **Source.**
@@ -132,3 +133,40 @@ All original tolerances are retained. Monte Carlo was not used as a substitute f
 
 ## Previous findings and failed experiments
 All are preserved verbatim in their original files. This register only adds U1 latest-version and execution evidence, U2, and source checks of U3/U4.
+
+## U12 — L-BFGS-B reports CONVERGENCE after a zero-progress line-search warning (CONFIRMED; R and SciPy share the lineage)
+**Classification.** CONFIRMED DEFECT in termination-status propagation. Scope: the reference L-BFGS-B code (Byrd–Lu–Nocedal–Zhu). R uses a C translation of v2.3; SciPy builds the Fortran 3.0 code.
+
+**R source.** R trunk `src/appl/lbfgsb.c` (wch/r-source trunk 2cd670ed, file sha256 bc7317b9…8748):
+- l.3166–3167: `dcsrch` sets `WARNING: ROUNDING ERRORS PREVENT PROGRESS`.
+- l.2543–2556: `lnsrlb` treats any `WARN*` exactly like `CONV*` and sets `task="NEW_X"` with no change of `info`.
+- l.836–843: `mainlb` then sees `fold - f = 0 <= factr*epsmch*max(|f|,1)` and reports `CONVERGENCE: REL_REDUCTION_OF_F`.
+
+This happens even though the projected-gradient test (l.830) has just failed.
+
+**Proof.** The relative-reduction test is evaluated only for the accepted iterate. A warning with `stp=0` (no step) yields `f == fold` identically, so the test is satisfied for any `factr >= 0`, regardless of stationarity. Optimality is therefore never established.
+
+**Minimal reproducer.** `validation/upstream_audit/u12/u12.R`, in base R. The objective is finite and C¹ (smoothstep barrier of height 1e100 at x≥.75), with an exact gradient and a unique minimiser .6.
+- Expected: x→.6, or an abnormal-termination code.
+- Observed in R 4.3.3: `par=.5`, `convergence=0`, `CONVERGENCE: REL_REDUCTION_OF_F`, counts (3,3), projected gradient .5 > pgtol 1e-8, `gr(par)=-2`.
+- Raw output: `u12_R433_output.txt`.
+
+**Instrumented trace** (`warning_trace.txt`): `csave="WARNING: ROUNDING ERRORS PREVENT PROGRESS"`, `stp=0`, `f == fold = .09999999999999995`.
+
+**Independent confirmation.**
+- SciPy's L-BFGS-B (Fortran 3.0) shows the same 3-evaluation zero-step "success" on the 4PL posterior (`MAP4PL_DIAGNOSIS.json`).
+- An independent ChatGPT reproduction with SciPy 1.17.0 reported the same.
+
+**Patch** (`u12.patch`, 8 lines in `lnsrlb`):
+- If `csave` starts with `WARN` and `*f >= *fold`, set `info` nonzero and return.
+- The existing logic then refreshes memory or, at `col==0`, reports `ERROR: ABNORMAL_TERMINATION_IN_LNSRCH` (R `convergence=52`).
+- Warnings that come with a genuine decrease (e.g. `STP = STPMAX` at a bound) keep `NEW_X`.
+- Before any upstream proposal, the code `-8` should be changed to a code not used elsewhere in the file.
+
+**Regression test** (`test.R`, compiled from the unmodified trunk file versus the patched copy, `patch_test_output.txt`):
+- U12 case: unpatched `fail=0 CONVERGENCE`; patched `fail=52 ABNORMAL_TERMINATION_IN_LNSRCH`.
+- Bound-limited `(x-2)^2` on [0,1], box-constrained Rosenbrock, and a 10-dimensional quadratic: identical x, status and evaluation counts before and after the patch.
+
+**Our exposure.** The MAP4PL v1 independent-R calibration stall was reported as "convergence". The root of that stall was our 1e100 sentinel combined with a boxed first step (`MAP4PL_DIAGNOSIS.json`). The current reference (v3) uses SLSQP in logit coordinates with no sentinel and is unaffected. Rule: never accept L-BFGS-B `convergence=0` without an independent stationarity (score/N) gate; all our protocols already require one.
+
+**Upstream report (draft, not sent).** Title: "L-BFGS-B: zero-progress line-search WARNING reported as REL_REDUCTION_OF_F convergence (R optim and SciPy)". Body: proof, reproducer, patch and regression test as above.

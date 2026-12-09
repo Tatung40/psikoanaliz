@@ -1,0 +1,9 @@
+{
+ "schema": 1, "id": "MAP4PL_PARTIAL_CURVATURE_V2_CORRECTIVE", "status": "PREREGISTERED_BEFORE_EXECUTION",
+ "authorization": "User 2026-12-09 01:25: diagnose and preregister genuinely new corrective protocols; no blind retry.",
+ "preserved": "MAP4PL_FAILURE.json (v1, harness-defect diagnosis MAP4PL_DIAGNOSIS.json). v1 native outputs reused byte-for-byte from artifact run 48161678952 (no Native refit).",
+ "change": "Only the independent R cold calibration mechanism: nloptr NLOPT_LD_SLSQP on -(logL+logprior)/N with an independent analytic R 4PL posterior score (ICC formula checked against probtrace <=1e-12; score audited against numDeriv::grad at cold and native points <=1e-4), cold start a=1,b=0,c=.2,d=.8, unchanged bounds, maxeval2000, maxtime300, xtol_rel1e-10, ftol_rel1e-12 — the mechanism already accepted for RECOVERY3PL_PROTOCOL.json. Everything else in map4pl_reference.R (probtrace likelihood, stats priors, Jacobian, numDeriv Richardson Hessians, all gates) unchanged.",
+ "gates": "MAP4PL_PROTOCOL.json gates unchanged (calibration parameter/objective .001, score 1e-5, SE 1e-5+.001|R|, stdcov .001, probability 1e-10, center 1e-12, Jacobian 1e-8, condition 1e8, stability .001, interior).",
+ "CPU_cap_R": 900, "retry": false,
+ "failure_policy": "Any failure: preserved; no further corrective version for this instance without a new diagnosis."
+}

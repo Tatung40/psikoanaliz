@@ -1,0 +1,132 @@
+{
+ "schema": 1,
+ "protocol": "LINK3PL_INSTANCE_PROTOCOL.json",
+ "run": 48165692094,
+ "job": 147829870277,
+ "source": "1f54fad",
+ "models": {
+  "3PL": {
+   "passed": true,
+   "methods": {
+    "haebara": {
+     "passed": true,
+     "gates": {
+      "point": true,
+      "SE": true,
+      "covariance": true,
+      "R_objective_stationarity": true,
+      "native_stability": true,
+      "matched_sampling_covariance": true
+     },
+     "A": 1.2111817699170422,
+     "B": 0.2536677562111752,
+     "SE_A": 0.036482586859194234,
+     "SE_B": 0.03258646259138099,
+     "Cov_AB": -0.000474379369682191,
+     "point_max": 7.647452227033114e-09,
+     "SE_max": 3.322637442959575e-10,
+     "standardized_covariance_max": 1.8214922650700725e-08,
+     "R_score": 2.042637045997827e-09
+    },
+    "stocking-lord": {
+     "passed": true,
+     "gates": {
+      "point": true,
+      "SE": true,
+      "covariance": true,
+      "R_objective_stationarity": true,
+      "native_stability": true,
+      "matched_sampling_covariance": true
+     },
+     "A": 1.1963417398961755,
+     "B": 0.254598332834944,
+     "SE_A": 0.040076058480633975,
+     "SE_B": 0.033800862469683515,
+     "Cov_AB": -0.0006724230219948368,
+     "point_max": 6.256820062056079e-10,
+     "SE_max": 2.9274659085753996e-11,
+     "standardized_covariance_max": 1.621338795761424e-09,
+     "R_score": 4.8842532329980484e-11
+    }
+   }
+  }
+ },
+ "forms": {
+  "passed": true,
+  "forms": {
+   "X": {
+    "passed": true,
+    "gates": {
+     "SE": true,
+     "stdcov": true,
+     "probability": true,
+     "center": true,
+     "Jacobian": true,
+     "score": true,
+     "condition": true,
+     "stability": true
+    },
+    "max_SE": 7.351793809839968e-07,
+    "max_stdcov": 6.8304763633891e-06,
+    "max_probability": 9.992007221626409e-16
+   },
+   "Y": {
+    "passed": true,
+    "gates": {
+     "SE": true,
+     "stdcov": true,
+     "probability": true,
+     "center": true,
+     "Jacobian": true,
+     "score": true,
+     "condition": true,
+     "stability": true
+    },
+    "max_SE": 1.6861073121043901e-07,
+    "max_stdcov": 1.177247609096316e-06,
+    "max_probability": 8.881784197001252e-16
+   }
+  }
+ },
+ "native": {
+  "X": {
+   "passed": true,
+   "new_native_calibrations": 1,
+   "converged": true,
+   "iterations": 210,
+   "interior": true,
+   "information_preflight": true,
+   "CPU_seconds": 2.0592437869999998
+  },
+  "Y": {
+   "passed": true,
+   "new_native_calibrations": 1,
+   "converged": true,
+   "iterations": 157,
+   "interior": true,
+   "information_preflight": true,
+   "CPU_seconds": 2.05492645
+  }
+ },
+ "profile": {
+  "model": "3PL",
+  "estimation": "ML",
+  "N": 6000,
+  "J": 8,
+  "settings": {
+   "max_iter": 1000,
+   "tol": 1e-08,
+   "n_quadpts": 61
+  }
+ },
+ "references": "Form: third_link3pl_reference.R unchanged (actual mirt1.48 probtrace/numDeriv); link: link_reference.R unchanged (actual equateIRT 2.5.2 modIRT(var=full ML)/direc).",
+ "numerical_only": true,
+ "new_calibrations": 4,
+ "Monte_Carlo": 0,
+ "preserved_failures": [
+  "MASTER_THIRD_LINK3PL_FAILURE.json",
+  "LINK3PL_KKT_EVIDENCE.json",
+  "old split A/B"
+ ],
+ "scope": "Independent matched complete 3PL ML forms of the registered N6000/J8 profile; numerical link SE/covariance only; no CI/coverage"
+}

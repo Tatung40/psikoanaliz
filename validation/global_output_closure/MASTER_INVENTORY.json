@@ -17,9 +17,9 @@
     "REQUIRES INFERENTIAL VALIDATION": 101,
     "NOT APPLICABLE": 8,
     "METHODOLOGICALLY UNDEFINED": 13,
-    "AVAILABLE WITH LIMITED EVIDENCE": 215,
-    "UNSUPPORTED RUNTIME": 42,
-    "REQUIRES NUMERICAL VALIDATION": 10
+    "AVAILABLE WITH LIMITED EVIDENCE": 225,
+    "UNSUPPORTED RUNTIME": 38,
+    "REQUIRES NUMERICAL VALIDATION": 4
   },
   "changed_to_limited": 71,
   "numerical_recoveries": 51,
@@ -2725,15 +2725,16 @@
       "data_condition": "regular_partial_outside_registered_inference_scope",
       "output": "item_a_curvature_SE",
       "before": "UNSUPPORTED RUNTIME",
-      "after": "UNSUPPORTED RUNTIME",
-      "reason": "Incomplete item calibration is rejected by the adapter. MAP1/2 SE is explicitly gated pending validation (vcov may exist); other complete-data curvature is available with limits.",
-      "evidence": "core/irt_binary_inference.py",
+      "after": "AVAILABLE WITH LIMITED EVIDENCE",
+      "reason": "New prospectively registered partial 4PL MAP instance (data_irt4pl_ok N3000/J12, original 5% mask, default 4PL priors, D4 solver tol1e-10): native exact Louis posterior curvature agreed with an independent cold actual-mirt1.48 MAP calibration (v3 logit-coordinate SLSQP; v1/v2 harness failures preserved) and numDeriv full 48x48 covariance under unchanged gates; production, exports and replay passed. Numerical curvature SD only; no Wald/c-d inference.",
+      "evidence": "validation/global_output_closure/MAP4PL_INFORMATION_EVIDENCE.json;MAP4PL_PRODUCTION_EVIDENCE.json",
       "validation_layer": "numerical",
       "availability_scope": "regular_partial_outside_registered_inference_scope",
       "cell_id": "IRT|4PL|MAP|regular_partial_outside_registered_inference_scope|item_a_curvature_SE",
       "stable_cell_id": "h699:d220921ef5e9ae653520",
       "before_second_tranche": "UNSUPPORTED RUNTIME",
-      "before_third_tranche": "UNSUPPORTED RUNTIME"
+      "before_third_tranche": "UNSUPPORTED RUNTIME",
+      "before_map4pl": "UNSUPPORTED RUNTIME"
     },
     {
       "module": "IRT",
@@ -2759,15 +2760,16 @@
       "data_condition": "regular_partial_outside_registered_inference_scope",
       "output": "item_b_curvature_SE",
       "before": "UNSUPPORTED RUNTIME",
-      "after": "UNSUPPORTED RUNTIME",
-      "reason": "Incomplete item calibration is rejected by the adapter. MAP1/2 SE is explicitly gated pending validation (vcov may exist); other complete-data curvature is available with limits.",
-      "evidence": "core/irt_binary_inference.py",
+      "after": "AVAILABLE WITH LIMITED EVIDENCE",
+      "reason": "New prospectively registered partial 4PL MAP instance (data_irt4pl_ok N3000/J12, original 5% mask, default 4PL priors, D4 solver tol1e-10): native exact Louis posterior curvature agreed with an independent cold actual-mirt1.48 MAP calibration (v3 logit-coordinate SLSQP; v1/v2 harness failures preserved) and numDeriv full 48x48 covariance under unchanged gates; production, exports and replay passed. Numerical curvature SD only; no Wald/c-d inference.",
+      "evidence": "validation/global_output_closure/MAP4PL_INFORMATION_EVIDENCE.json;MAP4PL_PRODUCTION_EVIDENCE.json",
       "validation_layer": "numerical",
       "availability_scope": "regular_partial_outside_registered_inference_scope",
       "cell_id": "IRT|4PL|MAP|regular_partial_outside_registered_inference_scope|item_b_curvature_SE",
       "stable_cell_id": "h699:f3a8ba49e1f2626f85c6",
       "before_second_tranche": "UNSUPPORTED RUNTIME",
-      "before_third_tranche": "UNSUPPORTED RUNTIME"
+      "before_third_tranche": "UNSUPPORTED RUNTIME",
+      "before_map4pl": "UNSUPPORTED RUNTIME"
     },
     {
       "module": "IRT",
@@ -2793,15 +2795,16 @@
       "data_condition": "regular_partial_outside_registered_inference_scope",
       "output": "item_c_curvature_SE",
       "before": "UNSUPPORTED RUNTIME",
-      "after": "UNSUPPORTED RUNTIME",
-      "reason": "Incomplete item calibration is rejected by the adapter. MAP1/2 SE is explicitly gated pending validation (vcov may exist); other complete-data curvature is available with limits.",
-      "evidence": "core/irt_binary_inference.py",
+      "after": "AVAILABLE WITH LIMITED EVIDENCE",
+      "reason": "New prospectively registered partial 4PL MAP instance (data_irt4pl_ok N3000/J12, original 5% mask, default 4PL priors, D4 solver tol1e-10): native exact Louis posterior curvature agreed with an independent cold actual-mirt1.48 MAP calibration (v3 logit-coordinate SLSQP; v1/v2 harness failures preserved) and numDeriv full 48x48 covariance under unchanged gates; production, exports and replay passed. Numerical curvature SD only; no Wald/c-d inference.",
+      "evidence": "validation/global_output_closure/MAP4PL_INFORMATION_EVIDENCE.json;MAP4PL_PRODUCTION_EVIDENCE.json",
       "validation_layer": "numerical",
       "availability_scope": "regular_partial_outside_registered_inference_scope",
       "cell_id": "IRT|4PL|MAP|regular_partial_outside_registered_inference_scope|item_c_curvature_SE",
       "stable_cell_id": "h699:838b676a9bfd6fa3b80d",
       "before_second_tranche": "UNSUPPORTED RUNTIME",
-      "before_third_tranche": "UNSUPPORTED RUNTIME"
+      "before_third_tranche": "UNSUPPORTED RUNTIME",
+      "before_map4pl": "UNSUPPORTED RUNTIME"
     },
     {
       "module": "IRT",
@@ -2827,15 +2830,16 @@
       "data_condition": "regular_partial_outside_registered_inference_scope",
       "output": "item_d_curvature_SE",
       "before": "UNSUPPORTED RUNTIME",
-      "after": "UNSUPPORTED RUNTIME",
-      "reason": "Incomplete item calibration is rejected by the adapter. MAP1/2 SE is explicitly gated pending validation (vcov may exist); other complete-data curvature is available with limits.",
-      "evidence": "core/irt_binary_inference.py",
+      "after": "AVAILABLE WITH LIMITED EVIDENCE",
+      "reason": "New prospectively registered partial 4PL MAP instance (data_irt4pl_ok N3000/J12, original 5% mask, default 4PL priors, D4 solver tol1e-10): native exact Louis posterior curvature agreed with an independent cold actual-mirt1.48 MAP calibration (v3 logit-coordinate SLSQP; v1/v2 harness failures preserved) and numDeriv full 48x48 covariance under unchanged gates; production, exports and replay passed. Numerical curvature SD only; no Wald/c-d inference.",
+      "evidence": "validation/global_output_closure/MAP4PL_INFORMATION_EVIDENCE.json;MAP4PL_PRODUCTION_EVIDENCE.json",
       "validation_layer": "numerical",
       "availability_scope": "regular_partial_outside_registered_inference_scope",
       "cell_id": "IRT|4PL|MAP|regular_partial_outside_registered_inference_scope|item_d_curvature_SE",
       "stable_cell_id": "h699:c4e9cee2e8368b40f81a",
       "before_second_tranche": "UNSUPPORTED RUNTIME",
-      "before_third_tranche": "UNSUPPORTED RUNTIME"
+      "before_third_tranche": "UNSUPPORTED RUNTIME",
+      "before_map4pl": "UNSUPPORTED RUNTIME"
     },
     {
       "module": "IRT",
@@ -5103,15 +5107,16 @@
       "data_condition": "matched_anchor_complete",
       "output": "link_SE_A",
       "before": "REQUIRES NUMERICAL VALIDATION",
-      "after": "REQUIRES NUMERICAL VALIDATION",
-      "reason": "Actual independent item covariance and anchor uncertainty are required; existing point links are not SE references.",
-      "evidence": "core/equating_scope.py",
+      "after": "AVAILABLE WITH LIMITED EVIDENCE",
+      "reason": "New prospectively registered independent matched complete 3PL ML form pair (N6000/J8, LINK3PL_INSTANCE_PROTOCOL.json): full within-form ML covariance and HB/SL delta link SE/covariance passed unchanged gates against actual mirt1.48 and equateIRT2.5.2; production 3PL link route accepted. Registered profile only; numerical; no CI/coverage. Earlier failed pairs preserved.",
+      "evidence": "validation/global_output_closure/LINK3PL_INSTANCE_EVIDENCE.json;LINK3PL_PRODUCTION_EVIDENCE.json",
       "validation_layer": "numerical",
       "availability_scope": "matched_anchor_complete",
       "cell_id": "Equating|3PL|Haebara|matched_anchor_complete|link_SE_A",
       "stable_cell_id": "h699:a48d24fd4f11312e770d",
       "before_second_tranche": "REQUIRES NUMERICAL VALIDATION",
-      "before_third_tranche": "REQUIRES NUMERICAL VALIDATION"
+      "before_third_tranche": "REQUIRES NUMERICAL VALIDATION",
+      "before_link3pl": "REQUIRES NUMERICAL VALIDATION"
     },
     {
       "module": "Equating",
@@ -5120,15 +5125,16 @@
       "data_condition": "matched_anchor_complete",
       "output": "link_SE_B",
       "before": "REQUIRES NUMERICAL VALIDATION",
-      "after": "REQUIRES NUMERICAL VALIDATION",
-      "reason": "Actual independent item covariance and anchor uncertainty are required; existing point links are not SE references.",
-      "evidence": "core/equating_scope.py",
+      "after": "AVAILABLE WITH LIMITED EVIDENCE",
+      "reason": "New prospectively registered independent matched complete 3PL ML form pair (N6000/J8, LINK3PL_INSTANCE_PROTOCOL.json): full within-form ML covariance and HB/SL delta link SE/covariance passed unchanged gates against actual mirt1.48 and equateIRT2.5.2; production 3PL link route accepted. Registered profile only; numerical; no CI/coverage. Earlier failed pairs preserved.",
+      "evidence": "validation/global_output_closure/LINK3PL_INSTANCE_EVIDENCE.json;LINK3PL_PRODUCTION_EVIDENCE.json",
       "validation_layer": "numerical",
       "availability_scope": "matched_anchor_complete",
       "cell_id": "Equating|3PL|Haebara|matched_anchor_complete|link_SE_B",
       "stable_cell_id": "h699:844ca1b14bcbf5478cb4",
       "before_second_tranche": "REQUIRES NUMERICAL VALIDATION",
-      "before_third_tranche": "REQUIRES NUMERICAL VALIDATION"
+      "before_third_tranche": "REQUIRES NUMERICAL VALIDATION",
+      "before_link3pl": "REQUIRES NUMERICAL VALIDATION"
     },
     {
       "module": "Equating",
@@ -5137,15 +5143,16 @@
       "data_condition": "matched_anchor_complete",
       "output": "link_covariance_AB",
       "before": "REQUIRES NUMERICAL VALIDATION",
-      "after": "REQUIRES NUMERICAL VALIDATION",
-      "reason": "Actual independent item covariance and anchor uncertainty are required; existing point links are not SE references.",
-      "evidence": "core/equating_scope.py",
+      "after": "AVAILABLE WITH LIMITED EVIDENCE",
+      "reason": "New prospectively registered independent matched complete 3PL ML form pair (N6000/J8, LINK3PL_INSTANCE_PROTOCOL.json): full within-form ML covariance and HB/SL delta link SE/covariance passed unchanged gates against actual mirt1.48 and equateIRT2.5.2; production 3PL link route accepted. Registered profile only; numerical; no CI/coverage. Earlier failed pairs preserved.",
+      "evidence": "validation/global_output_closure/LINK3PL_INSTANCE_EVIDENCE.json;LINK3PL_PRODUCTION_EVIDENCE.json",
       "validation_layer": "numerical",
       "availability_scope": "matched_anchor_complete",
       "cell_id": "Equating|3PL|Haebara|matched_anchor_complete|link_covariance_AB",
       "stable_cell_id": "h699:ba6ecd4dd3dbc99f391b",
       "before_second_tranche": "REQUIRES NUMERICAL VALIDATION",
-      "before_third_tranche": "REQUIRES NUMERICAL VALIDATION"
+      "before_third_tranche": "REQUIRES NUMERICAL VALIDATION",
+      "before_link3pl": "REQUIRES NUMERICAL VALIDATION"
     },
     {
       "module": "Equating",
@@ -5171,15 +5178,16 @@
       "data_condition": "matched_anchor_complete",
       "output": "link_SE_A",
       "before": "REQUIRES NUMERICAL VALIDATION",
-      "after": "REQUIRES NUMERICAL VALIDATION",
-      "reason": "Actual independent item covariance and anchor uncertainty are required; existing point links are not SE references.",
-      "evidence": "core/equating_scope.py",
+      "after": "AVAILABLE WITH LIMITED EVIDENCE",
+      "reason": "New prospectively registered independent matched complete 3PL ML form pair (N6000/J8, LINK3PL_INSTANCE_PROTOCOL.json): full within-form ML covariance and HB/SL delta link SE/covariance passed unchanged gates against actual mirt1.48 and equateIRT2.5.2; production 3PL link route accepted. Registered profile only; numerical; no CI/coverage. Earlier failed pairs preserved.",
+      "evidence": "validation/global_output_closure/LINK3PL_INSTANCE_EVIDENCE.json;LINK3PL_PRODUCTION_EVIDENCE.json",
       "validation_layer": "numerical",
       "availability_scope": "matched_anchor_complete",
       "cell_id": "Equating|3PL|Stocking-Lord|matched_anchor_complete|link_SE_A",
       "stable_cell_id": "h699:7fe88022cb5863e7ae85",
       "before_second_tranche": "REQUIRES NUMERICAL VALIDATION",
-      "before_third_tranche": "REQUIRES NUMERICAL VALIDATION"
+      "before_third_tranche": "REQUIRES NUMERICAL VALIDATION",
+      "before_link3pl": "REQUIRES NUMERICAL VALIDATION"
     },
     {
       "module": "Equating",
@@ -5188,15 +5196,16 @@
       "data_condition": "matched_anchor_complete",
       "output": "link_SE_B",
       "before": "REQUIRES NUMERICAL VALIDATION",
-      "after": "REQUIRES NUMERICAL VALIDATION",
-      "reason": "Actual independent item covariance and anchor uncertainty are required; existing point links are not SE references.",
-      "evidence": "core/equating_scope.py",
+      "after": "AVAILABLE WITH LIMITED EVIDENCE",
+      "reason": "New prospectively registered independent matched complete 3PL ML form pair (N6000/J8, LINK3PL_INSTANCE_PROTOCOL.json): full within-form ML covariance and HB/SL delta link SE/covariance passed unchanged gates against actual mirt1.48 and equateIRT2.5.2; production 3PL link route accepted. Registered profile only; numerical; no CI/coverage. Earlier failed pairs preserved.",
+      "evidence": "validation/global_output_closure/LINK3PL_INSTANCE_EVIDENCE.json;LINK3PL_PRODUCTION_EVIDENCE.json",
       "validation_layer": "numerical",
       "availability_scope": "matched_anchor_complete",
       "cell_id": "Equating|3PL|Stocking-Lord|matched_anchor_complete|link_SE_B",
       "stable_cell_id": "h699:17e4fe61119149e984f8",
       "before_second_tranche": "REQUIRES NUMERICAL VALIDATION",
-      "before_third_tranche": "REQUIRES NUMERICAL VALIDATION"
+      "before_third_tranche": "REQUIRES NUMERICAL VALIDATION",
+      "before_link3pl": "REQUIRES NUMERICAL VALIDATION"
     },
     {
       "module": "Equating",
@@ -5205,15 +5214,16 @@
       "data_condition": "matched_anchor_complete",
       "output": "link_covariance_AB",
       "before": "REQUIRES NUMERICAL VALIDATION",
-      "after": "REQUIRES NUMERICAL VALIDATION",
-      "reason": "Actual independent item covariance and anchor uncertainty are required; existing point links are not SE references.",
-      "evidence": "core/equating_scope.py",
+      "after": "AVAILABLE WITH LIMITED EVIDENCE",
+      "reason": "New prospectively registered independent matched complete 3PL ML form pair (N6000/J8, LINK3PL_INSTANCE_PROTOCOL.json): full within-form ML covariance and HB/SL delta link SE/covariance passed unchanged gates against actual mirt1.48 and equateIRT2.5.2; production 3PL link route accepted. Registered profile only; numerical; no CI/coverage. Earlier failed pairs preserved.",
+      "evidence": "validation/global_output_closure/LINK3PL_INSTANCE_EVIDENCE.json;LINK3PL_PRODUCTION_EVIDENCE.json",
       "validation_layer": "numerical",
       "availability_scope": "matched_anchor_complete",
       "cell_id": "Equating|3PL|Stocking-Lord|matched_anchor_complete|link_covariance_AB",
       "stable_cell_id": "h699:67b673cc97bb1965434e",
       "before_second_tranche": "REQUIRES NUMERICAL VALIDATION",
-      "before_third_tranche": "REQUIRES NUMERICAL VALIDATION"
+      "before_third_tranche": "REQUIRES NUMERICAL VALIDATION",
+      "before_link3pl": "REQUIRES NUMERICAL VALIDATION"
     },
     {
       "module": "Equating",
@@ -12241,5 +12251,49 @@
     "inferential_promotions": 0,
     "new_qualified_scopes_amended": 10,
     "reason": "Registered truth/N/J/mask only; amended (post-interim) evidence; parents unchanged."
+  },
+  "counts_before_link3pl": {
+    "AVAILABLE AND VALIDATED": 310,
+    "REQUIRES INFERENTIAL VALIDATION": 101,
+    "NOT APPLICABLE": 8,
+    "METHODOLOGICALLY UNDEFINED": 13,
+    "AVAILABLE WITH LIMITED EVIDENCE": 215,
+    "UNSUPPORTED RUNTIME": 42,
+    "REQUIRES NUMERICAL VALIDATION": 10
+  },
+  "link3pl_tranche": {
+    "original_numerical_recoveries": 6,
+    "failed_new_instances": [
+      "MAP4PL (4 runtime)",
+      "MNRM3D (2 numerical)"
+    ],
+    "remaining": {
+      "numerical": 4,
+      "runtime": 42,
+      "inferential": 101
+    }
+  },
+  "counts_before_map4pl": {
+    "AVAILABLE AND VALIDATED": 310,
+    "REQUIRES INFERENTIAL VALIDATION": 101,
+    "NOT APPLICABLE": 8,
+    "METHODOLOGICALLY UNDEFINED": 13,
+    "AVAILABLE WITH LIMITED EVIDENCE": 221,
+    "UNSUPPORTED RUNTIME": 42,
+    "REQUIRES NUMERICAL VALIDATION": 4
+  },
+  "map4pl_tranche": {
+    "original_runtime_recoveries": 4,
+    "preserved_failures": [
+      "MAP4PL v1",
+      "MAP4PL v2",
+      "MNRM3D N350",
+      "MNRM3D N1050"
+    ],
+    "remaining": {
+      "numerical": 4,
+      "runtime": 38,
+      "inferential": 101
+    }
   }
 }
