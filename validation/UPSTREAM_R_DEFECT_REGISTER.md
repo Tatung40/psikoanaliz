@@ -171,4 +171,4 @@ This happens even though the projected-gradient test (l.830) has just failed.
 
 **Our exposure.** The MAP4PL v1 independent-R calibration stall was reported as "convergence". The root of that stall was our 1e100 sentinel combined with a boxed first step (`MAP4PL_DIAGNOSIS.json`). The current reference (v3) uses SLSQP in logit coordinates with no sentinel and is unaffected. Rule: never accept L-BFGS-B `convergence=0` without an independent stationarity (score/N) gate; all our protocols already require one.
 
-**Upstream report.** A submission-ready package is in `u12/submission/` (`BUGZILLA_REPORT.txt`, diff, regression test, evidence). It has **not been sent**. Before submission: the maintainer states Grok's contribution, Bugzilla is searched manually, and the diff is regenerated with `svn diff` on fresh trunk.
+**Upstream report.** A submission-ready package is in `u12/submission/` (`BUGZILLA_REPORT.txt`, diff, regression test, evidence). It has **not been sent**. Before submission: Bugzilla is searched manually, and the diff is regenerated with `svn diff` on fresh trunk.

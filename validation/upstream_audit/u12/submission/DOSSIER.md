@@ -94,13 +94,16 @@ R Bugzilla (bugs.r-project.org). Filing requires membership (email bug-report-re
 
 R-devel discussion is optional for bugs. SciPy shares the mechanism; no SciPy issue is filed here.
 
-## 10. AI assistance (as documented in this repository)
+## 10. AI assistance
 
-- **Claude (Anthropic):**
-  - the original U12 diagnosis, instrumented trace and v1 patch (commit 8d90dbc, `Claude-Session` trailers);
-  - R 4.6.2/R-devel builds, the prior-report audit, patch variants v2/v3, the batteries, the check runs and this dossier (this session).
-- **ChatGPT (OpenAI):** an independent SciPy 1.17.0 reproduction of the same zero-step "success", recorded in the U12 register. No file in this dossier was produced by it.
-- **Grok (xAI):** used by the maintainer. **Its specific contribution is not recorded in this repository**; the maintainer must state it before submission.
+**Maintainer's attribution statement:** Grok contributed the initial source-level hypothesis identifying the L-BFGS-B line-search warning-to-convergence mechanism. ChatGPT developed the independent finite-valued counterexample, reproduced the SciPy behavior and audited the source transition. Claude performed R reproductions, patch development, regression testing and submission preparation.
+
+**What the repository records show:**
+- Commit 8d90dbc carries `Claude-Session` trailers.
+- The U12 register records an independent ChatGPT reproduction in SciPy 1.17.0.
+- This session's Claude work: R 4.6.2 and R-devel builds, patch v2 and v3, the batteries and the check runs.
+
+The repository does not record Grok's work or ChatGPT's authorship of the counterexample. Those two points rest on the maintainer's statement above.
 
 All numerical claims come from executed runs whose outputs are in `evidence/`.
 

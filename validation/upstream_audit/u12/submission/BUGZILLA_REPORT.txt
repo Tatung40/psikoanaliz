@@ -74,10 +74,6 @@ warning and fail the PGTOL test now report 51 (with an accurate message)
 instead of 0. In our tests the returned point did not change.
 
 AI DISCLOSURE
-- Claude (Anthropic) did the diagnosis, the instrumented trace, the
-  patch variants, the builds, the test batteries and the write-up.
-- ChatGPT (OpenAI) independently reproduced the same zero-step "success"
-  in SciPy 1.17.0.
-- Grok (xAI): [maintainer to state its contribution before sending].
+Grok contributed the initial source-level hypothesis identifying the L-BFGS-B line-search warning-to-convergence mechanism. ChatGPT developed the independent finite-valued counterexample, reproduced the SciPy behavior and audited the source transition. Claude performed R reproductions, patch development, regression testing and submission preparation.
 All results come from executing the stated builds and the attached
 scripts.
