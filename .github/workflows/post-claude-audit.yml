@@ -1,0 +1,21 @@
+name: Post-Claude scientific audit
+on:
+  pull_request:
+    paths: ['tests/test_post_claude_audit.py','core/irt_masked_univariate.py','core/binary_qualified_intervals.py','validation/global_output_closure/INFERENTIAL_CONDITIONAL_CLOSURE.json','.github/workflows/post-claude-audit.yml']
+permissions: {contents: read}
+env: {PYTHONPATH: '.', OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', MKL_NUM_THREADS: '1'}
+jobs:
+  decisive-regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: python -m pip install -r requirements.txt pytest pyyaml
+      - name: No-fit derivatives, eligibility, evidence and inventory regressions
+        run: python -m pytest -q tests/test_post_claude_audit.py tests/test_map3pl_inventory_guards.py tests/test_binwald_inventory_guards.py tests/test_link3pl_inventory_guards.py tests/test_map4pl_inventory_guards.py --junitxml=validation-output/post-claude-audit.xml
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: post-claude-audit-results, path: validation-output/post-claude-audit.xml, if-no-files-found: error}

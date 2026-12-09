@@ -22,8 +22,11 @@ def _proof():
  kernel=(ROOT/ASSETS[7]).read_bytes()
  if version("mirt")!="1.2.0"or _blob(kernel)!=lock["files"][G+"binwald_information.py"]or e["run"]!=48131918639 or e["fixed_R"]!=5000 or not e["all_complete"]or not e["all_blocks_passed"]or e["historical_promotions"]!=0 or not pilot["passed"]or len(pilot["records"])!=6 or not all(r["passed"]for r in pilot["records"].values())or original["status"]!="INCOMPLETE — ZERO QUALIFICATION"or not amend["decided_after_interim_results"]or cfg["confirmation"]["R"]!=5000:raise ValueError("İkili GA düzeltilmiş kanıtı/kaynağı doğrulanamadı.")
  for c in CASES:
+  blocks=("b",)if c=="1PL_fixed"else("a","b")
+  expected={c+"|"+est+"|item_"+block for est in("ML","MAP")for block in blocks}
+  if set(e["cases"][c]["blocks"])!=expected:raise ValueError("Kayıtlı tüm GA blokları için kanıt gerekli.")
   for k,v in e["cases"][c]["blocks"].items():
-   if not v["passed"]or not all(v["gates"].values())or v["datasets"]!=5000 or not(.925<=v["coverage_block"]<=.975 and v["MCSE"]<=.004 and v["refusal_rate"]<=.01 and v["simultaneous_interval"][0]>=.925 and v["simultaneous_interval"][1]<=.975):raise ValueError("İkili GA kapsama kapısı geçmedi.")
+   if not v["passed"]or set(v["gates"])!={"fixed_R","coverage","simultaneous","MCSE","refusal"}or not all(v["gates"].values())or v["datasets"]!=5000 or not(.925<=v["coverage_block"]<=.975 and v["MCSE"]<=.004 and v["refusal_rate"]<=.01 and v["simultaneous_interval"][0]>=.925 and v["simultaneous_interval"][1]<=.975):raise ValueError("İkili GA kapsama kapısı geçmedi.")
  return e,cfg
 def population(case):
  cfg=json.loads((ROOT/ASSETS[2]).read_text())["registered_profiles"][case];J=cfg["J"];v=np.asarray(cfg["truth"])

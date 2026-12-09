@@ -25,6 +25,8 @@ def test_registered_point_actual_R_full_matrix_and_exports():
  assert C.shape==ref.shape==(48,48)and np.max(abs(C-ref)/np.outer(rs,rs))<=.001 and np.all(abs(np.sqrt(np.diag(C))-rs)<=1e-5+.001*abs(rs))
  tab=val["tables"]["Madde_Egrilik_SS"];assert [q.rsplit(":",1)[1]for q in tab.Parametre]==["a"]*12+["b"]*12+["c"]*12+["d"]*12 and val["metadata"]["GA_p"]=="WITHHELD"
  people=observed_EAP(out,x.to_numpy(),range(len(x)))
+ assert people["Yetenek (θ)"].isna().all()and people["SH (θ)"].isna().all()
+ assert people["Belirsizlik türü"].str.contains("WITHHELD").all()
  report=build_report(out,model="4PL",items=list(x),labels=());assert not report.errors,report.errors
  bundle=exports(report,val,x,people,list(range(len(x))))
  np.testing.assert_allclose(pd.read_excel(io.BytesIO(bundle["xlsx"]),sheet_name="Ortak_Kovaryans").iloc[:,1:],C,atol=1e-12,rtol=0)

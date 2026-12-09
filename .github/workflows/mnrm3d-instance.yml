@@ -28,11 +28,19 @@ jobs:
           python validation/global_output_closure/mnrm3d_instance_driver.py compare || true
           for f in NATIVE_OPTIM_RAW.json GENERATION.json ANALYTIC_SCORE_PREFLIGHT.json; do echo "== $f"; python -c "import json;d=json.load(open('validation-output/mnrm3d_instance/$f'));d.pop('center',None);print('MNRM3D_'+'$f'.split('.')[0]+'='+json.dumps(d))" || true; done
           python -c "import json;d=json.load(open('validation-output/mnrm3d_instance/Python.json'));print('MNRM3D_PYTHON='+json.dumps({k:d.get(k) for k in('preflight','score_per_person','condition','information_stability','likelihood_identity','acceleration_identity','error')}))" || true
-          tail -15 validation-output/mnrm3d_instance/native_REFERENCE.log || true; tail -8 validation-output/mnrm3d_instance/R_REFERENCE.log || true
       - if: always()
         uses: actions/upload-artifact@v4
         with:
           name: mnrm3d-instance-raw
           path: |
-            validation-output/mnrm3d_instance/*.json
-            validation-output/mnrm3d_instance/*.log
+            validation-output/mnrm3d_instance/NATIVE_OPTIM_RAW.json
+            validation-output/mnrm3d_instance/GENERATION.json
+            validation-output/mnrm3d_instance/ANALYTIC_SCORE_PREFLIGHT.json
+            validation-output/mnrm3d_instance/SOURCE_HASHES.json
+            validation-output/mnrm3d_instance/Python.json
+            validation-output/mnrm3d_instance/Python_preflight.json
+            validation-output/mnrm3d_instance/R_INFORMATION.json
+            validation-output/mnrm3d_instance/R_RAW_HESSIANS.json
+            validation-output/mnrm3d_instance/R_RAW_COVARIANCE.json
+            validation-output/mnrm3d_instance/COMPARISON.json
+            validation-output/mnrm3d_instance/*_EXECUTION.json

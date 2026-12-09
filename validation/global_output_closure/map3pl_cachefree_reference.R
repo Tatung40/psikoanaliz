@@ -168,7 +168,7 @@ tryCatch({
  rv<-opt$par;paramgap<-max(abs(rv-v));objectivegap<-abs(actual_fun(rv)-actual_fun(v))
  rscore<-max(abs(evaluate(rv)$gradient))/nrow(dat);score<-max(abs(evaluate(v)$gradient))/nrow(dat)
  save(list(convergence=opt$convergence,parameter_gap=paramgap,objective_gap=objectivegap,
-      score_at_R=rscore,score_at_native=score,center_gap=center_gap,likelihood_identity=identity,new_R_calibrations=1),
+      score_at_R=rscore,score_at_native=score,center_gap=center_gap,likelihood_identity=identity,new_R_calibrations=0),
       "R_CALIBRATION_DIAGNOSTICS.json")
  stopifnot(opt$convergence==0L,paramgap<=.001,objectivegap<=.001,rscore<=1e-5,score<=1e-5)
  # Reuse original actual-probtrace likelihood for both Richardson steps.

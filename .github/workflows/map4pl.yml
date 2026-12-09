@@ -22,11 +22,17 @@ jobs:
           python validation/global_output_closure/map4pl_driver.py run
           python validation/global_output_closure/map4pl_driver.py compare
       - if: always()
-        run: tail -20 validation-output/map4pl/item/R.log || true
-      - if: always()
         uses: actions/upload-artifact@v4
         with:
           name: map4pl-item-raw
           path: |
-            validation-output/map4pl/**/*.json
-            validation-output/map4pl/**/*.log
+            validation-output/map4pl/**/NATIVE_ITEM_POINT.json
+            validation-output/map4pl/**/NATIVE_EXECUTION.json
+            validation-output/map4pl/**/Python_INFORMATION.json
+            validation-output/map4pl/**/R_INFORMATION.json
+            validation-output/map4pl/**/R_OPTIM_RAW.json
+            validation-output/map4pl/**/R_RAW_HESSIANS.json
+            validation-output/map4pl/**/R_RAW_COVARIANCE.json
+            validation-output/map4pl/**/R_JACOBIAN.json
+            validation-output/map4pl/EXECUTION.json
+            validation-output/map4pl/COMPARISON.json
