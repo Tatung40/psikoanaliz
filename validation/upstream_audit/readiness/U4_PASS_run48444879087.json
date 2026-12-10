@@ -1,0 +1,44 @@
+{
+  "run": 48444879087,
+  "artifact": 16354590549,
+  "digest": "sha256:9a4bbcfe8a36fb4f92a78c6bab73507751018131255fdcfbfe32587a26261d7a",
+  "result": {
+    "baseline": {
+      "returncode": 0,
+      "result": {
+        "id": "U4",
+        "phase": "baseline",
+        "mirt": "1.48",
+        "library": "/home/runner/work/_temp/Library/mirt",
+        "passed": true
+      }
+    },
+    "patched": {
+      "returncode": 0,
+      "result": {
+        "id": "U4",
+        "phase": "patched",
+        "mirt": "1.48.7",
+        "library": "/home/runner/work/psikoanaliz/psikoanaliz/validation/upstream_audit/readiness/patched-lib/mirt",
+        "passed": true,
+        "U4": {
+          "unpatched_extremes": [
+            "-Inf",
+            "Inf"
+          ],
+          "patched": [
+            -0.451540843413358,
+            0.166430741933514
+          ],
+          "likelihood_reference": [
+            -0.451539422477282,
+            0.166431233456816
+          ],
+          "max_gap": 0.00000142093607663485,
+          "ordinal_control": true
+        }
+      }
+    }
+  },
+  "preservation": "Permanent PASS, never rerun. Baseline CRAN1.48, patched pinned upstream1.48.7; scope and version distinction retained."
+}

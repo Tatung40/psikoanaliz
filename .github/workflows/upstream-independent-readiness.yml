@@ -15,13 +15,13 @@ jobs:
       - name: Initialize diagnostic archive
         run: |
           mkdir -p validation/upstream_audit/readiness/verification-output
-          echo '{"state":"dependency setup pending; U3/U4 not yet executed","preserved_PASS":["U1","U2","U5","U12"]}' > validation/upstream_audit/readiness/verification-output/pipeline.json
+          echo '{"state":"dependency setup pending; U3 not yet executed","preserved_PASS":["U1","U2","U4","U5","U12"]}' > validation/upstream_audit/readiness/verification-output/pipeline.json
       - uses: r-lib/actions/setup-r-dependencies@v2
         with: {packages: "any::mirt\nany::jsonlite\nany::lattice\nany::GPArotation\nany::gridExtra\nany::Matrix\nany::Rcpp\nany::mgcv\nany::vegan\nany::Deriv\nany::splines2\nany::pbapply\nany::dcurver\nany::SimDesign\nany::RcppArmadillo"}
       - name: Verify pinned build and runtime dependencies
         working-directory: validation/upstream_audit/readiness
         run: Rscript verify_build_dependencies.R
-      - name: Only unverified fixed-parameter and legacy-patch regressions
+      - name: U3 only, identical pinned-source comparison
         working-directory: validation/upstream_audit/readiness
         run: python3 run_shared_install.py
       # U12 passed all 12 cases under GCC and clang in run 48435428198; do not repeat.

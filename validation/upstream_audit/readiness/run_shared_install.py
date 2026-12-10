@@ -24,14 +24,14 @@ try:
     after=before.replace("response.pattern=NULL,","response.pattern=NULL, expected.info=expected.info,")
     assert text.count(before)==1 and text.count(after)==0
     text=text.replace(before,after)
-    target="scores[allmcat,] <- Inf"
-    replacement=('if ("nominal" %in% extract.mirt(object,"itemtype")) {\n'
-                 '                    allzero[] <- FALSE\n                    allmcat[] <- FALSE\n'
-                 '                }\n                scores[allmcat,] <- Inf')
-    assert text.count(target)==1 and text.count(replacement)==0
-    text=text.replace(target,replacement)
-    assert text.count(after)==1 and text.count(replacement)==1
-    assert text.replace(replacement,target).replace(after,before)==original
+    assert text.count(after)==1
+    assert text.replace(after,before)==original
+    # Only U3 differs between the two installations from this same source tree.
+    base_lib=pathlib.Path("baseline-lib");base_lib.mkdir(exist_ok=True)
+    (out/"unpatched_fscores.R").write_text(original)
+    with (out/"baseline_install.log").open("w") as log:
+        baseline=subprocess.run(["R","CMD","INSTALL","--library="+str(base_lib.resolve()),str(package)],stdout=log,stderr=subprocess.STDOUT)
+    assert baseline.returncode==0,"same-source baseline installation failed"
     src.write_text(text)
     (out/"patched_fscores.R").write_text(text)
     lib=pathlib.Path("patched-lib");lib.mkdir(exist_ok=True)
@@ -39,11 +39,11 @@ try:
         result=subprocess.run(["R","CMD","INSTALL","--library="+str(lib.resolve()),str(package)],stdout=log,stderr=subprocess.STDOUT)
     assert result.returncode==0,"shared patched package installation failed"
     ready=True
-    (out/"installation.json").write_text(json.dumps({"upstream_commit":upstream_commit,"source_blob":blob,"patched_source_sha256":hashlib.sha256(text.encode()).hexdigest(),"installations":1,"passed":True}))
+    (out/"installation.json").write_text(json.dumps({"upstream_commit":upstream_commit,"source_blob":blob,"patched_source_sha256":hashlib.sha256(text.encode()).hexdigest(),"installations":2,"comparison":"same exact upstream commit; only U3 forwarding differs","passed":True}))
 except Exception as e:
     (out/"installation.json").write_text(json.dumps({"passed":False,"error":str(e)}))
 results={}
-for case in ("U3","U4"):
+for case in ("U3",):
     results[case]={}
     for phase in ("baseline","patched"):
         result=out/(case+"_"+phase+".json")

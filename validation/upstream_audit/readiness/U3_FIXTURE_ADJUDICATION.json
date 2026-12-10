@@ -1,0 +1,39 @@
+{
+  "failed_run": 48444879087,
+  "artifact": 16354590549,
+  "old_pattern": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0
+  ],
+  "diagnosis": {
+    "theta": -8.20999999998721,
+    "information": 0.00017555645825950705,
+    "SE": 75.47299677375251
+  },
+  "source_rule": "ML: SEest>30 maps est to signed Inf and SE to NA; nonextreme total does not guarantee regular 3PL scoring",
+  "old_failure_preserved": true,
+  "new_patterns": [
+    [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      1,
+      1,
+      0,
+      1
+    ]
+  ],
+  "admission": "Actual probtrace likelihood/curvature/stationarity assertions must pass before fscores regression; no assertion weakened",
+  "patch_changed": false
+}
