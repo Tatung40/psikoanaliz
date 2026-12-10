@@ -92,9 +92,11 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="auto"
 )
+from ui.i18n import install as _install_i18n
+_install_i18n()  # innermost presentation-only TR/EN layer (before presentation and academic capture)
 from ui.presentation import install as _install_presentation, essential as _essential
 _install_presentation()  # clean user-facing screens; technical notes: docs/UI_TECHNICAL_NOTES.md
-from ui.i18n import render_language_selector, label as _localized_label
+from ui.i18n import render_language_selector
 _ui_locale = render_language_selector(st)
 
 
@@ -249,9 +251,9 @@ with _ribbon:
     # Popovers are frontend-only (default on_change="ignore"): opening a menu must not rerun the script, or a route
     # click can race that rerun and be dropped. Closing after navigation comes from the generation key (fresh widget).
     for _menu, _entries in NAV_GROUPS.items():
-        with st.popover(_localized_label(_menu, _ui_locale), key=_ribbon_key(_menu)):
+        with st.popover(_menu, key=_ribbon_key(_menu)):
             for _label, _members in _entries:
-                st.button(_localized_label(_label, _ui_locale), key=f"nav_{_members[0][1]}", use_container_width=True,
+                st.button(_label, key=f"nav_{_members[0][1]}", use_container_width=True,
                           on_click=navigate_to, args=(_members[0][1],))
     with st.popover("🔐 Oturum", key=_ribbon_key("🔐 Oturum")):
         st.caption(_essential(PRIVACY_DISCLOSURE))   # privacy notice: functional, not theory

@@ -1,7 +1,7 @@
 name: Bilingual presentation contracts
 on:
   pull_request:
-    paths: ['ui/i18n.py', 'ui/locales/**', 'tests/test_i18n.py', 'tools/audit_i18n.py']
+    paths: ['app.py', 'pages/**', 'ui/**', 'core/**', 'reports/**', 'tests/test_i18n.py', 'tools/audit_i18n.py']
 permissions: {contents: read}
 jobs:
   contracts:
@@ -10,10 +10,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
-      - run: pip install pytest numpy pandas streamlit
+      - run: python -m pip install -r requirements.txt pytest
       - run: python -m pytest -q tests/test_i18n.py
-      - name: Record outstanding full-application coverage
-        run: python tools/audit_i18n.py
+      - name: Full TR/EN coverage (fails on any unresolved user-facing string)
+        run: python tools/audit_i18n.py --check
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: i18n-coverage, path: i18n-coverage.json}

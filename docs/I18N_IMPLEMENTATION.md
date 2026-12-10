@@ -1,26 +1,45 @@
-# Turkish / English localization — implementation checkpoint
+# Turkish / English localization — implementation
 
-This PR is DRAFT and incomplete. It does not claim full application localization.
-The existing 65-module inspection is reused; no scientific computation is changed.
+Presentation-only TR/EN localization with a single centralized catalog. Turkish remains the canonical
+language of the source, of widget values, cache keys, session state, captured provenance and all scientific
+artifacts. No runtime translation API, no model refit on language switch, no scientific change.
 
-## Implemented
-- Explicit bilingual catalog and locale validation, Turkish default.
-- Session-persistent selector with lang query parameter for refresh persistence.
-- Main navigation family/menu labels localized while canonical route strings and callback keys remain unchanged.
-- Language selector excluded from academic estimation-widget provenance.
-- Copy-only, explicit-schema table-header helper. No automatic translation of user labels, parameter IDs, table cells or numerical arrays.
-- Targeted tests for bilingual catalog/placeholder consistency, user-data/numerical preservation and a selector no-refit smoke test.
-- Static coverage report; --check rejects incomplete coverage. This audit does not misrepresent catalog presence as integrated output coverage.
+## Architecture
+- Catalog: `ui/locales/messages.json` — `{key: {"tr", "en"}}`; `fmt.*` keys are positional templates
+  (`{0}`, `{1}` …) for runtime-composed messages (f-strings, engine errors with values).
+- Engine: `ui/i18n.py`. `translate()` resolves exact text, templates (values translated recursively),
+  multi-line/markdown blocks, label prefixes/suffixes of concatenated messages and sentence groups.
+  Unknown text is returned unchanged (never guessed).
+- Wiring: `ui.i18n.install()` wraps the raw Streamlit element methods innermost, before
+  `ui.presentation` and `ui.academic_word`; those layers keep observing canonical Turkish labels,
+  keys and values, so Word/code provenance signatures and result caches are identical in both languages.
+  Installed from `app.py`, `ui/presentation.install`, `ui/academic_word._install` and page 90.
+- Widgets: labels/help/placeholders are localized for display; options only through `format_func`
+  (returned values stay canonical). Keyless stateful widgets get a deterministic key derived from their
+  canonical arguments in both languages, so their identity and state survive a language switch.
+- Tables/charts: display copies only (headers, index labels, text cells; plotly titles/axes/legends;
+  matplotlib texts are restored after rendering). Numeric arrays are never touched.
+- User data: uploaded column names and categorical values (`raw_df`, `scored_df`, `*_source`,
+  `item_cols`, `group_col`, `id_col`) are protected and never translated.
+- Downloads: text of `.docx`, `.xlsx` and `.csv` exports is localized; numbers are unchanged.
+  ZIP/`.py`/JSON reproducibility and provenance packages stay byte-identical (hash-bound).
 
-## Required before readiness
-Complete and review all module widgets, dynamic text, method warnings/errors, charts, table schemas, Word/CSV/XLSX/ZIP presentation and user manuals in both languages. Wire shared renderers explicitly. Validate locale switching on every actual cached analysis route; the smoke test alone is insufficient.
-Reports/exports are not yet globally localized. English fallback source labels remain unresolved, not silently certified complete.
+## Coverage
+`python tools/audit_i18n.py --check` scans every Turkish literal and f-string in `app.py`, `pages/`,
+`ui/`, `reports/`, `core/` (docstrings, regex/lookup arguments, comparisons and subscripts excluded) and
+requires the English rendering to contain no residual Turkish text. Justified exemptions (CSS, identifiers,
+already-English text, notation) are listed with reasons in `ui/locales/i18n_exempt.json`.
+CI: `.github/workflows/i18n-contract.yml`.
 
-Canonical 699 inventory, validation statuses and scientific source/evidence files are untouched.
-New imports in app.py are UI-only; existing core ImportFrom statements are unchanged.
-No completed scientific experiment is rerun.
+## Invariants
+Canonical 699 inventory, statuses, gates, priors, U1–U12 and validation evidence are untouched.
+Tests (`tests/test_i18n.py`): catalog/placeholder parity, complete audit, user-data and numeric
+preservation, export localization, wrapper signatures, and an AppTest proving no refit and unchanged
+canonical widget values across TR→EN→TR.
 
 ## User guidance / Kullanım
-Türkçe varsayılandır. Dil seçimi oturumda ve lang adres parametresinde korunur.
-Turkish is the default. Language selection persists in the session and lang URL parameter.
-The draft currently translates navigation families; other screens remain pending.
+Türkçe varsayılandır. Dil seçimi (Dil / Language) oturumda ve `lang` adres parametresinde korunur;
+dil değiştirmek analizi yeniden çalıştırmaz, yalnızca ekran ve indirilen Word/Excel/CSV metnini çevirir.
+Turkish is the default. The language choice (Dil / Language) persists in the session and the `lang` URL
+parameter; switching language never re-runs an analysis and only translates screens and downloaded
+Word/Excel/CSV text. Your own data labels are shown exactly as uploaded.

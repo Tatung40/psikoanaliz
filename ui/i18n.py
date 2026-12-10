@@ -1,42 +1,392 @@
-"""Explicit presentation-only localization. Canonical values never pass through translation."""
+"""Explicit presentation-only localization. Canonical values never pass through translation.
+
+Design (no runtime translation API, no model refit on language switch):
+* One centralized catalog (``ui/locales/messages.json``): ``{key: {"tr": ..., "en": ...}}``.
+  ``fmt.*`` keys are positional templates (``{0}``, ``{1}``) for runtime-composed messages.
+* ``install()`` wraps the raw Streamlit element methods *innermost*, before the presentation
+  layer and academic capture, so those layers keep observing canonical Turkish text, keys and
+  values.  Only what is sent to the browser (and downloaded docx/xlsx/csv text) is localized.
+* Widget values stay canonical: options are localized through ``format_func`` only; keyless
+  stateful widgets receive a deterministic key derived from their canonical arguments, so the
+  widget identity (and therefore state, caches and fitted results) is identical in TR and EN.
+* User data (uploaded column names and categorical cell values) is never translated.
+"""
+import hashlib
+import inspect
+import io
 import json
+import re
+from functools import lru_cache
 from pathlib import Path
 from string import Formatter
 
-CATALOG=json.loads((Path(__file__).parent/"locales/messages.json").read_text(encoding="utf-8"))
-LANGUAGE_KEY="_presentation_locale"
-LANGUAGES=("tr","en")
+CATALOG = json.loads((Path(__file__).parent / "locales/messages.json").read_text(encoding="utf-8"))
+LANGUAGE_KEY = "_presentation_locale"
+LANGUAGES = ("tr", "en")
+_FLAG = "__i18n__"
+
 
 def language(state):
-    value=state.get(LANGUAGE_KEY,"tr")
+    value = state.get(LANGUAGE_KEY, "tr")
     return value if value in LANGUAGES else "tr"
 
-def t(key,locale="tr",**values):
+
+def t(key, locale="tr", **values):
     if locale not in LANGUAGES: raise ValueError("Unsupported presentation locale")
-    text=CATALOG[key][locale]
-    required={field for _,field,_,_ in Formatter().parse(text) if field}
-    if required!=set(values): raise ValueError("Translation placeholder mismatch")
+    text = CATALOG[key][locale]
+    required = {field for _, field, _, _ in Formatter().parse(text) if field}
+    if required != set(values): raise ValueError("Translation placeholder mismatch")
     return text.format(**values)
 
-def label(canonical,locale="tr"):
-    """Only call for developer-owned presentation labels, never user-supplied text."""
-    matches=[key for key,row in CATALOG.items() if row["tr"]==canonical]
-    return t(matches[0],locale) if matches else canonical
 
-def localized_frame(frame,column_keys,locale="tr"):
+def label(canonical, locale="tr"):
+    """Only call for developer-owned presentation labels, never user-supplied text."""
+    matches = [key for key, row in CATALOG.items() if row["tr"] == canonical and not key.startswith("fmt.")]
+    return t(matches[0], locale) if matches else canonical
+
+
+def localized_frame(frame, column_keys, locale="tr"):
     """Explicit schema: copy headers only. User columns/cells, IDs and numerical arrays remain intact."""
-    mapping={column:t(key,locale) for column,key in column_keys.items()}
-    if not set(mapping)<=set(frame.columns): raise ValueError("Unknown presentation column")
-    names=[mapping.get(column,column) for column in frame.columns]
-    if len(set(names))!=len(names): raise ValueError("Translated column collision")
-    return frame.copy(deep=True).set_axis(names,axis=1)
+    mapping = {column: t(key, locale) for column, key in column_keys.items()}
+    if not set(mapping) <= set(frame.columns): raise ValueError("Unknown presentation column")
+    names = [mapping.get(column, column) for column in frame.columns]
+    if len(set(names)) != len(names): raise ValueError("Translated column collision")
+    return frame.copy(deep=True).set_axis(names, axis=1)
+
+
+# ---------------------------------------------------------------- catalog lookup
+STATIC = {row["tr"]: row["en"] for key, row in CATALOG.items() if not key.startswith("fmt.") and row["tr"] != row["en"]}
+_STRIPPED = {k.strip(): v.strip() for k, v in STATIC.items() if k.strip()}
+# Runtime concatenations ("Etiket: " + value, value + " açıklama"): catalog pieces ending/starting at a non-word boundary
+_PREFIX = sorted((k for k in STATIC if len(k.strip()) >= 6 and not k[-1].isalnum()), key=len, reverse=True)
+_SUFFIX = sorted((k for k in STATIC if len(k.strip()) >= 6 and not k[0].isalnum()), key=len, reverse=True)
+
+
+def _template(tr):
+    pieces = re.split(r"\{(\d+)\}", tr)
+    pattern = "".join(re.escape(p) if i % 2 == 0 else f"(?P<p{p}>.*?)" for i, p in enumerate(pieces))
+    return re.compile(pattern + r"\Z", re.S)
+
+
+TEMPLATES = sorted(((_template(row["tr"]), row["en"], len(re.sub(r"\{\d+\}", "", row["tr"])))
+                    for key, row in CATALOG.items() if key.startswith("fmt.")), key=lambda x: -x[2])
+_MD = re.compile(r"^(\s*(?:#{1,6}\s+|[-*+]\s+|>\s*|\d+[.)]\s+)*)(.*?)(\s*)$", re.S)
+_WRAP = re.compile(r"^(\*\*|\*|_|`)(.+)\1$", re.S)
+_EDGE = re.compile(r"^([\W_]*)(.*?)([\W_]*)$", re.S)
+_SPLIT = re.compile(r"(\s+\|\s+|\s+·\s+|(?<=[.!?:;])\s+)")
+
+
+_PROTECTED = {}
+
+
+def protected():
+    """Uploaded data labels (column names, categorical values) that must never be translated."""
+    try:
+        import streamlit as st
+        state = st.session_state
+        names = ("raw_df", "scored_df", *sorted(str(k) for k in list(state.keys()) if str(k).endswith("_source")))
+        token = tuple((n, id(state.get(n))) for n in names) + tuple(repr(state.get(n)) for n in ("item_cols", "group_col", "id_col"))
+        if token in _PROTECTED: return _PROTECTED[token]
+        out = set()
+        for name in names:
+            frame = state.get(name)
+            if hasattr(frame, "columns") and hasattr(frame, "select_dtypes"):
+                out.update(map(str, frame.columns))
+                for column in frame.select_dtypes(include=["object", "string", "category"]).columns[:500]:
+                    out.update(map(str, frame[column].dropna().unique()[:2000]))
+        for name in ("item_cols", "group_col", "id_col"):
+            value = state.get(name)
+            out.update(map(str, value if isinstance(value, (list, tuple)) else [value] if value else []))
+        _PROTECTED.clear(); _PROTECTED[token] = frozenset(out)
+        return _PROTECTED[token]
+    except Exception:
+        return frozenset()
+
+
+@lru_cache(maxsize=65536)
+def _en(text, depth=0):
+    if not text.strip() or depth > 4: return text
+    hit = STATIC.get(text)
+    if hit is not None: return hit
+    core = text.strip()
+    if core in _STRIPPED:
+        return text[:len(text) - len(text.lstrip())] + _STRIPPED[core] + text[len(text.rstrip()):]
+    for pattern, english, _ in TEMPLATES:
+        match = pattern.match(text)
+        if match:
+            values = [_en(v, depth + 1) for _, v in sorted(match.groupdict().items(), key=lambda kv: int(kv[0][1:]))]
+            return english.format(*values)
+    if "\n" in text:
+        return "\n".join(_en(line, depth) for line in text.split("\n"))
+    lead, body, tail = _MD.match(text).groups()
+    if lead or tail:
+        out = _en(body, depth + 1)
+        if out != body: return lead + out + tail
+    wrapped = _WRAP.match(body)
+    if wrapped:
+        out = _en(wrapped.group(2), depth + 1)
+        if out != wrapped.group(2): return lead + wrapped.group(1) + out + wrapped.group(1) + tail
+    for key in _PREFIX:
+        if text.startswith(key) and text != key:
+            return STATIC[key] + _en(text[len(key):], depth + 1)
+    for key in _SUFFIX:
+        if text.endswith(key) and text != key:
+            return _en(text[:-len(key)], depth + 1) + STATIC[key]
+    edge = _EDGE.match(text)
+    if edge and (edge.group(1) or edge.group(3)) and edge.group(2):
+        out = _en(edge.group(2), depth + 1)
+        if out != edge.group(2): return edge.group(1) + out + edge.group(3)
+    parts = _SPLIT.split(text, maxsplit=1)
+    if len(parts) == 3:  # head + separator + tail; the tail is first tried as a whole sentence group
+        out = _en(parts[0], depth + 1) + parts[1] + _en(parts[2], depth)
+        if out != text: return out
+    return text
+
+
+def translate(text, locale=None, keep=frozenset()):
+    """Display string for the active locale; non-strings and protected user labels are returned unchanged."""
+    if locale is None: locale = current()
+    if locale == "tr" or not isinstance(text, str) or text in keep: return text
+    return _en(text)
+
+
+def current():
+    try:
+        import streamlit as st
+        return language(st.session_state)
+    except Exception:
+        return "tr"
+
+
+# ---------------------------------------------------------------- display objects (always copies)
+def frame(data, locale=None, keep=None):
+    import pandas as pd
+    if locale is None: locale = current()
+    if locale == "tr" or not isinstance(data, (pd.DataFrame, pd.Series)): return data
+    keep = protected() if keep is None else keep
+    tr = lambda v: translate(v, locale, keep)
+    out = data.copy(deep=True)
+    if isinstance(out, pd.Series):
+        out.name = tr(out.name)
+        if out.dtype == object: out = out.map(tr)
+        out.index = out.index.map(tr) if out.index.dtype == object else out.index
+        return out
+    columns = [tr(c) if isinstance(c, str) else c for c in out.columns]
+    if len(set(map(str, columns))) == len(columns): out.columns = columns
+    for i in range(out.shape[1]):
+        if out.iloc[:, i].dtype == object and str(data.columns[i]) not in keep:
+            out.iloc[:, i] = out.iloc[:, i].map(tr)
+    if out.index.dtype == object and not out.index.has_duplicates:
+        index = out.index.map(tr)
+        if not index.has_duplicates: out.index = index
+    return out
+
+
+def figure(fig, locale=None, keep=None):
+    """Plotly: translated copy of titles, axis/legend labels, annotations and trace names."""
+    if locale is None: locale = current()
+    if locale == "tr" or fig is None: return fig
+    try:
+        import plotly.graph_objects as go
+        spec = (fig if isinstance(fig, dict) else go.Figure(fig).to_dict())
+    except Exception:
+        return fig
+    keep = protected() if keep is None else keep
+    tr = lambda v: translate(v, locale, keep)
+
+    def walk(node, parent=""):
+        if isinstance(node, dict):
+            return {k: (tr(v) if isinstance(v, str) and k in ("text", "name", "title", "hovertemplate", "legendgrouptitle")
+                        else [tr(x) for x in v] if k in ("ticktext", "x", "y", "labels") and isinstance(v, (list, tuple)) and v and all(isinstance(x, str) for x in v)
+                        else walk(v, k)) for k, v in node.items()}
+        if isinstance(node, list): return [walk(v, parent) for v in node]
+        return node
+    try:
+        return go.Figure(walk(spec))
+    except Exception:
+        return fig
+
+
+def export_bytes(data, file_name="", mime="", locale=None):
+    """Localize text of docx/xlsx/csv downloads; numbers, ZIP/py/json provenance packages stay byte-identical."""
+    if locale is None: locale = current()
+    name = str(file_name or "").lower()
+    if locale == "tr" or not isinstance(data, (bytes, bytearray, str)) or not name.endswith((".docx", ".xlsx", ".csv")):
+        return data
+    keep = protected()
+    tr = lambda v: translate(v, locale, keep)
+    try:
+        if name.endswith(".csv"):
+            import csv
+            text = data.decode("utf-8-sig") if isinstance(data, (bytes, bytearray)) else data
+            bom = isinstance(data, (bytes, bytearray)) and bytes(data).startswith(b"\xef\xbb\xbf")
+            dialect = csv.Sniffer().sniff(text[:4096], delimiters=",;\t") if text.strip() else csv.excel
+            rows = [[tr(cell) for cell in row] for row in csv.reader(io.StringIO(text), dialect)]
+            out = io.StringIO(); csv.writer(out, dialect, lineterminator="\n" if "\r\n" not in text else "\r\n").writerows(rows)
+            result = out.getvalue()
+            return ((b"\xef\xbb\xbf" if bom else b"") + result.encode("utf-8")) if isinstance(data, (bytes, bytearray)) else result
+        if name.endswith(".xlsx"):
+            import openpyxl
+            book = openpyxl.load_workbook(io.BytesIO(bytes(data)))
+            for sheet in book.worksheets:
+                sheet.title = tr(sheet.title)[:31] if tr(sheet.title)[:31] not in book.sheetnames else sheet.title
+                for row in sheet.iter_rows():
+                    for cell in row:
+                        if isinstance(cell.value, str) and not cell.value.startswith("="): cell.value = tr(cell.value)
+            out = io.BytesIO(); book.save(out); return out.getvalue()
+        import docx
+        document = docx.Document(io.BytesIO(bytes(data)))
+
+        def paragraphs(container):
+            yield from container.paragraphs
+            for table in getattr(container, "tables", []):
+                for row in table.rows:
+                    for cell in row.cells: yield from paragraphs(cell)
+        sections = [document] + [part for s in document.sections for part in (s.header, s.footer)]
+        for container in sections:
+            for paragraph in paragraphs(container):
+                text = paragraph.text; new = tr(text)
+                if new != text and paragraph.runs:
+                    paragraph.runs[0].text = new
+                    for run in paragraph.runs[1:]: run.text = ""
+        document.core_properties.title = tr(document.core_properties.title or "")
+        out = io.BytesIO(); document.save(out); return out.getvalue()
+    except Exception:
+        return data
+
+
+# ---------------------------------------------------------------- Streamlit wiring
+STATEFUL = {"selectbox", "multiselect", "radio", "checkbox", "toggle", "slider", "select_slider", "number_input",
+            "text_input", "text_area", "date_input", "time_input", "file_uploader", "color_picker",
+            "segmented_control", "pills", "feedback"}
+CHOICE = {"selectbox", "multiselect", "radio", "select_slider", "segmented_control", "pills"}
+TEXT_ARGS = {"markdown": "body", "caption": "body", "title": "body", "header": "body", "subheader": "body",
+             "text": "body", "info": "body", "warning": "body", "error": "body", "success": "body",
+             "button": "label", "download_button": "label", "form_submit_button": "label", "expander": "label",
+             "popover": "label", "metric": "label", "link_button": "label", "page_link": "label",
+             "progress": "text", "toast": "body", "status": "label"}
+FRAMES = {"dataframe": "data", "table": "data", "bar_chart": "data", "line_chart": "data",
+          "area_chart": "data", "scatter_chart": "data"}
+FIELDS = ("label", "help", "placeholder", "caption", "text", "body", "title")
+
+
+def _stable_key(name, bound):
+    """Same identity Streamlit derives for an unkeyed widget, computed on canonical arguments only."""
+    parts = []
+    for k, v in sorted(bound.items()):
+        if k in ("self", "key", "on_change", "args", "kwargs", "format_func", "label_visibility", "disabled") or callable(v):
+            continue
+        if k == "options":
+            ff = bound.get("format_func") or str
+            try: v = [str(ff(o)) for o in v]
+            except Exception: v = repr(v)
+        if hasattr(v, "to_dict"): v = repr(v)
+        parts.append((k, repr(v)))
+    return "_i18n_" + name + "_" + hashlib.sha256(repr(parts).encode()).hexdigest()[:20]
+
+
+def _wrap(raw, name):
+    signature = inspect.signature(raw)
+
+    def call(*args, **kwargs):
+        try:
+            bound = signature.bind_partial(*args, **kwargs).arguments
+        except TypeError:
+            return raw(*args, **kwargs)
+        values = dict(bound)
+        if name in STATEFUL and values.get("key") is None and "key" in signature.parameters:
+            values["key"] = _stable_key(name, values)     # identical in TR and EN: state survives switching
+        locale = current()
+        self_ = values.pop("self", None)
+        if locale != "tr":
+            keep = protected()
+            tr = lambda v: translate(v, locale, keep)
+            if name in CHOICE and "options" in signature.parameters:
+                original = values.get("format_func") or str
+                values["format_func"] = lambda option, _f=original: tr(_f(option))
+            if name == "tabs" and values.get("tabs") is not None:
+                values["tabs"] = [tr(x) for x in values["tabs"]]
+                if isinstance(values.get("default"), str): values["default"] = tr(values["default"])
+            if isinstance(values.get("captions"), (list, tuple)):
+                values["captions"] = [tr(x) for x in values["captions"]]
+            if name in TEXT_ARGS and isinstance(values.get(TEXT_ARGS[name]), str):
+                values[TEXT_ARGS[name]] = tr(values[TEXT_ARGS[name]])
+            for field in FIELDS:
+                if field in values and isinstance(values[field], str): values[field] = tr(values[field])
+            if name in FRAMES and values.get(FRAMES[name]) is not None:
+                values[FRAMES[name]] = frame(values[FRAMES[name]], locale, keep)
+                config = values.get("column_config")
+                if isinstance(config, dict):
+                    values["column_config"] = {tr(k) if k not in keep else k: v for k, v in config.items()}
+                for listed in ("column_order", "x", "y"):
+                    if isinstance(values.get(listed), (list, tuple)):
+                        values[listed] = [tr(c) if c not in keep else c for c in values[listed]]
+                    elif isinstance(values.get(listed), str) and values[listed] not in keep and name != "dataframe":
+                        values[listed] = tr(values[listed])
+            if name == "plotly_chart":
+                values["figure_or_data"] = figure(values.get("figure_or_data"), locale, keep)
+            if name == "download_button":
+                values["data"] = export_bytes(values.get("data"), values.get("file_name"), values.get("mime"), locale)
+            if name == "pyplot":
+                return _pyplot(raw, self_, values, tr)
+        lead = [self_] if self_ is not None else []
+        return raw(*lead, **values)
+    call.__signature__ = signature
+    call.__name__ = getattr(raw, "__name__", name); call.__doc__ = raw.__doc__
+    setattr(call, _FLAG, True)
+    return call
+
+
+def _pyplot(raw, self_, values, tr):
+    """Translate visible matplotlib texts for rendering only, then restore canonical figure texts."""
+    fig = values.get("fig")
+    if fig is None:
+        import matplotlib.pyplot as plt
+        fig = plt.gcf()
+    import matplotlib.text
+    saved = []
+    try:
+        for item in fig.findobj(matplotlib.text.Text):
+            text = item.get_text(); new = tr(text)
+            if new != text: saved.append((item, text)); item.set_text(new)
+        values["fig"] = fig
+        return raw(*([self_] if self_ is not None else []), **values)
+    finally:
+        for item, text in saved: item.set_text(text)
+
+
+def _wrap_spinner(raw):
+    def spinner(text="In progress...", *args, **kwargs):
+        return raw(translate(text), *args, **kwargs)
+    spinner.__signature__ = inspect.signature(raw); setattr(spinner, _FLAG, True)
+    return spinner
+
+
+NAMES = (set(TEXT_ARGS) | set(FRAMES) | STATEFUL | {"tabs", "plotly_chart", "pyplot"})
+
+
+def install():
+    """Idempotent and innermost: must run before ui.presentation / ui.academic_word wrap the same methods."""
+    import streamlit as st
+    from streamlit.delta_generator import DeltaGenerator
+    for name in sorted(NAMES):
+        raw = getattr(DeltaGenerator, name, None)
+        if raw is None or getattr(raw, _FLAG, False): continue
+        setattr(DeltaGenerator, name, _wrap(raw, name))
+        shortcut = getattr(st, name, None)
+        if getattr(shortcut, "__self__", None) is st._main and getattr(shortcut, "__func__", None) is raw:
+            setattr(st, name, getattr(st._main, name))
+    if not getattr(st.spinner, _FLAG, False):
+        st.spinner = _wrap_spinner(st.spinner)
+
 
 def render_language_selector(st):
     if LANGUAGE_KEY not in st.session_state:
-        candidate=st.query_params.get("lang","tr")
-        st.session_state[LANGUAGE_KEY]=candidate if candidate in LANGUAGES else "tr"
+        candidate = st.query_params.get("lang", "tr")
+        st.session_state[LANGUAGE_KEY] = candidate if candidate in LANGUAGES else "tr"
+
     def changed():
-        st.query_params["lang"]=language(st.session_state)
-    st.radio(t("language"),LANGUAGES,key=LANGUAGE_KEY,horizontal=True,
-             format_func=lambda v:{"tr":"Türkçe","en":"English"}[v],on_change=changed)
+        st.query_params["lang"] = language(st.session_state)
+    st.radio(t("language"), LANGUAGES, key=LANGUAGE_KEY, horizontal=True,
+             format_func=lambda v: {"tr": "Türkçe", "en": "English"}[v], on_change=changed)
     return language(st.session_state)

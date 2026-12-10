@@ -1,16 +1,28 @@
 {
   "base": "92d5df504bdb574b8f3816bbe87b79ebea45898d",
-  "inspected_modules": 65,
-  "status": "DRAFT_INCOMPLETE",
-  "catalog_entries": 35,
-  "remaining": [
-    "all module presentation strings",
-    "table/chart/export/report wiring",
-    "complete bilingual user manuals",
-    "actual-analysis no-refit verification"
+  "status": "COMPLETE_PENDING_CI",
+  "catalog_entries": 3975,
+  "templates": 344,
+  "coverage": {
+    "status": "COMPLETE",
+    "candidates": 5041,
+    "translated": 5011,
+    "exempt": 30,
+    "unresolved": 0
+  },
+  "coverage_scope": "app.py, pages/, ui/, reports/, core/ — all Turkish literals and f-strings (tools/audit_i18n.py --check)",
+  "wiring": "ui.i18n.install innermost (before ui.presentation and ui.academic_word); display/export-only",
+  "invariants": {
+    "numerical_results": "unchanged",
+    "canonical_ids_cache_keys": "unchanged (TR canonical; options via format_func; deterministic keys for keyless widgets)",
+    "refit_on_language_switch": "none (AppTest TR→EN→TR)",
+    "runtime_translation_api": "none",
+    "scientific_changes": 0,
+    "inventory_699_status_changes": 0
+  },
+  "ci_fixes": [
+    "obsolete navigation source assertion: app.py nav restored to canonical st.popover(_menu, key=...)",
+    "stale reproducibility inventory: regenerated (validation/REPRODUCIBLE_ANALYSIS_INVENTORY.json, docs/UI_TECHNICAL_NOTES.md)"
   ],
-  "executor": "unavailable",
-  "checks": "PENDING_AUTOMATIC_CI",
-  "scientific_changes": 0,
-  "inventory_changes": 0
+  "checks": "PENDING_AUTOMATIC_CI"
 }

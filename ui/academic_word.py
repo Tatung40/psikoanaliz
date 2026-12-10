@@ -121,6 +121,8 @@ def _observe(name,args,kwargs,original):
 
 def _install():
     from streamlit.delta_generator import DeltaGenerator
+    from ui.i18n import install as _install_i18n
+    _install_i18n()  # innermost; capture records canonical labels, keys and values
     sys.__dict__['_academic_screen_dispatch']=_observe
     for obj in (st,DeltaGenerator):
         for name in WIDGETS|DISPLAY:
