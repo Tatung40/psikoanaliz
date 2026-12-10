@@ -1,0 +1,110 @@
+{
+  "base": "f8516e9b420bb4b794ca09c9ebf0bbd728e5ffcf",
+  "denominator": 699,
+  "recovered_verified": 0,
+  "candidate_admissions": 1,
+  "withheld": 10,
+  "inventory_status_changes": 0,
+  "generated_inventory": "unchanged: same screen paths and exact core ImportFrom statements",
+  "cells": [
+    {
+      "cell_id": "IRT|GRM|ML|other_regular_complete|item_discrimination_Wald_CI95",
+      "stable_cell_id": "h699:6883642ca31964f67122",
+      "category": "B",
+      "basis": "Numerically validated ML estimate and observed-information SE (R parity); conventional Wald (estimate +/- 1.96 SE, as R mirt coef(printSE)) with asymptotic-normality assumption; finite-sample coverage unconfirmed.",
+      "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION",
+      "admission": "WITHHELD",
+      "blocker": "Frozen-center proof does not validate current-data score, complete observed information, identification and derivative stability. Existing PCM kernel is not GRM/GPCM/NRM. No Oakes/optimizer-success substitution."
+    },
+    {
+      "cell_id": "IRT|GRM|ML|other_regular_complete|item_thresholds_Wald_CI95",
+      "stable_cell_id": "h699:87ad2f293b3d56c5180d",
+      "category": "B",
+      "basis": "Numerically validated ML estimate and observed-information SE (R parity); conventional Wald (estimate +/- 1.96 SE, as R mirt coef(printSE)) with asymptotic-normality assumption; finite-sample coverage unconfirmed.",
+      "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION",
+      "admission": "WITHHELD",
+      "blocker": "Frozen-center proof does not validate current-data score, complete observed information, identification and derivative stability. Existing PCM kernel is not GRM/GPCM/NRM. No Oakes/optimizer-success substitution."
+    },
+    {
+      "cell_id": "IRT|GPCM|ML|other_regular_complete|item_discrimination_Wald_CI95",
+      "stable_cell_id": "h699:0a601f914b637116ae91",
+      "category": "B",
+      "basis": "Numerically validated ML estimate and observed-information SE (R parity); conventional Wald (estimate +/- 1.96 SE, as R mirt coef(printSE)) with asymptotic-normality assumption; finite-sample coverage unconfirmed.",
+      "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION",
+      "admission": "WITHHELD",
+      "blocker": "Frozen-center proof does not validate current-data score, complete observed information, identification and derivative stability. Existing PCM kernel is not GRM/GPCM/NRM. No Oakes/optimizer-success substitution."
+    },
+    {
+      "cell_id": "IRT|GPCM|ML|other_regular_complete|item_steps_Wald_CI95",
+      "stable_cell_id": "h699:f83a310e81181e8178d7",
+      "category": "B",
+      "basis": "Numerically validated ML estimate and observed-information SE (R parity); conventional Wald (estimate +/- 1.96 SE, as R mirt coef(printSE)) with asymptotic-normality assumption; finite-sample coverage unconfirmed.",
+      "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION",
+      "admission": "WITHHELD",
+      "blocker": "Frozen-center proof does not validate current-data score, complete observed information, identification and derivative stability. Existing PCM kernel is not GRM/GPCM/NRM. No Oakes/optimizer-success substitution."
+    },
+    {
+      "cell_id": "IRT|NRM|ML|other_regular_complete|item_category_slopes_Wald_CI95",
+      "stable_cell_id": "h699:d8462b9776ca20a2375b",
+      "category": "B",
+      "basis": "Numerically validated ML estimate and observed-information SE (R parity); conventional Wald (estimate +/- 1.96 SE, as R mirt coef(printSE)) with asymptotic-normality assumption; finite-sample coverage unconfirmed.",
+      "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION",
+      "admission": "WITHHELD",
+      "blocker": "Frozen-center proof does not validate current-data score, complete observed information, identification and derivative stability. Existing PCM kernel is not GRM/GPCM/NRM. No Oakes/optimizer-success substitution."
+    },
+    {
+      "cell_id": "IRT|NRM|ML|other_regular_complete|item_category_intercepts_Wald_CI95",
+      "stable_cell_id": "h699:ff3c696923486f99f6c4",
+      "category": "B",
+      "basis": "Numerically validated ML estimate and observed-information SE (R parity); conventional Wald (estimate +/- 1.96 SE, as R mirt coef(printSE)) with asymptotic-normality assumption; finite-sample coverage unconfirmed.",
+      "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION",
+      "admission": "WITHHELD",
+      "blocker": "Frozen-center proof does not validate current-data score, complete observed information, identification and derivative stability. Existing PCM kernel is not GRM/GPCM/NRM. No Oakes/optimizer-success substitution."
+    },
+    {
+      "cell_id": "Equating|observed_score|EG_linear|registered_frequency_input|equated_score_CI95",
+      "stable_cell_id": "h699:d1708a5b8f609622d92e",
+      "category": "B",
+      "basis": "Delta-method SEE as in R equate/kequate under declared design assumptions; finite-sample coverage unconfirmed outside qualified populations.",
+      "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION",
+      "admission": "PENDING_CI_CONDITIONAL_EG_LINEAR",
+      "blocker": "Conditional candidate only; no broad coverage certificate."
+    },
+    {
+      "cell_id": "Equating|observed_score|EG_equipercentile|registered_frequency_input|equated_score_CI95",
+      "stable_cell_id": "h699:a8c298acc88116250152",
+      "category": "B",
+      "basis": "Delta-method SEE as in R equate/kequate under declared design assumptions; finite-sample coverage unconfirmed outside qualified populations.",
+      "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION",
+      "admission": "WITHHELD",
+      "blocker": "Existing SEE evidence is method/design-specific; bootstrap64 SD is not validated interval inference, and kernel intervals require explicit paired/anchor covariance, fixed-bandwidth design admission and input/evidence binding. Existing qualified routes preserved."
+    },
+    {
+      "cell_id": "Equating|observed_score|kernel_EG|registered_frequency_input|equated_score_CI95",
+      "stable_cell_id": "h699:01fae191c0fc6f93e060",
+      "category": "B",
+      "basis": "Delta-method SEE as in R equate/kequate under declared design assumptions; finite-sample coverage unconfirmed outside qualified populations.",
+      "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION",
+      "admission": "WITHHELD",
+      "blocker": "Existing SEE evidence is method/design-specific; bootstrap64 SD is not validated interval inference, and kernel intervals require explicit paired/anchor covariance, fixed-bandwidth design admission and input/evidence binding. Existing qualified routes preserved."
+    },
+    {
+      "cell_id": "Equating|observed_score|kernel_SG|registered_frequency_input|equated_score_CI95",
+      "stable_cell_id": "h699:6c964404f6296665e51e",
+      "category": "B",
+      "basis": "Delta-method SEE as in R equate/kequate under declared design assumptions; finite-sample coverage unconfirmed outside qualified populations.",
+      "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION",
+      "admission": "WITHHELD",
+      "blocker": "Existing SEE evidence is method/design-specific; bootstrap64 SD is not validated interval inference, and kernel intervals require explicit paired/anchor covariance, fixed-bandwidth design admission and input/evidence binding. Existing qualified routes preserved."
+    },
+    {
+      "cell_id": "Equating|observed_score|kernel_NEAT|registered_frequency_input|equated_score_CI95",
+      "stable_cell_id": "h699:85e3267c36da5731037a",
+      "category": "B",
+      "basis": "Delta-method SEE as in R equate/kequate under declared design assumptions; finite-sample coverage unconfirmed outside qualified populations.",
+      "inventory_status_unchanged": "REQUIRES INFERENTIAL VALIDATION",
+      "admission": "WITHHELD",
+      "blocker": "Existing SEE evidence is method/design-specific; bootstrap64 SD is not validated interval inference, and kernel intervals require explicit paired/anchor covariance, fixed-bandwidth design admission and input/evidence binding. Existing qualified routes preserved."
+    }
+  ]
+}
