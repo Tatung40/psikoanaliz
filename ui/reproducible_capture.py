@@ -71,10 +71,10 @@ def replay_manifest(recorder):
         for relative in ('ui/charts.py',):
             manifest['runtime_sha256'][relative]=hashlib.sha256((base.ROOT/relative).read_bytes()).hexdigest()
     if 'core.irt_rasch_wright' in modules:   # wright_figure lazily imports the shared Wright map builder
-        for relative in ('ui/__init__.py', 'ui/presentation.py', 'ui/wright_map.py'):
+        for relative in ('ui/__init__.py', 'ui/presentation.py', 'ui/i18n.py', 'ui/locales/messages.json', 'ui/wright_map.py'):
             manifest['runtime_sha256'][relative]=hashlib.sha256((base.ROOT/relative).read_bytes()).hexdigest()
     if 'ui.equating_view' in modules:
-        for relative in ('ui/__init__.py', 'ui/presentation.py', 'ui/equating_view.py'):
+        for relative in ('ui/__init__.py', 'ui/presentation.py', 'ui/i18n.py', 'ui/locales/messages.json', 'ui/equating_view.py'):
             manifest['runtime_sha256'][relative]=hashlib.sha256((base.ROOT/relative).read_bytes()).hexdigest()
     # A raw-core replay must carry the very same reference gate as the UI.
     if modules & {'core.dif_center','core.dif_lord_rasch'}:
