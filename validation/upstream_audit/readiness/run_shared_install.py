@@ -12,6 +12,7 @@ try:
             assert not pathlib.PurePosixPath(member.name).is_absolute() and ".." not in pathlib.PurePosixPath(member.name).parts
         t.extractall("package-source",filter="data")
     package=pathlib.Path("package-source")/("mirt-"+upstream_commit)
+    assert (package/"DESCRIPTION").read_bytes()==pathlib.Path("pinned_mirt_DESCRIPTION").read_bytes(),"upstream DESCRIPTION differs from dependency manifest"
     src=package/"R/fscores.internal.R"
     raw=src.read_bytes()
     assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==blob,"package source differs from verified pin"

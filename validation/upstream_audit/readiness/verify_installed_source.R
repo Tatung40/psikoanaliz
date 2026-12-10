@@ -6,6 +6,7 @@ suppressPackageStartupMessages({library(mirt);library(jsonlite)})
 dir.create("verification-output",showWarnings=FALSE)
 id <- commandArgs(TRUE)[1L]
 stopifnot(id %in% c("U3","U4"),as.character(packageVersion("mirt"))==if(phase=="patched")"1.48.7" else "1.48")
+if(phase=="patched") stopifnot(identical(normalizePath(find.package("mirt")),normalizePath(file.path("patched-lib","mirt"))))
 out <- list(id=id,phase=phase,mirt=as.character(packageVersion("mirt")),library=find.package("mirt"),passed=FALSE)
 record <- function(name,value) {out[[name]] <<- value}
 with_source_patch <- function(which,code) force(code) # patch already installed before loading

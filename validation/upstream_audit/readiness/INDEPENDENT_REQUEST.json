@@ -1,1 +1,27 @@
-{"revision":6,"previous_run":48441402269,"artifact":16352511466,"fix":"Install all pinned Depends/Imports/LinkingTo in one setup pass; verify namespaces and minimum versions before source installation","tests":["U3","U4"],"preserved_PASS":["U1","U2","U5","U12"],"status":"PENDING_AUTOMATIC_CI"}
+{
+  "revision": 7,
+  "failed_runs": [
+    48435428198,
+    48436073574,
+    48439263032,
+    48440268818,
+    48441402269,
+    48443797999
+  ],
+  "root_causes": [
+    "AST harness assertions",
+    "locked namespace mutation",
+    "CRAN/upstream source mismatch",
+    "missing RcppArmadillo",
+    "pak any:: requests for base packages"
+  ],
+  "fix": "Exclude base packages from install requests; retain required namespace/version availability checks. Verify exact upstream DESCRIPTION before shared install and patched library path before independent U3/U4 checks.",
+  "scientific_thresholds": "UNCHANGED",
+  "preserved_PASS": [
+    "U1",
+    "U2",
+    "U5",
+    "U12"
+  ],
+  "status": "PENDING_AUTOMATIC_CI"
+}
