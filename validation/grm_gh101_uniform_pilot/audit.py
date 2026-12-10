@@ -24,7 +24,7 @@ def audit(output):
     assert P.D.sha(raw)==summary['records_sha256']
     assert P.D.sha((output/'records.jsonl.gz').read_bytes())==summary['records_gzip_sha256']
     assert len({(r['seed'],r['impact']) for r in rows})==len(rows)
-    for path,digest in meta['sources'].items():assert P.D.sha((P.ROOT/path).read_bytes())==digest
+    for path,digest in meta['sources'].items():assert P.D.sha(__import__('validation.source_reversal',fromlist=['x']).original_bytes(P.ROOT,path))==digest
     report=dict(cold_optimizer_calls_verified=0,native_completed_fits=0,valid_datasets_verified=0,LR_grid_records_verified=0,
                 independent_likelihood_rechecks=0,maximum_loglik_discrepancy=0.,prior_files_verified=P.protect(),scientific_certification=False,data_generated=0)
     designs,slots=P.layouts()

@@ -384,6 +384,22 @@
         ],
         "evidence_impact": "MASTER_GT_SOURCE_AMENDMENT.json exact reversible test change; original executed fixture AST is still verified by the unchanged archive logic. Old archived boundary failures remain failures. No R/calibration/MC rerun or inferential promotion."
       }
+    ],
+    "core/rasch.py": [
+      {
+        "from_sha256": "405dd1720bdea1e811ad3c34eeec49af7f8f608fde143d7c71adebb8d0a38a17",
+        "to_sha256": "14d5117e4d65b73db443a651de5f628d977c905012f79a2d9a25932f93e923b8",
+        "digest": "sha256 bytes",
+        "branch": "performance/phase1-measurement",
+        "changes": [
+          "Shared Rasch objective/information path computes eta once (log_expit form of the same person log-likelihood) and reuses it for expit; commit 16b8201."
+        ],
+        "evidence_impact": {
+          "equivalence": "validation/performance/RASCH_ETA_EVIDENCE.json: 44/44 bitwise objective/gradient comparisons (complete and missing inputs, all central perturbations); full fits unchanged under the existing 6/6 R loglik/estimate/SE contracts.",
+          "reversal": "validation/source_reversal.py REVERSALS['core/rasch.py'] restores the original bytes exactly; historical pins are verified on the reversed bytes.",
+          "scopes": "No status, gate, R evidence or 699-cell change."
+        }
+      }
     ]
   }
 }
