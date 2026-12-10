@@ -1,5 +1,3 @@
-# Harness repair checkpoint
+# One decisive direct-source attempt
 
-Previous run 48435428198: U3 matched two recursive calls; strict one-hit assertion correctly failed. Restrict to the complete-pattern branch's item_weights symbol. Postorder traversal prevents the U4 replacement from revisiting its inserted assignment. Scientific assertions unchanged.
-U12: all 12 synthetic cases passed under each of GCC and clang; preserved, not rerun. U1/U2 prior PASS evidence unchanged.
-U3/U4/U5 await automatic CI after this push. No polling; no production changes.
+CI 48436073574 failed its AST hit assertion. AST edits retired. Pin mirt 1.48 and source blob 1ff42ae138b70197c4f57556f3f0a5cc320b011b; compare installed method body before patch, assert unique literal replacement and reversibility, archive installed/patched source. Run U3/U4/U5 in separate processes, archive every outcome and fail aggregate on any unresolved assertion. All scientific tolerances unchanged. U1/U2/U12 PASS evidence untouched and not rerun. New results await automatic CI; no polling.

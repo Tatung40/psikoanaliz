@@ -16,7 +16,7 @@ jobs:
         with: {packages: "any::mirt\nany::jsonlite"}
       - name: Only unverified fixed-parameter and legacy-patch regressions
         working-directory: validation/upstream_audit/readiness
-        run: Rscript verify_remaining.R
+        run: python3 run_direct_source.py
       # U12 passed all 12 cases under GCC and clang in run 48435428198; do not repeat.
       - uses: actions/upload-artifact@v4
         if: always()

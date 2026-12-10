@@ -1,12 +1,16 @@
 {
-  "revision": 2,
-  "previous_run": 48435428198,
-  "unresolved": [
+  "revision": 3,
+  "previous_failed_run": 48436073574,
+  "scope": [
     "U3",
     "U4",
     "U5"
   ],
-  "U12": "PASS: 12 exact-v3 cases each GCC/clang; reused, no rerun",
-  "fix": "U3 AST has two NULL response.pattern recursions; target complete-pattern item_weights symbol, retain hits==1. Traverse postorder to avoid revisiting inserted U4 assignment.",
-  "new_results": "PENDING_AUTOMATIC_CI"
+  "strategy": "Exact pinned source, no AST matching; independent processes and individual artifacts; strict aggregate failure",
+  "preserved_PASS": [
+    "U1",
+    "U2",
+    "U12"
+  ],
+  "status": "PENDING_AUTOMATIC_CI"
 }
