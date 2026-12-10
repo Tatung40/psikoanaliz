@@ -1,0 +1,22 @@
+[
+ [
+  "self.data=data.astype(float);self.spec=spec;self.grid=GaussHermiteQuadrature(n_quadpts,spec.q);self.calls=0",
+  "self.data=data.astype(float);self.fail=1-self.data;self.spec=spec;self.grid=GaussHermiteQuadrature(n_quadpts,spec.q);self.calls=0;self._last=None"
+ ],
+ [
+  " def evaluate(self,x,posterior=False):\n  self.calls+=1;s=self.spec;A,d,c,u,eta=s.unpack(x)",
+  " def evaluate(self,x,posterior=False):\n  # L-BFGS-B evaluates each accepted iterate before the trace callback requests it again: reuse that bitwise-identical\n  # evaluation (calls still counts requests, so diagnostics are unchanged).\n  self.calls+=1;key=np.asarray(x,float).tobytes()\n  if self._last is None or self._last[0]!=key:self._last=(key,self._evaluate(x))\n  value,gradient,post=self._last[1];return (value,gradient.copy(),post) if posterior else (value,gradient.copy())\n\n def _evaluate(self,x):\n  s=self.spec;A,d,c,u,eta=s.unpack(x)"
+ ],
+ [
+  "ell=self.data@lp.T+(1-self.data)@lq.T+logw",
+  "ell=self.data@lp.T+self.fail@lq.T+logw"
+ ],
+ [
+  "counts=post.T@self.data;failures=post.T@(1-self.data)",
+  "counts=post.T@self.data;failures=post.T@self.fail"
+ ],
+ [
+  "  result=(-ll,-np.concatenate(parts))\n  return (*result,post) if posterior else result",
+  "  return -ll,-np.concatenate(parts),post"
+ ]
+]

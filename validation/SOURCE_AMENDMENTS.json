@@ -209,6 +209,21 @@
           "new_evidence": "Independent audit actual run46718549571 and frozen-only run46729289616: all six R mappings/common objectives pass; two necessary missing Python caches pass original registered criteria. No old accepted calibration was repeated. This amendment grants no new inferential/TIF/posterior-covariance/MAP certificate.",
           "review": "See validation/mirt_phase3/independent_audit/SOURCE_AMENDMENT_IMPACT.md and tests/test_mirt_phase3_closure.py. This is an explicit configuration/safety amendment, not a presentation amendment or a blind replacement of a pinned hash."
         }
+      },
+      {
+        "from_sha256": "6a7c8d4a4d5a01a4b7dee14fe4493f0ada38e167",
+        "to_sha256": "7a330e6f7ba0e1825efed31b648b98d595a09350",
+        "digest": "git blob (sha1)",
+        "branch": "performance/phase1-measurement",
+        "changes": [
+          "Objective.evaluate reuses the bitwise-identical last evaluation when L-BFGS-B's trace callback re-requests the accepted iterate; 1-data hoisted once.",
+          "No change to likelihood, gradient, covariance, bounds, optimizer settings, iteration path, trace, call counts, information or EAP."
+        ],
+        "evidence_impact": {
+          "reversal": "validation/mirt_phase3/independent_audit/EVALUATION_REUSE_AMENDMENT.json lists the exact replacements; reversing them restores the frozen suffix byte-for-byte (tests/test_mirt_phase3_closure.py).",
+          "equivalence": "Examples mirt_065/068/069/070/071/072: parameters, logLik, gradient, iterations, objective_calls and full trace bitwise equal; wall time ~1.9x lower (e.g. mirt_072 4.03->2.18 s).",
+          "scopes": "No scope, status, gate, R evidence or 699-cell change."
+        }
       }
     ],
     "validation/mirt_phase3/reference.R": [

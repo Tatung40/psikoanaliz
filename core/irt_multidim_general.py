@@ -97,7 +97,7 @@ class Objective:
   data=np.asarray(data)
   if data.ndim!=2 or data.shape[1]!=spec.j or len(data)<30 or not np.isin(data,[0,1]).all() or any(np.unique(data[:,j]).size!=2 for j in range(spec.j)):raise ValueError('Complete binary data, N>=30 and both categories per item required')
   if n_quadpts<5 or n_quadpts**spec.q>4000 or len(data)*spec.j*n_quadpts**spec.q>20_000_000:raise ValueError('GH computation budget exceeded')
-  self.data=data.astype(float);self.spec=spec;self.grid=GaussHermiteQuadrature(n_quadpts,spec.q);self.calls=0
+  self.data=data.astype(float);self.fail=1-self.data;self.spec=spec;self.grid=GaussHermiteQuadrature(n_quadpts,spec.q);self.calls=0;self._last=None
 
  def masses(self,eta,gradient=False,log=False):
   C,derivatives=self.spec.covariance(eta,True);inverse=np.linalg.inv(C);theta=self.grid.nodes
@@ -112,20 +112,26 @@ class Objective:
   return (logw if log else w),scores
 
  def evaluate(self,x,posterior=False):
-  self.calls+=1;s=self.spec;A,d,c,u,eta=s.unpack(x)
+  # L-BFGS-B evaluates each accepted iterate before the trace callback requests it again: reuse that bitwise-identical
+  # evaluation (calls still counts requests, so diagnostics are unchanged).
+  self.calls+=1;key=np.asarray(x,float).tobytes()
+  if self._last is None or self._last[0]!=key:self._last=(key,self._evaluate(x))
+  value,gradient,post=self._last[1];return (value,gradient.copy(),post) if posterior else (value,gradient.copy())
+
+ def _evaluate(self,x):
+  s=self.spec;A,d,c,u,eta=s.unpack(x)
   if np.any(c>=u):raise ValueError('Asymptotes overlap; invalid parameter space')
   lp,lq,ls,lt=log_probabilities(s,x,self.grid.nodes)
-  logw,dw=self.masses(eta,True,log=True);ell=self.data@lp.T+(1-self.data)@lq.T+logw
+  logw,dw=self.masses(eta,True,log=True);ell=self.data@lp.T+self.fail@lq.T+logw
   marginal=logsumexp(ell,axis=1);post=np.exp(ell-marginal[:,None]);ll=float(marginal.sum())
-  counts=post.T@self.data;failures=post.T@(1-self.data)
+  counts=post.T@self.data;failures=post.T@self.fail
   ld=np.log(u-c)+ls+lt
   slope_score=counts*np.exp(ld-lp)-failures*np.exp(ld-lq);gA=slope_score.T@self.grid.nodes;gd=slope_score.sum(0)
   parts=[gA.ravel()[s.active],gd]
   if s.free_c:parts.append((counts*np.exp(lt-lp)-failures*np.exp(lt-lq)).sum(0))
   if s.free_u:parts.append((counts*np.exp(ls-lp)-failures*np.exp(ls-lq)).sum(0))
   if s.correlated:parts.append(post.sum(0)@dw)
-  result=(-ll,-np.concatenate(parts))
-  return (*result,post) if posterior else result
+  return -ll,-np.concatenate(parts),post
 
 
 def fit(data,spec,*,n_quadpts=15,max_iter=2000,tol=1e-13,start=None):

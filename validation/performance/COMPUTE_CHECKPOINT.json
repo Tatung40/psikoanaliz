@@ -1,6 +1,6 @@
 {
-  "parent": "53733c3c6bc06771f10296375a7416e63244e3cc",
-  "production_optimization": "Rasch eta reuse, measured339.2 ->237.5us,44exact comparisons",
+  "parent": "16b82011603b6b2246dcd7464f248b3b4d46a846",
+  "production_optimization": "general MIRT evaluation reuse ~1.9x, bitwise; documented amendment",
   "new_verification": "complete/missing full-analysis exact comparison plus existing R loglik/estimates/SE assertions",
   "software_fit_calls": 4,
   "R_refits": 0,
@@ -8,5 +8,6 @@
   "reuse": "Nine passed computational profiles are downloaded, not rerun; existing CTT profile inspected",
   "scientific_threshold_changes": 0,
   "status": "PENDING_AUTOMATIC_CI",
-  "no_poll": true
+  "no_poll": true,
+  "handover": "docs/PERFORMANCE_PHASE2_CODEX.md"
 }
