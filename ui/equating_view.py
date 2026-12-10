@@ -240,7 +240,7 @@ def kernel_compute(df, design, method, kernel, kx, ky, kv):
                 tables={"Puan dönüşüm tablosu": tab, "Bant genişlikleri": htab}, warnings=warnings)
 
 
-def ctt_compute(df, design, type_, method, w1, degree, kx, ky, kv, internal=True, kernel=None, ci_profile=None, independent_population=False, frequency_profile=False, frequency_population=False, frequency_seed=None):
+def ctt_compute(df, design, type_, method, w1, degree, kx, ky, kv, internal=True, kernel=None, ci_profile=None, independent_population=False, frequency_profile=False, frequency_population=False, frequency_seed=None, conditional_eg=False):
     if type_ == "kernel":
         return kernel_compute(df, design, method, kernel or "gaussian", kx, ky, kv)
     warnings = []
@@ -300,6 +300,19 @@ def ctt_compute(df, design, type_, method, w1, degree, kx, ky, kv, internal=True
     if not any(str(column).startswith("SEE (") for column in tab.columns):
         warnings.append("Bu eşitleme profilinde SEE ve güven aralıkları doğrulanmadı; raporlanmaz (WITHHELD).")
     meta={"Desen": design, "Tür": TYPES_TR[type_], "Yöntem": METHODS_TR.get(method, "—"),"Sentetik ağırlık (P)": r.get("w1", "—"), "Bilimsel durum": lbl}
+    if conditional_eg is True:
+        if design!="EG" or type_!="linear" or degree is not None or ci_profile is not None:
+            raise ValueError("Conditional EG linear intervals require independent groups, no smoothing and no population-certified interval selection.")
+        se=np.asarray(tab.get("SEE (analitik, EG)",[]),float)
+        point=tab["y_eşdeğeri"].to_numpy(float)
+        if se.shape!=point.shape or not np.isfinite(se).all() or np.any(se<0) or not np.isfinite(point).all():
+            raise ValueError("Matched analytical EG SEE unavailable.")
+        note="Pointwise asymptotic 95% Wald intervals conditional on independent identically distributed sampling within equivalent populations, finite nonzero score variances and the unsmoothed linear delta-method SEE. Finite-sample coverage and simultaneous bands unverified."
+        tab["%95 GA alt"]=point-1.96*se;tab["%95 GA üst"]=point+1.96*se
+        tab["Method"]=note
+        meta["Conditional_interval"]=note
+        warnings=[w for w in warnings if w!="SEE bağımsız eşdeğer gruplar için analitiktir; güven aralığı kapsaması doğrulanmadığından GA raporlanmaz."]
+        warnings.append(note)
     if ci_profile is not None:
         from core.equating_intervals import intervals
         ci=intervals(fx,fy,ci_profile,independent_population=independent_population)
@@ -355,6 +368,9 @@ def render_ctt():
             st.dataframe(population(ci_profile),hide_index=True)
             independent_population=st.checkbox("Gruplar bağımsız; gerçek popülasyon puan dağılımları bu tablodakilerle aynıdır.",key="eq_ctt_ci_assumptions")
             st.warning("Bu varsayımlar örneklemden doğrulanamaz. GA yalnız eşit N300/1000 ve gösterilen popülasyonlarda doğrulandı.")
+    conditional_eg=False
+    if design=="EG" and type_=="linear" and degree is None and ci_profile is None:
+        conditional_eg=st.checkbox("Koşullu asimptotik GA: gruplar bağımsız, grup içi örnekleme i.i.d. ve popülasyonlar eşdeğer; sonlu örneklem kapsaması doğrulanmadı.",key="eq_conditional_eg")
     frequency_profile=False;frequency_population=False;frequency_seed=None
     if design=="SG"and type_ in("linear","equipercentile")and degree is None and kx==ky==7:
         from core.frequency_qualified_intervals import population
@@ -374,7 +390,7 @@ def render_ctt():
         st.session_state["eq_ctt_requested"] = True
     if not st.session_state.get("eq_ctt_requested"):
         return
-    args = (design, type_, method, w1, degree, kx, ky, kv, internal, kernel,ci_profile,independent_population,frequency_profile,frequency_population,frequency_seed)
+    args = (design, type_, method, w1, degree, kx, ky, kv, internal, kernel,ci_profile,independent_population,frequency_profile,frequency_population,frequency_seed,conditional_eg)
     try:
         from core.equating_shared_uncertainty import _fingerprint
         from core.equating_intervals import fingerprint as ci_fingerprint

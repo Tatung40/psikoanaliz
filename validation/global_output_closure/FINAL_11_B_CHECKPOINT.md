@@ -1,0 +1,1 @@
+Base f8516e9b420bb4b794ca09c9ebf0bbd728e5ffcf. One conditional EG-linear candidate, ten withheld; no verified new recovery until automatic CI passes. IDs/import inventory invariance checked. No fits, simulations or upstream changes. Stop after publication; no CI polling.
