@@ -1,5 +1,7 @@
 name: Phase 2 bounded actual 4PL validation
 on:
+  pull_request:
+    paths: ['validation/performance/batched_4pl_candidate.py', 'validation/performance/validate_batched_4pl.py', '.github/workflows/performance-phase2.yml']
   push:
     branches: ['performance/phase2-4pl']
     paths: ['validation/performance/batched_4pl_candidate.py', 'validation/performance/validate_batched_4pl.py', '.github/workflows/performance-phase2.yml']

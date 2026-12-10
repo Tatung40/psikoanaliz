@@ -48,7 +48,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.11', cache: pip}
       - run: python -m pip install -r requirements.txt playwright
-      - run: python -m playwright install --with-deps chromium
+      - run: sudo apt-get update && python -m playwright install --with-deps chromium
       - name: Real RSM first-click MAP and method-switch exports
         run: python validation/global_output_batch2/browser.py batch2-browser
       - uses: actions/upload-artifact@v4
