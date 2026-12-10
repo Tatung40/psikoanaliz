@@ -1,0 +1,34 @@
+name: Phase 2 bounded actual 4PL validation
+on:
+  push:
+    branches: ['performance/phase2-4pl']
+    paths: ['validation/performance/batched_4pl_candidate.py', 'validation/performance/validate_batched_4pl.py', '.github/workflows/performance-phase2.yml']
+permissions: {contents: read}
+jobs:
+  d4:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 2}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - name: Install pinned optimizer ABI and existing application requirements
+        run: pip install -r requirements.txt 'scipy==1.15.3' 'numpy==2.2.6'
+      - name: Registered D4 only; source, full trajectories, outputs and paired end-to-end gates
+        run: python validation/performance/validate_batched_4pl.py
+      - name: Ensure evidence and scientific source remain unchanged
+        if: always()
+        run: git diff --exit-code -- core validation/evidence validation/SOURCE_AMENDMENTS.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase2-4pl-d4
+          path: performance-phase2-output/
+          if-no-files-found: error
+          retention-days: 90
