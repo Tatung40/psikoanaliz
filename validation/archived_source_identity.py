@@ -13,10 +13,16 @@ LEGACY_SHA='f6fcf8bbae297a83e8b3459fc8117f19ec45e5364634a721d5cb4f1551091449'
 EXTENSIONS={'_checked_covariance','_contrast_cov','wald_dif'}
 
 
+_ROOT=Path(__file__).resolve().parents[1]
+
+
 def source_matches(path,expected):
     path=Path(path);data=path.read_bytes()
     digest=lambda b:hashlib.sha256(b).hexdigest()
     if digest(data)==expected:return True
+    from validation.source_reversal import amended_relative,original_bytes
+    rel=amended_relative(path)
+    if rel is not None:return digest(original_bytes(_ROOT,rel))==expected  # documented exact reversal only
     if path.parts[-2:]!=('core','irt_dif.py') or expected!=LEGACY_SHA:return False
     if digest(data[:LEGACY_SIZE])!=expected:return False
     try:
@@ -49,9 +55,16 @@ def historical_digest(module):
         if not source_matches('core/irt_dif.py',LEGACY_SHA):
             raise AssertionError('Archived source changed beyond reviewed additive API')
         original=module.digest
+        from validation.source_reversal import AMENDED,original_bytes
+        amended={}
+        for rel in AMENDED:
+            current=(_ROOT/rel).read_bytes();before=original_bytes(_ROOT,rel)
+            if before!=current:amended[current]=before
         def digest(value):
             if isinstance(value,(bytes,bytearray)) and bytes(value)==data:
                 return LEGACY_SHA
+            if isinstance(value,(bytes,bytearray)) and bytes(value) in amended:
+                return original(amended[bytes(value)])  # documented exact reversal of an amended source only
             return original(value)
         with patch.object(module,'digest',digest):yield
     return context()

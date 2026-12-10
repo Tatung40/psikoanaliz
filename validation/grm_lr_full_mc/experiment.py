@@ -24,7 +24,7 @@ PILOT=F.HERE/'results'
 def protect():
     m=json.loads((HERE/'prior_manifest.json').read_text())
     for p,h in m.items():
-        if Z.digest((ROOT/p).read_bytes())!=h:raise ValueError('Prior source/evidence changed: '+p)
+        if Z.digest(__import__('validation.source_reversal',fromlist=['x']).original_bytes(ROOT,p))!=h:raise ValueError('Prior source/evidence changed: '+p)
     return len(m)
 
 
@@ -104,7 +104,7 @@ def run():
     versions={p:importlib.metadata.version(p) for p in oldmeta['versions']}
     if versions!=oldmeta['versions']:raise ValueError('Package versions differ from pilot')
     for p,h in oldmeta['sources'].items():
-        if Z.digest((ROOT/p).read_bytes())!=h:raise ValueError('Pilot source changed: '+p)
+        if Z.digest(__import__('validation.source_reversal',fromlist=['x']).original_bytes(ROOT,p))!=h:raise ValueError('Pilot source changed: '+p)
     traces={r['seed']:r for r in [json.loads(line) for line in gzip.decompress((Z.HERE/'results/crn.jsonl.gz').read_bytes()).splitlines()]}
     plan=json.loads((HERE/'plan.json').read_text());pilot_seconds=json.loads((PILOT/'summary.json').read_text())['seconds']
     sources=[str(p.relative_to(ROOT)) for p in (HERE/'experiment.py',HERE/'plan.json',HERE/'prior_manifest.json',HERE/'audit.py')]

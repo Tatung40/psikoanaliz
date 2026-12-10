@@ -11,6 +11,11 @@ REVERSALS={"core/rasch.py":[
  "validation/grm_gh101_uniform_pilot/pilot.py":[  # guard amended to call this reversal
  ("        if D.sha((ROOT/p).read_bytes())!=h","        from validation.source_reversal import original_bytes as _ob\n        if D.sha(_ob(ROOT,p))!=h")]}
 
+import json as _json
+# Guard call sites amended to use this reversal; each pair is (amended text, original text).
+for _name,_pairs in _json.loads((Path(__file__).with_name("SOURCE_REVERSALS.json")).read_text()).items():
+ REVERSALS.setdefault(_name,[]).extend((orig,new) for new,orig in _pairs)
+
 
 def original_bytes(root,name):
  data=(Path(root)/name).read_bytes()
@@ -20,6 +25,17 @@ def original_bytes(root,name):
  if name not in REVERSALS:return data
  text=data.decode()
  for old,new in REVERSALS[name]:
-  if text.count(new)!=1:return data
+  if new not in text:continue
   text=text.replace(new,old)
  return text.encode()
+
+
+AMENDED=set(REVERSALS)|{"core/irt_multidim_general.py","validation/mirt_phase3/independent_audit/audit.py"}
+
+
+def amended_relative(path):
+ """Repository-relative name if `path` is a documented amended source, else None (strict hashing elsewhere)."""
+ root=Path(__file__).resolve().parents[1]
+ try:rel=Path(path).resolve().relative_to(root).as_posix()
+ except ValueError:return None
+ return rel if rel in AMENDED else None

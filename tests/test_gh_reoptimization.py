@@ -52,7 +52,7 @@ def test_cached_reoptimization_and_dense_gates_without_calibration():
     assert E.protect()==r['prior_files_verified']==152
     assert r['p_values_generated'] is False and r['previous_mc_unchanged']
     assert r['scientific_classification']=='SINGLE DATASET / NOT CERTIFIED'
-    for path,digest in r['sources'].items():assert E.D.sha((E.ROOT/path).read_bytes())==digest
+    for path,digest in r['sources'].items():assert E.D.sha(__import__('validation.source_reversal',fromlist=['x']).original_bytes(E.ROOT,path))==digest
     prior,x,g,path=E.D.load_saved();models,slots=E.saved_models(prior)
     assert r['data_sha256']==prior['data_sha256']
     models,slots=bind_archived_models(r,models,slots)

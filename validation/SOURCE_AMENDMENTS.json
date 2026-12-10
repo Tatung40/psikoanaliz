@@ -400,6 +400,21 @@
           "scopes": "No status, gate, R evidence or 699-cell change."
         }
       }
+    ],
+    "core/dif_lord_rasch.py": [
+      {
+        "from_sha256": "38b8fa5006763869b06c1f8eb4e1dc8f1005887a",
+        "to_sha256": "1f072ef3a296ec7e52b90e8ad8a8bb6cfcc8b0e8",
+        "digest": "git blob (sha1)",
+        "branch": "performance/phase1-measurement",
+        "changes": [
+          "reference_valid() verifies its pinned production sources on documented exact reversals (validation/source_reversal.py) so the recorded core/rasch.py eta-reuse amendment does not disable the validated Lord-Rasch path; ImportError fails closed."
+        ],
+        "evidence_impact": {
+          "reversal": "validation/SOURCE_REVERSALS.json restores the original bytes exactly.",
+          "scopes": "No numerical, status, gate or 699-cell change; unrelated sources still hashed strictly."
+        }
+      }
     ]
   }
 }
