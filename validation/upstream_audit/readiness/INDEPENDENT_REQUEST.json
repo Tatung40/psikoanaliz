@@ -1,16 +1,16 @@
 {
-  "revision": 3,
-  "previous_failed_run": 48436073574,
-  "scope": [
+  "revision": 4,
+  "previous_run": 48439263032,
+  "tests": [
     "U3",
-    "U4",
-    "U5"
+    "U4"
   ],
-  "strategy": "Exact pinned source, no AST matching; independent processes and individual artifacts; strict aggregate failure",
   "preserved_PASS": [
     "U1",
     "U2",
+    "U5",
     "U12"
   ],
+  "installations": 1,
   "status": "PENDING_AUTOMATIC_CI"
 }

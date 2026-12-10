@@ -1,3 +1,3 @@
-# One decisive direct-source attempt
+# Shared installation checkpoint
 
-CI 48436073574 failed its AST hit assertion. AST edits retired. Pin mirt 1.48 and source blob 1ff42ae138b70197c4f57556f3f0a5cc320b011b; compare installed method body before patch, assert unique literal replacement and reversibility, archive installed/patched source. Run U3/U4/U5 in separate processes, archive every outcome and fail aggregate on any unresolved assertion. All scientific tolerances unchanged. U1/U2/U12 PASS evidence untouched and not rerun. New results await automatic CI; no polling.
+U5 PASS permanently archived in U5_PASS_run48439263032.json: order_gap=0, reference_gap=0; legacy helper only. U1/U2/U12 evidence unchanged and not rerun. U3/U4 previously failed on locked namespace mutation. Apply exact pinned mirt 1.48 source patches before one shared installation/loading. Assert source identity and reversible changes. Test U3/U4 independently against original baseline and shared patched library; always archive each result, fail on any unresolved assertion. All numerical thresholds unchanged. Automatic CI pending; no polling.

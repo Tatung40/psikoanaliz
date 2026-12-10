@@ -7,7 +7,7 @@ permissions: {contents: read}
 jobs:
   remaining:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: r-lib/actions/setup-r@v2
@@ -16,7 +16,7 @@ jobs:
         with: {packages: "any::mirt\nany::jsonlite"}
       - name: Only unverified fixed-parameter and legacy-patch regressions
         working-directory: validation/upstream_audit/readiness
-        run: python3 run_direct_source.py
+        run: python3 run_shared_install.py
       # U12 passed all 12 cases under GCC and clang in run 48435428198; do not repeat.
       - uses: actions/upload-artifact@v4
         if: always()

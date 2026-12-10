@@ -1,0 +1,20 @@
+{
+  "run": 48439263032,
+  "source_commit": "ac1a8747ec3fccf4569328525e400749b26d3d4f",
+  "result": {
+    "returncode": 0,
+    "result": {
+      "id": "U5",
+      "mirt": "1.48",
+      "passed": true,
+      "U5": {
+        "scope": "legacy helper ONLY; no demonstrated compiled public API defect",
+        "patched": 0.382651532062086,
+        "independent": 0.382651532062086,
+        "order_gap": 0,
+        "reference_gap": 0
+      }
+    }
+  },
+  "reuse": "Permanent PASS. Legacy helper only; public compiled impact unproven. Never rerun in U3/U4 workflow."
+}
