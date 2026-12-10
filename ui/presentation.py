@@ -712,6 +712,8 @@ def install():
     """Idempotent; patches DeltaGenerator (columns, containers, sidebar) and the st.* shortcuts.
     Called at the top of every script run, which also starts a fresh duplicate-notice scope."""
     _MESSAGE_STATE.set((set(), set()))
+    from ui.i18n import install as _install_i18n
+    _install_i18n()  # innermost display localization; this layer keeps seeing canonical text
     from streamlit.delta_generator import DeltaGenerator
     for name in ("caption", "warning"):
         _ORIG.setdefault(name, getattr(getattr(DeltaGenerator, name), "__wrapped__", getattr(DeltaGenerator, name)))

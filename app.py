@@ -92,8 +92,12 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="auto"
 )
+from ui.i18n import install as _install_i18n
+_install_i18n()  # innermost presentation-only TR/EN layer (before presentation and academic capture)
 from ui.presentation import install as _install_presentation, essential as _essential
 _install_presentation()  # clean user-facing screens; technical notes: docs/UI_TECHNICAL_NOTES.md
+from ui.i18n import render_language_selector
+_ui_locale = render_language_selector(st)
 
 
 def download_table_pair(frame, basename, label, key):
@@ -130,7 +134,7 @@ PRIVACY_DISCLOSURE = (
 def clear_active_analysis_session():
     next_nonce = int(st.session_state.get('privacy_upload_nonce', 0)) + 1
     for name in list(st.session_state.keys()):
-        if name not in ('nav_page', 'privacy_upload_nonce'):
+        if name not in ('nav_page', 'privacy_upload_nonce', '_presentation_locale'):
             del st.session_state[name]
     st.session_state['privacy_upload_nonce'] = next_nonce
 

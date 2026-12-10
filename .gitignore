@@ -63,3 +63,4 @@ $RECYCLE.BIN/
 temp/
 private/
 confidential/
+i18n-coverage.json

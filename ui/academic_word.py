@@ -23,7 +23,7 @@ WIDGETS={'selectbox','multiselect','radio','checkbox','toggle','slider','select_
          'number_input','text_input','text_area','date_input','file_uploader','data_editor'}
 DISPLAY={'dataframe','table','metric','pyplot','plotly_chart','json','markdown','caption',
          'header','subheader','title','warning','error','info','success','download_button'} | OUTPUTS
-PRESENTATION=re.compile(r'(?:^python_mirt_person_method_|^rsm_person_method$|output_|chart_|show_|plot_|report_|theta_range|theta_min|theta_max|theta_points|curve_item|crc_item|empirical_item|extra_kind|extra_items|extras_)')  # derived scoring/display selectors: never refit
+PRESENTATION=re.compile(r'(?:^_presentation_locale$|^python_mirt_person_method_|^rsm_person_method$|output_|chart_|show_|plot_|report_|theta_range|theta_min|theta_max|theta_points|curve_item|crc_item|empirical_item|extra_kind|extra_items|extras_)')  # derived scoring/display selectors: never refit
 
 
 def _digest(value):
@@ -121,6 +121,8 @@ def _observe(name,args,kwargs,original):
 
 def _install():
     from streamlit.delta_generator import DeltaGenerator
+    from ui.i18n import install as _install_i18n
+    _install_i18n()  # innermost; capture records canonical labels, keys and values
     sys.__dict__['_academic_screen_dispatch']=_observe
     for obj in (st,DeltaGenerator):
         for name in WIDGETS|DISPLAY:
