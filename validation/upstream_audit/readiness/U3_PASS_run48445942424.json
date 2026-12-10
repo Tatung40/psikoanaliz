@@ -1,0 +1,91 @@
+{
+  "run": 48445942424,
+  "artifact": 16354136809,
+  "source": "7d0194e5acdc537fe4be39736ae856a52d00cb60",
+  "digest": "sha256:7e17d1b90bb60f340f73c8cb9a1d85e7a124cd21d3b5a0bf11d9568ab444f29d",
+  "artifact_expires": "2027-03-10T01:09:06Z",
+  "permanent_numeric_evidence": {
+    "U3": {
+      "baseline": {
+        "returncode": 0,
+        "result": {
+          "id": "U3",
+          "phase": "baseline",
+          "mirt": "1.48.7",
+          "library": "/home/runner/work/psikoanaliz/psikoanaliz/validation/upstream_audit/readiness/baseline-lib/mirt",
+          "passed": true,
+          "fixture": [
+            {
+              "theta": -0.173616645181113,
+              "logLik": -2.96445264217223,
+              "information": 1.54693494103242,
+              "slope": 8.54871728961371e-9
+            },
+            {
+              "theta": 0.614282472627363,
+              "logLik": -2.54544506402248,
+              "information": 1.47594906563242,
+              "slope": 8.54871728961371e-9
+            }
+          ]
+        }
+      },
+      "patched": {
+        "returncode": 0,
+        "result": {
+          "id": "U3",
+          "phase": "patched",
+          "mirt": "1.48.7",
+          "library": "/home/runner/work/psikoanaliz/psikoanaliz/validation/upstream_audit/readiness/patched-lib/mirt",
+          "passed": true,
+          "fixture": [
+            {
+              "theta": -0.173616645181113,
+              "logLik": -2.96445264217223,
+              "information": 1.54693494103242,
+              "slope": 8.54871728961371e-9
+            },
+            {
+              "theta": 0.614282472627363,
+              "logLik": -2.54544506402248,
+              "information": 1.47594906563242,
+              "slope": 8.54871728961371e-9
+            }
+          ],
+          "raw": [
+            [
+              -0.173617161156784,
+              0.803988214537056
+            ],
+            [
+              0.614282002910511,
+              0.823131590108085
+            ]
+          ],
+          "patched": [
+            [
+              -0.173617161156784,
+              0.859652034968125
+            ],
+            [
+              0.614282002910511,
+              0.851689442501476
+            ]
+          ],
+          "expected_reference": [
+            0.859652034968125,
+            0.851689442501476
+          ],
+          "U3": {
+            "unpatched_equals_observed": true,
+            "original_expected_error": 0.0556638204310693,
+            "patched_expected_error": 0,
+            "theta_gap": 0
+          }
+        }
+      }
+    }
+  },
+  "binary_zip_copied": false,
+  "limitation": "Connector cannot download/store binary ZIP; manifest and full emitted numeric results archived in Git."
+}
