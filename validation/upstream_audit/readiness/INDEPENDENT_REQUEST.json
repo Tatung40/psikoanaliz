@@ -1,21 +1,12 @@
 {
-  "revision": 1,
-  "base": "d0a95efc6c4370f942b565f08313b4b9dc3132f2",
-  "scope": [
-    "U3 fixed-parameter S4-method regression",
-    "U4 nominal finite-MLE regression + ordinal controls",
-    "U5 legacy-helper patch only",
-    "U12 exact-v3 synthetic inner-PGTOL/failure/scale/restoration coverage"
+  "revision": 2,
+  "previous_run": 48435428198,
+  "unresolved": [
+    "U3",
+    "U4",
+    "U5"
   ],
-  "reused_successes": [
-    48121141025,
-    48430351053
-  ],
-  "no_item_calibration": true,
-  "no_simulation": true,
-  "no_R_rebuild": true,
-  "no_battery": true,
-  "no_upstream_submission": true,
-  "no_main_change": true,
+  "U12": "PASS: 12 exact-v3 cases each GCC/clang; reused, no rerun",
+  "fix": "U3 AST has two NULL response.pattern recursions; target complete-pattern item_weights symbol, retain hits==1. Traverse postorder to avoid revisiting inserted U4 assignment.",
   "new_results": "PENDING_AUTOMATIC_CI"
 }

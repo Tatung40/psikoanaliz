@@ -9,10 +9,9 @@ record <- function(id, value) {
     cat(id, " verified\n")
 }
 edit <- function(e, rule) {
-    e <- rule(e)
     if(is.call(e)) for(i in seq_along(e)[-1L])
         if(!identical(e[[i]], quote(expr=))) e[[i]] <- edit(e[[i]], rule)
-    e
+    rule(e) # postorder: never revisit nodes inserted by a repair
 }
 method0 <- methods::selectMethod("fscores.internal", "SingleGroupClass")
 patch_method <- function(rule) {
@@ -58,6 +57,7 @@ obs <- fscores(mod,response.pattern=pats,method="ML",expected.info=FALSE)
 u3 <- patch_method(function(e) {
     if(is.call(e) && identical(e[[1L]],as.name("fscores")) &&
        "response.pattern" %in% names(e) && is.null(e[["response.pattern"]]) &&
+       identical(e[["item_weights"]],as.name("item_weights")) &&
        !("expected.info" %in% names(e))) e$expected.info <- as.name("expected.info")
     e
 })
