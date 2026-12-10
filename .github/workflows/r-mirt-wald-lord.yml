@@ -29,6 +29,8 @@ jobs:
         with:
           python-version: '3.11'
           cache: pip
+      - name: Existing Python dependencies
+        run: python -m pip install -r requirements.txt
       - name: Verify immutable free-SD Rasch evidence or request actual R
         id: rasch
         run: python validation/lord_rasch_free_scale/verify_reference.py
@@ -46,8 +48,6 @@ jobs:
             any::digest
             any::numDeriv
           cache-version: 1
-      - name: Existing Python dependencies
-        run: python -m pip install -r requirements.txt
       - name: Targeted free-SD covariance and policy checks
         run: python -m pytest -q tests/test_lord_rasch_free_scale.py tests/test_lord_1pl_policy.py
       - name: Exactly one Python calibration per group and density
