@@ -49,3 +49,25 @@ This PR is a measurement checkpoint; zero production improvements are applied wi
 699 canonical IDs/statuses, independent R evidence, original estimands/thresholds, missing-data behavior,
 TR/EN localization, canonical cache keys and reproducibility/export code stay byte-unchanged.
 No full-suite rerun is manually triggered. After publication, stop without polling.
+
+## Verified lookup optimization — run48502332159
+
+Actual measured workload: baseline median .108439738 seconds, candidate .001301883 seconds,
+10902/10902 output/exception comparisons equal. Ratio83.293 is lookup-only, not app latency.
+Permanent emitted evidence/digest: validation/performance/LOOKUP_EVIDENCE.json.
+
+Production label() now uses a module-local immutable catalog index with setdefault:
+first duplicate wins exactly as the old full scan. Unusual non-string inputs retain the original
+equality/exception path. No translations, templates, numerical calculations, canonical keys,
+data values, sampling assumptions or scientific statuses change. One index is built per module
+load, never per lookup or rerun. Keys/values reference existing catalog strings.
+
+Followup measurements report construction time, Python peak and retained dictionary overhead
+separately; no hidden amortization claim. Four actual production entry points (table frame,
+CSV, XLSX and DOCX localization) are profiled on one deterministic display fixture against
+the original source on the same runner. Numerical/user data and semantic export contents must
+match exactly. No model fitting, broad scientific profiling or repeat of the completed timing
+experiment. Expensive cold/warm application routes remain outside this bounded followup.
+Further optimizations require actual hotspot evidence; none are guessed.
+
+Automatic followup is PENDING. Stop after push; no polling.

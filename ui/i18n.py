@@ -25,6 +25,13 @@ LANGUAGE_KEY = "_presentation_locale"
 LANGUAGES = ("tr", "en")
 _FLAG = "__i18n__"
 
+# Immutable catalog: retain FIRST key, including duplicate Turkish labels.
+_LABEL_KEYS = {}
+for _key, _row in CATALOG.items():
+    if not _key.startswith("fmt."):
+        _LABEL_KEYS.setdefault(_row["tr"], _key)
+del _key, _row
+
 
 def language(state):
     value = state.get(LANGUAGE_KEY, "tr")
@@ -41,8 +48,11 @@ def t(key, locale="tr", **values):
 
 def label(canonical, locale="tr"):
     """Only call for developer-owned presentation labels, never user-supplied text."""
-    matches = [key for key, row in CATALOG.items() if row["tr"] == canonical and not key.startswith("fmt.")]
-    return t(matches[0], locale) if matches else canonical
+    if type(canonical) is not str:
+        matches = [key for key, row in CATALOG.items() if row["tr"] == canonical and not key.startswith("fmt.")]
+        return t(matches[0], locale) if matches else canonical
+    key = _LABEL_KEYS.get(canonical)
+    return t(key, locale) if key is not None else canonical
 
 
 def localized_frame(frame, column_keys, locale="tr"):

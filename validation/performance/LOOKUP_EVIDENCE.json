@@ -1,0 +1,30 @@
+{
+  "run": 48502332159,
+  "artifact": 16380428888,
+  "digest": "sha256:62366ca681e3a07f4b59f8f8ce8b209f8bdc1f9993e6d41feb9dd5d76c8283af",
+  "result": {
+    "equivalence_cases": 10902,
+    "lookup": {
+      "baseline": {
+        "seconds": [
+          0.10820430400000092,
+          0.10843973799999773,
+          0.10848525299999778
+        ],
+        "median_seconds": 0.10843973799999773,
+        "python_peak_bytes": 920
+      },
+      "candidate_index": {
+        "seconds": [
+          0.0013159990000026767,
+          0.0013018830000000037,
+          0.0012947590000003117
+        ],
+        "median_seconds": 0.0013018830000000037,
+        "python_peak_bytes": 848
+      }
+    },
+    "new_model_fits": 0
+  },
+  "scope": "83.3x lookup only; construction cost/memory and production-path profiling now pending."
+}
