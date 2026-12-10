@@ -1,0 +1,23 @@
+{
+  "base": "89eb351078de3cf79f8746ab18e9c031e6bfdeca",
+  "presentation": "Complete; not rerun",
+  "scope": [
+    "Rasch objective/gradient/observed information",
+    "IRT2PL",
+    "DIF2-group",
+    "native MIRT probabilities",
+    "GTheory matrix MoM",
+    "equating linear/equipercentile",
+    "CTT item statistics"
+  ],
+  "fit_budget": 0,
+  "simulations": 0,
+  "production_changes": 0,
+  "candidate": "Rasch duplicate eta allocation elimination: exact comparisons plus timings; benchmark-only until evidence",
+  "pending": "automatic bounded kernel profiles",
+  "limitations": [
+    "Not full EM/REML/calibration timing",
+    "No speedup claimed before actual output"
+  ],
+  "no_poll": true
+}
