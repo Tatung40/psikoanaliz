@@ -1,0 +1,15 @@
+{
+  "parent": "ed2c9e51383c97d3a6d275490f4dbc4634b2b727",
+  "verified_lookup_run": 48502332159,
+  "equivalent_cases": 10902,
+  "lookup_speedup_only": 83.293,
+  "production_optimization": "immutable first-match catalog index",
+  "pending": [
+    "construction time/memory",
+    "same-runner production frame/CSV/XLSX/DOCX profiling and equivalence"
+  ],
+  "model_fits": 0,
+  "science_changes": 0,
+  "status": "PENDING_AUTOMATIC_CI",
+  "no_poll": true
+}

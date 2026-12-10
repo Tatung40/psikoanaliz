@@ -79,10 +79,11 @@ def marginal_loglik(data, b, sd, points=41):
 def _objective(params, x1, x0, z, lw, n):
     b, log_sd = params[:-1], params[-1]
     sd = np.exp(log_sd)
-    lp = _person_loglik_on_grid(x1, x0, b, sd, z) + lw
+    eta = sd * z[:, None] - b[None, :]
+    lp = x1 @ log_expit(eta).T + x0 @ log_expit(-eta).T + lw
     norm = logsumexp(lp, axis=1)
     post = np.exp(lp - norm[:, None])                         # N x Q
-    p = expit(sd * z[:, None] - b[None, :])                    # Q x k
+    p = expit(eta)                                           # Q x k
     obs = x1 + x0
     # d/d eta_qi summed over persons: sum_n post_nq (x1_ni - obs_ni * p_qi)
     resid = post.T @ x1 - (post.T @ obs) * p                    # Q x k

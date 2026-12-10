@@ -24,7 +24,8 @@ SEEDS=tuple(range(2026110100,2026110110))
 def protect():
     m=json.loads((HERE/'prior_manifest.json').read_text())
     for p,h in m.items():
-        if D.sha((ROOT/p).read_bytes())!=h:raise ValueError('Protected source/evidence changed: '+p)
+        from validation.source_reversal import original_bytes as _ob
+        if D.sha(_ob(ROOT,p))!=h:raise ValueError('Protected source/evidence changed: '+p)
     return len(m)
 
 

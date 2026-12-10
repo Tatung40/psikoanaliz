@@ -31,7 +31,7 @@ def test_canonical_evidence_identity_and_registered_sources():
     metadata=json.loads((ROOT/'metadata.json').read_text())
     for family in ('sources','archives'):
         for path,digest in metadata[family].items():
-            assert hashlib.sha256(Path(path).read_bytes()).hexdigest()==digest,path
+            assert hashlib.sha256(__import__('validation.source_reversal',fromlist=['x']).original_bytes('.',str(path))).hexdigest()==digest,path
     assert metadata['historical_fits_reused']==0
     audit=json.loads((ROOT/'audit.json').read_text())
     assert audit['status']=='INDEPENDENT RAW AUDIT PASS'

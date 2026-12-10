@@ -1,0 +1,150 @@
+{
+  "run": 48507737830,
+  "artifact": 16384771890,
+  "digest": "sha256:d9d98beb52a22cd2e4442af400d80b6a94b553379790057a6c854abdb3fc2131",
+  "result": {
+    "head": "6b46a6b3002ae0ee079213f5b15e99e4d899b023",
+    "fixtures": {
+      "tests/fixtures/rasch/data_rasch_missing.csv": "284f14fd7aef4ae26200e941cca4aeeb527b6bc9b71eb2b20be1157ce3a33f4e",
+      "tests/fixtures/rasch/data_rasch_main.csv": "28eeaa125b23e1aaf87cfa88949a18f639c6c567ad4af4e20f03dffb740eb457",
+      "tests/fixtures/rasch/truth_rasch_missing.csv": "b5f6a9fd66f8d0c134410f733466c652928aaab0f7001a051c6e028d47623d67",
+      "validation/evidence/p5_browser/dif_binary.csv": "e57a06570d831222702288eb33d09a39ed088827211d3e6bbfd5557b0ca6b032",
+      "validation/gtheory_advanced/examples/multivariate.csv": "09c9366d73a14eab023a7e88a29dd287930f14d79f42a76871ac35a5aac06ba8",
+      "validation/equating/fixtures/ctt_eg.csv": "d2f3a41fc288eca63f8b8dd437d7423e57b67a1182947aaf0fd210942c5eb2de"
+    },
+    "ranked_within_bounded_workloads": [
+      {
+        "path": "CTT_item_statistics",
+        "first_call_s": 0.018807604999999228,
+        "warm_samples_s": [
+          0.01724474799999598,
+          0.017673193999996784,
+          0.017346271000000968
+        ],
+        "warm_median_s": 0.017346271000000968,
+        "python_peak_bytes": 543574,
+        "result_sha256": "cf6b6c9e25519eb60183c1d3c23ffafa61158822d15a396b0e95038d0ab37b49",
+        "passed": true
+      },
+      {
+        "path": "Rasch_observed_information",
+        "first_call_s": 0.006518213999996192,
+        "warm_samples_s": [
+          0.004992282000003456,
+          0.0051981129999987274,
+          0.0049453509999963785
+        ],
+        "warm_median_s": 0.004992282000003456,
+        "python_peak_bytes": 1046708,
+        "result_sha256": "187a5c61dfa27414f73ef85bebcd3589293424ce70e883fa84342bae1d399d6e",
+        "passed": true
+      },
+      {
+        "path": "GTheory_multivariate_MoM",
+        "first_call_s": 0.007018750000000296,
+        "warm_samples_s": [
+          0.0038038190000051486,
+          0.003611358999997094,
+          0.0033491530000020475
+        ],
+        "warm_median_s": 0.003611358999997094,
+        "python_peak_bytes": 617208,
+        "result_sha256": "02b753f690da3e1c86bfcbbc1252b76bc7c5b84d9418a8f1482f3562b161e4f2",
+        "passed": true
+      },
+      {
+        "path": "DIF_two_group_likelihood_gradient",
+        "first_call_s": 0.0007418689999951766,
+        "warm_samples_s": [
+          0.0005813869999968801,
+          0.0005730749999983686,
+          0.0005818380000022216
+        ],
+        "warm_median_s": 0.0005813869999968801,
+        "python_peak_bytes": 1005390,
+        "result_sha256": "5b3dec25c68118338e1071ef02541b260f9cf1624bcd7f92b284ce78a4ff4d39",
+        "passed": true
+      },
+      {
+        "path": "Rasch_objective_gradient",
+        "first_call_s": 0.0005118920000057869,
+        "warm_samples_s": [
+          0.00033920199999926126,
+          0.00034790499999814983,
+          0.0002926310000006538
+        ],
+        "warm_median_s": 0.00033920199999926126,
+        "python_peak_bytes": 1050766,
+        "result_sha256": "9657b9872e865ba856fbf3f37be00f8a354108fc53ba56ba3b3308989c5b126c",
+        "passed": true
+      },
+      {
+        "path": "Rasch_candidate_eta_reuse",
+        "first_call_s": 0.0003279440000056866,
+        "warm_samples_s": [
+          0.000237498000004166,
+          0.0002233169999996676,
+          0.0002384399999968423
+        ],
+        "warm_median_s": 0.000237498000004166,
+        "python_peak_bytes": 1042368,
+        "result_sha256": "9657b9872e865ba856fbf3f37be00f8a354108fc53ba56ba3b3308989c5b126c",
+        "passed": true
+      },
+      {
+        "path": "Equating_equipercentile",
+        "first_call_s": 0.00013596500000545575,
+        "warm_samples_s": [
+          0.00007962000000105718,
+          0.00007538300000220488,
+          0.0000729399999954694
+        ],
+        "warm_median_s": 0.00007538300000220488,
+        "python_peak_bytes": 14286,
+        "result_sha256": "fd7bcfe6422c9ce9864d6938814bb3799bea8f4613fe4bf638ec3f397078b47c",
+        "passed": true
+      },
+      {
+        "path": "MIRT_native_probability_GH225",
+        "first_call_s": 0.00011476299999912953,
+        "warm_samples_s": [
+          0.000043226000002505316,
+          0.00003257999999561889,
+          0.00003193799999934299
+        ],
+        "warm_median_s": 0.00003257999999561889,
+        "python_peak_bytes": 54921,
+        "result_sha256": "2468e5ce5cf6e17860318beecb2af98d0bdf8b38d18ed3eb02542503c8b588f2",
+        "passed": true
+      },
+      {
+        "path": "Equating_linear",
+        "first_call_s": 0.000052188999994484675,
+        "warm_samples_s": [
+          0.000015253000000825523,
+          0.000011657000001719098,
+          0.000013551000002109959
+        ],
+        "warm_median_s": 0.000013551000002109959,
+        "python_peak_bytes": 6015,
+        "result_sha256": "35ccbd2fcafc480c8c1a1d1877163f88dbf29f84dc0c10f3905aacee41f19d67",
+        "passed": true
+      }
+    ],
+    "candidate_exact_checks": 44,
+    "new_fits": 0,
+    "simulations": 0,
+    "production_changes": 0,
+    "process_peak_rss_KiB": 245440,
+    "limits": [
+      "First call after imports, not whole-application startup.",
+      "Fixed parameter kernels do not measure EM iteration counts or optimizer convergence.",
+      "Workload sizes differ; rankings are not whole-app resource shares.",
+      "G-Theory MoM only; REML fit not rerun. MIRT probability kernel, not full calibration.",
+      "tracemalloc excludes most native allocation. No independent R proof replaced.",
+      "No raw responses, person scores or posterior matrices archived.",
+      "Candidate removes duplicate eta construction but remains benchmark-only until measured."
+    ]
+  },
+  "scope": "Measured fixed-input kernel only; 44 exact candidate comparisons. Full fit performance and unchanged R contracts pending."
+}

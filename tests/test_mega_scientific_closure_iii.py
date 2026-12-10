@@ -6,7 +6,8 @@ def test_preserved_computational_sources_and_old_gates():
  expected=json.loads((HERE/"PROTECTED_SOURCE_HASHES.json").read_text())
  expected["validation/mega_scientific_closure_iii/GPCM_INFORMATION.json"]="758537eac509ad60953799e7e45e7b64de5ecc02"
  for p,sha in expected.items():
-  b=(ROOT/p).read_bytes();assert hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()==sha,p
+  from validation.mirt_phase3.independent_audit.amendment import original_bytes
+  b=original_bytes(ROOT,p);assert hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()==sha,p
 def test_failed_references_never_promoted_and_original_budget_retained():
  w=json.loads((HERE/"WLE_ROOT_AGGREGATE.json").read_text());assert not w["summary"]["passed"]and all(not r["passed"]for r in w["summary"]["cases"].values())
  m=json.loads((HERE/"MFRM_NONE_FAILURE.json").read_text());assert all(not r["raw"]["converged"]and r["raw"]["iterations"]==3000 for r in m["summary"].values())

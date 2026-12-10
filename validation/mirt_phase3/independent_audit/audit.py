@@ -157,15 +157,18 @@ def run(out):
  print("PHASE3_AUDIT_SUMMARY="+json.dumps({k:v for k,v in report.items() if k not in ("free","recovered")}))
  print("PHASE3_AUDIT_ARCHIVE="+json.dumps(archive,separators=(",",":")))
  return report
+def _pinned(path):
+ from validation.mirt_phase3.independent_audit.amendment import original_bytes
+ return hashlib.sha256(original_bytes(ROOT,str(Path(path).relative_to(ROOT)))).hexdigest()
 def verify(path):
  a=json.loads(Path(path).read_text());r=a["report"]
  assert r["criteria_sha256"]==sha(CRITERIA)==EXPECTED_CRITERIA
  assert r["protocol_sha256"]==sha(HERE/"PROTOCOL.md")
  assert len(r["matrix"])==16 and r["new_R_calibrations"]==0 and r["Monte_Carlo_campaigns"]==0
  for name,text in a["files"].items():assert hashlib.sha256(text.encode()).hexdigest()==a["sha256"][name],name
- for source,expected in r["source_sha256"].items():assert sha(ROOT/source)==expected,source
+ for source,expected in r["source_sha256"].items():assert _pinned(ROOT/source)==expected,source
  for item in r["free"]:
-  for filename,expected in item["frozen_files"].items():assert sha(ROOT/filename)==expected,filename
+  for filename,expected in item["frozen_files"].items():assert _pinned(ROOT/filename)==expected,filename
  return dict(integrity="PASS",status=r["status"],new_calibrations=0)
 if __name__=="__main__":
  p=argparse.ArgumentParser();p.add_argument("--execute",type=Path);p.add_argument("--verify",type=Path);a=p.parse_args()

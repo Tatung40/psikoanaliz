@@ -1,0 +1,35 @@
+name: Phase 1 bounded performance measurements
+on:
+  pull_request:
+    paths: ['core/rasch.py', 'validation/performance/compute_phase1.py', 'validation/performance/rasch_fit_verify.py', '.github/workflows/performance-phase1.yml']
+permissions: {contents: read, actions: read}
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 2}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: phase1-performance
+          run-id: 48507737830
+          github-token: ${{ github.token }}
+          path: prior-compute
+      - name: Read archived exact exception and existing CTT profile
+        run: python validation/performance/resume_compute.py
+      - name: Only unresolved 2PL benchmark; errors emitted to stderr
+        run: python validation/performance/compute_phase1.py --only IRT_2PL_likelihood_gradient
+      - name: Complete and missing Rasch R contracts, bitwise full-output equivalence and paired fit performance
+        if: ${{ !cancelled() }}
+        run: python validation/performance/rasch_fit_verify.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: phase1-performance, path: performance-output/}

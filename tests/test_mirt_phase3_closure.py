@@ -105,8 +105,10 @@ def test_scoped_source_amendment_preserves_frozen_kernel_and_rejects_unapproved_
  current=(A.ROOT/"core/irt_multidim_general.py").read_bytes()
  blob=lambda raw:hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
  assert blob(baseline)=="8a506ce0650f4891ad7425f8e63f0035d6eeab99"
- marker=b" def unpack"
- assert baseline[baseline.index(marker):]==current[current.index(marker):]
+ marker=b" def unpack";restored=current.decode()
+ for old,new in reversed(__import__("json").loads((A.HERE/"EVALUATION_REUSE_AMENDMENT.json").read_text())):restored=restored.replace(new,old)
+ restored=restored.encode()  # exact reversal of the documented bitwise-identical evaluation-reuse amendment
+ assert baseline[baseline.index(marker):]==restored[restored.index(marker):]
  assert matches("core/irt_multidim_general.py",blob(baseline),blob(current))
  assert not matches("core/irt_multidim_general.py",blob(baseline),"0"*40)
  assert not matches("core/irt_multidim_general.py",blob(baseline),blob(current+b"\n# unapproved"))

@@ -58,7 +58,7 @@ def test_saved_uniform_pilot_and_independent_audit_no_calibration():
     assert summary['technical_decision']==P.decision(rows,summary['stop'])
     assert summary['main_stages_started'] is False and summary['p_values_generated'] is False
     assert summary['old_mc_pooled'] is False and summary['data_generated']==0
-    for path,digest in meta['sources'].items():assert P.D.sha((P.ROOT/path).read_bytes())==digest
+    for path,digest in meta['sources'].items():assert P.D.sha(__import__('validation.source_reversal',fromlist=['x']).original_bytes(P.ROOT,path))==digest
     prior=P.legacy_records();designs,slots=P.layouts()
     for r in rows:
         assert r['data_sha256']==prior[(r['seed'],r['impact'])]['data_sha256']

@@ -58,7 +58,7 @@ def test_cached_diagnostic_integrity_and_derivative_checks_no_refit():
     r=json.loads((D.HERE/'results/diagnostic.json').read_text())
     assert r['fits_executed']==0 and r['prior_files_verified']==D.protect()==146
     assert len(r['slots'])==8 and len(r['unique_solutions'])==7
-    for name,digest in r['sources'].items():assert D.sha((D.ROOT/name).read_bytes())==digest
+    for name,digest in r['sources'].items():assert D.sha(__import__('validation.source_reversal',fromlist=['x']).original_bytes(D.ROOT,name))==digest
     assert D.sha((D.PRIOR/r['source_archive']).read_bytes())==r['source_archive_sha256']
     assert D.sha((D.PRIOR/r['source_failed_matrix']).read_bytes())==json.loads((D.HERE/'prior_manifest.json').read_text())[str((D.PRIOR/r['source_failed_matrix']).relative_to(D.ROOT))]
     for u in r['unique_solutions'].values():

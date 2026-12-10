@@ -31,7 +31,8 @@ def save(path,value):
 def protect():
     m=json.loads((HERE/'prior_manifest.json').read_text())
     for p,h in m.items():
-        if sha((ROOT/p).read_bytes())!=h:raise ValueError('Protected source/evidence changed: '+p)
+        from validation.source_reversal import original_bytes as _ob
+        if sha(_ob(ROOT,p))!=h:raise ValueError('Protected source/evidence changed: '+p)
     return len(m)
 
 

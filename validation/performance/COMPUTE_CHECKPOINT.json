@@ -1,0 +1,13 @@
+{
+  "parent": "16b82011603b6b2246dcd7464f248b3b4d46a846",
+  "production_optimization": "general MIRT evaluation reuse ~1.9x, bitwise; documented amendment",
+  "new_verification": "complete/missing full-analysis exact comparison plus existing R loglik/estimates/SE assertions",
+  "software_fit_calls": 4,
+  "R_refits": 0,
+  "harness_fix": "2PL parameters bound explicitly; exceptions printed",
+  "reuse": "Nine passed computational profiles are downloaded, not rerun; existing CTT profile inspected",
+  "scientific_threshold_changes": 0,
+  "status": "PENDING_AUTOMATIC_CI",
+  "no_poll": true,
+  "handover": "docs/PERFORMANCE_PHASE2_CODEX.md"
+}

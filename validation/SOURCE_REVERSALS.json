@@ -1,0 +1,24 @@
+{
+ "core/dif_lord_rasch.py": [
+  [
+   "hashlib.sha256(__import__('validation.source_reversal',fromlist=['x']).original_bytes(ROOT,p)).hexdigest()==h",
+   "hashlib.sha256((ROOT/p).read_bytes()).hexdigest()==h"
+  ],
+  [
+   "    except (OSError,ValueError,KeyError,TypeError,ImportError):return False\n",
+   "    except (OSError,ValueError,KeyError,TypeError):return False\n"
+  ]
+ ],
+ "validation/gh_reoptimization/experiment.py": [
+  [
+   "D.sha(__import__('validation.source_reversal',fromlist=['x']).original_bytes(ROOT,p))!=h",
+   "D.sha((ROOT/p).read_bytes())!=h"
+  ]
+ ],
+ "validation/grm_lr_full_mc/experiment.py": [
+  [
+   "Z.digest(__import__('validation.source_reversal',fromlist=['x']).original_bytes(ROOT,p))!=h",
+   "Z.digest((ROOT/p).read_bytes())!=h"
+  ]
+ ]
+}

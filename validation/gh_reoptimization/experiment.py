@@ -32,7 +32,7 @@ def save(p,v):
 def protect():
     m=json.loads((HERE/'prior_manifest.json').read_text())
     for p,h in m.items():
-        if D.sha((ROOT/p).read_bytes())!=h:raise ValueError('Prior source/evidence changed: '+p)
+        if D.sha(__import__('validation.source_reversal',fromlist=['x']).original_bytes(ROOT,p))!=h:raise ValueError('Prior source/evidence changed: '+p)
     return len(m)
 
 

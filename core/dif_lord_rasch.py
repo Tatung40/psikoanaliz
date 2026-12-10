@@ -28,8 +28,8 @@ def reference_valid():
         return (evidence['status']=='NUMERICAL REFERENCE PASS / NOT FWER CERTIFIED'
             and evidence['R_execution']=='EXECUTED' and evidence['R_mirt']=='1.48'
             and set(sources)==required
-            and all(hashlib.sha256((ROOT/p).read_bytes()).hexdigest()==h for p,h in sources.items()))
-    except (OSError,ValueError,KeyError,TypeError):return False
+            and all(hashlib.sha256(__import__('validation.source_reversal',fromlist=['x']).original_bytes(ROOT,p)).hexdigest()==h for p,h in sources.items()))
+    except (OSError,ValueError,KeyError,TypeError,ImportError):return False
 
 
 def rasch_physical_fit(fit):

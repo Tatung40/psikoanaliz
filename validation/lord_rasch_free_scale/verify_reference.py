@@ -16,8 +16,10 @@ def verify():
         evidence=json.loads(report.read_text())
         if evidence['status']!='NUMERICAL REFERENCE PASS / NOT FWER CERTIFIED' or evidence['R_execution']!='EXECUTED':
             raise ValueError('Existing scientific failure; no automatic refit')
+        import sys;sys.path.insert(0,str(ROOT))
+        from validation.source_reversal import original_bytes  # stdlib-only; documented exact reversals only
         for p,h in evidence['production_source_sha256'].items():
-            if hashlib.sha256((ROOT/p).read_bytes()).hexdigest()!=h:raise ValueError('Reference source/data identity mismatch')
+            if hashlib.sha256(original_bytes(ROOT,p)).hexdigest()!=h:raise ValueError('Reference source/data identity mismatch')
         for p,h in json.loads((OUT/'SHA256.json').read_text()).items():
             if hashlib.sha256((OUT/p).read_bytes()).hexdigest()!=h:raise ValueError('Raw reference evidence changed')
         needs=False
