@@ -4,17 +4,15 @@ out=pathlib.Path("verification-output");out.mkdir(exist_ok=True)
 blob="1ff42ae138b70197c4f57556f3f0a5cc320b011b"
 ready=False
 try:
-    archive=pathlib.Path("mirt_1.48.tar.gz")
-    try:
-        urllib.request.urlretrieve("https://cran.r-project.org/src/contrib/mirt_1.48.tar.gz",archive)
-    except urllib.error.HTTPError as e:
-        if e.code!=404: raise
-        urllib.request.urlretrieve("https://cran.r-project.org/src/contrib/Archive/mirt/mirt_1.48.tar.gz",archive)
+    upstream_commit="e9cb414d8bc283b47e9c1eec5ad509f3ef9f8ad4"
+    archive=pathlib.Path("mirt-upstream.tar.gz")
+    urllib.request.urlretrieve("https://codeload.github.com/philchalmers/mirt/tar.gz/"+upstream_commit,archive)
     with tarfile.open(archive) as t:
         for member in t.getmembers():
             assert not pathlib.PurePosixPath(member.name).is_absolute() and ".." not in pathlib.PurePosixPath(member.name).parts
         t.extractall("package-source",filter="data")
-    src=pathlib.Path("package-source/mirt/R/fscores.internal.R")
+    package=pathlib.Path("package-source")/("mirt-"+upstream_commit)
+    src=package/"R/fscores.internal.R"
     raw=src.read_bytes()
     assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==blob,"package source differs from verified pin"
     text=raw.decode()
@@ -37,10 +35,10 @@ try:
     (out/"patched_fscores.R").write_text(text)
     lib=pathlib.Path("patched-lib");lib.mkdir(exist_ok=True)
     with (out/"install.log").open("w") as log:
-        result=subprocess.run(["R","CMD","INSTALL","--library="+str(lib.resolve()),"package-source/mirt"],stdout=log,stderr=subprocess.STDOUT)
+        result=subprocess.run(["R","CMD","INSTALL","--library="+str(lib.resolve()),str(package)],stdout=log,stderr=subprocess.STDOUT)
     assert result.returncode==0,"shared patched package installation failed"
     ready=True
-    (out/"installation.json").write_text(json.dumps({"source_blob":blob,"patched_source_sha256":hashlib.sha256(text.encode()).hexdigest(),"installations":1,"passed":True}))
+    (out/"installation.json").write_text(json.dumps({"upstream_commit":upstream_commit,"source_blob":blob,"patched_source_sha256":hashlib.sha256(text.encode()).hexdigest(),"installations":1,"passed":True}))
 except Exception as e:
     (out/"installation.json").write_text(json.dumps({"passed":False,"error":str(e)}))
 results={}

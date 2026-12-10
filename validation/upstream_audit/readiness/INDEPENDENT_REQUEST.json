@@ -1,16 +1,1 @@
-{
-  "revision": 4,
-  "previous_run": 48439263032,
-  "tests": [
-    "U3",
-    "U4"
-  ],
-  "preserved_PASS": [
-    "U1",
-    "U2",
-    "U5",
-    "U12"
-  ],
-  "installations": 1,
-  "status": "PENDING_AUTOMATIC_CI"
-}
+{"revision":5,"failed_run":48440268818,"artifact":16351912374,"upstream_commit":"e9cb414d8bc283b47e9c1eec5ad509f3ef9f8ad4","source_blob":"1ff42ae138b70197c4f57556f3f0a5cc320b011b","patched_version":"1.48.7","baseline_version":"1.48","scope":["U3","U4"],"status":"PENDING_AUTOMATIC_CI"}
