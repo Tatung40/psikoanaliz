@@ -20,5 +20,35 @@
    "Z.digest(__import__('validation.source_reversal',fromlist=['x']).original_bytes(ROOT,p))!=h",
    "Z.digest((ROOT/p).read_bytes())!=h"
   ]
+ ],
+ "core/irt_python_mirt_adapter.py": [
+  [
+   "    from core.irt_4pl_batch_runtime import fit as _guarded_4pl_fit\n    result=_guarded_4pl_fit(mirt,x.astype(int),kwargs,eligible=(model==\"4PL\" and estimation==\"MAP\" and not common_discrimination and start_values is None and accelerate==\"none\"))\n",
+   "    result=mirt.fit_mirt(x.astype(int),**kwargs)\n"
+  ]
+ ],
+ "core/irt_global_fit.py": [
+  [
+   "        from validation.source_reversal import original_bytes\n        b=original_bytes(ROOT,path)\n",
+   "        b=(ROOT/path).read_bytes()\n"
+  ]
+ ],
+ "validation/binary_global_fit/audit.py": [
+  [
+   "        from validation.source_reversal import original_bytes\n        b=original_bytes(ROOT,p);assert hashlib.sha1(b\"blob \"+str(len(b)).encode()+b\"\\0\"+b).hexdigest()==sha,p\n",
+   "        b=(ROOT/p).read_bytes();assert hashlib.sha1(b\"blob \"+str(len(b)).encode()+b\"\\0\"+b).hexdigest()==sha,p\n"
+  ]
+ ],
+ "validation/mirt_phase3/independent_audit/amendment.py": [
+  [
+   " if name==\"core/irt_python_mirt_adapter.py\":\n  from validation.source_reversal import original_bytes as performance\n  return performance(root,name)\n data=(Path(root)/name).read_bytes()\n",
+   " data=(Path(root)/name).read_bytes()\n"
+  ]
+ ],
+ "core/reproducible.py": [
+  [
+   "    if modules.intersection({'core.irt_global_fit', 'core.irt_python_mirt_adapter'}):\n        for relative in ('validation/source_reversal.py', 'validation/SOURCE_REVERSALS.json',\n                         'validation/source_pins.py', 'validation/SOURCE_AMENDMENTS.json',\n                         'validation/performance/PRODUCTION_AMENDMENT.json'):\n            asset=ROOT/relative\n            if asset.is_file() and asset not in assets:assets.append(asset)\n",
+   ""
+  ]
  ]
 }

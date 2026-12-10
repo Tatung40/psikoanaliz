@@ -415,6 +415,166 @@
           "scopes": "No numerical, status, gate or 699-cell change; unrelated sources still hashed strictly."
         }
       }
+    ],
+    "core/irt_python_mirt_adapter.py": [
+      {
+        "from_sha256": "c71a422a7768ddf91544669aad87af30f686baf8",
+        "to_sha256": "1bdd1981e943d448071f97b3074444f6d4539e09",
+        "digest": "git blob (sha1)",
+        "branch": "performance/phase2-4pl",
+        "changes": [
+          "One original public fit call with D4-only context-local M-step dispatch; unsupported profile/source/ABI retains serial behavior."
+        ],
+        "evidence_impact": {
+          "evidence": "Actual run48561954812/artifact16411469361 at3efc4ed: 2/2 bitwise full trajectories and outputs; four paired end-to-end speedups 1.798479/1.784786/1.719848/1.777199.",
+          "reversal": "validation/SOURCE_REVERSALS.json restores exact pre-integration bytes; independent source hashes remain immutable. tests/test_4pl_batch_production.py rejects unregistered edits.",
+          "admission": "No new R fit, simulation, inference claim or scope. Existing independent R and scientific admission remain required. Production integration new-HEAD CI pending.",
+          "scope": "Complete cold/default-prior 4PL MAP N3000/J12/GH61/max50000/tol1e-10 only, pinned mirt1.2.0/numpy2.2.6/scipy1.15.3/Python3.11/Linux x86_64 single-thread ABI. No 699 status changes."
+        }
+      },
+      {
+        "from_sha256": "ba87709ebb628d28880cf4f8c74436fc17546189ac78f8531e3706cd44855e60",
+        "to_sha256": "e03070a35468877ec5b1fdec8be05d99b0c8508e049913572e94fb620bd26dbb",
+        "digest": "sha256 bytes",
+        "branch": "performance/phase2-4pl",
+        "changes": [
+          "One original public fit call with D4-only context-local M-step dispatch; unsupported profile/source/ABI retains serial behavior."
+        ],
+        "evidence_impact": {
+          "evidence": "Actual run48561954812/artifact16411469361 at3efc4ed: 2/2 bitwise full trajectories and outputs; four paired end-to-end speedups 1.798479/1.784786/1.719848/1.777199.",
+          "reversal": "validation/SOURCE_REVERSALS.json restores exact pre-integration bytes; independent source hashes remain immutable. tests/test_4pl_batch_production.py rejects unregistered edits.",
+          "admission": "No new R fit, simulation, inference claim or scope. Existing independent R and scientific admission remain required. Production integration new-HEAD CI pending.",
+          "scope": "Complete cold/default-prior 4PL MAP N3000/J12/GH61/max50000/tol1e-10 only, pinned mirt1.2.0/numpy2.2.6/scipy1.15.3/Python3.11/Linux x86_64 single-thread ABI. No 699 status changes."
+        }
+      }
+    ],
+    "core/irt_global_fit.py": [
+      {
+        "from_sha256": "d7b77dc320ca32c8d952e320d538a013bc5c2b7a",
+        "to_sha256": "625dd90c84b41ea093b979a525011ef0b3595113",
+        "digest": "git blob (sha1)",
+        "branch": "performance/phase2-4pl",
+        "changes": [
+          "Exact adapter source-reversal bridge in historical production/standalone source admission; all original evidence checks and numerical thresholds unchanged."
+        ],
+        "evidence_impact": {
+          "evidence": "Actual run48561954812/artifact16411469361 at3efc4ed: 2/2 bitwise full trajectories and outputs; four paired end-to-end speedups 1.798479/1.784786/1.719848/1.777199.",
+          "reversal": "validation/SOURCE_REVERSALS.json restores exact pre-integration bytes; independent source hashes remain immutable. tests/test_4pl_batch_production.py rejects unregistered edits.",
+          "admission": "No new R fit, simulation, inference claim or scope. Existing independent R and scientific admission remain required. Production integration new-HEAD CI pending.",
+          "scope": "Complete cold/default-prior 4PL MAP N3000/J12/GH61/max50000/tol1e-10 only, pinned mirt1.2.0/numpy2.2.6/scipy1.15.3/Python3.11/Linux x86_64 single-thread ABI. No 699 status changes."
+        }
+      },
+      {
+        "from_sha256": "8e86d81fb363b61076e23c2903112df215c8aa2e078bd239e79724b698709486",
+        "to_sha256": "4a4d921352425329d2f15b5a800c90356476d7d8ae68c3152b14e5a738d09767",
+        "digest": "sha256 bytes",
+        "branch": "performance/phase2-4pl",
+        "changes": [
+          "Exact adapter source-reversal bridge in historical production/standalone source admission; all original evidence checks and numerical thresholds unchanged."
+        ],
+        "evidence_impact": {
+          "evidence": "Actual run48561954812/artifact16411469361 at3efc4ed: 2/2 bitwise full trajectories and outputs; four paired end-to-end speedups 1.798479/1.784786/1.719848/1.777199.",
+          "reversal": "validation/SOURCE_REVERSALS.json restores exact pre-integration bytes; independent source hashes remain immutable. tests/test_4pl_batch_production.py rejects unregistered edits.",
+          "admission": "No new R fit, simulation, inference claim or scope. Existing independent R and scientific admission remain required. Production integration new-HEAD CI pending.",
+          "scope": "Complete cold/default-prior 4PL MAP N3000/J12/GH61/max50000/tol1e-10 only, pinned mirt1.2.0/numpy2.2.6/scipy1.15.3/Python3.11/Linux x86_64 single-thread ABI. No 699 status changes."
+        }
+      }
+    ],
+    "core/reproducible.py": [
+      {
+        "from_sha256": "1ea0cfd2fa62e51b5b750998c6be80eaa05efa34",
+        "to_sha256": "136ff8e9a7595c05a9eb205a60156b88b8c83c9c",
+        "digest": "git blob (sha1)",
+        "branch": "performance/phase2-4pl",
+        "changes": [
+          "Ship actual exact-reversal verifiers and production amendment alongside existing replay sources."
+        ],
+        "evidence_impact": {
+          "evidence": "Actual run48561954812/artifact16411469361 at3efc4ed: 2/2 bitwise full trajectories and outputs; four paired end-to-end speedups 1.798479/1.784786/1.719848/1.777199.",
+          "reversal": "validation/SOURCE_REVERSALS.json restores exact pre-integration bytes; independent source hashes remain immutable. tests/test_4pl_batch_production.py rejects unregistered edits.",
+          "admission": "No new R fit, simulation, inference claim or scope. Existing independent R and scientific admission remain required. Production integration new-HEAD CI pending.",
+          "scope": "Complete cold/default-prior 4PL MAP N3000/J12/GH61/max50000/tol1e-10 only, pinned mirt1.2.0/numpy2.2.6/scipy1.15.3/Python3.11/Linux x86_64 single-thread ABI. No 699 status changes."
+        }
+      },
+      {
+        "from_sha256": "07221200641c6590044773a386894c4052b24643276b5fb9ad019d6a14b57111",
+        "to_sha256": "39e5cd66bd0f07dbf066afa366a23823bb54d782ce469551460f54cb08848e8e",
+        "digest": "sha256 bytes",
+        "branch": "performance/phase2-4pl",
+        "changes": [
+          "Ship actual exact-reversal verifiers and production amendment alongside existing replay sources."
+        ],
+        "evidence_impact": {
+          "evidence": "Actual run48561954812/artifact16411469361 at3efc4ed: 2/2 bitwise full trajectories and outputs; four paired end-to-end speedups 1.798479/1.784786/1.719848/1.777199.",
+          "reversal": "validation/SOURCE_REVERSALS.json restores exact pre-integration bytes; independent source hashes remain immutable. tests/test_4pl_batch_production.py rejects unregistered edits.",
+          "admission": "No new R fit, simulation, inference claim or scope. Existing independent R and scientific admission remain required. Production integration new-HEAD CI pending.",
+          "scope": "Complete cold/default-prior 4PL MAP N3000/J12/GH61/max50000/tol1e-10 only, pinned mirt1.2.0/numpy2.2.6/scipy1.15.3/Python3.11/Linux x86_64 single-thread ABI. No 699 status changes."
+        }
+      }
+    ],
+    "validation/binary_global_fit/audit.py": [
+      {
+        "from_sha256": "aa1b681cad81bf9cfece537ab3c2acdb9f0c23c9",
+        "to_sha256": "1c57189d71cc663bfd4b6cefcfb692ad80960f32",
+        "digest": "git blob (sha1)",
+        "branch": "performance/phase2-4pl",
+        "changes": [
+          "Exact adapter source-reversal bridge in historical production/standalone source admission; all original evidence checks and numerical thresholds unchanged."
+        ],
+        "evidence_impact": {
+          "evidence": "Actual run48561954812/artifact16411469361 at3efc4ed: 2/2 bitwise full trajectories and outputs; four paired end-to-end speedups 1.798479/1.784786/1.719848/1.777199.",
+          "reversal": "validation/SOURCE_REVERSALS.json restores exact pre-integration bytes; independent source hashes remain immutable. tests/test_4pl_batch_production.py rejects unregistered edits.",
+          "admission": "No new R fit, simulation, inference claim or scope. Existing independent R and scientific admission remain required. Production integration new-HEAD CI pending.",
+          "scope": "Complete cold/default-prior 4PL MAP N3000/J12/GH61/max50000/tol1e-10 only, pinned mirt1.2.0/numpy2.2.6/scipy1.15.3/Python3.11/Linux x86_64 single-thread ABI. No 699 status changes."
+        }
+      },
+      {
+        "from_sha256": "d4e4a2a1709367d124e351eb2e343cb54d49d678dea570b3d39d77902c3509f7",
+        "to_sha256": "dcf4f0955c91ed3be18ff26bc2650f33f308a0648ab8507eda2d28afcae6933b",
+        "digest": "sha256 bytes",
+        "branch": "performance/phase2-4pl",
+        "changes": [
+          "Exact adapter source-reversal bridge in historical production/standalone source admission; all original evidence checks and numerical thresholds unchanged."
+        ],
+        "evidence_impact": {
+          "evidence": "Actual run48561954812/artifact16411469361 at3efc4ed: 2/2 bitwise full trajectories and outputs; four paired end-to-end speedups 1.798479/1.784786/1.719848/1.777199.",
+          "reversal": "validation/SOURCE_REVERSALS.json restores exact pre-integration bytes; independent source hashes remain immutable. tests/test_4pl_batch_production.py rejects unregistered edits.",
+          "admission": "No new R fit, simulation, inference claim or scope. Existing independent R and scientific admission remain required. Production integration new-HEAD CI pending.",
+          "scope": "Complete cold/default-prior 4PL MAP N3000/J12/GH61/max50000/tol1e-10 only, pinned mirt1.2.0/numpy2.2.6/scipy1.15.3/Python3.11/Linux x86_64 single-thread ABI. No 699 status changes."
+        }
+      }
+    ],
+    "validation/mirt_phase3/independent_audit/amendment.py": [
+      {
+        "from_sha256": "635b3dade0e15779fc126ef32d6006c4824e7225",
+        "to_sha256": "dc0b23c959defadeb931fc8e62c85efcb36adb37",
+        "digest": "git blob (sha1)",
+        "branch": "performance/phase2-4pl",
+        "changes": [
+          "Exact adapter source-reversal bridge in historical production/standalone source admission; all original evidence checks and numerical thresholds unchanged."
+        ],
+        "evidence_impact": {
+          "evidence": "Actual run48561954812/artifact16411469361 at3efc4ed: 2/2 bitwise full trajectories and outputs; four paired end-to-end speedups 1.798479/1.784786/1.719848/1.777199.",
+          "reversal": "validation/SOURCE_REVERSALS.json restores exact pre-integration bytes; independent source hashes remain immutable. tests/test_4pl_batch_production.py rejects unregistered edits.",
+          "admission": "No new R fit, simulation, inference claim or scope. Existing independent R and scientific admission remain required. Production integration new-HEAD CI pending.",
+          "scope": "Complete cold/default-prior 4PL MAP N3000/J12/GH61/max50000/tol1e-10 only, pinned mirt1.2.0/numpy2.2.6/scipy1.15.3/Python3.11/Linux x86_64 single-thread ABI. No 699 status changes."
+        }
+      },
+      {
+        "from_sha256": "e49a8d666b542ae7c2ea71afadc8dd0d1ac5893604be133f8701321aaa328775",
+        "to_sha256": "35a7cda887aae8521f45f5e8be6fb64941f1b334f417b978515c3ab8cba4ed20",
+        "digest": "sha256 bytes",
+        "branch": "performance/phase2-4pl",
+        "changes": [
+          "Exact adapter source-reversal bridge in historical production/standalone source admission; all original evidence checks and numerical thresholds unchanged."
+        ],
+        "evidence_impact": {
+          "evidence": "Actual run48561954812/artifact16411469361 at3efc4ed: 2/2 bitwise full trajectories and outputs; four paired end-to-end speedups 1.798479/1.784786/1.719848/1.777199.",
+          "reversal": "validation/SOURCE_REVERSALS.json restores exact pre-integration bytes; independent source hashes remain immutable. tests/test_4pl_batch_production.py rejects unregistered edits.",
+          "admission": "No new R fit, simulation, inference claim or scope. Existing independent R and scientific admission remain required. Production integration new-HEAD CI pending.",
+          "scope": "Complete cold/default-prior 4PL MAP N3000/J12/GH61/max50000/tol1e-10 only, pinned mirt1.2.0/numpy2.2.6/scipy1.15.3/Python3.11/Linux x86_64 single-thread ABI. No 699 status changes."
+        }
+      }
     ]
   }
 }

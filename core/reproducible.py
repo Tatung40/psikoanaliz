@@ -610,6 +610,12 @@ def _runtime_assets(calls):
                          'validation/mirt_core_production/NRM_COLD_REFERENCE.json','validation/mirt_core_production/NRM_COLD_RAW.json'):
             asset=ROOT/relative
             if asset.is_file() and asset not in assets:assets.append(asset)
+    if modules.intersection({'core.irt_global_fit', 'core.irt_python_mirt_adapter'}):
+        for relative in ('validation/source_reversal.py', 'validation/SOURCE_REVERSALS.json',
+                         'validation/source_pins.py', 'validation/SOURCE_AMENDMENTS.json',
+                         'validation/performance/PRODUCTION_AMENDMENT.json'):
+            asset=ROOT/relative
+            if asset.is_file() and asset not in assets:assets.append(asset)
     return assets
 
 

@@ -1,36 +1,54 @@
-name: Phase 2 bounded actual 4PL validation
+name: Phase 2 guarded 4PL production integration
 on:
   pull_request:
-    paths: ['validation/performance/batched_4pl_candidate.py', 'validation/performance/validate_batched_4pl.py', '.github/workflows/performance-phase2.yml']
-  push:
-    branches: ['performance/phase2-4pl']
-    paths: ['validation/performance/batched_4pl_candidate.py', 'validation/performance/validate_batched_4pl.py', '.github/workflows/performance-phase2.yml']
-permissions: {contents: read}
+    paths: ['core/irt_python_mirt_adapter.py', 'core/irt_4pl_batch*.py', 'core/irt_global_fit.py', 'tests/test_4pl_batch_production.py', 'validation/performance/**', 'validation/SOURCE_AMENDMENTS.json', 'validation/SOURCE_REVERSALS.json', 'validation/binary_global_fit/audit.py', 'validation/mirt_phase3/independent_audit/amendment.py', '.github/workflows/performance-phase2.yml']
+permissions: {contents: read, actions: read}
 jobs:
   d4:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     env:
       OPENBLAS_NUM_THREADS: '1'
       OMP_NUM_THREADS: '1'
       MKL_NUM_THREADS: '1'
       NUMEXPR_NUM_THREADS: '1'
+      ESER_D4_ARCHIVE: archived-d4
     steps:
       - uses: actions/checkout@v4
-        with: {fetch-depth: 2}
+        with: {fetch-depth: 0}
       - uses: actions/setup-python@v5
         with: {python-version: '3.11', cache: pip}
-      - name: Install pinned optimizer ABI and existing application requirements
-        run: pip install -r requirements.txt 'scipy==1.15.3' 'numpy==2.2.6'
-      - name: Registered D4 only; source, full trajectories, outputs and paired end-to-end gates
-        run: python validation/performance/validate_batched_4pl.py
-      - name: Ensure evidence and scientific source remain unchanged
-        if: always()
-        run: git diff --exit-code -- core validation/evidence validation/SOURCE_AMENDMENTS.json
+      - run: pip install -r requirements.txt 'scipy==1.15.3' 'numpy==2.2.6'
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16411469361'
+          run-id: 48561954812
+          github-token: ${{ github.token }}
+          path: archived-d4
+          merge-multiple: true
+      - name: Guarded public integration, exact reversal, admission, replay and artifact reuse
+        run: >
+          python -m pytest -q tests/test_4pl_batch_production.py
+          tests/test_mirt_core_integrity.py
+          tests/test_mega_scientific_closure_iii.py
+          tests/test_binary_global_fit_production.py::test_previous_scientific_certificates_and_engines_unchanged
+          --junitxml=integration-output/tests.xml
+      - name: Standalone existing source and independent evidence admission auditors (no fits)
+        run: |
+          python -m validation.mirt_core_production.audit --output integration-output/core-admission.json
+          python -m validation.binary_global_fit.audit
+      - name: Deterministic inventory and unchanged scientific evidence
+        run: |
+          python -m tools.inventory_reproducible
+          git diff --exit-code -- validation/REPRODUCIBLE_ANALYSIS_INVENTORY.json validation/evidence validation/global_output_closure/MASTER_INVENTORY.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: phase2-4pl-d4
-          path: performance-phase2-output/
+          name: phase2-4pl-production-integration
+          path: |
+            integration-output/
+            validation/performance/PRODUCTION_AMENDMENT.json
+            archived-d4/results.json
+            archived-d4/source_identity.json
           if-no-files-found: error
           retention-days: 90
