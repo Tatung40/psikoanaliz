@@ -9,14 +9,25 @@ import ui.equating_view as view
 
 ROOT=Path(__file__).resolve().parents[1]
 
-def replay(rec,tmp_path,tail,*,timeout=60):
+def replay(rec,tmp_path,tail,*,timeout=60,diagnostic=False):
     manifest=replay_manifest(rec)
     assert not manifest["unsupported"],manifest["unsupported"]
     code=python_code(manifest)
     assert code is not None
     with zipfile.ZipFile(io.BytesIO(bundle(manifest,code)))as archive:archive.extractall(tmp_path)
+    if diagnostic:
+        code="import faulthandler\nfaulthandler.enable()\nfaulthandler.dump_traceback_later(50, repeat=False)\n"+code+"\nfaulthandler.cancel_dump_traceback_later()\n"
     script=tmp_path/"analysis.py";script.write_text(code+"\n"+tail,encoding="utf-8")
-    run=subprocess.run([sys.executable,str(script)],cwd=tmp_path,env=dict(os.environ,PYTHONPATH=""),capture_output=True,text=True,timeout=timeout)
+    import time,resource
+    started=time.monotonic();cpu=resource.getrusage(resource.RUSAGE_CHILDREN)
+    try:
+        run=subprocess.run([sys.executable,str(script)],cwd=tmp_path,env=dict(os.environ,PYTHONPATH=""),capture_output=True,text=True,timeout=timeout)
+    except subprocess.TimeoutExpired as exc:
+        if diagnostic:
+            used=resource.getrusage(resource.RUSAGE_CHILDREN)
+            print("REPLAY_TIMEOUT_DIAGNOSTIC="+json.dumps(dict(wall=time.monotonic()-started,child_CPU=used.ru_utime+used.ru_stime-cpu.ru_utime-cpu.ru_stime,timeout=timeout)),flush=True)
+            print((exc.stderr or b"").decode(errors="replace") if isinstance(exc.stderr,bytes) else exc.stderr,flush=True)
+        raise
     assert run.returncode==0,run.stderr
     return manifest
 

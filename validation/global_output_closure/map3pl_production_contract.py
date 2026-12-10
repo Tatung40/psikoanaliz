@@ -80,7 +80,7 @@ def test_real_first_click_all_exports_fresh_replay_and_no_refit(tmp_path,monkeyp
  rec=app.session_state["_repro_pages"][page];assert not rec.errors,rec.errors
  names=[c["function"]for c in rec.calls];assert names.count("fit_partial")==1;idx=names.index("curvature")
  tail='import json\njson.dump(results['+str(idx)+']["tables"]["Madde_Egrilik_SS"].select_dtypes(include="number").to_numpy().tolist(),open("actual.json","w"))\n'
- replay(rec,tmp_path,tail)
+ replay(rec,tmp_path,tail,diagnostic=True)
  np.testing.assert_allclose(json.loads((tmp_path/"actual.json").read_text()),tab[numeric],atol=1e-8,rtol=0)
  app.run();assert not app.exception and calls==["3PL"] and app.session_state["python_mirt_fit_3PL"]["masked_exports"]["docx"]is bundle["docx"]
  app.radio(key="python_mirt_person_method_3PL").set_value("WLE").run()

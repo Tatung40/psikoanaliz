@@ -1,0 +1,70 @@
+{
+  "run": 48596430504,
+  "job": 149330241072,
+  "artifact": 16429256996,
+  "artifact_sha256": "85bf57229a9f281736328a285271d2a4570b56a357dc472397b3b348216b6255",
+  "source": "2966cf6f5ccc6740293d3f6cbcbb72f52f51a2e1",
+  "cases": [
+    {
+      "core": "Haswell",
+      "status": "EXECUTED",
+      "dispatch_honored": true,
+      "actual_architectures": [
+        "haswell",
+        "haswell"
+      ],
+      "historical_hashes_reproduced": false,
+      "input": {
+        "sha256": "4a724a9897236f7e0de12ed4aef9909a19690fe069401656e4e446b1b5a7e0e7",
+        "shape": [
+          3000,
+          12
+        ],
+        "dtype": "int64",
+        "strides": [
+          96,
+          8
+        ]
+      },
+      "output_sha256": [
+        "cb766630740fdb2c3791ccbda24af37bb3c756e9780484ef89ab8e78fff946a9",
+        "7bc02064316d45f142930a303075922771626751b9db6e86edd246467c3bbf8c",
+        "1d5f7f893057f29a827f2836290a942ffd325ac3a673ecb87745b68c83d155f2",
+        "d720fc6a4e847bcbfac1e145453a773d3a958f1b2b83a32da87e0acc9a1b1623",
+        "fda68af956d2d1945e2d160411ef2a3027fad2f813f1b91e2596a6f4cace01d2",
+        "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a"
+      ]
+    },
+    {
+      "core": "SkylakeX",
+      "status": "EXECUTED",
+      "dispatch_honored": true,
+      "actual_architectures": [
+        "skylakex",
+        "skylakex"
+      ],
+      "historical_hashes_reproduced": true,
+      "input": {
+        "sha256": "4a724a9897236f7e0de12ed4aef9909a19690fe069401656e4e446b1b5a7e0e7",
+        "shape": [
+          3000,
+          12
+        ],
+        "dtype": "int64",
+        "strides": [
+          96,
+          8
+        ]
+      },
+      "output_sha256": [
+        "9b50f17b7585d1735f343f8a93f99ce294b7df1ed242bcb18a0d22e59931e487",
+        "db5a04f990f28947e6bb68f973ce7b5e34504594198a236441ef57b40ae887bd",
+        "3fdc74cede2cfd92b24efa0ff46b6451558b5eadc84363943f58bca42b37aaa6",
+        "25d9508279638bd17f1e70e8efb2a124ad182f752b63b3e430aed1b056e940f1",
+        "cfa28453001358087c62f53ff88bf86b82237e18cd5545383c4097079231caa5",
+        "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a"
+      ]
+    }
+  ],
+  "conclusion": "Controlled BLAS dispatch witness: SkylakeX exactly reproduces all six historical hashes; Haswell does not. Same input hash; diagnostic checks binary fingerprints unchanged across variants. Original historical CPU metadata remains unrecorded. No retrospective PASS, hash replacement, scientific threshold or status change."
+}
