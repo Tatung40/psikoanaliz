@@ -94,6 +94,8 @@ st.set_page_config(
 )
 from ui.presentation import install as _install_presentation, essential as _essential
 _install_presentation()  # clean user-facing screens; technical notes: docs/UI_TECHNICAL_NOTES.md
+from ui.i18n import render_language_selector, label as _localized_label
+_ui_locale = render_language_selector(st)
 
 
 def download_table_pair(frame, basename, label, key):
@@ -130,7 +132,7 @@ PRIVACY_DISCLOSURE = (
 def clear_active_analysis_session():
     next_nonce = int(st.session_state.get('privacy_upload_nonce', 0)) + 1
     for name in list(st.session_state.keys()):
-        if name not in ('nav_page', 'privacy_upload_nonce'):
+        if name not in ('nav_page', 'privacy_upload_nonce', '_presentation_locale'):
             del st.session_state[name]
     st.session_state['privacy_upload_nonce'] = next_nonce
 
@@ -247,9 +249,9 @@ with _ribbon:
     # Popovers are frontend-only (default on_change="ignore"): opening a menu must not rerun the script, or a route
     # click can race that rerun and be dropped. Closing after navigation comes from the generation key (fresh widget).
     for _menu, _entries in NAV_GROUPS.items():
-        with st.popover(_menu, key=_ribbon_key(_menu)):
+        with st.popover(_localized_label(_menu, _ui_locale), key=_ribbon_key(_menu)):
             for _label, _members in _entries:
-                st.button(_label, key=f"nav_{_members[0][1]}", use_container_width=True,
+                st.button(_localized_label(_label, _ui_locale), key=f"nav_{_members[0][1]}", use_container_width=True,
                           on_click=navigate_to, args=(_members[0][1],))
     with st.popover("🔐 Oturum", key=_ribbon_key("🔐 Oturum")):
         st.caption(_essential(PRIVACY_DISCLOSURE))   # privacy notice: functional, not theory

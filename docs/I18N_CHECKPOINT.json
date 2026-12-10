@@ -1,0 +1,16 @@
+{
+  "base": "92d5df504bdb574b8f3816bbe87b79ebea45898d",
+  "inspected_modules": 65,
+  "status": "DRAFT_INCOMPLETE",
+  "catalog_entries": 35,
+  "remaining": [
+    "all module presentation strings",
+    "table/chart/export/report wiring",
+    "complete bilingual user manuals",
+    "actual-analysis no-refit verification"
+  ],
+  "executor": "unavailable",
+  "checks": "PENDING_AUTOMATIC_CI",
+  "scientific_changes": 0,
+  "inventory_changes": 0
+}

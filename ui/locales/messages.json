@@ -1,0 +1,142 @@
+{
+  "language": {
+    "tr": "Dil / Language",
+    "en": "Dil / Language"
+  },
+  "result.estimate": {
+    "tr": "Kestirim",
+    "en": "Estimate"
+  },
+  "result.se": {
+    "tr": "Standart hata",
+    "en": "Std. Error"
+  },
+  "result.lower": {
+    "tr": "%95 GA alt",
+    "en": "Lower 95%"
+  },
+  "result.upper": {
+    "tr": "%95 GA üst",
+    "en": "Upper 95%"
+  },
+  "result.parameter": {
+    "tr": "Parametre",
+    "en": "Parameter"
+  },
+  "result.method": {
+    "tr": "Yöntem",
+    "en": "Method"
+  },
+  "nav.home": {
+    "tr": "Ana Sayfa",
+    "en": "Home"
+  },
+  "nav.upload": {
+    "tr": "Veri Yükleme",
+    "en": "Upload Data"
+  },
+  "nav.prepare": {
+    "tr": "Veri Hazırlama ve Betimleme",
+    "en": "Data Preparation and Description"
+  },
+  "nav.assumptions": {
+    "tr": "Boyutluluk ve Model Varsayımları",
+    "en": "Dimensionality and Model Assumptions"
+  },
+  "nav.items": {
+    "tr": "Test ve Madde Analizi",
+    "en": "Test and Item Analysis"
+  },
+  "nav.reliability": {
+    "tr": "Güvenirlik ve Ölçme Hatası",
+    "en": "Reliability and Measurement Error"
+  },
+  "nav.groups": {
+    "tr": "Grup Karşılaştırmaları ve Grafikler",
+    "en": "Group Comparisons and Charts"
+  },
+  "nav.binary": {
+    "tr": "İki Kategorili Modeller",
+    "en": "Dichotomous Models"
+  },
+  "nav.poly": {
+    "tr": "Çok Kategorili Modeller",
+    "en": "Polytomous Models"
+  },
+  "nav.mfrm": {
+    "tr": "Çok Yüzeyli Rasch (MFRM)",
+    "en": "Many-Facet Rasch Measurement (MFRM)"
+  },
+  "nav.classicaldif": {
+    "tr": "Klasik DIF Analizleri",
+    "en": "Classical DIF Analysis"
+  },
+  "nav.binarydif": {
+    "tr": "İki Kategorili MTK DIF",
+    "en": "Dichotomous IRT DIF"
+  },
+  "nav.polydif": {
+    "tr": "Çok Kategorili MTK DIF",
+    "en": "Polytomous IRT DIF"
+  },
+  "nav.mirt": {
+    "tr": "Çok Boyutlu MTK",
+    "en": "Multidimensional IRT"
+  },
+  "nav.ctteq": {
+    "tr": "KTK Eşitleme",
+    "en": "CTT Equating"
+  },
+  "nav.irteq": {
+    "tr": "MTK Bağlantılama ve Eşitleme",
+    "en": "IRT Linking and Equating"
+  },
+  "nav.gt": {
+    "tr": "G ve D Çalışmaları",
+    "en": "G and D Studies"
+  },
+  "nav.raters": {
+    "tr": "Puanlayıcı Güvenirliği ve Uyum",
+    "en": "Interrater Reliability and Agreement"
+  },
+  "nav.report": {
+    "tr": "Raporlama",
+    "en": "Reporting"
+  },
+  "nav.methods": {
+    "tr": "Formüller ve Yöntemler",
+    "en": "Formulas and Methods"
+  },
+  "nav.guide": {
+    "tr": "Kullanım Kılavuzu",
+    "en": "User Guide"
+  },
+  "menu.data": {
+    "tr": "📁 Veri",
+    "en": "📁 Data"
+  },
+  "menu.ctt": {
+    "tr": "🧮 KTK",
+    "en": "🧮 CTT"
+  },
+  "menu.irt": {
+    "tr": "📐 MTK",
+    "en": "📐 IRT"
+  },
+  "menu.equate": {
+    "tr": "🔄 Test Eşitleme",
+    "en": "🔄 Test Equating"
+  },
+  "menu.gt": {
+    "tr": "📊 G Kuramı",
+    "en": "📊 G Theory"
+  },
+  "menu.rater": {
+    "tr": "🤝 Puanlayıcı",
+    "en": "🤝 Raters"
+  },
+  "menu.reports": {
+    "tr": "📄 Raporlar",
+    "en": "📄 Reports"
+  }
+}
