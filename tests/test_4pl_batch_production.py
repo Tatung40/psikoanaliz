@@ -131,8 +131,10 @@ def test_archived_D4_artifact_and_one_production_fit(monkeypatch):
         return original(*a, **k)
     monkeypatch.setattr(B, "batched_step", observed)
     # One decisive production-call check; reuse all completed paired D4 evidence.
-    fit = fit_python_mirt(simulate("4PL",3000,12,416),model="4PL",estimation="MAP",
-                          max_iter=50000,tol=1e-10,n_quadpts=61).fit
+    from validation.performance.diagnose_seed416 import paired
+    def fit_once(data):
+        return fit_python_mirt(data,model="4PL",estimation="MAP",max_iter=50000,tol=1e-10,n_quadpts=61).fit
+    fit = paired(simulate("4PL",3000,12,416),fit_once)
     assert count and _ACTIVE.get() is None and fit.converged
     V = np.asarray(fit.vcov() if callable(fit.vcov) else fit.vcov)
     values = [fit.coef().to_numpy(), V, np.sqrt(np.diag(V)), np.asarray(fit.log_likelihood),
