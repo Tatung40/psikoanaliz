@@ -1,0 +1,28 @@
+name: Bounded D4 seed416 CPU dispatch diagnostic
+on:
+  pull_request:
+    paths: ['validation/dispatch_seed416.py', '.github/workflows/dispatch-seed416.yml']
+permissions: {contents: read}
+jobs:
+  dispatch-diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: pip install -r requirements.txt 'numpy==2.2.6' 'scipy==1.15.3'
+      - name: One bounded dispatch diagnostic, stop on exact historical reproduction
+        run: python validation/dispatch_seed416.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d4-seed416-dispatch-diagnostic
+          path: dispatch-output/
+          if-no-files-found: error
+          retention-days: 90
