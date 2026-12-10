@@ -33,20 +33,21 @@ def main():
           "Rasch_observed_information":lambda:R._information(params,x1,x0,z,lw)}
     # Candidate stays in benchmark only until actual measurements justify production integration.
     eqchecks=0
-    for fixture in (missing,complete):
-        xx=fixture.to_numpy(float)[:500];oo=np.isfinite(xx)
-        one=np.where(oo,xx,0.);zero=np.where(oo,1-xx,0.)
-        for j in range(len(params)):
-            for sign in (-1,1):
-                v=params.copy();v[j]+=sign*1e-5*max(1.,abs(v[j]))
-                old=R._objective(v,one,zero,z,lw,len(xx));new=candidate(v,one,zero,z,lw,len(xx))
-                np.testing.assert_array_equal(old[0],new[0]);np.testing.assert_array_equal(old[1],new[1]);eqchecks+=1
+    if "--only" not in sys.argv:
+        for fixture in (missing,complete):
+            xx=fixture.to_numpy(float)[:500];oo=np.isfinite(xx)
+            one=np.where(oo,xx,0.);zero=np.where(oo,1-xx,0.)
+            for j in range(len(params)):
+                for sign in (-1,1):
+                    v=params.copy();v[j]+=sign*1e-5*max(1.,abs(v[j]))
+                    old=R._objective(v,one,zero,z,lw,len(xx));new=candidate(v,one,zero,z,lw,len(xx))
+                    np.testing.assert_array_equal(old[0],new[0]);np.testing.assert_array_equal(old[1],new[1]);eqchecks+=1
     jobs["Rasch_candidate_eta_reuse"]=lambda:candidate(params,x1,x0,z,lw,len(x))
     design=I.Design("2PL",["anchor"]*x.shape[1],groups=1)
     groups=np.zeros(len(x),int);parts=I._parts(np.nan_to_num(x),obs,groups,1)
-    start=I.start_values(np.nan_to_num(x),obs,design,groups)
+    irt_start=I.start_values(np.nan_to_num(x),obs,design,groups)
     quad=I.Quadrature(points=41)
-    jobs["IRT_2PL_likelihood_gradient"]=lambda:I.negloglik(start,design,parts,quad,len(x))
+    jobs["IRT_2PL_likelihood_gradient"]=lambda params=irt_start:I.negloglik(params,design,parts,quad,len(x))
     dif=read("validation/evidence/p5_browser/dif_binary.csv")
     gx=(dif.grup=="B").to_numpy(int);dx=dif.drop(columns="grup").to_numpy(float);do=np.isfinite(dx)
     dd=I.Design("2PL",["anchor"]*(dx.shape[1]-1)+["ab"],groups=2)
@@ -70,7 +71,10 @@ def main():
         # Compare repeated deterministic results; do NOT claim independent-R verification.
         import pickle
         return hashlib.sha256(pickle.dumps(value,protocol=4)).hexdigest()
+    selected = sys.argv[sys.argv.index("--only")+1] if "--only" in sys.argv else None
+    if selected is not None: assert selected in jobs
     for name,fn in jobs.items():
+        if selected is not None and name!=selected: continue
         try:
             start=time.perf_counter();first=fn();elapsed=time.perf_counter()-start
             digest=fingerprint(first);times=[]
@@ -83,6 +87,7 @@ def main():
             results[name]={"first_call_s":elapsed,"warm_samples_s":times,"warm_median_s":statistics.median(times),
                            "python_peak_bytes":peak,"result_sha256":digest,"passed":True}
         except Exception as exc:
+            print(name,traceback.format_exc(),file=sys.stderr,flush=True)
             failed=True;results[name]={"passed":False,"error":str(exc),"traceback":traceback.format_exc()}
             if tracemalloc.is_tracing():tracemalloc.stop()
         (OUT/"compute_results.json").write_text(json.dumps(results,indent=2)+"\n")

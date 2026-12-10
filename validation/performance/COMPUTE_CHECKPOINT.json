@@ -1,23 +1,12 @@
 {
-  "base": "89eb351078de3cf79f8746ab18e9c031e6bfdeca",
-  "presentation": "Complete; not rerun",
-  "scope": [
-    "Rasch objective/gradient/observed information",
-    "IRT2PL",
-    "DIF2-group",
-    "native MIRT probabilities",
-    "GTheory matrix MoM",
-    "equating linear/equipercentile",
-    "CTT item statistics"
-  ],
-  "fit_budget": 0,
-  "simulations": 0,
-  "production_changes": 0,
-  "candidate": "Rasch duplicate eta allocation elimination: exact comparisons plus timings; benchmark-only until evidence",
-  "pending": "automatic bounded kernel profiles",
-  "limitations": [
-    "Not full EM/REML/calibration timing",
-    "No speedup claimed before actual output"
-  ],
+  "parent": "53733c3c6bc06771f10296375a7416e63244e3cc",
+  "production_optimization": "Rasch eta reuse, measured339.2 ->237.5us,44exact comparisons",
+  "new_verification": "complete/missing full-analysis exact comparison plus existing R loglik/estimates/SE assertions",
+  "software_fit_calls": 4,
+  "R_refits": 0,
+  "harness_fix": "2PL parameters bound explicitly; exceptions printed",
+  "reuse": "Nine passed computational profiles are downloaded, not rerun; existing CTT profile inspected",
+  "scientific_threshold_changes": 0,
+  "status": "PENDING_AUTOMATIC_CI",
   "no_poll": true
 }
