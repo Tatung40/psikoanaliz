@@ -1,0 +1,14 @@
+{
+  "base": "262b07d979fdcd1e8b053d2239a9e53310046ee5",
+  "status": "PENDING_AUTOMATIC_MEASUREMENT",
+  "production_changes": 0,
+  "fits": 0,
+  "scientific_status_changes": 0,
+  "scope": "Isolated shared presentation lookup measurements; whole-application static census; historical benchmark reuse",
+  "incomplete": [
+    "all-page current-baseline runtime/memory",
+    "statistical kernel timings",
+    "CI critical-path timings"
+  ],
+  "no_poll": true
+}

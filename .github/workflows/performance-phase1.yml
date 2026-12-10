@@ -1,0 +1,22 @@
+name: Phase 1 bounded performance measurements
+on:
+  pull_request:
+    paths: ['validation/performance/phase1.py', '.github/workflows/performance-phase1.yml']
+permissions: {contents: read}
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: Profile isolated catalog, verify exact lookup equivalence, census application sources
+        run: python validation/performance/phase1.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: phase1-performance, path: performance-output/}
