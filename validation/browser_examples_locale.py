@@ -8,7 +8,7 @@ from core import example_datasets as E
 import pandas as pd
 
 def run(out):
-    from playwright.sync_api import sync_playwright
+    from playwright.sync_api import expect, sync_playwright
     out.mkdir(parents=True,exist_ok=True)
     probe=ROOT/"_locale_browser_probe.py"
     probe.write_text((ROOT/"validation/examples_locale_app.py").read_text())
@@ -103,6 +103,36 @@ def run(out):
             assert state["raw"] is not None,state
         capture(page,"selected_"+str(len(report["cases"])))
         return state
+    def open_options(page,key,expected,choose=None):
+        widget=page.locator(f".st-key-{key} [data-testid=stSelectbox]")
+        reveal(page,widget)
+        widget.get_by_role("combobox").click()
+        menu=page.get_by_role("listbox")
+        menu.wait_for(state="visible")
+        expect(menu.get_by_role("option")).to_have_text(expected)
+        if choose is None:
+            page.keyboard.press("Escape")
+            menu.wait_for(state="hidden")
+        else:
+            before=snapshot(page)
+            menu.get_by_role("option",name=choose,exact=True).click()
+            completed_action(page,before)
+
+    def check_dif_center(page,locale):
+        tr=locale=="tr"
+        corr="Düzeltme yok" if tr else "No correction"
+        lr=["Omnibus","Tekdüze","Tekdüze olmayan"] if tr else ["Omnibus","Uniform","Nonuniform"]
+        sib=["Özgün","Kesişen"] if tr else ["Original","Crossing"]
+        open_options(page,"dc_correction",["Holm","Bonferroni","BH",corr],corr)
+        open_options(page,"dc_lr_test",lr,lr[-1])
+        open_options(page,"dc_sib_method",sib,sib[-1])
+        before=snapshot(page)
+        page.locator(".st-key-dc_run button").click()
+        completed_action(page,before)
+        result=snapshot(page)["numeric"]["dif_center_result"]
+        assert result["result"]["table"],(locale,result)
+        return result
+
     def unchanged(a,b):
         assert a is not None and b is not None
         for key in ("raw","scored","items","dataset","fit_calls","fits","numeric"):
@@ -203,6 +233,11 @@ def run(out):
                     if first:
                         language(page,"tr");unchanged(first,snapshot(page))
                         language(page,"en");unchanged(first,snapshot(page))
+                    if route=="MTK: Python mirt DIF":
+                        open_options(page,"pmd_correction",["Benjamini–Hochberg (BH)","Holm","Bonferroni","No correction"])
+                        language(page,"tr");unchanged(first,snapshot(page))
+                        open_options(page,"pmd_correction",["Benjamini–Hochberg (BH)","Holm","Bonferroni","Düzeltme yok"])
+                        language(page,"en");unchanged(first,snapshot(page))
                     if route=="MTK: Python mirt 2PL":
                         before=fit_2pl(page)
                         assert before["locale"]=="en",before
@@ -254,6 +289,19 @@ def run(out):
             report["bilingual_2pl_presentation"]={"status":"PASS","viewports":[1280,390],"expanded_tables_and_chart":"PASS","dynamic_warning":"PASS"}
             report["turkish_2pl"]="PASS"
             context.close()
+            # The pinned DIF views must accept the same IDs from localized opened menus.
+            route="MTK: DIF Analiz Merkezi"
+            dif_spec=next(d for d in E.available(route) if d.model=="2PL" and d.level==0)
+            dif_tables={}
+            for locale in ("tr","en"):
+                with browser.new_context() as context:
+                    page=context.new_page()
+                    page.goto(f"http://127.0.0.1:{port}/?sayfa={quote(route)}&lang={locale}")
+                    ready(page);page.locator(observer).wait_for(timeout=90000)
+                    pick(page,dif_spec,locale)
+                    dif_tables[locale]=check_dif_center(page,locale)
+            assert dif_tables["tr"]==dif_tables["en"],dif_tables
+            report["pinned_dif_dropdowns"]={"en":"PASS","tr":"PASS","exact_table_parity":"PASS"}
             # Own-file upload in EN: real file input, preserve user column names/data and locale.
             context=browser.new_context();page=context.new_page()
             page.goto(f"http://127.0.0.1:{port}/?sayfa={quote('2. Veri Yükleme')}&lang=en");ready(page)
