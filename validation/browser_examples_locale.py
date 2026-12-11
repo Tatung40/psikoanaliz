@@ -56,8 +56,18 @@ def run(out):
             holder=page.locator('[data-testid=stExpander]').filter(has=box).last
             holder.locator("summary").first.click()
         before=snapshot(page)
-        box.get_by_role("combobox").click()
-        page.get_by_role("option",name=translate(spec.title,locale),exact=True).click()
+        combo=box.get_by_role("combobox")
+        # Streamlit React Aria: clicking the editable input only focuses it.
+        # Use the actual disclosure button (observed in CI artifact 16495549787).
+        if combo.get_attribute("aria-expanded")!="true":
+            disclosure=box.locator('button[aria-haspopup="listbox"]')
+            if disclosure.count():
+                disclosure.click()
+            else:
+                combo.click()
+        page.get_by_role("listbox").wait_for(state="visible")
+        option=page.get_by_role("option",name=translate(spec.title,locale),exact=True)
+        option.click()
         completed_action(page,before)
         state=snapshot(page)
         if state:
