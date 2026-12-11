@@ -24,7 +24,7 @@ ASCII_UI = re.compile(
 
 
 def has_turkish(text):
-    return bool(TURKISH.search(text) or ASCII_UI.search(text))
+    return text.strip().casefold() in {"referans", "odak"} or bool(TURKISH.search(text) or ASCII_UI.search(text))
 
 
 INTERNAL_CALLS = {"compile", "search", "match", "sub", "findall", "fullmatch", "split", "startswith", "endswith",

@@ -1,4 +1,12 @@
 {
+ "dif.group.reference": {
+  "tr": "Referans",
+  "en": "Reference"
+ },
+ "dif.group.focal": {
+  "tr": "Odak",
+  "en": "Focal"
+ },
  "dif.choice.uniform": {
   "tr": "Tekdüze",
   "en": "Uniform"

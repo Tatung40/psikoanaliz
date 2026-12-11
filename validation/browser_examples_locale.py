@@ -106,7 +106,8 @@ def run(out):
     def open_options(page,key,expected,choose=None):
         widget=page.locator(f".st-key-{key} [data-testid=stSelectbox]")
         reveal(page,widget)
-        widget.get_by_role("combobox").click()
+        combo=widget.get_by_role("combobox")
+        combo.click()
         menu=page.get_by_role("listbox")
         menu.wait_for(state="visible")
         expect(menu.get_by_role("option")).to_have_text(expected)
@@ -117,9 +118,17 @@ def run(out):
             before=snapshot(page)
             menu.get_by_role("option",name=choose,exact=True).click()
             completed_action(page,before)
+            expect(combo).to_have_value(choose)
 
     def check_dif_center(page,locale):
         tr=locale=="tr"
+        # notRunning only covers Python. Lazy widgets still replace skeletons,
+        # shifting stMain and dismissing the React Aria menu on ancestor scroll.
+        expect(page.get_by_test_id("stMain").get_by_test_id("stSkeleton")).to_have_count(0,timeout=30000)
+        for key, source, title in (("dc_ref","Referans","Reference"),("dc_focal","Odak","Focal")):
+            widget=page.locator(f".st-key-{key} [data-testid=stSelectbox]")
+            expect(widget.get_by_test_id("stWidgetLabel")).to_have_text(source if tr else title)
+            expect(widget.get_by_role("combobox")).to_have_value(source)
         corr="Düzeltme yok" if tr else "No correction"
         lr=["Omnibus","Tekdüze","Tekdüze olmayan"] if tr else ["Omnibus","Uniform","Nonuniform"]
         sib=["Özgün","Kesişen"] if tr else ["Original","Crossing"]

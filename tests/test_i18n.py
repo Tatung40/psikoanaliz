@@ -241,3 +241,21 @@ def test_pinned_dif_choices_translate_only_the_keyed_selectbox(monkeypatch, loca
     assert state["dc_lr_test"] == "nonuniform"
     assert wrapped("User categories", options, key="user_column") == "nonuniform"
     assert observed == {"dc_lr_test": labels, "user_column": list(options)}
+
+
+@pytest.mark.parametrize(("locale", "titles"), [
+    ("tr", ("Referans", "Odak")), ("en", ("Reference", "Focal")),
+])
+def test_dif_group_labels_translate_without_renaming_group_values(monkeypatch, locale, titles):
+    from ui import i18n
+    groups = ("Referans", "Odak")
+    monkeypatch.setattr(i18n, "current", lambda: locale)
+    monkeypatch.setattr(i18n, "protected", lambda: frozenset(groups))
+
+    def raw(label, options, format_func=str, key=None):
+        return label, tuple(map(format_func, options))
+
+    wrapped = i18n._wrap(raw, "selectbox")
+    for key, source, shown in zip(("dc_ref", "dc_focal"), groups, titles):
+        assert wrapped(source, groups, key=key) == (shown, groups)
+        assert wrapped(source, groups, key="uploaded_column") == (source, groups)

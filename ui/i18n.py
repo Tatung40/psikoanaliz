@@ -333,6 +333,8 @@ _SELECTBOX_CAPTIONS = {
     "pmd_correction": {"fdr_bh": "Benjamini–Hochberg (BH)", "holm": "Holm",
                        "bonferroni": "Bonferroni", "none": "Düzeltme yok"},
 }
+# These titles are developer copy even when a group value uses the same text.
+_DIF_GROUP_LABELS = {"dc_ref": "Referans", "dc_focal": "Odak"}
 TEXT_ARGS = {"markdown": "body", "caption": "body", "title": "body", "header": "body", "subheader": "body",
              "text": "body", "info": "body", "warning": "body", "error": "body", "success": "body",
              "button": "label", "download_button": "label", "form_submit_button": "label", "expander": "label",
@@ -433,7 +435,12 @@ def _wrap(raw, name):
             if name in TEXT_ARGS and isinstance(values.get(TEXT_ARGS[name]), str):
                 values[TEXT_ARGS[name]] = tr(values[TEXT_ARGS[name]])
             for field in FIELDS:
-                if field in values and isinstance(values[field], str): values[field] = tr(values[field])
+                if field in values and isinstance(values[field], str):
+                    if (name == "selectbox" and field == "label"
+                            and _DIF_GROUP_LABELS.get(values.get("key")) == values[field]):
+                        values[field] = translate(values[field], locale)
+                    else:
+                        values[field] = tr(values[field])
             if name in FRAMES and values.get(FRAMES[name]) is not None:
                 data = values[FRAMES[name]]
                 keep_schema = name == "dataframe" and "column_config" in signature.parameters
