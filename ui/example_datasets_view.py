@@ -4,6 +4,7 @@ import streamlit as st
 import pandas as pd
 
 from core import example_datasets as E
+from ui.i18n import LANGUAGE_KEY
 
 
 def discard_results(state,drop_scored=True):
@@ -23,7 +24,7 @@ def discard_results(state,drop_scored=True):
 def own_file_changed(upload_key):
     """New personal file: clear the previous example, key, roles and cached results."""
     for key in list(st.session_state):
-        if key not in ('nav_page','privacy_upload_nonce',upload_key):del st.session_state[key]
+        if key not in ('nav_page','privacy_upload_nonce',upload_key,LANGUAGE_KEY):del st.session_state[key]
 
 
 def key_changed():
@@ -37,7 +38,7 @@ def activate(dataset_id,page):
     # Callback runs before widgets: reset old models, uploaded files and all caches.
     picker_key='examples_pick_'+page
     for key in list(state):
-        if key not in ('nav_page',picker_key):del state[key]
+        if key not in ('nav_page',picker_key,LANGUAGE_KEY):del state[key]
     state.update(raw_df=E.input_frame(bundle),scored_df=None,item_cols=bundle['items'],
                  id_col=bundle['id'],group_col=bundle['group'],answer_key=bundle['key'],
                  privacy_upload_nonce=nonce,_example_active=dataset_id,_example_metadata=bundle['metadata'])

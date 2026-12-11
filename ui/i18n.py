@@ -295,6 +295,33 @@ def _stable_key(name, bound):
     return "_i18n_" + name + "_" + hashlib.sha256(repr(parts).encode()).hexdigest()[:20]
 
 
+
+def _choice_canonicalizer(options, formatter, keep):
+    """Recover canonical option values from either locale's serialized labels.
+
+    Streamlit may deserialize an obsolete formatted label as a new raw string.
+    Resolve only unambiguous developer-rendered labels; never translate IDs/data.
+    """
+    options = tuple(options)
+    aliases = {}
+    canonical_strings = {o for o in options if isinstance(o, str)}
+    for option in options:
+        shown = str(formatter(option))
+        for text in (shown, translate(shown, "tr", keep), translate(shown, "en", keep)):
+            aliases.setdefault(text, []).append(option)
+    def one(value):
+        if not isinstance(value, str) or value in canonical_strings:
+            return value
+        matches = aliases.get(value, ())
+        if not matches:
+            return value  # preserve supported user-created options
+        first = matches[0]
+        if any(v is not first and v != first for v in matches[1:]):
+            raise ValueError("Ambiguous localized choice")
+        return first
+    return lambda value: [one(v) for v in value] if isinstance(value, list) else one(value)
+
+
 def _wrap(raw, name):
     signature = inspect.signature(raw)
 
@@ -307,6 +334,22 @@ def _wrap(raw, name):
         if name in STATEFUL and values.get("key") is None and "key" in signature.parameters:
             values["key"] = _stable_key(name, values)     # identical in TR and EN: state survives switching
         locale = current()
+        canonicalize = None
+        if name in CHOICE and "options" in values:
+            # Snapshot the canonical formatter, before presentation localization.
+            options = () if values["options"] is None else tuple(values["options"])
+            values["options"] = options
+            canonicalize = _choice_canonicalizer(options, values.get("format_func") or str, protected())
+            key = values.get("key")
+            callback = values.get("on_change")
+            if key is not None and "on_change" in signature.parameters and callback != "ignore":
+                def changed(*a, _key=key, _callback=callback, _canonicalize=canonicalize, **k):
+                    import streamlit as st
+                    if _key in st.session_state:
+                        st.session_state[_key] = _canonicalize(st.session_state[_key])
+                    if callable(_callback):
+                        return _callback(*a, **k)
+                values["on_change"] = changed
         self_ = values.pop("self", None)
         if locale != "tr":
             keep = protected()
@@ -340,7 +383,8 @@ def _wrap(raw, name):
             if name == "pyplot":
                 return _pyplot(raw, self_, values, tr)
         lead = [self_] if self_ is not None else []
-        return raw(*lead, **values)
+        result = raw(*lead, **values)
+        return canonicalize(result) if canonicalize is not None else result
     call.__signature__ = signature
     call.__name__ = getattr(raw, "__name__", name); call.__doc__ = raw.__doc__
     setattr(call, _FLAG, True)

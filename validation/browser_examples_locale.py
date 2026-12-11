@@ -1,0 +1,118 @@
+"""Chromium checks against actual app.py + read-only observer, all example families."""
+import argparse,io,json,os,pathlib,subprocess,sys,time,traceback
+from urllib.parse import quote
+ROOT=pathlib.Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
+from validation.browser_e2e_polytomous_dif import free_port,wait_ready
+from ui.i18n import translate
+from core import example_datasets as E
+import pandas as pd
+
+def run(out):
+    from playwright.sync_api import sync_playwright
+    out.mkdir(parents=True,exist_ok=True)
+    probe=ROOT/"_locale_browser_probe.py"
+    probe.write_text((ROOT/"validation/examples_locale_app.py").read_text())
+    port=free_port();report={"status":"FAIL","cases":[]}
+    log=open(out/"server.log","w")
+    proc=subprocess.Popen([sys.executable,"-m","streamlit","run",str(probe),"--server.headless=true",
+        "--server.fileWatcherType=none",f"--server.port={port}"],cwd=ROOT,stdout=log,stderr=log)
+    def ready(page):
+        wait_ready(page,90000)
+        assert not page.locator('[data-testid="stException"]').count(),page.locator('[data-testid="stException"]').all_text_contents()
+    def snapshot(page):
+        box=page.locator(".st-key-locale_probe [data-testid=stCode]")
+        return json.loads(box.inner_text()) if box.count() else None
+    def language(page,locale):
+        page.get_by_role("radio",name="English" if locale=="en" else "Türkçe",exact=True).check()
+        ready(page)
+    def pick(page,spec,locale):
+        box=page.locator('[data-testid=stSelectbox]').filter(has_text=__import__('re').compile("Örnek veri seti|Example dataset",__import__('re').I)).first
+        box.wait_for(state="attached",timeout=90000)
+        if not box.is_visible():
+            holder=page.locator('[data-testid=stExpander]').filter(has=box).last
+            holder.locator("summary").first.click()
+        box.get_by_role("combobox").click()
+        page.keyboard.type(translate(spec.title,locale));page.keyboard.press("Enter")
+        ready(page)
+        state=snapshot(page)
+        if state:
+            assert state["locale"]==locale and state["dataset"]==spec.id,state
+        return state
+    def unchanged(a,b):
+        assert a is not None and b is not None
+        for key in ("raw","scored","items","dataset","fit_calls","fits","numeric"):
+            assert a[key]==b[key],(key,a[key],b[key])
+    try:
+        from urllib.request import urlopen
+        deadline=time.monotonic()+60
+        while True:
+            try:
+                urlopen(f"http://127.0.0.1:{port}/_stcore/health",timeout=1).read();break
+            except OSError:
+                if time.monotonic()>deadline:raise TimeoutError("Streamlit startup failed")
+                time.sleep(.2)
+        with sync_playwright() as p:
+            browser=p.chromium.launch(args=["--no-sandbox"])
+            cases=[
+                ("abc","3. Puanlama & Veri Hazırlama"),("g",E.G_PAGE),("mirt",E.M_PAGE),
+                ("dif","MTK: Python mirt DIF"),("factor","Boyutluluk ve Faktör Analizi"),
+                ("missing",E.MISSING_PAGE),("rater",E.RATER_PAGE),("mfrm",E.MFRM_PAGE)]
+            cases += [("irt","MTK: Python mirt "+m) for m in E.IRT_MODELS if m!="RSM"]
+            cases += [("irt","MTK: RSM")]
+            for family,route in cases:
+                context=browser.new_context(accept_downloads=True);page=context.new_page()
+                try:
+                    page.goto(f"http://127.0.0.1:{port}/?sayfa={quote(route)}&lang=en",timeout=90000);ready(page)
+                    choices=[d for d in E.available(route) if d.family==family and d.level==0]
+                    assert choices,(family,route)
+                    first=pick(page,choices[0],"en")
+                    # A real second selection tests callback serialization after rerun.
+                    alternatives=[d for d in E.available(route) if d.family==family and d.id!=choices[0].id]
+                    if alternatives:first=pick(page,alternatives[0],"en")
+                    if first:
+                        language(page,"tr");unchanged(first,snapshot(page))
+                        language(page,"en");unchanged(first,snapshot(page))
+                    if route=="MTK: Python mirt 2PL":
+                        button=page.locator(".st-key-python_mirt_start_2PL button")
+                        button.click();ready(page);before=snapshot(page)
+                        assert before["fit_calls"]==1 and before["fits"],before
+                        language(page,"tr");unchanged(before,snapshot(page))
+                        language(page,"en");unchanged(before,snapshot(page))
+                    # Download follows the canonical id in real browser output.
+                    download=page.locator('[data-testid=stDownloadButton]').filter(has_text=__import__('re').compile("Örnek veriyi indir|Download example data",__import__('re').I)).first
+                    if download.count():
+                        with page.expect_download(timeout=60000)as event:download.locator("button").click()
+                        path=out/("example_"+str(len(report["cases"]))+".csv");event.value.save_as(path)
+                        selected=E.registry()[first["dataset"]] if first else (alternatives[0] if alternatives else choices[0])
+                        assert event.value.suggested_filename==selected.id+".csv"
+                        actual=pd.read_csv(path)
+                        expected=pd.read_csv(io.BytesIO(E.downloads(E.materialize(selected.id))["veri.csv"]))
+                        pd.testing.assert_frame_equal(actual,expected,check_dtype=False,check_exact=True)
+                    report["cases"].append({"family":family,"route":route,"status":"PASS"})
+                except Exception:
+                    page.screenshot(path=str(out/("failure_"+str(len(report["cases"]))+".png")),full_page=True)
+                    raise
+                finally:context.close()
+            # Own-file upload in EN: real file input, preserve user column names/data and locale.
+            context=browser.new_context();page=context.new_page()
+            page.goto(f"http://127.0.0.1:{port}/?sayfa={quote('2. Veri Yükleme')}&lang=en");ready(page)
+            csv=out/"own.csv";pd.DataFrame({"Ana Sayfa":[0,1,1,0],"M2":[1,0,1,0],"M3":[1,1,0,0]}).to_csv(csv,index=False)
+            page.locator("input[type=file]").first.set_input_files(str(csv));ready(page)
+            before=snapshot(page);assert before["locale"]=="en" and before["dataset"] is None and before["raw"]
+            language(page,"tr");unchanged(before,snapshot(page))
+            language(page,"en");unchanged(before,snapshot(page))
+            context.close();browser.close()
+        assert {r["family"] for r in report["cases"]}=={d.family for d in E.registry().values()}
+        report["status"]="PASS"
+    except Exception:report["error"]=traceback.format_exc()
+    finally:
+        proc.terminate()
+        try:proc.wait(timeout=10)
+        except subprocess.TimeoutExpired:proc.kill()
+        log.close();probe.unlink(missing_ok=True)
+        (out/"REPORT.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n")
+    print(json.dumps(report,ensure_ascii=False),flush=True)
+    return report["status"]=="PASS"
+if __name__=="__main__":
+    ap=argparse.ArgumentParser();ap.add_argument("--output",default="locale-browser-output")
+    raise SystemExit(0 if run(pathlib.Path(ap.parse_args().output)) else 1)
