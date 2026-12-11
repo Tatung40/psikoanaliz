@@ -34,7 +34,9 @@ def test_exact_adapter_reversal_and_all_transitive_source_views(tmp_path):
     from validation.source_pins import matches
     from validation.archived_source_identity import source_matches
     p = proof(); name = "core/irt_python_mirt_adapter.py"
-    before = subprocess.check_output(["git", "show", p["source"] + ":" + name], cwd=ROOT)
+    before = (ROOT / "validation/performance/BASELINE_ADAPTER.py.txt").read_bytes()
+    assert hashlib.sha256(before).hexdigest() == p["historical_adapter_sha256"]
+    assert hashlib.sha1(b"blob "+str(len(before)).encode()+b"\0"+before).hexdigest() == p["historical_adapter_blob"]
     assert original_bytes(ROOT, name) == mirt_view(ROOT, name) == before
     actual = hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
     assert matches(name, p["historical_adapter_sha256"], actual)
@@ -98,8 +100,8 @@ def test_existing_independent_admission_and_inventory_are_preserved():
     assert json.loads(OUT.read_text()) == decide()
     # Original denominator, IDs and statuses are exactly the pre-integration bytes.
     name = "validation/global_output_closure/MASTER_INVENTORY.json"
-    assert (ROOT / name).read_bytes() == subprocess.check_output(
-        ["git", "show", proof()["source"] + ":" + name], cwd=ROOT)
+    raw = (ROOT / name).read_bytes()
+    assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest() == "2761fcf27a47c685f4e0c6b3a1993ac847de4a1c"
     assert len(json.loads((ROOT / name).read_text())["cells"]) == 699
 
 def test_replay_bundle_ships_actual_runtime_sources_without_refitting():

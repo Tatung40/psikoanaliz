@@ -599,6 +599,42 @@
         ],
         "evidence_impact": "SOURCE_REVERSALS.json restores exact original bytes. MAP3PL saved-point bounded paired cost and bitwise likelihood/Hessian checks plus existing actual R full-covariance and replay gates required in automatic CI. No refit in bounded comparison, no MC, no scientific threshold/status/699 changes; 60-second replay deadline unchanged. Performance and new-HEAD CI pending."
       }
+    ],
+    "core/irt_sx2_scoped.py": [
+      {
+        "from_sha256": "0c8a4886106701b4999e051d520ffc7177a87902",
+        "to_sha256": "4460844e0563c80691cdd008ba882dcab022e676",
+        "digest": "git blob (sha1)",
+        "branch": "hotfix/postmerge-source-guards",
+        "changes": [
+          "Use repo-owned offline exact adapter reversal instead of hashing amended adapter bytes as if they were the historical source. All other sources remain strict raw-byte comparisons."
+        ],
+        "evidence_impact": "SOURCE_REVERSALS.json restores this guard's original bytes exactly. core.historical_source contains the already documented adapter-only pair, checked against frozen c71a422a7768ddf91544669aad87af30f686baf8 and durable baseline SHA256. No evidence hash, data, scope, KKT/identity/statistical gate or threshold changes; raw source cache invalidation retained. Targeted verification before PR required; no MC or performance/source arithmetic change."
+      }
+    ],
+    "core/irt_4pl_itemfit.py": [
+      {
+        "from_sha256": "f159d4f18c56fe6fb8f63d06f814ef7cde143769",
+        "to_sha256": "e1f32169cbf4f256e3f37c85bb26000a06f48498",
+        "digest": "git blob (sha1)",
+        "branch": "hotfix/postmerge-source-guards",
+        "changes": [
+          "Use repo-owned offline exact adapter reversal instead of hashing amended adapter bytes as if they were the historical source. All other sources remain strict raw-byte comparisons."
+        ],
+        "evidence_impact": "SOURCE_REVERSALS.json restores this guard's original bytes exactly. core.historical_source contains the already documented adapter-only pair, checked against frozen c71a422a7768ddf91544669aad87af30f686baf8 and durable baseline SHA256. No evidence hash, data, scope, KKT/identity/statistical gate or threshold changes; raw source cache invalidation retained. Targeted verification before PR required; no MC or performance/source arithmetic change."
+      }
+    ],
+    "validation/p3_empirical/frozen_audit.py": [
+      {
+        "from_sha256": "0178c3a46f7536dda88587b54a6c06d18ddde879",
+        "to_sha256": "d591f2cd8747b430cbf6cce522d8147b4592f0be",
+        "digest": "git blob (sha1)",
+        "branch": "hotfix/postmerge-source-guards",
+        "changes": [
+          "Use repo-owned offline exact adapter reversal instead of hashing amended adapter bytes as if they were the historical source. All other sources remain strict raw-byte comparisons."
+        ],
+        "evidence_impact": "SOURCE_REVERSALS.json restores this guard's original bytes exactly. core.historical_source contains the already documented adapter-only pair, checked against frozen c71a422a7768ddf91544669aad87af30f686baf8 and durable baseline SHA256. No evidence hash, data, scope, KKT/identity/statistical gate or threshold changes; raw source cache invalidation retained. Targeted verification before PR required; no MC or performance/source arithmetic change."
+      }
     ]
   }
 }
