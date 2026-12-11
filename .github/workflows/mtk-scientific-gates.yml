@@ -24,6 +24,7 @@ jobs:
         run: |
           pip install -r requirements.txt
           python -m pip install --only-binary=:all: 'mirt==1.2.0' playwright
+          sudo apt-get update
           python -m playwright install --with-deps chromium
       - name: Validate explicit zero-Monte-Carlo evidence-only request
         id: mode

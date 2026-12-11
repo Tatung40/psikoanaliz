@@ -137,5 +137,6 @@ def fit_python_mirt(responses, *, model, n_categories=None, estimation="ML", com
         kwargs["priors"]=default_priors(model)
     if start_values is not None:kwargs["start_values"]=start_values
     if accelerate!="none":kwargs["accelerate"]=accelerate
-    result=mirt.fit_mirt(x.astype(int),**kwargs)
+    from core.irt_4pl_batch_runtime import fit as _guarded_4pl_fit
+    result=_guarded_4pl_fit(mirt,x.astype(int),kwargs,eligible=(model=="4PL" and estimation=="MAP" and not common_discrimination and start_values is None and accelerate=="none"))
     return PythonMirtResult("python_mirt",model,x.shape[0],x.shape[1],cats,result,estimation=estimation,solver_settings=settings)

@@ -20,7 +20,8 @@ def main():
     assert len({r["data_sha256"] for r in records})==15600
     assert {r["source"] for r in records}=={proof["canonical_source"]}
     for p,sha in proof["scientific_source_blobs"].items():
-        b=(ROOT/p).read_bytes();assert hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()==sha,p
+        from validation.source_reversal import original_bytes
+        b=original_bytes(ROOT,p);assert hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()==sha,p
     eta_lookup={}
     for model,meta in proof["coefficient_archives"].items():
         content=(ROOT/meta["path"]).read_bytes()

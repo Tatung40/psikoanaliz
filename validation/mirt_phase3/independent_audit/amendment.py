@@ -6,6 +6,9 @@ HERE=Path(__file__).resolve().parent;SOURCE="core/irt_multidim_general.py"
 
 def original_bytes(root,name):
  """Bytes the historical pins were computed on: the amendment reversed exactly; other files unchanged."""
+ if name=="core/irt_python_mirt_adapter.py":
+  from validation.source_reversal import original_bytes as performance
+  return performance(root,name)
  data=(Path(root)/name).read_bytes()
  if name!=SOURCE:return data
  text=data.decode()

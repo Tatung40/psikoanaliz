@@ -1,0 +1,72 @@
+{
+  "source": "3efc4edd1876a21ac908dc5039928aef67ac1943",
+  "run": 48561954812,
+  "artifact": 16411469361,
+  "artifact_sha256": "fb8efd8eb3e33973637901498fbf37af997da10b72aeb4f71387c0ad4b83cd38",
+  "fixtures": [
+    {
+      "fixture": "sim(N=3000, k=12, seed=416)",
+      "all_trajectories_and_outputs_bitwise": true,
+      "baseline_seconds": [
+        3.6326596239999986,
+        3.6135216220000004
+      ],
+      "candidate_seconds": [
+        2.019850756000004,
+        2.024624474999996
+      ],
+      "paired_speedups": [
+        1.7984792258582059,
+        1.7847861006421981
+      ],
+      "iterations": 417,
+      "result_sha256": [
+        "9b50f17b7585d1735f343f8a93f99ce294b7df1ed242bcb18a0d22e59931e487",
+        "db5a04f990f28947e6bb68f973ce7b5e34504594198a236441ef57b40ae887bd",
+        "3fdc74cede2cfd92b24efa0ff46b6451558b5eadc84363943f58bca42b37aaa6",
+        "25d9508279638bd17f1e70e8efb2a124ad182f752b63b3e430aed1b056e940f1",
+        "cfa28453001358087c62f53ff88bf86b82237e18cd5545383c4097079231caa5",
+        "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a"
+      ]
+    },
+    {
+      "fixture": "sim(N=3000, k=12, seed=417)",
+      "all_trajectories_and_outputs_bitwise": true,
+      "baseline_seconds": [
+        3.7125164830000017,
+        3.7456330570000063
+      ],
+      "candidate_seconds": [
+        2.1586305989999914,
+        2.107604497000011
+      ],
+      "paired_speedups": [
+        1.7198479835873097,
+        1.7771992147158464
+      ],
+      "iterations": 436,
+      "result_sha256": [
+        "3224ac32df53a84b1b60f4edd151f23afb7719023874aede34955c89e9c7125a",
+        "42ec6331cfb64598f337ff754c7875fce9696ceef15a66e4d8e1fe9bf5dd8a4a",
+        "1e4b66a40f1422dcc83e141442cfaf6ca6f410c5ad770ecc59dc16515400522b",
+        "1b43dcb1c7e563ad39a084a10fbb27921dc0044de6cc825b365f79744d96440f",
+        "10b529eb77bd29dd6fb9460e389bd7849fb52d7f0dfe841405867a9267eb1ae3",
+        "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a"
+      ]
+    }
+  ],
+  "numerical_scope": "Complete 4PL MAP N3000/J12; GH61/max_iter50000/tol1e-10; cold/default priors; no inference/status promotion",
+  "guarded_sources": {
+    "core/irt_python_mirt_adapter.py": "e03070a35468877ec5b1fdec8be05d99b0c8508e049913572e94fb620bd26dbb",
+    "core/irt_4pl_batch.py": "f53279c5c73e523334664a5c3d60fec0180ac7ff707f9766adcc8b632a49dc31",
+    "core/irt_4pl_batch_runtime.py": "7d59922889d2d40f232ae46062962e45f3d5a4336ec7d9451b6c3eb7e6114bf6",
+    "core/irt_global_fit.py": "4a4d921352425329d2f15b5a800c90356476d7d8ae68c3152b14e5a738d09767",
+    "validation/binary_global_fit/audit.py": "dcf4f0955c91ed3be18ff26bc2650f33f308a0648ab8507eda2d28afcae6933b",
+    "validation/mirt_phase3/independent_audit/amendment.py": "35a7cda887aae8521f45f5e8be6fb64941f1b334f417b978515c3ab8cba4ed20",
+    "core/reproducible.py": "39e5cd66bd0f07dbf066afa366a23823bb54d782ce469551460f54cb08848e8e"
+  },
+  "historical_adapter_sha256": "ba87709ebb628d28880cf4f8c74436fc17546189ac78f8531e3706cd44855e60",
+  "historical_adapter_blob": "c71a422a7768ddf91544669aad87af30f686baf8",
+  "production_integration": "CI PENDING — no new production PASS claimed",
+  "independent_R": "Retain existing independent R evidence and all current admission gates. D4 A/B equivalence is numerical optimization evidence, not new inferential calibration."
+}

@@ -1,0 +1,1 @@
+One paired seed416 serial/batched diagnostic pending. Reports exact numerical differences and first trajectory divergence in integration-output/seed416_diagnostic.json. Historical hash assertion preserved. No production fix, tolerance change, hash replacement or 699 status change. No polling.

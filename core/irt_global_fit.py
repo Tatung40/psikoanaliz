@@ -35,7 +35,8 @@ def _proof():
     p=json.loads(PROOF.read_text())
     if p.get("version")!=VERSION:raise ValueError("Global reference version mismatch.")
     for path,expected in p.get("scientific_source_blobs",{}).items():
-        b=(ROOT/path).read_bytes()
+        from validation.source_reversal import original_bytes
+        b=original_bytes(ROOT,path)
         if hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()!=expected:raise ValueError("Global reference sources changed.")
     if not p.get("scientific_source_blobs"):raise ValueError("Missing reference source identity.")
     return p
