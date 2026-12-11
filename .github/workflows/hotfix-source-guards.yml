@@ -1,0 +1,32 @@
+name: Targeted postmerge source guard hotfix
+on:
+  push:
+    branches: ['hotfix/postmerge-source-guards']
+permissions: {contents: read}
+jobs:
+  targeted:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      RAYON_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: pip install -r requirements.txt
+      - name: Exact source, tamper refusal, offline replay and the affected restricted outputs
+        run: >
+          python -m pytest -q -s tests/test_durable_source_guards.py
+          tests/test_4pl_batch_production.py::test_exact_adapter_reversal_and_all_transitive_source_views
+          tests/test_4pl_batch_production.py::test_existing_independent_admission_and_inventory_are_preserved
+          tests/test_p3_production.py tests/test_p3_4pl_production.py
+          --junitxml=hotfix-output/tests.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: postmerge-source-guard-verification
+          path: hotfix-output/
+          if-no-files-found: error

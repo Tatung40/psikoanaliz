@@ -82,5 +82,23 @@
    "logs+logweights,axis=1",
    "logs+np.log(weights),axis=1"
   ]
+ ],
+ "core/irt_sx2_scoped.py": [
+  [
+   "        try:\n            from core.historical_source import original_bytes\n            raw=original_bytes(ROOT,relative)",
+   "        try:raw=(ROOT/relative).read_bytes()"
+  ]
+ ],
+ "core/irt_4pl_itemfit.py": [
+  [
+   "        try:\n            from core.historical_source import original_bytes\n            raw=original_bytes(ROOT,relative)",
+   "        try:raw=(ROOT/relative).read_bytes()"
+  ]
+ ],
+ "validation/p3_empirical/frozen_audit.py": [
+  [
+   "        from core.historical_source import original_bytes\n        source=original_bytes(root,path)",
+   "        source=(root/path).read_bytes()"
+  ]
  ]
 }

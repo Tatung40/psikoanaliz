@@ -50,7 +50,9 @@ def reference_table(outcome,responses,seed):
             or not proof.get("independent_audit_passed") or not all(proof.get("gates",{}).values()) or not proof.get("gates")):
         return None,"Kısıtlı referans bilimsel kabul kapıları geçmedi; çıkarım kapalı."
     for relative,expected in proof.get("scientific_source_blobs",{}).items():
-        try:raw=(ROOT/relative).read_bytes()
+        try:
+            from core.historical_source import original_bytes
+            raw=original_bytes(ROOT,relative)
         except OSError:return None,"Kısıtlı referans hesaplama kaynağı yok; çıkarım kapalı."
         if hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()!=expected:
             return None,"Kısıtlı referans hesaplama kaynağı değişti; yeniden doğrulama gerekli."

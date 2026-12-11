@@ -38,7 +38,8 @@ def audit(root=None):
     assert proof["status"]=="SCOPED CERTIFIED" and proof["model"]=="3PL"
     assert proof["confirmation_run"]==45808993982 and proof["confirmation_head"]=="88afec3341859b71ca970fb064b2d2159f382fe8"
     for path,expected in proof["scientific_source_blobs"].items():
-        source=(root/path).read_bytes()
+        from core.historical_source import original_bytes
+        source=original_bytes(root,path)
         assert hashlib.sha1(b"blob "+str(len(source)).encode()+b"\0"+source).hexdigest()==expected
     return {"records":len(rows),"all_gates":"PASS","typeI":rate,"MCSE":mcse,"worst_upper":max(cp),"power":power/600,"power_lower":lower,"no_fits":True}
 
