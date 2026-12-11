@@ -1,0 +1,39 @@
+name: Live bilingual example and upload regression
+on:
+  pull_request:
+    paths: ['ui/i18n.py', 'ui/example_datasets_view.py', 'tests/test_examples_locale.py', 'validation/browser_examples_locale.py', 'validation/examples_locale_app.py', '.github/workflows/example-locale-hotfix.yml']
+permissions: {contents: read}
+jobs:
+  browser-and-contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      PYTHONPATH: .
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      RAYON_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: pip install -r requirements.txt playwright
+      - name: Real Streamlit serialization and locale/data callback contracts
+        run: python -m pytest -q tests/test_examples_locale.py tests/test_i18n.py tests/test_example_datasets_ui.py --junitxml=locale-browser-output/unit.xml
+      - name: Browser runtime prerequisites
+        run: |
+          sudo apt-get update
+          python -m playwright install --with-deps chromium
+      - name: Chromium production routes, examples, real upload, analysis and no-refit switching
+        run: python validation/browser_examples_locale.py --output locale-browser-output
+      - name: Canonical inventory remains exact
+        run: |
+          python -m tools.inventory_reproducible
+          git diff --exit-code -- validation/REPRODUCIBLE_ANALYSIS_INVENTORY.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-example-locale-evidence
+          path: locale-browser-output/
+          if-no-files-found: error
+          retention-days: 90

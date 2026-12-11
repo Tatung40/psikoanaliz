@@ -1,0 +1,14 @@
+{
+  "pr": 292,
+  "parent": "b876dcdd8fbe895f6bd328e290dee2a541a2a493",
+  "inspected_run": 48733956340,
+  "job": 149809704972,
+  "artifact": 16495957490,
+  "verified": "22 targeted tests PASS; browser asserted initial snapshot after selecting before observing a new render. Locale en, expected route, dataset/raw/scored null.",
+  "diagnosis": "notRunning is not an event-completion acknowledgement. Initial-state assertion cannot establish callback failure.",
+  "changes": "Require new observer render identity after selection/language/analysis/upload actions; select exact visible option; trace actual activate canonical argument/outcome; log DOM/state evidence. Exact data/numeric assertions and existing 90s readiness bound retained.",
+  "scope": "Browser harness and read-only CI observer only. No production or scientific changes.",
+  "inventory": "Only validation files changed; reproducibility generator scans app.py/ui/pages, unchanged.",
+  "verification": "Local executor unavailable. Complete browser outcomes require automatic CI; not claimed PASS.",
+  "ci": "PENDING_AFTER_PUSH"
+}
