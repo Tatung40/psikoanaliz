@@ -114,8 +114,18 @@ def test_replay_bundle_ships_actual_runtime_sources_without_refitting():
 
 def test_archived_D4_artifact_and_one_production_fit(monkeypatch):
     archive = os.environ.get("ESER_D4_ARCHIVE")
+    required = os.environ.get("ESER_D4_REQUIRED") == "1"
+    mode = os.environ.get("ESER_D4_GATE", "same_environment")
+    assert mode in ("same_environment", "historical")
     if not archive:
-        pytest.skip("Dedicated required integration job supplies immutable D4 artifact")
+        if required:
+            pytest.fail("BLOCKED: mandatory D4 artifact missing")
+        pytest.skip("Dedicated integration job supplies immutable D4 artifact")
+    if mode == "historical":
+        flag_sets = [set(line.partition(":")[2].split()) for line in Path("/proc/cpuinfo").read_text().splitlines() if line.startswith("flags")]
+        isa = {"avx512f", "avx512dq", "avx512bw", "avx512vl"}
+        assert flag_sets and all(isa <= flags for flags in flag_sets), "BLOCKED: unsupported SkylakeX ISA"
+        assert os.environ.get("OPENBLAS_CORETYPE") == HISTORICAL_KERNEL, "BLOCKED: unpinned dispatch"
     directory = Path(archive)
     assert not (directory / "failure.json").exists()
     results = json.loads((directory / "results.json").read_text())
@@ -127,6 +137,12 @@ def test_archived_D4_artifact_and_one_production_fit(monkeypatch):
     import core.irt_4pl_batch as B
     from core.irt_python_mirt_adapter import fit_python_mirt
     from validation.binary_certification.common import simulate
+    if mode == "historical":
+        from threadpoolctl import threadpool_info
+        pools = [d for d in threadpool_info() if d.get("internal_api") == "openblas"]
+        assert len(pools) >= 2 and all(
+            str(d.get("architecture", "")).lower() == "skylakex" and d.get("num_threads") == 1 for d in pools
+        ), "BLOCKED: actual SkylakeX dispatch required before calibration"
     count = []; original = B.batched_step
     def observed(*a, **k):
         count.append(1)
@@ -141,13 +157,21 @@ def test_archived_D4_artifact_and_one_production_fit(monkeypatch):
     V = np.asarray(fit.vcov() if callable(fit.vcov) else fit.vcov)
     values = [fit.coef().to_numpy(), V, np.sqrt(np.diag(V)), np.asarray(fit.log_likelihood),
               np.asarray(fit.n_iterations), np.asarray(fit.converged)]
-    # Gate 1 (always, strict): paired() above asserted serial == batch bitwise in this environment.
-    # Gate 2 (strict, ISA-scoped): the archived hashes were produced by the OpenBLAS SkylakeX kernel; replay is
-    # admissible only when that exact kernel is dispatched (Haswell kernels round differently). Never relaxed.
+    # Independent mandatory jobs select their gate; a historical SKIP is never PASS.
     from threadpoolctl import threadpool_info
-    kernels = {d.get("architecture") for d in threadpool_info() if d.get("internal_api") == "openblas"}
-    if kernels == {HISTORICAL_KERNEL}:
-        assert [hashlib.sha256(a.tobytes()).hexdigest() for a in values] == p["fixtures"][0]["result_sha256"]
-    else:
-        pytest.skip(f"Historical {HISTORICAL_KERNEL} replay not admissible on BLAS kernel {sorted(map(str,kernels))}; "
-                    "current-environment serial/batch bitwise equivalence passed")
+    pools = [d for d in threadpool_info() if d.get("internal_api") == "openblas"]
+    hashes = [hashlib.sha256(a.tobytes()).hexdigest() for a in values]
+    record = dict(gate=mode, same_environment_bitwise=True, historical_status="NOT_EXECUTED",
+                  actual_dispatch=pools, output_sha256=hashes)
+    target = ROOT / "integration-output" / "gate.json"
+    target.parent.mkdir(exist_ok=True)
+    if mode == "historical":
+        verified = len(pools) >= 2 and all(
+            str(d.get("architecture", "")).lower() == "skylakex" and d.get("num_threads") == 1 for d in pools)
+        record["historical_status"] = "BLOCKED"
+        target.write_text(json.dumps(record, indent=2) + "\n")
+        assert verified, "BLOCKED: actual NumPy/SciPy SkylakeX dispatch not verified"
+        assert hashes == p["fixtures"][0]["result_sha256"], "Historical six-hash reproduction FAILED"
+        record["historical_status"] = "PASS"
+    record["status"] = "PASS"
+    target.write_text(json.dumps(record, indent=2) + "\n")

@@ -4,7 +4,7 @@ on:
     paths: ['core/irt_python_mirt_adapter.py', 'core/irt_4pl_batch*.py', 'core/irt_global_fit.py', 'tests/test_4pl_batch_production.py', 'validation/performance/**', 'validation/SOURCE_AMENDMENTS.json', 'validation/SOURCE_REVERSALS.json', 'validation/binary_global_fit/audit.py', 'validation/mirt_phase3/independent_audit/amendment.py', '.github/workflows/performance-phase2.yml']
 permissions: {contents: read, actions: read}
 jobs:
-  d4:
+  same_environment:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -13,6 +13,8 @@ jobs:
       MKL_NUM_THREADS: '1'
       NUMEXPR_NUM_THREADS: '1'
       ESER_D4_ARCHIVE: archived-d4
+      ESER_D4_REQUIRED: '1'
+      ESER_D4_GATE: same_environment
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 0}
@@ -26,11 +28,6 @@ jobs:
           github-token: ${{ github.token }}
           path: archived-d4
           merge-multiple: true
-      - name: ISA-safe deterministic BLAS kernel admission (historical D4 hashes were produced by OpenBLAS SkylakeX)
-        run: |
-          if grep -qw avx512f /proc/cpuinfo && grep -qw avx512dq /proc/cpuinfo && grep -qw avx512bw /proc/cpuinfo && grep -qw avx512vl /proc/cpuinfo; then
-            echo "OPENBLAS_CORETYPE=SkylakeX" >> "$GITHUB_ENV"; echo "AVX-512 present: historical replay kernel pinned"
-          else echo "No AVX-512: historical replay not admissible on this runner; current-environment exact equivalence still enforced"; fi
       - name: Guarded public integration, exact reversal, admission, replay and artifact reuse
         run: >
           python -m pytest -q tests/test_4pl_batch_production.py
@@ -49,7 +46,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: phase2-4pl-production-integration
+          name: phase2-4pl-same-environment
           path: |
             integration-output/
             validation/performance/PRODUCTION_AMENDMENT.json
@@ -57,3 +54,66 @@ jobs:
             archived-d4/source_identity.json
           if-no-files-found: error
           retention-days: 90
+
+  historical:
+    # Configure D4_HISTORICAL_RUNNER with an eligible AVX-512 runner label where
+    # available. A pinned OS image alone does not guarantee host ISA.
+    runs-on: ${{ vars.D4_HISTORICAL_RUNNER || 'ubuntu-24.04' }}
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+      ESER_D4_ARCHIVE: archived-d4
+      ESER_D4_REQUIRED: '1'
+      ESER_D4_GATE: historical
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - name: Mandatory ISA preflight; unsupported hosts are BLOCKED
+        run: |
+          python3 - <<'PY'
+          import json,pathlib
+          flags=[set(s.partition(':')[2].split()) for s in pathlib.Path('/proc/cpuinfo').read_text().splitlines() if s.startswith('flags')]
+          valid=bool(flags) and all({'avx512f','avx512dq','avx512bw','avx512vl'}<=f for f in flags)
+          out=pathlib.Path('integration-output');out.mkdir(exist_ok=True)
+          (out/'gate.json').write_text(json.dumps({'gate':'historical','status':'BLOCKED','ISA_supported':valid,'historical_status':'NOT_REPRODUCED'}))
+          if not valid:raise SystemExit('BLOCKED: eligible SkylakeX runner required; never historical PASS')
+          PY
+          echo "OPENBLAS_CORETYPE=SkylakeX" >> "$GITHUB_ENV"
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: pip install -r requirements.txt 'scipy==1.15.3' 'numpy==2.2.6'
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16411469361'
+          run-id: 48561954812
+          github-token: ${{ github.token }}
+          path: archived-d4
+          merge-multiple: true
+      - name: Actual production replay; paired bitwise equality, verified dispatch and six historical hashes
+        run: >
+          python -m pytest -q
+          tests/test_4pl_batch_production.py::test_archived_D4_artifact_and_one_production_fit
+          --junitxml=integration-output/tests.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase2-4pl-historical
+          path: integration-output/
+          if-no-files-found: error
+          retention-days: 90
+  d4:
+    # Retain the existing d4 check as the mandatory conjunction.
+    needs: [same_environment, historical]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Both independent gates must actually succeed
+        env:
+          SAME_ENVIRONMENT: ${{ needs.same_environment.result }}
+          HISTORICAL: ${{ needs.historical.result }}
+        run: |
+          test "$SAME_ENVIRONMENT" = success
+          test "$HISTORICAL" = success
