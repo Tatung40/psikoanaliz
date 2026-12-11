@@ -101,3 +101,64 @@ st.markdown("Kestirim tamamlandı (2 sn).")
     assert [m.value for m in app.markdown] == ["Estimation completed (2 s)."]
     app.radio[0].set_value("tr").run()
     assert app.session_state["fits"] == fits and app.selectbox[0].value == "2PL"
+
+
+@pytest.mark.parametrize("source,english", [
+    ("Sayısal çözücü", "Numerical Solver"),
+    ("Hesapla", "Calculate"),
+    ("Model karşılaştırması", "Model Comparison"),
+    ("Birey Yetenek Kestirimleri", "Person Ability Estimates"),
+    ("Birey Parametreleri (2)", "Person Parameters (2)"),
+    ("Test bilgi fonksiyonu", "Test Information Function"),
+    ("Akademik Rapor (4PL)", "Academic Report (4PL)"),
+    ("Academic Rapor (4PL)", "Academic Report (4PL)"),
+    ("📍 Etkin sayfa: **İki Kategorili Modeller › 2PL**", "📍 Active page: **Dichotomous Models › 2PL**"),
+    ("Parametre SH/GA — CSV", "Parameter SE/CI — CSV"),
+])
+def test_runtime_generated_presentation_labels(source, english):
+    assert translate(source, "en") == english
+
+
+def test_audit_detects_ascii_only_turkish_and_rejects_partial_translation():
+    from tools.audit_i18n import has_turkish, resolved
+    assert has_turkish("Hesapla")
+    assert has_turkish("Person Parameters — rapor")
+    assert not has_turkish("Parameter SE/CI")
+    assert resolved({"path": "ui/example.py", "source": "Person Parameters — rapor"}) is None
+
+
+def test_styled_results_and_pandas_strings_are_localized_on_copies():
+    source = pd.DataFrame({"Madde": pd.Series(["Hesapla", "Puanlama"], dtype="string"),
+                           "Kestirim": [np.pi, np.nan]})
+    shown = frame(source.style.format(precision=6), "en", keep=frozenset({"Puanlama"}))
+    assert list(shown.data.columns) == ["Item", "Estimate"]
+    assert shown.data["Item"].tolist() == ["Calculate", "Puanlama"]
+    np.testing.assert_array_equal(shown.data["Estimate"], source["Kestirim"])
+    assert list(source.columns) == ["Madde", "Kestirim"]
+    assert source["Madde"].tolist() == ["Hesapla", "Puanlama"]
+    assert translate("Person Parameters", "tr") == "Birey Parametreleri"
+
+
+def test_formula_workbook_and_canonical_downloads_remain_byte_identical():
+    import openpyxl
+    from ui.i18n import _wrap
+    book = openpyxl.Workbook()
+    book.active.title = "Sonuclar"
+    book.active["A1"] = "Madde"
+    book.active["B1"] = "=COUNTA(Sonuclar!A1)"
+    blob = io.BytesIO()
+    book.save(blob)
+    exact = blob.getvalue()
+    assert export_bytes(exact, "report.xlsx", locale="en") is exact
+
+    import ui.i18n as i18n
+    from unittest.mock import patch
+
+    def download(self, label, data, file_name=None, mime=None, key=None):
+        return label, data
+
+    payload = b"Madde,Hesapla\nM01,4\n"
+    with patch.object(i18n, "current", return_value="en"):
+        wrapped = _wrap(download, "download_button")
+        assert wrapped(object(), "Hesapla", payload, "example.csv", key="examples_data_2PL") == ("Calculate", payload)
+        assert wrapped(object(), "Hesapla", payload, "replay.csv", key="repro_bundle") == ("Calculate", payload)

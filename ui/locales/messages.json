@@ -1,7 +1,7 @@
 {
  "language": {
-  "tr": "Dil / Language",
-  "en": "Dil / Language"
+  "tr": "Dil",
+  "en": "Language"
  },
  "result.estimate": {
   "tr": "Kestirim",
@@ -15898,5 +15898,441 @@
  "ui.47071dcacdb2": {
   "tr": "Hiçbir madde seçilmedi.",
   "en": "No item was selected."
+ },
+ "ui.a8fc181ffacf": {
+  "tr": "Sayısal çözücü",
+  "en": "Numerical Solver"
+ },
+ "ui.778bb90f5f12": {
+  "tr": "Hesapla",
+  "en": "Calculate"
+ },
+ "ui.84aab8b4555f": {
+  "tr": "Model karşılaştırması",
+  "en": "Model Comparison"
+ },
+ "ui.2a38aa0fd86a": {
+  "tr": "Birey Yetenek Kestirimleri",
+  "en": "Person Ability Estimates"
+ },
+ "ui.606c30111d58": {
+  "tr": "Birey Parametreleri",
+  "en": "Person Parameters"
+ },
+ "ui.17588c75eb39": {
+  "tr": "Test bilgi fonksiyonu",
+  "en": "Test Information Function"
+ },
+ "ui.8ae7ba8b6235": {
+  "tr": "Birey yetenekleri",
+  "en": "Person Ability Estimates"
+ },
+ "fmt.4eb98ea08d43": {
+  "tr": "Akademik Rapor ({0})",
+  "en": "Academic Report ({0})"
+ },
+ "fmt.68c65a05f3c7": {
+  "tr": "{0} Akademik Rapor",
+  "en": "{0} Academic Report"
+ },
+ "fmt.0fb76ceb5ed0": {
+  "tr": "{0} Modeli",
+  "en": "{0} Model"
+ },
+ "fmt.9c21980ff01b": {
+  "tr": "Akademik {0} Raporu",
+  "en": "Academic Report ({0})"
+ },
+ "fmt.dfaad6dcfc54": {
+  "tr": "Academic Rapor ({0})",
+  "en": "Academic Report ({0})"
+ },
+ "ui.d1a791378739": {
+  "tr": "Sonuclar",
+  "en": "Results"
+ },
+ "ui.9a84c33cfedd": {
+  "tr": "Rasch Maddeler",
+  "en": "Rasch Items"
+ },
+ "ui.65d8ac4c406b": {
+  "tr": "Maddeler",
+  "en": "Items"
+ },
+ "ui.1a8e4731024a": {
+  "tr": "KTK raporu hesapla",
+  "en": "Calculate CTT Report"
+ },
+ "ui.3910f617c4fe": {
+  "tr": "Ortak maddeler",
+  "en": "Common Items"
+ },
+ "ui.2e36a9c40f46": {
+  "tr": "Veri",
+  "en": "Data"
+ },
+ "ui.a870e8a59f98": {
+  "tr": "Birey kestirimi",
+  "en": "Person Estimation"
+ },
+ "ui.d818c4fe2eec": {
+  "tr": "Yetenek (θ)",
+  "en": "Ability (θ)"
+ },
+ "ui.085ec0926334": {
+  "tr": "Tam rapor — XLSX",
+  "en": "Full Report — XLSX"
+ },
+ "ui.6ae6851d82b4": {
+  "tr": "KTK Toplu Rapor",
+  "en": "Combined CTT Report"
+ },
+ "ui.c1df14e75615": {
+  "tr": "Maddeler (b)",
+  "en": "Items (b)"
+ },
+ "ui.429d3e9afc45": {
+  "tr": "Veri kodlama",
+  "en": "Data Coding"
+ },
+ "ui.b4d009e2b4ad": {
+  "tr": "## 2. Veri kalitesi",
+  "en": "## 2. Data Quality"
+ },
+ "ui.52909ad6a535": {
+  "tr": "Hesaplanan tablo",
+  "en": "Calculated Table"
+ },
+ "ui.106629b96737": {
+  "tr": "Kaydedilen hesaplama API girdisi",
+  "en": "Recorded Computation API Input"
+ },
+ "ui.b1abcae1e816": {
+  "tr": "Yetersiz Veri",
+  "en": "Insufficient Data"
+ },
+ "ui.e025b1b298f8": {
+  "tr": "Sabit maddeler",
+  "en": "Invariant Items"
+ },
+ "ui.9bc2c358eada": {
+  "tr": "UYARI",
+  "en": "WARNING"
+ },
+ "ui.112b0cc1982f": {
+  "tr": "Puanlama sonucu",
+  "en": "Scoring Result"
+ },
+ "ui.fc6a4176840a": {
+  "tr": "Birey (BIC n)",
+  "en": "Persons (BIC n)"
+ },
+ "ui.7b75e8dc6d4a": {
+  "tr": "BIC (birey N)",
+  "en": "BIC (persons N)"
+ },
+ "ui.55d47195a59c": {
+  "tr": "Bireyler (Wright–Masters, model SEM)",
+  "en": "Persons (Wright–Masters, Model SEM)"
+ },
+ "ui.176f1401855b": {
+  "tr": "Veri parmak izi (SHA-256)",
+  "en": "Data Fingerprint (SHA-256)"
+ },
+ "ui.d34476d68a07": {
+  "tr": "yetenek",
+  "en": "ability"
+ },
+ "fmt.4ae76349fa4d": {
+  "tr": "Aktif Veri: N={0}, k={1}",
+  "en": "Active Data: N={0}, k={1}"
+ },
+ "fmt.df40964c155f": {
+  "tr": "Veri Tipi: {0}",
+  "en": "Data Type: {0}"
+ },
+ "fmt.90a60384f85f": {
+  "tr": "Madde bilgisi — {0}",
+  "en": "Item Information — {0}"
+ },
+ "fmt.4759d7d8df36": {
+  "tr": "N={0}; madde={1}; listwise excluded={2}.",
+  "en": "N={0}; items={1}; excluded by listwise deletion={2}."
+ },
+ "fmt.e82a6e67736b": {
+  "tr": "Madde parametre API'si: {0}",
+  "en": "Item Parameter API: {0}"
+ },
+ "fmt.28bef75aa75e": {
+  "tr": "{0} motoru eksiksiz matris istiyor. Bu durum atamanin otomatik olarak en iyi cozum oldugunu gostermez. Eksik veri destekli motor veya duyarlilik analizi degerlendirilmelidir.",
+  "en": "The {0} engine requires a complete matrix. This does not imply that imputation is automatically the best solution. Consider an engine that supports missing data or a sensitivity analysis."
+ },
+ "ui.02b7996255bc": {
+  "tr": "Puanlama ve Veri Hazırlama",
+  "en": "Scoring and Data Preparation"
+ },
+ "ui.71c4e2bf3e04": {
+  "tr": "⚙️ Puanlama ve Veri Hazırlama",
+  "en": "⚙️ Scoring and Data Preparation"
+ },
+ "ui.455b03477601": {
+  "tr": "⬇️ Puanlanmış Veri Seti — CSV",
+  "en": "⬇️ Scored Dataset — CSV"
+ },
+ "ui.148a24df25f4": {
+  "tr": "⬇️ Puanlanmış Veri Seti — Excel (.xlsx)",
+  "en": "⬇️ Scored Dataset — Excel (.xlsx)"
+ },
+ "ui.b0411a6d1c14": {
+  "tr": "Desen/model",
+  "en": "Design/model"
+ },
+ "ui.a61eb57e033e": {
+  "tr": "Üretim tohumu",
+  "en": "Random Seed"
+ },
+ "ui.ec101e65f003": {
+  "tr": "Karşılaştırmalı puanlayıcı verisi",
+  "en": "Comparative Rater Data"
+ },
+ "ui.3504ef0a906d": {
+  "tr": "Eksik/tekrarlı hücre yok; ham negatif bileşenler korunur, katsayıda sıfırlaması uygulanır.",
+  "en": "There are no missing or duplicate cells. Raw negative components are retained and set to zero for coefficient calculation."
+ },
+ "fmt.668a37269d9f": {
+  "tr": "{0} gözlem · Seçilen kestirici: {1}. {2}",
+  "en": "{0} observations · Selected estimator: {1}. {2}"
+ },
+ "display.c07e30fcf8cf": {
+  "tr": "🔐 Oturum",
+  "en": "🔐 Session"
+ },
+ "display.df871ae3386e": {
+  "tr": "Parametre SH/GA — CSV",
+  "en": "Parameter SE/CI — CSV"
+ },
+ "display.f04fda1c071d": {
+  "tr": "Parametre SH/GA — Excel",
+  "en": "Parameter SE/CI — Excel"
+ },
+ "display.e3940f70a126": {
+  "tr": "Kestirim",
+  "en": "Estimate"
+ },
+ "display.8c815aaf54e4": {
+  "tr": "Madde",
+  "en": "Item"
+ },
+ "display.7c7f741fc31a": {
+  "tr": "Yöntem",
+  "en": "Method"
+ },
+ "display.2baeb279fbf6": {
+  "tr": "Alt sınır",
+  "en": "Lower Bound"
+ },
+ "display.ce423334f051": {
+  "tr": "Üst sınır",
+  "en": "Upper Bound"
+ },
+ "display.b3d05b32f0bc": {
+  "tr": "Standart hata",
+  "en": "Standard Error"
+ },
+ "display.fa33ecc4dbba": {
+  "tr": "Sonuçlar",
+  "en": "Results"
+ },
+ "display.19c2e2507fa7": {
+  "tr": "Uyarı",
+  "en": "Warning"
+ },
+ "display.fffc09ae0d73": {
+  "tr": "Geçerli değil",
+  "en": "Not applicable"
+ },
+ "display.0e3ce40f2ae9": {
+  "tr": "Hesaplanmadı",
+  "en": "Not computed"
+ },
+ "display.2d5b18bbbea0": {
+  "tr": "Sağlanmadı",
+  "en": "Not supplied"
+ },
+ "display.2ceca5ccd833": {
+  "tr": "Akademik Rapor",
+  "en": "Academic Report"
+ },
+ "display.606c30111d58": {
+  "tr": "Birey Parametreleri",
+  "en": "Person Parameters"
+ },
+ "display.9d19cc7d9ae3": {
+  "tr": "Model Uyum İstatistikleri",
+  "en": "Model Fit Statistics"
+ },
+ "display.0a4f5a80f801": {
+  "tr": "Test Bilgi Fonksiyonu",
+  "en": "Test Information Function"
+ },
+ "display.d455ab008e9f": {
+  "tr": "Bilgi",
+  "en": "Information"
+ },
+ "ui.4db1caf51f22": {
+  "tr": "Model uyumu",
+  "en": "Model fit"
+ },
+ "ui.3926527827a1": {
+  "tr": "Tablolar",
+  "en": "Tables"
+ },
+ "ui.fef018c900f3": {
+  "tr": "Serbest_parametre",
+  "en": "Free parameters"
+ },
+ "ui.d157d3a6859e": {
+  "tr": "Evet",
+  "en": "Yes"
+ },
+ "ui.697a16b268bd": {
+  "tr": "M2 etkin sd",
+  "en": "M2 effective df"
+ },
+ "ui.b0feb09e37ca": {
+  "tr": "M2 asimptotik p",
+  "en": "M2 asymptotic p"
+ },
+ "ui.774c591ba61e": {
+  "tr": "Nominal parametre",
+  "en": "Nominal parameter count"
+ },
+ "ui.1210f320411d": {
+  "tr": "RMSEA2 GA",
+  "en": "RMSEA2 CI"
+ },
+ "ui.39767d7ec423": {
+  "tr": "Başlangıç profili",
+  "en": "Starting Profile"
+ },
+ "ui.6c3d5ce9b1f2": {
+  "tr": "SH (θ)",
+  "en": "SE (θ)"
+ },
+ "ui.faa3d1c140a5": {
+  "tr": "R ve Python N/N−1/fallback kuralları farklı.",
+  "en": "R and Python use different N/N−1 and fallback rules."
+ },
+ "fmt.478d65372316": {
+  "tr": "Tablo {0}",
+  "en": "Table {0}"
+ },
+ "fmt.186e57e877e5": {
+  "tr": "Alan: {0}",
+  "en": "Domain: {0}"
+ },
+ "fmt.4dfda58ebaa4": {
+  "tr": "Serbest_parametre: {0}",
+  "en": "Free parameters: {0}"
+ },
+ "display.db751aa46150": {
+  "tr": "Madde parametreleri",
+  "en": "item parameters"
+ },
+ "display.6bfc8bda89c6": {
+  "tr": "Kategori eğrileri",
+  "en": "category curves"
+ },
+ "display.4d4a8d3b8d46": {
+  "tr": "Bilgi fonksiyonları",
+  "en": "information"
+ },
+ "display.72e1732c87e3": {
+  "tr": "Bireyler",
+  "en": "persons"
+ },
+ "display.185bbe1aad73": {
+  "tr": "Genel uyum",
+  "en": "global fit"
+ },
+ "display.e2cf1fa2f3fb": {
+  "tr": "Genel korelasyon artıkları",
+  "en": "global correlation residuals"
+ },
+ "display.3ed03171f737": {
+  "tr": "Olasılık",
+  "en": "Probability"
+ },
+ "display.0ad53bea26ac": {
+  "tr": "Genel referans p",
+  "en": "Global reference p"
+ },
+ "display.49ba7a284fe1": {
+  "tr": "Genel uyum yöntemi",
+  "en": "Global method"
+ },
+ "display.3b7c74365292": {
+  "tr": "Bağımsızlık M2",
+  "en": "Independence M2"
+ },
+ "display.6a7261f2d821": {
+  "tr": "Bağımsızlık sd",
+  "en": "Independence df"
+ },
+ "display.3fc35a73fcd6": {
+  "tr": "Jacobian rankı",
+  "en": "Jacobian rank"
+ },
+ "display.37b806796d0b": {
+  "tr": "Rank kararlılığı",
+  "en": "Rank stable"
+ },
+ "display.1d3225532428": {
+  "tr": "Düzenli, iç bölgede ve ölçeği sabit ML için M2 kuramı.",
+  "en": "Regular interior fixed-scale ML M2 theory."
+ },
+ "display.122603186770": {
+  "tr": "Raporlanmadı",
+  "en": "Not reported"
+ },
+ "display.be1ea12ef162": {
+  "tr": "Sınırlılık",
+  "en": "Limitation"
+ },
+ "display.f4d9ed239e25": {
+  "tr": "Koşullu posterior SS",
+  "en": "Conditional posterior SD"
+ },
+ "display.b1ec1d0a31b6": {
+  "tr": "Belirsizlik türü",
+  "en": "Uncertainty type"
+ },
+ "display.575d53cec9ec": {
+  "tr": "Posterior SS (θ)",
+  "en": "Posterior SD (θ)"
+ },
+ "display.9b10e3a04407": {
+  "tr": "Ham puan",
+  "en": "Raw score"
+ },
+ "ui.281759c70161": {
+  "tr": "📈 İnteraktif Bilimsel Görselleştirme Paneli",
+  "en": "📈 Interactive Scientific Visualization Panel"
+ },
+ "ui.28655109a275": {
+  "tr": "Zorunlu sütunlar: birey, madde/ölçüt, puanlayıcı, puan. Puanlar 0'dan başlayan sıralı tam sayılardır. Aynı birey–madde–puanlayıcı birleşimi bir kez bulunmalıdır; puanlar ortalanmaz.",
+  "en": "Required columns: person, item/criterion, rater, and score. Scores are ordinal integers starting at 0. Each person–item–rater combination must occur once; scores are not averaged."
+ },
+ "ui.838b53a36c23": {
+  "tr": "Puan eşitleme reddedilir. Unordered categories; no meaningful expected score/location. On a synthetic few-anchor fixture plink produced negative/degenerate A (negative evidence kept).",
+  "en": "Score equating is refused. Categories are unordered and expected score or location is not meaningful. In a synthetic fixture with few anchors, plink produced a negative or degenerate A; the negative evidence was retained."
+ },
+ "ui.1c42678d30e0": {
+  "tr": "Puan eşitleme reddedilir.",
+  "en": "Score equating is refused."
+ },
+ "display.351f7947b456": {
+  "tr": "Yerli M2; moment GLS, sayısal 1e−6 teğet uzay kertesi",
+  "en": "Native M2; moment-GLS, numeric1e-6 tangent rank"
  }
 }

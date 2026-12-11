@@ -12,6 +12,7 @@ Design (no runtime translation API, no model refit on language switch):
 * User data (uploaded column names and categorical cell values) is never translated.
 """
 import hashlib
+from contextlib import contextmanager
 import inspect
 import io
 import json
@@ -68,6 +69,31 @@ def localized_frame(frame, column_keys, locale="tr"):
 # ---------------------------------------------------------------- catalog lookup
 STATIC = {row["tr"]: row["en"] for key, row in CATALOG.items() if not key.startswith("fmt.") and row["tr"] != row["en"]}
 _STRIPPED = {k.strip(): v.strip() for k, v in STATIC.items() if k.strip()}
+
+# Presentation wrappers may capitalize canonical labels after source extraction.
+# Exact translations take priority; do not guess when folded labels are ambiguous.
+def _fold(text):
+    return text.casefold().replace("\u0307", "")
+
+
+def _unambiguous_case_variants(entries):
+    variants = {}
+    for source, result in entries.items():
+        key = _fold(source)
+        if key not in variants:
+            variants[key] = result
+        elif variants[key] is not None and _fold(variants[key]) != _fold(result):
+            variants[key] = None
+    return {key: result for key, result in variants.items() if result is not None}
+
+
+_FOLDED = _unambiguous_case_variants(_STRIPPED)
+# Only explicitly registered presentation aliases are reversible. Never infer
+# canonical values from the complete English catalog (many entries are aliases).
+_TO_TURKISH_DISPLAY = {row["en"]: row["tr"] for key, row in CATALOG.items()
+                       if key.startswith("display.")}
+_PANEL_NUMBER = re.compile(r"^(.+?)( \(\d+\))$", re.S)
+
 # Runtime concatenations ("Etiket: " + value, value + " açıklama"): catalog pieces ending/starting at a non-word boundary
 _PREFIX = sorted((k for k in STATIC if len(k.strip()) >= 6 and not k[-1].isalnum()), key=len, reverse=True)
 _SUFFIX = sorted((k for k in STATIC if len(k.strip()) >= 6 and not k[0].isalnum()), key=len, reverse=True)
@@ -84,7 +110,7 @@ TEMPLATES = sorted(((_template(row["tr"]), row["en"], len(re.sub(r"\{\d+\}", "",
 _MD = re.compile(r"^(\s*(?:#{1,6}\s+|[-*+]\s+|>\s*|\d+[.)]\s+)*)(.*?)(\s*)$", re.S)
 _WRAP = re.compile(r"^(\*\*|\*|_|`)(.+)\1$", re.S)
 _EDGE = re.compile(r"^([\W_]*)(.*?)([\W_]*)$", re.S)
-_SPLIT = re.compile(r"(\s+\|\s+|\s+·\s+|(?<=[.!?:;])\s+)")
+_SPLIT = re.compile(r"(\s+[|›·—]\s+|(?<=[.!?:;])\s+)")
 
 
 _PROTECTED = {}
@@ -122,6 +148,15 @@ def _en(text, depth=0):
     core = text.strip()
     if core in _STRIPPED:
         return text[:len(text) - len(text.lstrip())] + _STRIPPED[core] + text[len(text.rstrip()):]
+    hit = _FOLDED.get(_fold(core))
+    if hit is not None:
+        return text[:len(text) - len(text.lstrip())] + hit + text[len(text.rstrip()):]
+    # A duplicate report/result panel receives a display-only ordinal suffix.
+    numbered = _PANEL_NUMBER.fullmatch(text)
+    if numbered:
+        title, suffix = numbered.groups()
+        out = _en(title, depth + 1)
+        if out != title: return out + suffix
     for pattern, english, _ in TEMPLATES:
         match = pattern.match(text)
         if match:
@@ -157,8 +192,8 @@ def _en(text, depth=0):
 def translate(text, locale=None, keep=frozenset()):
     """Display string for the active locale; non-strings and protected user labels are returned unchanged."""
     if locale is None: locale = current()
-    if locale == "tr" or not isinstance(text, str) or text in keep: return text
-    return _en(text)
+    if not isinstance(text, str) or text in keep: return text
+    return _TO_TURKISH_DISPLAY.get(text, text) if locale == "tr" else _en(text)
 
 
 def current():
@@ -173,21 +208,27 @@ def current():
 def frame(data, locale=None, keep=None):
     import pandas as pd
     if locale is None: locale = current()
-    if locale == "tr" or not isinstance(data, (pd.DataFrame, pd.Series)): return data
     keep = protected() if keep is None else keep
+    if type(data).__name__ == "Styler":
+        from copy import deepcopy
+        shown = deepcopy(data)
+        shown.data = frame(data.data, locale, keep)
+        shown.index, shown.columns = shown.data.index, shown.data.columns
+        return shown
+    if not isinstance(data, (pd.DataFrame, pd.Series)): return data
     tr = lambda v: translate(v, locale, keep)
     out = data.copy(deep=True)
     if isinstance(out, pd.Series):
         out.name = tr(out.name)
-        if out.dtype == object: out = out.map(tr)
-        out.index = out.index.map(tr) if out.index.dtype == object else out.index
+        if pd.api.types.is_string_dtype(out.dtype): out = out.map(tr, na_action="ignore")
+        out.index = out.index.map(tr) if pd.api.types.is_string_dtype(out.index.dtype) else out.index
         return out
     columns = [tr(c) if isinstance(c, str) else c for c in out.columns]
     if len(set(map(str, columns))) == len(columns): out.columns = columns
     for i in range(out.shape[1]):
-        if out.iloc[:, i].dtype == object and str(data.columns[i]) not in keep:
-            out.iloc[:, i] = out.iloc[:, i].map(tr)
-    if out.index.dtype == object and not out.index.has_duplicates:
+        if pd.api.types.is_string_dtype(out.iloc[:, i].dtype) and str(data.columns[i]) not in keep:
+            out.isetitem(i, out.iloc[:, i].map(tr, na_action="ignore"))
+    if pd.api.types.is_string_dtype(out.index.dtype) and not out.index.has_duplicates:
         index = out.index.map(tr)
         if not index.has_duplicates: out.index = index
     return out
@@ -222,7 +263,8 @@ def export_bytes(data, file_name="", mime="", locale=None):
     """Localize text of docx/xlsx/csv downloads; numbers, ZIP/py/json provenance packages stay byte-identical."""
     if locale is None: locale = current()
     name = str(file_name or "").lower()
-    if locale == "tr" or not isinstance(data, (bytes, bytearray, str)) or not name.endswith((".docx", ".xlsx", ".csv")):
+    if (not isinstance(data, (bytes, bytearray, str)) or not name.endswith((".docx", ".xlsx", ".csv"))
+            or (locale == "tr" and not name.endswith(".docx"))):
         return data
     keep = protected()
     tr = lambda v: translate(v, locale, keep)
@@ -239,6 +281,11 @@ def export_bytes(data, file_name="", mime="", locale=None):
         if name.endswith(".xlsx"):
             import openpyxl
             book = openpyxl.load_workbook(io.BytesIO(bytes(data)))
+            # Sheet names and table headers can be referenced by workbook
+            # formulas or Excel structured references. Leave those bytes intact.
+            if any(cell.data_type == "f" for sheet in book.worksheets
+                   for row in sheet.iter_rows() for cell in row):
+                return data
             for sheet in book.worksheets:
                 sheet.title = tr(sheet.title)[:31] if tr(sheet.title)[:31] not in book.sheetnames else sheet.title
                 for row in sheet.iter_rows():
@@ -254,13 +301,19 @@ def export_bytes(data, file_name="", mime="", locale=None):
                 for row in table.rows:
                     for cell in row.cells: yield from paragraphs(cell)
         sections = [document] + [part for s in document.sections for part in (s.header, s.footer)]
+        changed = False
         for container in sections:
             for paragraph in paragraphs(container):
                 text = paragraph.text; new = tr(text)
                 if new != text and paragraph.runs:
+                    changed = True
                     paragraph.runs[0].text = new
                     for run in paragraph.runs[1:]: run.text = ""
-        document.core_properties.title = tr(document.core_properties.title or "")
+        title = document.core_properties.title or ""
+        new_title = tr(title)
+        if not changed and new_title == title:
+            return data
+        document.core_properties.title = new_title
         out = io.BytesIO(); document.save(out); return out.getvalue()
     except Exception:
         return data
@@ -352,7 +405,7 @@ def _wrap(raw, name):
                         return _callback(*a, **k)
                 values["on_change"] = changed
         self_ = values.pop("self", None)
-        if locale != "tr":
+        if locale in LANGUAGES:
             keep = protected()
             tr = lambda v: translate(v, locale, keep)
             if name in CHOICE and "options" in signature.parameters:
@@ -371,7 +424,10 @@ def _wrap(raw, name):
                 values[FRAMES[name]] = frame(values[FRAMES[name]], locale, keep)
                 config = values.get("column_config")
                 if isinstance(config, dict):
-                    values["column_config"] = {tr(k) if k not in keep else k: v for k, v in config.items()}
+                    values["column_config"] = {
+                        tr(k): ({**v, **{field: tr(v[field]) for field in ("label", "help", "placeholder") if field in v}}
+                                if isinstance(v, dict) else tr(v)) for k, v in config.items()
+                    }
                 for listed in ("column_order", "x", "y"):
                     if isinstance(values.get(listed), (list, tuple)):
                         values[listed] = [tr(c) if c not in keep else c for c in values[listed]]
@@ -380,7 +436,10 @@ def _wrap(raw, name):
             if name == "plotly_chart":
                 values["figure_or_data"] = figure(values.get("figure_or_data"), locale, keep)
             if name == "download_button":
-                values["data"] = export_bytes(values.get("data"), values.get("file_name"), values.get("mime"), locale)
+                key = str(values.get("key") or "")
+                fname = str(values.get("file_name") or "")
+                if not key.startswith(("repro_", "raw_", "examples_")) and fname != "psikoanaliz_kayip_veri_islenmis.csv":
+                    values["data"] = export_bytes(values.get("data"), fname, values.get("mime"), locale)
             if name == "pyplot":
                 return _pyplot(raw, self_, values, tr)
         lead = [self_] if self_ is not None else []
@@ -392,22 +451,33 @@ def _wrap(raw, name):
     return call
 
 
+@contextmanager
+def matplotlib_text(fig, translate_text=None):
+    """Localize rendering, restoring the same plot and artist text afterwards."""
+    import matplotlib.text
+    tr = translate_text or (lambda value: translate(value, keep=protected()))
+    saved = []
+    try:
+        for item in fig.findobj(matplotlib.text.Text):
+            text = item.get_text()
+            new = tr(text)
+            if new != text:
+                saved.append((item, text))
+                item.set_text(new)
+        yield
+    finally:
+        for item, text in saved:
+            item.set_text(text)
+
+
 def _pyplot(raw, self_, values, tr):
-    """Translate visible matplotlib texts for rendering only, then restore canonical figure texts."""
     fig = values.get("fig")
     if fig is None:
         import matplotlib.pyplot as plt
         fig = plt.gcf()
-    import matplotlib.text
-    saved = []
-    try:
-        for item in fig.findobj(matplotlib.text.Text):
-            text = item.get_text(); new = tr(text)
-            if new != text: saved.append((item, text)); item.set_text(new)
+    with matplotlib_text(fig, tr):
         values["fig"] = fig
         return raw(*([self_] if self_ is not None else []), **values)
-    finally:
-        for item, text in saved: item.set_text(text)
 
 
 def _wrap_spinner(raw):

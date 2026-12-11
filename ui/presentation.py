@@ -681,7 +681,7 @@ def _wrap_download(fn):
             mime = ("text/csv" if name.endswith(".csv") else "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
                     if name.endswith(".xlsx") else "application/zip" if name.endswith(".zip") else None)
         key = str(kwargs.get("key") or "")
-        raw = name == "psikoanaliz_kayip_veri_islenmis.csv" or key.startswith(("repro_", "raw_"))
+        raw = name == "psikoanaliz_kayip_veri_islenmis.csv" or key.startswith(("repro_", "raw_", "examples_"))
         return fn(self, label, data if raw else clean_export(data, mime), *args, **kwargs)
     setattr(call, _FLAG, True)
     return call

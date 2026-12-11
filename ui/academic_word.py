@@ -82,7 +82,10 @@ def _observe(name,args,kwargs,original):
         if fig is None:
             import matplotlib.pyplot as plt
             fig=plt.gcf()
-        out=io.BytesIO();fig.savefig(out,format='png',dpi=130)
+        from ui.i18n import matplotlib_text
+        out=io.BytesIO()
+        with matplotlib_text(fig):
+            fig.savefig(out,format='png',dpi=130)
         prepared=(ctx['heading'] or 'Ekrandaki grafik',out.getvalue())
     token=BUSY.set(True)
     try:
@@ -244,11 +247,13 @@ def finish(recorder):
         for caption,png in ctx['figures']:visual.update(caption.encode());visual.update(png)
         for caption,fig in ctx['plotly']:visual.update(caption.encode());visual.update(fig.to_json().encode())
         from reports.academic_docx import REPORT_STANDARD_VERSION
+        from ui.i18n import current, figure
+        report_locale=current()
         result['provenance'].update(input_fingerprint=ctx['data_key'],view_fingerprint=visual.hexdigest(),report_standard=REPORT_STANDARD_VERSION)
         # Freshness authorizes the result above; cache reuse follows exact content,
         # input/settings signature and rendered figures, even after a fresh call.
         cache_input=deepcopy(result)  # captured content before renderer-generated warnings
-        if old and old.get('signature')==signature and old.get('cache_input',old.get('result'))==cache_input:
+        if old and old.get('signature')==signature and old.get('report_locale')==report_locale and old.get('cache_input',old.get('result'))==cache_input:
             payload=old['docx']
             result=old['result']  # retain the warnings carried by these exact document bytes
         else:
@@ -256,11 +261,11 @@ def finish(recorder):
             from core.academic_screen_results import validate_screen_result
             figures=list(ctx['figures'])
             for caption,fig in ctx['plotly']:
-                image=_plotly_png(caption,fig)
+                image=_plotly_png(caption,figure(fig,report_locale))
                 if image is not None:figures.append(image)
                 else:result['warnings'].append(caption+': etkileşimli grafik statik biçime çevrilemedi; sayısal çıktı uydurulmadı.')
             payload=build_academic_docx(result,validator=validate_screen_result,title='Akademik '+page+' Raporu',figures=figures,apa7=True)
-        history[page].update(result=result,cache_input=cache_input,docx=payload)
+        history[page].update(result=result,cache_input=cache_input,docx=payload,report_locale=report_locale)
         st.markdown('### Akademik '+page+' Raporu')
         label,filename=docx_download(page,st.session_state)
         st.download_button(label,payload,filename,

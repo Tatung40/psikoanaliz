@@ -14,6 +14,19 @@ from ui.i18n import _en  # noqa: E402
 TURKISH = re.compile(r"[çğıöşüÇĞİÖŞÜ]")
 WORDS = re.compile(r"\b(ve|ile|için|bir|bu|yok|var|değil|olarak|madde|Madde|puan|Puan|grup|Grup|kişi|Kişi|Kestirim|"
                    r"Yöntem|Durum|Değer|Ortalama|Toplam|Analiz|analiz|Sonuç|Uyarı|Not)\b")
+# Distinct Turkish UI words whose spelling does not require a diacritic.
+# Exclude shared terms (e.g. model, test, normal); the browser checks also
+# compare known semantic pairs in both languages rather than trusting this list.
+ASCII_UI = re.compile(
+    r"\b(?:hesapla|hesaplama|hesaplanan|yukle|yukleme|indir|indirme|kestirim|"
+    r"rapor|raporlama|birey|bireyler|yetene[kğ][a-z]*|veri|sonuc|sonuclar|"
+    r"madde|maddeler|puanlama|baslat|genelkuram|karsilastirma|uyari)\b", re.I)
+
+
+def has_turkish(text):
+    return bool(TURKISH.search(text) or ASCII_UI.search(text))
+
+
 INTERNAL_CALLS = {"compile", "search", "match", "sub", "findall", "fullmatch", "split", "startswith", "endswith",
                   "get", "pop", "setdefault", "replace", "__getitem__"}
 EXEMPT = json.loads((ROOT / "ui/locales/i18n_exempt.json").read_text(encoding="utf-8"))
@@ -44,11 +57,11 @@ def candidates(path):
     for node in ast.walk(tree):
         if isinstance(node, ast.Constant) and isinstance(node.value, str) and id(node) not in skip:
             text = node.value
-            if text.strip() and (TURKISH.search(text) or WORDS.search(text)) and not re.search(r"\(\?|\\[bsd]|\[\^", text):
+            if text.strip() and (has_turkish(text) or WORDS.search(text)) and not re.search(r"\(\?|\\[bsd]|\[\^", text):
                 yield {"path": rel, "line": node.lineno, "source": text}
         elif isinstance(node, ast.JoinedStr):
             parts = [v.value if isinstance(v, ast.Constant) else None for v in node.values]
-            if any(p and TURKISH.search(p) for p in parts):
+            if any(p and has_turkish(p) for p in parts):
                 yield {"path": rel, "line": node.lineno, "dynamic": True, "parts": parts,
                        "source": "".join(p if p is not None else "{…}" for p in parts)}
 
@@ -61,9 +74,18 @@ def resolved(item):
     text = item["source"]
     if item.get("dynamic"):
         text = "".join(p if p is not None else "7" for p in item["parts"])
-    if text in EXEMPT: return "exempt"
+    # Persisted names and sheet IDs are schemas, not display labels.
+    if text in EXEMPT or re.fullmatch(r"[a-z0-9_]+\.(?:csv|xlsx|docx)", text) or (
+        item["path"], text) in {
+            ("core/example_datasets.py", "veri"),
+            ("ui/example_datasets_view.py", "veri."),
+            ("ui/missing_advisor_view.py", "3. Puanlama"),
+        }:
+        return "exempt"
     out = _en(text)
-    return "translated" if out != text and not TURKISH.search(NAMES.sub("", out)) else None
+    # In descriptive sentences these pairs explicitly name real answer-key columns.
+    visible = NAMES.sub("", re.sub(r"\bmadde,\s*dogru_cevap\b", "", out))
+    return "translated" if out != text and not has_turkish(visible) else None
 
 
 def audit():
@@ -77,8 +99,9 @@ def audit():
 
 if __name__ == "__main__":
     import argparse
-    parser = argparse.ArgumentParser(); parser.add_argument("--check", action="store_true"); args = parser.parse_args()
+    parser = argparse.ArgumentParser(); parser.add_argument("--check", action="store_true")
+    parser.add_argument("--output", type=pathlib.Path, default=pathlib.Path("i18n-coverage.json")); args = parser.parse_args()
     result = audit()
-    pathlib.Path("i18n-coverage.json").write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    args.output.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps({k: result[k] for k in ("status", "candidates", "translated", "exempt")} | {"unresolved": len(result["unresolved"])}))
     if args.check and result["status"] != "COMPLETE": raise SystemExit(1)

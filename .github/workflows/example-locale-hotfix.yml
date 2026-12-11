@@ -1,7 +1,7 @@
 name: Live bilingual example and upload regression
 on:
   pull_request:
-    paths: ['ui/i18n.py', 'ui/example_datasets_view.py', 'tests/test_examples_locale.py', 'validation/browser_examples_locale.py', 'validation/examples_locale_app.py', '.github/workflows/example-locale-hotfix.yml']
+    paths: ['ui/i18n.py', 'ui/locales/**', 'ui/example_datasets_view.py', 'ui/academic_word.py', 'ui/presentation.py', 'app.py', 'pages/**', 'reports/**', 'tests/test_i18n.py', 'tests/test_examples_locale.py', 'tools/audit_i18n.py', 'validation/browser_examples_locale.py', 'validation/browser_localization_routes.py', 'validation/examples_locale_app.py', '.github/workflows/example-locale-hotfix.yml']
 permissions: {contents: read}
 jobs:
   browser-and-contracts:
@@ -20,12 +20,16 @@ jobs:
       - run: pip install -r requirements.txt playwright
       - name: Real Streamlit serialization and locale/data callback contracts
         run: python -m pytest -q tests/test_examples_locale.py tests/test_i18n.py tests/test_example_datasets_ui.py --junitxml=locale-browser-output/unit.xml
+      - name: Static localization coverage, including ASCII-only Turkish copy
+        run: python tools/audit_i18n.py --check --output locale-browser-output/static-coverage.json
       - name: Browser runtime prerequisites
         run: |
           sudo apt-get update
           python -m playwright install --with-deps chromium
       - name: Chromium production routes, examples, real upload, analysis and no-refit switching
         run: python validation/browser_examples_locale.py --output locale-browser-output
+      - name: All ribbon routes in both languages on desktop and mobile
+        run: python validation/browser_localization_routes.py --output locale-browser-output/routes
       - name: Canonical inventory remains exact
         run: |
           python -m tools.inventory_reproducible

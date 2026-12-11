@@ -98,6 +98,37 @@ def run(out):
         assert a is not None and b is not None
         for key in ("raw","scored","items","dataset","fit_calls","fits","numeric"):
             assert a[key]==b[key],(key,a[key],b[key])
+    def check_fitted_labels(page,locale):
+        pairs=(
+            ("Sayısal çözücü","Numerical Solver"),
+            ("Hesapla","Calculate"),
+            ("Model karşılaştırması","Model Comparison"),
+            ("Birey Yetenek Kestirimleri","Person Ability Estimates"),
+            ("Birey Parametreleri","Person Parameters"),
+            ("Test bilgi fonksiyonu","Test Information Function"),
+            ("2PL Akademik Rapor","2PL Academic Report"),
+        )
+        expected=0 if locale=="tr" else 1
+        body=page.get_by_test_id("stMain").inner_text()
+        for pair in pairs:
+            assert pair[expected] in body,(locale,pair[expected])
+            assert pair[1-expected] not in body,(locale,pair[1-expected])
+        assert page.evaluate("document.documentElement.scrollWidth - window.innerWidth")<=1
+    def check_docx(page,locale,out):
+        import docx
+        label="2PL Akademik Rapor" if locale=="tr" else "2PL Academic Report"
+        with page.expect_download(timeout=60000) as event:
+            page.get_by_role("button",name=label,exact=True).click()
+        path=out/f"academic_2pl_{locale}.docx"
+        event.value.save_as(path)
+        doc=docx.Document(path)
+        body="\n".join(p.text for p in doc.paragraphs)
+        title=("Bulgular ve Yorumlar — Sayısal Rapor" if locale=="tr" else "Findings and Interpretations — Numerical Report")
+        assert title in body,(locale,body[:300])
+        section=("Model uyumu" if locale=="tr" else "Model fit")
+        assert section in body,(locale,body[:300])
+        wrong=("Findings and Interpretations — Numerical Report","item parameters") if locale=="tr" else ("Bulgular ve Yorumlar — Sayısal Rapor","Model uyumu","Academic Rapor","Tablolar")
+        assert all(text not in body for text in wrong),(locale,wrong)
     def fit_2pl(page):
         button=page.locator(".st-key-python_mirt_start_2PL button")
         previous=snapshot(page)
@@ -149,7 +180,10 @@ def run(out):
                         before=fit_2pl(page)
                         assert before["locale"]=="en",before
                         english_fit=before
+                        check_fitted_labels(page,"en")
+                        check_docx(page,"en",out)
                         language(page,"tr");unchanged(before,snapshot(page))
+                        check_fitted_labels(page,"tr")
                         language(page,"en");unchanged(before,snapshot(page))
                     # Download follows the canonical id in real browser output.
                     guide=page.locator('[data-testid=stExpander]').filter(has=page.get_by_text(
@@ -172,8 +206,10 @@ def run(out):
                     page.screenshot(path=str(out/("failure_"+str(len(report["cases"]))+".png")),full_page=True)
                     raise
                 finally:context.close()
-            # A fresh Turkish session must also run an actual fit on the same input.
-            context=browser.new_context();page=context.new_page()
+            # A fresh Turkish mobile session must fit the same input independently.
+            context=browser.new_context(accept_downloads=True,viewport={"width":390,"height":844},
+                                        is_mobile=True,has_touch=True)
+            page=context.new_page()
             route="MTK: Python mirt 2PL"
             page.goto(f"http://127.0.0.1:{port}/?sayfa={quote(route)}&lang=tr",timeout=90000)
             ready(page)
@@ -182,6 +218,11 @@ def run(out):
             turkish_fit=fit_2pl(page)
             assert turkish_fit["locale"]=="tr",turkish_fit
             unchanged(english_fit,turkish_fit)
+            check_fitted_labels(page,"tr")
+            check_docx(page,"tr",out)
+            language(page,"en");unchanged(turkish_fit,snapshot(page))
+            check_fitted_labels(page,"en")
+            report["bilingual_2pl_presentation"]={"status":"PASS","viewports":[1280,390]}
             report["turkish_2pl"]="PASS"
             context.close()
             # Own-file upload in EN: real file input, preserve user column names/data and locale.
