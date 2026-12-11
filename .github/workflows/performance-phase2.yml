@@ -26,6 +26,11 @@ jobs:
           github-token: ${{ github.token }}
           path: archived-d4
           merge-multiple: true
+      - name: ISA-safe deterministic BLAS kernel admission (historical D4 hashes were produced by OpenBLAS SkylakeX)
+        run: |
+          if grep -qw avx512f /proc/cpuinfo && grep -qw avx512dq /proc/cpuinfo && grep -qw avx512bw /proc/cpuinfo && grep -qw avx512vl /proc/cpuinfo; then
+            echo "OPENBLAS_CORETYPE=SkylakeX" >> "$GITHUB_ENV"; echo "AVX-512 present: historical replay kernel pinned"
+          else echo "No AVX-512: historical replay not admissible on this runner; current-environment exact equivalence still enforced"; fi
       - name: Guarded public integration, exact reversal, admission, replay and artifact reuse
         run: >
           python -m pytest -q tests/test_4pl_batch_production.py
