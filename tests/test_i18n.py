@@ -162,3 +162,56 @@ def test_formula_workbook_and_canonical_downloads_remain_byte_identical():
         wrapped = _wrap(download, "download_button")
         assert wrapped(object(), "Hesapla", payload, "example.csv", key="examples_data_2PL") == ("Calculate", payload)
         assert wrapped(object(), "Hesapla", payload, "replay.csv", key="repro_bundle") == ("Calculate", payload)
+
+
+@pytest.mark.parametrize("locale", ["tr", "en"])
+def test_dataframe_localizes_labels_without_renaming_arrow_fields(locale):
+    from unittest.mock import patch
+    import ui.i18n as i18n
+
+    def dataframe(self, data, column_config=None, column_order=None):
+        return data, column_config, column_order
+
+    key = "Method" if locale == "tr" else "Madde"
+    expected = "Yöntem" if locale == "tr" else "Item"
+    source = pd.DataFrame({key: ["Wald DIF"], "p_adj": [0.123456789012345]})
+    config = {key: {"help": "Hesapla"}, "p_adj": None}
+    with patch.object(i18n, "current", return_value=locale), patch.object(i18n, "protected", return_value=frozenset()):
+        shown, cfg, order = i18n._wrap(dataframe, "dataframe")(object(), source, config, [key])
+    pd.testing.assert_frame_equal(source, shown)
+    assert cfg[key]["label"] == expected
+    assert cfg[key]["help"] == ("Hesapla" if locale == "tr" else "Calculate")
+    assert cfg["p_adj"] is None and order == [key] and "label" not in config[key]
+
+
+def test_plot_titles_use_catalog_and_never_change_source_points_or_notation():
+    from unittest.mock import patch
+    import matplotlib.pyplot as plt
+    import plotly.graph_objects as go
+    import ui.i18n as i18n
+
+    plot = go.Figure(go.Scatter(x=[-1.0, 0.0, 1.0], y=[0.25, 0.5, 0.75]))
+    plot.update_layout(title="Test bilgi fonksiyonu", xaxis_title="θ")
+    shown = i18n.figure(plot, "en", keep=frozenset())
+    assert shown.layout.title.text == "Test Information Function"
+    assert shown.layout.xaxis.title.text == "θ"
+    assert list(shown.data[0].x) == list(plot.data[0].x)
+    assert list(shown.data[0].y) == list(plot.data[0].y)
+    assert plot.layout.title.text == "Test bilgi fonksiyonu"
+    fig, ax = plt.subplots()
+    ax.set_title("Test bilgi fonksiyonu")
+    try:
+        with patch.object(i18n, "current", return_value="en"), patch.object(i18n, "protected", return_value=frozenset()):
+            with i18n.matplotlib_text(fig):
+                assert ax.get_title() == "Test Information Function"
+        assert ax.get_title() == "Test bilgi fonksiyonu"
+    finally:
+        plt.close(fig)
+
+
+def test_map_warning_translation_retains_the_model_selection_limitation():
+    warning = ("logLik/AIC/BIC değerleri MAP noktasındadır; standart ML maksimumuna "
+               "dayalı model seçimi olarak yorumlanmamalıdır.")
+    assert translate(warning, "tr") == warning
+    rendered = translate(warning, "en")
+    assert "MAP estimate" in rendered and "do not interpret" in rendered and "standard ML maximum" in rendered

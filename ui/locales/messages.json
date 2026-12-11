@@ -16334,5 +16334,13 @@
  "display.351f7947b456": {
   "tr": "Yerli M2; moment GLS, sayısal 1e−6 teğet uzay kertesi",
   "en": "Native M2; moment-GLS, numeric1e-6 tangent rank"
+ },
+ "ui.b31f7e8dbe16": {
+  "tr": "Model kalibrasyonunu değiştirmez.",
+  "en": "It does not change model calibration."
+ },
+ "ui.31fe5d65d5f4": {
+  "tr": "logLik/AIC/BIC değerleri MAP noktasındadır; standart ML maksimumuna dayalı model seçimi olarak yorumlanmamalıdır.",
+  "en": "The logLik/AIC/BIC values are evaluated at the MAP estimate; do not interpret them as model-selection statistics based on the standard ML maximum."
  }
 }

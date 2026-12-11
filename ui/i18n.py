@@ -205,26 +205,26 @@ def current():
 
 
 # ---------------------------------------------------------------- display objects (always copies)
-def frame(data, locale=None, keep=None):
+def frame(data, locale=None, keep=None, *, preserve_columns=False):
     import pandas as pd
     if locale is None: locale = current()
     keep = protected() if keep is None else keep
     if type(data).__name__ == "Styler":
         from copy import deepcopy
         shown = deepcopy(data)
-        shown.data = frame(data.data, locale, keep)
+        shown.data = frame(data.data, locale, keep, preserve_columns=preserve_columns)
         shown.index, shown.columns = shown.data.index, shown.data.columns
         return shown
     if not isinstance(data, (pd.DataFrame, pd.Series)): return data
     tr = lambda v: translate(v, locale, keep)
     out = data.copy(deep=True)
     if isinstance(out, pd.Series):
-        out.name = tr(out.name)
+        if not preserve_columns: out.name = tr(out.name)
         if pd.api.types.is_string_dtype(out.dtype): out = out.map(tr, na_action="ignore")
         out.index = out.index.map(tr) if pd.api.types.is_string_dtype(out.index.dtype) else out.index
         return out
     columns = [tr(c) if isinstance(c, str) else c for c in out.columns]
-    if len(set(map(str, columns))) == len(columns): out.columns = columns
+    if not preserve_columns and len(set(map(str, columns))) == len(columns): out.columns = columns
     for i in range(out.shape[1]):
         if pd.api.types.is_string_dtype(out.iloc[:, i].dtype) and str(data.columns[i]) not in keep:
             out.isetitem(i, out.iloc[:, i].map(tr, na_action="ignore"))
@@ -421,18 +421,38 @@ def _wrap(raw, name):
             for field in FIELDS:
                 if field in values and isinstance(values[field], str): values[field] = tr(values[field])
             if name in FRAMES and values.get(FRAMES[name]) is not None:
-                values[FRAMES[name]] = frame(values[FRAMES[name]], locale, keep)
+                data = values[FRAMES[name]]
+                keep_schema = name == "dataframe" and "column_config" in signature.parameters
+                values[FRAMES[name]] = frame(data, locale, keep, preserve_columns=keep_schema)
                 config = values.get("column_config")
-                if isinstance(config, dict):
-                    values["column_config"] = {
-                        tr(k): ({**v, **{field: tr(v[field]) for field in ("label", "help", "placeholder") if field in v}}
-                                if isinstance(v, dict) else tr(v)) for k, v in config.items()
-                    }
-                for listed in ("column_order", "x", "y"):
-                    if isinstance(values.get(listed), (list, tuple)):
-                        values[listed] = [tr(c) if c not in keep else c for c in values[listed]]
-                    elif isinstance(values.get(listed), str) and values[listed] not in keep and name != "dataframe":
-                        values[listed] = tr(values[listed])
+                def localized_config(value):
+                    if not isinstance(value, dict): return tr(value)
+                    return {**value, **{field: tr(value[field]) for field in ("label", "help", "placeholder")
+                                        if field in value}}
+                if keep_schema:
+                    # Column labels belong to the frontend. Arrow field names,
+                    # column order, callbacks and established scientific schemas do not.
+                    config = {key: localized_config(value) for key, value in (config or {}).items()}
+                    table = data.data if type(data).__name__ == "Styler" else data
+                    columns = getattr(table, "columns", None)
+                    if columns is None and type(table).__name__ == "Series":
+                        columns = (table.name,)
+                    for column in (() if columns is None else columns):
+                        if not isinstance(column, str) or tr(column) == column:
+                            continue
+                        if column not in config:
+                            config[column] = tr(column)
+                        elif isinstance(config[column], dict) and not config[column].get("label"):
+                            config[column] = {**config[column], "label": tr(column)}
+                    if config: values["column_config"] = config
+                else:
+                    if isinstance(config, dict):
+                        values["column_config"] = {tr(k): localized_config(v) for k, v in config.items()}
+                    for listed in ("column_order", "x", "y"):
+                        if isinstance(values.get(listed), (list, tuple)):
+                            values[listed] = [tr(c) for c in values[listed]]
+                        elif isinstance(values.get(listed), str):
+                            values[listed] = tr(values[listed])
             if name == "plotly_chart":
                 values["figure_or_data"] = figure(values.get("figure_or_data"), locale, keep)
             if name == "download_button":

@@ -114,6 +114,24 @@ def run(out):
             assert pair[expected] in body,(locale,pair[expected])
             assert pair[1-expected] not in body,(locale,pair[1-expected])
         assert page.evaluate("document.documentElement.scrollWidth - window.innerWidth")<=1
+    def check_expanded_2pl(page,locale):
+        labels=(
+            ("Birey Parametreleri","Person Parameters",'[data-testid="stDataFrame"]'),
+            ("Model Uyum İstatistikleri","Model Fit Statistics",'[data-testid="stDataFrame"]'),
+            ("Test bilgi fonksiyonu","Test Information Function",'[data-testid="stImage"], [data-testid="stPlotlyChart"]'),
+        )
+        for tr, en, selector in labels:
+            label=tr if locale=="tr" else en
+            summary=page.locator("summary").filter(has=page.get_by_text(label,exact=True))
+            assert summary.count()==1,(locale,label)
+            panel=summary.locator("xpath=..")
+            if not panel.evaluate("el => el.open"):
+                summary.click()
+            panel.locator(selector).first.wait_for(state="visible",timeout=30000)
+            assert panel.evaluate("el => el.open"),(locale,label)
+        warning=("Bu sonuç betimsel olarak yorumlanmalıdır; çıkarımsal karar için kullanılmamalıdır."
+                 if locale=="tr" else "This result should be interpreted descriptively; it should not be used for inferential decisions.")
+        page.get_by_text(warning,exact=True).filter(visible=True).first.wait_for(state="visible",timeout=30000)
     def check_docx(page,locale,out):
         import docx
         label="2PL Akademik Rapor" if locale=="tr" else "2PL Academic Report"
@@ -181,9 +199,11 @@ def run(out):
                         assert before["locale"]=="en",before
                         english_fit=before
                         check_fitted_labels(page,"en")
+                        check_expanded_2pl(page,"en")
                         check_docx(page,"en",out)
                         language(page,"tr");unchanged(before,snapshot(page))
                         check_fitted_labels(page,"tr")
+                        check_expanded_2pl(page,"tr")
                         language(page,"en");unchanged(before,snapshot(page))
                     # Download follows the canonical id in real browser output.
                     guide=page.locator('[data-testid=stExpander]').filter(has=page.get_by_text(
@@ -222,7 +242,7 @@ def run(out):
             check_docx(page,"tr",out)
             language(page,"en");unchanged(turkish_fit,snapshot(page))
             check_fitted_labels(page,"en")
-            report["bilingual_2pl_presentation"]={"status":"PASS","viewports":[1280,390]}
+            report["bilingual_2pl_presentation"]={"status":"PASS","viewports":[1280,390],"expanded_tables_and_chart":"PASS","dynamic_warning":"PASS"}
             report["turkish_2pl"]="PASS"
             context.close()
             # Own-file upload in EN: real file input, preserve user column names/data and locale.
