@@ -1,0 +1,63 @@
+name: Reconcile exact skip inventory from executed artifacts
+on:
+  push:
+    branches: ['ci/reconcile-d4-skip']
+permissions: {contents: read, actions: read}
+jobs:
+  verify-executed:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install pytest
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 48719203083
+          github-token: ${{ github.token }}
+          pattern: full-suite-*
+          path: archived-suite
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 48710385106
+          github-token: ${{ github.token }}
+          pattern: phase2-4pl-*
+          path: archived-d4
+      - name: Exact IDs, baseline39 preservation and actual independent D4 PASS evidence; no fits
+        run: |
+          python scripts/ci_full_suite.py selftest
+          python - <<'PY'
+          import importlib.util,json,pathlib
+          spec=importlib.util.spec_from_file_location('ci','scripts/ci_full_suite.py');ci=importlib.util.module_from_spec(spec);spec.loader.exec_module(ci)
+          plan=json.loads(pathlib.Path('archived-suite/full-suite-plan/PLAN.json').read_text())
+          ref=json.loads(pathlib.Path('scripts/ci_timing_reference.json').read_text())
+          assert plan['expected_skips']==sorted(ref['expected_skips']) and len(plan['expected_skips'])==39
+          skips=[]
+          for path in pathlib.Path('archived-suite').rglob('shard-*.json'):
+              row=json.loads(path.read_text())
+              skips.extend(n for n,p in row['reports'].items() if any(v['outcome']=='skipped' for v in p.values()))
+          expected=ci.expected_skips(ref,plan['all_nodeids'])
+          assert len(skips)==40 and set(skips)==set(expected)
+          assert set(skips)-set(ref['expected_skips'])=={'tests/test_4pl_batch_production.py::test_archived_D4_artifact_and_one_production_fit'}
+          gates=[json.loads(p.read_text())for p in pathlib.Path('archived-d4').rglob('gate.json')]
+          assert len(gates)==2 and {g['gate']for g in gates}=={'same_environment','historical'}
+          for g in gates:assert g['status']=='PASS' and g['same_environment_bitwise']
+          h=next(g for g in gates if g['gate']=='historical')
+          assert h['historical_status']=='PASS'
+          assert len(h['actual_dispatch'])>=2 and all(p['architecture'].lower()=='skylakex' for p in h['actual_dispatch'])
+          proof=json.load(open('validation/performance/PRODUCTION_AMENDMENT.json'))
+          assert h['output_sha256']==proof['fixtures'][0]['result_sha256']
+          # Original artifacts remain untouched; reconcile only a new verification plan.
+          plan['expected_skips']=expected
+          pathlib.Path('reconciled-plan.json').write_text(json.dumps(plan))
+          PY
+          python scripts/ci_full_suite.py verify --plan reconciled-plan.json --results archived-suite --output skip-verification.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact-skip-inventory-reconciliation
+          path: |
+            skip-verification.json
+            scripts/ci_skip_policy.json
+          if-no-files-found: error
