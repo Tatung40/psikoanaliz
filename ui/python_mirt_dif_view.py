@@ -45,7 +45,9 @@ def render(data=None,item_cols=(),id_col=None,group_col=None):
     anchors=st.multiselect('Önceden belirlenmiş çapa maddeleri',items,default=items[:2],key='pmd_anchors')
     studied_options=[c for c in items if c not in anchors]
     studied=st.multiselect('İncelenen maddeler',studied_options,default=studied_options,key='pmd_studied')
-    correction=st.selectbox('Talep edilen düzeltme (çıkarım açılana kadar uygulanmaz)',('fdr_bh','holm','bonferroni','none'),key='pmd_correction')
+    correction=st.selectbox('Talep edilen düzeltme (çıkarım açılana kadar uygulanmaz)',('fdr_bh','holm','bonferroni','none'),
+        format_func={'fdr_bh':'Benjamini–Hochberg (BH)','holm':'Holm','bonferroni':'Bonferroni','none':'Düzeltme yok'}.__getitem__,
+        key='pmd_correction')
     alpha=st.number_input('Alpha (çıkarım kapalı)',min_value=.001,max_value=.2,value=.05,step=.01,key='pmd_alpha')
     sensitivity=st.checkbox('İkinci açık çapa tasarımıyla duyarlılık',key='pmd_sensitivity')
     alternative=st.multiselect('İkinci çapa seti',[c for c in items if c not in studied],default=anchors,key='pmd_alternative') if sensitivity else []

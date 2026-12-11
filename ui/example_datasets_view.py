@@ -118,18 +118,31 @@ def guide(page,bundle=None):
 
 
 def _select_example(page):
-    selected=st.session_state.get('examples_pick_'+page)
-    if selected:
+    state=st.session_state
+    selected=state.get('examples_pick_'+page)
+    # Formatted labels can trigger Streamlit's widget callback on locale switch.
+    # A no-op selection must not discard the data, settings, or fitted models.
+    if selected and not (state.get('_example_active')==selected
+                         and state.get('nav_page')==page and state.get('raw_df') is not None):
         activate(selected,page)
+
+
+def _example_labels(choices):
+    # The combined catalog can show unidimensional and multidimensional examples
+    # with identical captions. Streamlit serializes by formatted caption.
+    irt_titles={d.title for d in choices if d.family=='irt'}
+    return {d.id: f'MIRT: {d.title}' if d.family=='mirt' and d.title in irt_titles else d.title
+            for d in choices}
 
 
 def render(page):
     choices=E.available(page)
     if not choices:return
+    labels=_example_labels(choices)
     bundle=None
     with st.expander('Örnek Veri Setleri ve Veri Hazırlama Rehberi'):
         selected=st.selectbox('Örnek veri seti',[None]+[d.id for d in choices],
-            format_func=lambda v:'Örnek seçin (veri henüz üretilmez)' if v is None else E.registry()[v].title,
+            format_func=lambda v:'Örnek seçin (veri henüz üretilmez)' if v is None else labels[v],
             key='examples_pick_'+page,on_change=_select_example,args=(page,))
         if selected:
             bundle=E.materialize(selected)

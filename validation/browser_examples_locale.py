@@ -78,8 +78,17 @@ def run(out):
         if opens_missing_page:
             # The upload route virtualizes the cross-family catalog; use its search.
             combo.fill(translate(spec.title,locale))
-        page.get_by_role("listbox").wait_for(state="visible")
-        option=page.get_by_role("option",name=translate(spec.title,locale),exact=True)
+        menu=page.get_by_role("listbox")
+        menu.wait_for(state="visible")
+        levels=("Temel","Gerçekçi","İleri") if locale=="tr" else ("Basic","Realistic","Advanced")
+        # Inspect the open ARIA list, not its closed placeholder or the translation helper alone.
+        if spec.family=="irt" and spec.model=="2PL" and not opens_missing_page:
+            for level,(n,k) in zip(levels,((300,8),(500,12),(800,16))):
+                assert menu.get_by_role("option",name=f"2PL — {level} (N={n}, k={k})",exact=True).is_visible()
+            report.setdefault("open_2pl_dropdowns",{})[locale]="PASS"
+        expected=translate(spec.title,locale)
+        assert expected.endswith(f" — {levels[spec.level]} (N={spec.n}, k={spec.k})"),expected
+        option=menu.get_by_role("option",name=expected,exact=True)
         option.click()
         if opens_missing_page:
             heading=translate("🧩 Kayıp Veri Analizi ve Atama",locale)

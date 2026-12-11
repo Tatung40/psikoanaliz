@@ -54,10 +54,13 @@ def render(data=None,item_cols=(),id_col=None,group_col=None):
     methods=st.multiselect('Yöntemler',METHODS,default=list(BASE_METHODS),key='dc_methods')
     model=st.selectbox('Lord/Wald modeli',('1PL','2PL'),index=1,key='dc_parametric_model')
     st.caption('Wald: mevcut eşzamanlı MML. 1PL Lord: ayrı Rasch, a=1/μ=0/σ serbest; tam gözlenen bilgi ve çapa belirsizliği. 2PL Lord: Python mirt ML + Oakes. Genel FWER sertifikası yok.')
-    correction=st.selectbox('Yöntem içi düzeltme',('Holm','Bonferroni','BH','none'),key='dc_correction')
+    correction=st.selectbox('Yöntem içi düzeltme',('Holm','Bonferroni','BH','none'),
+        format_func=lambda v:'Düzeltme yok' if v=='none' else v,key='dc_correction')
     alpha=st.number_input('α',min_value=.001,max_value=.2,value=.05,key='dc_alpha')
-    lr_test=st.selectbox('Birincil lojistik hipotezi',('omnibus','uniform','nonuniform'),key='dc_lr_test')
-    sib_method=st.selectbox('SIBTEST hipotezi',('original','crossing'),key='dc_sib_method')
+    lr_test=st.selectbox('Birincil lojistik hipotezi',('omnibus','uniform','nonuniform'),
+        format_func={'omnibus':'Omnibus','uniform':'Tekdüze','nonuniform':'Tekdüze olmayan'}.__getitem__,key='dc_lr_test')
+    sib_method=st.selectbox('SIBTEST hipotezi',('original','crossing'),
+        format_func={'original':'Özgün','crossing':'Kesişen'}.__getitem__,key='dc_sib_method')
     sib_correction=st.checkbox('SIBTEST gerçek-puan regresyon düzeltmesi',value=True,key='dc_sib_correction')
     settings=(items,group,reference,focal,anchors,studied,methods,correction,alpha,lr_test,sib_method,sib_correction,id_col,model)
     key=fingerprint(data,settings)
