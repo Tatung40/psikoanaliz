@@ -56,6 +56,11 @@ def activate(dataset_id,page):
         destination=E.G_PAGE if family=='g' else E.M_PAGE if family=='mirt' else E.MISSING_PAGE if family=='missing' else '3. Puanlama & Veri Hazırlama' if family=='abc' else 'Boyutluluk ve Faktör Analizi' if family=='factor' else 'MTK: Python mirt '+bundle['spec'].model if bundle['spec'].model!='RSM' else 'MTK: RSM'
     if page=='6. Çeldirici Analizi':destination=page
     state['nav_page']=destination
+    model=bundle['spec'].model
+    if bundle['spec'].family=='irt' and destination==f'MTK: Python mirt {model}':
+        # Deleting server state alone does not replace the browser's value for
+        # a still-valid keyed multiselect when the new items extend the old set.
+        state[f'python_mirt_cols_{model}']=list(bundle['items'])
     if destination==E.G_PAGE:state['_example_g_run']=True
     state['_example_loaded_notice']=True
     if destination==E.MISSING_PAGE and page!=E.MISSING_PAGE:

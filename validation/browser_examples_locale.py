@@ -20,8 +20,9 @@ def run(out):
     def ready(page):
         wait_ready(page,90000)
         assert not page.locator('[data-testid="stException"]').count(),page.locator('[data-testid="stException"]').all_text_contents()
+    observer=".st-key-locale_probe [data-testid=stCode]"
     def snapshot(page):
-        box=page.locator(".st-key-locale_probe [data-testid=stCode]")
+        box=page.locator(observer)
         return json.loads(box.inner_text()) if box.count() else None
     def completed_action(page,before):
         # notRunning alone can still describe the render BEFORE a browser event.
@@ -35,9 +36,13 @@ def run(out):
         ready(page)
     def language(page,locale):
         before=snapshot(page)
-        page.get_by_role("radio",name="English" if locale=="en" else "Türkçe",exact=True).check()
+        name="English" if locale=="en" else "Türkçe"
+        radio=page.get_by_role("radio",name=name,exact=True)
+        # React Aria visually clips the radio input; users click its visible label.
+        label=page.locator("label").filter(has=radio)
+        label.click()
         completed_action(page,before)
-        assert snapshot(page)["locale"]==locale,snapshot(page)
+        assert radio.is_checked() and snapshot(page)["locale"]==locale,snapshot(page)
     def capture(page,tag):
         # Capture rendered evidence before selector lookup, including collapsed expanders.
         (out/(tag+".html")).write_text(page.content(),encoding="utf-8")
@@ -48,26 +53,39 @@ def run(out):
         (out/(tag+".json")).write_text(json.dumps(evidence,indent=2,ensure_ascii=False)+"\n")
         print(json.dumps({"browser_evidence":tag,**evidence},ensure_ascii=False),flush=True)
         return evidence
-    def pick(page,spec,locale):
+    def reveal(page,widget):
+        widget.wait_for(state="attached",timeout=90000)
+        if not widget.is_visible():
+            holder=widget.locator("xpath=ancestor::details[1]")
+            holder.locator(":scope > summary").click()
+        widget.scroll_into_view_if_needed()
+        # Streamlit scrolls its details element during expansion. React Aria
+        # dismisses the anchored list on that scroll, before a widget rerun.
+        widget.evaluate("""async el => {
+            await document.fonts.ready;
+            const animations = el.closest('details')?.getAnimations({subtree:true}) ?? [];
+            await Promise.allSettled(animations
+                .filter(a => Number.isFinite(a.effect?.getComputedTiming().endTime))
+                .map(a => a.finished));
+        }""")
+    def pick(page,spec,locale,*,opens_missing_page=False):
         box=page.locator('[data-testid=stSelectbox]').filter(has_text=re.compile(
             re.escape(translate("Örnek veri seti",locale)))).first
-        box.wait_for(state="attached",timeout=90000)
-        if not box.is_visible():
-            holder=page.locator('[data-testid=stExpander]').filter(has=box).last
-            holder.locator("summary").first.click()
+        reveal(page,box)
         before=snapshot(page)
         combo=box.get_by_role("combobox")
-        # Streamlit React Aria: clicking the editable input only focuses it.
-        # Use the actual disclosure button (observed in CI artifact 16495549787).
-        if combo.get_attribute("aria-expanded")!="true":
-            disclosure=box.locator('button[aria-haspopup="listbox"]')
-            if disclosure.count():
-                disclosure.click()
-            else:
-                combo.click()
+        combo.click()
+        if opens_missing_page:
+            # The upload route virtualizes the cross-family catalog; use its search.
+            combo.fill(translate(spec.title,locale))
         page.get_by_role("listbox").wait_for(state="visible")
         option=page.get_by_role("option",name=translate(spec.title,locale),exact=True)
         option.click()
+        if opens_missing_page:
+            heading=translate("🧩 Kayıp Veri Analizi ve Atama",locale)
+            page.get_by_role("heading",name=heading,exact=True).wait_for(timeout=90000)
+            ready(page)
+            return
         completed_action(page,before)
         state=snapshot(page)
         if state:
@@ -80,6 +98,14 @@ def run(out):
         assert a is not None and b is not None
         for key in ("raw","scored","items","dataset","fit_calls","fits","numeric"):
             assert a[key]==b[key],(key,a[key],b[key])
+    def fit_2pl(page):
+        button=page.locator(".st-key-python_mirt_start_2PL button")
+        previous=snapshot(page)
+        button.click();completed_action(page,previous)
+        state=snapshot(page)
+        assert state["fit_calls"]==1 and state["fits"],state
+        assert state["fit_columns"]==state["items"],state
+        return state
     try:
         from urllib.request import urlopen
         deadline=time.monotonic()+60
@@ -100,12 +126,18 @@ def run(out):
             for family,route in cases:
                 context=browser.new_context(accept_downloads=True);page=context.new_page()
                 try:
-                    page.goto(f"http://127.0.0.1:{port}/?sayfa={quote(route)}&lang=en",timeout=90000);ready(page)
+                    # Missing data is a real Streamlit multipage destination, not
+                    # a ?sayfa route. Enter via the production example callback.
+                    entry_route="2. Veri Yükleme" if route==E.MISSING_PAGE else route
+                    page.goto(f"http://127.0.0.1:{port}/?sayfa={quote(entry_route)}&lang=en",timeout=90000)
+                    ready(page)
+                    page.locator(observer).wait_for(timeout=90000)
                     observed=capture(page,"entry_"+str(len(report["cases"])))
-                    if observed["state"]:
-                        assert observed["state"]["route"]==route and observed["state"]["locale"]=="en",observed
+                    assert observed["state"]["route"]==entry_route and observed["state"]["locale"]=="en",observed
                     choices=[d for d in E.available(route) if d.family==family and d.level==0]
                     assert choices,(family,route)
+                    if route==E.MISSING_PAGE:
+                        pick(page,choices[0],"en",opens_missing_page=True)
                     first=pick(page,choices[0],"en")
                     # A real second selection tests callback serialization after rerun.
                     alternatives=[d for d in E.available(route) if d.family==family and d.id!=choices[0].id]
@@ -114,17 +146,19 @@ def run(out):
                         language(page,"tr");unchanged(first,snapshot(page))
                         language(page,"en");unchanged(first,snapshot(page))
                     if route=="MTK: Python mirt 2PL":
-                        button=page.locator(".st-key-python_mirt_start_2PL button")
-                        previous=snapshot(page)
-                        button.click();completed_action(page,previous);before=snapshot(page)
-                        assert before["fit_calls"]==1 and before["fits"],before
+                        before=fit_2pl(page)
+                        assert before["locale"]=="en",before
+                        english_fit=before
                         language(page,"tr");unchanged(before,snapshot(page))
                         language(page,"en");unchanged(before,snapshot(page))
                     # Download follows the canonical id in real browser output.
-                    download=page.locator('[data-testid=stDownloadButton]').filter(has_text=re.compile(
-                        re.escape(translate("Örnek veriyi indir","en"))))
+                    guide=page.locator('[data-testid=stExpander]').filter(has=page.get_by_text(
+                        translate("Örnek Veri Setleri ve Veri Hazırlama Rehberi","en"),exact=True))
+                    download=guide.locator('[data-testid=stDownloadButton]').filter(has=page.get_by_text(
+                        translate("Örnek veriyi indir","en"),exact=True))
                     assert download.count()==1,(route,download.count())
                     if download.count()==1:
+                        reveal(page,download)
                         with page.expect_download(timeout=60000)as event:download.locator("button").click()
                         path=out/("example_"+str(len(report["cases"]))+".csv");event.value.save_as(path)
                         selected=E.registry()[first["dataset"]] if first else (alternatives[0] if alternatives else choices[0])
@@ -138,15 +172,29 @@ def run(out):
                     page.screenshot(path=str(out/("failure_"+str(len(report["cases"]))+".png")),full_page=True)
                     raise
                 finally:context.close()
+            # A fresh Turkish session must also run an actual fit on the same input.
+            context=browser.new_context();page=context.new_page()
+            route="MTK: Python mirt 2PL"
+            page.goto(f"http://127.0.0.1:{port}/?sayfa={quote(route)}&lang=tr",timeout=90000)
+            ready(page)
+            page.locator(observer).wait_for(timeout=90000)
+            pick(page,E.registry()[english_fit["dataset"]],"tr")
+            turkish_fit=fit_2pl(page)
+            assert turkish_fit["locale"]=="tr",turkish_fit
+            unchanged(english_fit,turkish_fit)
+            report["turkish_2pl"]="PASS"
+            context.close()
             # Own-file upload in EN: real file input, preserve user column names/data and locale.
             context=browser.new_context();page=context.new_page()
             page.goto(f"http://127.0.0.1:{port}/?sayfa={quote('2. Veri Yükleme')}&lang=en");ready(page)
+            page.locator(observer).wait_for(timeout=90000)
             csv=out/"own.csv";pd.DataFrame({"Ana Sayfa":[0,1,1,0],"M2":[1,0,1,0],"M3":[1,1,0,0]}).to_csv(csv,index=False)
             previous=snapshot(page)
             page.locator("input[type=file]").first.set_input_files(str(csv));completed_action(page,previous)
             before=snapshot(page);assert before["locale"]=="en" and before["dataset"] is None and before["raw"]
             language(page,"tr");unchanged(before,snapshot(page))
             language(page,"en");unchanged(before,snapshot(page))
+            report["own_file_upload"]="PASS"
             context.close();browser.close()
         assert {r["family"] for r in report["cases"]}=={d.family for d in E.registry().values()}
         report["status"]="PASS"

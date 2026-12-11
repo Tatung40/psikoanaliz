@@ -54,6 +54,7 @@ snapshot=dict(render_id=render_id,activation=st.session_state.get("_locale_activ
     numeric=numeric,locale=st.session_state.get("_presentation_locale"),dataset=st.session_state.get("_example_active"),
     route=st.session_state.get("nav_page"),raw=digest(st.session_state.get("raw_df")),
     scored=digest(st.session_state.get("scored_df")),items=st.session_state.get("item_cols"),
-    fit_calls=st.session_state.get("_locale_fit_calls",0),fits=fits)
+    fit_calls=st.session_state.get("_locale_fit_calls",0),fits=fits,
+    fit_columns=st.session_state.get("python_mirt_cols_2PL"))
 with st.container(key="locale_probe"):
     st.code(json.dumps(snapshot,ensure_ascii=False),language="json")

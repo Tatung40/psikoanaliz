@@ -22,6 +22,7 @@ from string import Formatter
 
 CATALOG = json.loads((Path(__file__).parent / "locales/messages.json").read_text(encoding="utf-8"))
 LANGUAGE_KEY = "_presentation_locale"
+_LANGUAGE_WIDGET_KEY = "_presentation_locale_control"
 LANGUAGES = ("tr", "en")
 _FLAG = "__i18n__"
 
@@ -439,8 +440,14 @@ def render_language_selector(st):
         candidate = st.query_params.get("lang", "tr")
         st.session_state[LANGUAGE_KEY] = candidate if candidate in LANGUAGES else "tr"
 
+    # Streamlit removes a widget's state when navigating to another page.
+    # Keep the canonical language independent of the radio's widget lifecycle.
+    if _LANGUAGE_WIDGET_KEY not in st.session_state:
+        st.session_state[_LANGUAGE_WIDGET_KEY] = language(st.session_state)
+
     def changed():
+        st.session_state[LANGUAGE_KEY] = st.session_state[_LANGUAGE_WIDGET_KEY]
         st.query_params["lang"] = language(st.session_state)
-    st.radio(t("language"), LANGUAGES, key=LANGUAGE_KEY, horizontal=True,
+    st.radio(t("language"), LANGUAGES, key=_LANGUAGE_WIDGET_KEY, horizontal=True,
              format_func=lambda v: {"tr": "Türkçe", "en": "English"}[v], on_change=changed)
     return language(st.session_state)

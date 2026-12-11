@@ -41,3 +41,16 @@ def test_activation_and_upload_keep_locale_and_correct_input_lifecycle(monkeypat
     V.own_file_changed("private_file_upload_3")
     assert state[i18n.LANGUAGE_KEY]==locale and state["private_file_upload_3"] is uploaded
     assert "_example_active" not in state and "raw_df" not in state
+
+
+def test_irt_example_replaces_previous_column_widget_value(monkeypatch):
+    route="MTK: Python mirt 2PL"
+    first, second=E.available(route)[:2]
+    state={i18n.LANGUAGE_KEY:"en", "nav_page":route}
+    monkeypatch.setattr(V.st,"session_state",state)
+    V.activate(first.id,route)
+    first_columns=state["python_mirt_cols_2PL"]
+    V.activate(second.id,route)
+    assert first_columns!=state["python_mirt_cols_2PL"]
+    assert state["python_mirt_cols_2PL"]==E.materialize(second.id)["items"]
+    assert state[i18n.LANGUAGE_KEY]=="en"
