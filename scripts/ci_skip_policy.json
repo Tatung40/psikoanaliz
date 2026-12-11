@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "baseline_expected_skips_unchanged": 39,
+  "additional_skips": [
+    {
+      "nodeid": "tests/test_4pl_batch_production.py::test_archived_D4_artifact_and_one_production_fit",
+      "reason": "Generic shard has no ESER_D4_ARCHIVE; actual execution remains mandatory in independent D4 jobs. This SKIP is not PASS.",
+      "verified_run": 48710385106,
+      "verified_head": "00c6829ce319478518bc90b763b64e7713fabb6d",
+      "squash_main": "e8b4cfe29f2b24cb075f905548d3634f8f022cee",
+      "same_environment": {
+        "job": 149731909588,
+        "passed": 15,
+        "skipped": 0,
+        "artifact": 16486450282
+      },
+      "historical": {
+        "job": 149731910029,
+        "passed": 1,
+        "skipped": 0,
+        "artifact": 16486500421,
+        "dispatch": "SkylakeX",
+        "all_six_historical_hashes_required": true
+      }
+    }
+  ]
+}

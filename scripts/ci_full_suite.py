@@ -32,7 +32,12 @@ def source_hashes(ids):
 def expected_skips(ref,ids):
  known=set(ref["expected_skips"])
  assert known<=set(ids),"Baseline skipped tests were removed or renamed"
- return sorted(known)
+ policy=read(ROOT/"scripts/ci_skip_policy.json")
+ additions={r["nodeid"]for r in policy["additional_skips"]}
+ assert policy["baseline_expected_skips_unchanged"]==39
+ assert additions=={"tests/test_4pl_batch_production.py::test_archived_D4_artifact_and_one_production_fit"}
+ assert not known&additions
+ return sorted(known|(additions&set(ids)))
 def bootstrap(args):
  ids=collect();ref=read(args.reference);observed="".join(b["outcomes"]for b in ref["blocks"])
  assert len(ids)>=len(observed)and len(observed)==2592 and observed.count("s")==39
@@ -91,7 +96,7 @@ def verify(args):
  assert Counter(covered)==Counter(plan["all_nodeids"]),"Full inventory must execute exactly once"
  skipped=sorted(n for n,v in outcomes.items()if v=="skipped")
  assert skipped==plan["expected_skips"],"Skip inventory changed; no silent skip addition/removal"
- out=dict(inventory_sha256=plan["inventory_sha256"],total=len(covered),outcomes=dict(Counter(outcomes.values())),inventory_exactly_once=True,skip_inventory_unchanged=True,baseline_inventory_equal=plan["baseline_inventory_equal"],baseline_sources_equal=plan["baseline_sources_equal"],shards=costs,CPU_seconds=sum(r["CPU_seconds"]for r in rows),reused_CPU_seconds=sum(r.get("reused_CPU_seconds",0)for r in rows),source_runs=[r.get("source_run")for r in rows],retested_nodeids=[n for r in rows for n in r.get("retested_nodeids",[])],scientific_budget_charged_seconds=0)
+ out=dict(inventory_sha256=plan["inventory_sha256"],total=len(covered),outcomes=dict(Counter(outcomes.values())),inventory_exactly_once=True,skip_inventory_unchanged=True,baseline_skip_count=len(read(args.reference)["expected_skips"]),dedicated_skip_ids=sorted(set(skipped)-set(read(args.reference)["expected_skips"])),dedicated_skips_count_as_pass=False,baseline_inventory_equal=plan["baseline_inventory_equal"],baseline_sources_equal=plan["baseline_sources_equal"],shards=costs,CPU_seconds=sum(r["CPU_seconds"]for r in rows),reused_CPU_seconds=sum(r.get("reused_CPU_seconds",0)for r in rows),source_runs=[r.get("source_run")for r in rows],retested_nodeids=[n for r in rows for n in r.get("retested_nodeids",[])],scientific_budget_charged_seconds=0)
  write(args.output,out);print("CI_FULL_EQUIVALENCE="+json.dumps(out))
 class ReportCollector:
  def __init__(self,reports):self.reports=reports
