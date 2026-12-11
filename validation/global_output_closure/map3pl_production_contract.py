@@ -85,3 +85,34 @@ def test_real_first_click_all_exports_fresh_replay_and_no_refit(tmp_path,monkeyp
  app.run();assert not app.exception and calls==["3PL"] and app.session_state["python_mirt_fit_3PL"]["masked_exports"]["docx"]is bundle["docx"]
  app.radio(key="python_mirt_person_method_3PL").set_value("WLE").run()
  assert not app.exception and calls==["3PL"] and not app.session_state["_repro_pages"][page].errors
+
+def test_bounded_kernel_cost_and_bitwise_reference_without_refitting():
+ import time,types
+ from validation.source_reversal import original_bytes
+ from validation.mega_scientific_closure import univariate_kernel as current
+ from validation.global_output_batch5.joint_kernel import hessian
+ old=types.ModuleType("_original_univariate_kernel")
+ exec(compile(original_bytes(ROOT,"validation/mega_scientific_closure/univariate_kernel.py"),"<exact original kernel>","exec"),old.__dict__)
+ x,out,cfg=archived();v=current.vector(cfg,out.fit.model.parameters)
+ z,w=np.polynomial.hermite.hermgauss(61);z=z*np.sqrt(2);w=w/np.sqrt(np.pi)
+ points=[]
+ for i in range(len(v)):
+  p=v.copy();p[i]+=.005*max(abs(v[i]),.1);p[(i+1)%len(v)]-=.005*max(abs(v[(i+1)%len(v)]),.1);points.append(p)
+ times=[[],[]]
+ for repeat in range(3):
+  values={}
+  for lane in ((0,1)if repeat%2==0 else(1,0)):
+   module=(old,current)[lane];fun=module.function(cfg,copy.deepcopy(out.fit.model),x.to_numpy(),z,w)
+   start=time.perf_counter();values[lane]=np.asarray([fun(p)for p in points]);times[lane].append(time.perf_counter()-start)
+  assert values[0].tobytes()==values[1].tobytes()
+ # Full existing R covariance test above remains required; this bounded submatrix
+ # checks both unchanged Richardson step sizes without an extra calibration.
+ def sub(module):
+  fun=module.function(cfg,copy.deepcopy(out.fit.model),x.to_numpy(),z,w)
+  def f(p):
+   full=v.copy();full[:4]=p;return fun(full)
+  return [hessian(f,v[:4],s)for s in(.01,.005)]
+ for a,b in zip(sub(old),sub(current)):assert a.tobytes()==b.tobytes()
+ report=dict(baseline=times[0],current=times[1],baseline_median=float(np.median(times[0])),current_median=float(np.median(times[1])),bitwise=True,new_fits=0)
+ print("MAP3PL_BOUNDED_KERNEL_COST="+json.dumps(report),flush=True)
+ assert report["current_median"]<report["baseline_median"],"No demonstrated kernel benefit"

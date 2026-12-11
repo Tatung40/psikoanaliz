@@ -575,6 +575,30 @@
           "scope": "Complete cold/default-prior 4PL MAP N3000/J12/GH61/max50000/tol1e-10 only, pinned mirt1.2.0/numpy2.2.6/scipy1.15.3/Python3.11/Linux x86_64 single-thread ABI. No 699 status changes."
         }
       }
+    ],
+    "validation/mega_scientific_closure/univariate_kernel.py": [
+      {
+        "from_sha256": "32a36378dc96093c3afde269f00e1c9c846cdb75",
+        "to_sha256": "f6f8f03ac9fe7567f1de1d4c6fd7b7327e33c63d",
+        "digest": "git blob (sha1)",
+        "branch": "performance/phase2-4pl",
+        "changes": [
+          "Reuse unchanged per-item binary log probabilities between finite-difference points; hoist fixed observation selectors and log weights. Original item accumulation, logsumexp, prior, model validation and derivative steps retained."
+        ],
+        "evidence_impact": "SOURCE_REVERSALS.json restores exact original bytes. MAP3PL saved-point bounded paired cost and bitwise likelihood/Hessian checks plus existing actual R full-covariance and replay gates required in automatic CI. No refit in bounded comparison, no MC, no scientific threshold/status/699 changes; 60-second replay deadline unchanged. Performance and new-HEAD CI pending."
+      }
+    ],
+    "tests/test_certification_q123.py": [
+      {
+        "from_sha256": "be51df8caf26f835f84cd6a2fdfa332a4bb51e9a",
+        "to_sha256": "ac846a4ca7e43f2f0e5e0cbb7499bf0e3c652d1f",
+        "digest": "git blob (sha1)",
+        "branch": "performance/phase2-4pl",
+        "changes": [
+          "Verify exact documented reversal of adapter and guard itself; evidence hashes never replaced."
+        ],
+        "evidence_impact": "SOURCE_REVERSALS.json restores exact original bytes. MAP3PL saved-point bounded paired cost and bitwise likelihood/Hessian checks plus existing actual R full-covariance and replay gates required in automatic CI. No refit in bounded comparison, no MC, no scientific threshold/status/699 changes; 60-second replay deadline unchanged. Performance and new-HEAD CI pending."
+      }
     ]
   }
 }

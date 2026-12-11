@@ -30,7 +30,7 @@ def test_all_original_evidence_and_production_sources_remain_unchanged():
     assert manifest['monte_carlo_executions']==manifest['new_certified_cells']==0
     for family in ('sha256','existing_evidence_sha256','source_sha256'):
         for path,digest in manifest[family].items():
-            raw=original_bytes(ROOT,path) if path=='core/irt_python_mirt_adapter.py' else (ROOT/path).read_bytes()
+            raw=original_bytes(ROOT,path) if path in ('core/irt_python_mirt_adapter.py','tests/test_certification_q123.py') else (ROOT/path).read_bytes()
             assert hashlib.sha256(raw).hexdigest()==digest,path
     for r in load('validation/q1_q3/reference_sources.json'):
         assert r['identical']
