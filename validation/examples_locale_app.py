@@ -1,5 +1,5 @@
 """CI browser observability wrapper: executes the unmodified production app."""
-import hashlib,json,os,pathlib,runpy,sys
+import hashlib,json,os,pathlib,runpy,sys,uuid
 ROOT=pathlib.Path(os.environ.get("EXAMPLE_APP_ROOT",pathlib.Path(__file__).resolve().parents[1]))
 sys.path.insert(0,str(ROOT));os.chdir(ROOT)
 import streamlit as st
@@ -12,6 +12,21 @@ if not getattr(mirt.fit_mirt,"_locale_probe",False):
         return real(*a,**k)
     observed._locale_probe=True
     mirt.fit_mirt=observed
+# Observe the actual callback's canonical argument and activation outcome.
+from ui import example_datasets_view as examples
+if not getattr(examples.activate,"_locale_probe",False):
+    original_activate=examples.activate
+    def observed_activate(dataset_id,page):
+        try:
+            return original_activate(dataset_id,page)
+        finally:
+            st.session_state["_locale_activation_trace"]={
+                "canonical_id":dataset_id,"page":page,
+                "dataset":st.session_state.get("_example_active"),
+                "raw_present":st.session_state.get("raw_df") is not None}
+    observed_activate._locale_probe=True
+    examples.activate=observed_activate
+render_id=uuid.uuid4().hex
 runpy.run_path(str(ROOT/"app.py"),run_name="__main__")
 def digest(frame):
     if frame is None:return None
@@ -34,7 +49,9 @@ def walk(value,depth=0):
 for key in list(st.session_state):
     if any(part in str(key) for part in ("result","summary","_fit_")):
         numeric[str(key)]=walk(st.session_state[key])
-snapshot=dict(numeric=numeric,locale=st.session_state.get("_presentation_locale"),dataset=st.session_state.get("_example_active"),
+snapshot=dict(render_id=render_id,activation=st.session_state.get("_locale_activation_trace"),
+    selected=st.session_state.get("examples_pick_"+st.session_state.get("nav_page","")),
+    numeric=numeric,locale=st.session_state.get("_presentation_locale"),dataset=st.session_state.get("_example_active"),
     route=st.session_state.get("nav_page"),raw=digest(st.session_state.get("raw_df")),
     scored=digest(st.session_state.get("scored_df")),items=st.session_state.get("item_cols"),
     fit_calls=st.session_state.get("_locale_fit_calls",0),fits=fits)

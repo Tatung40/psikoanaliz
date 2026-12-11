@@ -23,9 +23,21 @@ def run(out):
     def snapshot(page):
         box=page.locator(".st-key-locale_probe [data-testid=stCode]")
         return json.loads(box.inner_text()) if box.count() else None
-    def language(page,locale):
-        page.get_by_role("radio",name="English" if locale=="en" else "Türkçe",exact=True).check()
+    def completed_action(page,before):
+        # notRunning alone can still describe the render BEFORE a browser event.
+        if before is not None:
+            page.wait_for_function("""previous => {
+                const node=document.querySelector('.st-key-locale_probe [data-testid=stCode]');
+                if (!node) return false;
+                try { return JSON.parse(node.innerText).render_id !== previous; }
+                catch (_) { return false; }
+            }""",arg=before["render_id"],timeout=90000)
         ready(page)
+    def language(page,locale):
+        before=snapshot(page)
+        page.get_by_role("radio",name="English" if locale=="en" else "Türkçe",exact=True).check()
+        completed_action(page,before)
+        assert snapshot(page)["locale"]==locale,snapshot(page)
     def capture(page,tag):
         # Capture rendered evidence before selector lookup, including collapsed expanders.
         (out/(tag+".html")).write_text(page.content(),encoding="utf-8")
@@ -34,6 +46,7 @@ def run(out):
             "expanders":page.locator('[data-testid=stExpander] summary').evaluate_all(
                 "(nodes)=>nodes.map(n=>({text:n.innerText,expanded:n.getAttribute('aria-expanded'),open:n.closest('details')?.open}))")}
         (out/(tag+".json")).write_text(json.dumps(evidence,indent=2,ensure_ascii=False)+"\n")
+        print(json.dumps({"browser_evidence":tag,**evidence},ensure_ascii=False),flush=True)
         return evidence
     def pick(page,spec,locale):
         box=page.locator('[data-testid=stSelectbox]').filter(has_text=re.compile(
@@ -42,12 +55,16 @@ def run(out):
         if not box.is_visible():
             holder=page.locator('[data-testid=stExpander]').filter(has=box).last
             holder.locator("summary").first.click()
+        before=snapshot(page)
         box.get_by_role("combobox").click()
-        page.keyboard.type(translate(spec.title,locale));page.keyboard.press("Enter")
-        ready(page)
+        page.get_by_role("option",name=translate(spec.title,locale),exact=True).click()
+        completed_action(page,before)
         state=snapshot(page)
         if state:
             assert state["locale"]==locale and state["dataset"]==spec.id,state
+            assert state["activation"]["canonical_id"]==spec.id and state["activation"]["dataset"]==spec.id,state
+            assert state["raw"] is not None,state
+        capture(page,"selected_"+str(len(report["cases"])))
         return state
     def unchanged(a,b):
         assert a is not None and b is not None
@@ -88,7 +105,8 @@ def run(out):
                         language(page,"en");unchanged(first,snapshot(page))
                     if route=="MTK: Python mirt 2PL":
                         button=page.locator(".st-key-python_mirt_start_2PL button")
-                        button.click();ready(page);before=snapshot(page)
+                        previous=snapshot(page)
+                        button.click();completed_action(page,previous);before=snapshot(page)
                         assert before["fit_calls"]==1 and before["fits"],before
                         language(page,"tr");unchanged(before,snapshot(page))
                         language(page,"en");unchanged(before,snapshot(page))
@@ -114,7 +132,8 @@ def run(out):
             context=browser.new_context();page=context.new_page()
             page.goto(f"http://127.0.0.1:{port}/?sayfa={quote('2. Veri Yükleme')}&lang=en");ready(page)
             csv=out/"own.csv";pd.DataFrame({"Ana Sayfa":[0,1,1,0],"M2":[1,0,1,0],"M3":[1,1,0,0]}).to_csv(csv,index=False)
-            page.locator("input[type=file]").first.set_input_files(str(csv));ready(page)
+            previous=snapshot(page)
+            page.locator("input[type=file]").first.set_input_files(str(csv));completed_action(page,previous)
             before=snapshot(page);assert before["locale"]=="en" and before["dataset"] is None and before["raw"]
             language(page,"tr");unchanged(before,snapshot(page))
             language(page,"en");unchanged(before,snapshot(page))
