@@ -15,7 +15,8 @@ def run(out):
     port=free_port();report={"status":"FAIL","cases":[]}
     log=open(out/"server.log","w")
     proc=subprocess.Popen([sys.executable,"-m","streamlit","run",str(probe),"--server.headless=true",
-        "--server.fileWatcherType=none",f"--server.port={port}"],cwd=ROOT,stdout=log,stderr=log)
+        "--server.fileWatcherType=none",f"--server.port={port}"],cwd=ROOT,
+        env=dict(os.environ,EXAMPLE_APP_ROOT=str(ROOT)),stdout=log,stderr=log)
     def ready(page):
         wait_ready(page,90000)
         assert not page.locator('[data-testid="stException"]').count(),page.locator('[data-testid="stException"]').all_text_contents()
