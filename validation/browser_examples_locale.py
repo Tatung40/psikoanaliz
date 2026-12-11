@@ -1,5 +1,5 @@
 """Chromium checks against actual app.py + read-only observer, all example families."""
-import argparse,io,json,os,pathlib,subprocess,sys,time,traceback
+import argparse,io,json,os,pathlib,re,subprocess,sys,time,traceback
 from urllib.parse import quote
 ROOT=pathlib.Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from validation.browser_e2e_polytomous_dif import free_port,wait_ready
@@ -26,8 +26,18 @@ def run(out):
     def language(page,locale):
         page.get_by_role("radio",name="English" if locale=="en" else "Türkçe",exact=True).check()
         ready(page)
+    def capture(page,tag):
+        # Capture rendered evidence before selector lookup, including collapsed expanders.
+        (out/(tag+".html")).write_text(page.content(),encoding="utf-8")
+        evidence={"url":page.url,"state":snapshot(page),
+            "selectboxes":page.locator('[data-testid=stSelectbox]').all_text_contents(),
+            "expanders":page.locator('[data-testid=stExpander] summary').evaluate_all(
+                "(nodes)=>nodes.map(n=>({text:n.innerText,expanded:n.getAttribute('aria-expanded'),open:n.closest('details')?.open}))")}
+        (out/(tag+".json")).write_text(json.dumps(evidence,indent=2,ensure_ascii=False)+"\n")
+        return evidence
     def pick(page,spec,locale):
-        box=page.locator('[data-testid=stSelectbox]').filter(has_text=__import__('re').compile("Örnek veri seti|Example dataset",__import__('re').I)).first
+        box=page.locator('[data-testid=stSelectbox]').filter(has_text=re.compile(
+            re.escape(translate("Örnek veri seti",locale)))).first
         box.wait_for(state="attached",timeout=90000)
         if not box.is_visible():
             holder=page.locator('[data-testid=stExpander]').filter(has=box).last
@@ -64,6 +74,9 @@ def run(out):
                 context=browser.new_context(accept_downloads=True);page=context.new_page()
                 try:
                     page.goto(f"http://127.0.0.1:{port}/?sayfa={quote(route)}&lang=en",timeout=90000);ready(page)
+                    observed=capture(page,"entry_"+str(len(report["cases"])))
+                    if observed["state"]:
+                        assert observed["state"]["route"]==route and observed["state"]["locale"]=="en",observed
                     choices=[d for d in E.available(route) if d.family==family and d.level==0]
                     assert choices,(family,route)
                     first=pick(page,choices[0],"en")
@@ -80,8 +93,10 @@ def run(out):
                         language(page,"tr");unchanged(before,snapshot(page))
                         language(page,"en");unchanged(before,snapshot(page))
                     # Download follows the canonical id in real browser output.
-                    download=page.locator('[data-testid=stDownloadButton]').filter(has_text=__import__('re').compile("Örnek veriyi indir|Download example data",__import__('re').I)).first
-                    if download.count():
+                    download=page.locator('[data-testid=stDownloadButton]').filter(has_text=re.compile(
+                        re.escape(translate("Örnek veriyi indir","en"))))
+                    assert download.count()==1,(route,download.count())
+                    if download.count()==1:
                         with page.expect_download(timeout=60000)as event:download.locator("button").click()
                         path=out/("example_"+str(len(report["cases"]))+".csv");event.value.save_as(path)
                         selected=E.registry()[first["dataset"]] if first else (alternatives[0] if alternatives else choices[0])
@@ -91,6 +106,7 @@ def run(out):
                         pd.testing.assert_frame_equal(actual,expected,check_dtype=False,check_exact=True)
                     report["cases"].append({"family":family,"route":route,"status":"PASS"})
                 except Exception:
+                    capture(page,"failure_"+str(len(report["cases"])))
                     page.screenshot(path=str(out/("failure_"+str(len(report["cases"]))+".png")),full_page=True)
                     raise
                 finally:context.close()

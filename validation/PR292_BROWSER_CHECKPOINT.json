@@ -1,0 +1,11 @@
+{
+  "pr": 292,
+  "parent": "8ae81b616635503d3db822524065f6d5b512357e",
+  "inspected_run": 48731428041,
+  "job": 149801441449,
+  "cause": "Browser harness searched Example dataset / Download example data; actual EN catalog labels are Sample dataset / Download sample data.",
+  "change": "Use catalog-derived selectors; require exactly one download; archive entry/failure DOM, URL, observed route/locale and expander state. Existing timeouts and numerical/state assertions preserved.",
+  "verification": "Local executor unavailable. Automatic browser workflow required; no browser PASS claimed.",
+  "scientific_changes": false,
+  "ci": "PENDING_AFTER_PUSH"
+}
