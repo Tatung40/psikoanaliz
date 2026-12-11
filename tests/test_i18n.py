@@ -101,3 +101,117 @@ st.markdown("Kestirim tamamlandı (2 sn).")
     assert [m.value for m in app.markdown] == ["Estimation completed (2 s)."]
     app.radio[0].set_value("tr").run()
     assert app.session_state["fits"] == fits and app.selectbox[0].value == "2PL"
+
+
+@pytest.mark.parametrize("source,english", [
+    ("Sayısal çözücü", "Numerical Solver"),
+    ("Hesapla", "Calculate"),
+    ("Model karşılaştırması", "Model Comparison"),
+    ("Birey Yetenek Kestirimleri", "Person Ability Estimates"),
+    ("Birey Parametreleri (2)", "Person Parameters (2)"),
+    ("Test bilgi fonksiyonu", "Test Information Function"),
+    ("Akademik Rapor (4PL)", "Academic Report (4PL)"),
+    ("Academic Rapor (4PL)", "Academic Report (4PL)"),
+    ("📍 Etkin sayfa: **İki Kategorili Modeller › 2PL**", "📍 Active page: **Dichotomous Models › 2PL**"),
+    ("Parametre SH/GA — CSV", "Parameter SE/CI — CSV"),
+])
+def test_runtime_generated_presentation_labels(source, english):
+    assert translate(source, "en") == english
+
+
+def test_audit_detects_ascii_only_turkish_and_rejects_partial_translation():
+    from tools.audit_i18n import has_turkish, resolved
+    assert has_turkish("Hesapla")
+    assert has_turkish("Person Parameters — rapor")
+    assert not has_turkish("Parameter SE/CI")
+    assert resolved({"path": "ui/example.py", "source": "Person Parameters — rapor"}) is None
+
+
+def test_styled_results_and_pandas_strings_are_localized_on_copies():
+    source = pd.DataFrame({"Madde": pd.Series(["Hesapla", "Puanlama"], dtype="string"),
+                           "Kestirim": [np.pi, np.nan]})
+    shown = frame(source.style.format(precision=6), "en", keep=frozenset({"Puanlama"}))
+    assert list(shown.data.columns) == ["Item", "Estimate"]
+    assert shown.data["Item"].tolist() == ["Calculate", "Puanlama"]
+    np.testing.assert_array_equal(shown.data["Estimate"], source["Kestirim"])
+    assert list(source.columns) == ["Madde", "Kestirim"]
+    assert source["Madde"].tolist() == ["Hesapla", "Puanlama"]
+    assert translate("Person Parameters", "tr") == "Birey Parametreleri"
+
+
+def test_formula_workbook_and_canonical_downloads_remain_byte_identical():
+    import openpyxl
+    from ui.i18n import _wrap
+    book = openpyxl.Workbook()
+    book.active.title = "Sonuclar"
+    book.active["A1"] = "Madde"
+    book.active["B1"] = "=COUNTA(Sonuclar!A1)"
+    blob = io.BytesIO()
+    book.save(blob)
+    exact = blob.getvalue()
+    assert export_bytes(exact, "report.xlsx", locale="en") is exact
+
+    import ui.i18n as i18n
+    from unittest.mock import patch
+
+    def download(self, label, data, file_name=None, mime=None, key=None):
+        return label, data
+
+    payload = b"Madde,Hesapla\nM01,4\n"
+    with patch.object(i18n, "current", return_value="en"):
+        wrapped = _wrap(download, "download_button")
+        assert wrapped(object(), "Hesapla", payload, "example.csv", key="examples_data_2PL") == ("Calculate", payload)
+        assert wrapped(object(), "Hesapla", payload, "replay.csv", key="repro_bundle") == ("Calculate", payload)
+
+
+@pytest.mark.parametrize("locale", ["tr", "en"])
+def test_dataframe_localizes_labels_without_renaming_arrow_fields(locale):
+    from unittest.mock import patch
+    import ui.i18n as i18n
+
+    def dataframe(self, data, column_config=None, column_order=None):
+        return data, column_config, column_order
+
+    key = "Method" if locale == "tr" else "Madde"
+    expected = "Yöntem" if locale == "tr" else "Item"
+    source = pd.DataFrame({key: ["Wald DIF"], "p_adj": [0.123456789012345]})
+    config = {key: {"help": "Hesapla"}, "p_adj": None}
+    with patch.object(i18n, "current", return_value=locale), patch.object(i18n, "protected", return_value=frozenset()):
+        shown, cfg, order = i18n._wrap(dataframe, "dataframe")(object(), source, config, [key])
+    pd.testing.assert_frame_equal(source, shown)
+    assert cfg[key]["label"] == expected
+    assert cfg[key]["help"] == ("Hesapla" if locale == "tr" else "Calculate")
+    assert cfg["p_adj"] is None and order == [key] and "label" not in config[key]
+
+
+def test_plot_titles_use_catalog_and_never_change_source_points_or_notation():
+    from unittest.mock import patch
+    import matplotlib.pyplot as plt
+    import plotly.graph_objects as go
+    import ui.i18n as i18n
+
+    plot = go.Figure(go.Scatter(x=[-1.0, 0.0, 1.0], y=[0.25, 0.5, 0.75]))
+    plot.update_layout(title="Test bilgi fonksiyonu", xaxis_title="θ")
+    shown = i18n.figure(plot, "en", keep=frozenset())
+    assert shown.layout.title.text == "Test Information Function"
+    assert shown.layout.xaxis.title.text == "θ"
+    assert list(shown.data[0].x) == list(plot.data[0].x)
+    assert list(shown.data[0].y) == list(plot.data[0].y)
+    assert plot.layout.title.text == "Test bilgi fonksiyonu"
+    fig, ax = plt.subplots()
+    ax.set_title("Test bilgi fonksiyonu")
+    try:
+        with patch.object(i18n, "current", return_value="en"), patch.object(i18n, "protected", return_value=frozenset()):
+            with i18n.matplotlib_text(fig):
+                assert ax.get_title() == "Test Information Function"
+        assert ax.get_title() == "Test bilgi fonksiyonu"
+    finally:
+        plt.close(fig)
+
+
+def test_map_warning_translation_retains_the_model_selection_limitation():
+    warning = ("logLik/AIC/BIC değerleri MAP noktasındadır; standart ML maksimumuna "
+               "dayalı model seçimi olarak yorumlanmamalıdır.")
+    assert translate(warning, "tr") == warning
+    rendered = translate(warning, "en")
+    assert "MAP estimate" in rendered and "do not interpret" in rendered and "standard ML maximum" in rendered

@@ -4,7 +4,7 @@ import streamlit as st
 import pandas as pd
 
 from core import example_datasets as E
-from ui.i18n import LANGUAGE_KEY
+from ui.i18n import LANGUAGE_KEY, translate
 
 
 def discard_results(state,drop_scored=True):
@@ -135,8 +135,11 @@ def render(page):
             bundle=E.materialize(selected)
             st.caption('SENTETİK öğretim verisi — gerçek araştırma verisi veya bilimsel sertifika değildir.')
             st.dataframe(bundle['data'].head(6),hide_index=True)
-            st.write({'Kimlik':bundle['id'],'Grup':bundle['group'],'Maddeler':bundle['items'],
-                      'Desen/model':bundle['spec'].design or bundle['spec'].model,'Seed':bundle['spec'].seed})
+            # Translate this display-only metadata, not the underlying JSON/CSV schema.
+            st.write({translate('Kimlik'):bundle['id'],translate('Grup'):bundle['group'],
+                      translate('Maddeler'):bundle['items'],
+                      translate('Desen/model'):translate(bundle['spec'].design or bundle['spec'].model),
+                      translate('Üretim tohumu'):bundle['spec'].seed})
             with st.expander('Üretici parametreler ve veri sözlüğü'):st.json(bundle['metadata'])
             ext=st.selectbox('İndirme biçimi',['csv','xlsx','tsv','txt'],key='examples_format_'+page)
             files=_files(selected)
