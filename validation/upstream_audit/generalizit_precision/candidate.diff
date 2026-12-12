@@ -1,0 +1,44 @@
+diff --git a/generalizit/design.py b/generalizit/design.py
+index 15c21d9..9880d0e 100644
+--- a/generalizit/design.py
++++ b/generalizit/design.py
+@@ -193,8 +193,6 @@ class Design:
+             except Exception as e:
+                 raise ValueError(f"Error calculating T values: {e}")
+ 
+-        # Round the T values to 4 decimal places
+-        self.T = {key: round(value, 4) for key, value in self.T.items()}
+ 
+     def _calculate_sums_of_squares(self):
+         """
+@@ -347,8 +345,6 @@ class Design:
+         # Check that the dtype is float64
+         self.variance_coeffs_table = self.variance_coeffs_table.astype(np.float64)
+ 
+-        # Round the values to 4 decimal places
+-        self.variance_coeffs_table = self.variance_coeffs_table.round(4)
+ 
+     def _create_regression_matrix(self) -> pd.DataFrame:
+         """
+@@ -398,8 +394,6 @@ class Design:
+         # Step 3: Solve the system of linear equations
+         X = np.linalg.solve(A, B)  # Variance components
+ 
+-        # Step 4: Round the solution for clarity
+-        X = np.round(X, 4)
+ 
+         # Step 5: Update the DataFrame with calculated variances
+         df['T'] = B
+diff --git a/generalizit/g_theory_utils.py b/generalizit/g_theory_utils.py
+index c89853b..aa86a78 100644
+--- a/generalizit/g_theory_utils.py
++++ b/generalizit/g_theory_utils.py
+@@ -174,7 +174,7 @@ def adjust_for_fixed_effects(
+                         initial_var += adjusted_variance_dict[key] * levels_df.at[variance, key]
+                         adjusted_variance_dict[key] = None  # Mark for removal
+                         break
+-            adjusted_variance_dict[variance] = round(initial_var, 4)
++            adjusted_variance_dict[variance] = initial_var
+ 
+         # Remove absorbed keys
+         adjusted_variance_dict = {k: v for k, v in adjusted_variance_dict.items() if v is not None}
