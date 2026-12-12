@@ -1,0 +1,34 @@
+R-devel r91057 | executed CI run 48961958625 | artifact 16611552547
+Workflow commit 05448342c4ede3cb6652b9cbd8b9845e4c3056dd
+
+Targeted comparison (artifact compare.txt, verbatim):
+stall 0 -> 51 
+maxit0 1 -> 1 
+maxit1 0 -> 51 
+default 0 -> 51 
+initial_pgtol 0 -> 0 
+interior 0 -> 0 
+at_bound 0 -> 0 
+stationary 0 -> 0 
+TARGETED REAL OPTIM COMPARISON PASS
+
+Battery comparison (artifact battery-compare.txt, verbatim):
+helical inactive exact 0 0 -> 51
+296/296 par/value/count parity; status changes: 1 
+
+Unpatched battery frequencies (artifact battery-base.txt):
+  0   1  52 
+249   4  42 
+
+Candidate battery frequencies (artifact battery-v4.txt):
+  0   1  51  52 
+248   4   1  42 
+
+Both frequency tables omit the caught NA/error record; the archived RDS bytes contain the label helical none exact 0 and "non-finite value supplied by optim" in both builds. "exact" denotes complex-step approximations.
+
+Forced PGTOL (artifact forced.txt, excerpt):
+AUDIT_FORCED_PGTOL_AT_L777
+ $ convergence: int 0
+ $ message    : chr "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+
+These are extracts, not full-suite results. Full evidence is retained in the CI artifact.
