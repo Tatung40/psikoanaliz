@@ -3,6 +3,9 @@ on:
   push:
     branches: [audit/u12-r91057-narrow-warning]
     paths: ['.github/workflows/u12-r91057-isolated.yml']
+concurrency:
+  group: u12-r91057-isolated
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -73,21 +76,37 @@ jobs:
           s=p.read_text()
           marker='    if (fold - *f <= tol * ddum) {\n'
           assert s.count(marker)==1
-          # Candidate limited to exact zero step + zero decrease. Preserve the
-          # existing PGTOL and external maxit precedence; retain v3 policy gate.
-          addition='''\tif (stp == 0. && *f == fold && strncmp(csave, "WARN", 4) == 0 &&
+          # setulb resets csave on every call. Persist only the accepted
+          # warning in mainlb, matching its existing reverse-communication state.
+          decl='    static double theta, fold, tol, dnorm, epsmch, gd, stpmx, sbgnrm,\n\tstp, gdold, dtd;'
+          assert s.count(decl)==1
+          v=s.replace(decl,decl+'\n    static char accepted_warning[60];')
+          init='\tepsmch = DBL_EPSILON;\n\tfold = 0.;'
+          assert v.count(init)==1
+          v=v.replace(init,"\taccepted_warning[0] = '\\0';\n"+init)
+          save='/*\t    calculate and print out the quantities related to the new X. */\n\t++iter;'
+          assert v.count(save)==1
+          v=v.replace(save,'''/*\t    Retain the warning across the NEW_X reverse-communication return.
+          \t    setulb's csave is reinitialized on every call. */
+          \tif (strncmp(csave, "WARN", 4) == 0)
+          \t    strcpy(accepted_warning, csave);
+          \telse
+          \t    accepted_warning[0] = '\\0';
+          '''+save)
+          # Narrow candidate: exact zero step, zero reduction, warning, and
+          # v3 policy gate. No restored state; existing priorities unchanged.
+          addition='''\tif (stp == 0. && *f == fold && accepted_warning[0] != '\\0' &&
           \t    -gdold > tol * ddum) {
-          \t    strcpy(task, csave);
+          \t    strcpy(task, accepted_warning);
           \t    goto L999;
           \t}
           '''
-          v=s.replace(marker,marker+addition)
+          v=v.replace(marker,marker+addition)
           Path("evidence/candidate.c").write_text(v)
-          # Artificial branch test only: set tolerance at L777 after the warning
-          # to the observed projected gradient, without changing solver data.
+          # Artificial branch test only, not a natural solver trajectory.
           point='L777:\n/*     Test for termination. */\n'
           assert v.count(point)==1
-          instrument='''    if (stp == 0. && strncmp(csave, "WARN", 4) == 0) {
+          instrument='''    if (stp == 0. && accepted_warning[0] != '\\0') {
           \tRprintf("AUDIT_FORCED_PGTOL_AT_L777\\n");
           \t*pgtol = sbgnrm;
           }
