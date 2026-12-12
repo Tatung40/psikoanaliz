@@ -6,6 +6,42 @@ from core import example_datasets as E
 from ui import i18n
 from ui import example_datasets_view as V
 
+def test_every_formatted_example_title_and_both_locale_aliases_keep_ids():
+    from tools.audit_i18n import has_turkish
+
+    registry=E.registry()
+    ids=tuple(registry)
+    labels=V._example_labels(registry.values())
+    canonicalize=i18n._choice_canonicalizer(ids,labels.__getitem__,frozenset())
+    for dataset_id,spec in registry.items():
+        tr=labels[dataset_id]
+        expected_tr=("Temel","Gerçekçi","İleri")[spec.level]
+        expected_en=("Basic","Realistic","Advanced")[spec.level]
+        assert tr.endswith(f" — {expected_tr} (N={spec.n}, k={spec.k})")
+        en=i18n.translate(tr,"en")
+        assert en.endswith(f" — {expected_en} (N={spec.n}, k={spec.k})")
+        assert not has_turkish(en),en
+        assert i18n.translate(tr,"tr")==tr
+        assert i18n.translate(tr,"en",keep={tr})==tr  # a user-provided value remains verbatim
+        assert canonicalize(en)==canonicalize(tr)==dataset_id
+
+
+def test_reserialized_current_example_does_not_discard_analyses(monkeypatch):
+    page="MTK: Python mirt 2PL"
+    first,second=E.available(page)[:2]
+    state={"nav_page":page}
+    monkeypatch.setattr(V.st,"session_state",state)
+    V.activate(first.id,page)
+    result=object()
+    state.update({"examples_pick_"+page:first.id,"fit_result":result})
+    old=state["raw_df"]
+    V._select_example(page)
+    assert state["raw_df"] is old and state["fit_result"] is result
+    state["examples_pick_"+page]=second.id
+    V._select_example(page)
+    assert state["_example_active"]==second.id and "fit_result" not in state
+
+
 def test_actual_streamlit_stale_formatted_value_is_normalized_before_callback(monkeypatch):
     from streamlit.elements.widgets.selectbox import SelectboxSerde
     state={};seen=[]

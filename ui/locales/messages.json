@@ -1,4 +1,200 @@
 {
+ "dif.group.reference": {
+  "tr": "Referans",
+  "en": "Reference"
+ },
+ "dif.group.focal": {
+  "tr": "Odak",
+  "en": "Focal"
+ },
+ "dif.choice.uniform": {
+  "tr": "Tekdüze",
+  "en": "Uniform"
+ },
+ "dif.choice.nonuniform": {
+  "tr": "Tekdüze olmayan",
+  "en": "Nonuniform"
+ },
+ "dif.choice.original": {
+  "tr": "Özgün",
+  "en": "Original"
+ },
+ "dif.choice.crossing": {
+  "tr": "Kesişen",
+  "en": "Crossing"
+ },
+ "fmt.rater_example_nominal": {
+  "tr": "Krippendorff Alfa — nominal — {0}",
+  "en": "Krippendorff alpha — nominal — {0}"
+ },
+ "fmt.rater_example_ordinal": {
+  "tr": "Krippendorff Alfa — sıralı — {0}",
+  "en": "Krippendorff alpha — ordinal — {0}"
+ },
+ "fmt.rater_example_interval": {
+  "tr": "Krippendorff Alfa — aralık — {0}",
+  "en": "Krippendorff alpha — interval — {0}"
+ },
+ "fmt.rater_example_ratio": {
+  "tr": "Krippendorff Alfa — oran — {0}",
+  "en": "Krippendorff alpha — ratio — {0}"
+ },
+ "rater.choice.cohen_kappa_linear": {
+  "tr": "Doğrusal ağırlıklı Cohen Kappa",
+  "en": "Linearly weighted Cohen kappa"
+ },
+ "rater.choice.cohen_kappa_linear.with_symbol": {
+  "tr": "Doğrusal ağırlıklı Cohen Kappa (κw (doğrusal))",
+  "en": "Linearly weighted Cohen kappa (κw (linear))"
+ },
+ "rater.choice.cohen_kappa_quadratic": {
+  "tr": "Karesel ağırlıklı Cohen Kappa",
+  "en": "Quadratically weighted Cohen kappa"
+ },
+ "rater.choice.cohen_kappa_quadratic.with_symbol": {
+  "tr": "Karesel ağırlıklı Cohen Kappa (κw (karesel))",
+  "en": "Quadratically weighted Cohen kappa (κw (quadratic))"
+ },
+ "rater.choice.gwet_ac2": {
+  "tr": "Gwet AC2 (karesel ağırlık)",
+  "en": "Gwet AC2 (quadratic weights)"
+ },
+ "rater.choice.gwet_ac2.with_symbol": {
+  "tr": "Gwet AC2 (karesel ağırlık) (AC2)",
+  "en": "Gwet AC2 (quadratic weights) (AC2)"
+ },
+ "rater.choice.brennan_prediger": {
+  "tr": "Brennan–Prediger katsayısı",
+  "en": "Brennan–Prediger coefficient"
+ },
+ "rater.choice.brennan_prediger.with_symbol": {
+  "tr": "Brennan–Prediger katsayısı (BP)",
+  "en": "Brennan–Prediger coefficient (BP)"
+ },
+ "rater.choice.kripp_nominal": {
+  "tr": "Krippendorff Alfa — nominal",
+  "en": "Krippendorff alpha — nominal"
+ },
+ "rater.choice.kripp_nominal.with_symbol": {
+  "tr": "Krippendorff Alfa — nominal (α (nominal))",
+  "en": "Krippendorff alpha — nominal (α (nominal))"
+ },
+ "rater.choice.kripp_ordinal": {
+  "tr": "Krippendorff Alfa — sıralı",
+  "en": "Krippendorff alpha — ordinal"
+ },
+ "rater.choice.kripp_ordinal.with_symbol": {
+  "tr": "Krippendorff Alfa — sıralı (α (sıralı))",
+  "en": "Krippendorff alpha — ordinal (α (ordinal))"
+ },
+ "rater.choice.kripp_interval": {
+  "tr": "Krippendorff Alfa — aralık",
+  "en": "Krippendorff alpha — interval"
+ },
+ "rater.choice.kripp_interval.with_symbol": {
+  "tr": "Krippendorff Alfa — aralık (α (aralık))",
+  "en": "Krippendorff alpha — interval (α (interval))"
+ },
+ "rater.choice.kripp_ratio": {
+  "tr": "Krippendorff Alfa — oran",
+  "en": "Krippendorff alpha — ratio"
+ },
+ "rater.choice.kripp_ratio.with_symbol": {
+  "tr": "Krippendorff Alfa — oran (α (oran))",
+  "en": "Krippendorff alpha — ratio (α (ratio))"
+ },
+ "rater.choice.percent_agreement": {
+  "tr": "Tam yüzde uyum",
+  "en": "Exact percentage agreement"
+ },
+ "rater.choice.percent_agreement.with_symbol": {
+  "tr": "Tam yüzde uyum (Po)",
+  "en": "Exact percentage agreement (Po)"
+ },
+ "rater.choice.spearman": {
+  "tr": "Spearman sıra korelasyonu",
+  "en": "Spearman rank correlation"
+ },
+ "rater.choice.spearman.with_symbol": {
+  "tr": "Spearman sıra korelasyonu (ρs)",
+  "en": "Spearman rank correlation (ρs)"
+ },
+ "rater.choice.pearson": {
+  "tr": "Pearson korelasyonu",
+  "en": "Pearson correlation"
+ },
+ "rater.choice.pearson.with_symbol": {
+  "tr": "Pearson korelasyonu (r)",
+  "en": "Pearson correlation (r)"
+ },
+ "rater.choice.mcnemar": {
+  "tr": "McNemar testi",
+  "en": "McNemar test"
+ },
+ "rater.choice.mcnemar.with_symbol": {
+  "tr": "McNemar testi (McNemar)",
+  "en": "McNemar test (McNemar)"
+ },
+ "rater.choice.stuart_maxwell": {
+  "tr": "Stuart–Maxwell testi",
+  "en": "Stuart–Maxwell test"
+ },
+ "rater.choice.stuart_maxwell.with_symbol": {
+  "tr": "Stuart–Maxwell testi (SM)",
+  "en": "Stuart–Maxwell test (SM)"
+ },
+ "rater.choice.bhapkar": {
+  "tr": "Bhapkar testi",
+  "en": "Bhapkar test"
+ },
+ "rater.choice.bhapkar.with_symbol": {
+  "tr": "Bhapkar testi (Bhapkar)",
+  "en": "Bhapkar test (Bhapkar)"
+ },
+ "rater.choice.bland_altman": {
+  "tr": "Bland–Altman uyum analizi",
+  "en": "Bland–Altman agreement analysis"
+ },
+ "rater.choice.bland_altman.with_symbol": {
+  "tr": "Bland–Altman uyum analizi (BA)",
+  "en": "Bland–Altman agreement analysis (BA)"
+ },
+ "fmt.example_tier_basic": {
+  "tr": "{0} — Temel (N={1}, k={2})",
+  "en": "{0} — Basic (N={1}, k={2})"
+ },
+ "fmt.example_tier_realistic": {
+  "tr": "{0} — Gerçekçi (N={1}, k={2})",
+  "en": "{0} — Realistic (N={1}, k={2})"
+ },
+ "fmt.example_tier_advanced": {
+  "tr": "{0} — İleri (N={1}, k={2})",
+  "en": "{0} — Advanced (N={1}, k={2})"
+ },
+ "example.mirt_3pl_between": {
+  "tr": "3PL — 2D between-item, c serbest (SciPy)",
+  "en": "3PL — 2D between-item, free c (SciPy)"
+ },
+ "example.mirt_3pl_cfa": {
+  "tr": "3PL — genel pozitif CFA, c sabit (SciPy)",
+  "en": "3PL — general positive CFA, fixed c (SciPy)"
+ },
+ "example.mirt_4pl_between": {
+  "tr": "4PL — 2D between-item, c/d serbest (SciPy)",
+  "en": "4PL — 2D between-item, free c/d (SciPy)"
+ },
+ "example.mirt_4pl_cfa": {
+  "tr": "4PL — genel pozitif CFA, c/d sabit (SciPy)",
+  "en": "4PL — general positive CFA, fixed c/d (SciPy)"
+ },
+ "data.source_prepared": {
+  "tr": "Puanlanmış / hazırlanmış veri",
+  "en": "Scored / prepared data"
+ },
+ "data.source_raw": {
+  "tr": "Ham veri",
+  "en": "Raw data"
+ },
  "language": {
   "tr": "Dil",
   "en": "Language"

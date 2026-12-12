@@ -324,6 +324,17 @@ STATEFUL = {"selectbox", "multiselect", "radio", "checkbox", "toggle", "slider",
             "text_input", "text_area", "date_input", "time_input", "file_uploader", "color_picker",
             "segmented_control", "pills", "feedback"}
 CHOICE = {"selectbox", "multiselect", "radio", "select_slider", "segmented_control", "pills"}
+# These pinned DIF views expose machine IDs directly. Alias only their keyed
+# selectboxes, never the same strings in data, unrelated controls or exports.
+_SELECTBOX_CAPTIONS = {
+    "dc_correction": {"none": "Düzeltme yok"},
+    "dc_lr_test": {"omnibus": "Omnibus", "uniform": "Tekdüze", "nonuniform": "Tekdüze olmayan"},
+    "dc_sib_method": {"original": "Özgün", "crossing": "Kesişen"},
+    "pmd_correction": {"fdr_bh": "Benjamini–Hochberg (BH)", "holm": "Holm",
+                       "bonferroni": "Bonferroni", "none": "Düzeltme yok"},
+}
+# These titles are developer copy even when a group value uses the same text.
+_DIF_GROUP_LABELS = {"dc_ref": "Referans", "dc_focal": "Odak"}
 TEXT_ARGS = {"markdown": "body", "caption": "body", "title": "body", "header": "body", "subheader": "body",
              "text": "body", "info": "body", "warning": "body", "error": "body", "success": "body",
              "button": "label", "download_button": "label", "form_submit_button": "label", "expander": "label",
@@ -389,12 +400,18 @@ def _wrap(raw, name):
             values["key"] = _stable_key(name, values)     # identical in TR and EN: state survives switching
         locale = current()
         canonicalize = None
+        formatter = values.get("format_func") or str
         if name in CHOICE and "options" in values:
             # Snapshot the canonical formatter, before presentation localization.
             options = () if values["options"] is None else tuple(values["options"])
             values["options"] = options
-            canonicalize = _choice_canonicalizer(options, values.get("format_func") or str, protected())
             key = values.get("key")
+            captions = _SELECTBOX_CAPTIONS.get(key) if name == "selectbox" else None
+            if captions:
+                def localized_caption(option, base=formatter):
+                    return captions[option] if option in captions else base(option)
+                formatter = localized_caption
+            canonicalize = _choice_canonicalizer(options, formatter, protected())
             callback = values.get("on_change")
             if key is not None and "on_change" in signature.parameters and callback != "ignore":
                 def changed(*a, _key=key, _callback=callback, _canonicalize=canonicalize, **k):
@@ -409,8 +426,7 @@ def _wrap(raw, name):
             keep = protected()
             tr = lambda v: translate(v, locale, keep)
             if name in CHOICE and "options" in signature.parameters:
-                original = values.get("format_func") or str
-                values["format_func"] = lambda option, _f=original: tr(_f(option))
+                values["format_func"] = lambda option, _f=formatter: tr(_f(option))
             if name == "tabs" and values.get("tabs") is not None:
                 values["tabs"] = [tr(x) for x in values["tabs"]]
                 if isinstance(values.get("default"), str): values["default"] = tr(values["default"])
@@ -419,7 +435,12 @@ def _wrap(raw, name):
             if name in TEXT_ARGS and isinstance(values.get(TEXT_ARGS[name]), str):
                 values[TEXT_ARGS[name]] = tr(values[TEXT_ARGS[name]])
             for field in FIELDS:
-                if field in values and isinstance(values[field], str): values[field] = tr(values[field])
+                if field in values and isinstance(values[field], str):
+                    if (name == "selectbox" and field == "label"
+                            and _DIF_GROUP_LABELS.get(values.get("key")) == values[field]):
+                        values[field] = translate(values[field], locale)
+                    else:
+                        values[field] = tr(values[field])
             if name in FRAMES and values.get(FRAMES[name]) is not None:
                 data = values[FRAMES[name]]
                 keep_schema = name == "dataframe" and "column_config" in signature.parameters
