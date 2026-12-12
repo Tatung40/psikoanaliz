@@ -19,12 +19,16 @@ jobs:
       - name: Build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y gfortran libreadline-dev libpcre2-dev libcurl4-openssl-dev libbz2-dev liblzma-dev zlib1g-dev libicu-dev libblas-dev liblapack-dev
+          sudo apt-get install -y gfortran libreadline-dev libpcre2-dev libcurl4-openssl-dev libbz2-dev liblzma-dev zlib1g-dev libicu-dev libblas-dev liblapack-dev texinfo libdeflate-dev
       - name: Prepare exact source and prospectively fixed probes
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p evidence rbuild
+          # The mirror commit carries git-svn revision metadata. Supply the
+          # documented SVNINFO fallback; no upstream source logic is changed.
+          git -C rsrc log -1 --format=%B | grep -F 'trunk@91057 '
+          printf 'Revision: 91057\nLast Changed Date: 2026-12-11 13:08:17 +0000\n' > rsrc/SVNINFO
           git -C rsrc rev-parse HEAD | tee evidence/source.txt
           sha256sum rsrc/src/appl/lbfgsb.c | tee -a evidence/source.txt
           cp rsrc/src/appl/lbfgsb.c evidence/original.c
@@ -97,8 +101,8 @@ jobs:
         run: |
           set -euo pipefail
           cd rbuild
-          ../rsrc/configure --with-x=no --without-recommended-packages --enable-R-shlib > ../evidence/configure.log 2>&1
-          make -j2 > ../evidence/build-base.log 2>&1
+          ../rsrc/configure --with-x=no --without-recommended-packages --enable-R-shlib > ../evidence/configure.log 2>&1 || { tail -100 ../evidence/configure.log; exit 1; }
+          make -j2 R > ../evidence/build-base.log 2>&1 || { tail -100 ../evidence/build-base.log; exit 1; }
           cd ..
           rbuild/bin/Rscript evidence/probe.R evidence/base.rds | tee evidence/base.txt
           rbuild/bin/Rscript validation/upstream_audit/u12/submission/battery_optim.R evidence/battery-base.rds | tee evidence/battery-base.txt
@@ -108,7 +112,7 @@ jobs:
           set -euo pipefail
           cp evidence/candidate.c rsrc/src/appl/lbfgsb.c
           touch rsrc/src/appl/optim.c
-          make -C rbuild -j2 > evidence/build-v4.log 2>&1
+          make -C rbuild -j2 R > evidence/build-v4.log 2>&1 || { tail -100 evidence/build-v4.log; exit 1; }
           rbuild/bin/Rscript evidence/probe.R evidence/v4.rds | tee evidence/v4.txt
           rbuild/bin/Rscript evidence/compare.R | tee evidence/compare.txt
           rbuild/bin/Rscript validation/upstream_audit/u12/submission/regression_test.R | tee evidence/regression-v4.txt
@@ -133,7 +137,7 @@ jobs:
           set -euo pipefail
           cp evidence/forced.c rsrc/src/appl/lbfgsb.c
           touch rsrc/src/appl/optim.c
-          make -C rbuild -j2 > evidence/build-forced.log 2>&1
+          make -C rbuild -j2 R > evidence/build-forced.log 2>&1 || { tail -100 evidence/build-forced.log; exit 1; }
           rbuild/bin/Rscript - <<'RS' | tee evidence/forced.txt
           source("validation/upstream_audit/u12/submission/reproducer.R")
           stopifnot(r$convergence==0L,grepl("PROJECTED GRADIENT",r$message,fixed=TRUE))
