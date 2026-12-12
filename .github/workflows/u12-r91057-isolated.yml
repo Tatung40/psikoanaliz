@@ -1,0 +1,146 @@
+name: U12 isolated R-devel r91057 warning audit
+on:
+  push:
+    branches: [audit/u12-r91057-narrow-warning]
+    paths: ['.github/workflows/u12-r91057-isolated.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: wch/r-source
+          ref: cfed171b1f1cae28a280c6a811ed96a8f1852be1
+          path: rsrc
+      - name: Build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gfortran libreadline-dev libpcre2-dev libcurl4-openssl-dev libbz2-dev liblzma-dev zlib1g-dev libicu-dev libblas-dev liblapack-dev
+      - name: Prepare exact source and prospectively fixed probes
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence rbuild
+          git -C rsrc rev-parse HEAD | tee evidence/source.txt
+          sha256sum rsrc/src/appl/lbfgsb.c | tee -a evidence/source.txt
+          cp rsrc/src/appl/lbfgsb.c evidence/original.c
+          cat > evidence/probe.R <<'RS'
+          fn <- function(x) { z <- min(1,max(0,4*(x-.75))); 10*(x-.6)^2+1e100*z^2*(3-2*z) }
+          gr <- function(x) { z <- min(1,max(0,4*(x-.75))); 20*(x-.6)+24e100*z*(1-z) }
+          f <- function(x) sum((x-.6)^2)
+          g <- function(x) 2*(x-.6)
+          run <- function(x,fn,gr,pg=1e-8,fa=100,mi=100,lo=0,up=1) {
+            hist <- list()
+            ans <- optim(x,function(x){hist[[length(hist)+1L]] <<- x+0;fn(x)},gr,
+              method="L-BFGS-B",lower=lo,upper=up,control=list(pgtol=pg,factr=fa,maxit=mi))
+            list(ans=ans,history=hist,gradient=gr(ans$par))
+          }
+          cases <- list(stall=run(.5,fn,gr), maxit0=run(.5,fn,gr,mi=0),
+            maxit1=run(.5,fn,gr,mi=1), default=run(.5,fn,gr,fa=1e7),
+            initial_pgtol=run(.5,fn,gr,pg=.5), interior=run(.5,f,g),
+            at_bound=run(.9,f,g,lo=.8,up=1), stationary=run(.6,f,g))
+          print(R.version); print(cases)
+          saveRDS(cases,commandArgs(TRUE)[1])
+          RS
+          cat > evidence/compare.R <<'RS'
+          a <- readRDS("evidence/base.rds"); b <- readRDS("evidence/v4.rds")
+          stopifnot(a$stall$ans$convergence==0L, b$stall$ans$convergence==51L,
+            b$stall$ans$par==.5, identical(unname(b$stall$ans$counts),c(3L,3L)),
+            identical(b$stall$ans$message,"WARNING: ROUNDING ERRORS PREVENT PROGRESS"),
+            a$maxit0$ans$convergence==1L, identical(a$maxit0,b$maxit0),
+            b$maxit1$ans$convergence==51L)
+          for (nm in names(a)) {
+            aa <- a[[nm]]; bb <- b[[nm]]
+            stopifnot(identical(aa$ans$par,bb$ans$par),identical(aa$ans$value,bb$ans$value),
+              identical(aa$ans$counts,bb$ans$counts),identical(aa$history,bb$history),
+              identical(aa$gradient,bb$gradient))
+            if (!nm %in% c("stall","maxit1","default")) stopifnot(identical(aa,bb))
+            cat(nm,aa$ans$convergence,"->",bb$ans$convergence,"\n")
+          }
+          cat("TARGETED REAL OPTIM COMPARISON PASS\n")
+          RS
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("evidence/original.c")
+          s=p.read_text()
+          marker='    if (fold - *f <= tol * ddum) {\n'
+          assert s.count(marker)==1
+          # Candidate limited to exact zero step + zero decrease. Preserve the
+          # existing PGTOL and external maxit precedence; retain v3 policy gate.
+          addition='''\tif (stp == 0. && *f == fold && strncmp(csave, "WARN", 4) == 0 &&
+          \t    -gdold > tol * ddum) {
+          \t    strcpy(task, csave);
+          \t    goto L999;
+          \t}
+          '''
+          v=s.replace(marker,marker+addition)
+          Path("evidence/candidate.c").write_text(v)
+          # Artificial branch test only: set tolerance at L777 after the warning
+          # to the observed projected gradient, without changing solver data.
+          point='L777:\n/*     Test for termination. */\n'
+          assert v.count(point)==1
+          instrument='''    if (stp == 0. && strncmp(csave, "WARN", 4) == 0) {
+          \tRprintf("AUDIT_FORCED_PGTOL_AT_L777\\n");
+          \t*pgtol = sbgnrm;
+          }
+          '''
+          Path("evidence/forced.c").write_text(v.replace(point,point+instrument))
+          PY
+          diff -u --label src/appl/lbfgsb.c evidence/original.c --label src/appl/lbfgsb.c evidence/candidate.c > evidence/candidate.diff || test "$?" -eq 1
+          cat evidence/candidate.diff
+      - name: Real unpatched R build and baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd rbuild
+          ../rsrc/configure --with-x=no --without-recommended-packages --enable-R-shlib > ../evidence/configure.log 2>&1
+          make -j2 > ../evidence/build-base.log 2>&1
+          cd ..
+          rbuild/bin/Rscript evidence/probe.R evidence/base.rds | tee evidence/base.txt
+          rbuild/bin/Rscript validation/upstream_audit/u12/submission/battery_optim.R evidence/battery-base.rds | tee evidence/battery-base.txt
+      - name: Candidate real R incremental build and comparison
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp evidence/candidate.c rsrc/src/appl/lbfgsb.c
+          touch rsrc/src/appl/optim.c
+          make -C rbuild -j2 > evidence/build-v4.log 2>&1
+          rbuild/bin/Rscript evidence/probe.R evidence/v4.rds | tee evidence/v4.txt
+          rbuild/bin/Rscript evidence/compare.R | tee evidence/compare.txt
+          rbuild/bin/Rscript validation/upstream_audit/u12/submission/regression_test.R | tee evidence/regression-v4.txt
+          rbuild/bin/Rscript validation/upstream_audit/u12/submission/battery_optim.R evidence/battery-v4.rds | tee evidence/battery-v4.txt
+          rbuild/bin/Rscript - <<'RS' | tee evidence/battery-compare.txt
+          a<-readRDS("evidence/battery-base.rds")$res;b<-readRDS("evidence/battery-v4.rds")$res
+          stopifnot(length(a)==296L,length(b)==296L)
+          changed<-0L
+          for(i in seq_along(a)){
+            x<-a[[i]];y<-b[[i]]
+            stopifnot(identical(x$id,y$id),identical(x$par,y$par),identical(x$value,y$value),identical(x$counts,y$counts))
+            if(!identical(x$convergence,y$convergence)){
+              stopifnot(x$convergence==0L,y$convergence==51L)
+              changed<-changed+1L;cat(x$id,"0 -> 51\n")
+            } else stopifnot(identical(x$message,y$message))
+          }
+          cat("296/296 par/value/count parity; status changes:",changed,"\n")
+          RS
+      - name: Instrumented priority branch (not a natural trajectory)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp evidence/forced.c rsrc/src/appl/lbfgsb.c
+          touch rsrc/src/appl/optim.c
+          make -C rbuild -j2 > evidence/build-forced.log 2>&1
+          rbuild/bin/Rscript - <<'RS' | tee evidence/forced.txt
+          source("validation/upstream_audit/u12/submission/reproducer.R")
+          stopifnot(r$convergence==0L,grepl("PROJECTED GRADIENT",r$message,fixed=TRUE))
+          RS
+          grep -q AUDIT_FORCED_PGTOL_AT_L777 evidence/forced.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: u12-r91057-isolated-evidence
+          path: evidence/
