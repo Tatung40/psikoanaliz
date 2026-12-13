@@ -259,3 +259,17 @@ def test_dif_group_labels_translate_without_renaming_group_values(monkeypatch, l
     for key, source, shown in zip(("dc_ref", "dc_focal"), groups, titles):
         assert wrapped(source, groups, key=key) == (shown, groups)
         assert wrapped(source, groups, key="uploaded_column") == (source, groups)
+
+
+def test_academic_docx_section_headings_localized():
+    import io, docx
+    from reports.academic_docx import SECTION_ORDER
+    from ui.i18n import export_bytes
+    d = docx.Document()
+    for h in SECTION_ORDER: d.add_heading(h, level=1)
+    b = io.BytesIO(); d.save(b); raw = b.getvalue()
+    heads = lambda data: [p.text for p in docx.Document(io.BytesIO(data)).paragraphs]
+    assert heads(export_bytes(raw, "r.docx", locale="tr")) == list(SECTION_ORDER)
+    en = heads(export_bytes(raw, "r.docx", locale="en"))
+    for tr, want in (("Notlar", "Notes"), ("Bulgular", "Findings"), ("Kaynaklar", "References")):
+        assert en[SECTION_ORDER.index(tr)] == want and tr not in en
