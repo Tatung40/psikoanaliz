@@ -1,0 +1,89 @@
+patching file factor_analyzer/confirmatory_factor_analyzer.py
+patching file factor_analyzer/factor_analyzer.py
+patching file factor_analyzer/rotator.py
+This is lavaan 0.6-19
+lavaan is FREE software! Please report any bugs.
+     logl      npar       aic       bic
+-12331.07     24.00  24710.14  24827.93
+fixture vs k=0 6.661338e-16
+[1] TRUE
+fixture vs no rotation 1.110223e-16
+[1] TRUE
+review.py:63: DeprecationWarning: scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0.
+  return old(*args, **kw)
+main (specification=None, n_obs=None, is_cov_matrix=False, bounds=None, max_iter=200, tol=None, impute='median', disp=True)
+Bartlett max err 0.0003682909182509131 old 0.00036901372019643164 failed 0 [] [] []
+phi 0.2 -12331.071743973087 35.0
+phi 0.2 -12331.071743973087 35.0
+fixed 13.0 -6129.325892073706 [0.065027708]
+clone 1000 set_params 711
+tol passed? OMITTED
+None 4.313132609056255
+oblimin 22.847457395951146
+intervene 4.313132609056255
+promax 24.229268435428843
+intervene 4.313132609056255
+cl/factor_analyzer/confirmatory_factor_analyzer.py:736: UserWarning: Factor variances are fixed at 1 (standardized latent variables); their bounds are ignored.
+  warnings.warn("Factor variances are fixed at 1 (standardized latent variables); their bounds are ignored.")
+cl/factor_analyzer/confirmatory_factor_analyzer.py:837: UserWarning: The model is not locally identified at the solution (information rank 3 < 6 free parameters).
+  warnings.warn(f"The model is not locally identified at the solution (information rank {rank} < {(~act).sum()} free parameters).")
+cl/factor_analyzer/confirmatory_factor_analyzer.py:1215: UserWarning: The information matrix is singular (rank deficiency 3): the model is not locally identified; non-estimable standard errors are NaN.
+  warnings.warn(
+cl/factor_analyzer/confirmatory_factor_analyzer.py:841: UserWarning: Some parameters are on a bound; their standard errors are set to zero and the others are computed treating them as fixed (boundary asymptotics are non-standard).
+  warnings.warn(
+cl/factor_analyzer/confirmatory_factor_analyzer.py:1223: UserWarning: The information matrix is ill-conditioned (condition number 3.7e+14); standard errors may be unreliable.
+  warnings.warn(
+cl (specification=None, n_obs=None, is_cov_matrix=False, bounds=None, max_iter=1000, tol=None, impute='median', disp=True)
+Bartlett max err 3.6129496921999404e-06 old 0.00036901372019643164 failed 1 [-0.000148782] [-0.000149206] [-0.00016739]
+phi 0.8 -12433.441703506447 25.0
+phi 0.2 -12331.071726670967 25.0
+fixed 12.0 -6129.3258916307 [0.]
+clone 1000 set_params 500
+None 4.313132609056255
+oblimin 4.313132609056255
+intervene 4.313132609056255
+promax 4.313132609056255
+intervene 4.313132609056255
+frame 6.476039138716701
+KKT True 0.0 -1277.0446798842056 [[0. 0. 0.]] [[nan nan nan]]
+ValueError zero-size array to reduction operation maximum which has no identity
+KKT True 5.467413237159778e-14 -1213.7994164461418 [[0.5         0.633165245 0.633165245]] [[0.          0.076920386 0.076920386]]
+feasible negative -1211.9649924897265
+bound [[0.005       0.909637024 0.909637024]] [0.          0.074308609 0.074308609]
+ridge [[7.755186331e-08 5.477225606e-01 5.477225606e-01]] [[8.498368090e-02 4.447319908e+05 4.447319908e+05]]
+ridge equivalent 0.35 0.0
+ridge equivalent 0.4 0.0
+ridge equivalent 0.8 0.0
+cl/factor_analyzer/confirmatory_factor_analyzer.py:1223: UserWarning: The information matrix is ill-conditioned (condition number 3.7e+14); standard errors may be unreliable.
+  warnings.warn(
+cl/factor_analyzer/confirmatory_factor_analyzer.py:830: UserWarning: The optimization routine failed to converge (max_iter reached; KKT residual 4.43e-02 > tol 1e-12).
+  warnings.warn(
+cl/factor_analyzer/confirmatory_factor_analyzer.py:841: UserWarning: Some parameters are on a bound; their standard errors are set to zero and the others are computed treating them as fixed (boundary asymptotics are non-standard).
+  warnings.warn(
+cl/factor_analyzer/confirmatory_factor_analyzer.py:841: UserWarning: Some parameters are on a bound; their standard errors are set to zero and the others are computed treating them as fixed (boundary asymptotics are non-standard).
+  warnings.warn(
+equamax 8.326672684688674e-16
+oblimin 6.38378239159465e-16
+ridge [[7.75518633e-08 5.47722561e-01 5.47722561e-01]] [[8.49836809e-02 4.44731991e+05 4.44731991e+05]]
+g [ 0.11493878  0.45665306  0.45665306 -0.28636735 -0.96979592 -0.96979592] step [-0.2005 -0.4995 -0.4995 -0.099   0.499   0.499 ] product [-0.02304522 -0.2280982  -0.2280982   0.02835037 -0.48392816 -0.48392816] projected 0.025382530612244953
+accepted after backtrack [[0.999 0.999 0.999]] [[0.4938125 0.501     0.501    ]]
+boundary 0.0049 0.005 0.0
+boundary 0.005 0.0050000022693292906 0.07844223995023183
+boundary 0.0051 0.005100002268648391 0.07844038789570647
+review.py:63: DeprecationWarning: scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0.
+  return old(*args, **kw)
+codex (specification=None, n_obs=None, is_cov_matrix=False, bounds=None, max_iter=200, tol=None, impute='median', disp=True)
+Bartlett max err 0.0003682909182509131 old 0.00036901372019643164 failed 0 [] [] []
+phi 0.2 -12331.071743973087 25.0
+phi 0.2 -12331.071743973087 25.0
+fixed 11.0 -6129.325892073706 [0.]
+clone None set_params 711
+tol passed? 1e-12
+None 4.313132609056255
+oblimin 4.313132609056255
+intervene 4.313132609056255
+promax 4.313132609056255
+intervene 4.313132609056255
+equamax 0.25432652851961407
+oblimin 0.44158845959954196
+ridge [[-6.52297924e-07  5.47721262e-01  5.47723096e-01]] [[8.49837193e-02 5.23616615e+04 5.23618369e+04]]
