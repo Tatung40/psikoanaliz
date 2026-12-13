@@ -1,0 +1,95 @@
+== lc (expected exit: lc 1, lh 1, lp 0)
+lavaan 0.7.4 
+c=1,cb=32.63               lavaan cfi 0.62089 tli 0.36815 rni 0.62089 | definition cfi 0.43092 tli 0.05153 rni 0.43092
+c=32.63,cb=1               lavaan cfi 0.62089 tli 0.36815 rni 0.62089 | definition cfi 0.82119 tli 0.70198 rni 0.82119
+c=1.000000001,cb=32.63     lavaan cfi 0.43092 tli 0.05153 rni 0.43092 | definition cfi 0.43092 tli 0.05153 rni 0.43092
+c=0.999999999,cb=32.63     lavaan cfi 0.43092 tli 0.05153 rni 0.43092 | definition cfi 0.43092 tli 0.05153 rni 0.43092
+c=1.5,cb=1.000000001       lavaan cfi 0.62406 tli 0.37343 rni 0.62406 | definition cfi 0.62406 tli 0.37343 rni 0.62406
+c=1.5,cb=1                 lavaan cfi 0.62089 tli 0.36815 rni 0.62089 | definition cfi 0.62406 tli 0.37343 rni 0.62406
+NACOV = 0.87321763276394726 * Gamma_hat; symmetric TRUE; min eigenvalue 1.261e-01; c_hat == 1: TRUE
+                        chisq                            df 
+                      103.230                         9.000 
+               baseline.chisq                   baseline.df 
+                      668.643                        15.000 
+         chisq.scaling.factor baseline.chisq.scaling.factor 
+                        1.000                         1.080 
+                          cfi                           tli 
+                        0.856                         0.760 
+                          rni                    cfi.robust 
+                        0.856                         0.856 
+                   tli.robust                    rni.robust 
+                        0.760                         0.856 
+         cfi          tli          rni 
+0.8555739684 0.7592899474 0.8555739684 
+          c=1,cb=32.63           c=32.63,cb=1 c=1.000000001,cb=32.63 
+                 FALSE                  FALSE                   TRUE 
+c=0.999999999,cb=32.63   c=1.5,cb=1.000000001             c=1.5,cb=1 
+                  TRUE                   TRUE                  FALSE 
+              ordinary         e2e_admissible             e2e_robust 
+                  TRUE                   TRUE                  FALSE 
+exit 1
+== lh (expected exit: lc 1, lh 1, lp 0)
+lavaan 0.7.4.3502 
+c=1,cb=32.63               lavaan cfi 0.62089 tli 0.36815 rni 0.62089 | definition cfi 0.43092 tli 0.05153 rni 0.43092
+c=32.63,cb=1               lavaan cfi 0.62089 tli 0.36815 rni 0.62089 | definition cfi 0.82119 tli 0.70198 rni 0.82119
+c=1.000000001,cb=32.63     lavaan cfi 0.43092 tli 0.05153 rni 0.43092 | definition cfi 0.43092 tli 0.05153 rni 0.43092
+c=0.999999999,cb=32.63     lavaan cfi 0.43092 tli 0.05153 rni 0.43092 | definition cfi 0.43092 tli 0.05153 rni 0.43092
+c=1.5,cb=1.000000001       lavaan cfi 0.62406 tli 0.37343 rni 0.62406 | definition cfi 0.62406 tli 0.37343 rni 0.62406
+c=1.5,cb=1                 lavaan cfi 0.62089 tli 0.36815 rni 0.62089 | definition cfi 0.62406 tli 0.37343 rni 0.62406
+NACOV = 0.87321763276394726 * Gamma_hat; symmetric TRUE; min eigenvalue 1.261e-01; c_hat == 1: TRUE
+                        chisq                            df 
+                      103.230                         9.000 
+               baseline.chisq                   baseline.df 
+                      668.643                        15.000 
+         chisq.scaling.factor baseline.chisq.scaling.factor 
+                        1.000                         1.080 
+                          cfi                           tli 
+                        0.856                         0.760 
+                          rni                    cfi.robust 
+                        0.856                         0.856 
+                   tli.robust                    rni.robust 
+                        0.760                         0.856 
+         cfi          tli          rni 
+0.8555739684 0.7592899474 0.8555739684 
+          c=1,cb=32.63           c=32.63,cb=1 c=1.000000001,cb=32.63 
+                 FALSE                  FALSE                   TRUE 
+c=0.999999999,cb=32.63   c=1.5,cb=1.000000001             c=1.5,cb=1 
+                  TRUE                   TRUE                  FALSE 
+              ordinary         e2e_admissible             e2e_robust 
+                  TRUE                   TRUE                  FALSE 
+exit 1
+== lp (expected exit: lc 1, lh 1, lp 0)
+lavaan 0.7.4.3502 
+c=1,cb=32.63               lavaan cfi 0.43092 tli 0.05153 rni 0.43092 | definition cfi 0.43092 tli 0.05153 rni 0.43092
+c=32.63,cb=1               lavaan cfi 0.82119 tli 0.70198 rni 0.82119 | definition cfi 0.82119 tli 0.70198 rni 0.82119
+c=1.000000001,cb=32.63     lavaan cfi 0.43092 tli 0.05153 rni 0.43092 | definition cfi 0.43092 tli 0.05153 rni 0.43092
+c=0.999999999,cb=32.63     lavaan cfi 0.43092 tli 0.05153 rni 0.43092 | definition cfi 0.43092 tli 0.05153 rni 0.43092
+c=1.5,cb=1.000000001       lavaan cfi 0.62406 tli 0.37343 rni 0.62406 | definition cfi 0.62406 tli 0.37343 rni 0.62406
+c=1.5,cb=1                 lavaan cfi 0.62406 tli 0.37343 rni 0.62406 | definition cfi 0.62406 tli 0.37343 rni 0.62406
+NACOV = 0.87321763276394726 * Gamma_hat; symmetric TRUE; min eigenvalue 1.261e-01; c_hat == 1: TRUE
+                        chisq                            df 
+                      103.230                         9.000 
+               baseline.chisq                   baseline.df 
+                      668.643                        15.000 
+         chisq.scaling.factor baseline.chisq.scaling.factor 
+                        1.000                         1.080 
+                          cfi                           tli 
+                        0.856                         0.760 
+                          rni                    cfi.robust 
+                        0.856                         0.856 
+                   tli.robust                    rni.robust 
+                        0.759                         0.856 
+         cfi          tli          rni 
+0.8555739684 0.7592899474 0.8555739684 
+          c=1,cb=32.63           c=32.63,cb=1 c=1.000000001,cb=32.63 
+                  TRUE                   TRUE                   TRUE 
+c=0.999999999,cb=32.63   c=1.5,cb=1.000000001             c=1.5,cb=1 
+                  TRUE                   TRUE                   TRUE 
+              ordinary         e2e_admissible             e2e_robust 
+                  TRUE                   TRUE                   TRUE 
+exit 0
+== HEAD vs patched: all fitMeasures on ML/MLR/MLMV/FIML/saturated fits
+  ml  mlr mlmv fiml  sat 
+TRUE TRUE TRUE TRUE TRUE 
+identical: TRUE
+R version 4.3.3 (2024-02-29) 
