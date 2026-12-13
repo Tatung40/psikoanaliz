@@ -1,0 +1,56 @@
+--- head/R/transf.r	2026-12-13 22:44:08.222873895 +0300
++++ patched/R/transf.r	2026-12-13 22:44:31.742316911 +0300
+@@ -101,7 +101,7 @@
+ 
+    zi <- sapply(xi, function(x) {
+       if (tau2 == 0)
+-         return(tanh(xi))
++         return(tanh(x))
+       res <- try(optimize(dfun, maximum=TRUE, lower=-0.9999, upper=0.9999, mu=x, tau=tau))
+       if (inherits(res, "try-error")) {
+          return(NA_real_)
+@@ -275,7 +275,7 @@
+ 
+    zi <- sapply(xi, function(x) {
+       if (tau2 == 0)
+-         return(plogis(xi))
++         return(plogis(x))
+       ys <- modefun(xs, mu=x, tau=tau)
+       nmodes <- length(unique(sign(diff(ys)))) # check if there is a single mode
+       if (nmodes == 1L) {
+@@ -376,7 +376,7 @@
+ 
+    zi <- sapply(xi, function(x) {
+       if (tau2 == 0)
+-         return(transf.iarcsin(xi))
++         return(transf.iarcsin(x))
+       res <- try(optimize(dfun, maximum=TRUE, lower=0, upper=1, mu=x, tau=tau))
+       if (inherits(res, "try-error")) {
+          return(NA_real_)
+@@ -459,7 +459,7 @@
+ 
+    zi <- sapply(xi, function(x) {
+       if (tau2 == 0)
+-         return(pnorm(xi))
++         return(pnorm(x))
+       res <- try(optimize(dfun, maximum=TRUE, lower=0, upper=1, mu=x, tau=tau))
+       if (inherits(res, "try-error")) {
+          return(NA_real_)
+@@ -613,7 +613,7 @@
+ 
+    zi <- sapply(xi, function(x) {
+       if (tau2 == 0)
+-         return(transf.iahw(xi))
++         return(transf.iahw(x))
+       res <- try(optimize(dfun, maximum=TRUE, lower=0, upper=1, mu=x, tau=tau))
+       if (inherits(res, "try-error")) {
+          return(NA_real_)
+@@ -712,7 +712,7 @@
+ 
+    zi <- sapply(xi, function(x) {
+       if (tau2 == 0)
+-         return(transf.iabt(xi))
++         return(transf.iabt(x))
+       res <- try(optimize(dfun, maximum=TRUE, lower=0, upper=1, mu=x, tau=tau))
+       if (inherits(res, "try-error")) {
+          return(NA_real_)

@@ -1,0 +1,120 @@
+===== cran =====
+metafor 5.2.1 from lib_cran 
+FAIL ztor    tau2=0 length 9 (expected 3) 
+FAIL ztor    tau2=0 elementwise == inverse(x) 
+PASS ztor    scalar 
+FAIL ztor    NA input 
+   ztor    tau2=.04 output: -0.4925374535 2.220446049e-16 0.4925374535
+FAIL ilogit  tau2=0 length 9 (expected 3) 
+FAIL ilogit  tau2=0 elementwise == inverse(x) 
+PASS ilogit  scalar 
+FAIL ilogit  NA input 
+   ilogit  tau2=.04 output: 0.2652609899 0.5 0.7347390101
+FAIL iarcsin tau2=0 length 9 (expected 3) 
+FAIL iarcsin tau2=0 elementwise == inverse(x) 
+PASS iarcsin scalar 
+FAIL iarcsin NA input 
+   iarcsin tau2=.04 output: 6.610696135e-05 0.2835793862 0.7488925371
+FAIL iprobit tau2=0 length 9 (expected 3) 
+FAIL iprobit tau2=0 elementwise == inverse(x) 
+PASS iprobit scalar 
+FAIL iprobit NA input 
+   iprobit tau2=.04 output: 0.1487817841 0.5 0.8512182159
+FAIL iahw    tau2=0 length 9 (expected 3) 
+FAIL iahw    tau2=0 elementwise == inverse(x) 
+PASS iahw    scalar 
+FAIL iahw    NA input 
+   iahw    tau2=.04 output: 0.4879893232 0.8279746995 0.999933893
+FAIL iabt    tau2=0 length 9 (expected 3) 
+FAIL iabt    tau2=0 elementwise == inverse(x) 
+PASS iabt    scalar 
+FAIL iabt    NA input 
+   iabt    tau2=.04 output: 0.4172562339 0.6465531299 0.8699737985
+PASS predict() EE meta-regression, 3 predictions 
+   predict pred: 0.4517135 0.5544705 0.6527728 
+PASS summary.escalc ABT back-transformed alphas 
+PASS forest() ABT reliability meta-analysis (k=9) 
+PASS summary.escalc AHW back-transformed alphas 
+PASS forest() AHW reliability meta-analysis (k=9) 
+FAILURES: 18 
+exit=1
+===== head =====
+metafor 5.3.6 from lib_head 
+FAIL ztor    tau2=0 length 9 (expected 3) 
+FAIL ztor    tau2=0 elementwise == inverse(x) 
+PASS ztor    scalar 
+FAIL ztor    NA input 
+   ztor    tau2=.04 output: -0.4925374535 2.220446049e-16 0.4925374535
+FAIL ilogit  tau2=0 length 9 (expected 3) 
+FAIL ilogit  tau2=0 elementwise == inverse(x) 
+PASS ilogit  scalar 
+FAIL ilogit  NA input 
+   ilogit  tau2=.04 output: 0.2652609899 0.5 0.7347390101
+FAIL iarcsin tau2=0 length 9 (expected 3) 
+FAIL iarcsin tau2=0 elementwise == inverse(x) 
+PASS iarcsin scalar 
+FAIL iarcsin NA input 
+   iarcsin tau2=.04 output: 6.610696135e-05 0.2835793862 0.7488925371
+FAIL iprobit tau2=0 length 9 (expected 3) 
+FAIL iprobit tau2=0 elementwise == inverse(x) 
+PASS iprobit scalar 
+FAIL iprobit NA input 
+   iprobit tau2=.04 output: 0.1487817841 0.5 0.8512182159
+FAIL iahw    tau2=0 length 9 (expected 3) 
+FAIL iahw    tau2=0 elementwise == inverse(x) 
+PASS iahw    scalar 
+FAIL iahw    NA input 
+   iahw    tau2=.04 output: 0.4879893232 0.8279746995 0.999933893
+FAIL iabt    tau2=0 length 9 (expected 3) 
+FAIL iabt    tau2=0 elementwise == inverse(x) 
+PASS iabt    scalar 
+FAIL iabt    NA input 
+   iabt    tau2=.04 output: 0.4172562339 0.6465531299 0.8699737985
+PASS predict() EE meta-regression, 3 predictions 
+   predict pred: 0.4517135 0.5544705 0.6527728 
+PASS summary.escalc ABT back-transformed alphas 
+PASS forest() ABT reliability meta-analysis (k=9) 
+PASS summary.escalc AHW back-transformed alphas 
+PASS forest() AHW reliability meta-analysis (k=9) 
+FAILURES: 18 
+exit=1
+===== patched =====
+metafor 5.3.6 from lib_patched 
+PASS ztor    tau2=0 length 3 (expected 3) 
+PASS ztor    tau2=0 elementwise == inverse(x) 
+PASS ztor    scalar 
+PASS ztor    NA input 
+   ztor    tau2=.04 output: -0.4925374535 2.220446049e-16 0.4925374535
+PASS ilogit  tau2=0 length 3 (expected 3) 
+PASS ilogit  tau2=0 elementwise == inverse(x) 
+PASS ilogit  scalar 
+PASS ilogit  NA input 
+   ilogit  tau2=.04 output: 0.2652609899 0.5 0.7347390101
+PASS iarcsin tau2=0 length 3 (expected 3) 
+PASS iarcsin tau2=0 elementwise == inverse(x) 
+PASS iarcsin scalar 
+PASS iarcsin NA input 
+   iarcsin tau2=.04 output: 6.610696135e-05 0.2835793862 0.7488925371
+PASS iprobit tau2=0 length 3 (expected 3) 
+PASS iprobit tau2=0 elementwise == inverse(x) 
+PASS iprobit scalar 
+PASS iprobit NA input 
+   iprobit tau2=.04 output: 0.1487817841 0.5 0.8512182159
+PASS iahw    tau2=0 length 3 (expected 3) 
+PASS iahw    tau2=0 elementwise == inverse(x) 
+PASS iahw    scalar 
+PASS iahw    NA input 
+   iahw    tau2=.04 output: 0.4879893232 0.8279746995 0.999933893
+PASS iabt    tau2=0 length 3 (expected 3) 
+PASS iabt    tau2=0 elementwise == inverse(x) 
+PASS iabt    scalar 
+PASS iabt    NA input 
+   iabt    tau2=.04 output: 0.4172562339 0.6465531299 0.8699737985
+PASS predict() EE meta-regression, 3 predictions 
+   predict pred: 0.4517135 0.5544705 0.6527728 
+PASS summary.escalc ABT back-transformed alphas 
+PASS forest() ABT reliability meta-analysis (k=9) 
+PASS summary.escalc AHW back-transformed alphas 
+PASS forest() AHW reliability meta-analysis (k=9) 
+FAILURES: 0 
+exit=0
