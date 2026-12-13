@@ -1,0 +1,20 @@
+--- a/src/flexpyirt/inference.py
++++ b/src/flexpyirt/inference.py
+@@ -354,6 +354,8 @@
+     # The maximum itself, refitted tightly from the estimates.
+     full = compile_problem(spec, prep.y, prep.group, prep.table, quad, weights=prep.weights)
+     best, _ = _run_em(full.problem, np.asarray(res._eta, dtype=np.float64), method)
++    if not bool(best.converged) or not np.isfinite(float(best.log_posterior)):
++        raise RuntimeError("profile_ci(): unrestricted EM refit failed to converge.")
+     eta_hat = np.asarray(best.eta, dtype=np.float64)
+     top_ref = [float(best.log_posterior)]  # moved up when a refit finds a higher maximum
+     critical = float(scipy.stats.chi2.ppf(level, 1))
+@@ -384,6 +386,8 @@
+             t = _fixed_table(prep.table, fid, value)
+             prob = compile_problem(spec, prep.y, prep.group, t, quad, weights=prep.weights).problem
+             run, _ = _run_em(prob, start, method)
++            if not bool(run.converged) or not np.isfinite(float(run.log_posterior)):
++                raise RuntimeError("profile_ci(): restricted EM refit failed to converge.")
+             # A temporary equality removes this free_id and its prior from eta.
+             prior = full.problem.priors
+             term = _core.eval_log_prior(

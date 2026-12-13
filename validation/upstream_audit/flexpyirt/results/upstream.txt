@@ -1,0 +1,14 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0
+rootdir: fxpatch
+configfile: pyproject.toml
+collected 13 items
+
+tests/test_mirt_m1.py ......                                             [ 46%]
+tests/test_mirt_m4_scoring.py .....                                      [ 84%]
+tests/test_mirt_m5_dif.py .                                              [ 92%]
+tests/test_m4_scoring.py .                                               [100%]
+======================== tests over 5 s not marked slow ========================
+
+    16.9s  tests/test_m4_scoring.py::test_ml_diverged_sign_uses_theta_hat_unless_endpoint_dominates
+======================== 13 passed in 184.36s (0:03:04) ========================

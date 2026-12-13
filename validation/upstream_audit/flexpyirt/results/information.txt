@@ -1,0 +1,14 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0
+rootdir: fxpatch
+configfile: pyproject.toml
+collected 5 items
+
+tests/test_m3_3pl_4pl.py ..                                              [ 40%]
+tests/test_m3_priors.py .                                                [ 60%]
+tests/test_m7_information.py ..                                          [100%]
+======================== tests over 5 s not marked slow ========================
+
+     9.3s  tests/test_m7_information.py::test_information_closed_forms_2pl_3pl
+     5.5s  tests/test_m3_priors.py::test_eval_log_prior_branch_free_gradients_and_hessians
+============================== 5 passed in 45.82s ==============================

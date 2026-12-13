@@ -1,0 +1,72 @@
+original profile
+prior -16.818954740224918 [0.34615993 0.68834053] -1.384803728992128 1.384803728992128 []
+control -16.818954740224918 [0.69636118 0.69636118] -1.3848037244439364 1.3848037244439357 []
+limit -18.709947839561885 [1.19514655 1.19514655] -2.275756507274122 2.2757565072741173 []
+full -18.709947839561885 [1.19514655 1.19514655] -2.3509779598784504 2.3509779598784504 []
+original group
+FitResult(loglik=-33.7197, n_params=3, n_obs=30, converged in 16 iterations, se=None)    group item  free_id  estimate
+1      A    i        0 -1.641804
+7      B    i        1 -1.641804
+13     C    i        2  1.659756
+15     C    j        2  1.659756
+FitResult(loglik=-40.9343, n_params=1, n_obs=30, converged in 14 iterations, se=None) 14.42928521694003
+item                 i
+converged         True
+aic           -8.43617
+sabic       -10.148488
+hq           -7.987915
+bic          -7.034973
+x2            10.43617
+df                   1
+p             0.001236
+adj_p         0.001236
+Name: 0, dtype: object
+original score
+      theta        se
+0      -inf       NaN
+1  1.356272  0.989484
+2       inf       NaN
+3      -inf       NaN
+4       NaN       NaN
+          theta        se
+0  3.953480e-02  1.064073
+1  1.525633e-01  0.946399
+2  2.638814e-01  1.148125
+3 -1.370667e-01  0.951348
+4  2.173506e-17  1.000000
+patched profile
+prior -16.818954740224918 [0.34615993 0.68834053] -0.6790527397140729 0.6790527397140729 []
+control -16.818954740224918 [0.69636118 0.69636118] -1.3848037244439364 1.3848037244439357 []
+limit profile_ci(): restricted EM refit failed to converge.
+full -18.709947839561885 [1.19514655 1.19514655] -2.3509779598784504 2.3509779598784504 []
+patched group
+FitResult(loglik=-33.7197, n_params=3, n_obs=30, converged in 16 iterations, se=None)    group item  free_id  estimate
+1      A    i        0 -1.641804
+7      B    i        1 -1.641804
+13     C    i        2  1.659756
+15     C    j        2  1.659756
+FitResult(loglik=-40.9343, n_params=1, n_obs=30, converged in 14 iterations, se=None) 14.42928521694003
+item                 i
+converged         True
+aic         -10.429285
+sabic       -13.853921
+hq           -9.532775
+bic           -7.62689
+x2           14.429285
+df                   2
+p             0.000736
+adj_p         0.000736
+Name: 0, dtype: object
+patched score
+      theta        se
+0  2.346365  0.837843
+1  1.356272  0.989484
+2       inf       NaN
+3      -inf       NaN
+4       NaN       NaN
+          theta        se
+0  3.953480e-02  1.064073
+1  1.525633e-01  0.946399
+2  2.638814e-01  1.148125
+3 -1.370667e-01  0.951348
+4  2.173506e-17  1.000000

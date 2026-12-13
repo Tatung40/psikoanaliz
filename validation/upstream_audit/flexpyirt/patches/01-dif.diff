@@ -1,0 +1,13 @@
+--- a/src/flexpyirt/_dif.py
++++ b/src/flexpyirt/_dif.py
+@@ -110,7 +110,9 @@
+     sub = t.loc[rows]
+     for _, idx in sub.groupby("param", sort=False).groups.items():
+         if shared:
+-            t.loc[idx, "free_id"] = int(t.loc[idx, "free_id"].min())
++            # Merge whole equality classes so the null remains nested.
++            ids = t.loc[idx, "free_id"]
++            t.loc[t["free_id"].isin(ids), "free_id"] = int(ids.min())
+         else:
+             for k, i in enumerate(idx):
+                 if k > 0:

@@ -1,0 +1,20 @@
+--- a/src/flexpyirt/inference.py
++++ b/src/flexpyirt/inference.py
+@@ -384,9 +384,15 @@
+             t = _fixed_table(prep.table, fid, value)
+             prob = compile_problem(spec, prep.y, prep.group, t, quad, weights=prep.weights).problem
+             run, _ = _run_em(prob, start, method)
+-            dev = 2.0 * (top_ref[0] - float(run.log_posterior))
++            # A temporary equality removes this free_id and its prior from eta.
++            prior = full.problem.priors
++            term = _core.eval_log_prior(
++                jnp.asarray(value), prior.kind[fid], prior.param1[fid], prior.param2[fid]
++            )
++            restricted = float(run.log_posterior) + float(term)
++            dev = 2.0 * (top_ref[0] - restricted)
+             if dev < -_ABOVE_MAX_TOL:
+-                raise _AboveMaximumError(float(run.log_posterior))
++                raise _AboveMaximumError(restricted)
+             return dev - cut
+
+         step = se[fid] if np.isfinite(se[fid]) and se[fid] > 0 else 0.1 * (1.0 + abs(eta_hat[fid]))

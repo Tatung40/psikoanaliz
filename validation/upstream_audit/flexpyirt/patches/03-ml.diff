@@ -1,0 +1,24 @@
+--- a/src/flexpyirt/_scoring.py
++++ b/src/flexpyirt/_scoring.py
+@@ -27,7 +27,7 @@
+     testlet_observed,
+     testlet_pattern_loglik,
+ )
+-from flexpyirt.items import ItemKernel, NominalKernel
++from flexpyirt.items import FourPLKernel, ItemKernel, NominalKernel
+
+ __all__ = [
+     "map_scores",
+@@ -605,6 +605,12 @@
+             return item_part + testlet_pattern_loglik(prob, eta, t, p, g_p)
+
+         theta_hat = _newton_1d(objective, t0, lo, hi)
++        if any(isinstance(f.kernel, FourPLKernel) for f in prob.families):
++            # A guessing plateau may attract the EAP start away from a better mode.
++            grid = jnp.linspace(lo + 1e-3, hi - 1e-3, 81)
++            seed = grid[jnp.argmax(jax.vmap(objective)(grid))]
++            alt = _newton_1d(objective, seed, lo, hi)
++            theta_hat = jnp.where(objective(alt) > objective(theta_hat), alt, theta_hat)
+         h = jax.grad(jax.grad(objective))(theta_hat)
+         ok_h = jnp.isfinite(h) & (h < 0.0)
+         se_raw = jnp.where(ok_h, 1.0 / jnp.sqrt(jnp.where(ok_h, -h, 1.0)), jnp.inf)
