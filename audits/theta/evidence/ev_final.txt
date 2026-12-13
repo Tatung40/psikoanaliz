@@ -1,0 +1,15 @@
+===== ORIGINAL =====
+ML on T-metric: [6. 6. 6.]  expected [52.5848 72.524  40.9408]
+model.score EAP on T-metric: [0.3431 0.6437 0.1741]  expected [51.3405 62.7213 44.5   ]
+3PL SE(a) [0.     0.1779 0.     0.2138 0.5678 0.4276] SE(c) [0.     0.1957 0.     0.1184 0.0268 0.2806] | warnings: []
+3PL ML (64 patterns): finite estimates 62; wrong finite (|err|>1e-6 or no attained sup) 11; max err on correct 6.5e-01
+theorem pattern: ML [-6.] SE [43.48173137]
+sigmoid via tanh: max rel err of P over P>=1e-9: 1.3e-07 ; of 1-P: 1.5e-07
+===== PATCHED =====
+ML on T-metric: [52.5846 72.5237 40.9408]  expected [52.5848 72.524  40.9408]
+model.score EAP on T-metric: [51.3403 62.7214 44.5001]  expected [51.3405 62.7213 44.5   ]
+3PL SE(a) [   nan 0.1779    nan 0.2138 0.5678 0.4276] SE(c) [   nan 0.1957    nan 0.1184 0.0268 0.2806] | warnings: ['The likelihood information matrix is not positive definite a']
+3PL posterior-information SE(a) [0.1449 0.1204 0.2835 0.2205 0.8348 0.2006] SE(c) [0.1202 0.1169 0.1272 0.1166 0.0333 0.1217]
+3PL ML (64 patterns): finite estimates 51; wrong finite (|err|>1e-6 or no attained sup) 0; max err on correct 4.5e-08
+theorem pattern: ML [nan] SE [nan]
+sigmoid via tanh: max rel err of P over P>=1e-9: 1.3e-07 ; of 1-P: 1.5e-07

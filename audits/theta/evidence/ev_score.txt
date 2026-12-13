@@ -1,0 +1,7 @@
+2PL ML: max|theta-oracle|=4.9e-09 over 62 patterns; finite estimate where no interior maximum exists: 0 (values [])
+2PL MAP: max|theta-oracle|=3.0e-09 over 64 patterns; finite estimate where no interior maximum exists: 0 (values [])
+2PL EAP (61-pt GH) vs exact integral: max|mean| 2.4e-09 max|sd| 3.6e-09
+3PL ML: max|theta-oracle|=6.5e-01 over 55 patterns; finite estimate where no interior maximum exists: 7 (values [-6.    -0.213])
+3PL MAP: max|theta-oracle|=1.7e-10 over 64 patterns; finite estimate where no interior maximum exists: 0 (values [])
+3PL EAP (61-pt GH) vs exact integral: max|mean| 1.4e-09 max|sd| 1.7e-09
+theorem pattern (0,1): theta ML = [-6.] SE = [43.48173137]  (exact: MLE does not exist; logL strictly decreasing)

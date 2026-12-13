@@ -1,0 +1,13 @@
+pattern [0 0 0 0 0 1] theta=-6.0000 oracle(global)=-6.6464 | dlogL/dtheta=-2.54e-03 d2=-6.23e-03 -> NOT stationary; logL theta -2.6090 vs global -2.6083
+pattern [0 0 0 0 1 0] theta=-6.0000 oracle(global)=+nan | dlogL/dtheta=-2.04e-02 d2=-1.84e-02 -> NOT stationary; logL theta -3.4458 vs global nan
+pattern [0 0 0 0 1 1] theta=-6.0000 oracle(global)=-6.6443 | dlogL/dtheta=-2.53e-03 d2=-6.20e-03 -> NOT stationary; logL theta -4.8062 vs global -4.8055
+pattern [0 0 0 1 0 0] theta=-6.0000 oracle(global)=+nan | dlogL/dtheta=-1.30e-02 d2=-1.10e-02 -> NOT stationary; logL theta -2.6274 vs global nan
+pattern [0 0 0 1 1 0] theta=-6.0000 oracle(global)=+nan | dlogL/dtheta=-1.30e-02 d2=-1.10e-02 -> NOT stationary; logL theta -4.8246 vs global nan
+pattern [0 0 1 0 0 0] theta=-6.0000 oracle(global)=+nan | dlogL/dtheta=-1.97e-02 d2=-1.73e-02 -> NOT stationary; logL theta -2.3467 vs global nan
+pattern [0 0 1 0 0 1] theta=-6.0000 oracle(global)=-6.5078 | dlogL/dtheta=-1.80e-03 d2=-5.12e-03 -> NOT stationary; logL theta -3.7071 vs global -3.7067
+pattern [0 0 1 0 1 0] theta=-6.0000 oracle(global)=+nan | dlogL/dtheta=-1.97e-02 d2=-1.73e-02 -> NOT stationary; logL theta -4.5439 vs global nan
+pattern [0 0 1 0 1 1] theta=-6.0000 oracle(global)=-6.5052 | dlogL/dtheta=-1.79e-03 d2=-5.09e-03 -> NOT stationary; logL theta -5.9043 vs global -5.9039
+pattern [0 0 1 1 0 0] theta=-6.0000 oracle(global)=+nan | dlogL/dtheta=-1.22e-02 d2=-9.92e-03 -> NOT stationary; logL theta -3.7255 vs global nan
+pattern [0 0 1 1 1 0] theta=-0.2130 oracle(global)=+nan | dlogL/dtheta=+4.52e-02 d2=+1.09e-01 -> NOT stationary; logL theta -6.5182 vs global nan
+pattern 001110: local stationary point 0.188132, d2=-3.804e-01 (local max), logL=-6.50251; limit theta->-inf logL=-5.90712 (global sup, not attained)
+theta returned -0.21299 = its EAP start: Newton never moved (logL there -6.51820, gradient +4.523e-02)

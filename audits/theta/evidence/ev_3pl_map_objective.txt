@@ -1,0 +1,3 @@
+theta  loglik -10934.8418  obj Beta(2,8) in c -10953.0266  obj Beta(3,9) (=Beta(2,8) on logit scale w/ Jacobian) -10965.8508
+mirt   loglik -10935.0207  obj Beta(2,8) in c -10953.1152  obj Beta(3,9) (=Beta(2,8) on logit scale w/ Jacobian) -10966.4103
+theta with Beta(3,9): max|a-mirt| 0.2222 |b| 0.2276 |c| 0.0750

@@ -1,0 +1,8 @@
+tol=0.0001: it=150 conv=True | |est-mirt|max a 0.066 b 0.094 c 0.039
+   lik-Hessian at MAP: eig min -0.0143  |grad loglik| 2.53  negative var(c): 2  theta SE(c) [0.     0.2015 0.     0.1206 0.027  0.2818]
+   posterior-information SE(c) [0.1202 0.1169 0.1272 0.1166 0.0333 0.1217]  mirt SE(g) [0.0129 0.0129 0.0138 0.0134 0.0098 0.0132]
+   theta SE(a) [0.    0.181 0.    0.218 0.574 0.43 ] posterior [0.145 0.12  0.284 0.221 0.832 0.201] mirt [0.13  0.085 0.129 0.095 0.441 0.081]
+tol=1e-09: it=425 conv=True | |est-mirt|max a 0.066 b 0.094 c 0.039
+   lik-Hessian at MAP: eig min -0.0141  |grad loglik| 2.53  negative var(c): 2  theta SE(c) [0.     0.1957 0.     0.1184 0.0268 0.2806]
+   posterior-information SE(c) [0.1202 0.1169 0.1272 0.1166 0.0333 0.1217]  mirt SE(g) [0.0129 0.0129 0.0138 0.0134 0.0098 0.0132]
+   theta SE(a) [0.    0.178 0.    0.214 0.568 0.428] posterior [0.145 0.12  0.284 0.22  0.835 0.201] mirt [0.13  0.085 0.129 0.095 0.441 0.081]

@@ -1,0 +1,6 @@
+loglik: theta -6961.485379255628 oracle -6961.485379255630  diff 1.8e-12
+JAX vs 50-digit Fisher identity: max|dgrad|=6.8e-13 (|grad|=6.9e-03); Louis Hessian max rel err=4.8e-16
+2PL vs mirt(TOL 1e-10): max|a|=3.5e-04 max|b|=7.2e-05 dlogL=-3.79e-04 (mirt -6961.485)
+   SE vs mirt Oakes: max rel a 3.6e-04  b 7.3e-05 ; theta max |est-mirt|/SE = 0.004
+   theta tol=1e-10: it 97 max|a|=8.5e-09 max|b|=2.5e-08 vs mirt
+1PL shared-a vs mirt Rasch (a=sd(theta)=1.099668, b=d-form/sd): a=1.099674  max|b - b_R/sd|=6.2e-06  dlogL=3.1e-05

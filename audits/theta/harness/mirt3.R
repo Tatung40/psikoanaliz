@@ -1,0 +1,5 @@
+suppressMessages(library(mirt)); X<-read.csv("X3pl.csv")
+mod<-mirt.model('F=1-6\nPRIOR=(1-6, g, expbeta, 2, 8)')
+m<-mirt(X,mod,itemtype="3PL",SE=TRUE,SE.type="Oakes",TOL=1e-8,quadpts=61,verbose=FALSE,technical=list(NCYCLES=50000))
+cf<-coef(m,IRTpars=TRUE,printSE=TRUE); est<-t(sapply(cf[1:6],function(x)x["par",])); se<-t(sapply(cf[1:6],function(x)x["SE",]))
+write.csv(cbind(est,se),"mirt_3PL_prior.csv",row.names=FALSE); cat("mirt 3PL+Beta(2,8) logLik",logLik(m),"logPost",m@Fit$logPrior," conv",extract.mirt(m,"converged"),"\n")
