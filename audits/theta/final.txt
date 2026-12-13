@@ -1,0 +1,11 @@
+/workspace/work/th/src/theta/info.py:109: UserWarning: The likelihood information matrix is not positive definite at the estimate (e.g. likelihood curvature at a MAP point); the affected standard errors are NaN. Consider information='posterior' when priors are active.
+  warnings.warn(
+ML, SE, L, L(2.5), tails [-0.85134162] [0.98656344] 0.05440216961029341 0.11894786271320677 0.009 0
+scale 1.0 (array([-1.21174187e-17,             nan]), array([1.41421356,        nan]))
+scale 10000.0 (array([-4.52383801e-12,             nan]), array([10000.,    nan]))
+EAP {} (array([50.]), array([10.]))
+EAP {'prior_mean': 2.0, 'prior_sd': 3.0} (array([2.]), array([3.]))
+MAP {} (array([50.]), array([10.]))
+MAP {'prior_mean': 2.0, 'prior_sd': 3.0} (array([2.]), array([3.]))
+<class 'numpy.linalg.LinAlgError'> Singular matrix
+injected indefinite [-3.  1.  1.  1.  1.  1.] [0.57735027 0.57735027 1.        ]
