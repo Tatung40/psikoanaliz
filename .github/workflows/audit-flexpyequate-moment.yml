@@ -1,0 +1,48 @@
+name: Isolated flexpyequate moment covariance audit
+on:
+  push:
+    branches: ['audit/flexpyequate-moment-ddof']
+    paths: ['validation/upstream_audit/flexpyequate_moment/**','.github/workflows/audit-flexpyequate-moment.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONPATH: upstream/src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: takuizum/flexpyequate
+          ref: cafa63a859da2956b47c19288433e6a08a7eb261
+          path: upstream
+      - uses: actions/checkout@v4
+        with:
+          repository: cran/equate
+          ref: 6f5dc04273ebc17de40f2153da377d672928f8fd
+          path: r-equate
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3-numpy python3-scipy python3-pandas python3-pytest r-base-core
+      - name: Preserve baseline and verify exact patch application
+        run: |
+          cp upstream/src/flexpyequate/_standard_errors.py /tmp/baseline_se.py
+          /usr/bin/python3 validation/upstream_audit/flexpyequate_moment/apply.py
+      - run: /usr/bin/python3 validation/upstream_audit/flexpyequate_moment/probe.py
+      - name: Reuse upstream deterministic independent-R and gradient tests
+        run: |
+          cd upstream
+          /usr/bin/python3 -m pytest -q tests/test_standard_errors.py tests/test_r_e7_standard_errors.py -k 'multinomial_delta or anchor_gradients or normal_theory_closed or single_group_dependence or identity_has_no_sampling or against_independent' --junitxml=/tmp/regression.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: moment-audit
+          path: |
+            /tmp/results.json
+            /tmp/correction.patch
+            /tmp/regression.xml
+          if-no-files-found: warn
