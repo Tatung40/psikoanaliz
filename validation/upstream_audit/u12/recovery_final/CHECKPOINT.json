@@ -1,0 +1,20 @@
+{
+  "branch": "audit/u12-recovery-ab",
+  "parent": "5e91fada29c8b01d96032aae98a92a7a92158b31",
+  "scope": "isolated recovery_final research candidate; no production changes",
+  "state": "PENDING_AUTOMATIC_COMPILED_CI_AFTER_PUSH",
+  "changes": [
+    "restricted/range-guarded forward A",
+    "R narrow v4 only",
+    "Fortran/C++ narrow status plus shared evaluation-limit/x-tolerance handling",
+    "proof corrected; archived report corrected"
+  ],
+  "prior_evidence_reused": [
+    "recovery_ab A compiled R/Fortran",
+    "v4 48961958625 artifact16611552547"
+  ],
+  "verification": "No new compiled PASS claimed; executor unavailable. Inspect single automatic workflow outcome on next turn; never poll.",
+  "original699": "unchanged",
+  "B": "not executed",
+  "external_submissions": 0
+}

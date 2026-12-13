@@ -1,0 +1,100 @@
+name: U12 isolated A plus narrow-v4 compiled candidate
+on:
+  push:
+    branches: [audit/u12-recovery-ab]
+    paths:
+      - '.github/workflows/u12-a-v4-final.yml'
+      - 'validation/upstream_audit/u12/recovery_final/**'
+permissions:
+  contents: read
+concurrency:
+  group: u12-a-v4-final
+  cancel-in-progress: false
+jobs:
+  compiled:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+      MKL_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: wch/r-source
+          ref: cfed171b1f1cae28a280c6a811ed96a8f1852be1
+          path: rsrc
+      - uses: actions/checkout@v4
+        with:
+          repository: nlmixr2/lbfgsb3c
+          ref: 26038804edf76139f52f73a7d06fa3286f0e42e3
+          path: lb3
+      - name: Install compiled-test dependencies once
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gfortran r-base-dev r-cran-rcpp r-cran-rcpparmadillo r-cran-numderiv r-cran-testthat r-cran-optimx r-cran-adagio libreadline-dev libpcre2-dev libcurl4-openssl-dev libbz2-dev liblzma-dev zlib1g-dev libicu-dev libblas-dev liblapack-dev texinfo libdeflate-dev
+      - name: Verify pins, prepare reversible candidates, test scoped arithmetic
+        run: |
+          set -euo pipefail
+          mkdir -p evidence rbuild l3base l3final l3forced
+          git -C rsrc log -1 --format=%B | grep -F 'trunk@91057 '
+          printf 'Revision: 91057\nLast Changed Date: 2026-12-11 13:08:17 +0000\n' > rsrc/SVNINFO
+          git -C rsrc rev-parse HEAD > evidence/R-pin.txt
+          git -C lb3 rev-parse HEAD > evidence/lb3-pin.txt
+          Rscript -e 'stopifnot(all(vapply(c("Rcpp","RcppArmadillo","numDeriv","testthat","optimx","adagio"),requireNamespace,logical(1),quietly=TRUE)));print(sessionInfo())' > evidence/dependencies.txt
+          python3 validation/upstream_audit/u12/recovery_final/prepare.py
+          cc -std=c99 -O2 -Ivalidation/upstream_audit/u12/recovery_final validation/upstream_audit/u12/recovery_final/arithmetic.c -lm -o evidence/unit-c
+          evidence/unit-c | tee evidence/arithmetic-c.txt
+          c++ -std=c++17 -O2 -x c++ -Ivalidation/upstream_audit/u12/recovery_final validation/upstream_audit/u12/recovery_final/arithmetic.c -lm -o evidence/unit-cpp
+          evidence/unit-cpp | tee evidence/arithmetic-cpp.txt
+          gfortran -O2 validation/upstream_audit/u12/recovery_final/ratio.f validation/upstream_audit/u12/recovery_final/arithmetic.f90 -o evidence/unit-f
+          evidence/unit-f | tee evidence/arithmetic-fortran.txt
+      - name: Compile original R; capture only indispensable paired baseline
+        run: |
+          set -euo pipefail
+          cd rbuild
+          ../rsrc/configure --with-x=no --without-recommended-packages --enable-R-shlib > ../evidence/configure.log 2>&1 || { tail -80 ../evidence/configure.log; exit 1; }
+          make -j2 R > ../evidence/R-build-base.log 2>&1 || { tail -80 ../evidence/R-build-base.log; exit 1; }
+          cd ..
+          rbuild/bin/Rscript validation/upstream_audit/u12/recovery_final/targeted.R R base | tee evidence/R-base.txt
+      - name: Compile A plus narrow v4; targeted R tests
+        run: |
+          set -euo pipefail
+          cp evidence/R.candidate.c rsrc/src/appl/lbfgsb.c
+          touch rsrc/src/appl/optim.c
+          make -C rbuild -j2 R > evidence/R-build-final.log 2>&1 || { tail -80 evidence/R-build-final.log; exit 1; }
+          rbuild/bin/Rscript validation/upstream_audit/u12/recovery_final/targeted.R R final | tee evidence/R-final.txt
+      - name: Compile original lbfgsb3c; baseline and existing upstream tests
+        run: |
+          set -euo pipefail
+          R CMD INSTALL --install-tests -l l3base lb3 > evidence/lb3-install-base.log 2>&1 || { tail -80 evidence/lb3-install-base.log; exit 1; }
+          Rscript validation/upstream_audit/u12/recovery_final/targeted.R lb3 base l3base | tee evidence/lb3-base.txt
+          Rscript -e '.libPaths(c(normalizePath("l3base"),.libPaths()));testthat::test_package("lbfgsb3c",reporter="summary",stop_on_failure=TRUE)' | tee evidence/upstream-base.txt
+      - name: Compile both engines and shared driver; targeted and upstream tests
+        run: |
+          set -euo pipefail
+          cp evidence/lb3.Fortran.candidate.f lb3/src/lbfgsb.f
+          cp evidence/lb3.Cpp.candidate.cpp lb3/src/lbfgsb_cpp.cpp
+          R CMD INSTALL --preclean --install-tests -l l3final lb3 > evidence/lb3-install-final.log 2>&1 || { tail -80 evidence/lb3-install-final.log; exit 1; }
+          Rscript validation/upstream_audit/u12/recovery_final/targeted.R lb3 final l3final | tee evidence/lb3-final.txt
+          Rscript -e '.libPaths(c(normalizePath("l3final"),.libPaths()));testthat::test_package("lbfgsb3c",reporter="summary",stop_on_failure=TRUE)' | tee evidence/upstream-final.txt
+      - name: Separate forced post-warning PGTOL branch builds
+        run: |
+          set -euo pipefail
+          cp evidence/R.forced.c rsrc/src/appl/lbfgsb.c
+          touch rsrc/src/appl/optim.c
+          make -C rbuild -j2 R > evidence/R-build-forced.log 2>&1 || { tail -80 evidence/R-build-forced.log; exit 1; }
+          rbuild/bin/Rscript validation/upstream_audit/u12/recovery_final/targeted.R R forced | tee evidence/R-forced.txt
+          cp evidence/lb3.Fortran.forced.f lb3/src/lbfgsb.f
+          cp evidence/lb3.Cpp.forced.cpp lb3/src/lbfgsb_cpp.cpp
+          R CMD INSTALL --preclean -l l3forced lb3 > evidence/lb3-install-forced.log 2>&1 || { tail -80 evidence/lb3-install-forced.log; exit 1; }
+          Rscript validation/upstream_audit/u12/recovery_final/targeted.R lb3 forced l3forced | tee evidence/lb3-forced.txt
+          printf 'COMPILED TARGETED AND UPSTREAM GATES PASS\n' > evidence/FINAL_STATUS.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: u12-A-v4-compiled-evidence
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 90

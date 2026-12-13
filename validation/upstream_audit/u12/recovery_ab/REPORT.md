@@ -1,16 +1,18 @@
-# L-BFGS-B zero-step stagnation: integrated recovery (A, B, status S) — evidence report
+# Historical recovery A/B and broad S — archived evidence report
+
+**Correction (13 December 2026):** lbfgsb3c A+S was NOT validated. The archived package experiment tested A alone in Fortran. Its C++ engine and shared-driver status correction remain unvalidated here. The new isolated `../recovery_final/` candidate combines restricted A with narrow R v4, not the broad S below; compiled results are pending. B remains rejected and is not executed by that workflow.
 
 Scope: Moré–Thuente `dcstep` case 1 (fp > fx), the interpolation branch that produced the exact zero step.
 
 ## Proven (exact arithmetic)
 With γ² − θ² = −dx·dp, γ + θ = dx·dp/(θ − γ), so p = −dx·((θ − γ) − dp)/(θ − γ) whenever θ ≠ γ.
 When θγ < 0, the denominator θ − γ is a sum of magnitudes, so the γ + θ cancellation is removed.
-Orientation stp > stx (γ > 0), dx < 0, fp > fx ⇒ θ < dx + dp < 0:
+For forward orientation stp > stx (γ > 0), dx < 0, fp > fx, θ < dx+dp. The extra claim dx+dp < 0 is justified only when dp < 0. For dp >= 0 the following argument additionally assumes θ < 0 (opposite-sign activation):
 - dp ≥ 0: the factor (γ − θ + dp)/(γ − θ) ≥ 1.
 - dp < 0: γ < |θ| and |θ| > |dx| + |dp|, so the factor is 1 − |dp|/(γ + |θ|) ∈ (1/2, 1). The infimum 1/2 is approached as dx → 0, θ → dp.
 
 Hence p > 0 and the exact cubic step is strictly positive. This is consistent with, and tighter than, the reported 2√3 − 3 ≈ 0.4641 bound. A grid check also gave infimum 0.5000000038.
-**Not proven:** the other orientation (stp < stx) or cases 2–4. A is gated to activate only on detected cancellation: θγ < 0 and |p| ≤ 8ε(|γ| + |dx| + |θ|).
+**Not proven:** reverse orientation (stp < stx) or cases 2–4. The archived A gate did not exclude the reverse orientation, so this proof did not cover its entire activation domain. Its product sign test and unscaled arithmetic also need range guards. The final candidate explicitly restricts activation to the proved forward domain and safe normalized binary64 intermediates; exclusions retain upstream arithmetic.
 
 ## Executed (compiled engines; R 4.3.3 toolchain; R trunk lbfgsb.c; lbfgsb3c 2026-3.5 Fortran)
 Harness validation: variant O reproduces stock optim bitwise on 295/296 archived battery runs. The remaining run errors in both, with different error text.
@@ -41,4 +43,4 @@ lbfgsb3c Fortran engine, Nash n=1 and coupled n=2,5,10:
 - Single platform (x86-64, gcc/gfortran). No upstream R-devel build was run here (earlier R-devel evidence covers S only).
 
 ## Prior art
-The rationalized identity is textbook cancellation avoidance (cf. Higham, ASNA). Fletcher's sectioning safeguard (1987) underlies B. No novelty is claimed for either. What is offered is the exact mechanism in `dcstep` case 1, the scoped positivity proof with infimum 1/2, the gating rule, and compiled evidence that A+S fixes the example in R and lbfgsb3c while leaving the archived battery unchanged apart from one run.
+The rationalized identity is textbook cancellation avoidance (cf. Higham, ASNA). Fletcher's sectioning safeguard (1987) underlies B. No novelty is claimed for either. What is offered is the exact mechanism in `dcstep` case 1, the scoped positivity proof with infimum 1/2, the gating rule, and archived compiled evidence for A+older broad S in the R harness, and for A alone in lbfgsb3c Fortran. It does not validate lbfgsb3c A+S, narrow v4+A, or the C++ port. The historical one-run battery difference remains evidence, not a promise of universal unchanged trajectories.

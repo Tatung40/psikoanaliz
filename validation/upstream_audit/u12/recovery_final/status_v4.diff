@@ -1,0 +1,40 @@
+--- src/appl/lbfgsb.c
++++ src/appl/lbfgsb.c
+@@ -573,10 +573,12 @@
+     // formerly dsave
+     static double theta, fold, tol, dnorm, epsmch, gd, stpmx, sbgnrm,
+	stp, gdold, dtd;
++    static char accepted_warning[60];
+ 
+     /* Function Body */
+     if (strncmp(task, "START", 5) == 0) {
+ /*	  Generate the current machine precision. */
++	accepted_warning[0] = '\0';
+ 	epsmch = DBL_EPSILON;
+ 	fold = 0.;
+ 	dnorm = 0.;
+@@ -816,6 +818,12 @@
+ /*	    return to the driver for calculating f and g; reenter at 666. */
+ 	goto L1000;
+     } else {
++/*	    Retain the warning across the NEW_X reverse-communication return.
++	    setulb's csave is reinitialized on every call. */
++	if (strncmp(csave, "WARN", 4) == 0)
++	    strcpy(accepted_warning, csave);
++	else
++	    accepted_warning[0] = '\0';
+ /*	    calculate and print out the quantities related to the new X. */
+ 	++iter;
+ /*	  Compute the infinity norm of the projected (-)gradient. */
+@@ -836,6 +844,11 @@
+     d__1 = fabs(fold), d__2 = fabs(*f), d__1 = max(d__1, d__2);
+     ddum = max(d__1, 1.);
+     if (fold - *f <= tol * ddum) {
++	if (stp == 0. && *f == fold && accepted_warning[0] != '\0' &&
++	    -gdold > tol * ddum) {
++	    strcpy(task, accepted_warning);
++	    goto L999;
++	}
+ /*					  terminate the algorithm. */
+ 	strcpy(task, "CONVERGENCE: REL_REDUCTION_OF_F <= FACTR*EPSMCH");
+ 	if (iback >= 10) info = -5;
