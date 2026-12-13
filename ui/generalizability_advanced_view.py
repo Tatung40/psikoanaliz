@@ -121,7 +121,7 @@ def render(data, result=None):
         raw=st.session_state.get('gt_reml_result')
         if raw:
             displayed(raw)
-            st.caption('EXPERIMENTAL · çapraz çok değişkenli REML')
+            st.caption('EXPERIMENTAL — Deneysel çok değişkenli REML (yalnız kovaryans)')
             tables={name+'_raw':pd.DataFrame(M,index=raw['dimensions'],columns=raw['dimensions']) for name,M in raw['matrices'].items()}
             for name,table in tables.items():
                 st.subheader(name)

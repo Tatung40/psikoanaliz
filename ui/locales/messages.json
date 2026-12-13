@@ -16552,7 +16552,7 @@
     "en": "Estimate experimental REML covariance"
   },
   "mv_reml.3": {
-    "tr": "EXPERIMENTAL · çapraz çok değişkenli REML",
-    "en": "EXPERIMENTAL · crossed multivariate REML"
+    "tr": "EXPERIMENTAL — Deneysel çok değişkenli REML (yalnız kovaryans)",
+    "en": "EXPERIMENTAL — Experimental multivariate REML (covariance only)"
   }
 }
