@@ -1,0 +1,19 @@
+# Experimental review draft — observed-space crossed REML
+
+The production balanced estimator rejects incomplete grids. This isolated candidate estimates joint covariance components with dimension intercepts and a fixed ignorable observation mask. See PROTOCOL.md and HIGHER.md. Keep experimental only. Review scope excludes deployment and any change to the 699 statuses. Broader production gates remain open, including independent permutations, EM-to-boundary transitions, scale extremes and user-facing integration.
+
+## Additional executed evidence
+
+Run 49133512279 at fd4324d, job 151141891298. Driver plus children 22.226 CPU seconds. In a checkout stage reml_candidate.py under core as in audit-mv-readiness.yml and run higher.py singular zero with the repository on PYTHONPATH. This uses the existing independent base R reference. No named competitor package was executed. Two L-shaped blocks with unequal dimension scales from .8 to 1.2 were tested as repeated independent blocks. Each random component transforms as S C S and its dual as S⁻¹ G S⁻¹. Objective and gradient comparisons use the same units in both engines. These are comparisons to constructed targets, not a unit-invariance guarantee for arbitrary inputs.
+
+4D residual rank 3, covariance gap 6.89e-15 or less. 5D universe zero with rank-4 facet, gap 1.40e-14 or less. Both R initializers returned 1 and 5D Python BFGS returned 2. Subsequent Newton solutions passed the prospective checks. See HIGHER_RESULTS.json. No conclusion about competitor convergence follows.
+
+## Source comparison and minimal boundary example
+
+* [sommer 4.5.32 usm](https://github.com/cran/sommer/blob/5d98bd1effad17b29e0c428e04ae8189d223d475/man/usm.Rd) and [source](https://github.com/cran/sommer/blob/5d98bd1effad17b29e0c428e04ae8189d223d475/R/FUN_covariance_basic.R#L243-L284). [Long-format test](https://github.com/cran/sommer/blob/5d98bd1effad17b29e0c428e04ae8189d223d475/tests/testthat/test-multivariate.R#L22-L29) pairs traits by record. [Missingness](https://github.com/cran/sommer/blob/5d98bd1effad17b29e0c428e04ae8189d223d475/man/mmes.Rd#L62-L69) depends on policy. For the singular test take K=diag(0,1,1,1). The documented usm(factor(1:4), theta=K) rejects the first zero diagonal before Cholesky. This follows from source, not a package execution. A finite normalized log-Cholesky factor has full rank for positive scale, and zero scale yields the whole zero matrix. Neither represents rank three. Other structures may differ.
+* [nlme 3.1-173](https://github.com/cran/nlme/blob/6d0287f8c81795711dcad247d4d32f61fa03eeca/man/pdMat.Rd) uses positive-definite pdMat structures. [lme](https://github.com/cran/nlme/blob/6d0287f8c81795711dcad247d4d32f61fa03eeca/man/lme.Rd#L78-L100) defaults to na.fail. Neither default rejection nor exclusion proves incorrect estimation.
+* [lme4 2.1-0](https://github.com/cran/lme4/blob/4370052c3e7b5a6d66480ee5c652a5f1d5a2eb89/man/lmer.Rd#L119-L135) permits singular random effects but conventional weighted scalar residuals differ. Adding a PSD event term to positive diagonal noise cannot produce a singular event residual. [Boundary checks](https://github.com/cran/lme4/blob/4370052c3e7b5a6d66480ee5c652a5f1d5a2eb89/R/checkConv.R#L30-L50).
+* [gtheory 0.1.2](https://github.com/cran/gtheory/blob/505281bcd38f9b85e976c1cf3c8c1ebbcce88434/R/gstudy.R#L102-L142) loops over strata and optionally computes observed-score covariance. This differs from joint REML universe covariance.
+* [asremlPlus 4.4.65](https://github.com/cran/asremlPlus/blob/09d025e47515cb448fd8a032bbbf0b59988da372/man/rmboundary.asrtests.Rd) documents handling of ASReml boundary terms. No direct ASReml-R implementation or licensed comparison was available.
+
+The tested alternative for a singular component is to factor the observed contrast covariance, optimize feasible component factors and verify matrix KKT. No upstream patch was tested. All emails HOLD. No novelty or upstream failure claim.
