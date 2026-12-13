@@ -23,7 +23,7 @@ calc <- function(v){
  B <- sapply(D,function(A) drop(A%*%u))
  T <- lapply(D,function(A) W%*%A)
  K <- sapply(T,function(A) vapply(T,function(F)sum(A*t(F)),0.))
- list(value=value,g=grad,J=crossprod(B,W%*%B)-.5*K)
+ list(value=value,g=grad,Fisher=.5*K,J=crossprod(B,W%*%B)-.5*K)
 }
 # Solve the nine dense likelihood equations locally by Newton.
 start <- proc.time()[1:2]
@@ -31,7 +31,19 @@ v <- c(38,20,30,7,5.7,7,.13,0,.13)
 for(it in 1:30){
  r <- calc(v)
  if(max(abs(r$g))<1e-11)break
- v <- v-solve(r$J,r$g)
+ # Globalize with Fisher scoring and retain the observed Newton step near the root.
+ info <- if(max(abs(r$g)) < .01 && min(eigen(r$J,symmetric=TRUE)$values)>0) r$J else r$Fisher
+ step <- solve(info,r$g)
+ for(h in 0:32){
+   trial <- v-2^(-h)*step
+   a <- trial[c(1,4,7)]; b <- trial[c(2,5,8)]; cdiag <- trial[c(3,6,9)]
+   if(any(a<=0 | a*cdiag<=b^2))next
+   cand <- calc(trial)
+   if(cand$value <= r$value-1e-4*2^(-h)*sum(step*r$g) ||
+      (max(abs(r$g))<.01 && max(abs(cand$g)) < max(abs(r$g))))break
+ }
+ stopifnot(h<32)
+ v <- trial
 }
 r <- calc(v)
 stopifnot(max(abs(r$g))<1e-9,min(eigen(r$J,symmetric=TRUE)$values)>0)
