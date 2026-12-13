@@ -68,7 +68,9 @@ def moment_covariance(
         Sample size.
     ddof : int
         Delta degrees of freedom of the variances and covariances :math:`\sigma_{AB}` that are
-        plugged in. For normal=False the multinomial Jacobian scales each\n        second-moment coordinate by N/(N-ddof), leaving means unchanged.\n        For normal=True the existing normal-theory plug-in convention is retained.
+        plugged in. For normal=False the multinomial Jacobian scales each
+        second-moment coordinate by N/(N-ddof), leaving means unchanged.
+        For normal=True the existing normal-theory plug-in convention is retained.
     normal : bool
         Use the normal-theory covariance instead of the distribution-free one.
 

@@ -104,6 +104,15 @@ R=np.loadtxt('/tmp/R.txt')
 for d in (0,1):
     np.testing.assert_allclose(se.moment_covariance(x,z,P,n,ddof=d,normal=False).ravel(),
                               R[d],rtol=1e-8,atol=1e-10)
-out=dict(baseline=float(before[1,1]),corrected=float(after[1,1]),exact=str(exact),
+rsee=np.loadtxt('/tmp/equate.txt')
+xx=form(np.array([.25,.5,.25]));yy=form(np.array([1.,2.,3.]))
+ds,di=se.mean_linear_gradients('linear',xx.mean,xx.variance(ddof=1),yy.variance(ddof=1),single_group=False)
+oldOmega=np.zeros((4,4))
+oldOmega[:2,:2]=baseline.univariate_moment_covariance(x,xx.probabilities,n,ddof=1,normal=False)
+oldOmega[2:,2:]=baseline.univariate_moment_covariance(x,yy.probabilities,n,ddof=1,normal=False)
+oldSE=se.quadratic_form_se(x,ds,di,oldOmega)
+newSE=equate(xx,yy,method='linear',ddof=1,standard_error='analytic').see
+np.testing.assert_allclose(oldSE,rsee,rtol=1e-12,atol=1e-12)
+out=dict(R_equate_SE=rsee.tolist(),original_SE=oldSE.tolist(),corrected_SE=newSE.tolist(),baseline=float(before[1,1]),corrected=float(after[1,1]),exact=str(exact),
          exact_decimal=float(exact),baseline_negative=float(bad[1,1]),jacobians=records,downstream=results)
 print('MOMENT_EVIDENCE',json.dumps(out));Path('/tmp/results.json').write_text(json.dumps(out,indent=2))
