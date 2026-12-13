@@ -1,0 +1,11 @@
+narrow ML    theta  se
+0   -inf NaN
+exact finite optimum 2.015971364765199 L .262126578, left limit .16
+policy loss accepted 9.0
+policy nan_converged accepted nan
+policy stall accepted 10.0
+Traceback (most recent call last):
+  File "/workspace/work/ev292/validation/upstream_audit/flexpyirt/pr292/probes.py", line 25, in <module>
+    for k in [DichotomousKernel(),GradedKernel(),GPCMKernel(),NominalKernel()]:
+                                  ^^^^^^^^^^^^^^
+TypeError: GradedKernel.__init__() missing 1 required positional argument: 'n_categories'

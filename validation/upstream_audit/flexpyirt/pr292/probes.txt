@@ -1,0 +1,10 @@
+narrow ML    theta  se
+0   -inf NaN
+exact finite optimum 2.015971364765199 L .262126578, left limit .16
+policy loss accepted 9.0
+policy nan_converged accepted nan
+policy stall accepted 10.0
+concavity classification DichotomousKernel True
+concavity classification GradedKernel True
+concavity classification GPCMKernel True
+concavity classification NominalKernel True

@@ -1,0 +1,4 @@
+concavity classification DichotomousKernel True
+concavity classification GradedKernel True
+concavity classification GPCMKernel True
+concavity classification NominalKernel True

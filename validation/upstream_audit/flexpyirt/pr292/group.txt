@@ -1,0 +1,17 @@
+FitResult(loglik=-33.7197, n_params=3, n_obs=30, converged in 16 iterations, se=None)    group item  free_id  estimate
+1      A    i        0 -1.641804
+7      B    i        1 -1.641804
+13     C    i        2  1.659756
+15     C    j        2  1.659756
+FitResult(loglik=-40.9343, n_params=1, n_obs=30, converged in 14 iterations, se=None) 14.42928521694003
+item                 i
+converged         True
+aic         -10.429285
+sabic       -13.853921
+hq           -9.532775
+bic           -7.62689
+x2           14.429285
+df                   2
+p             0.000736
+adj_p         0.000736
+Name: 0, dtype: object
