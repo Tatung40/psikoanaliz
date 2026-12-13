@@ -271,4 +271,5 @@ def test_academic_docx_section_headings_localized():
     heads = lambda data: [p.text for p in docx.Document(io.BytesIO(data)).paragraphs]
     assert heads(export_bytes(raw, "r.docx", locale="tr")) == list(SECTION_ORDER)
     en = heads(export_bytes(raw, "r.docx", locale="en"))
-    assert en[SECTION_ORDER.index("Notlar")] == "Notes" and "Notlar" not in en
+    for tr, want in (("Notlar", "Notes"), ("Bulgular", "Findings"), ("Kaynaklar", "References")):
+        assert en[SECTION_ORDER.index(tr)] == want and tr not in en
