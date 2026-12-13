@@ -1,0 +1,25 @@
+diff --git a/R/correct_r.R b/R/correct_r.R
+index 6ff7ba6..77e7210 100644
+--- a/R/correct_r.R
++++ b/R/correct_r.R
+@@ -445,9 +445,8 @@ correct_r <- function(correction = c("meas", "uvdrr_x", "uvdrr_y", "uvirr_x", "u
+                colnames(out[["correlations"]]) <- new_names
+                out[["correlations"]] <- out[["correlations"]][,old_names]
+           }else{
+-               out_old <- out
+-               names(out[["correlations"]]) <- old_names
+-               for(i in new_names) out[["correlations"]][[i]] <- out_old[["correlations"]][[i]]
++               names(out[["correlations"]]) <- new_names
++               out[["correlations"]] <- out[["correlations"]][old_names]
+           }
+      }
+ 
+@@ -537,7 +536,7 @@ correct_r_uvdrr <- function(rxyi, ux = 1, rxx = 1, ryy = 1,
+ 
+      rxpi <- rxyi / sqrt(ryy)
+      rtpi <- rxpi / sqrt(rxxi)
+-     rtyi <- rxyi / sqrt(ryy)
++     rtyi <- rxyi / sqrt(rxxi)
+      rxya <- .correct_r_uvdrr(rxyi = rxyi, qxa = 1, qyi = 1, ux = ux)
+      rxpa <- .correct_r_uvdrr(rxyi = rxpi, qxa = 1, qyi = 1, ux = ux)
+      rtpa <- rxpa / sqrt(rxxa)

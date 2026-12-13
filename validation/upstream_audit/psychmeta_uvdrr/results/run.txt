@@ -1,0 +1,82 @@
+== plc (expected exit: plc 1, plh 1, plp 2, plq 0)
+psychmeta 2.7.0 
+       rxyi      rxpi      rtyi rtpi     rxya      rxpa      rtya      rtpa
+x       0.3 0.4743416 0.4743416  0.5 0.300000 0.4743416 0.3162278 0.5000000
+y       0.3 0.3162278 0.3162278  0.5 0.300000 0.4743416 0.3162278 0.5000000
+x_ux.7  0.3 0.4743416 0.4743416  0.5 0.409807 0.6099628 0.4202320 0.6254795
+         x_rtyi          x_rxpi     x_ux1_ident          y_rtyi          y_rxpi 
+          FALSE            TRUE           FALSE            TRUE           FALSE 
+    y_ux1_ident     x_ux.7_rtyi rtpi_consistent 
+          FALSE           FALSE           FALSE 
+exit 1
+== plh (expected exit: plc 1, plh 1, plp 2, plq 0)
+psychmeta 2.7.0 
+       rxyi      rxpi      rtyi rtpi     rxya      rxpa      rtya      rtpa
+x       0.3 0.4743416 0.4743416  0.5 0.300000 0.4743416 0.3162278 0.5000000
+y       0.3 0.3162278 0.3162278  0.5 0.300000 0.4743416 0.3162278 0.5000000
+x_ux.7  0.3 0.4743416 0.4743416  0.5 0.409807 0.6099628 0.4202320 0.6254795
+         x_rtyi          x_rxpi     x_ux1_ident          y_rtyi          y_rxpi 
+          FALSE            TRUE           FALSE            TRUE           FALSE 
+    y_ux1_ident     x_ux.7_rtyi rtpi_consistent 
+          FALSE           FALSE           FALSE 
+exit 1
+== plp (expected exit: plc 1, plh 1, plp 2, plq 0)
+psychmeta 2.7.0 
+       rxyi      rxpi      rtyi rtpi     rxya      rxpa      rtya      rtpa
+x       0.3 0.4743416 0.3162278  0.5 0.300000 0.4743416 0.3162278 0.5000000
+y       0.3 0.4743416 0.3162278  0.5 0.300000 0.4743416 0.3162278 0.5000000
+x_ux.7  0.3 0.4743416 0.3162278  0.5 0.409807 0.6099628 0.4202320 0.6254795
+         x_rtyi          x_rxpi     x_ux1_ident          y_rtyi          y_rxpi 
+           TRUE            TRUE            TRUE            TRUE            TRUE 
+    y_ux1_ident     x_ux.7_rtyi rtpi_consistent 
+           TRUE            TRUE            TRUE 
+uvdrr_y uvirr_y 
+  FALSE   FALSE 
+exit 2
+== plq (expected exit: plc 1, plh 1, plp 2, plq 0)
+psychmeta 2.7.0 
+       rxyi      rxpi      rtyi rtpi     rxya      rxpa      rtya      rtpa
+x       0.3 0.4743416 0.3162278  0.5 0.300000 0.4743416 0.3162278 0.5000000
+y       0.3 0.4743416 0.3162278  0.5 0.300000 0.4743416 0.3162278 0.5000000
+x_ux.7  0.3 0.4743416 0.3162278  0.5 0.409807 0.6099628 0.4202320 0.6254795
+         x_rtyi          x_rxpi     x_ux1_ident          y_rtyi          y_rxpi 
+           TRUE            TRUE            TRUE            TRUE            TRUE 
+    y_ux1_ident     x_ux.7_rtyi rtpi_consistent 
+           TRUE            TRUE            TRUE 
+uvdrr_y uvirr_y 
+   TRUE    TRUE 
+exit 0
+== CRAN vs 01 patch (changed outputs)
+$rx
+[1] "correlations.rtyi"             "correlations.rtyi.value"      
+[3] "correlations.rtyi.CI_LL_"      "correlations.rtyi.CI_UL_"     
+[5] "correlations.rtyi.n_effective"
+$ry
+[1] "correlations.rxpi"             "correlations.rtyi.value"      
+[3] "correlations.rtyi.CI_LL_"      "correlations.rtyi.CI_UL_"     
+[5] "correlations.rtyi.n_effective"
+$dg
+[1] "d_values.dGyi"
+$dy
+[1] "d_values.dgpi"
+NULL
+ma_r(uvdrr) meta_tables identical: TRUE
+== 01 vs 01+02 patch (changed outputs)
+$rx
+character(0)
+$ry
+ [1] "correlations.rxpi.value"       "correlations.rxpi.CI_LL_"     
+ [3] "correlations.rxpi.CI_UL_"      "correlations.rxpi.n_effective"
+ [5] "correlations.rtyi.value"       "correlations.rtyi.CI_LL_"     
+ [7] "correlations.rtyi.CI_UL_"      "correlations.rtyi.n_effective"
+ [9] "correlations.rxpa.value"       "correlations.rxpa.CI_LL_"     
+[11] "correlations.rxpa.CI_UL_"      "correlations.rxpa.n_effective"
+[13] "correlations.rtya.value"       "correlations.rtya.CI_LL_"     
+[15] "correlations.rtya.CI_UL_"      "correlations.rtya.n_effective"
+$dg
+character(0)
+$dy
+character(0)
+NULL
+ma_r(uvdrr) meta_tables identical: TRUE
+R version 4.3.3 (2024-02-29) metafor 4.4.0 dplyr 1.1.4 
