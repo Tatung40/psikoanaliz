@@ -1,0 +1,134 @@
+                           case var conv
+                n=1 factr=1e+07   O    0
+                n=1 factr=1e+07   A    0
+                n=1 factr=1e+07   B    0
+                n=1 factr=1e+07   S   51
+                n=1 factr=1e+07 ABS    0
+                n=1 factr=1e+07  AS    0
+                    n=1 factr=0   O    0
+                    n=1 factr=0   A    0
+                    n=1 factr=0   B    0
+                    n=1 factr=0   S   51
+                    n=1 factr=0 ABS    0
+                    n=1 factr=0  AS    0
+                n=2 factr=1e+07   O    0
+                n=2 factr=1e+07   A    0
+                n=2 factr=1e+07   B    0
+                n=2 factr=1e+07   S   51
+                n=2 factr=1e+07 ABS    0
+                n=2 factr=1e+07  AS    0
+                    n=2 factr=0   O    0
+                    n=2 factr=0   A    0
+                    n=2 factr=0   B    0
+                    n=2 factr=0   S   51
+                    n=2 factr=0 ABS    0
+                    n=2 factr=0  AS    0
+                n=5 factr=1e+07   O    0
+                n=5 factr=1e+07   A    0
+                n=5 factr=1e+07   B    0
+                n=5 factr=1e+07   S   51
+                n=5 factr=1e+07 ABS    0
+                n=5 factr=1e+07  AS    0
+                    n=5 factr=0   O    0
+                    n=5 factr=0   A    0
+                    n=5 factr=0   B    0
+                    n=5 factr=0   S   51
+                    n=5 factr=0 ABS    0
+                    n=5 factr=0  AS    0
+               n=10 factr=1e+07   O    0
+               n=10 factr=1e+07   A    0
+               n=10 factr=1e+07   B    0
+               n=10 factr=1e+07   S   51
+               n=10 factr=1e+07 ABS    0
+               n=10 factr=1e+07  AS    0
+                   n=10 factr=0   O    0
+                   n=10 factr=0   A    0
+                   n=10 factr=0   B    0
+                   n=10 factr=0   S   51
+                   n=10 factr=0 ABS    0
+                   n=10 factr=0  AS    0
+ n=1 pgtol=1 (pgtol precedence)   O    0
+                    n=1 maxit=0   O    1
+                    n=1 maxit=1   O    0
+ n=1 pgtol=1 (pgtol precedence)   A    0
+                    n=1 maxit=0   A    1
+                    n=1 maxit=1   A    0
+ n=1 pgtol=1 (pgtol precedence)   B    0
+                    n=1 maxit=0   B    1
+                    n=1 maxit=1   B    1
+ n=1 pgtol=1 (pgtol precedence)   S    0
+                    n=1 maxit=0   S   51
+                    n=1 maxit=1   S   51
+ n=1 pgtol=1 (pgtol precedence) ABS    0
+                    n=1 maxit=0 ABS    1
+                    n=1 maxit=1 ABS    1
+ n=1 pgtol=1 (pgtol precedence)  AS    0
+                    n=1 maxit=0  AS    1
+                    n=1 maxit=1  AS    0
+                                      msg fn xerr     f projg
+ CONVERGENCE: REL_REDUCTION_OF_F <= FACTR  3 0.10 0.100  0.50
+ CONVERGENCE: NORM OF PROJECTED GRADIENT   5 0.00 0.000  0.00
+ CONVERGENCE: NORM OF PROJECTED GRADIENT   4 0.00 0.000  0.00
+ WARNING: ROUNDING ERRORS PREVENT PROGRES  3 0.10 0.100  0.50
+ CONVERGENCE: NORM OF PROJECTED GRADIENT   4 0.00 0.000  0.00
+ CONVERGENCE: NORM OF PROJECTED GRADIENT   5 0.00 0.000  0.00
+ CONVERGENCE: REL_REDUCTION_OF_F <= FACTR  3 0.10 0.100  0.50
+ CONVERGENCE: NORM OF PROJECTED GRADIENT   5 0.00 0.000  0.00
+ CONVERGENCE: NORM OF PROJECTED GRADIENT   4 0.00 0.000  0.00
+ WARNING: ROUNDING ERRORS PREVENT PROGRES  3 0.10 0.100  0.50
+ CONVERGENCE: NORM OF PROJECTED GRADIENT   4 0.00 0.000  0.00
+ CONVERGENCE: NORM OF PROJECTED GRADIENT   5 0.00 0.000  0.00
+ CONVERGENCE: REL_REDUCTION_OF_F <= FACTR  3 0.10 0.300  0.50
+ CONVERGENCE: NORM OF PROJECTED GRADIENT   5 0.00 0.000  0.00
+ CONVERGENCE: NORM OF PROJECTED GRADIENT   4 0.00 0.000  0.00
+ WARNING: ROUNDING ERRORS PREVENT PROGRES  3 0.10 0.300  0.50
+ CONVERGENCE: NORM OF PROJECTED GRADIENT   4 0.00 0.000  0.00
+ CONVERGENCE: NORM OF PROJECTED GRADIENT   5 0.00 0.000  0.00
+ CONVERGENCE: REL_REDUCTION_OF_F <= FACTR  3 0.10 0.300  0.50
+ CONVERGENCE: NORM OF PROJECTED GRADIENT   5 0.00 0.000  0.00
+ CONVERGENCE: NORM OF PROJECTED GRADIENT   4 0.00 0.000  0.00
+ WARNING: ROUNDING ERRORS PREVENT PROGRES  3 0.10 0.300  0.50
+ CONVERGENCE: NORM OF PROJECTED GRADIENT   4 0.00 0.000  0.00
+ CONVERGENCE: NORM OF PROJECTED GRADIENT   5 0.00 0.000  0.00
+ CONVERGENCE: REL_REDUCTION_OF_F <= FACTR  3 0.10 1.500  0.50
+ CONVERGENCE: NORM OF PROJECTED GRADIENT   5 0.00 0.000  0.00
+ CONVERGENCE: NORM OF PROJECTED GRADIENT   4 0.00 0.000  0.00
+ WARNING: ROUNDING ERRORS PREVENT PROGRES  3 0.10 1.500  0.50
+ CONVERGENCE: NORM OF PROJECTED GRADIENT   4 0.00 0.000  0.00
+ CONVERGENCE: NORM OF PROJECTED GRADIENT   5 0.00 0.000  0.00
+ CONVERGENCE: REL_REDUCTION_OF_F <= FACTR  3 0.10 1.500  0.50
+ CONVERGENCE: NORM OF PROJECTED GRADIENT   5 0.00 0.000  0.00
+ CONVERGENCE: NORM OF PROJECTED GRADIENT   4 0.00 0.000  0.00
+ WARNING: ROUNDING ERRORS PREVENT PROGRES  3 0.10 1.500  0.50
+ CONVERGENCE: NORM OF PROJECTED GRADIENT   4 0.00 0.000  0.00
+ CONVERGENCE: NORM OF PROJECTED GRADIENT   5 0.00 0.000  0.00
+ CONVERGENCE: REL_REDUCTION_OF_F <= FACTR  3 0.10 5.500  0.50
+ CONVERGENCE: NORM OF PROJECTED GRADIENT   5 0.00 0.000  0.00
+ CONVERGENCE: NORM OF PROJECTED GRADIENT   4 0.00 0.000  0.00
+ WARNING: ROUNDING ERRORS PREVENT PROGRES  3 0.10 5.500  0.50
+ CONVERGENCE: NORM OF PROJECTED GRADIENT   4 0.00 0.000  0.00
+ CONVERGENCE: NORM OF PROJECTED GRADIENT   5 0.00 0.000  0.00
+ CONVERGENCE: REL_REDUCTION_OF_F <= FACTR  3 0.10 5.500  0.50
+ CONVERGENCE: NORM OF PROJECTED GRADIENT   5 0.00 0.000  0.00
+ CONVERGENCE: NORM OF PROJECTED GRADIENT   4 0.00 0.000  0.00
+ WARNING: ROUNDING ERRORS PREVENT PROGRES  3 0.10 5.500  0.50
+ CONVERGENCE: NORM OF PROJECTED GRADIENT   4 0.00 0.000  0.00
+ CONVERGENCE: NORM OF PROJECTED GRADIENT   5 0.00 0.000  0.00
+ CONVERGENCE: NORM OF PROJECTED GRADIENT   1 0.10 0.100  0.50
+                                    NEW_X  3 0.10 0.100  0.50
+ CONVERGENCE: REL_REDUCTION_OF_F <= FACTR  3 0.10 0.100  0.50
+ CONVERGENCE: NORM OF PROJECTED GRADIENT   1 0.10 0.100  0.50
+                                    NEW_X  5 0.00 0.000  0.00
+ CONVERGENCE: NORM OF PROJECTED GRADIENT   5 0.00 0.000  0.00
+ CONVERGENCE: NORM OF PROJECTED GRADIENT   1 0.10 0.100  0.50
+                                    NEW_X  3 0.05 0.025  0.45
+                                    NEW_X  4 0.00 0.000  0.00
+ CONVERGENCE: NORM OF PROJECTED GRADIENT   1 0.10 0.100  0.50
+ WARNING: ROUNDING ERRORS PREVENT PROGRES  3 0.10 0.100  0.50
+ WARNING: ROUNDING ERRORS PREVENT PROGRES  3 0.10 0.100  0.50
+ CONVERGENCE: NORM OF PROJECTED GRADIENT   1 0.10 0.100  0.50
+                                    NEW_X  3 0.05 0.025  0.45
+                                    NEW_X  4 0.00 0.000  0.00
+ CONVERGENCE: NORM OF PROJECTED GRADIENT   1 0.10 0.100  0.50
+                                    NEW_X  5 0.00 0.000  0.00
+ CONVERGENCE: NORM OF PROJECTED GRADIENT   5 0.00 0.000  0.00

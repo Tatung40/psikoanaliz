@@ -1,0 +1,31 @@
+--- lbfgsb3c/src/lbfgsb.f	2026-12-13 03:41:08.363686460 +0300
++++ l3A/src/lbfgsb.f	2026-12-13 03:46:30.316379494 +0300
+@@ -3623,6 +3623,7 @@
+      +                  stpmin,stpmax)
+       logical brackt
+       double precision stx,fx,dx,sty,fy,dy,stp,fp,dp,stpmin,stpmax
++      double precision epsmch1
+ c     **********
+ c
+ c     Subroutine dcstep
+@@ -3733,6 +3734,12 @@
+          gamma = s*sqrt((theta/s)**2 - (dx/s)*(dp/s))
+          if (stp .lt. stx) gamma = -gamma
+          p = (gamma - dx) + theta
++c        A: gamma+theta cancels when they have opposite signs; since
++c        gamma**2-theta**2 = -dx*dp, gamma+theta = dx*dp/(theta-gamma).
++c        Used only when the naive p has lost all significant digits.
++         if (theta*gamma .lt. zero .and. abs(p) .le.
++     +       8.0d0*epsmch1()*(abs(gamma)+abs(dx)+abs(theta)))
++     +       p = -dx*((theta - gamma) - dp)/(theta - gamma)
+          q = ((gamma - dx) + gamma) + dp
+          r = p/q
+          stpc = stx + r*(stp - stx)
+@@ -3874,3 +3881,7 @@
+ 
+       return
+       end
++
++      double precision function epsmch1()
++      epsmch1 = epsilon(1.0d0)
++      end

@@ -1,0 +1,5 @@
+lbfgsb3c cran mirror af8d0890bd34d43950e8d4544cca14ca416de519
+R version 4.3.3 (2024-02-29) -- "Angel Food Cake"
+R lbfgsb.c: wch/r-source trunk raw
+bc7317b9e98c2eb947468ee4578bb2db117460dfcc101fb131879a27197e8748  lbfgsb.c
+f071927ee69d97a2bdaffc0f8ee29548c0b760e45b82a04c82faaba31a60cda5  lbfgsb3c/src/lbfgsb.f

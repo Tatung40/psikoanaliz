@@ -1,0 +1,7 @@
+source("run.R"); src <- readLines("battery_optim.R"); src <- sub('saveRDS.*','',src); src <- sub('^cat\\(R.version.*','',src)
+src <- sub('r <- tryCatch\\(optim\\(x0, f, if \\(gt == "exact"\\) cs\\(f\\), method = "L-BFGS-B",','r <- tryCatch(lb(VV, x0, f, if (gt == "exact") cs(f),',src)
+src <- sub('lower = BB\\[\\[bn\\]\\]\\[\\[1\\]\\], upper = BB\\[\\[bn\\]\\]\\[\\[2\\]\\], control = list\\(factr = fa\\)\\)','lower = BB[[bn]][[1]], upper = BB[[bn]][[2]], factr = fa)',src)
+VV <- "AS"; eval(parse(text=src)); res <- readRDS("battery_variants.rds"); res$AS <- out; saveRDS(res,"battery_variants.rds")
+k <- function(r) list(r$par,r$value,r$convergence,r$message,r$counts)
+cat("AS vs S identical:", sum(mapply(function(a,b) identical(k(a),k(b)), res$S, res$AS)), "/296; conv:"); print(table(sapply(out,`[[`,"convergence")))
+source("t4.R")

@@ -1,0 +1,30 @@
+A   changed=  1  value lower=  0 equal=  1 higher=  0  conv: 0=253 1=4 52=38  sum fncount ratio: 1 
+B   changed= 83  value lower=  5 equal= 56 higher= 22  conv: 0=272 1=2 52=21  sum fncount ratio: 0.816 
+                         id            O            V cO cV
+1   rosen inactive fd 1e+07 3.429644e-08 3.440181e-08  0  0
+2     rosen inactive fd 100 3.429644e-08 3.440181e-08  0  0
+3       rosen inactive fd 1 3.429644e-08 3.440181e-08  0  0
+4       rosen inactive fd 0 3.429644e-08 3.440181e-08 52  0
+5  freud inactive exact 100 4.898425e+01 4.898425e+01  0  0
+6    freud inactive exact 1 4.898425e+01 4.898425e+01 52  0
+7    freud inactive exact 0 4.898425e+01 4.898425e+01 52  0
+8       powbs inactive fd 0 1.383634e-06 1.465148e-06  0  0
+9       beale inactive fd 0 1.555893e-10 1.555900e-10 52  0
+10    wood active exact 100 4.662023e+00 4.662023e+00  0  0
+11      wood active exact 1 4.662023e+00 4.662023e+00  0  0
+12      wood active exact 0 4.662023e+00 4.662023e+00  0  0
+S   changed= 33  value lower=  0 equal= 33 higher=  0  conv: 0=220 1=4 51=33 52=38  sum fncount ratio: 1 
+ABS changed= 87  value lower=  5 equal= 61 higher= 21  conv: 0=226 1=2 51=47 52=20  sum fncount ratio: 0.815 
+                         id            O            V cO cV
+1   rosen inactive fd 1e+07 3.429644e-08 3.440181e-08  0  0
+2     rosen inactive fd 100 3.429644e-08 3.440181e-08  0 51
+3       rosen inactive fd 1 3.429644e-08 3.440181e-08  0 51
+4       rosen inactive fd 0 3.429644e-08 3.440181e-08 52 51
+5  freud inactive exact 100 4.898425e+01 4.898425e+01  0  0
+6    freud inactive exact 1 4.898425e+01 4.898425e+01 52  0
+7    freud inactive exact 0 4.898425e+01 4.898425e+01 52 51
+8       powbs inactive fd 0 1.383634e-06 1.465148e-06  0 51
+9       beale inactive fd 0 1.555893e-10 1.555900e-10 52 51
+10    wood active exact 100 4.662023e+00 4.662023e+00  0  0
+11      wood active exact 1 4.662023e+00 4.662023e+00  0  0
+12      wood active exact 0 4.662023e+00 4.662023e+00  0 51

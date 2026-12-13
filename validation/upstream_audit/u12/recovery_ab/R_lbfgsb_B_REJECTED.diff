@@ -1,0 +1,43 @@
+--- lbfgsb.c	2026-12-13 03:41:01.460181943 +0300
++++ v/lbfgsb_B.c	2026-12-13 03:45:05.111661471 +0300
+@@ -72,6 +72,7 @@
+ 		   double *, double *, double *, double *, int *,
+ 		   double *, int *, int *, int *, int *,
+ 		   int *);
++static int *ls_brackt; static double *ls_stx, *ls_sty; /* B: read-only view of dcsrch state */
+ static void dcsrch(double *, double *, double *,
+ 		   double, double, double,
+ 		   double, double, char *);
+@@ -2552,6 +2553,24 @@
+ 		x[i] = *stp * d[i] + t[i];
+ 	    }
+ 	}
++	/* B: a bracketed trial that reproduces the best point exactly cannot change the
++	   search state; section the bracket instead (Fletcher 1987, tau = 0.1). The new
++	   step lies strictly inside [stx, sty] within [0, stpmx], so it is feasible and
++	   dcsrch accepts it on re-entry. Skipped if the sectioned point is also a null trial. */
++	if (*ifun > 1 && *ls_brackt && *ls_sty != *ls_stx) {
++	    int same = 1, same2 = 1;
++	    double s2 = *ls_stx + .1 * (*ls_sty - *ls_stx);
++	    for (int i = 1; i <= n; ++i) {
++		double xs = *ls_stx * d[i] + t[i];
++		if (x[i] != xs) same = 0;
++		if (s2 * d[i] + t[i] != xs) same2 = 0;
++	    }
++	    if (same && !same2) {
++		*stp = s2;
++		for (int i = 1; i <= n; ++i) x[i] = *stp * d[i] + t[i];
++		*xstep = *stp * *dnorm;
++	    }
++	}
+     } else {
+ 	strcpy(task, "NEW_X");
+     }
+@@ -3117,6 +3136,7 @@
+     static double ginit, gtest, gx, gy, finit, fx, fy, stx, sty,
+ 	stmin, stmax, width, width1;
+     double ftest, fm, gm, fxm, fym, gxm, gym;
++    ls_brackt = &brackt; ls_stx = &stx; ls_sty = &sty;
+ 
+     /* Function Body */
+ 

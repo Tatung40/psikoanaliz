@@ -1,0 +1,29 @@
+l3_O 
+  n             ctrl conv                                        msg xerr   f
+  1          default    0 CONVERGENCE: Parameters differences below   0.1 0.1
+  1 factr=0,reltol=0    0 CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*E  0.1 0.1
+  2          default    0 CONVERGENCE: Parameters differences below   0.1 0.3
+  2 factr=0,reltol=0    0 CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*E  0.1 0.3
+  5          default    0 CONVERGENCE: Parameters differences below   0.1 1.5
+  5 factr=0,reltol=0    0 CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*E  0.1 1.5
+ 10          default    0 CONVERGENCE: Parameters differences below   0.1 5.5
+ 10 factr=0,reltol=0    0 CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*E  0.1 5.5
+ fn
+  3
+  3
+  3
+  3
+  3
+  3
+  3
+  3
+l3_A 
+  n             ctrl conv                                        msg xerr f fn
+  1          default    0 CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=    0 0  5
+  1 factr=0,reltol=0    0 CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=    0 0  5
+  2          default    0 CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=    0 0  5
+  2 factr=0,reltol=0    0 CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=    0 0  5
+  5          default    0 CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=    0 0  5
+  5 factr=0,reltol=0    0 CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=    0 0  5
+ 10          default    0 CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=    0 0  5
+ 10 factr=0,reltol=0    0 CONVERGENCE: NORM_OF_PROJECTED_GRADIENT_<=    0 0  5
