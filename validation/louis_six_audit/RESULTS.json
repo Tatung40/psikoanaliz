@@ -1,0 +1,154 @@
+{
+  "base": "ca41df9c52996041b43a52d345e09cf8131868ac",
+  "inventory_unique_ids": 699,
+  "recovered_ids": [],
+  "targets": [
+    {
+      "id": "h699:6883642ca31964f67122",
+      "cell_id": "IRT|GRM|ML|other_regular_complete|item_discrimination_Wald_CI95",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "verdict": "WITHHELD"
+    },
+    {
+      "id": "h699:87ad2f293b3d56c5180d",
+      "cell_id": "IRT|GRM|ML|other_regular_complete|item_thresholds_Wald_CI95",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "verdict": "WITHHELD"
+    },
+    {
+      "id": "h699:0a601f914b637116ae91",
+      "cell_id": "IRT|GPCM|ML|other_regular_complete|item_discrimination_Wald_CI95",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "verdict": "WITHHELD"
+    },
+    {
+      "id": "h699:f83a310e81181e8178d7",
+      "cell_id": "IRT|GPCM|ML|other_regular_complete|item_steps_Wald_CI95",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "verdict": "WITHHELD"
+    },
+    {
+      "id": "h699:d8462b9776ca20a2375b",
+      "cell_id": "IRT|NRM|ML|other_regular_complete|item_category_slopes_Wald_CI95",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "verdict": "WITHHELD"
+    },
+    {
+      "id": "h699:ff3c696923486f99f6c4",
+      "cell_id": "IRT|NRM|ML|other_regular_complete|item_category_intercepts_Wald_CI95",
+      "status": "REQUIRES INFERENTIAL VALIDATION",
+      "verdict": "WITHHELD"
+    }
+  ],
+  "archived_audits": {
+    "GRM": {
+      "parameterization_and_covariance_gates": true,
+      "jacobian_max": 1.1243592723531e-9,
+      "center_max": 0
+    },
+    "GPCM": {
+      "parameterization_and_covariance_gates": true,
+      "jacobian_max": 6.06794614554929e-10,
+      "center_max": 0
+    },
+    "NRM": {
+      "parameterization_and_covariance_gates": true,
+      "jacobian_max": 2.01767491603277e-11,
+      "center_max": 0
+    }
+  },
+  "prior_sprint_numerical_results": [
+    [
+      "GRM",
+      -4.547473508864641e-13,
+      3.218305062076728e-9,
+      {
+        "dev": 4.0776394491120986e-8,
+        "se": 1.2954207151416597e-8,
+        "rel": 0.000019127513834224123
+      },
+      {
+        "dev": 4.577826711719424e-14,
+        "se": 5.218048215738236e-15,
+        "rel": 2.192323457683318e-11
+      },
+      {
+        "dev": 2.16409175103705e-7,
+        "se": 2.014241026748742e-8,
+        "rel": 0.00008845469115653536
+      }
+    ],
+    [
+      "GPCM",
+      -4.547473508864641e-13,
+      6.978745874519632e-9,
+      {
+        "dev": 1.0517981689742498e-7,
+        "se": 1.5954432663889406e-8,
+        "rel": 0.00005091172579013643
+      },
+      {
+        "dev": 2.667127639426046e-14,
+        "se": 3.164135620181696e-15,
+        "rel": 1.2174205448306769e-11
+      },
+      {
+        "dev": 0.00006570826881624224,
+        "se": 0.000009966613410350433,
+        "rel": 0.03180517993740902
+      }
+    ],
+    [
+      "NRM",
+      5.4569682106375694e-12,
+      1.5336857979904768e-9,
+      {
+        "dev": 2.6293973633451024e-8,
+        "se": 3.990170027723394e-9,
+        "rel": 0.000011711423805945743
+      },
+      {
+        "dev": 2.517060436749441e-7,
+        "se": 4.6400654818423703e-8,
+        "rel": 0.0001225296290213575
+      },
+      {
+        "dev": 4.332642906337195e-7,
+        "se": 5.732164931604444e-8,
+        "rel": 0.00020858179718187796
+      }
+    ]
+  ],
+  "result_columns": [
+    "model",
+    "loglik_difference_R",
+    "score_per_person",
+    "R_covariance_comparison",
+    "native101_comparison",
+    "nativeGH61_comparison"
+  ],
+  "comparison_columns": {
+    "dev": "max standardized covariance absolute discrepancy",
+    "se": "max absolute SE discrepancy",
+    "rel": "max ratio to registered 1e-5+.001*R_SE bound"
+  },
+  "cost": {
+    "new_fits": 0,
+    "new_R_calls": 0,
+    "new_simulations": 0,
+    "new_numerical_probe_runs": 0,
+    "prior_sprint_tool_wall_seconds": 6.8,
+    "CPU_seconds": null,
+    "CPU_note": "CPU was not metered; 6.8s is tool wall time, not CPU."
+  },
+  "blockers": [
+    "original other_regular_complete coverage outside P4-C1 absent",
+    "N300/J8/GH61 frozen-center proof cannot inherit N2000/J10/GH21 coverage",
+    "current-data score, full observed-information admission, derivative stability and identification checks needed before broader production intervals"
+  ],
+  "new_checks_executed": [
+    "six exact IDs and statuses",
+    "699 unique stable IDs",
+    "three archived model preflight/gates/Jacobian/center assertions"
+  ]
+}
