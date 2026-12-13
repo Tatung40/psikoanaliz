@@ -33,7 +33,7 @@ exact=sum(m*v*v for m,v in values)-sum(m*v for m,v in values)**2
 assert exact==F(7,120)
 assert abs(before[1,1]-.0233333333333333)<1e-14
 assert abs(after[1,1]-.06)<1e-14
-P=np.array([[.03,.08,.04],[.10,.12,.16],[.19,.11,.17]])
+P=np.array([[.20,.06,.02],[.04,.25,.08],[.03,.10,.22]])
 P/=P.sum();z=np.arange(3.)
 def moments(flat,d):
     q=flat.reshape(3,3);q=q/q.sum()
