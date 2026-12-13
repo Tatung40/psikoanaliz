@@ -1,0 +1,30 @@
+diff -ru eq/R/descriptives.R eqP/R/descriptives.R
+--- eq/R/descriptives.R	2026-12-13 20:46:40.840651686 +0300
++++ eqP/R/descriptives.R	2026-12-13 20:47:18.285325189 +0300
+@@ -115,9 +115,9 @@
+     out[i, i:nx] <- out[i:nx, i] <-
+       sapply(margin[i:nx], function(j) {
+         xd <- as.data.frame(margin(x,
+-          unique(c(i, j))))
++          unique(c(margin[i], j))))
+         nc <- ncol(xd)
+-        sum((xd[, 1] - mean(x, i)) *
++        sum((xd[, 1] - mean(x, margin[i])) *
+             (xd[, nc - 1] - mean(x, j)) *
+             xd[, nc])/(n - 1)})
+   }
+diff -ru eq/R/linear.R eqP/R/linear.R
+--- eq/R/linear.R	2026-12-13 20:46:40.840651686 +0300
++++ eqP/R/linear.R	2026-12-13 20:47:18.284498224 +0300
+@@ -250,7 +250,10 @@
+   z <- (xscale - mux)/sigmax
+   ns <- sum(x) + sum(y)
+   rho <- cor.freqtab(x)[2]
+-  n <- sigmay^2 * (1 - rho) * ((z^2 * (1 + rho) + 2)/ns)
++  # sigmay is the pooled Y variance; the CB pooled moments average two independent
++  # group moments, so 1/N_eff = (1/n1 + 1/n2)/4 (= 1/ns when n1 = n2). Return the SE.
++  neff <- 4/(1/sum(x) + 1/sum(y))
++  n <- sqrt(sigmay * (1 - rho) * (z^2 * (1 + rho) + 2)/neff)
+   return(n)
+ }
+ 
