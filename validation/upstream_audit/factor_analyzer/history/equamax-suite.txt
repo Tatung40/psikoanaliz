@@ -1,0 +1,11 @@
+FAIL: test_07_equamax_minres_2_factors (test_expected_rotator.TestRotator.test_07_equamax_minres_2_factors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.8Mt3w1Rsx1/equamax/tests/test_expected_rotator.py", line 151, in test_07_equamax_minres_2_factors
+    self.assertGreater(check, THRESHOLD)
+AssertionError: np.float64(0.4782608695652174) not greater than 0.95
+
+----------------------------------------------------------------------
+Ran 101 tests in 8.291s
+
+FAILED (failures=1)

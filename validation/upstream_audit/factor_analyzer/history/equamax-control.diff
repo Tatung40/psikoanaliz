@@ -1,0 +1,22 @@
+diff --git a/factor_analyzer/rotator.py b/factor_analyzer/rotator.py
+index 03a478b..a3683be 100644
+--- a/factor_analyzer/rotator.py
++++ b/factor_analyzer/rotator.py
+@@ -115,7 +115,7 @@ class Rotator(BaseEstimator):
+         method="varimax",
+         normalize=True,
+         power=4,
+-        kappa=0,
++        kappa=None,
+         gamma=0,
+         delta=0.01,
+         max_iter=500,
+@@ -405,6 +405,8 @@ class Rotator(BaseEstimator):
+         elif method == "quartimax":
+             objective = self._quartimax_obj
+         elif method == "equamax":
++            if self.kappa is None:
++                self.kappa = loadings.shape[1] / (2 * loadings.shape[0])
+             objective = self._equamax_obj
+         elif method == "geomin_ort":
+             objective = self._geomin_obj

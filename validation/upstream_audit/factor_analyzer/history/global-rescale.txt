@@ -1,0 +1,59 @@
+ERROR: test_12_cfa (test_expected_confirmatory_factor_analyzer.TestConfirmatoryFactorAnalysis.test_12_cfa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.8Mt3w1Rsx1/units/tests/test_expected_confirmatory_factor_analyzer.py", line 37, in test_12_cfa
+    for check in check_cfa(json_name_input, data_name_input, abs_tol=0.05):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/tmp.8Mt3w1Rsx1/units/factor_analyzer/test_utils.py", line 476, in check_cfa
+    (outputs_p, factors) = calculate_py_output_cfa(
+                           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/tmp.8Mt3w1Rsx1/units/factor_analyzer/test_utils.py", line 433, in calculate_py_output_cfa
+    cfa.fit(data.values)
+  File "/tmp/tmp.8Mt3w1Rsx1/units/factor_analyzer/confirmatory_factor_analyzer.py", line 785, in fit
+    raise ValueError("Nonfinite CFA solution")
+ValueError: Nonfinite CFA solution
+
+======================================================================
+ERROR: test_13_cfa (test_expected_confirmatory_factor_analyzer.TestConfirmatoryFactorAnalysis.test_13_cfa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.8Mt3w1Rsx1/units/tests/test_expected_confirmatory_factor_analyzer.py", line 44, in test_13_cfa
+    for check in check_cfa(
+                 ^^^^^^^^^^
+  File "/tmp/tmp.8Mt3w1Rsx1/units/factor_analyzer/test_utils.py", line 476, in check_cfa
+    (outputs_p, factors) = calculate_py_output_cfa(
+                           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/tmp.8Mt3w1Rsx1/units/factor_analyzer/test_utils.py", line 433, in calculate_py_output_cfa
+    cfa.fit(data.values)
+  File "/tmp/tmp.8Mt3w1Rsx1/units/factor_analyzer/confirmatory_factor_analyzer.py", line 785, in fit
+    raise ValueError("Nonfinite CFA solution")
+ValueError: Nonfinite CFA solution
+
+======================================================================
+ERROR: test_14_cfa (test_expected_confirmatory_factor_analyzer.TestConfirmatoryFactorAnalysis.test_14_cfa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.8Mt3w1Rsx1/units/tests/test_expected_confirmatory_factor_analyzer.py", line 58, in test_14_cfa
+    for check in check_cfa(
+                 ^^^^^^^^^^
+  File "/tmp/tmp.8Mt3w1Rsx1/units/factor_analyzer/test_utils.py", line 476, in check_cfa
+    (outputs_p, factors) = calculate_py_output_cfa(
+                           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/tmp.8Mt3w1Rsx1/units/factor_analyzer/test_utils.py", line 433, in calculate_py_output_cfa
+    cfa.fit(data.values)
+  File "/tmp/tmp.8Mt3w1Rsx1/units/factor_analyzer/confirmatory_factor_analyzer.py", line 785, in fit
+    raise ValueError("Nonfinite CFA solution")
+ValueError: Nonfinite CFA solution
+
+======================================================================
+FAIL: test_11_cfa (test_expected_confirmatory_factor_analyzer.TestConfirmatoryFactorAnalysis.test_11_cfa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.8Mt3w1Rsx1/units/tests/test_expected_confirmatory_factor_analyzer.py", line 31, in test_11_cfa
+    self.assertGreaterEqual(check, THRESHOLD)
+AssertionError: np.float64(0.999) not greater than or equal to 1.0
+
+----------------------------------------------------------------------
+Ran 101 tests in 7.659s
+
+FAILED (failures=1, errors=3)

@@ -2,3 +2,5 @@ main-suite.txt:Ran 101 tests in 6.621s
 main-suite.txt:OK
 patched-suite.txt:Ran 101 tests in 7.179s
 patched-suite.txt:OK
+units-suite.txt:Ran 101 tests in 7.588s
+units-suite.txt:OK

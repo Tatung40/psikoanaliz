@@ -54,3 +54,23 @@ for g in (.5,-1):
         print("GPArotation",g,label,np.max(np.abs(target-value)))
         np.testing.assert_allclose(value,target,atol=1e-6,rtol=0)
 PY
+Rscript "$src/scales.R" >scales-R.txt 2>&1
+cat scales-R.txt
+cp -r patched units
+git -C units apply "$src/coordinates.diff"
+git -C units diff --exit-code -- tests
+for d in patched units; do
+ PYTHONPATH="$PWD/$d:${PYTHONPATH:-}" python "$src/scale_check.py" |tee "$d-scales.txt"
+done
+PYTHONPATH="$PWD/units:${PYTHONPATH:-}" python "$src/check.py" units |tee units.txt
+(cd units && python -m unittest discover -s tests) >units-suite.txt 2>&1 || { grep -A10 -E '^ERROR:|^FAIL:' units-suite.txt; exit 1; }
+grep -E '^Ran |^OK$' units-suite.txt
+cp -r patched equamax
+git -C equamax apply "$src/history/equamax-control.diff"
+if (cd equamax && python -m unittest discover -s tests) >equamax-suite.txt 2>&1; then
+ echo "Unexpected fixture agreement under changed kappa"
+ exit 1
+fi
+grep '^FAIL: test_07_equamax_minres_2_factors' equamax-suite.txt
+grep '^Ran 101 tests' equamax-suite.txt
+grep '^FAILED (failures=1)' equamax-suite.txt

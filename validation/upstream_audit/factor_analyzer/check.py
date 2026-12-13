@@ -6,7 +6,7 @@ import warnings, sys
 from pathlib import Path
 import factor_analyzer
 assert Path(factor_analyzer.__file__).resolve().parents[1] == Path(sys.argv[1]).resolve()
-patched = "patched" in sys.argv
+patched = sys.argv[1] in ("patched", "units")
 mx = lambda v: np.abs(v).max()
 
 

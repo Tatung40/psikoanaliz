@@ -13,6 +13,7 @@ def scoring(data, fixed=False, floor=0.005, limit=200):
     if fixed:
         u[0] = 0.8
     lower = np.r_[np.full(p, -np.inf), np.full(p, floor)]
+    u = np.maximum(u, lower)
 
     def evaluate(u):
         l = u[:p]

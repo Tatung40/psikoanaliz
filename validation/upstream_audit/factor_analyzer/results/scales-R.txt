@@ -1,0 +1,12 @@
+This is lavaan 0.6-19
+lavaan is FREE software! Please report any bugs.
+            k     converged    admissible            LL           err
+   -2.0000000     1.0000000     1.0000000 12294.8981919     0.9406341
+           k    converged   admissible           LL          err
+  -1.0000000    1.0000000    1.0000000 3084.5578199    0.9406341
+            k     converged    admissible            LL           err
+    0.0000000     1.0000000     1.0000000 -6125.7825521     0.9406341
+            k     converged    admissible            LL           err
+ 1.000000e+00  1.000000e+00  1.000000e+00 -1.533612e+04  9.406341e-01
+            k     converged    admissible            LL           err
+ 2.000000e+00  1.000000e+00  1.000000e+00 -2.454646e+04  9.406341e-01

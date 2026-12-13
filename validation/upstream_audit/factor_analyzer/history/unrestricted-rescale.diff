@@ -1,0 +1,33 @@
+--- a/factor_analyzer/confirmatory_factor_analyzer.py
++++ b/factor_analyzer/confirmatory_factor_analyzer.py
+@@ -736,4 +736,17 @@
+         # the constraints are set inside the objective function,
+         # so that we can avoid using linear programming methods (e.g. SLSQP)
++        # Optimize in common RMS units. Keep public bounds in data units.
++        p = self.model.n_variables
++        scale = np.sqrt(np.trace(cov_mtx) / p)
++        if not np.isfinite(scale) or scale <= 0:
++            raise ValueError("Invalid observed scale")
++        units = np.ones(x0.size)
++        offset = p * self.model.n_factors
++        units[:offset] = scale
++        units[offset:offset+p] = scale**2
++        bounds = None if self.bounds is None else [
++            tuple(None if b is None else b / u for b in pair)
++            for pair, u in zip(self.bounds, units)
++        ]
+         res = minimize(
+             self._objective,
+@@ -742,7 +755,9 @@
+             tol=self.tol,
+             options={"maxiter": self.max_iter, "disp": self.disp},
+-            bounds=self.bounds,
+-            args=(cov_mtx, self.model.loadings),
+-        )
++            bounds=bounds,
++            args=(cov_mtx / scale**2, self.model.loadings),
++        )
++        res.x = res.x * units
++        res.fun += self.n_obs_ * p * np.log(scale)
+ 
+         # if the optimizer failed to converge, print the message
