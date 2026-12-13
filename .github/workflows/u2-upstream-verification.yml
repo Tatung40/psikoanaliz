@@ -1,0 +1,114 @@
+name: U2 nleqslv upstream correction verification
+on:
+  push:
+    branches: [audit/u2-nleqslv-06e7332-verification]
+    paths:
+      - '.github/workflows/u2-upstream-verification.yml'
+      - 'validation/upstream_audit/u2_verification/verify.R'
+      - 'validation/upstream_audit/u2_verification/summarize.py'
+permissions:
+  contents: write
+concurrency:
+  group: u2-upstream-verification
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+      MKL_NUM_THREADS: 1
+      LANG: C.UTF-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: bertcarnell/nleqslv
+          ref: d58667b661a8e84c6443b137783898a8d840c959
+          path: original
+      - uses: actions/checkout@v4
+        with:
+          repository: bertcarnell/nleqslv
+          ref: 06e733260bdac5efdfeb81b1b8516e5172ba0985
+          path: fixed
+      - name: Install build/check dependencies once
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y r-base-dev r-cran-testthat
+      - name: Verify exact source identities and retained protection structure
+        run: |
+          set -euo pipefail
+          mkdir -p evidence checks/original checks/fixed build/original build/fixed
+          test "$(git -C original rev-parse HEAD)" = d58667b661a8e84c6443b137783898a8d840c959
+          test "$(git -C fixed rev-parse HEAD)" = 06e733260bdac5efdfeb81b1b8516e5172ba0985
+          git -C original rev-parse HEAD > evidence/original-pin.txt
+          git -C fixed rev-parse HEAD > evidence/fixed-pin.txt
+          cp original/src/nleqslv.c evidence/original-nleqslv.c
+          cp fixed/src/nleqslv.c evidence/fixed-nleqslv.c
+          cp fixed/tests/testthat/test-callback.R evidence/upstream-test-callback.R
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json
+          a=Path("original/src/nleqslv.c").read_text()
+          b=Path("fixed/src/nleqslv.c").read_text()
+          assert a.count("REAL(OS->x)[i] = x[i];")==2
+          assert "REAL(OS->x)[i] = x[i];" not in b
+          assert b.count("PROTECT(sexp_x = make_callback_x(x, *n));")==2
+          fv=b.split("void fcnval(double *x,")[1].split("void FCNJACDUM")[0]
+          fj=b.split("void fcnjac(double *rjac,")[2].split("SEXP nleqslv(")[0]
+          assert "UNPROTECT(2);" in fv and "UNPROTECT(3);" in fj
+          pairs={}
+          for p in Path("original/src").glob("*"):
+              if p.is_file() and p.name!="nleqslv.c":
+                  q=Path("fixed/src")/p.name
+                  assert q.read_bytes()==p.read_bytes(),p
+                  pairs[p.name]=hashlib.sha256(p.read_bytes()).hexdigest()
+          Path("evidence/unchanged-numerical-source.json").write_text(json.dumps(pairs,indent=2)+"\n")
+          PY
+          Rscript -e 'stopifnot(requireNamespace("testthat",quietly=TRUE));print(sessionInfo())' > evidence/environment.txt
+      - name: Build and R CMD check both exact versions
+        run: |
+          set -euo pipefail
+          for phase in original fixed; do
+            (cd build/$phase; R CMD build ../../$phase) > evidence/$phase-build.txt 2>&1
+            set +e
+            R CMD check --no-manual --output=checks/$phase build/$phase/*.tar.gz > evidence/$phase-check-console.txt 2>&1
+            rc=$?
+            set -e
+            echo "$rc" > evidence/$phase-check-exit.txt
+            tail -30 evidence/$phase-check-console.txt
+          done
+      - name: Reproduce before/after callback integrity and numerical parity
+        run: |
+          set -euo pipefail
+          Rscript validation/upstream_audit/u2_verification/verify.R original checks/original/nleqslv.Rcheck | tee evidence/original-targeted.txt
+          Rscript validation/upstream_audit/u2_verification/verify.R fixed checks/fixed/nleqslv.Rcheck | tee evidence/fixed-targeted.txt
+      - name: Assemble truthful evidence and checksums
+        if: always()
+        run: python3 validation/upstream_audit/u2_verification/summarize.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: u2-upstream-verification
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Permanently archive only isolated verification evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = audit/u2-nleqslv-06e7332-verification
+          test -f evidence/SUMMARY.json
+          git fetch origin refs/heads/audit/u2-nleqslv-06e7332-verification
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          mkdir -p validation/upstream_audit/u2_verification/evidence
+          cp -r evidence/. validation/upstream_audit/u2_verification/evidence/
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add -f validation/upstream_audit/u2_verification/evidence
+          git commit -m "Archive executed U2 upstream verification evidence"
+          git push origin HEAD:refs/heads/audit/u2-nleqslv-06e7332-verification
+      - name: Require verified outcome
+        if: always()
+        run: python3 validation/upstream_audit/u2_verification/summarize.py --require-verified
