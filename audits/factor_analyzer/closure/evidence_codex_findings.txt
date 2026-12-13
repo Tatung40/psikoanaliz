@@ -1,0 +1,10 @@
+== ORIGINAL ==
+fixed loading: est lam_a=0.8000 SE lam_a=0.05978 (lavaan 0) | max|SE-lavaan| lam 6.0e-02 psi 8.6e-03 | max|est-lavaan| 5.0e-06 []
+refit on 500 rows: n_obs=1000 SE(lam_a)=0.032659 (lavaan N=500: 0.046187)
+two-indicator SE: [4331832.19952387 4331832.39393003] [5479415.30877843 5479415.80059438] []
+oblimin gamma=.5: max|L-GPA|=8.78e-01 max|Phi-GPA|=8.72e-01  Phi offdiag=[0.0014 0.0056 0.0012]
+== PATCHED ==
+fixed loading: est lam_a=0.8000 SE lam_a=0.00000 (lavaan 0) | max|SE-lavaan| lam 6.3e-10 psi 3.8e-09 | max|est-lavaan| 1.0e-07 []
+refit on 500 rows: n_obs=500 SE(lam_a)=0.046187 (lavaan N=500: 0.046187)
+two-indicator SE: [nan nan] [nan nan] ['The model is not identified (4 free covariance-structure par', 'The model is not locally identified at the solution (informa']
+oblimin gamma=.5: max|L-GPA|=5.11e-15 max|Phi-GPA|=4.44e-16  Phi offdiag=[0.8373 0.878  0.8246]

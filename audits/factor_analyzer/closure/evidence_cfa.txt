@@ -1,0 +1,24 @@
+== repo fixtures vs lavaan ==
+test11    conv=True it= 7 kkt=4e-13 |Sig-lav|=4.4e-07 |lam|=6.3e-07 psi=1.3e-06 SE=1.7e-07 dlogL=-3.6e-11 dAIC=-2.9e-11 dBIC=2.5e-11 k=25/lav25/rank25  warn=[]
+test12    conv=True it=10 kkt=8e-13 |Sig-lav|=6.8e-06 |lam|=2.2e-06 psi=7.7e-06 SE=3.6e-07 dlogL=-4.2e-10 dAIC=8.4e-10 dBIC=8.1e-10 k=17/lav17/rank17  warn=[]
+test13    conv=True it=18 kkt=3e-13 |Sig-lav|=1.3e-04 |lam|=7.6e-06 psi=7.4e-05 SE=1.2e-05 dlogL=1.5e-10 dAIC=-2.9e-10 dBIC=-2.9e-10 k=30/lav30/rank30  warn=[]
+test14    conv=True it=15 kkt=5e-13 |Sig-lav|=4.0e-06 |lam|=1.7e-06 psi=2.3e-06 SE=1.2e-07 dlogL=6.5e-08 dAIC=-1.3e-07 dBIC=-1.3e-07 k=123/lav123/rank123  warn=[]
+== special fixtures vs lavaan ==
+phi       conv=True it= 4 kkt=2e-17 |Sig-lav|=5.6e-09 |lam|=2.5e-09 psi=2.1e-09 SE=2.2e-10 dlogL=-4.1e-12 dAIC=-1.8e-12 dBIC=-4.5e-12 k=19/lav19/rank19  warn=['The estimated factor correlation matrix is not positive definite.']
+hey       conv=True it=224 kkt=1e-31 |Sig-lav|=5.9e-08 |lam|=2.8e-04 psi=5.3e-03 SE=7.7e-01 dlogL=-1.8e-12 dAIC=3.6e-12 dBIC=-4.5e-13 k=9/lav9/rank9  warn=['Some estimated error variances are negative (Heywood case).', 'The information matrix is ill-conditioned (condition number 2.7e+12); ']
+hey closed form: |lam-(sqrt90,.3/sqrt90,.3/sqrt90)|=5.3e-13 |psi_a+89|=1.0e-11
+heybound  conv=True it= 6 kkt=5e-19 |Sig-lav|=2.7e-07 |lam|=1.3e-07 psi=1.5e-08 SE=5.5e-09 dlogL=3.0e-10 dAIC=-6.1e-10 dBIC=-6.0e-10 k=9/lav9/rank9  warn=['Some parameters are on a bound; their standard errors are set to zero ']
+heybound vs oracle(psi_a fixed at bound): 9.8e-09 ; KKT: dF/dpsi_a=1.962e-02 (>0 required), |free grad|=6.7e-10
+bounded, rescaled data D=(2,.5,3): max rel |est - D-transform| = 8.9e-16
+== non-identified ridge ==
+conv True lam [0.     0.5477 0.5477] SE lam [8.49800000e-02 4.51320972e+05 4.51320972e+05] SE psi [8.16500000e-02 4.94397357e+05 4.94397357e+05]
+  warnings: ['The information matrix is ill-conditioned (condition number 3.8e+14); '] rank count 9 nominal 9.0
+  estimable SEs vs reduced-inverse oracle: lam_a 0.0e+00 psi_a 0.0e+00
+== scale family & equivariance ==
+  D-scaled it=10 conv=True max rel err vs oracle=1.6e-06 dlogL=-9.0e-11 |oracle grad|=1.2e-06
+  c=1      it=10 conv=True max rel err vs oracle=1.6e-06 dlogL=-9.0e-11 |oracle grad|=5.2e-07
+  c=0.5    it=10 conv=True max rel err vs oracle=1.6e-06 dlogL=-9.0e-11 |oracle grad|=1.4e-06
+  c=0.27   it=10 conv=True max rel err vs oracle=1.6e-06 dlogL=-9.0e-11 |oracle grad|=4.9e-06
+  c=0.1    it=10 conv=True max rel err vs oracle=1.6e-06 dlogL=-9.0e-11 |oracle grad|=3.6e-05
+  c=0.01   it=10 conv=True max rel err vs oracle=1.6e-06 dlogL=-9.1e-11 |oracle grad|=3.6e-03
+  c=10     it=10 conv=True max rel err vs oracle=1.6e-06 dlogL=-9.3e-11 |oracle grad|=5.2e-07

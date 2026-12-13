@@ -1,0 +1,433 @@
+Common subdirectories: /home/claude/src/factor_analyzer/factor_analyzer/__pycache__ and factor_analyzer/__pycache__
+diff -u /home/claude/src/factor_analyzer/factor_analyzer/confirmatory_factor_analyzer.py factor_analyzer/confirmatory_factor_analyzer.py
+--- /home/claude/src/factor_analyzer/factor_analyzer/confirmatory_factor_analyzer.py	2026-12-13 04:40:50.667653715 +0300
++++ factor_analyzer/confirmatory_factor_analyzer.py	2026-12-13 05:11:15.456587364 +0300
+@@ -13,7 +13,6 @@
+ import numpy as np
+ import pandas as pd
+ from scipy.linalg import block_diag
+-from scipy.optimize import minimize
+ from sklearn.base import BaseEstimator, TransformerMixin
+ from sklearn.utils import check_array
+ from sklearn.utils.validation import check_is_fitted
+@@ -427,7 +426,7 @@
+         n_obs=None,
+         is_cov_matrix=False,
+         bounds=None,
+-        max_iter=200,
++        max_iter=1000,
+         tol=None,
+         impute="median",
+         disp=True,
+@@ -606,21 +605,16 @@
+             + error_varcov_init
+         )
+ 
+-        with np.errstate(all="ignore"):
+-            error = -(
+-                ((-self.n_obs * self.model.n_variables / 2) * np.log(2 * np.pi))
+-                - (self.n_obs / 2)
+-                * (
+-                    np.log(np.linalg.det(sigma_theta))
+-                    + np.trace(cov_mtx.dot(np.linalg.inv(sigma_theta)))
+-                )
+-            )
+-
+-            # make sure the error is greater than or
+-            # equal to zero before we return it; we
+-            # do not do this for the Bollen approach
+-            error = 0.0 if error < 0.0 else error
+-
++        try:
++            chol = np.linalg.cholesky(sigma_theta)
++        except np.linalg.LinAlgError:
++            return np.inf  # -logL is defined only for positive-definite sigma
++        # -logL; it is not bounded below by zero, so it must not be clipped
++        error = (self.n_obs / 2) * (
++            self.model.n_variables * np.log(2 * np.pi)
++            + 2 * np.log(np.diag(chol)).sum()
++            + np.trace(np.linalg.solve(sigma_theta, cov_mtx))
++        )
+         return error
+ 
+     def fit(self, X, y=None):
+@@ -677,6 +671,8 @@
+             )
+ 
+         if isinstance(X, pd.DataFrame):
++            if self.model.variable_names is not None and not self.is_cov_matrix:
++                X = X[list(self.model.variable_names)]
+             X = X.values
+ 
+         # now check the array, and make sure it
+@@ -693,7 +689,10 @@
+             # data = data[variable_names].copy()
+             # get the number of observations from the data, if `n_obs` not passed;
+             # then, calculate the covariance matrix from the data set
+-            self.n_obs = X.shape[0] if self.n_obs is None else self.n_obs
++            # re-infer N on every fit unless the user supplied it
++            if self.n_obs is None or getattr(self, "_n_obs_inferred", False):
++                self.n_obs = X.shape[0]
++                self._n_obs_inferred = True
+             self.mean_ = np.mean(X, axis=0)
+             cov_mtx = cov(X)
+         else:
+@@ -707,77 +706,159 @@
+ 
+         self.cov_ = cov_mtx.copy()
+ 
+-        # we initialize all of the arrays, setting the covariances
+-        # lower than the expected variances, and the loadings to 1 or 0
+-        loading_init = self.model.loadings
+-        error_vars_init = np.full((self.model.n_variables, 1), 0.5)
+-        factor_vars_init = np.full((self.model.n_factors, 1), 1.0)
+-        factor_covs_init = np.full((self.model.n_lower_diag, 1), 0.05)
+-
+-        # we merge all of the arrays into a single 1d vector
+-        x0 = self._combine(
+-            loading_init,
+-            error_vars_init,
+-            factor_vars_init,
+-            factor_covs_init,
+-            self.model.n_factors,
+-            self.model.n_variables,
+-            self.model.n_lower_diag,
+-        )
++        self._fit_fisher_scoring(cov_mtx)
++        return self
+ 
+-        # if the bounds argument is None, then we initialized the
+-        # boundaries to (None, None) for everything except factor covariances;
+-        # at some point in the future, we may update this to place limits
+-        # on the loading matrix boundaries, too, but the case in R and SAS
+-        if self.bounds is not None:
+-            error_msg = (
+-                "The length of `bounds` must equal the length of your "
+-                "input array `x0`: {} != {}.".format(len(self.bounds), len(x0))
++    def _identified_bounds(self, scale, mask, lower):
++        """Map ``bounds`` (laid out like ``x0``) onto (free loadings, error variances, factor correlations)."""
++        p, m = mask.shape
++        n_load, n_cor = int(mask.sum()), len(lower[0])
++        lo = np.full(n_load + p + n_cor, -np.inf)
++        hi = np.full(n_load + p + n_cor, np.inf)
++        if self.bounds is None:
++            return lo, hi
++        n_x0 = p * m + p + m + self.model.n_lower_diag
++        error_msg = (
++            "The length of `bounds` must equal the length of your "
++            "input array `x0`: {} != {}.".format(len(self.bounds), n_x0)
++        )
++        assert len(self.bounds) == n_x0, error_msg
++        b = np.array(
++            [[-np.inf if l is None else l, np.inf if u is None else u] for l, u in self.bounds],
++            dtype=float,
++        )
++        idx = np.arange(p * m).reshape((p, m), order="F")
++        rows = np.nonzero(mask.T)[1]
++        lo[:n_load], hi[:n_load] = (b[idx.T[mask.T]] / scale[rows, None]).T
++        lo[n_load:n_load + p], hi[n_load:n_load + p] = (b[p * m:p * m + p] / scale[:, None] ** 2).T
++        fv = b[p * m + p:p * m + p + m]
++        if np.any((fv[:, 0] > 1) | (fv[:, 1] < 1)):
++            warnings.warn("Factor variances are fixed at 1 (standardized latent variables); their bounds are ignored.")
++        pos = merge_variance_covariance(np.zeros(m), np.arange(n_cor)).astype(int)
++        cb = b[p * m + p + m:][pos[lower]]
++        lo[n_load + p:], hi[n_load + p:] = cb[:, 0], cb[:, 1]
++        return lo, hi
++
++    def _fit_fisher_scoring(self, cov_mtx):
++        """
++        Maximum likelihood by (projected) Fisher scoring.
++
++        Parameters are the identified ones: free loadings, error variances and
++        factor correlations (factor variances fixed at 1). The optimization runs on
++        the standardized moments, which makes it exactly scale equivariant; every
++        accepted iterate has a positive-definite implied covariance matrix.
++        """
++        p, m = self.model.n_variables, self.model.n_factors
++        mask = self.model.loadings == 1
++        lower = np.tril_indices(m, -1)
++        n_load, n_cor = int(mask.sum()), len(lower[0])
++        scale = np.sqrt(np.diag(cov_mtx))
++        corr_mtx = cov_mtx / np.outer(scale, scale)
++        lo, hi = self._identified_bounds(scale, mask, lower)
++
++        def unpack(t):
++            loadings = np.zeros((p, m))
++            loadings.T[mask.T] = t[:n_load]
++            phi = np.eye(m)
++            phi[lower] = t[n_load + p:]
++            phi.T[lower] = t[n_load + p:]
++            return loadings, t[n_load:n_load + p], phi
++
++        def evaluate(t):
++            loadings, psi, phi = unpack(t)
++            sigma = loadings @ phi @ loadings.T + np.diag(psi)
++            try:
++                chol = np.linalg.cholesky(sigma)
++            except np.linalg.LinAlgError:
++                return np.inf, None, None
++            sigma_inv = np.linalg.inv(sigma)
++            fval = 2 * np.log(np.diag(chol)).sum() + np.sum(sigma_inv * corr_mtx)
++            lp = loadings @ phi
++            dsig = []
++            for j in range(m):
++                for i in np.nonzero(mask[:, j])[0]:
++                    e = np.zeros((p, p))
++                    e[i] += lp[:, j]
++                    e[:, i] += lp[:, j]
++                    dsig.append(e)
++            for i in range(p):
++                e = np.zeros((p, p))
++                e[i, i] = 1.0
++                dsig.append(e)
++            for j, k in zip(*lower):
++                dsig.append(np.outer(loadings[:, j], loadings[:, k]) + np.outer(loadings[:, k], loadings[:, j]))
++            dsig = np.array(dsig)
++            w = sigma_inv - sigma_inv @ corr_mtx @ sigma_inv
++            grad = np.einsum("ij,aij->a", w, dsig)  # dF/dtheta
++            a = sigma_inv @ dsig
++            fisher = np.einsum("aij,bji->ab", a, a)  # E[d2F] = 2 x per-observation information
++            return fval, grad, fisher
++
++        t = np.clip(np.r_[np.ones(n_load), np.full(p, 0.5), np.full(n_cor, 0.05)], lo, hi)
++        fval, grad, fisher = evaluate(t)
++        if not np.isfinite(fval):
++            raise ValueError("The starting values (within `bounds`) do not give a positive-definite covariance matrix.")
++        tol = 1e-12 if self.tol is None else self.tol
++        self.converged_, self.n_iter_, failed = False, 0, False
++        for self.n_iter_ in range(self.max_iter + 1):
++            eps = min(1e-8, np.abs(t - np.clip(t - grad, lo, hi)).max())
++            act = ((t <= lo + eps) & (grad > 0)) | ((t >= hi - eps) & (grad < 0))
++            free = ~act
++            step = np.zeros_like(t)
++            step[free] = -np.linalg.lstsq(fisher[np.ix_(free, free)], grad[free], rcond=None)[0]
++            step[act] = -grad[act] / np.diag(fisher)[act]
++            self.kkt_residual_ = -grad[free] @ step[free] + grad[act] @ (t[act] - np.clip(t + step, lo, hi)[act])
++            if self.kkt_residual_ < tol:
++                self.converged_ = True
++                break
++            if self.n_iter_ == self.max_iter:
++                break
++            alpha = 1.0
++            while True:
++                t_new = np.clip(t + alpha * step, lo, hi)
++                f_new, g_new, h_new = evaluate(t_new)
++                if f_new <= fval + 1e-4 * min(grad @ (t_new - t), 0.0):
++                    break
++                alpha /= 2
++                if alpha < 2.0**-50:
++                    failed = True
++                    break
++            if failed:
++                break
++            t, fval, grad, fisher = t_new, f_new, g_new, h_new
++        if not self.converged_:
++            warnings.warn(
++                "The optimization routine failed to converge "
++                f"({'line search failed' if failed else 'max_iter reached'}; "
++                f"KKT residual {self.kkt_residual_:.2e} > tol {tol:.0e})."
+             )
+-            assert len(self.bounds) == len(x0), error_msg
+-
+-        # fit the actual model using L-BFGS algorithm;
+-        # the constraints are set inside the objective function,
+-        # so that we can avoid using linear programming methods (e.g. SLSQP)
+-        res = minimize(
+-            self._objective,
+-            x0.flatten(),
+-            method="L-BFGS-B",
+-            options={"maxiter": self.max_iter, "disp": self.disp},
+-            bounds=self.bounds,
+-            args=(cov_mtx, self.model.loadings),
+-        )
+-
+-        # if the optimizer failed to converge, print the message
+-        if not res.success:
++        rank = np.linalg.matrix_rank(fisher[np.ix_(~act, ~act)])
++        if rank < (~act).sum():
++            warnings.warn(f"The model is not locally identified at the solution (information rank {rank} < {(~act).sum()} free parameters).")
++        at_bound = act & ((t <= lo) | (t >= hi))
++        self._constrained_ = (lo == hi) | at_bound
++        if np.any(at_bound & (lo < hi)):
+             warnings.warn(
+-                f"The optimization routine failed to converge: {str(res.message)}"
++                "Some parameters are on a bound; their standard errors are set to zero and the "
++                "others are computed treating them as fixed (boundary asymptotics are non-standard)."
+             )
+-
+-        # we split all the 1d array back into the set of original arrays
+-        (loadings_res, error_vars_res, factor_vars_res, factor_covs_res) = self._split(
+-            res.x, self.model.n_factors, self.model.n_variables, self.model.n_lower_diag
++        loadings, psi, phi = unpack(t)
++        self.loadings_ = loadings * scale[:, None]
++        self.error_vars_ = (psi * scale**2)[:, None]
++        self.factor_varcovs_ = phi
++        if np.any(psi < 0):
++            warnings.warn("Some estimated error variances are negative (Heywood case).")
++        if np.linalg.eigvalsh(phi).min() <= 0:
++            warnings.warn("The estimated factor correlation matrix is not positive definite.")
++        sigma = self.get_model_implied_cov()
++        self.log_likelihood_ = -(self.n_obs / 2) * (
++            p * np.log(2 * np.pi) + np.linalg.slogdet(sigma)[1] + np.trace(np.linalg.solve(sigma, cov_mtx))
+         )
+-
+-        # we combine the factor covariances and variances into
+-        # a single variance-covariance matrix to make things easier,
+-        # but also check to make see if anything was fixed
+-        factor_varcovs_res = merge_variance_covariance(factor_vars_res, factor_covs_res)
+-        with np.errstate(all="ignore"):
+-            factor_varcovs_res = covariance_to_correlation(factor_varcovs_res)
+-
+-        self.loadings_ = loadings_res
+-        self.error_vars_ = error_vars_res
+-        self.factor_varcovs_ = factor_varcovs_res
+-
+-        # we also calculate the log-likelihood, AIC, and BIC
+-        self.log_likelihood_ = -res.fun
+-        self.aic_ = 2 * res.fun + 2 * (x0.shape[0] + self.model.n_variables)
++        # free: loadings, error variances, factor correlations, (saturated) intercepts
++        n_free = n_load + p + n_cor + p
++        self.aic_ = -2 * self.log_likelihood_ + 2 * n_free
+         if self.n_obs is not None:
+-            self.bic_ = 2 * res.fun + np.log(self.n_obs) * (
+-                x0.shape[0] + self.model.n_variables
+-            )
+-        return self
++            self.bic_ = -2 * self.log_likelihood_ + np.log(self.n_obs) * n_free
+ 
+     def transform(self, X):
+         """
+@@ -1089,6 +1170,8 @@
+ 
+         # get get the implied covariance, invert it, and take the Kronecker product
+         sigma = self.get_model_implied_cov()
++        if np.linalg.eigvalsh(sigma).min() <= 0:
++            raise ValueError("The model-implied covariance matrix is not positive definite.")
+         sigma_inv = np.linalg.inv(sigma)
+         sigma_inv_kron = np.kron(sigma_inv, sigma_inv)
+ 
+@@ -1105,12 +1188,42 @@
+ 
+         # calculate the fisher information matrix
+         information = delta.T.dot(h1_information).dot(delta)
+-        information = (1 / self.n_obs) * np.linalg.inv(information)
+-
+-        # calculate the standard errors from the diagonal of the
+-        # information / cov matrix; also take the absolute value,
+-        # just in case anything is negative
+-        se = np.sqrt(np.abs(np.diag(information)))
++        # identification-aware inversion, in the scale-free (standardized) parametrization
++        p = self.model.n_variables
++        n_par = information.shape[0]
++        constrained = np.r_[getattr(self, "_constrained_", np.zeros(n_par - p, bool)), np.zeros(p, bool)]
++        scale = np.sqrt(np.diag(self.cov_))
++        rows = np.nonzero((self.model.loadings == 1).T)[1]
++        a = np.r_[scale[rows], scale**2, np.ones(self.model.n_lower_diag), scale]
++        keep = ~constrained
++        info_std = (a[keep, None] * information[np.ix_(keep, keep)]) * a[keep]
++        evals, evecs = np.linalg.eigh(info_std)
++        rank_tol = evals.max() * info_std.shape[0] * np.finfo(float).eps
++        null = evecs[:, evals <= rank_tol]
++        pos = evals > rank_tol
++        cov_std = (evecs[:, pos] / evals[pos]).dot(evecs[:, pos].T) / self.n_obs
++        se = np.zeros(n_par)
++        se[keep] = np.sqrt(np.diag(cov_std)) * a[keep]
++        n_cov_free = int(keep[: n_par - p].sum())
++        if n_cov_free > p * (p + 1) // 2:
++            warnings.warn(
++                f"The model is not identified ({n_cov_free} free covariance-structure parameters > "
++                f"{p * (p + 1) // 2} variances and covariances); standard errors are NaN."
++            )
++            se[: n_par - p] = np.nan
++        elif null.shape[1]:
++            warnings.warn(
++                f"The information matrix is singular (rank deficiency {null.shape[1]}): "
++                "the model is not locally identified; non-estimable standard errors are NaN."
++            )
++            bad = np.zeros(n_par, bool)
++            bad[keep] = np.linalg.norm(null, axis=1) > np.sqrt(np.finfo(float).eps)
++            se[bad] = np.nan
++        elif evals.max() / evals.min() > 1 / np.sqrt(np.finfo(float).eps):
++            warnings.warn(
++                f"The information matrix is ill-conditioned (condition number "
++                f"{evals.max() / evals.min():.1e}); standard errors may be unreliable."
++            )
+ 
+         # get the indexes for the standard errors
+         # for the loadings and the errors variances;
+diff -u /home/claude/src/factor_analyzer/factor_analyzer/factor_analyzer.py factor_analyzer/factor_analyzer.py
+--- /home/claude/src/factor_analyzer/factor_analyzer/factor_analyzer.py	2026-12-13 04:40:50.667653715 +0300
++++ factor_analyzer/factor_analyzer.py	2026-12-13 04:48:17.590057127 +0300
+@@ -702,6 +702,8 @@
+             variance = self._get_factor_variance(loadings)[0]
+             new_order = list(reversed(np.argsort(variance)))
+             loadings = loadings[:, new_order].copy()
++            if phi is not None:
++                phi = phi[np.ix_(new_order, new_order)].copy()
+ 
+             # if the structure matrix exists, reorder
+             if structure is not None:
+@@ -863,7 +865,11 @@
+         # meets all of our expected criteria
+         check_is_fitted(self, "loadings_")
+         loadings = self.loadings_.copy()
+-        communalities = (loadings**2).sum(axis=1)
++        if self.phi_ is not None:
++            # h2 = diag(L Phi L'): rotation-invariant
++            communalities = np.einsum("ij,jk,ik->i", loadings, self.phi_, loadings)
++        else:
++            communalities = (loadings**2).sum(axis=1)
+         return communalities
+ 
+     def get_uniquenesses(self):
+diff -u /home/claude/src/factor_analyzer/factor_analyzer/rotator.py factor_analyzer/rotator.py
+--- /home/claude/src/factor_analyzer/factor_analyzer/rotator.py	2026-12-13 04:40:50.667653715 +0300
++++ factor_analyzer/rotator.py	2026-12-13 05:08:38.820897978 +0300
+@@ -115,7 +115,7 @@
+         method="varimax",
+         normalize=True,
+         power=4,
+-        kappa=0,
++        kappa=None,
+         gamma=0,
+         delta=0.01,
+         max_iter=500,
+@@ -197,7 +197,7 @@
+         X = np.dot(loadings**2, np.eye(loadings.shape[1]) != 1)
+         if self.gamma != 0:
+             p = loadings.shape[0]
+-            X = np.diag(np.full(1, p)) - np.dot(np.zeros((p, p)), X)
++            X = np.dot(np.eye(p) - self.gamma / p * np.ones((p, p)), X)
+         gradient = loadings * X
+         criterion = np.sum(loadings**2 * X) / 4
+         return {"grad": gradient, "criterion": criterion}
+@@ -241,24 +241,25 @@
+         """
+         p, k = loadings.shape
+ 
++        kappa = k / (2 * p) if self.kappa is None else self.kappa  # equamax
+         N = np.ones(k) - np.eye(k)
+         M = np.ones(p) - np.eye(p)
+ 
+         loadings_squared = loadings**2
+         f1 = (
+-            (1 - self.kappa)
++            (1 - kappa)
+             * np.sum(np.diag(np.dot(loadings_squared.T, np.dot(loadings_squared, N))))
+             / 4
+         )
+         f2 = (
+-            self.kappa
++            kappa
+             * np.sum(np.diag(np.dot(loadings_squared.T, np.dot(M, loadings_squared))))
+             / 4
+         )
+ 
+-        gradient = (1 - self.kappa) * loadings * np.dot(
++        gradient = (1 - kappa) * loadings * np.dot(
+             loadings_squared, N
+-        ) + self.kappa * loadings * np.dot(M, loadings_squared)
++        ) + kappa * loadings * np.dot(M, loadings_squared)
+ 
+         criterion = f1 + f2
+         return {"grad": gradient, "criterion": criterion}

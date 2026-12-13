@@ -1,0 +1,4 @@
+FAILED tests/test_expected_confirmatory_factor_analyzer.py::TestConfirmatoryFactorAnalysis::test_11_cfa
+FAILED tests/test_expected_rotator.py::TestRotator::test_07_equamax_minres_2_factors
+FAILED tests/test_expected_rotator.py::TestRotator::test_07_oblimin_minres_2_factors_gamma
+3 failed, 98 passed, 6 warnings in 6.35s

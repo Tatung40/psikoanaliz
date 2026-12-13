@@ -1,0 +1,28 @@
+## t_scale.py (original de933d2)
+ c     | max|est-oracle| | pkg logL      oracle logL    | converged
+     1 | 6.63e-05        |   -3146.3088   -3146.3088 | True
+     2 | 3.92e-04        |   -4809.8621   -4809.8621 | True
+     3 | 2.22e-03        |   -5782.9783   -5782.9783 | True
+   0.5 | 2.15e-01        |      -0.0000   -1482.7556 | True
+   0.2 | 6.82e-01        |      -0.0000     716.3422 | True
+   0.1 | 7.45e-01        |      -0.0000    2379.8954 | True
+  0.01 | 7.95e-01        |      -0.0000    7906.0996 | True
+## t_mech.py (original de933d2)
+c=0.5: phi21=0.315 eig(Sigma_hat)=[-0.0333 -0.0138  0.0858  0.1092  0.3648  0.6427] sign det=+1 unclipped -logL=-3060.9  psi_min=-0.0505
+c=0.1: phi21=0.077 eig(Sigma_hat)=[-2.3000e-03 -1.7000e-03 -1.7000e-03 -1.1000e-03  1.7635e+00  2.0575e+00] sign det=+1 unclipped -logL=-5595.9  psi_min=-0.0025
+## t_se.py (original de933d2)
+free=13 SE max rel err=2.2e-16 | logL pkg -3146.309 oracle -3146.309 | AIC pkg 6346.62 correct 6330.62 | k_pkg=27 k=19
+free=14 SE max rel err=4.4e-16 | logL pkg -3145.414 oracle -3145.414 | AIC pkg 6344.83 correct 6330.83 | k_pkg=27 k=20
+## t_perm.py (original de933d2)
+spec.variable_names: ['a', 'c', 'e', 'b', 'd', 'f']
+mask rows: [1 1 1 0 0 0]
+pkg logL -3217.522
+intended model         oracle logL -3146.309
+model actually fitted  oracle logL -3217.522
+## t_efa.py (original de933d2)
+None      | max|h2_pkg-h2_psych|=0.0000 | chi2=  4.3131 df=12
+varimax   | max|h2_pkg-h2_psych|=0.0000 | chi2=  4.3131 df=12
+oblimin   | max|h2_pkg-h2_psych|=0.1753 | chi2= 22.8475 df=12 | phi_ lower=[0.3025 0.5356 0.1769] vs implied-by-structure_=[0.5356 0.3025 0.1769] | max|diag(L Phi_ L')-h2_psych|=0.0746 | max|diag(L Phi_impl L')-h2_psych|=9.0e-06
+promax    | max|h2_pkg-h2_psych|=0.1790 | chi2= 24.2293 df=12 | phi_ lower=[0.3243 0.5617 0.1823] vs implied-by-structure_=[0.5617 0.3243 0.1823] | max|diag(L Phi_ L')-h2_psych|=0.0767 | max|diag(L Phi_impl L')-h2_psych|=9.0e-06
+quartimin | max|h2_pkg-h2_psych|=0.1753 | chi2= 22.8475 df=12 | phi_ lower=[0.3025 0.5356 0.1769] vs implied-by-structure_=[0.5356 0.3025 0.1769] | max|diag(L Phi_ L')-h2_psych|=0.0746 | max|diag(L Phi_impl L')-h2_psych|=9.0e-06
+## clipping threshold of restricted optimum in scale family: c* = exp(logL(1)/(N p)) = 0.2695606112358428
