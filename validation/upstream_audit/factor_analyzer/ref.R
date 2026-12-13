@@ -1,0 +1,40 @@
+library(lavaan)
+x=read.csv("main/tests/data/test11.csv")
+y=read.csv("main/tests/data/test03.csv")
+saveM=function(a,f)write.table(a,f,row.names=FALSE,col.names=FALSE)
+for(i in c('full','small','half','under','near')){
+ z=switch(i,full=x,small=x[,1:4]/10,half=x[1:500,1:4],under=x[,1:2],near=transform(x[,1:4],V4=V3+.1*V4))
+ m=switch(i,full="a=~V1+V2+V3+V4;b=~V5+V6+V7+V8",under="a=~V1+V2","a=~V1+V2+V3+V4")
+ if(i=='small'){m=as.data.frame(lavaanify(m,auto=TRUE,std.lv=TRUE,meanstructure=TRUE,int.ov.free=TRUE));m$lower=-Inf;m$lower[m$op=='~~' & m$lhs!='a']=.005}
+ a=cfa(m,z,estimator="ML",likelihood="normal",std.lv=TRUE,meanstructure=TRUE,information="expected")
+ stopifnot(lavInspect(a,"converged"))
+ if(i=="small") print(subset(parTable(a),op=="~~",select=c(lhs,lower,est)))
+ if(i=="near")print(diag(inspect(a,"est")$theta))
+ print(i);print(fitMeasures(a,c('logl','aic','bic','chisq','df','npar')))
+ print(eigen(fitted(a)$cov)$values)
+ saveM(c(logLik(a),AIC(a),BIC(a),as.vector(fitted(a)$cov),as.vector(inspect(a,"se")$lambda),diag(inspect(a,"se")$theta)),i)
+}
+L=as.matrix(read.table("L"))
+for(g in c(0,0.5,-1)){
+ a=GPArotation::oblimin(L,gam=g,normalize=FALSE,eps=1e-5,maxit=500)
+ saveM(a$loadings,paste0("pat",g));saveM(a$Phi,paste0("phi",g))
+ if(g==0) saveM(psych::factor.scores(y,unclass(a$loadings),Phi=a$Phi,method="Thurstone")$scores*sqrt(nrow(y)/(nrow(y)-1)),"scores")
+}
+saveM(stats::varimax(L,normalize=TRUE,eps=1e-5)$loadings,"varimax")
+a=cfa('a=~0.8*V1+V2+V3+V4',x[,1:4],std.lv=TRUE,meanstructure=TRUE,information='expected')
+print(fitMeasures(a,c('logl','aic','bic','chisq','df','npar')))
+saveM(c(logLik(a),AIC(a),BIC(a),as.vector(fitted(a)$cov),as.vector(inspect(a,"se")$lambda),diag(inspect(a,"se")$theta)),"fixed")
+print(inspect(a,"se")$lambda)
+z=transform(x[,1:4],V4=V3+.1*V4)
+m=as.data.frame(lavaanify("a=~V1+V2+V3+V4",auto=TRUE,std.lv=TRUE,meanstructure=TRUE,int.ov.free=TRUE))
+m$lower=-Inf
+m$lower[m$op=="~~" & m$lhs!="a"]=.005
+a=cfa(m,z,std.lv=TRUE,meanstructure=TRUE,estimator="ML",likelihood="normal")
+stopifnot(lavInspect(a,"converged"),lavInspect(a,"post.check"))
+saveM(c(logLik(a),coef(a)[1:8]),"bounded")
+print(logLik(a));print(coef(a))
+b=factanal(y,3,rotation="none",control=list(lower=.005))
+saveM(c(b$STATISTIC,b$dof,b$PVAL),"suff")
+print(c(b$STATISTIC,b$dof,b$PVAL))
+print(sessionInfo())
+for(k in c(0,3/24))saveM(GPArotation::cfT(L,kappa=k,normalize=FALSE,eps=1e-5,maxit=500)$loadings,paste0("cf",k))

@@ -1,0 +1,8 @@
+--- a/factor_analyzer/factor_analyzer.py
++++ b/factor_analyzer/factor_analyzer.py
+@@ -707,4 +707,5 @@
+             if structure is not None:
+                 structure = structure[:, new_order].copy()
++                phi = phi[np.ix_(new_order, new_order)]
+ 
+         self.phi_ = phi

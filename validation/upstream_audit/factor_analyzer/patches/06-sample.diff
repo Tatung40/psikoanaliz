@@ -1,0 +1,45 @@
+--- a/factor_analyzer/confirmatory_factor_analyzer.py
++++ b/factor_analyzer/confirmatory_factor_analyzer.py
+@@ -609,6 +609,6 @@
+         with np.errstate(all="ignore"):
+             error = -(
+-                ((-self.n_obs * self.model.n_variables / 2) * np.log(2 * np.pi))
+-                - (self.n_obs / 2)
++                ((-self.n_obs_ * self.model.n_variables / 2) * np.log(2 * np.pi))
++                - (self.n_obs_ / 2)
+                 * (
+                     np.log(np.linalg.det(sigma_theta))
+@@ -689,5 +689,5 @@
+             # get the number of observations from the data, if `n_obs` not passed;
+             # then, calculate the covariance matrix from the data set
+-            self.n_obs = X.shape[0] if self.n_obs is None else self.n_obs
++            self.n_obs_ = X.shape[0] if self.n_obs is None else self.n_obs
+             self.mean_ = np.mean(X, axis=0)
+             cov_mtx = cov(X)
+@@ -699,4 +699,5 @@
+             )
+             assert X.shape[0] == X.shape[1] == self.model.n_variables, error_msg
++            self.n_obs_ = self.n_obs
+             cov_mtx = X.copy()
+ 
+@@ -788,5 +789,5 @@
+         k = self._active.sum()
+         self.aic_ = 2 * res.fun + 2 * k
+-        self.bic_ = 2 * res.fun + np.log(self.n_obs) * k
++        self.bic_ = 2 * res.fun + np.log(self.n_obs_) * k
+         return self
+ 
+@@ -1075,5 +1076,5 @@
+         """
+         # meets all of our expected criteria
+-        check_is_fitted(self, ["loadings_", "n_obs"])
++        check_is_fitted(self, ["loadings_", "n_obs_"])
+ 
+         (
+@@ -1118,5 +1119,5 @@
+         delta = delta[:, self._active]
+         information = delta.T.dot(h1_information).dot(delta)
+-        information = (1 / self.n_obs) * np.linalg.inv(information)
++        information = (1 / self.n_obs_) * np.linalg.inv(information)
+ 
+         # calculate the standard errors from the diagonal of the

@@ -1,0 +1,13 @@
+--- a/factor_analyzer/confirmatory_factor_analyzer.py
++++ b/factor_analyzer/confirmatory_factor_analyzer.py
+@@ -762,4 +762,10 @@
+             factor_varcovs_res = covariance_to_correlation(factor_varcovs_res)
+ 
++        # A positive determinant does not imply positive definiteness.
++        implied = loadings_res @ factor_varcovs_res @ loadings_res.T
++        implied += np.diag(error_vars_res.ravel())
++        if not np.isfinite(implied).all() or not np.isfinite(res.fun):
++            raise ValueError("Nonfinite CFA solution")
++        np.linalg.cholesky(implied)
+         self.loadings_ = loadings_res
+         self.error_vars_ = error_vars_res

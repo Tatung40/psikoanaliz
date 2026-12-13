@@ -1,0 +1,13 @@
+diff --git a/factor_analyzer/rotator.py b/factor_analyzer/rotator.py
+index 03a478b..3aafbe8 100644
+--- a/factor_analyzer/rotator.py
++++ b/factor_analyzer/rotator.py
+@@ -197,7 +197,7 @@ class Rotator(BaseEstimator):
+         X = np.dot(loadings**2, np.eye(loadings.shape[1]) != 1)
+         if self.gamma != 0:
+             p = loadings.shape[0]
+-            X = np.diag(np.full(1, p)) - np.dot(np.zeros((p, p)), X)
++            X = X - self.gamma * X.mean(axis=0)
+         gradient = loadings * X
+         criterion = np.sum(loadings**2 * X) / 4
+         return {"grad": gradient, "criterion": criterion}

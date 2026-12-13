@@ -1,0 +1,12 @@
+--- a/factor_analyzer/confirmatory_factor_analyzer.py
++++ b/factor_analyzer/confirmatory_factor_analyzer.py
+@@ -617,9 +617,4 @@
+             )
+ 
+-            # make sure the error is greater than or
+-            # equal to zero before we return it; we
+-            # do not do this for the Bollen approach
+-            error = 0.0 if error < 0.0 else error
+-
+         return error
+ 

@@ -1,0 +1,10 @@
+--- a/factor_analyzer/factor_analyzer.py
++++ b/factor_analyzer/factor_analyzer.py
+@@ -864,5 +864,6 @@
+         check_is_fitted(self, "loadings_")
+         loadings = self.loadings_.copy()
+-        communalities = (loadings**2).sum(axis=1)
++        structure = loadings if self.structure_ is None else self.structure_
++        communalities = (loadings * structure).sum(axis=1)
+         return communalities
+ 

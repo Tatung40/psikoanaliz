@@ -1,0 +1,55 @@
+MASTER_INVENTORY.csv: OK
+MASTER_INVENTORY.json: OK
+Scratch evidence /tmp/tmp.nSakXj3YX9
+release.tgz: OK
+Traceback (most recent call last):
+  File "/workspace/work/evidence/validation/upstream_audit/factor_analyzer/check.py", line 65, in <module>
+full 1000 [-1.17738364e-05  2.00000235e+01  6.90775763e+01] 0.00011785715239454042 9.18743168590308e-06 0.06779943911049459 0.0678005929179095
+fixed 1000 [-4.43075805e-07  4.00000089e+00  1.38155114e+01] 2.8290371190620167e-05 0.06502770819389435 0.06502770819389435 0.0
+small 1000 [-3084.55781991  6171.11563982  6176.0233951 ] 1.03013448167573 0.016379152268600018 0.022977750785220463 0.00683735828205965
+half 1000 [-3032.67408288  6067.34816576  6080.57368721] 3.1012317063261463e-06 0.05107338920658497 0.06775089335174964 0.0958141333522285
+half 500 [-8.28458724e-09  2.00000002e+00  6.21460811e+00] 3.4404854070135826e-06 5.338252004050137e-07 0.09581417577272938 0.0958141333522285
+near 0.1 0.005422344860739155 [-3.24863107 -1.40094896  4.31483072 15.53399714] -5957.227822487272 []
+near 0 -2.477271476810895e-18 [-3.21759398 -1.48812176  4.33066242 15.05121654] -6036.130228554587 []
+under (array([[7296013.6998005 ],
+       [3632622.15109252]]), array([13920654.76446127,  3450871.87622273]))
+0 4.579669976578771e-16 [[1.         0.05696738 0.46993742]
+ [0.05696738 1.         0.02755611]
+ [0.46993742 0.02755611 1.        ]]
+0.5 0.6762689945778602 [[1. 0. 0.]
+ [0. 1. 0.]
+ [0. 0. 1.]]
+-1 0.4532143356063324 [[1. 0. 0.]
+ [0. 1. 0.]
+ [0. 0. 1.]]
+varimax 5.551115123125783e-16
+[[1.         0.05696738 0.46993742]
+ [0.05696738 1.         0.02755611]
+ [0.46993742 0.02755611 1.        ]] [[1.         0.46993742 0.05696738]
+ [0.46993742 1.         0.02755611]
+ [0.05696738 0.02755611 1.        ]]
+phi structure scores [np.float64(0.412970036635568), np.float64(2.220446049250313e-16), np.float64(5.10702591327572e-15)]
+ML None [34.72409752 33.          0.38573119]
+ML varimax [34.72409752 33.          0.38573119]
+ML oblimin [44.20547368 33.          0.09202839]
+ML promax [42.28442462 33.          0.1290654 ]
+bounded [-3.91811269e+03  3.64874671e-01  1.71447310e-01  1.03302620e+00
+  1.05953453e+00  1.94593771e+00  1.13760345e+00  7.29653187e-03
+  5.00000000e-03] max error 0.0005449845213656435
+    np.testing.assert_allclose(est,r,rtol=0,atol=.0002)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 1711, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 919, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError:
+Not equal to tolerance rtol=0, atol=0.0002
+
+Mismatched elements: 4 / 9 (44.4%)
+Max absolute difference among violations: 0.00054498
+Max relative difference among violations: 0.00081267
+ ACTUAL: array([-3.918113e+03,  3.648747e-01,  1.714473e-01,  1.033026e+00,
+        1.059535e+00,  1.945938e+00,  1.137603e+00,  7.296532e-03,
+        5.000000e-03])
+ DESIRED: array([-3.918113e+03,  3.645784e-01,  1.713988e-01,  1.032618e+00,
+        1.059118e+00,  1.946483e+00,  1.137776e+00,  7.296180e-03,
+        5.000000e-03])

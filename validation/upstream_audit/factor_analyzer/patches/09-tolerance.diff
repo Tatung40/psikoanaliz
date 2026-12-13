@@ -1,0 +1,8 @@
+--- a/factor_analyzer/confirmatory_factor_analyzer.py
++++ b/factor_analyzer/confirmatory_factor_analyzer.py
+@@ -740,4 +740,5 @@
+             x0.flatten(),
+             method="L-BFGS-B",
++            tol=self.tol,
+             options={"maxiter": self.max_iter, "disp": self.disp},
+             bounds=self.bounds,

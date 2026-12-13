@@ -1,0 +1,19 @@
+--- a/factor_analyzer/confirmatory_factor_analyzer.py
++++ b/factor_analyzer/confirmatory_factor_analyzer.py
+@@ -1118,12 +1118,13 @@
+         # calculate the fisher information matrix
+         delta = delta[:, self._active]
++        if np.linalg.matrix_rank(delta) < delta.shape[1]:
++            raise ValueError("Rank-deficient CFA derivative matrix")
+         information = delta.T.dot(h1_information).dot(delta)
+         information = (1 / self.n_obs_) * np.linalg.inv(information)
+ 
+         # calculate the standard errors from the diagonal of the
+-        # information / cov matrix; also take the absolute value,
+-        # just in case anything is negative
++        # information / covariance matrix
+         se = np.zeros(self._active.size)
+-        se[self._active] = np.sqrt(np.abs(np.diag(information)))
++        se[self._active] = np.sqrt(np.diag(information))
+ 
+         # get the indexes for the standard errors

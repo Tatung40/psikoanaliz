@@ -1,0 +1,25 @@
+name: Factor analyzer evidence
+on:
+  push:
+    branches: [audit/factor-analyzer-evidence]
+    paths:
+      - 'validation/upstream_audit/factor_analyzer/**'
+      - '.github/workflows/factor-analyzer-evidence.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    container: python:3.12-trixie
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install matched numerical engines
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends r-base-core r-cran-lavaan=0.6.19-1 r-cran-psych=2.4.12-1 r-cran-gparotation=2024.3-1-1
+          python -m pip install numpy==2.3.5 scipy==1.17.0 pandas==2.2.3 scikit-learn==1.6.1
+      - name: Replay against frozen sources
+        run: bash validation/upstream_audit/factor_analyzer/run.sh

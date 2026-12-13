@@ -1,0 +1,7 @@
+First scratch run before changing any fixture (record transcribed from observed output)
+FAIL: test_07_oblimin_minres_2_factors_gamma (test_expected_rotator.TestRotator.test_07_oblimin_minres_2_factors_gamma)
+test_expected_rotator.py line 161
+AssertionError: np.float64(0.15217391304347827) not greater than 0.95
+Ran 101 tests in 4.512s
+FAILED (failures=1)
+The later exploratory fixture replacement is excluded. The tracked upstream fixture stays frozen.

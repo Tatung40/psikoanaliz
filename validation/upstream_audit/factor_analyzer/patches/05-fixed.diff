@@ -1,0 +1,31 @@
+--- a/factor_analyzer/confirmatory_factor_analyzer.py
++++ b/factor_analyzer/confirmatory_factor_analyzer.py
+@@ -777,4 +777,14 @@
+         k = (len(self.model.loadings_free) + 2 * self.model.n_variables
+              + self.model.n_lower_diag)
++        # Delta order: free pattern, residuals, correlations, means.
++        self._active = np.ones(k, dtype=bool)
++        if self.bounds is not None:
++            offset = self.model.n_variables * self.model.n_factors
++            for j, idx in enumerate(list(self.model.loadings_free) +
++                                    list(range(offset, offset + self.model.n_variables))):
++                lo, hi = self.bounds[idx]
++                if lo is not None and lo == hi:
++                    self._active[j] = False
++        k = self._active.sum()
+         self.aic_ = 2 * res.fun + 2 * k
+         self.bic_ = 2 * res.fun + np.log(self.n_obs) * k
+@@ -1106,4 +1116,5 @@
+ 
+         # calculate the fisher information matrix
++        delta = delta[:, self._active]
+         information = delta.T.dot(h1_information).dot(delta)
+         information = (1 / self.n_obs) * np.linalg.inv(information)
+@@ -1112,5 +1123,6 @@
+         # information / cov matrix; also take the absolute value,
+         # just in case anything is negative
+-        se = np.sqrt(np.abs(np.diag(information)))
++        se = np.zeros(self._active.size)
++        se[self._active] = np.sqrt(np.abs(np.diag(information)))
+ 
+         # get the indexes for the standard errors

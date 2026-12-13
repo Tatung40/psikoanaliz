@@ -1,0 +1,17 @@
+--- a/factor_analyzer/confirmatory_factor_analyzer.py
++++ b/factor_analyzer/confirmatory_factor_analyzer.py
+@@ -774,9 +774,9 @@
+         # we also calculate the log-likelihood, AIC, and BIC
+         self.log_likelihood_ = -res.fun
+-        self.aic_ = 2 * res.fun + 2 * (x0.shape[0] + self.model.n_variables)
+-        if self.n_obs is not None:
+-            self.bic_ = 2 * res.fun + np.log(self.n_obs) * (
+-                x0.shape[0] + self.model.n_variables
+-            )
++        # Pattern, residuals, latent correlations and profiled means.
++        k = (len(self.model.loadings_free) + 2 * self.model.n_variables
++             + self.model.n_lower_diag)
++        self.aic_ = 2 * res.fun + 2 * k
++        self.bic_ = 2 * res.fun + np.log(self.n_obs) * k
+         return self
+ 
