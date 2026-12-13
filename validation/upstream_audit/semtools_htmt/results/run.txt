@@ -1,0 +1,27 @@
+== lib (expected exit: lib 1, libh 1, libp 0)
+[1] '0.5.10'
+    htmt_cor     htmt_cov    htmt2_cor    htmt2_cov 
+0.8888888889 2.6888888889 0.8888888889 0.8888888889 
+ htmt_cor  htmt_cov htmt2_cor htmt2_cov 
+     TRUE     FALSE      TRUE      TRUE 
+exit 1
+== libh (expected exit: lib 1, libh 1, libp 0)
+[1] '0.5.10.901'
+    htmt_cor     htmt_cov    htmt2_cor    htmt2_cov 
+0.8888888889 2.6888888889 0.8888888889 0.8888888889 
+ htmt_cor  htmt_cov htmt2_cor htmt2_cov 
+     TRUE     FALSE      TRUE      TRUE 
+exit 1
+== libp (expected exit: lib 1, libh 1, libp 0)
+[1] '0.5.10.901'
+    htmt_cor     htmt_cov    htmt2_cor    htmt2_cov 
+0.8888888889 0.8888888889 0.8888888889 0.8888888889 
+ htmt_cor  htmt_cov htmt2_cor htmt2_cov 
+     TRUE      TRUE      TRUE      TRUE 
+exit 0
+== unpatched HEAD vs patched on valid correlation inputs
+      A     B
+A 1.000      
+B 0.384 1.000
+identical: TRUE
+scale invariant: TRUE

@@ -1,0 +1,20 @@
+diff --git a/semTools/R/htmt.R b/semTools/R/htmt.R
+index 2242c82..19f26ab 100644
+--- a/semTools/R/htmt.R
++++ b/semTools/R/htmt.R
+@@ -108,12 +108,9 @@ htmt <- function(model, data = NULL, sample.cov = NULL, missing = "listwise",
+       stop("Missing observed variables in the covariance or correlation matrix: ",
+            paste(varnames[absent.vars], collapse = " "))
+     }
+-    diagR <- diag(sample.cov)
+-    if (max(diagR) != 1 & min(diagR) != 1) { #if covariance matrix
+-      R <- cov2cor(sample.cov[varnames, varnames])
+-    } else { # if correlation matrix
+-      R <- sample.cov[varnames, varnames]
+-    }
++    ## standardize unconditionally: a correlation matrix is left unchanged,
++    ## and a covariance matrix with some unit variance is no longer misread
++    R <- cov2cor(sample.cov[varnames, varnames])
+   }
+   if (absolute || htmt2) {
+     R <- abs(R)
