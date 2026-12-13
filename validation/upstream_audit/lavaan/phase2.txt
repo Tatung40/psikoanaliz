@@ -1,0 +1,7 @@
+This is lavaan 0.7-4.3502
+lavaan is FREE software! Please report any bugs.
+version 0.7.4.3502 
+      [,1] [,2]      [,3]
+x 2.078244    2 0.3537651
+y 2.078244    2 0.3537651
+WLSMV multigroup constrained difference under group reversal PASS

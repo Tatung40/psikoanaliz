@@ -1,0 +1,3 @@
+This is lavaan 0.7-4.3502
+lavaan is FREE software! Please report any bugs.
+equality-constrained standardized estimates, SEs, CIs under variable rescaling PASS

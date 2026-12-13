@@ -1,0 +1,37 @@
+This is lavaan 0.7-4
+lavaan is FREE software! Please report any bugs.
+version 0.7.4 
+lav_fit_cfi 1 2 observed 0.875 reference 0.8333333 
+lav_fit_cfi 2 1 observed 0.875 reference 1 
+lav_fit_cfi 1 1 observed 0.875 reference 0.875 
+lav_fit_cfi 1 2 observed 0.8333333 reference 0.8333333 
+lav_fit_rni 1 2 observed 0.875 reference 0.8333333 
+lav_fit_rni 2 1 observed 0.875 reference 1 
+lav_fit_rni 1 1 observed 0.875 reference 0.875 
+lav_fit_rni 1 2 observed 0.8333333 reference 0.8333333 
+lav_fit_tli 1 2 observed 0.75 reference 0.6666667 
+lav_fit_tli 2 1 observed 0.75 reference 1 
+lav_fit_tli 1 1 observed 0.75 reference 0.75 
+lav_fit_tli 1 2 observed 0.6666667 reference 0.6666667 
+lavaan NOTE:  
+   The sample_cov argument appears to be a correlation matrix (all variances 
+   are 1), but the correlation= argument was not specified. If the intention 
+   is to analyze a correlation matrix, use correlation = TRUE. To analyze it 
+   as a covariance matrix (and to remove this note), set correlation = FALSE 
+   explicitly.
+WLS target/baseline scaling 1 1.4142135623730949 
+       cfi cfi.robust        rni rni.robust        tli tli.robust 
+     0.891      0.891      0.891      0.891      0.837      0.837 
+sandwich HC0 PASS
+FIML observed-pattern Jacobian PASS
+lavaan NOTE:  
+   The sample_cov argument appears to be a correlation matrix (all variances 
+   are 1), but the correlation= argument was not specified. If the intention 
+   is to analyze a correlation matrix, use correlation = TRUE. To analyze it 
+   as a covariance matrix (and to remove this note), set correlation = FALSE 
+   explicitly.
+          cfi.robust rni.robust tli.robust
+original   0.8910620  0.8910620  0.8365929
+patched    0.8890337  0.8890337  0.8335505
+reference  0.8890337  0.8890337  0.8335505
+patched regression and continuity assertions PASS
