@@ -1,0 +1,37 @@
+name: Multivariate REML isolated readiness
+on:
+  push:
+    branches: ['audit/recovery42-crossed-reml']
+    paths: ['validation/recovery42_reml/readiness/*.py','validation/recovery42_reml/readiness/*.R','.github/workflows/audit-mv-readiness.yml']
+permissions:
+  contents: read
+jobs:
+  contrast:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      PYTHONPATH: .
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Confirm prospective protocol and frozen inventory
+        run: |
+          git merge-base --is-ancestor b794c6b1b03ae887d46c186620fff34fd55d2285 HEAD
+          git diff --exit-code b794c6b1b03ae887d46c186620fff34fd55d2285 -- validation/recovery42_reml/readiness/PROTOCOL.md
+          git diff --exit-code ca41df9c52996041b43a52d345e09cf8131868ac -- core ui reports validation/global_output_closure validation/gtheory_advanced
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends r-base-core python3-numpy python3-scipy python3-pandas python3-openpyxl
+      - name: Stage candidate only in disposable checkout and verify
+        run: |
+          cp validation/recovery42_reml/readiness/reml_candidate.py core/reml_candidate.py
+          /usr/bin/python3 validation/recovery42_reml/readiness/verify.py sparse zero singular
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mv-readiness
+          path: /tmp/check.json
+          if-no-files-found: warn
