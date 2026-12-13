@@ -1,0 +1,6 @@
+k=3 exact  max|h2 - diag(BPhiB')|=8.88e-16  max|gap - diag(BEB')|=1.11e-16  max|gap|=0.000  max|FF' - BPhiB'|=0.000  max|E|=0.000  g=0.866,0.693,0.577
+k=4 misfit max|h2 - diag(BPhiB')|=1.44e-15  max|gap - diag(BEB')|=1.67e-16  max|gap|=0.000  max|FF' - BPhiB'|=0.096  max|E|=0.150  g=0.649,0.921,0.548,0.539
+k=4 cross  max|h2 - diag(BPhiB')|=1.44e-15  max|gap - diag(BEB')|=1.67e-16  max|gap|=0.001  max|FF' - BPhiB'|=0.084  max|E|=0.150  g=0.649,0.921,0.548,0.539
+k=2 equal  max|h2 - diag(BPhiB')|=2.22e-16  max|gap - diag(BEB')|=5.55e-17  max|gap|=0.000  max|FF' - BPhiB'|=0.000  max|E|=0.000  g=0.707,0.707
+k=3 Heywood max|h2 - diag(BPhiB')|=7.77e-16  max|gap - diag(BEB')|=1.47e-16  max|gap|=0.004  max|FF' - BPhiB'|=0.004  max|E|=0.006  g=0.941,1.003,0.961
+worst row k=4: h2 0.49  sum sl^2 0.49 
