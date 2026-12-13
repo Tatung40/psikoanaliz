@@ -32,8 +32,11 @@ jobs:
           path: lb3
       - name: Install compiled-test dependencies once
         run: |
+          set -euo pipefail
           sudo apt-get update
-          sudo apt-get install -y gfortran r-base-dev r-cran-rcpp r-cran-rcpparmadillo r-cran-numderiv r-cran-testthat r-cran-optimx r-cran-adagio libreadline-dev libpcre2-dev libcurl4-openssl-dev libbz2-dev liblzma-dev zlib1g-dev libicu-dev libblas-dev liblapack-dev texinfo libdeflate-dev
+          sudo apt-get install -y gfortran r-base-dev r-cran-rcpp r-cran-rcpparmadillo r-cran-numderiv r-cran-testthat r-cran-optimx libreadline-dev libpcre2-dev libcurl4-openssl-dev libbz2-dev liblzma-dev zlib1g-dev libicu-dev libblas-dev liblapack-dev texinfo libdeflate-dev
+          mkdir -p evidence
+          sudo Rscript -e 'install.packages("adagio", repos="https://cloud.r-project.org", dependencies=NA); stopifnot(requireNamespace("adagio", quietly=TRUE)); cat("adagio", as.character(packageVersion("adagio")), "\\n")' 2>&1 | tee evidence/adagio-install.txt
       - name: Verify pins, prepare reversible candidates, test scoped arithmetic
         run: |
           set -euo pipefail
