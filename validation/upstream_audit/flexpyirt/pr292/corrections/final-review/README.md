@@ -1,0 +1,31 @@
+# Final independent patch review
+
+**Scoped PR READY YES**, for maintainer review of this revised integrated patch. This is not blanket closure of scoring or EM optimization.
+
+Latest PR292 was rechecked and remains be05f9f9d264b288363c2a0d7126de6156d31a5c over bc3862eb6410e0cd88a976fce857f51f1cbdee4a, open and unmerged. [Integrated patch](integrated.diff) applies cleanly to that head. It supersedes the parent corrections patch. The historical patch, fixtures and failures remain intact in commit6788b71.
+
+## Confirmed patch defects corrected
+
+1. **Infinity versus numerical ties.** Old code returned a certified minus-infinite solution with g=.5−1e−10, u=.5+1e−10, slopes(3,1), intercepts0, response(1,0). At theta1 its likelihood is .25000000002215156, above tail .25. Likelihood tolerance cannot decide existence of a finite maximum. Revised code tracks upper bounds of pruned intervals and requires the whole finite-domain bound and opposite tail bound to be <= the proposed asymptote. This has no likelihood-tolerance tie allowance. Otherwise the search is unresolved.
+2. **Subnormal derivative bounds.** A tiny-probability denominator was floored at float tiny, underestimating log derivatives. The old interval bound was violated by independently evaluated 80-digit Decimal likelihoods. New category-probability normalization preserves ratios. Seven deterministic witnesses per visited interval show no remaining violations in that probe. Curvature uses the same normalization. This is targeted falsification, not exhaustive numerical validation.
+3. **Underflowed slope signs.** Multiplying a*h erased a positive derivative sign and selected minus infinity despite a larger right limit. Sign classification now multiplies signs. The counterexample's correct plus-infinite supremum has a separate elementary proof in adversarial.py.
+4. **Asymptote cancellation.** Reconstructing a category endpoint as c+h gave zero for g=.3,u=nextafter(1,0), although the endpoint is 1.1102230246251565e−16. Both category endpoints are now formed directly. The log asymptote is correctly −36.7368005696771.
+5. **API conventions.** The earlier patch changed documented legacy infinite-score values to NaN in a preserved upstream regression. The public dispatcher now retains legacy infinite conventions when the adaptive search is unresolved, with an explicit ConvergenceWarning that they are not certified suprema. Other unresolved outputs remain NaN. Private search status remains false. Finite, bounded-search success never invokes this fallback. Thus the helper's status distinguishes proof-based search outcomes from legacy numerical conventions. The public DataFrame shape, columns and method signature are unchanged. Callers seeking certainty must handle that warning. This is an intentional warning-policy change.
+
+The initial API failure is preserved in api-before.txt. The warning is tested through the public FourPL API in warning-api.txt. The initial adversarial test conservatively expected an unresolved result in the sign-underflow case. A separate direct proof established the corrected plus-infinite result, and that test expectation was corrected. adversarial-initial.txt retains the initial failure. No upstream fixture or upstream expected value was changed.
+
+## Checks
+
+- Ruff0.17.6 lint and formatting pass for all three changed files. The initial ten lint failures are retained in lint-before.txt.
+- Mypy2.4.1 strict checking of the new module passes with imported modules followed silently. Full-source checks report exactly the same14 errors on original and corrected source in this environment, with no added/removed diagnostic messages. type-comparison.json records the comparison. Full-project typing is not green here. The environment uses the audited JAX0.8.1 and pandas2.2.3 plus the upstream-locked pandas-stubs3.1.0.261029. These baseline diagnostics are not new scientific defect claims.
+- api-final.txt reports3 unchanged upstream tests passed, covering high-SE/end conventions, the archived bimodal plateau and mirt3PL ML reference agreement. Expected unresolved-convention warnings are recorded. The last endpoint-stability change has its dedicated adversarial probe and only alters endpoint arithmetic.
+- original-narrow.txt reruns original and 1000-fold compressed modes, missing/infinite controls, budget and constant-likelihood failure. policy.txt reruns all ten finite/decrease/boundary policy cases. These pass. Projected-score arithmetic is unchanged by this review. The parent valid-boundary, failure-warning and independent posterior endpoints remain applicable.
+- The projected score is a necessary local box KKT criterion. It can accept stationary saddles or very flat points and is not a global profile certificate. EH keeps its own flag plus finite/decrease guards, without a new simplex score test. Its fixed residual tolerance remains a numerical policy. No stronger convergence claim was added.
+
+The analytic monotonic-probability and derivative bounds in ../DERIVATION.md remain valid in exact arithmetic. Float64 calculations with a fixed bound margin are not directed-rounding interval proofs. Likelihood-gap accuracy does not bound mode location in flat cases. Caps and exterior tails can remain unresolved. MAP, WLE, custom/polytomous/testlet, multidimensional and adaptive-quadrature paths remain outside this correction. The host adaptive path transfers arrays to CPU. No accelerator performance guarantee is made. Existing timing evidence is a small-case measurement, not a broad performance certification.
+
+## Reproduction and preservation
+
+Use run-review.sh with REPO pointing at the clean pinned upstream checkout, in the audited scientific environment. Ruff/mypy and pandas stubs are additionally required. No R build or reference regeneration is involved. The script clones a temporary copy and runs the indispensable checks. Stages were executed separately as archived. The untouched upstream baseline is used for the full-source typing comparison.
+
+#286 prior-accounting and #288 DIF source are preserved, as are all original tests/reference fixtures and all699 scientific inventory entries. There are no production edits, upstream messages, PRs or merges. Only evidence and proposed patches are committed to the isolated audit branch.

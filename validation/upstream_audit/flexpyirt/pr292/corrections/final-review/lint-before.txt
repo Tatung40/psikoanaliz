@@ -1,0 +1,173 @@
+I001 [*] Import block is un-sorted or un-formatted
+ --> src/flexpyirt/_ml_adaptive.py:3:1
+  |
+1 |   """Host-side interval search for independent unidimensional logistic ML scoring."""
+2 |
+3 | / import heapq
+4 | | import warnings
+5 | | import numpy as np
+6 | | from scipy.special import expit
+7 | | from scipy.optimize import minimize_scalar
+8 | | from flexpyirt.items import DichotomousKernel, FourPLKernel
+9 | | from flexpyirt.errors import ConvergenceWarning
+  | |_______________________________________________^
+help: Organize imports
+   |
+4  | import warnings
+5  +
+6  | import numpy as np
+7  + from scipy.optimize import minimize_scalar
+8  | from scipy.special import expit
+   - from scipy.optimize import minimize_scalar
+   - from flexpyirt.items import DichotomousKernel, FourPLKernel
+9  +
+10 | from flexpyirt.errors import ConvergenceWarning
+11 + from flexpyirt.items import DichotomousKernel, FourPLKernel
+12 |
+   |
+
+E741 Ambiguous variable name: `l`
+  --> src/flexpyirt/_ml_adaptive.py:58:15
+   |
+56 |         return np.where(c == 0, a * (1 - q), np.where(c + h == 0, -a * q, raw))
+57 |
+58 |     def upper(l, r):
+   |               ^
+59 |         ql, qr = expit(a * l + d), expit(a * r + d)
+60 |         dl, dr = deriv(ql), deriv(qr)
+   |
+
+B905 `zip()` without an explicit `strict=` parameter
+   --> src/flexpyirt/_ml_adaptive.py:131:19
+    |
+129 |     right_limit = f(np.inf)
+130 |     seeds = [-20.0, 20.0]
+131 |     for aj, dj in zip(a, d):
+    |                   ^^^^^^^^^
+132 |         if aj:
+133 |             seeds.extend(np.clip((np.array([-8.0, 0.0, 8.0]) - dj) / aj, -20, 20))
+    |
+help: Add explicit value for parameter `strict=`
+    |
+130 |     seeds = [-20.0, 20.0]
+    -     for aj, dj in zip(a, d):
+131 +     for aj, dj in zip(a, d, strict=False):
+132 |         if aj:
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+E741 Ambiguous variable name: `l`
+   --> src/flexpyirt/_ml_adaptive.py:141:9
+    |
+139 |     heap = []
+140 |     calls = len(seeds)
+141 |     for l, r in zip(seeds[:-1], seeds[1:]):
+    |         ^
+142 |         heapq.heappush(heap, (-upper(l, r), l, r))
+143 |     while heap and -heap[0][0] > best + tol and calls < budget:
+    |
+
+RUF007 Prefer `itertools.pairwise()` over `zip()` when iterating over successive pairs
+   --> src/flexpyirt/_ml_adaptive.py:141:17
+    |
+139 |     heap = []
+140 |     calls = len(seeds)
+141 |     for l, r in zip(seeds[:-1], seeds[1:]):
+    |                 ^^^
+142 |         heapq.heappush(heap, (-upper(l, r), l, r))
+143 |     while heap and -heap[0][0] > best + tol and calls < budget:
+    |
+help: Replace `zip()` with `itertools.pairwise()`
+    |
+9   | from flexpyirt.errors import ConvergenceWarning
+10  + import itertools
+11  |
+--------------------------------------------------------------------------------
+141 |     calls = len(seeds)
+    -     for l, r in zip(seeds[:-1], seeds[1:]):
+142 +     for l, r in itertools.pairwise(seeds):
+143 |         heapq.heappush(heap, (-upper(l, r), l, r))
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+B905 `zip()` without an explicit `strict=` parameter
+   --> src/flexpyirt/_ml_adaptive.py:141:17
+    |
+139 |     heap = []
+140 |     calls = len(seeds)
+141 |     for l, r in zip(seeds[:-1], seeds[1:]):
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+142 |         heapq.heappush(heap, (-upper(l, r), l, r))
+143 |     while heap and -heap[0][0] > best + tol and calls < budget:
+    |
+help: Add explicit value for parameter `strict=`
+    |
+140 |     calls = len(seeds)
+    -     for l, r in zip(seeds[:-1], seeds[1:]):
+141 +     for l, r in zip(seeds[:-1], seeds[1:], strict=False):
+142 |         heapq.heappush(heap, (-upper(l, r), l, r))
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+E741 Ambiguous variable name: `l`
+   --> src/flexpyirt/_ml_adaptive.py:144:12
+    |
+142 |         heapq.heappush(heap, (-upper(l, r), l, r))
+143 |     while heap and -heap[0][0] > best + tol and calls < budget:
+144 |         _, l, r = heapq.heappop(heap)
+    |            ^
+145 |         mid = l + (r - l) / 2
+146 |         v = f(mid)
+    |
+
+B905 `zip()` without an explicit `strict=` parameter
+   --> src/flexpyirt/_ml_adaptive.py:196:19
+    |
+194 |     shape = (prob.n_groups, prob.y.shape[1])
+195 |     a, d, g, u = [np.empty(shape) for _ in range(4)]
+196 |     for fam, v in zip(prob.families, xi):
+    |                   ^^^^^^^^^^^^^^^^^^^^^^
+197 |         v = np.asarray(v)
+198 |         cols = np.asarray(fam.columns)
+    |
+help: Add explicit value for parameter `strict=`
+    |
+195 |     a, d, g, u = [np.empty(shape) for _ in range(4)]
+    -     for fam, v in zip(prob.families, xi):
+196 +     for fam, v in zip(prob.families, xi, strict=False):
+197 |         v = np.asarray(v)
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+B905 `zip()` without an explicit `strict=` parameter
+   --> src/flexpyirt/_ml_adaptive.py:206:21
+    |
+204 |     results = [
+205 |         search(a[k], d[k], g[k], u[k], np.asarray(y))
+206 |         for y, k in zip(prob.y, np.asarray(prob.group))
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+207 |     ]
+208 |     failed = sum(not v[2] for v in results)
+    |
+help: Add explicit value for parameter `strict=`
+    |
+205 |         search(a[k], d[k], g[k], u[k], np.asarray(y))
+    -         for y, k in zip(prob.y, np.asarray(prob.group))
+206 +         for y, k in zip(prob.y, np.asarray(prob.group), strict=False)
+207 |     ]
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+E501 Line too long (128 > 100)
+   --> src/flexpyirt/_ml_adaptive.py:211:101
+    |
+209 |     if failed:
+210 |         warnings.warn(
+211 |             f"ML interval search unresolved for {failed} pattern(s): budget, exterior tail, boundary or high SE; returned NaN.",
+    |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+212 |             ConvergenceWarning,
+213 |             stacklevel=3,
+    |
+
+Found 10 errors.
+[*] 1 fixable with `--fix` (5 unsafe fixes available with `--fix --unsafe-fixes`).

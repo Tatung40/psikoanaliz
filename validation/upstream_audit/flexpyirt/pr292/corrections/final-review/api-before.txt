@@ -1,0 +1,42 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________ test_ml_diverged_sign_uses_theta_hat_unless_endpoint_dominates ________
+
+    def test_ml_diverged_sign_uses_theta_hat_unless_endpoint_dominates() -> None:
+        """Diverged ML uses sign(theta_hat) unless an endpoint actually exceeds f(theta_hat).
+    
+        Regression test: in 3PL, f(-20) > f(+20) holds for nearly every non-all-1 pattern because the
+        lower asymptote is finite while P(y=0) -> 0 as theta -> +inf. When a positive interior mode
+        diverges via SE > 30 with f(theta_hat) > max(f(-20), f(+20)), ML must return +inf (matching
+        mirt:::ML), not -inf. Conversely, when f(-20) strictly exceeds f(theta_hat), ML returns -inf.
+        """
+        a = [2.0, 2.0, 2.0, 2.0, 1.0]
+        g = [0.25] * 5
+        items = [f"c{j}" for j in range(1, 6)]
+        pats = pd.DataFrame(
+            [
+                [1, 1, 1, 1, 0],  # 4 easy items right, 1 very hard item wrong -> positive mode
+                [0, 0, 0, 0, 1],  # 4 easy items wrong, 1 very hard item right -> -inf dominates
+            ],
+            columns=items,
+            dtype=float,
+        )
+    
+        # At d5 = -12, the positive mode is still finite (SE < 30).
+        res_fin = _fixed_3pl(a, [1.0, 1.0, 1.0, 1.0, -12.0], g)
+        ml_fin = res_fin.score(pats, method="ML")
+        assert ml_fin["theta"].iloc[0] > 4.0 and np.isfinite(ml_fin["se"].iloc[0])
+>       assert ml_fin["theta"].iloc[1] == -np.inf and np.isnan(ml_fin["se"].iloc[1])
+E       assert (np.float64(nan) == -inf)
+E        +  where inf = np.inf
+
+tests/test_m4_scoring.py:322: AssertionError
+=============================== warnings summary ===============================
+tests/test_m4_scoring.py::test_ml_diverged_sign_uses_theta_hat_unless_endpoint_dominates
+  /workspace/work/fix292/tests/test_m4_scoring.py:320: ConvergenceWarning: ML interval search unresolved for 1 pattern(s): budget, exterior tail, boundary or high SE; returned NaN.
+    ml_fin = res_fin.score(pats, method="ML")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_m4_scoring.py::test_ml_diverged_sign_uses_theta_hat_unless_endpoint_dominates
+1 failed, 1 warning in 4.96s

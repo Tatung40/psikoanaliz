@@ -1,0 +1,14 @@
+...                                                                      [100%]
+=============================== warnings summary ===============================
+tests/test_m4_scoring.py::test_ml_diverged_sign_uses_theta_hat_unless_endpoint_dominates
+  /workspace/work/fix292/tests/test_m4_scoring.py:320: ConvergenceWarning: ML interval search unresolved for 1 pattern(s): budget, exterior tail, boundary or high SE. Legacy infinite-score conventions are retained when available; other unresolved results are NaN. These infinite scores are not certified likelihood suprema.
+    ml_fin = res_fin.score(pats, method="ML")
+
+tests/test_m4_scoring.py::test_ml_diverged_sign_uses_theta_hat_unless_endpoint_dominates
+  /workspace/work/fix292/tests/test_m4_scoring.py:326: ConvergenceWarning: ML interval search unresolved for 2 pattern(s): budget, exterior tail, boundary or high SE. Legacy infinite-score conventions are retained when available; other unresolved results are NaN. These infinite scores are not certified likelihood suprema.
+    ml_div = res_div.score(pats, method="ML")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== tests over 5 s not marked slow ========================
+     7.0s  tests/test_m4_scoring.py::test_ml_diverged_sign_uses_theta_hat_unless_endpoint_dominates
+3 passed, 2 warnings in 16.79s

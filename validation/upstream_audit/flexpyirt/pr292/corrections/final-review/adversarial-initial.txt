@@ -1,0 +1,13 @@
+old_ml near-flat (-inf, nan, True, 7)
+flexpyirt._ml_adaptive near-flat (nan, nan, False, 7)
+old_ml subnormal intervals 7 violations [(np.float64(-20.0), np.float64(-8.0), 1.2512145985965617e-08), (np.float64(-20.0), np.float64(-8.0), 1.0497285529709188e-07), (np.float64(-20.0), np.float64(-8.0), 7.881687906774459e-07)] result (np.float64(0.9667332005646223), np.float64(2.442530194818256), True, 8)
+flexpyirt._ml_adaptive subnormal intervals 37 violations [] result (np.float64(0.966732774262143), np.float64(2.44178425004702), True, 23)
+complement 1 (np.float64(2.346364764474002), np.float64(0.8378432326475088), True, 25)
+complement -1 (np.float64(2.3463647633103055), np.float64(0.8378432322767269), True, 25)
+old_ml slope-sign underflow (-inf, nan, True, 0) left limit 8e-201 right limit 1.4e-200
+flexpyirt._ml_adaptive slope-sign underflow (inf, nan, True, 5) left limit 8e-201 right limit 1.4e-200
+Traceback (most recent call last):
+  File "/workspace/work/reviewev/validation/upstream_audit/flexpyirt/pr292/corrections/final-review/adversarial.py", line 61, in <module>
+    if module is corrected: assert not result[2] and np.isnan(result[0])
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

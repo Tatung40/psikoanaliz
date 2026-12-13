@@ -1,0 +1,3 @@
+   theta  se
+0    inf NaN
+ConvergenceWarning ML interval search unresolved for 1 pattern(s): budget, exterior tail, boundary or high SE. Legacy infinite-score conventions are retained when available; other unresolved results are NaN. These infinite scores are not certified likelihood suprema.

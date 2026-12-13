@@ -1,0 +1,16 @@
+scale 1.0 score seconds 0.054031057996326126       theta        se
+0  2.346365  0.837843
+1       inf       NaN
+2      -inf       NaN
+3       NaN       NaN
+bound search (np.float64(2.346364764474002), np.float64(0.8378432326475088), True, 25)
+scale 1000.0 score seconds 0.01001532599912025       theta        se
+0  2.015971  0.000838
+1       inf       NaN
+2      -inf       NaN
+3       NaN       NaN
+bound search (np.float64(2.0159713646857895), np.float64(0.0008378432075767606), True, 25)
+mixed plateau (-inf, nan, True, 0)
+budget unresolved (nan, nan, False, 7)
+total seconds 2.239829344995087
+constant likelihood unresolved (nan, nan, False, 0)
