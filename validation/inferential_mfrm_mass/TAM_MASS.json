@@ -1,0 +1,8 @@
+{
+ "logM_base": -1.7267731690465535e-10,
+ "box": "mean [-.5,.5] x variance [.5,1.5] (archived base center -.067, .912)",
+ "max_abs_logM_box": 2.3876919617393102e-06,
+ "LR_distortion_bound": 0.002865230354087172,
+ "registered_LR_gap_gate": 1e-05,
+ "verdict": "Distortion bound exceeds gate"
+}
