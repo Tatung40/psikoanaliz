@@ -1,0 +1,229 @@
+{
+ "fixture": "validation/dif_validation_study.py (K=20, A_REF, B_REF, mu=-.5, dif=False)",
+ "registered_type1_band": [
+  0.025,
+  0.075
+ ],
+ "quadrature": "Gauss-Hermite 201",
+ "typeI": "asymptotic noncentral chi2(1) at registered N",
+ "schemes": {
+  "total_score": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "exact_sufficient_(t,s)": [
+   200,
+   207,
+   214,
+   201,
+   208,
+   215,
+   202,
+   209,
+   216,
+   203,
+   210,
+   217,
+   204,
+   211,
+   218,
+   205,
+   212,
+   219,
+   206,
+   213
+  ],
+  "lattice_round_a*10": [
+   7,
+   11,
+   15,
+   8,
+   12,
+   16,
+   8,
+   12,
+   16,
+   9,
+   13,
+   17,
+   9,
+   13,
+   17,
+   10,
+   14,
+   18,
+   10,
+   15
+  ],
+  "lattice_round_a*2": [
+   1,
+   2,
+   3,
+   2,
+   2,
+   3,
+   2,
+   2,
+   3,
+   2,
+   3,
+   3,
+   2,
+   3,
+   3,
+   2,
+   3,
+   4,
+   2,
+   3
+  ],
+  "slope_error_+-0.10_round*100": [
+   80,
+   101,
+   161,
+   66,
+   126,
+   147,
+   92,
+   112,
+   173,
+   77,
+   138,
+   158,
+   103,
+   124,
+   184,
+   89,
+   149,
+   170,
+   115,
+   135
+  ],
+  "slope_error_+-0.05_round*100": [
+   75,
+   106,
+   156,
+   71,
+   121,
+   152,
+   87,
+   117,
+   168,
+   82,
+   133,
+   163,
+   98,
+   129,
+   179,
+   94,
+   144,
+   175,
+   110,
+   140
+  ]
+ },
+ "results": {
+  "total_score": {
+   "500/500": {
+    "max_noncentrality": 0.09160898791041173,
+    "max_TypeI": 0.06055914078752467,
+    "mean_TypeI": 0.05369546270347758,
+    "items_TypeI_over_075": 0
+   },
+   "1000/200": {
+    "max_noncentrality": 0.06535286022471742,
+    "max_TypeI": 0.057519727549881994,
+    "mean_TypeI": 0.05252082521164727,
+    "items_TypeI_over_075": 0
+   }
+  },
+  "exact_sufficient_(t,s)": {
+   "500/500": {
+    "max_noncentrality": 1.8201030463093492e-30,
+    "max_TypeI": 0.05,
+    "mean_TypeI": 0.05000000000000001,
+    "items_TypeI_over_075": 0
+   },
+   "1000/200": {
+    "max_noncentrality": 1.2721508970111128e-30,
+    "max_TypeI": 0.05,
+    "mean_TypeI": 0.05000000000000001,
+    "items_TypeI_over_075": 0
+   }
+  },
+  "lattice_round_a*10": {
+   "500/500": {
+    "max_noncentrality": 0.0006286506576964166,
+    "max_TypeI": 0.05007201525236793,
+    "mean_TypeI": 0.05002312039414558,
+    "items_TypeI_over_075": 0
+   },
+   "1000/200": {
+    "max_noncentrality": 0.000451302129312128,
+    "max_TypeI": 0.05005169839930934,
+    "mean_TypeI": 0.05001569230741816,
+    "items_TypeI_over_075": 0
+   }
+  },
+  "lattice_round_a*2": {
+   "500/500": {
+    "max_noncentrality": 0.021635958086046295,
+    "max_TypeI": 0.052482136274564994,
+    "mean_TypeI": 0.050793168148458315,
+    "items_TypeI_over_075": 0
+   },
+   "1000/200": {
+    "max_noncentrality": 0.015833579446186668,
+    "max_TypeI": 0.05181574302904923,
+    "mean_TypeI": 0.05054912354362713,
+    "items_TypeI_over_075": 0
+   }
+  },
+  "slope_error_+-0.10_round*100": {
+   "500/500": {
+    "max_noncentrality": 0.0016919783424996482,
+    "max_TypeI": 0.05019383949334766,
+    "mean_TypeI": 0.050104126143102626,
+    "items_TypeI_over_075": 0
+   },
+   "1000/200": {
+    "max_noncentrality": 0.0011240834189867944,
+    "max_TypeI": 0.05012877416189898,
+    "mean_TypeI": 0.05006902473907451,
+    "items_TypeI_over_075": 0
+   }
+  },
+  "slope_error_+-0.05_round*100": {
+   "500/500": {
+    "max_noncentrality": 0.00044453971368956516,
+    "max_TypeI": 0.0500509237143818,
+    "mean_TypeI": 0.05003248207872768,
+    "items_TypeI_over_075": 0
+   },
+   "1000/200": {
+    "max_noncentrality": 0.0002978936290246115,
+    "max_TypeI": 0.05003412449701494,
+    "mean_TypeI": 0.05002169584959217,
+    "items_TypeI_over_075": 0
+   }
+  }
+ }
+}
