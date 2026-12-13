@@ -8,6 +8,7 @@ import plotly.express as px
 import streamlit as st
 
 from core import generalizability_advanced as ga
+from core import multivariate_reml as mv_reml
 from core.python_mirt_dif import fingerprint
 from core.reproducible import displayed
 from ui.dimensionality_localfit_view import _safe, _xlsx, _zip, _png_lines
@@ -104,6 +105,31 @@ def render(data, result=None):
                                ('Boyut','dimension',('Dimension','dimension')),('Puan','score',('score','Score'))]:
         default=next((c for c in defaults if c in cols),cols[0])
         selected[key]=st.selectbox('Çok değişkenli '+label,cols,index=cols.index(default),key='gt_mv_'+key)
+    experimental=st.checkbox('Deneysel çok değişkenli REML (yalnız kovaryans)',value=False,key='gt_mv_reml_enable')
+    if experimental:
+        st.warning('Deneysel çapraz birey × yüzey REML. En fazla 256 gözlenen puan, 2–5 boyut. Yalnız kovaryans; G/Phi ve GA yok.')
+        remlkey=fingerprint(data,selected)
+        if st.session_state.get('gt_reml_key')!=remlkey:
+            st.session_state.pop('gt_reml_result',None)
+            st.session_state['gt_reml_key']=remlkey
+        if st.button('Deneysel REML kovaryansını hesapla',key='gt_reml_run'):
+            st.session_state.pop('gt_reml_result',None)
+            try:
+                st.session_state['gt_reml_result']=mv_reml.multivariate(data,**selected)
+            except (ValueError,TypeError,KeyError,np.linalg.LinAlgError) as exc:
+                st.error(str(exc))
+        raw=st.session_state.get('gt_reml_result')
+        if raw:
+            displayed(raw)
+            st.caption('EXPERIMENTAL · çapraz çok değişkenli REML')
+            tables={name+'_raw':pd.DataFrame(M,index=raw['dimensions'],columns=raw['dimensions']) for name,M in raw['matrices'].items()}
+            for name,table in tables.items():
+                st.subheader(name)
+                st.dataframe(table)
+            st.json(raw['diagnostics'])
+            _downloads(tables,{**raw['settings'],'status':raw['status'],'dimensions':raw['dimensions'],
+                               'diagnostics':raw['diagnostics']},'gt_experimental_reml')
+        return
     n=int(st.number_input('Bileşik D yüzey sayısı',2,100,4,key='gt_mv_n'))
     text=st.text_input('Boyut ağırlıkları (boş = eşit; sütun sırası sonuçta gösterilir)',key='gt_mv_weights')
     negative=st.checkbox('Negatif ağırlıklara açıkça izin ver',value=False,key='gt_mv_negative')
