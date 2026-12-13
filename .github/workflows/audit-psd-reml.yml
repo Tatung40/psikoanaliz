@@ -1,0 +1,27 @@
+name: PSD boundary REML validation
+on:
+  push:
+    branches: ['audit/recovery42-crossed-reml']
+    paths: ['validation/recovery42_reml/boundary.py','validation/recovery42_reml/boundary.R','.github/workflows/audit-psd-reml.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONPATH: .
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends r-base-core python3-numpy python3-scipy python3-pandas
+      - run: /usr/bin/python3 validation/recovery42_reml/boundary.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: restricted-contrasts
+          path: /tmp/check.json
+          if-no-files-found: warn
