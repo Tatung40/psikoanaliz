@@ -8,10 +8,11 @@ d <- d[use,]
 X <- model.matrix(~0+factor(Dimension), d)
 Q <- qr.Q(qr(X),complete=TRUE)[,-(1:2)]
 y <- drop(crossprod(Q,d$Score))
-H <- list(outer(d$Person,d$Person,"=="),outer(d$Item,d$Item,"=="),diag(nrow(d)))
+H <- list(outer(d$Person,d$Person,"=="),outer(d$Item,d$Item,"=="),outer(d$Person,d$Person,"==") & outer(d$Item,d$Item,"=="))
 basis <- list(diag(c(1,0)),matrix(c(0,1,1,0),2),diag(c(0,1)))
 D <- list()
 for(h in H) for(b in basis) D[[length(D)+1]] <- crossprod(Q,(h*(X%*%b%*%t(X)))%*%Q)
+stopifnot(qr(sapply(D,as.vector))$rank==9L)
 calc <- function(v){
  V <- Reduce("+",Map(function(M,s) M*s,D,v))
  L <- chol(V)
