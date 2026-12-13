@@ -8,7 +8,7 @@ permissions:
 jobs:
   contrast:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 4
     env:
       PYTHONPATH: .
       OPENBLAS_NUM_THREADS: '1'
@@ -28,7 +28,7 @@ jobs:
       - name: Stage candidate only in disposable checkout and verify
         run: |
           cp validation/recovery42_reml/readiness/reml_candidate.py core/reml_candidate.py
-          /usr/bin/python3 validation/recovery42_reml/readiness/verify.py sparse zero singular
+          /usr/bin/python3 validation/recovery42_reml/readiness/higher.py singular zero
       - uses: actions/upload-artifact@v4
         if: always()
         with:
