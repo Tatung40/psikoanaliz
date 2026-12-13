@@ -1,4 +1,13 @@
-run <- function(lib) { library(equate, lib.loc = lib); on.exit(detach("package:equate", unload = TRUE))
+run <- function(lib) {
+  source_path <- Sys.getenv(if (lib == "/tmp/libO") "EQUATE_SOURCE_ORIGINAL" else "EQUATE_SOURCE_PATCHED")
+  if (nzchar(source_path)) {
+    invisible(lapply(list.files(file.path(source_path, "R"), full.names = TRUE), source, local = .GlobalEnv))
+    cblse_call <- get("cblse", envir = .GlobalEnv)
+  } else {
+    library(equate, lib.loc = lib)
+    on.exit(detach("package:equate", unload = TRUE))
+    cblse_call <- getFromNamespace("cblse", "equate")
+  }
   set.seed(5); n <- 400; a <- sample(0:10, n, TRUE); b <- pmin(20, a + sample(0:10, n, TRUE)); c <- pmin(15, b %/% 2 + sample(0:5, n, TRUE))
   ft <- freqtab(data.frame(a, b, c), scales = list(0:10, 0:20, 0:15))
   raw <- cov(cbind(a, b, c))
@@ -10,10 +19,12 @@ run <- function(lib) { library(equate, lib.loc = lib); on.exit(detach("package:e
   # cblse: counterexample var 4, rho 0, z 0, n1 = n2 = 50 (N = 100) via the internal function on constructed freqtabs
   cb <- function(n1, n2, seed) { set.seed(seed); x1 <- sample(0:20, n1, TRUE); y1 <- sample(0:20, n1, TRUE); x2 <- sample(0:20, n2, TRUE); y2 <- sample(0:20, n2, TRUE)
     list(x = freqtab(data.frame(x1, y1), scales = list(0:20, 0:20)), y = freqtab(data.frame(x2, y2), scales = list(0:20, 0:20))) }
-  d <- cb(300, 100, 7); se <- equate:::cblse(d$x, d$y)
+  d <- cb(300, 100, 7); se <- cblse_call(d$x, d$y)
   list(cov = chk, cblse_head = head(se, 3))
 }
 O <- run("/tmp/libO"); P <- run("/tmp/libP")
+## Assumptions: independent groups with identical bivariate-normal population moments.
+## No order effects alone is insufficient. This is not a heterogenous-group correction.
 ## independent reference: normal-theory delta method of the ACTUAL CB estimator (pooled moments = average of two groups)
 ref <- function(vx, vy, rho, mx, x, n1, n2) {
   cxy <- rho * sqrt(vx * vy); S <- matrix(c(vx, cxy, cxy, vy), 2)
@@ -32,4 +43,16 @@ cat("closed-form vs delta-method reference, max abs diff over", nrow(cases), "ca
 cat("upstream vs reference, max abs diff:", max(abs(cases$upstream - cases$ref)), "\n")
 cat("cov.freqtab original:", unlist(O$cov), "\n"); cat("cov.freqtab patched :", unlist(P$cov), "\n")
 cat("cblse unequal 300/100 original:", O$cblse_head, "\n"); cat("cblse unequal 300/100 patched :", P$cblse_head, "\n")
-saveRDS(list(O = O, P = P, cases = cases), "/tmp/eqev/results.rds")
+stopifnot(
+  abs(upstream(4, 4, 0, 0, 0, 50, 50) - 0.32) < 1e-14,
+  abs(closed(4, 4, 0, 0, 0, 50, 50) - sqrt(0.08)) < 1e-14,
+  nrow(cases) == 96L,
+  max(abs(cases$closed - cases$ref)) < 1e-12,
+  max(abs(cases$upstream - cases$ref)) > 0.1,
+  O$cov$default == 0,
+  all(unlist(O$cov[-1]) > 1),
+  all(unlist(P$cov) == 0),
+  max(abs(O$cblse_head - c(16.42692, 14.6004, 12.96217))) < 1e-5,
+  max(abs(P$cblse_head - c(0.764221, 0.7204821, 0.6788592))) < 1e-6
+)
+cat("All targeted stopifnot assertions passed.\n")

@@ -16,11 +16,12 @@ diff -ru eq/R/descriptives.R eqP/R/descriptives.R
 diff -ru eq/R/linear.R eqP/R/linear.R
 --- eq/R/linear.R	2026-12-13 20:46:40.840651686 +0300
 +++ eqP/R/linear.R	2026-12-13 20:47:18.284498224 +0300
-@@ -250,7 +250,10 @@
+@@ -250,7 +250,11 @@
    z <- (xscale - mux)/sigmax
    ns <- sum(x) + sum(y)
    rho <- cor.freqtab(x)[2]
 -  n <- sigmay^2 * (1 - rho) * ((z^2 * (1 + rho) + 2)/ns)
++  # Assumes independent groups with identical bivariate-normal population moments.
 +  # sigmay is the pooled Y variance; the CB pooled moments average two independent
 +  # group moments, so 1/N_eff = (1/n1 + 1/n2)/4 (= 1/ns when n1 = n2). Return the SE.
 +  neff <- 4/(1/sum(x) + 1/sum(y))

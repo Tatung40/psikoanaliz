@@ -1,0 +1,8 @@
+counterexample (var 4, rho 0, z 0, n 50+50): upstream 0.32  closed 0.2828427  reference 0.2828427 
+closed-form vs delta-method reference, max abs diff over 96 cases: 5.551115e-17 
+upstream vs reference, max abs diff: 0.2676894 
+cov.freqtab original: 0 9.023484 9.023484 5.476472 9.023484 
+cov.freqtab patched : 0 0 0 0 0 
+cblse unequal 300/100 original: 16.42692 14.6004 12.96217 
+cblse unequal 300/100 patched : 0.764221 0.7204821 0.6788592 
+All targeted stopifnot assertions passed.
