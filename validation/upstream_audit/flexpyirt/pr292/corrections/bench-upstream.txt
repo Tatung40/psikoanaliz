@@ -1,0 +1,1 @@
+warm seconds 0.015263943998434115 four patterns [2.3463647621063806, inf, -inf, nan]

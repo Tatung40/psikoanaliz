@@ -1,0 +1,4 @@
+...                                                                      [100%]
+======================== tests over 5 s not marked slow ========================
+    50.6s  tests/test_wald_profile_ci.py::test_profile_end_is_nan_when_a_refit_does_not_converge
+3 passed in 147.73s (0:02:27)

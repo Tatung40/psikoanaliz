@@ -1,0 +1,18 @@
+# Scoped corrections after independent PR292 review
+
+[Mathematical derivation and scope](DERIVATION.md), [integrated patch](integrated.diff), separate [ML](287-ml.diff) and [profile](289-profile.diff) patches. Base is exactly be05f9f9d264b288363c2a0d7126de6156d31a5c. Changes are evidence artifacts, not production edits.
+
+| Issue | Executed evidence | Runtime | Verdict |
+|---|---|---|---|
+| #287 | check-final.txt matches original R ML2.346364765, SE.837843233 and rescaled theta2.015971365, SE.000837843. Both 25 midpoint refinements. Missing/extreme controls preserved. Exact mixed monotone case retained. Budget/constant-likelihood failures explicit. score-final.txt preserves parent controls. plateau-final.txt passes unchanged archived bimodal test. | Warm four-pattern call upstream .015264s vs corrected .016933s. Single timing each, not a statistical performance claim. | VERIFIED for exercised logistic cases. PARTIAL as a general scoring replacement. |
+| #289 | Ten controlled policy cases in policy-final.txt reject nonfinite values, decreases and nonstationary stagnation, accept outward bound scores and stationary solutions. profile.txt retains independent R posterior/no-prior endpoints and max_iter1 recovery. profile-final-tests.txt passes genuine variance-bound solution and explicit restricted nonconvergence warning. | Final two profile tests30.39s, wall33.332s. Initial combined regression3/3 passed147.73s with compilation and concurrent work. | VERIFIED guards and tested box-boundary behavior. PARTIAL for general constrained convergence. |
+
+The original finite/infinite error and all independent adversarial evidence remain in the parent directory. No source or reference fixture from upstream was edited in the archived base. #286 prior logic and #288 DIF source are unchanged. All699 scientific statuses are byte-identical. Parent CI is reused as historical evidence and does not validate these new patches. No new CI or full suite run was claimed.
+
+Limitations are substantive. Float64 interval calculations are not directed-rounding proofs. Likelihood-gap accuracy does not by itself guarantee mode-location accuracy. Uncertified exterior tails, budget exhaustion and high SE now produce NaN plus ConvergenceWarning, which is an explicit change from unjustified infinite declarations. Multidimensional, testlet, nonlogistic, MAP, WLE and adaptive-quadrature paths are not replaced. Valid monotone infinite maxima and the archived plateau are preserved in the tested cases. No universal optimizer guarantee.
+
+Projected scores are necessary local box KKT conditions, not global likelihood certificates or second-order tests. EH simplex stationarity is still unimplemented and keeps its existing flag with finite/decrease guards. The fixed1e−6 score-residual tolerance is documented. A general profile closure claim would exceed the evidence.
+
+Reproduce with bash run.sh and REPO pointing to an existing clean pinned upstream checkout, in the already provisioned audited environment. The script applies the exact patch in a new temporary clone. It installs nothing and builds no R packages. Its stages were executed separately as archived here. Patch application was checked against the clean base. The new host module and changed functions received formatting only. An initial timing attempt lacked /usr/bin/time and was replaced with shell time. Tests/fixtures were never changed to get PASS.
+
+PR READY — NO for blanket resolution of both issues. Scoped patches are reviewable, but lint/type checks and broader API/performance coverage have not been completed. EMAIL READY — YES for these qualified results and limitations.

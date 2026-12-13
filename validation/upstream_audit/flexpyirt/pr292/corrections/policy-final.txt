@@ -1,0 +1,10 @@
+loss rejected
+nan rejected
+nonfinite_eta rejected
+stagnation rejected
+lower_outward accepted
+lower_inward rejected
+stationary accepted
+nonfinite_weights rejected
+history_decrease rejected
+history_nan rejected

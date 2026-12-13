@@ -1,0 +1,7 @@
+loss rejected
+nan rejected
+nonfinite_eta rejected
+stagnation rejected
+lower_outward accepted
+lower_inward rejected
+stationary accepted

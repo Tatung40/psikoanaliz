@@ -1,0 +1,6 @@
+.                                                                        [100%]
+1 passed in 4.53s
+
+real	0m7.502s
+user	0m6.856s
+sys	0m0.599s

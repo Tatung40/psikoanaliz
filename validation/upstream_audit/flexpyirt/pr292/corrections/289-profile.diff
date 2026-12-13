@@ -1,0 +1,86 @@
+diff --git a/src/flexpyirt/inference.py b/src/flexpyirt/inference.py
+index 680f399..6680b20 100644
+--- a/src/flexpyirt/inference.py
++++ b/src/flexpyirt/inference.py
+@@ -45,8 +45,6 @@ _PROFILE_MAX_ITER = 2000
+ """Smallest iteration budget of one EM run behind a profile likelihood (the fit's, if larger)."""
+ _PROFILE_RESTARTS = 4
+ """Times an EM run that used up its budget is continued from where it stopped."""
+-_STALL_TOL = 1e-4
+-"""A continued run that raised the deviance by less than this has stopped rising (DESIGN §37.9)."""
+ 
+ 
+ _information_oakes = jax.jit(_core.information_oakes)
+@@ -272,25 +270,60 @@ def _converged_em(
+ ) -> _core.EMResult:
+     """Run EM until its log posterior can be used in a profile likelihood (DESIGN.md §37.9).
+ 
+-    A profile likelihood needs the maximum over the other parameters; a run that stopped short
+-    of it gives a log posterior that is too low. A run that used up its iteration budget is
+-    continued from where it stopped, at most :data:`_PROFILE_RESTARTS` times. It is accepted
+-    when it meets ``method.tol``, or when a whole continuation raised the deviance by less than
+-    :data:`_STALL_TOL` (EM creeping to a maximum on a bound never meets ``tol``, but its log
+-    posterior has stopped rising). Otherwise :class:`_UnconvergedError` is raised.
++    Finite objectives and parameters, nondecreasing histories/continuations and a scaled
++    box-projected score are required. Objective stagnation alone is insufficient. This is a
++    necessary first-order check, not a certificate of a global nuisance maximum. EH retains
++    its existing convergence flag because its weight simplex needs a separate score test.
+     """
+     from flexpyirt.fit import _run_em
+ 
++    def valid(run: _core.EMResult) -> bool:
++        if not (
++            np.isfinite(float(run.log_posterior))
++            and np.isfinite(np.asarray(run.eta)).all()
++            and np.isfinite(np.asarray(getattr(run, "eh_weights", []))).all()
++        ):
++            return False
++        history = np.asarray(getattr(run, "log_posterior_history", []))[
++            : int(getattr(run, "n_iter", 0))
++        ]
++        if not np.isfinite(history).all():
++            return False
++        noise = 64.0 * np.finfo(float).eps * (1.0 + np.abs(history[:-1]))
++        return not np.any(np.diff(history) < -noise)
++
++    def stationary(run: _core.EMResult) -> bool:
++        # Necessary box-constrained first-order condition in scaled coordinates.
++        # An EH simplex is not a box and needs its own score test.
++        if problem.latent.is_eh:
++            return bool(run.converged)
++        eta = jnp.asarray(run.eta)
++        lower, upper = _core._eta_bounds(problem, eta)
++        gradient = np.asarray(jax.grad(_core.log_posterior, argnums=1)(problem, eta))
++        if not np.isfinite(gradient).all():
++            return False
++        scale = 1.0 + np.abs(np.asarray(eta))
++        n = max(1.0, float(np.sum(np.asarray(problem.counts))))
++        x = np.asarray(eta) / scale
++        lo, hi = np.asarray(lower) / scale, np.asarray(upper) / scale
++        if np.any(x < lo - 1e-10) or np.any(x > hi + 1e-10):
++            return False
++        residual = np.clip(x + gradient * scale / n, lo, hi) - x
++        return float(np.max(np.abs(residual), initial=0.0)) <= 1e-6
++
+     run, _ = _run_em(problem, start, method)
+-    for _ in range(_PROFILE_RESTARTS):
+-        if bool(run.converged):
++    if not valid(run):
++        raise _UnconvergedError
++    for attempt in range(_PROFILE_RESTARTS + 1):
++        if stationary(run) and (bool(run.converged) or attempt > 0):
+             return run
++        if attempt == _PROFILE_RESTARTS:
++            break
+         before = float(run.log_posterior)
+         run, _ = _run_em(problem, np.asarray(run.eta, dtype=np.float64), method)
+-        if 2.0 * (float(run.log_posterior) - before) < _STALL_TOL:
+-            return run
+-    if bool(run.converged):
+-        return run
++        noise = 64.0 * np.finfo(float).eps * (1.0 + abs(before))
++        if not valid(run) or float(run.log_posterior) < before - noise:
++            raise _UnconvergedError
+     raise _UnconvergedError
+ 
+ 
