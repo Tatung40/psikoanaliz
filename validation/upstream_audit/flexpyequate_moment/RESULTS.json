@@ -1,0 +1,209 @@
+{
+  "run": 49140528045,
+  "job": 151164149643,
+  "sha": "7bd81efd251ce36571b78ff9636053f5e5979e9b",
+  "results": {
+    "R_equate_SE": [
+      0.5725707594271322,
+      0.4714045207910317,
+      0.43725924491054124
+    ],
+    "original_SE": [
+      0.5725707594271322,
+      0.4714045207910317,
+      0.43725924491054124
+    ],
+    "corrected_SE": [
+      0.6013439997242555,
+      0.43033148291193524,
+      0.44457243870363117
+    ],
+    "baseline": 0.023333333333333334,
+    "corrected": 0.06,
+    "exact": "7/120",
+    "exact_decimal": 0.058333333333333334,
+    "baseline_negative": -0.0045833333333333325,
+    "jacobians": [
+      {
+        "ddof": 0,
+        "max_gap": 1.1311951375603257e-11
+      },
+      {
+        "ddof": 1,
+        "max_gap": 1.1311951375603257e-11
+      }
+    ],
+    "downstream": [
+      [
+        0,
+        "mean",
+        "SG",
+        1.4329967767956475e-11
+      ],
+      [
+        0,
+        "mean",
+        "tucker",
+        3.131109260756659e-11
+      ],
+      [
+        0,
+        "mean",
+        "levine_observed",
+        2.3297169748914826e-11
+      ],
+      [
+        0,
+        "mean",
+        "chained_linear",
+        2.3906931989614577e-11
+      ],
+      [
+        0,
+        "linear",
+        "SG",
+        2.2605292637756236e-11
+      ],
+      [
+        0,
+        "linear",
+        "tucker",
+        3.131109260756659e-11
+      ],
+      [
+        0,
+        "linear",
+        "levine_observed",
+        2.3297169748914826e-11
+      ],
+      [
+        0,
+        "linear",
+        "chained_linear",
+        2.3906931989614577e-11
+      ],
+      [
+        1,
+        "mean",
+        "SG",
+        1.4329967767956475e-11
+      ],
+      [
+        1,
+        "mean",
+        "tucker",
+        2.0999257888121292e-11
+      ],
+      [
+        1,
+        "mean",
+        "levine_observed",
+        1.5732692926206937e-11
+      ],
+      [
+        1,
+        "mean",
+        "chained_linear",
+        1.5221490734518284e-11
+      ],
+      [
+        1,
+        "linear",
+        "SG",
+        2.7168642335873017e-11
+      ],
+      [
+        1,
+        "linear",
+        "tucker",
+        2.0999257888121292e-11
+      ],
+      [
+        1,
+        "linear",
+        "levine_observed",
+        1.5732692926206937e-11
+      ],
+      [
+        1,
+        "linear",
+        "chained_linear",
+        1.5221490734518284e-11
+      ]
+    ]
+  },
+  "baseline_hash_line": "2026-12-13T17:28:09.3972343Z BASELINE_SHA256 787c0cdec9a07f0f5d1a96f0d620b8710ef917c98ecfd1a2c6c6d2dd6df6d3a4 PATCHED_SHA256 08185670f1b61bcc547d606d65d6ca816e3d36c23db17d59ee8ed434d62b0cd6",
+  "R": [
+    "2026-12-13T17:28:10.6058750Z R_REFERENCE_PASS R version 4.3.3 (2024-02-29) equate source EG SEE above"
+  ],
+  "regression": {
+    "run": 49140673516,
+    "job": 151164624349,
+    "sha": "3484db954d19cd61526dc0301ace0447829bd7ec",
+    "passed": 26,
+    "deselected": 56,
+    "seconds": 1.14
+  },
+  "artifacts": [
+    [
+      {
+        "id": 16686818580,
+        "name": "moment-audit",
+        "digest": "sha256:15d3d939aec64f39114a6419adad70c4025f5fed4da660f22c998567d7b9c479"
+      }
+    ],
+    [
+      {
+        "id": 16686484515,
+        "name": "moment-audit",
+        "digest": "sha256:e9ac3883f48ede4c9fa572ae1808b402f5b2cdb9ca5f8eefe39607b266233e7c"
+      }
+    ]
+  ],
+  "upstream_main_at_completion": "cafa63a859da2956b47c19288433e6a08a7eb261",
+  "issues": [
+    {
+      "number": 7,
+      "title": "EquatingResult docstrings: synthetic_moments and transform() describe less than the code does",
+      "state": "open",
+      "url": "https://github.com/takuizum/flexpyequate/issues/7"
+    },
+    {
+      "number": 6,
+      "title": "docs: documentation site (user guide and API reference, English and Japanese)",
+      "state": "open",
+      "url": "https://github.com/takuizum/flexpyequate/pull/6"
+    },
+    {
+      "number": 5,
+      "title": "docs: only the pypi job waits for approval",
+      "state": "closed",
+      "url": "https://github.com/takuizum/flexpyequate/pull/5"
+    },
+    {
+      "number": 4,
+      "title": "docs: issue and pull request templates",
+      "state": "closed",
+      "url": "https://github.com/takuizum/flexpyequate/pull/4"
+    },
+    {
+      "number": 3,
+      "title": "docs: define the form Y distribution in the README's single-group example",
+      "state": "closed",
+      "url": "https://github.com/takuizum/flexpyequate/pull/3"
+    },
+    {
+      "number": 2,
+      "title": "README: the single-group example does not define the form Y distribution",
+      "state": "open",
+      "url": "https://github.com/takuizum/flexpyequate/issues/2"
+    },
+    {
+      "number": 1,
+      "title": "release(minor): first release as a stand-alone repository",
+      "state": "closed",
+      "url": "https://github.com/takuizum/flexpyequate/pull/1"
+    }
+  ],
+  "R_pin": "6f5dc04273ebc17de40f2153da377d672928f8fd"
+}

@@ -1,0 +1,114 @@
+--- a/src/flexpyequate/_standard_errors.py
++++ b/src/flexpyequate/_standard_errors.py
+@@ -68,53 +68,64 @@
+         Sample size.
+     ddof : int
+         Delta degrees of freedom of the variances and covariances :math:`\sigma_{AB}` that are
+-        plugged in. Third and fourth moments always divide by :math:`N`.
+-    normal : bool
+-        Use the normal-theory covariance instead of the distribution-free one.
+-
+-    Returns
+-    -------
+-    numpy.ndarray of shape (5, 5)
+-    """
+-    row_margin = probabilities.sum(axis=1)
+-    column_margin = probabilities.sum(axis=0)
+-    centered_first = first_scores - float(row_margin @ first_scores)
+-    centered_second = second_scores - float(column_margin @ second_scores)
+-    ones_first = np.ones_like(centered_first)
+-    ones_second = np.ones_like(centered_second)
+-    # Value of each basis function in every cell: u, v, u^2, uv, v^2 (centred).
+-    basis = np.stack(
+-        [
+-            np.outer(centered_first, ones_second),
+-            np.outer(ones_first, centered_second),
+-            np.outer(centered_first**2, ones_second),
+-            np.outer(centered_first, centered_second),
+-            np.outer(ones_first, centered_second**2),
+-        ]
+-    ).reshape(N_MOMENTS, -1)
+-    products = (basis * probabilities.ravel()) @ basis.T
+-    scale = n / (n - ddof)
+-    var_first = float(products[MEAN_FIRST, MEAN_FIRST]) * scale
+-    covariance = float(products[MEAN_FIRST, MEAN_SECOND]) * scale
+-    var_second = float(products[MEAN_SECOND, MEAN_SECOND]) * scale
+-    second_moments = np.array([var_first, covariance, var_second])
+-
+-    omega = np.zeros((N_MOMENTS, N_MOMENTS))
+-    omega[:2, :2] = [[var_first, covariance], [covariance, var_second]]
+-    if normal:
+-        omega[2:, 2:] = [
+-            [2 * var_first**2, 2 * var_first * covariance, 2 * covariance**2],
+-            [
+-                2 * var_first * covariance,
+-                var_first * var_second + covariance**2,
+-                2 * covariance * var_second,
+-            ],
+-            [2 * covariance**2, 2 * covariance * var_second, 2 * var_second**2],
+-        ]
+-    else:
+-        omega[:2, 2:] = products[:2, 2:]
+-        omega[2:, :2] = products[2:, :2]
+-        omega[2:, 2:] = products[2:, 2:] - np.outer(second_moments, second_moments)
++        plugged in. For normal=False the multinomial Jacobian scales each
++        second-moment coordinate by N/(N-ddof), leaving means unchanged.
++        For normal=True the existing normal-theory plug-in convention is retained.
++    normal : bool
++        Use the normal-theory covariance instead of the distribution-free one.
++
++    Returns
++    -------
++    numpy.ndarray of shape (5, 5)
++    """
++    row_margin = probabilities.sum(axis=1)
++    column_margin = probabilities.sum(axis=0)
++    centered_first = first_scores - float(row_margin @ first_scores)
++    centered_second = second_scores - float(column_margin @ second_scores)
++    ones_first = np.ones_like(centered_first)
++    ones_second = np.ones_like(centered_second)
++    # Value of each basis function in every cell: u, v, u^2, uv, v^2 (centred).
++    basis = np.stack(
++        [
++            np.outer(centered_first, ones_second),
++            np.outer(ones_first, centered_second),
++            np.outer(centered_first**2, ones_second),
++            np.outer(centered_first, centered_second),
++            np.outer(ones_first, centered_second**2),
++        ]
++    ).reshape(N_MOMENTS, -1)
++    products = (basis * probabilities.ravel()) @ basis.T
++    scale = n / (n - ddof)
++    var_first = float(products[MEAN_FIRST, MEAN_FIRST]) * scale
++    covariance = float(products[MEAN_FIRST, MEAN_SECOND]) * scale
++    var_second = float(products[MEAN_SECOND, MEAN_SECOND]) * scale
++    second_moments = np.array([var_first, covariance, var_second])
++
++    omega = np.zeros((N_MOMENTS, N_MOMENTS))
++    omega[:2, :2] = [[var_first, covariance], [covariance, var_second]]
++    if normal:
++        omega[2:, 2:] = [
++            [2 * var_first**2, 2 * var_first * covariance, 2 * covariance**2],
++            [
++                2 * var_first * covariance,
++                var_first * var_second + covariance**2,
++                2 * covariance * var_second,
++            ],
++            [2 * covariance**2, 2 * covariance * var_second, 2 * var_second**2],
++        ]
++    else:
++        # Differentiate the actual ddof-adjusted moment estimator.
++        # Center before scaling: subtracting adjusted moments from raw
++        # fourth moments can produce a negative variance.
++        raw_second = np.array(
++            [products[0, 0], products[0, 1], products[1, 1]]
++        )
++        omega[:2, :2] = products[:2, :2]
++        omega[:2, 2:] = scale * products[:2, 2:]
++        omega[2:, :2] = scale * products[2:, :2]
++        omega[2:, 2:] = scale**2 * (
++            products[2:, 2:] - np.outer(raw_second, raw_second)
++        )
+     return np.asarray(omega / n, dtype=np.float64)
+ 
+ 

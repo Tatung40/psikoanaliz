@@ -1,0 +1,20 @@
+Subject: moment_covariance(normal=False, ddof=1): negative variance and Jacobian scaling
+
+Hello Takumi,
+
+Thank you for making flexpyequate and its R reference checks available.
+
+At cafa63a859da2956b47c19288433e6a08a7eb261, I found that the distribution-free moment covariance can have a negative diagonal entry when ddof=1. For scores [0,1] with probabilities [.5,.5] and n=6, the reported sample-variance covariance entry is negative. This cannot represent a covariance.
+
+A separate example with scores [0,1,2], probabilities [.25,.5,.25] and n=6 returns .0233333333. Applying the multinomial Jacobian to the actual ddof-adjusted moment estimator gives .0600000000. Exact enumeration gives 7/120=.0583333333, so the corrected delta approximation should not be described as exact finite-sample variance.
+
+For s=n/(n-ddof), the coherent probability-delta covariance is D Cov(u,v,u²,uv,v²) D/n, with centered second-degree coordinates and D=diag(1,1,s,s,s). This scales the third-moment cross blocks by s and the centered fourth-moment block by s². The mean block uses population central second moments.
+
+I have prepared a small candidate correction and deterministic regression checks, including raw-probability Jacobians and downstream equating SEs. It preserves the existing normal=True convention. The full probability-delta correction deliberately changes the documented ddof=1 R-equate-compatible convention, including mean-block SEs, so I would appreciate your preference on API compatibility and documentation before treating it as a drop-in change.
+
+I would be happy to contribute tests, help verify additional cases and remain in contact.
+
+AI disclosure: the derivation, code and report were developed with AI assistance. The linked record distinguishes executed checks, exact enumeration and implementation limitations.
+
+Suggested channel: https://github.com/takuizum/flexpyequate/issues
+Attachments: correction.patch, probe.py, reference.R, aggregate results and pinned source identities.
