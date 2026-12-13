@@ -1,0 +1,203 @@
+$call_time
+$call_time[[1]]
+[1] 0 0
+
+$call_time[[2]]
+[1] 0 0
+
+$call_time[[3]]
+[1] 1 2
+
+
+$retained
+$retained[[1]]
+[1] 0 0
+
+$retained[[2]]
+[1] 0 0
+
+$retained[[3]]
+[1] 1 2
+
+
+$result
+$result$x
+[1] 1 2
+
+$result$fvec
+[1] 0 0
+
+$result$termcd
+[1] 1
+
+$result$message
+[1] "Function criterion near zero"
+
+$result$scalex
+[1] 1 1
+
+$result$nfcnt
+[1] 1
+
+$result$njcnt
+[1] 1
+
+$result$iter
+[1] 1
+
+
+$regression_pass
+[1] TRUE
+
+ASSERT 1 known linear solution PASS
+ASSERT 2 call-time history PASS
+ASSERT 3 original fails / corrected passes regression PASS
+ASSERT 4 caller input unchanged PASS
+ASSERT 5 finite result PASS
+ASSERT 6 documented convergence PASS
+ASSERT 7 function names retained PASS
+ASSERT 8 jacobian names retained PASS
+ASSERT 9 Newton/dbldog retained fn PASS
+ASSERT 10 Newton/dbldog retained jac PASS
+ASSERT 11 caller input unchanged PASS
+ASSERT 12 finite result PASS
+ASSERT 13 documented convergence PASS
+ASSERT 14 function names retained PASS
+ASSERT 15 jacobian names retained PASS
+ASSERT 16 Newton/pwldog retained fn PASS
+ASSERT 17 Newton/pwldog retained jac PASS
+ASSERT 18 caller input unchanged PASS
+ASSERT 19 finite result PASS
+ASSERT 20 documented convergence PASS
+ASSERT 21 function names retained PASS
+ASSERT 22 jacobian names retained PASS
+ASSERT 23 Newton/qline retained fn PASS
+ASSERT 24 Newton/qline retained jac PASS
+ASSERT 25 caller input unchanged PASS
+ASSERT 26 finite result PASS
+ASSERT 27 documented convergence PASS
+ASSERT 28 function names retained PASS
+ASSERT 29 jacobian names retained PASS
+ASSERT 30 Newton/gline retained fn PASS
+ASSERT 31 Newton/gline retained jac PASS
+ASSERT 32 caller input unchanged PASS
+ASSERT 33 finite result PASS
+ASSERT 34 documented convergence PASS
+ASSERT 35 function names retained PASS
+ASSERT 36 jacobian names retained PASS
+ASSERT 37 Newton/hook retained fn PASS
+ASSERT 38 Newton/hook retained jac PASS
+ASSERT 39 caller input unchanged PASS
+ASSERT 40 finite result PASS
+ASSERT 41 documented convergence PASS
+ASSERT 42 function names retained PASS
+ASSERT 43 jacobian names retained PASS
+ASSERT 44 Newton/none retained fn PASS
+ASSERT 45 Newton/none retained jac PASS
+ASSERT 46 caller input unchanged PASS
+ASSERT 47 finite result PASS
+ASSERT 48 documented convergence PASS
+ASSERT 49 function names retained PASS
+ASSERT 50 jacobian names retained PASS
+ASSERT 51 Broyden/dbldog retained fn PASS
+ASSERT 52 Broyden/dbldog retained jac PASS
+ASSERT 53 caller input unchanged PASS
+ASSERT 54 finite result PASS
+ASSERT 55 documented convergence PASS
+ASSERT 56 function names retained PASS
+ASSERT 57 jacobian names retained PASS
+ASSERT 58 Broyden/pwldog retained fn PASS
+ASSERT 59 Broyden/pwldog retained jac PASS
+ASSERT 60 caller input unchanged PASS
+ASSERT 61 finite result PASS
+ASSERT 62 documented convergence PASS
+ASSERT 63 function names retained PASS
+ASSERT 64 jacobian names retained PASS
+ASSERT 65 Broyden/qline retained fn PASS
+ASSERT 66 Broyden/qline retained jac PASS
+ASSERT 67 caller input unchanged PASS
+ASSERT 68 finite result PASS
+ASSERT 69 documented convergence PASS
+ASSERT 70 function names retained PASS
+ASSERT 71 jacobian names retained PASS
+ASSERT 72 Broyden/gline retained fn PASS
+ASSERT 73 Broyden/gline retained jac PASS
+ASSERT 74 caller input unchanged PASS
+ASSERT 75 finite result PASS
+ASSERT 76 documented convergence PASS
+ASSERT 77 function names retained PASS
+ASSERT 78 jacobian names retained PASS
+ASSERT 79 Broyden/hook retained fn PASS
+ASSERT 80 Broyden/hook retained jac PASS
+ASSERT 81 caller input unchanged PASS
+ASSERT 82 finite result PASS
+ASSERT 83 documented convergence PASS
+ASSERT 84 function names retained PASS
+ASSERT 85 jacobian names retained PASS
+ASSERT 86 Broyden/none retained fn PASS
+ASSERT 87 Broyden/none retained jac PASS
+ASSERT 88 caller input unchanged PASS
+ASSERT 89 finite result PASS
+ASSERT 90 documented convergence PASS
+ASSERT 91 function names retained PASS
+ASSERT 92 numerical Jacobian callback integrity PASS
+ASSERT 93 caller input unchanged PASS
+ASSERT 94 finite result PASS
+ASSERT 95 documented convergence PASS
+ASSERT 96 function names retained PASS
+ASSERT 97 numerical Jacobian callback integrity PASS
+ASSERT 98 bitwise solutions/counts/Jacobians/call-time histories PASS
+ASSERT 99 caller input unchanged PASS
+ASSERT 100 finite result PASS
+ASSERT 101 documented convergence PASS
+ASSERT 102 function names retained PASS
+ASSERT 103 jacobian names retained PASS
+ASSERT 104 GC torture analytic fn/jac integrity PASS
+ASSERT 105 caller input unchanged PASS
+ASSERT 106 finite result PASS
+ASSERT 107 documented convergence PASS
+ASSERT 108 function names retained PASS
+ASSERT 109 jacobian names retained PASS
+ASSERT 110 GC torture analytic fn/jac integrity PASS
+ASSERT 111 caller input unchanged PASS
+ASSERT 112 finite result PASS
+ASSERT 113 documented convergence PASS
+ASSERT 114 function names retained PASS
+ASSERT 115 GC torture numerical/banded integrity PASS
+ASSERT 116 caller input unchanged PASS
+ASSERT 117 finite result PASS
+ASSERT 118 documented convergence PASS
+ASSERT 119 function names retained PASS
+ASSERT 120 GC torture numerical/banded integrity PASS
+ASSERT 121 callback error reported PASS
+ASSERT 122 clean solve after callback error PASS
+ASSERT 123 callback error reported PASS
+ASSERT 124 clean solve after callback error PASS
+ASSERT 125 callback error reported PASS
+ASSERT 126 clean solve after callback error PASS
+R version 4.3.3 (2024-02-29)
+Platform: x86_64-pc-linux-gnu (64-bit)
+Running under: Ubuntu 24.04.5 LTS
+
+Matrix products: default
+BLAS:   /usr/lib/x86_64-linux-gnu/blas/libblas.so.3.12.0 
+LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0
+
+locale:
+ [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       
+ [4] LC_COLLATE=C.UTF-8     LC_MONETARY=C.UTF-8    LC_MESSAGES=C.UTF-8   
+ [7] LC_PAPER=C.UTF-8       LC_NAME=C              LC_ADDRESS=C          
+[10] LC_TELEPHONE=C         LC_MEASUREMENT=C.UTF-8 LC_IDENTIFICATION=C   
+
+time zone: Etc/UTC
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] nleqslv_3.4.0
+
+loaded via a namespace (and not attached):
+[1] compiler_4.3.3
+TARGETED fixed PASS 126 

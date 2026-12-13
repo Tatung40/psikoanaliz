@@ -1,0 +1,15 @@
+Dear Rob,
+
+Thank you for addressing issue #16. We independently built d58667b and 06e7332.
+The original retained-argument failure reproduced; the corrected version passed
+function/Jacobian retention and names tests, forced-GC and callback-error recovery
+checks. Matched solver results, Jacobians, counts and call-time histories were
+bitwise identical. Upstream tests and R CMD check --no-manual passed; exact counts
+and environment details are recorded in the accompanying verification report.
+
+This is single-platform verification, not a general memory-safety guarantee.
+We would gladly contribute further regression tests or portability checks.
+AI tools assisted the verification design, source audit and drafting.
+
+Best regards
+Mehmet Taha Eser

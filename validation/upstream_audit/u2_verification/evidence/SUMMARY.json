@@ -1,0 +1,37 @@
+{
+  "verdict": "VERIFIED",
+  "original": "d58667b661a8e84c6443b137783898a8d840c959",
+  "fix": "06e733260bdac5efdfeb81b1b8516e5172ba0985",
+  "results": {
+    "original": {
+      "R_CMD_check_status": "OK",
+      "R_CMD_check_exit": 0,
+      "upstream_assertions": {
+        "fail": 0,
+        "warn": 0,
+        "skip": 0,
+        "pass": 496
+      },
+      "targeted_assertions_passed": 73
+    },
+    "fixed": {
+      "R_CMD_check_status": "OK",
+      "R_CMD_check_exit": 0,
+      "upstream_assertions": {
+        "fail": 0,
+        "warn": 0,
+        "skip": 0,
+        "pass": 562
+      },
+      "targeted_assertions_passed": 126
+    }
+  },
+  "run_url": "https://github.com/Tatung40/psikoanaliz/actions/runs/49097588137",
+  "limitations": [
+    "One Ubuntu x86_64/R/compiler environment; sessionInfo archived",
+    "R CMD check --no-manual: PDF manual generation not checked",
+    "Static protection audit plus forced-GC tests; no ASan/Valgrind or universal memory-safety proof",
+    "No claim beyond the inspected callback value-semantics correction"
+  ],
+  "email_ready": true
+}

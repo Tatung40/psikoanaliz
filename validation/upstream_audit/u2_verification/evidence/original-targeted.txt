@@ -1,0 +1,150 @@
+$call_time
+$call_time[[1]]
+[1] 0 0
+
+$call_time[[2]]
+[1] 0 0
+
+$call_time[[3]]
+[1] 1 2
+
+
+$retained
+$retained[[1]]
+[1] 1 2
+
+$retained[[2]]
+[1] 1 2
+
+$retained[[3]]
+[1] 1 2
+
+
+$result
+$result$x
+[1] 1 2
+
+$result$fvec
+[1] 0 0
+
+$result$termcd
+[1] 1
+
+$result$message
+[1] "Function criterion near zero"
+
+$result$scalex
+[1] 1 1
+
+$result$nfcnt
+[1] 1
+
+$result$njcnt
+[1] 1
+
+$result$iter
+[1] 1
+
+
+$regression_pass
+[1] FALSE
+
+ASSERT 1 known linear solution PASS
+ASSERT 2 call-time history PASS
+ASSERT 3 original fails / corrected passes regression PASS
+ASSERT 4 caller input unchanged PASS
+ASSERT 5 finite result PASS
+ASSERT 6 documented convergence PASS
+ASSERT 7 function names retained PASS
+ASSERT 8 jacobian names retained PASS
+ASSERT 9 caller input unchanged PASS
+ASSERT 10 finite result PASS
+ASSERT 11 documented convergence PASS
+ASSERT 12 function names retained PASS
+ASSERT 13 jacobian names retained PASS
+ASSERT 14 caller input unchanged PASS
+ASSERT 15 finite result PASS
+ASSERT 16 documented convergence PASS
+ASSERT 17 function names retained PASS
+ASSERT 18 jacobian names retained PASS
+ASSERT 19 caller input unchanged PASS
+ASSERT 20 finite result PASS
+ASSERT 21 documented convergence PASS
+ASSERT 22 function names retained PASS
+ASSERT 23 jacobian names retained PASS
+ASSERT 24 caller input unchanged PASS
+ASSERT 25 finite result PASS
+ASSERT 26 documented convergence PASS
+ASSERT 27 function names retained PASS
+ASSERT 28 jacobian names retained PASS
+ASSERT 29 caller input unchanged PASS
+ASSERT 30 finite result PASS
+ASSERT 31 documented convergence PASS
+ASSERT 32 function names retained PASS
+ASSERT 33 jacobian names retained PASS
+ASSERT 34 caller input unchanged PASS
+ASSERT 35 finite result PASS
+ASSERT 36 documented convergence PASS
+ASSERT 37 function names retained PASS
+ASSERT 38 jacobian names retained PASS
+ASSERT 39 caller input unchanged PASS
+ASSERT 40 finite result PASS
+ASSERT 41 documented convergence PASS
+ASSERT 42 function names retained PASS
+ASSERT 43 jacobian names retained PASS
+ASSERT 44 caller input unchanged PASS
+ASSERT 45 finite result PASS
+ASSERT 46 documented convergence PASS
+ASSERT 47 function names retained PASS
+ASSERT 48 jacobian names retained PASS
+ASSERT 49 caller input unchanged PASS
+ASSERT 50 finite result PASS
+ASSERT 51 documented convergence PASS
+ASSERT 52 function names retained PASS
+ASSERT 53 jacobian names retained PASS
+ASSERT 54 caller input unchanged PASS
+ASSERT 55 finite result PASS
+ASSERT 56 documented convergence PASS
+ASSERT 57 function names retained PASS
+ASSERT 58 jacobian names retained PASS
+ASSERT 59 caller input unchanged PASS
+ASSERT 60 finite result PASS
+ASSERT 61 documented convergence PASS
+ASSERT 62 function names retained PASS
+ASSERT 63 jacobian names retained PASS
+ASSERT 64 caller input unchanged PASS
+ASSERT 65 finite result PASS
+ASSERT 66 documented convergence PASS
+ASSERT 67 function names retained PASS
+ASSERT 68 caller input unchanged PASS
+ASSERT 69 finite result PASS
+ASSERT 70 documented convergence PASS
+ASSERT 71 function names retained PASS
+ASSERT 72 analytic function alias defect reproduced PASS
+ASSERT 73 analytic Jacobian alias defect reproduced PASS
+R version 4.3.3 (2024-02-29)
+Platform: x86_64-pc-linux-gnu (64-bit)
+Running under: Ubuntu 24.04.5 LTS
+
+Matrix products: default
+BLAS:   /usr/lib/x86_64-linux-gnu/blas/libblas.so.3.12.0 
+LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0
+
+locale:
+ [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       
+ [4] LC_COLLATE=C.UTF-8     LC_MONETARY=C.UTF-8    LC_MESSAGES=C.UTF-8   
+ [7] LC_PAPER=C.UTF-8       LC_NAME=C              LC_ADDRESS=C          
+[10] LC_TELEPHONE=C         LC_MEASUREMENT=C.UTF-8 LC_IDENTIFICATION=C   
+
+time zone: Etc/UTC
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] nleqslv_3.3.7
+
+loaded via a namespace (and not attached):
+[1] compiler_4.3.3
+TARGETED original PASS 73 
