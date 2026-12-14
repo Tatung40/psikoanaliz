@@ -14,6 +14,12 @@ for path in ('core/irt_masked_univariate.py','core/binary_qualified_intervals.py
     assert rejected==(not np.isfinite(a) or not np.isfinite(b) or abs(a-b)>1e-6)
     count+=1
 assert count==60
+from core.reproducible import _runtime_assets
+assets={str(p)for p in _runtime_assets([dict(module='core.frequency_qualified_intervals',function='compute')])}
+assert any(p.endswith('validation/source_reversal.py')for p in assets)
+assert any(p.endswith('validation/SOURCE_REVERSALS.json')for p in assets)
+subprocess.run(['Rscript','--vanilla','-e','p<-c(.2,.3,.5);D<-1e12+c(1,2,3);v<-sum(sapply(1:3,function(i)sum(p[i]*p*(D[i]-D)^2)))/20;stopifnot(abs(v-.061)<1e-15);cat("INDEPENDENT_SEE_REFERENCE",v,"\\n")'],check=True)
+
 ns={'np':np}
 fn=next(n for n in ast.parse(Path('validation/mega_scientific_closure/see_kernel.py').read_text()).body if isinstance(n,ast.FunctionDef)and n.name=='_variance')
 exec(compile(ast.Module(body=[fn],type_ignores=[]),'variance','exec'),ns)
