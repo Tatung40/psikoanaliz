@@ -1,0 +1,31 @@
+name: Targeted mathematical correctness audit
+on:
+  push:
+    branches: ['audit/fable-targeted-correctness']
+    paths: ['validation/targeted_fable/**','.github/workflows/fable-targeted.yml']
+  pull_request:
+    paths: ['core/irt_masked_univariate.py','core/binary_qualified_intervals.py','validation/mega_scientific_closure/see_kernel.py','validation/targeted_fable/**']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    env:
+      PYTHONPATH: .
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3-numpy python3-scipy python3-pandas r-base-core r-cran-numderiv
+      - run: /usr/bin/python3 validation/targeted_fable/probe.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: targeted-fable-evidence
+          path: /tmp/evidence.json
+          if-no-files-found: warn

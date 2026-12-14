@@ -100,5 +100,11 @@
    "        from core.historical_source import original_bytes\n        source=original_bytes(root,path)",
    "        source=(root/path).read_bytes()"
   ]
+ ],
+ "validation/mega_scientific_closure/see_kernel.py": [
+  [
+   " # Remove a reference before averaging to retain small differences at large offsets.\n shifted=D-D[:,:1]\n centered=shifted-(shifted@p)[:,None]\n return np.einsum(\"ri,i,ri->r\",centered,p,centered)/n",
+   " return(np.sum(D*D*p,axis=1)-(D@p)**2)/n"
+  ]
  ]
 }
