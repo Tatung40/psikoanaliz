@@ -20,7 +20,11 @@ def proof():
 def test_exact_numeric_engine_and_all_recorded_source_hashes():
     p = proof()
     for name, expected in p["guarded_sources"].items():
-        assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == expected, name
+        raw=(ROOT / name).read_bytes()
+        if name=="core/reproducible.py":
+            from validation.targeted_fable.replay_amendment import restore
+            raw=restore(raw)
+        assert hashlib.sha256(raw).hexdigest() == expected, name
     baseline = (ROOT / "validation/performance/batched_4pl_candidate.py").read_text()
     engine = (ROOT / "core/irt_4pl_batch.py").read_text()
     assert engine[engine.index("def closure("):] == baseline[

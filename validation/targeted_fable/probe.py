@@ -15,7 +15,7 @@ for path in ('core/irt_masked_univariate.py','core/binary_qualified_intervals.py
     count+=1
 assert count==60
 from core.reproducible import _runtime_assets
-assets={str(p)for p in _runtime_assets([dict(module='core.frequency_qualified_intervals',function='compute')])}
+assets={str(p)for p in _runtime_assets([dict(module='ui.equating_view',function='ctt_compute')])}
 assert any(p.endswith('validation/source_reversal.py')for p in assets)
 assert any(p.endswith('validation/SOURCE_REVERSALS.json')for p in assets)
 subprocess.run(['Rscript','--vanilla','-e','p<-c(.2,.3,.5);D<-1e12+c(1,2,3);v<-sum(sapply(1:3,function(i)sum(p[i]*p*(D[i]-D)^2)))/20;stopifnot(abs(v-.061)<1e-15);cat("INDEPENDENT_SEE_REFERENCE",v,"\\n")'],check=True)
@@ -70,3 +70,9 @@ assert Path('validation/global_output_closure/MASTER_INVENTORY.csv').read_bytes(
 out=dict(finite_guard_cases=count,SEE_before=before.tolist(),SEE_after=after.tolist(),derivatives=records,centered_Gram_gap=float(abs(a[3]-b[3]).max()),timings=times,new_fits=0,original_promotions=0)
 Path('/tmp/evidence.json').write_text(json.dumps(out,indent=2))
 print('AUDIT_EVIDENCE',json.dumps(out))
+
+from validation.targeted_fable.replay_amendment import restore
+m=json.loads(Path('validation/performance/PRODUCTION_AMENDMENT.json').read_text())
+raw=Path('core/reproducible.py').read_bytes()
+assert hashlib.sha256(restore(raw)).hexdigest()==m['guarded_sources']['core/reproducible.py']
+assert hashlib.sha256(restore(raw+b'\n# mutation\n')).hexdigest()!=m['guarded_sources']['core/reproducible.py']
