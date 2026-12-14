@@ -1,0 +1,58 @@
+== QUnit: source=orig tests=orig (expected: orig/orig 27/27, orig/patched 33 fail, patched/orig 6 fail = bug-encoding expectations, patched/patched 63/63)
+tests 27 passed 27 failed 0
+== QUnit: source=orig tests=patched (expected: orig/orig 27/27, orig/patched 33 fail, patched/orig 6 fail = bug-encoding expectations, patched/patched 63/63)
+FAIL roundTo figures as integers: {"cardinality":"single","baseType":"float","value":20.115} != {"cardinality":"single","baseType":"float","value":20.1}
+FAIL roundTo figures as string : {"cardinality":"single","baseType":"float","value":20.115} != {"cardinality":"single","baseType":"float","value":20.1}
+FAIL roundTo figure as reference: {"cardinality":"single","baseType":"float","value":20.115} != {"cardinality":"single","baseType":"float","value":20.1}
+FAIL roundTo decimalPlaces: {"cardinality":"single","baseType":"float","value":20.114} != {"cardinality":"single","baseType":"float","value":20.115}
+FAIL roundTo QTI sf counts from the first non-zero digit: {"cardinality":"single","baseType":"float","value":1234.5} != {"cardinality":"single","baseType":"float","value":1200}
+FAIL roundTo QTI sf leading zeros are not significant: {"cardinality":"single","baseType":"float","value":0} != {"cardinality":"single","baseType":"float","value":0.0046}
+FAIL roundTo QTI sf one figure is valid: null != {"cardinality":"single","baseType":"float","value":8}
+FAIL roundTo QTI sf positive tie: null != {"cardinality":"single","baseType":"float","value":3}
+FAIL roundTo QTI sf negative tie away from zero: null != {"cardinality":"single","baseType":"float","value":-3}
+FAIL roundTo QTI sf negative tie fraction: {"cardinality":"single","baseType":"float","value":-0.12} != {"cardinality":"single","baseType":"float","value":-0.13}
+FAIL roundTo QTI sf carry into a new digit: {"cardinality":"single","baseType":"float","value":9.995} != {"cardinality":"single","baseType":"float","value":10}
+FAIL roundTo QTI sf negative zero: null != {"cardinality":"single","baseType":"float","value":0}
+FAIL roundTo QTI sf large exponent: {"cardinality":"single","baseType":"float","value":123456789012345680000} != {"cardinality":"single","baseType":"float","value":123000000000000000000}
+FAIL roundTo QTI sf smallest subnormal: null != {"cardinality":"single","baseType":"float","value":5e-324}
+FAIL roundTo QTI sf largest double, 16 figures: {"cardinality":"single","baseType":"float","value":null} != {"cardinality":"single","baseType":"float","value":null}
+FAIL roundTo QTI sf largest double, 1 figure overflows to Infinity: null != {"cardinality":"single","baseType":"float","value":null}
+FAIL roundTo QTI dp positive tie: {"cardinality":"single","baseType":"float","value":20.113} != {"cardinality":"single","baseType":"float","value":20.114}
+FAIL roundTo QTI dp negative rounds to zero: {"cardinality":"single","baseType":"float","value":-1} != {"cardinality":"single","baseType":"float","value":0}
+FAIL roundTo QTI dp decimal reading of 1.005: {"cardinality":"single","baseType":"float","value":1} != {"cardinality":"single","baseType":"float","value":1.01}
+FAIL roundTo QTI dp deciding digit is the first digit: {"cardinality":"single","baseType":"float","value":0} != {"cardinality":"single","baseType":"float","value":0.01}
+FAIL roundTo QTI dp negative figures are invalid: {"cardinality":"single","baseType":"float","value":1230} != null
+FAIL roundTo QTI NaN gives NULL: {"cardinality":"single","baseType":"float","value":null} != null
+FAIL equalRounded figure as reference: {"cardinality":"single","baseType":"boolean","value":false} != {"cardinality":"single","baseType":"boolean","value":true}
+FAIL equalRounded decimalPlaces: {"cardinality":"single","baseType":"boolean","value":false} != {"cardinality":"single","baseType":"boolean","value":true}
+FAIL equalRounded QTI specification example, true: {"cardinality":"single","baseType":"boolean","value":false} != {"cardinality":"single","baseType":"boolean","value":true}
+FAIL equalRounded QTI specification example, false: {"cardinality":"single","baseType":"boolean","value":true} != {"cardinality":"single","baseType":"boolean","value":false}
+FAIL equalRounded QTI one significant figure is valid: null != {"cardinality":"single","baseType":"boolean","value":true}
+FAIL equalRounded QTI negative tie away from zero: null != {"cardinality":"single","baseType":"boolean","value":true}
+FAIL equalRounded QTI negative tie is not toward zero: null != {"cardinality":"single","baseType":"boolean","value":false}
+FAIL equalRounded QTI dp tie: {"cardinality":"single","baseType":"boolean","value":false} != {"cardinality":"single","baseType":"boolean","value":true}
+FAIL equalRounded QTI dp is rounding, not floor: {"cardinality":"single","baseType":"boolean","value":false} != {"cardinality":"single","baseType":"boolean","value":true}
+FAIL equalRounded QTI zero and negative zero: {"cardinality":"single","baseType":"boolean","value":false} != {"cardinality":"single","baseType":"boolean","value":true}
+FAIL equalRounded QTI dp negative figures are invalid: {"cardinality":"single","baseType":"boolean","value":true} != null
+tests 63 passed 30 failed 33
+== QUnit: source=patched tests=orig (expected: orig/orig 27/27, orig/patched 33 fail, patched/orig 6 fail = bug-encoding expectations, patched/patched 63/63)
+FAIL roundTo figures as integers: {"cardinality":"single","baseType":"float","value":20.1} != {"cardinality":"single","baseType":"float","value":20.115}
+FAIL roundTo figures as string : {"cardinality":"single","baseType":"float","value":20.1} != {"cardinality":"single","baseType":"float","value":20.115}
+FAIL roundTo figure as reference: {"cardinality":"single","baseType":"float","value":20.1} != {"cardinality":"single","baseType":"float","value":20.115}
+FAIL roundTo decimalPlaces: {"cardinality":"single","baseType":"float","value":20.115} != {"cardinality":"single","baseType":"float","value":20.114}
+FAIL equalRounded figure as reference: {"cardinality":"single","baseType":"boolean","value":true} != {"cardinality":"single","baseType":"boolean","value":false}
+FAIL equalRounded decimalPlaces: {"cardinality":"single","baseType":"boolean","value":true} != {"cardinality":"single","baseType":"boolean","value":false}
+tests 27 passed 21 failed 6
+== QUnit: source=patched tests=patched (expected: orig/orig 27/27, orig/patched 33 fail, patched/orig 6 fail = bug-encoding expectations, patched/patched 63/63)
+tests 63 passed 63 failed 0
+== operator engines vs Python Decimal ROUND_HALF_UP oracle: orig
+MISMATCH -1e-9 significantFigures 2 0 -1e-09
+MISMATCH -1e-9 significantFigures 3 0 -1e-09
+MISMATCH -1e-9 significantFigures 4 0 -1e-09
+MISMATCH -1e-9 decimalPlaces 0 -1 0.0
+MISMATCH -1e-9 decimalPlaces 1 -0.1 0.0
+cases 330121 mismatches 142789
+== operator engines vs Python Decimal ROUND_HALF_UP oracle: patched
+cases 330121 mismatches 0
+v22.23.5
+Python 3.13.18

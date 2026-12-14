@@ -1,0 +1,361 @@
+diff --git a/src/scoring/processor/expressions/operators/equalRounded.js b/src/scoring/processor/expressions/operators/equalRounded.js
+index ca195a4..7365e52 100644
+--- a/src/scoring/processor/expressions/operators/equalRounded.js
++++ b/src/scoring/processor/expressions/operators/equalRounded.js
+@@ -25,6 +25,7 @@
+  */
+ import _ from 'lodash';
+ import errorHandler from 'taoQtiItem/scoring/processor/errorHandler';
++import round, { isValidFigures } from 'taoQtiItem/scoring/processor/expressions/operators/utils/round';
+ 
+ /**
+  * Process operands and returns equalRounded result.
+@@ -34,11 +35,11 @@ import errorHandler from 'taoQtiItem/scoring/processor/errorHandler';
+ var equalRoundedProcessor = {
+ 
+     engines: {
+-        significantFigures: function(value, exp) {
+-            return decimalAdjust('round', value, exp);
++        significantFigures: function(value, figures) {
++            return round(value, figures, 'significantFigures');
+         },
+-        decimalPlaces: function(value, exp) {
+-            return decimalAdjust('floor', value, exp);
++        decimalPlaces: function(value, figures) {
++            return round(value, figures, 'decimalPlaces');
+         }
+     },
+ 
+@@ -71,8 +72,8 @@ var equalRoundedProcessor = {
+             return null;
+         }
+ 
+-        if (figures <= 1 && roundingMode === 'significantFigures') {
+-            errorHandler.throw('scoring', new Error('significantFigures must me numeric'));
++        if (!isValidFigures(figures, _.isFunction(this.engines[roundingMode]) ? roundingMode : 'significantFigures')) {
++            errorHandler.throw('scoring', new Error('figures must be an integer >= 1 (significantFigures) or >= 0 (decimalPlaces)'));
+             return null;
+         }
+ 
+@@ -90,25 +91,5 @@ var equalRoundedProcessor = {
+     }
+ };
+ 
+-/**
+- * Decimal adjustment of a number.
+- *
+- * @param {String}  type  The type of adjustment.
+- * @param {Number}  value The number.
+- * @param {Integer} exp   The exponent (the 10 logarithm of the adjustment base).
+- * @returns {Number} The adjusted value.
+- * @private
+- */
+-function decimalAdjust(type, value, exp) {
+-
+-    // Shift
+-    value = value.toString().split('e');
+-    value = Math[type](+(value[0] + 'e' + (value[1] ? (+value[1] + exp) : exp)));
+-
+-    // Shift back
+-    value = value.toString().split('e');
+-    return +(value[0] + 'e' + (value[1] ? (+value[1] - exp) : -exp));
+-}
+-
+ export default equalRoundedProcessor;
+ 
+diff --git a/src/scoring/processor/expressions/operators/roundTo.js b/src/scoring/processor/expressions/operators/roundTo.js
+index b526f57..1267e52 100644
+--- a/src/scoring/processor/expressions/operators/roundTo.js
++++ b/src/scoring/processor/expressions/operators/roundTo.js
+@@ -25,6 +25,7 @@
+  */
+ import _ from 'lodash';
+ import errorHandler from 'taoQtiItem/scoring/processor/errorHandler';
++import round, { isValidFigures } from 'taoQtiItem/scoring/processor/expressions/operators/utils/round';
+ 
+ /**
+  * Process operands and returns roundTo result.
+@@ -34,11 +35,11 @@ import errorHandler from 'taoQtiItem/scoring/processor/errorHandler';
+ var roundToProcessor = {
+ 
+     engines: {
+-        significantFigures: function(value, exp) {
+-            return decimalAdjust('round', value, exp);
++        significantFigures: function(value, figures) {
++            return round(value, figures, 'significantFigures');
+         },
+-        decimalPlaces: function(value, exp) {
+-            return decimalAdjust('floor', value, exp);
++        decimalPlaces: function(value, figures) {
++            return round(value, figures, 'decimalPlaces');
+         }
+     },
+ 
+@@ -56,7 +57,8 @@ var roundToProcessor = {
+      */
+     process: function() {
+ 
+-        var roundingMode = _.isFunction(this.engines[this.expression.attributes.roundingMode]) ? this.engines[this.expression.attributes.roundingMode] : this.engines.significantFigures;
++        var modeName = _.isFunction(this.engines[this.expression.attributes.roundingMode]) ? this.expression.attributes.roundingMode : 'significantFigures';
++        var roundingMode = this.engines[modeName];
+         var figures = this.preProcessor.parseValue(this.expression.attributes.figures, 'integerOrVariableRef');
+         var result;
+         var value;
+@@ -66,8 +68,8 @@ var roundToProcessor = {
+             return null;
+         }
+ 
+-        if (figures <= 1 && roundingMode === this.engines.significantFigures) {
+-            errorHandler.throw('scoring', new Error('significantFigures must be numeric'));
++        if (!isValidFigures(figures, modeName)) {
++            errorHandler.throw('scoring', new Error('figures must be an integer >= 1 (significantFigures) or >= 0 (decimalPlaces)'));
+             return null;
+         }
+ 
+@@ -83,6 +85,10 @@ var roundToProcessor = {
+ 
+         value = this.preProcessor.parseVariable(this.operands[0]).value;
+ 
++        if (_.isNaN(value)) {
++            return null;
++        }
++
+         if (!_.isFinite(value)) {
+             result.value = value;
+             return result;
+@@ -94,24 +100,5 @@ var roundToProcessor = {
+     }
+ };
+ 
+-/**
+- * Decimal adjustment of a number.
+- *
+- * @param {String}  type  The type of adjustment.
+- * @param {Number}  value The number.
+- * @param {Integer} exp   The exponent (the 10 logarithm of the adjustment base).
+- * @returns {Number} The adjusted value.
+- * @private
+- */
+-function decimalAdjust(type, value, exp) {
+-
+-    // Shift
+-    value = value.toString().split('e');
+-    value = Math[type](+(value[0] + 'e' + (value[1] ? (+value[1] + exp) : exp)));
+-    // Shift back
+-    value = value.toString().split('e');
+-    return +(value[0] + 'e' + (value[1] ? (+value[1] - exp) : -exp));
+-}
+-
+ export default roundToProcessor;
+ 
+diff --git a/src/scoring/processor/expressions/operators/utils/round.js b/src/scoring/processor/expressions/operators/utils/round.js
+new file mode 100644
+index 0000000..d467dd3
+--- /dev/null
++++ b/src/scoring/processor/expressions/operators/utils/round.js
+@@ -0,0 +1,62 @@
++/**
++ * This program is free software; you can redistribute it and/or
++ * modify it under the terms of the GNU General Public License
++ * as published by the Free Software Foundation; under version 2
++ * of the License (non-upgradable).
++ *
++ * This program is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ * GNU General Public License for more details.
++ *
++ * You should have received a copy of the GNU General Public License
++ * along with this program; if not, write to the Free Software
++ * Foundation, Inc., 31 Milk Street, # 960789 Boston, MA 02196 USA.
++ */
++
++/**
++ * Rounding shared by the roundTo and equalRounded operators (IMS QTI 2.1/2.2).
++ *
++ * The number is read as its shortest round-trip decimal representation. The deciding digit is the
++ * (n+1)th digit counted from the first non-zero digit (significantFigures) or from the decimal point
++ * (decimalPlaces): if it is 5 or more the nth digit is increased by 1, otherwise the digits after the
++ * nth digit are dropped. The rule acts on the digits, so negative numbers are rounded like their
++ * absolute value (ties away from zero: -2.5 -> -3).
++ */
++
++/**
++ * @param {Number} figures
++ * @param {String} roundingMode - significantFigures or decimalPlaces
++ * @returns {Boolean} figures is an integer >= 1 (significantFigures) or >= 0 (decimalPlaces)
++ */
++export function isValidFigures(figures, roundingMode) {
++    return Number.isInteger(figures) && figures >= (roundingMode === 'decimalPlaces' ? 0 : 1);
++}
++
++/**
++ * @param {Number} value
++ * @param {Number} figures - see isValidFigures
++ * @param {String} roundingMode - significantFigures or decimalPlaces
++ * @returns {Number} the rounded value; zero, infinities and NaN are returned unchanged
++ */
++export default function round(value, figures, roundingMode) {
++    if (value === 0 || !isFinite(value)) {
++        return value === 0 ? 0 : value;
++    }
++    const parts = Math.abs(value).toExponential().split('e'); // d.ddd and decimal exponent
++    const digits = parts[0].replace('.', '');
++    const exponent = +parts[1];
++    const n = roundingMode === 'decimalPlaces' ? exponent + 1 + figures : figures; // digits kept
++    if (n >= digits.length) {
++        return value;
++    }
++    if (n < 0) {
++        return 0;
++    }
++    let kept = digits.slice(0, n);
++    if (digits[n] >= '5') {
++        const i = kept.search(/9*$/); // carry over trailing nines
++        kept = (i === 0 ? '1' : kept.slice(0, i - 1) + (+kept[i - 1] + 1)) + '0'.repeat(kept.length - i);
++    }
++    return +((value < 0 ? '-' : '') + (kept || '0') + 'e' + (exponent - n + 1)) || 0;
++}
+diff --git a/test/scoring/processor/expressions/operators/equalRounded/test.js b/test/scoring/processor/expressions/operators/equalRounded/test.js
+index 8eaed11..9562357 100644
+--- a/test/scoring/processor/expressions/operators/equalRounded/test.js
++++ b/test/scoring/processor/expressions/operators/equalRounded/test.js
+@@ -98,7 +98,7 @@ define([
+         expectedResult: {
+             cardinality: 'single',
+             baseType: 'boolean',
+-            value: false
++            value: true
+         }
+     }, {
+         title: 'figure as missing reference',
+@@ -161,7 +161,7 @@ define([
+         expectedResult: {
+             cardinality: 'single',
+             baseType: 'boolean',
+-            value: false
++            value: true
+         }
+     }, {
+         title: 'decimalPlaces with 0 figures',
+@@ -193,6 +193,28 @@ define([
+         expectedResult: null
+     }];
+ 
++
++    function qtiCase(title, roundingMode, figures, a, b, expected) {
++        return {
++            title: 'QTI ' + title,
++            roundingMode: roundingMode,
++            figures: figures,
++            operands: [{ cardinality: 'single', baseType: 'float', value: a }, { cardinality: 'single', baseType: 'float', value: b }],
++            expectedResult: expected === null ? null : { cardinality: 'single', baseType: 'boolean', value: expected }
++        };
++    }
++    dataProvider = dataProvider.concat([
++        qtiCase('specification example, true', 'significantFigures', 3, 3.175, 3.183, true),
++        qtiCase('specification example, false', 'significantFigures', 3, 3.175, 3.1749, false),
++        qtiCase('one significant figure is valid', 'significantFigures', 1, 1.4, 1.0, true),
++        qtiCase('negative tie away from zero', 'significantFigures', 1, -2.5, -3, true),
++        qtiCase('negative tie is not toward zero', 'significantFigures', 1, -2.5, -2, false),
++        qtiCase('dp tie', 'decimalPlaces', 2, 1.005, 1.01, true),
++        qtiCase('dp is rounding, not floor', 'decimalPlaces', 1, 0.19, 0.2, true),
++        qtiCase('zero and negative zero', 'decimalPlaces', 0, 0, -0.4, true),
++        qtiCase('dp negative figures are invalid', 'decimalPlaces', -1, 1, 1, null)
++    ]);
++
+     QUnit
+       .cases.init(dataProvider)
+       .test('equalRounded ', function(data, assert) {
+diff --git a/test/scoring/processor/expressions/operators/roundTo/test.js b/test/scoring/processor/expressions/operators/roundTo/test.js
+index e520548..5d02629 100644
+--- a/test/scoring/processor/expressions/operators/roundTo/test.js
++++ b/test/scoring/processor/expressions/operators/roundTo/test.js
+@@ -27,7 +27,7 @@ define([
+         expectedResult: {
+             cardinality: 'single',
+             baseType: 'float',
+-            value: 20.115
++            value: 20.1
+         }
+     }, {
+         title: 'figures as negative',
+@@ -61,7 +61,7 @@ define([
+         expectedResult: {
+             cardinality: 'single',
+             baseType: 'float',
+-            value: 20.115
++            value: 20.1
+         }
+     }, {
+         title: 'figures as incorrect string ',
+@@ -92,7 +92,7 @@ define([
+         expectedResult: {
+             cardinality: 'single',
+             baseType: 'float',
+-            value: 20.115
++            value: 20.1
+         }
+     }, {
+         title: 'figure as missing reference',
+@@ -143,7 +143,7 @@ define([
+         expectedResult: {
+             cardinality: 'single',
+             baseType: 'float',
+-            value: 20.114
++            value: 20.115
+         }
+     }, {
+         title: 'decimalPlaces with 0 figures',
+@@ -200,6 +200,51 @@ define([
+     }
+     ];
+ 
++
++    /**
++     * IMS QTI 2.1 roundTo: the deciding digit is the (n+1)th digit counted from the first non-zero digit
++     * (significantFigures) or from the decimal point (decimalPlaces); 5 or more increases the nth digit by 1.
++     * The rule acts on the digits of the shortest decimal representation, so ties go away from zero.
++     */
++    function qtiCase(title, roundingMode, figures, value, expected) {
++        return {
++            title: 'QTI ' + title,
++            roundingMode: roundingMode,
++            figures: figures,
++            operands: [{ cardinality: 'single', baseType: 'float', value: value }],
++            expectedResult: expected === null ? null : { cardinality: 'single', baseType: 'float', value: expected }
++        };
++    }
++    dataProvider = dataProvider.concat([
++        qtiCase('sf counts from the first non-zero digit', 'significantFigures', 2, 1234.5, 1200),
++        qtiCase('sf leading zeros are not significant', 'significantFigures', 2, 0.004567, 0.0046),
++        qtiCase('sf one figure is valid', 'significantFigures', 1, 7.5, 8),
++        qtiCase('sf positive tie', 'significantFigures', 1, 2.5, 3),
++        qtiCase('sf negative tie away from zero', 'significantFigures', 1, -2.5, -3),
++        qtiCase('sf negative tie fraction', 'significantFigures', 2, -0.125, -0.13),
++        qtiCase('sf negative below tie', 'significantFigures', 2, -0.1249, -0.12),
++        qtiCase('sf carry into a new digit', 'significantFigures', 3, 9.995, 10),
++        qtiCase('sf zero', 'significantFigures', 3, 0, 0),
++        qtiCase('sf negative zero', 'significantFigures', 1, -0, 0),
++        qtiCase('sf more figures than digits', 'significantFigures', 20, 0.1, 0.1),
++        qtiCase('sf large exponent', 'significantFigures', 3, 123456789012345680000, 1.23e20),
++        qtiCase('sf smallest subnormal', 'significantFigures', 1, 5e-324, 5e-324),
++        qtiCase('sf largest double, 16 figures', 'significantFigures', 16, Number.MAX_VALUE, 1.797693134862316e308),
++        qtiCase('sf largest double, 1 figure overflows to Infinity', 'significantFigures', 1, Number.MAX_VALUE, Infinity),
++        qtiCase('dp positive tie', 'decimalPlaces', 3, 20.1135, 20.114),
++        qtiCase('dp below tie', 'decimalPlaces', 3, 20.1134, 20.113),
++        qtiCase('dp negative tie away from zero', 'decimalPlaces', 1, -1.25, -1.3),
++        qtiCase('dp negative tie, 0 places', 'decimalPlaces', 0, -0.5, -1),
++        qtiCase('dp negative rounds to zero', 'decimalPlaces', 0, -0.4, 0),
++        qtiCase('dp decimal reading of 1.005', 'decimalPlaces', 2, 1.005, 1.01),
++        qtiCase('dp 0.1 + 0.2', 'decimalPlaces', 16, 0.1 + 0.2, 0.3),
++        qtiCase('dp deciding digit beyond the value', 'decimalPlaces', 2, 0.004, 0),
++        qtiCase('dp deciding digit is the first digit', 'decimalPlaces', 2, 0.005, 0.01),
++        qtiCase('dp zero', 'decimalPlaces', 2, 0, 0),
++        qtiCase('dp negative figures are invalid', 'decimalPlaces', -1, 1234.5, null),
++        qtiCase('NaN gives NULL', 'significantFigures', 3, NaN, null)
++    ]);
++
+     QUnit
+       .cases.init(dataProvider)
+       .test('roundTo ', function(data, assert) {
