@@ -163,7 +163,6 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 - Teknik ayrıntı: {…}
 - Yalnız referans N3000/J12 MAP/GH61 koşulları. Kalibrasyon verisindeki kişilere bu aralık sertifikası uygulanmaz.
 - J30 doğrulanmadı.
-- Eksik yanıtlı bu profilde eğrilik belirsizliği sınırlı sayısal kanıttır; GA/p veya kapsama sertifikası değildir.
 
 ## ui/irt_rsm_view.py
 

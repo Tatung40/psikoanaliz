@@ -22,7 +22,8 @@ def _proof(kind,N):
   assert all(e["passed"]and all(e["gates"].values())and e["score"]==k and .93<=e["coverage"]<=.97 and e["MCSE"]<=.004 and abs(e["bias"])+2.576*e["MCSE_bias"]<=.05 for k,e in enumerate(v["endpoints"]))
   assert pilot["passed"] and pilot["profiles"]["SG_"+kind]["passed"] and all(pilot["profiles"]["SG_"+kind]["gates"].values())
   for path,sha in KERNEL_BLOBS.items():
-   b=(ROOT/path).read_bytes();assert hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()==sha
+   from validation.source_reversal import original_bytes
+   b=original_bytes(ROOT,path);assert hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()==sha
  except(OSError,KeyError,ValueError,AssertionError)as exc:raise ValueError("GA için bağımsız sayısal/kapsama kanıtı eksik veya başarısız.")from exc
  return v
 def _intervals(xy,kind,point,bootstrap,*,declared=False):

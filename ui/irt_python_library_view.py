@@ -765,7 +765,7 @@ def _masked_outputs(saved,report,x,cols,people,method,identifiers):
     for name,frame in derived['tables'].items():
         displayed(frame);st.dataframe(frame,hide_index=True)
         st.download_button(name+' — CSV',_csv(frame),report.model+'_'+name+'.csv','text/csv',key='masked_'+name+'_'+report.model,on_click='ignore')
-    st.warning('Eksik yanıtlı bu profilde eğrilik belirsizliği sınırlı sayısal kanıttır; GA/p veya kapsama sertifikası değildir.')
+    st.warning('PCM N500/J8/C4/ML için kayıtlı tam veri ve (satır+2×madde)%17 maskesinde, bağımsız popülasyon beyanı ve tüm kapılar sağlanırsa ayrı PCM kapsam aralıkları kullanılabilir. Diğer eksik desenlerde eğrilik yalnız sınırlı sayısal kanıttır; p veya genel kapsama sertifikası yok.' if saved['outcome'].model=='PCM' else 'Eksik yanıtlı bu profilde eğrilik belirsizliği sınırlı sayısal kanıttır; GA/p veya kapsama sertifikası değildir.')
     bundle_key=(key,method,_data_fingerprint(people)if people is not None else None,tuple(identifiers)if identifiers is not None else None)
     if saved.get('masked_exports',{}).get('key')!=bundle_key:
         from reports.irt_masked_report import exports

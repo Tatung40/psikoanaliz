@@ -67,7 +67,7 @@ def curvature(outcome,responses,item_names):
  if cfg["case"]=="GRM"and np.any(np.diff(b,axis=1)<=1e-6):raise ValueError("Sıralı eşik kapısı geçmedi.")
  if cfg["case"]=="GPCM"and not all(np.asarray(m.free_parameter_masks[k],bool).all()for k in("discrimination","steps")):raise ValueError("Tam serbest GPCM madde maskesi gerekli.")
  z,w=np.polynomial.hermite.hermgauss(61);rec=information(cfg,m,x,z*np.sqrt(2),w/np.sqrt(np.pi),v)
- if not rec["preflight"]or abs(rec["common_logLik"]-fit.log_likelihood)>1e-6:raise ValueError("Gözlenen veri durağanlık/bilgi kapısı geçmedi; belirsizlik gösterilmez.")
+ if not rec["preflight"]or not np.isfinite(rec["common_logLik"])or not np.isfinite(fit.log_likelihood)or abs(rec["common_logLik"]-fit.log_likelihood)>1e-6:raise ValueError("Gözlenen veri durağanlık/bilgi kapısı geçmedi; belirsizlik gösterilmez.")
  note="Posterior eğrilik SS; örnekleme SH/GA değil."if outcome.estimation=="MAP"else"Gözlenen marjinal ML bilgi eğrilik SS; örnekleme kapsaması/GA sertifikası değil."
  J=x.shape[1];labels=([f"{n}:b"for n in names]if cfg["fixed"]else["Ortak:a"]+[f"{n}:b"for n in names]if cfg["common"]else[f"{n}:a"for n in names]+[f"{n}:b"for n in names])
  if cfg["case"]=="3PL":labels=[f"{n}:a"for n in names]+[f"{n}:b"for n in names]+[f"{n}:c"for n in names]
@@ -89,7 +89,7 @@ def _curvature_4pl(outcome,x,names,fit):
  if fit.n_parameters!=48 or fit.model.n_factors!=1 or not all(np.asarray(m.free_parameter_masks[k],bool).all()for k in("discrimination","difficulty","guessing","upper")):raise ValueError("Tam serbest 4PL madde maskesi gerekli.")
  v=np.r_[p["discrimination"],p["difficulty"],p["guessing"],p["upper"]].astype(float)
  q,w=np.polynomial.hermite.hermgauss(61);rec=information(v,x,q*np.sqrt(2),w/np.sqrt(np.pi))
- if not rec["preflight"]or abs(rec["common_logLik"]-fit.log_likelihood)>1e-6:raise ValueError("Gözlenen veri durağanlık/bilgi/iç nokta kapısı geçmedi; belirsizlik gösterilmez.")
+ if not rec["preflight"]or not np.isfinite(rec["common_logLik"])or not np.isfinite(fit.log_likelihood)or abs(rec["common_logLik"]-fit.log_likelihood)>1e-6:raise ValueError("Gözlenen veri durağanlık/bilgi/iç nokta kapısı geçmedi; belirsizlik gösterilmez.")
  note="Posterior eğrilik SS; örnekleme SH/GA değil. 4PL c/d için Wald GA kapalıdır."
  labels=[f"{n}:{k}"for k in("a","b","c","d")for n in names]
  cov=np.asarray(rec["covariance"]);table=pd.DataFrame({"Parametre":labels,"Kestirim":v,"Posterior eğrilik SS":rec["SE"],"Belirsizlik türü":note})

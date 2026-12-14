@@ -1,0 +1,26 @@
+name: Archived paired coverage control audit
+on:
+  push:
+    branches: ['audit/fable-targeted-correctness']
+    paths: ['validation/targeted_fable/paired_control.py','.github/workflows/archived-coverage-control.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: global-parity-fourth-pcm-confirmation-raw
+          run-id: 47875030300
+          github-token: ${{ github.token }}
+          path: /tmp/pcm-archive
+      - run: /usr/bin/python3 validation/targeted_fable/paired_control.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paired-control-aggregate
+          path: /tmp/control.json
+          if-no-files-found: error

@@ -57,7 +57,7 @@ def intervals(outcome,responses,item_names,*,population_declared=False,populatio
  if fit.n_parameters!=len(v)or not np.isfinite(v).all():raise ValueError("Serbest parametre eşlemesi uyuşmuyor.")
  from core.binary_observed_information import information
  q,w=np.polynomial.hermite.hermgauss(61);z=information(case,outcome.estimation,v,x,q*np.sqrt(2),w/np.sqrt(np.pi))
- if not z["preflight"]or abs(z["common_logLik"]-fit.log_likelihood)>1e-6:raise ValueError("Gerçek durağanlık/bilgi/koşulluluk/kararlılık/iç nokta kapısı geçmedi.")
+ if not z["preflight"]or not np.isfinite(z["common_logLik"])or not np.isfinite(fit.log_likelihood)or abs(z["common_logLik"]-fit.log_likelihood)>1e-6:raise ValueError("Gerçek durağanlık/bilgi/koşulluluk/kararlılık/iç nokta kapısı geçmedi.")
  se=np.asarray(z["SE"]);labels=([n+":b"for n in names]if case=="1PL_fixed"else["Ortak:a"]+[n+":b"for n in names]if case=="1PL_common"else[n+":a"for n in names]+[n+":b"for n in names])
  blocks=["b"]*J if case=="1PL_fixed"else["a"]+["b"]*J if case=="1PL_common"else["a"]*J+["b"]*J
  ev={k.split("|")[2]:val for k,val in e["cases"][case]["blocks"].items()if k.split("|")[1]==outcome.estimation}

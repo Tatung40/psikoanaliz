@@ -18,7 +18,10 @@ def derivative(p,n,h,points):
  correction=.5*(np.asarray(points)[:,None]-m)*(1-a*a)*(v-m)**2/var+(1-a)*v
  return K._K(z,"gaussian")-correction*g[:,None],g
 def _variance(D,p,n):
- return(np.sum(D*D*p,axis=1)-(D@p)**2)/n
+ # Remove a reference before averaging to retain small differences at large offsets.
+ shifted=D-D[:,:1]
+ centered=shifted-(shifted@p)[:,None]
+ return np.einsum("ri,i,ri->r",centered,p,centered)/n
 def kernel_see(design,P,Q=None,*,equating=None):
  P=np.asarray(P,float)
  if P.ndim!=2 or np.any(P<=0)or np.any(P!=np.floor(P)):raise ValueError("Positive integer joint frequencies required for registered saturated reference")

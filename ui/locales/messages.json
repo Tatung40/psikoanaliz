@@ -16567,4 +16567,6 @@
     "tr": "EXPERIMENTAL — Deneysel çok değişkenli REML (yalnız kovaryans)",
     "en": "EXPERIMENTAL — Experimental multivariate REML (covariance only)"
   }
+,
+ "fable.pcm_scope": {"tr":"PCM N500/J8/C4/ML için kayıtlı tam veri ve (satır+2×madde)%17 maskesinde, bağımsız popülasyon beyanı ve tüm kapılar sağlanırsa ayrı PCM kapsam aralıkları kullanılabilir. Diğer eksik desenlerde eğrilik yalnız sınırlı sayısal kanıttır; p veya genel kapsama sertifikası yok.","en":"Separate PCM scoped intervals are available for the registered N500/J8/C4/ML population with complete responses or the (row+2×item)%17 mask, an explicit independent-population declaration and all admission gates. Other missing patterns retain limited numerical curvature evidence. No p-values or general coverage certification."}
 }
