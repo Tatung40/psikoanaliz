@@ -1,0 +1,18 @@
+{
+  "candidate": "paired complete-data PCM coverage controlling partial PCM coverage",
+  "R": 5000,
+  "M": 5000,
+  "means": [
+    0.94985,
+    0.95005
+  ],
+  "MCSE": [
+    0.0006652072359799063,
+    0.0006594213124349704
+  ],
+  "fixed_beta": 1,
+  "best_possible_fraction": 0.9827554551488424,
+  "best_possible_saving": 0.01724454485115756,
+  "rho_required_for_any_saving": 0.9913020736516601,
+  "correlation": null
+}
