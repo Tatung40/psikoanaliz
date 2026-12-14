@@ -18,20 +18,20 @@ Evidence only; nothing submitted. The R/ sources of catR 3.16 and 3.17 are ident
    - 2PL with NA: identical to dropping the item.
 4. **Documented convention:** ML with all responses correct returns θ = 4 (the search bound) with SE 3.669.
 
-## Analytical implications (not executed)
-- **RSM:** same `v` construction, so presumably affected.
-- **WL θ and SE (polytomous, D ≠ 1):** the bias-correction term J/(2I) is presumably scaled by 1/D, which would bias θ; the SE is presumably inflated. The size is not established.
-- **EAP θ and posterior SD:** these use probabilities only, so they are presumably unaffected. Not verified for polytomous models; the EAP code path was not inspected.
-- **MFI item selection:** information is scaled by the same 1/D² at every θ, so the item ranking is presumably unchanged.
-- **Jeffreys prior:** the constant factor cancels in its derivative, so presumably unaffected.
-- **Precision stopping:** SEs that depend on information (ML, BM, WL) are presumably inflated, which would lengthen tests. The size depends on the estimator, as the BM result above shows.
+## Not established
+Effects on WL, EAP, item selection, KL criteria, Jeffreys prior and stopping rules were neither tested nor established; RSM, MGRM and MPCM were not tested.
 
-## Untested
-MGRM, MPCM, RSM (executed), the ROB estimator, KL/KLP, MEI and MEPV criteria, Jeffreys prior (executed), and stopping rules.
+## Reference dependence
+- Fully independent of catR: the GPCM/PCM closed forms (probabilities, dP = D·a·P_k·(k − E[K]), I = D²a²·Var(K)) and the GPCM ML/BM references (own likelihood and optimizer).
+- Partially dependent on catR: the central-difference derivatives, and the information I = ΣP′²/P and J = ΣP′P″/P computed from catR's own `Pi()` probabilities, and the 3PL estimator references that use catR's `Ii`/`Ji`.
 
-## Corrections to earlier informal statements
-- "BM SE is D times too large" is incorrect; only the ML SE ratio equals D.
-- Statements that WL, EAP SD, item selection and stopping are affected were analytical, not experimental. For EAP and MFI, the analysis suggests they are **unaffected**.
+## Provenance
+`results/executed_output.txt` was transcribed from the original runs and was not independently rerun.
+
+## Remediation options (not equivalent)
+(a) Multiply `v` by D: keeps the current probabilities and makes the derivatives consistent with them, but contradicts the documentation.
+(b) Remove D from the polytomous probabilities: matches the documentation, but changes the estimates for existing users of D ≠ 1.
+The choice is the maintainer's.
 
 ## Documentation conflict
 `?Pi` and `?thetaEst` state that D is "ignored if model is not NULL", yet D is applied to the polytomous probabilities.

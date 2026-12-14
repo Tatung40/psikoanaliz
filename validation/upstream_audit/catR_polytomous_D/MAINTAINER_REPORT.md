@@ -15,10 +15,12 @@ In a three-item GPCM example at D = 1.7:
 - the ML estimate is unchanged, but its SE is 0.691 instead of 0.406;
 - the BM estimate is 0.1657 instead of 0.1822, with SE 0.569 instead of 0.377.
 
-We did not test WL, EAP, KL, the stopping rules or RSM, MGRM and MPCM. Our analysis suggests that EAP and MFI item ranking are unaffected.
+We have not established effects on other estimators or on item selection, and we did not test RSM, MGRM or MPCM.
 
-The help pages also say that D is "ignored if model is not NULL", while Pi() applies D to these probabilities. A fix would be either to include D in v, or to drop D from the polytomous probabilities as the documentation describes.
+The help pages also say that D is "ignored if model is not NULL", while Pi() applies D to these probabilities. There appear to be two possible fixes, and they are not equivalent:
+(a) multiply v by D, which keeps the current probabilities;
+(b) drop D from the polytomous probabilities, as the documentation describes, which would change existing results for users who set D != 1.
 
-This analysis was prepared with AI assistance (Claude, Anthropic) and verified by executing R code; the scripts are available on request.
+The closed-form and ML/BM references were computed independently of catR. The numerical-derivative checks use catR's own Pi() probabilities, so they are not independent. The archived outputs were transcribed from the original runs and have not been rerun independently. This analysis was prepared with AI assistance (Claude, Anthropic) and verified by executing R code; the scripts are available on request.
 
 Kind regards,
