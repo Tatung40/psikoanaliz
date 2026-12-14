@@ -1,0 +1,17 @@
+diff --git a/src/external.cpp b/src/external.cpp
+index 4bd4f4b..aef85bb 100644
+--- a/src/external.cpp
++++ b/src/external.cpp
+@@ -459,7 +459,11 @@ extern "C" {
+         if (rp->hasFreeDispersion() && dispProfile) {
+             double phi = 1.;
+             double lastGoodPhi = 1.;
+-            double n = rp->weights().sum();
++            // Gaussian prior weights are inverse-variance weights (var = phi/w):
++            // the moment denominator is the number of positive-weight cases,
++            // not sum(w), so that w -> c*w gives phi -> c*phi
++            double n = (rp->family() == "gaussian") ?
++                (double) (rp->weights().array() > 0.).count() : rp->weights().sum();
+             if (R_finite(qEff)) n -= qEff;
+             double phiTol = 1e-8;
+             for (int outer = 0; outer < maxPhiIter; ++outer) {

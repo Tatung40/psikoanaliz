@@ -1,0 +1,120 @@
+== lc (expected exit: lc 3, lh 3, lp 0; A=1 B=2)
+lme4 2.1.0 
+              (Intercept)          Days        theta       sigma        dev
+zero_weights  5.523664441 0.03570039972 1.0000000000 28.13380210 113206.115
+cases_deleted 5.525200190 0.03561619403 0.1236742852 28.27598224 114356.278
+                    logLik
+zero_weights          -Inf
+cases_deleted -794.3445035
+            lme4        reference 
+             Inf 1522.73388337426 
+aic_exact  deletion 
+    FALSE     FALSE 
+             (Intercept)          Days        theta       sigma          dev
+w            5.516533217 0.03718327292 0.1299991022 27.07928938  236894.6867
+c_w          5.515624054 0.03718466787 0.1341847602 26.36468971 2364435.4950
+expected_c_w 5.516533217 0.03718327292 0.1299991022 85.63223186 2368946.8666
+                   logLik
+w            -895.6719193
+c_w          -917.0278062
+expected_c_w -895.6719193
+phi(lme4) = 733.28791339, moment reference dev/(n+ - qEff) = 1471.39556929
+         (Intercept)          Days        theta       sigma          dev
+w_conv   5.516533466 0.03718326177 0.1299978657 27.08174052  236894.8784
+c_w_conv 5.515624624 0.03718471121 0.1341838498 26.36698169 2364435.4976
+expected 5.516533466 0.03718326177 0.1299978657 85.63998306 2368948.7835
+               logLik
+w_conv   -895.6702834
+c_w_conv -917.0262352
+expected -895.6702834
+converged: phi(lme4) = 733.420669834, reference = 1471.39675996
+default_scale_invariance_1e3       default_phi_moment_1e3 
+                       FALSE                        FALSE 
+   conv_scale_invariance_1e7          conv_phi_moment_1e8 
+                       FALSE                        FALSE 
+status 3 
+exit 3
+== lh (expected exit: lc 3, lh 3, lp 0; A=1 B=2)
+lme4 2.1.1 
+              (Intercept)          Days        theta       sigma        dev
+zero_weights  5.523664441 0.03570039972 1.0000000000 28.13380210 113206.115
+cases_deleted 5.525200190 0.03561619403 0.1236742852 28.27598224 114356.278
+                    logLik
+zero_weights          -Inf
+cases_deleted -794.3445035
+            lme4        reference 
+             Inf 1522.73388337426 
+aic_exact  deletion 
+    FALSE     FALSE 
+             (Intercept)          Days        theta       sigma          dev
+w            5.516533217 0.03718327292 0.1299991022 27.07928938  236894.6867
+c_w          5.515624054 0.03718466787 0.1341847602 26.36468971 2364435.4950
+expected_c_w 5.516533217 0.03718327292 0.1299991022 85.63223186 2368946.8666
+                   logLik
+w            -895.6719193
+c_w          -917.0278062
+expected_c_w -895.6719193
+phi(lme4) = 733.28791339, moment reference dev/(n+ - qEff) = 1471.39556929
+         (Intercept)          Days        theta       sigma          dev
+w_conv   5.516533466 0.03718326177 0.1299978657 27.08174052  236894.8784
+c_w_conv 5.515624624 0.03718471121 0.1341838498 26.36698169 2364435.4976
+expected 5.516533466 0.03718326177 0.1299978657 85.63998306 2368948.7835
+               logLik
+w_conv   -895.6702834
+c_w_conv -917.0262352
+expected -895.6702834
+converged: phi(lme4) = 733.420669834, reference = 1471.39675996
+default_scale_invariance_1e3       default_phi_moment_1e3 
+                       FALSE                        FALSE 
+   conv_scale_invariance_1e7          conv_phi_moment_1e8 
+                       FALSE                        FALSE 
+status 3 
+exit 3
+== lp (expected exit: lc 3, lh 3, lp 0; A=1 B=2)
+lme4 2.1.1 
+              (Intercept)          Days        theta       sigma        dev
+zero_weights   5.52520019 0.03561619403 0.1236742852 28.27598224 114356.278
+cases_deleted  5.52520019 0.03561619403 0.1236742852 28.27598224 114356.278
+                    logLik
+zero_weights  -794.3445035
+cases_deleted -794.3445035
+            lme4        reference 
+1524.37148260949 1524.37148260949 
+aic_exact  deletion 
+     TRUE      TRUE 
+             (Intercept)          Days        theta        sigma          dev
+w            5.516526051 0.03718410144 0.1298048353  38.45540783  238140.7379
+c_w          5.516525889 0.03718410697 0.1298052678 121.60256634 2381404.8291
+expected_c_w 5.516526051 0.03718410144 0.1298048353 121.60667710 2381407.3786
+                   logLik
+w            -889.5119774
+c_w          -889.5125431
+expected_c_w -889.5119774
+phi(lme4) = 1478.81839145, moment reference dev/(n+ - qEff) = 1479.13501774
+         (Intercept)          Days        theta        sigma          dev
+w_conv   5.516526588 0.03718408319 0.1298030303  38.45959212  238141.5785
+c_w_conv 5.516526588 0.03718408319 0.1298030303 121.61990900 2381415.7853
+expected 5.516526588 0.03718408319 0.1298030303 121.61990898 2381415.7853
+               logLik
+w_conv   -889.5101576
+c_w_conv -889.5101575
+expected -889.5101576
+converged: phi(lme4) = 1479.14022603, reference = 1479.14023931
+default_scale_invariance_1e3       default_phi_moment_1e3 
+                        TRUE                         TRUE 
+   conv_scale_invariance_1e7          conv_phi_moment_1e8 
+                        TRUE                         TRUE 
+status 0 
+exit 0
+== HEAD vs patched: unrelated outputs
+gauss_unit gamma_unit    gamma_w invgauss_w   binomial     lmer_w    lmer_ml 
+      TRUE       TRUE       TRUE       TRUE       TRUE       TRUE       TRUE 
+identical: TRUE
+== upstream tests HEAD / patched
+lh test-weights.R pass 36 fail 0 err 0 
+lh test-glmer.R pass 35 fail 0 err 0 
+lh test-gamma_glmm_bias.R pass 7 fail 0 err 0 
+lp test-weights.R pass 36 fail 0 err 0 
+lp test-glmer.R pass 35 fail 0 err 0 
+lp test-gamma_glmm_bias.R pass 7 fail 0 err 0 
+R version 4.3.3 (2024-02-29) Matrix 1.6.5 RcppEigen 0.3.4.0.0 

@@ -1,0 +1,19 @@
+diff --git a/src/glmFamily.cpp b/src/glmFamily.cpp
+index 914d953..576182e 100644
+--- a/src/glmFamily.cpp
++++ b/src/glmFamily.cpp
+@@ -284,8 +284,12 @@ namespace glm {
+     //@{
+     double                GaussianDist::aic     (const ArrayXd& y, const ArrayXd& n, const ArrayXd& mu,
+                                                  const ArrayXd& wt, double dev) const {
+-        double   nn(mu.size());
+-        return nn * (std::log(2. * M_PI * dev/nn) + 1.) + 2. - wt.log().sum();
++        // zero prior weights carry no information: count and log-weight
++        // only the positive-weight cases (as stats::logLik.lm does)
++        double   nn(0.), lw(0.);
++        for (int i = 0; i < wt.size(); ++i)
++            if (wt[i] > 0) { nn += 1.; lw += std::log(wt[i]); }
++        return nn * (std::log(2. * M_PI * dev/nn) + 1.) + 2. - lw;
+     }
+     const ArrayXd         GaussianDist::devResid(const ArrayXd& y, const ArrayXd& mu, const ArrayXd& wt) const {
+         int debug=0;    
