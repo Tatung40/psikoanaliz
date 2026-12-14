@@ -1,0 +1,110 @@
+== lc (expected exit: lc 7, lh 7, lp 0; A=1 B=2 C=4)
+mice 3.20.0 
+        [,1]      [,2]      [,3]
+r2  0.111773  0.046984  0.054395
+ar2 0.000745 -0.072143 -0.063806
+                   est         lo 95        hi 95
+adj      0.02794248461  0.5822647031 0.3391373191
+adj_ref -0.02794248461 -0.5822647031 0.3391373191
+r2       0.06877036152  0.2053263076 0.5962328055
+r2_ref   0.06877036152  0.0000000000 0.5962328055
+adj_matches_ref     adj_ordered  r2_matches_ref      r2_ordered 
+          FALSE           FALSE           FALSE           FALSE 
+A unchanged-valid-case: TRUE 
+  term  estimate        df     p.value     conf.low conf.high df_reordered
+1    a 1.0333333 4.3914704 0.041841424  0.059298461 2.0073682   29.0645805
+2    b 2.0333333 1.9292233 0.102554067 -1.039695642 5.1063623    5.7323491
+     df_ref
+1 4.3914704
+2 5.7323491
+order_invariant          df_ref           p_ref          ci_ref 
+          FALSE           FALSE           FALSE           FALSE 
+            d3         logLik 
+          -Inf -96.7128110196 
+                     [,1] [,2]        [,3]          [,4]
+zero_weights          NaN    1         NaN           NaN
+cases_dropped 5.951051896    1 35.76338729 0.01980086367
+       loglik D3_invariance 
+        FALSE         FALSE 
+status 7 
+exit 7
+== lh (expected exit: lc 7, lh 7, lp 0; A=1 B=2 C=4)
+mice 3.20.4.9000 
+        [,1]      [,2]      [,3]
+r2  0.111773  0.046984  0.054395
+ar2 0.000745 -0.072143 -0.063806
+                   est         lo 95        hi 95
+adj      0.02794248461  0.5822647031 0.3391373191
+adj_ref -0.02794248461 -0.5822647031 0.3391373191
+r2       0.06877036152  0.2053263076 0.5962328055
+r2_ref   0.06877036152  0.0000000000 0.5962328055
+adj_matches_ref     adj_ordered  r2_matches_ref      r2_ordered 
+          FALSE           FALSE           FALSE           FALSE 
+A unchanged-valid-case: TRUE 
+  term  estimate        df     p.value     conf.low conf.high df_reordered
+1    a 1.0333333 4.3914704 0.041841424  0.059298461 2.0073682   29.0645805
+2    b 2.0333333 1.9292233 0.102554067 -1.039695642 5.1063623    5.7323491
+     df_ref
+1 4.3914704
+2 5.7323491
+order_invariant          df_ref           p_ref          ci_ref 
+          FALSE           FALSE           FALSE           FALSE 
+            d3         logLik 
+          -Inf -96.7128110196 
+                     [,1] [,2]        [,3]          [,4]
+zero_weights          NaN    1         NaN           NaN
+cases_dropped 5.951051896    1 35.76338729 0.01980086367
+       loglik D3_invariance 
+        FALSE         FALSE 
+status 7 
+exit 7
+== lp (expected exit: lc 7, lh 7, lp 0; A=1 B=2 C=4)
+mice 3.20.4.9000 
+        [,1]      [,2]      [,3]
+r2  0.111773  0.046984  0.054395
+ar2 0.000745 -0.072143 -0.063806
+                   est         lo 95        hi 95
+adj     -0.02794248461 -0.5822647031 0.3391373191
+adj_ref -0.02794248461 -0.5822647031 0.3391373191
+r2       0.06877036152  0.0000000000 0.5962328055
+r2_ref   0.06877036152  0.0000000000 0.5962328055
+adj_matches_ref     adj_ordered  r2_matches_ref      r2_ordered 
+           TRUE            TRUE            TRUE            TRUE 
+A unchanged-valid-case: TRUE 
+  term  estimate        df     p.value    conf.low conf.high df_reordered
+1    a 1.0333333 4.3914704 0.041841424 0.059298461 2.0073682    4.3914704
+2    b 2.0333333 5.7323491 0.027059945 0.327144847 3.7395218    5.7323491
+     df_ref
+1 4.3914704
+2 5.7323491
+order_invariant          df_ref           p_ref          ci_ref 
+           TRUE            TRUE            TRUE            TRUE 
+            d3         logLik 
+-96.7128110196 -96.7128110196 
+                     [,1] [,2]        [,3]          [,4]
+zero_weights  5.951051896    1 35.76338729 0.01980086367
+cases_dropped 5.951051896    1 35.76338729 0.01980086367
+       loglik D3_invariance 
+         TRUE          TRUE 
+status 0 
+exit 0
+== HEAD vs patched: unrelated outputs
+      pool pool_dfcom       summ       ptab  ptab_nodf         r2        ar2 
+      TRUE       TRUE       TRUE       TRUE       TRUE       TRUE       TRUE 
+        D3         D1         D2 
+      TRUE       TRUE       TRUE 
+identical: TRUE
+== upstream tests (pool*, D3*) HEAD / patched
+lh test-D3-weighted-gaussian.R pass 7 fail 0 err 0 
+lh test-D3.R pass 25 fail 0 err 0 
+lh test-pool.R pass 9 fail 0 err 0 
+lh test-pool.r.squared.R pass 2 fail 0 err 0 
+lh test-pool.scalar-dfcom.R pass 6 fail 0 err 0 
+lh test-pool.vector.R pass 1 fail 0 err 0 
+lp test-D3-weighted-gaussian.R pass 7 fail 0 err 0 
+lp test-D3.R pass 25 fail 0 err 0 
+lp test-pool.R pass 9 fail 0 err 0 
+lp test-pool.r.squared.R pass 2 fail 0 err 0 
+lp test-pool.scalar-dfcom.R pass 6 fail 0 err 0 
+lp test-pool.vector.R pass 1 fail 0 err 0 
+R version 4.3.3 (2024-02-29) dplyr 1.1.4 

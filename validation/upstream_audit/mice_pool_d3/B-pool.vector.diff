@@ -1,0 +1,34 @@
+diff --git a/R/pool.vector.R b/R/pool.vector.R
+index 18e5142..fb93409 100644
+--- a/R/pool.vector.R
++++ b/R/pool.vector.R
+@@ -22,8 +22,9 @@ pool.vector <- function(
+   if (!length(grp)) {
+     warning("No parameter names found. Add a column named `term`.")
+   }
+-  dfcom <- ifelse(hasName(w, "df.residual"), w[["df.residual"]], dfcom)
+-  if (is.infinite(dfcom)) {
++  # complete-data df per row; pooled per parameter below
++  w$.dfcom <- if (hasName(w, "df.residual")) w[["df.residual"]] else dfcom
++  if (any(is.infinite(w$.dfcom))) {
+     warning("Large sample assumed.")
+   }
+ 
+@@ -63,7 +64,7 @@ pool.vector <- function(
+           .data$ubar + (1 + 1 / .data$m) * .data$b,
+           eval(parse(text = custom.t))
+         ),
+-        dfcom = dfcom,
++        dfcom = min(.data$.dfcom),
+         df = barnard.rubin(.data$m, .data$b, .data$t, .data$dfcom),
+         riv = (1 + 1 / .data$m) * .data$b / .data$ubar,
+         lambda = (1 + 1 / .data$m) * .data$b / .data$t,
+@@ -84,7 +85,7 @@ pool.vector <- function(
+           .data$ubar + (1 / .data$m) * .data$b,
+           eval(parse(text = custom.t))
+         ),
+-        dfcom = dfcom,
++        dfcom = min(.data$.dfcom),
+         df = (.data$m - 1) * (1 + (.data$ubar / (.data$b / .data$m)))^2,
+         riv = (1 + 1 / .data$m) * .data$b / .data$ubar,
+         lambda = NA_real_,
