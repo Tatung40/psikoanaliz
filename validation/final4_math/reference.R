@@ -1,0 +1,64 @@
+# Independent marginal-likelihood differentiation, no model fit or simulation.
+suppressPackageStartupMessages({library(jsonlite);library(numDeriv)})
+out<-"validation-output/final4-math"
+save<-function(x,n)write_json(x,file.path(out,n),auto_unbox=TRUE,digits=NA)
+started<-proc.time()
+result<-tryCatch({
+ d<-fromJSON(file.path(out,"SCORE_INPUT.json"))
+ a<-d$a;b<-d$d;z<-d$nodes;w<-d$weights;y<-d$rows
+ J<-nrow(a);C<-ncol(a);stopifnot(J==3,C==3,length(z)==61,ncol(y)==3)
+ pars<-function(a,b)c(as.vector(t(cbind(a[,-1,drop=FALSE],b[,-1,drop=FALSE]))),0,0)
+ logprob<-function(v,y){
+  v<-as.numeric(v);B<-matrix(v[1:12],3,4,byrow=TRUE)
+  A<-cbind(0,B[,1:2,drop=FALSE]);D<-cbind(0,B[,3:4,drop=FALSE])
+  delta<-c(0,v[13:14])
+  LP<-lapply(1:3,function(j){
+   q<-outer(z,A[j,], "*")+matrix(D[j,],length(z),3,byrow=TRUE)
+   if(j==1)q<-q+outer(z*z-1,delta,"*")
+   mx<-apply(q,1,max);q-(mx+log(rowSums(exp(q-mx))))
+  })
+  vapply(seq_len(nrow(y)),function(i){
+   q<-log(w)
+   for(j in 1:3)if(y[i,j]>=0)q<-q+LP[[j]][,y[i,j]+1L]
+   m<-max(q);m+log(sum(exp(q-m)))
+  },0.)
+ }
+ check<-function(a,b,y){
+  v<-pars(a,b);lp<-logprob(v,y)
+  G<-jacobian(function(v)logprob(v,y),v,method="Richardson",
+              method.args=list(d=.01,eps=.001,r=4))
+  G2<-jacobian(function(v)logprob(v,y),v,method="Richardson",
+              method.args=list(d=.005,eps=.0005,r=4))
+  p<-exp(lp)/4;I<-crossprod(G,p*G);U<-drop(crossprod(G,d$counts))
+  N<-I[1:12,1:12];B<-I[1:12,13:14,drop=FALSE]
+  S<-I[13:14,13:14]-crossprod(B,solve(N,B))
+  ue<-U[13:14]-drop(crossprod(B,solve(N,U[1:12])))
+  stopifnot(min(eigen(I,symmetric=TRUE,only.values=TRUE)$values)>0,
+            min(eigen(S,symmetric=TRUE,only.values=TRUE)$values)>0)
+  T<-drop(crossprod(ue,solve(1000*S,ue)))
+  list(G=G,I=I,T=T,p=p,score_stability=max(abs(G-G2)))
+ }
+ base<-check(a,b,y)
+ score_gap<-max(abs(base$G-d$expected_scores))
+ info_gap<-max(abs(base$I-d$expected_information))
+ statistic_gap<-abs(base$T-d$expected_statistic)
+ perms<-list(c(1,2,3),c(3,1,2),c(2,3,1))
+ differences<-vapply(perms,function(p){
+  ap<-a[,p,drop=FALSE]-a[,p[1]]
+  bp<-b[,p,drop=FALSE]-b[,p[1]]
+  yp<-y;observed<-yp>=0;yp[observed]<-match(yp[observed],p-1L)-1L
+  abs(check(ap,bp,yp)$T-base$T)
+ },0.)
+ stopifnot(score_gap<=1e-8,info_gap<=1e-8,statistic_gap<=1e-8,
+           base$score_stability<=1e-8,max(differences)<=1e-8)
+ list(passed=TRUE,analytic_score_gap=score_gap,full_information_gap=info_gap,
+      score_stability=base$score_stability,statistic_gap=statistic_gap,
+      category_rebasing_gaps=differences,R=R.version.string,
+      numDeriv=as.character(packageVersion("numDeriv")),
+      actual_mirt_lagrange_original_fixture_executed=FALSE,
+      original_cells_recovered=character(),fits=0,simulations=0,
+      scope="Algebra only: explicit quadratic-logit synthetic alternative, NOT original-cell certification")
+},error=function(e)list(passed=FALSE,error=conditionMessage(e),original_cells_recovered=character()))
+result$CPU_seconds<-unname(sum((proc.time()-started)[1:2]))
+save(result,"R_RAW.json");cat("FINAL4_INDEPENDENT_R=",toJSON(result,auto_unbox=TRUE,digits=NA),"\n",sep="")
+if(!isTRUE(result$passed))quit(status=1)

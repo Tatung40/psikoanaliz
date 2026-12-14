@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "base": "8d12ff5271dcd248951933308128af29fb05dc7d",
+  "targets": [
+    "h699:a7e96ba1baf141f7e781",
+    "h699:5a2aa8815711a2d2f930",
+    "h699:5a6b67f30c2bc611151d",
+    "h699:fb58e213ab018a42055d"
+  ],
+  "new_calibrations": 0,
+  "simulations": 0,
+  "original_statuses_changed": 0,
+  "validation": "New local KKT/affine geometry at archived N350 point plus generic efficient-score algebra and independent R numDeriv. No omnibus score alternative has been registered for the original nominal cells. No scope substitution.",
+  "outcome": "PENDING actual isolated execution",
+  "cpu_cap_python": 120,
+  "wall_cap_python": 150,
+  "wall_cap_R": 90,
+  "source_R_reference": "https://github.com/philchalmers/mirt/blob/HEAD/R/lagrange.R",
+  "local_executor": "Unavailable; no local numerical tests claimed"
+}

@@ -1,0 +1,49 @@
+name: Final four fixed-point KKT and nominal efficient-score falsification
+on:
+  push:
+    branches: [research/final4-kkt-efficient-score]
+    paths: ['validation/final4_math/**','.github/workflows/final4-math.yml']
+permissions: {contents: read, actions: read}
+env: {PYTHONPATH: '.', OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', MKL_NUM_THREADS: '1'}
+jobs:
+  fixed-point:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: python -m pip install numpy==2.2.6 scipy==1.15.3 pandas==2.2.3 mirt==1.2.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: global-parity-third-nominal-native-raw
+          run-id: 47790177515
+          github-token: '${{ github.token }}'
+          path: validation-input/final4
+      - name: New fixed-point geometry and explicit score-algebra falsification
+        run: timeout 150 python validation/final4_math/diagnostic.py
+      - name: Archive aggregate Python raw BEFORE independent R
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: final4-python-aggregate-raw
+          path: |
+            validation-output/final4-math/RAW.json
+            validation-output/final4-math/SCORE_INPUT.json
+          if-no-files-found: error
+      - uses: r-lib/actions/setup-r@v2
+        if: always()
+        with: {r-version: '4.6.1', use-public-rspm: true}
+      - name: Minimal independent derivative dependency
+        if: always()
+        run: Rscript -e 'install.packages(c("jsonlite","numDeriv"),repos="https://cloud.r-project.org"); stopifnot(requireNamespace("numDeriv",quietly=TRUE),requireNamespace("jsonlite",quietly=TRUE))'
+      - name: Independent R observed-mask score and nuisance projection
+        if: always()
+        run: timeout 90 Rscript validation/final4_math/reference.R
+      - name: Preserve actual R result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: final4-independent-R-raw
+          path: validation-output/final4-math/R_RAW.json
+          if-no-files-found: error
