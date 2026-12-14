@@ -18,6 +18,6 @@ B. profilePhi() (src/external.cpp) uses n = sum(weights) - qEff. For Gaussian in
 Separately, under default controls the damped phi iteration (maxPhiIter = 100, starting from phi = 1) does not fully converge when phi is large, leaving a relative error of about 1e-4 in phi.
 
 Both changes are a few lines of C++. They leave unit-weight Gaussian fits and Gamma, inverse-Gaussian, binomial and lmer fits identical(), and test-weights.R, test-glmer.R and test-gamma_glmm_bias.R still pass. Patches and regression scripts are available here:
-https://github.com/Tatung40/psikoanaliz/tree/COMMIT/validation/upstream_audit/lme4_glmer_gaussian_weights
+https://github.com/Tatung40/psikoanaliz/tree/4bf86d6e785d1e7c10c1bbecf62fddbf9a5ea163/validation/upstream_audit/lme4_glmer_gaussian_weights
 
 Best regards,
