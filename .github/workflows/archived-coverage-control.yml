@@ -1,7 +1,7 @@
 name: Archived paired coverage control audit
 on:
   push:
-    branches: ['audit/fable-targeted-correctness']
+    branches: ['audit/paired-pcm-control']
     paths: ['validation/targeted_fable/paired_control.py','.github/workflows/archived-coverage-control.yml']
 permissions:
   contents: read
