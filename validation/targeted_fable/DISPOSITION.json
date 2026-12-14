@@ -1,0 +1,79 @@
+{
+  "base": "47266f893df837993367fb38e4491cb24fc709be",
+  "counts_before": {
+    "AVAILABLE AND VALIDATED": 310,
+    "REQUIRES INFERENTIAL VALIDATION": 101,
+    "NOT APPLICABLE": 8,
+    "METHODOLOGICALLY UNDEFINED": 13,
+    "AVAILABLE WITH LIMITED EVIDENCE": 225,
+    "UNSUPPORTED RUNTIME": 38,
+    "REQUIRES NUMERICAL VALIDATION": 4
+  },
+  "counts_after": {
+    "AVAILABLE AND VALIDATED": 310,
+    "REQUIRES INFERENTIAL VALIDATION": 101,
+    "NOT APPLICABLE": 8,
+    "METHODOLOGICALLY UNDEFINED": 13,
+    "AVAILABLE WITH LIMITED EVIDENCE": 225,
+    "UNSUPPORTED RUNTIME": 38,
+    "REQUIRES NUMERICAL VALIDATION": 4
+  },
+  "original_recovered": [],
+  "binary_targets": [
+    {
+      "cell_id": "IRT|1PL_fixed|ML|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
+      "id": "h699:b41931ee94a2802cedff"
+    },
+    {
+      "cell_id": "IRT|1PL_fixed|MAP|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
+      "id": "h699:42442cb9110bbd9d00cb"
+    },
+    {
+      "cell_id": "IRT|1PL_common|ML|regular_partial_outside_registered_inference_scope|item_a_Wald_CI95",
+      "id": "h699:8c2f2118fdc0d400ef88"
+    },
+    {
+      "cell_id": "IRT|1PL_common|ML|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
+      "id": "h699:9c1cca67b9fb7c3d00d5"
+    },
+    {
+      "cell_id": "IRT|1PL_common|MAP|regular_partial_outside_registered_inference_scope|item_a_Wald_CI95",
+      "id": "h699:63856fa7fd4ce9624946"
+    },
+    {
+      "cell_id": "IRT|1PL_common|MAP|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
+      "id": "h699:f6bb65485ddff0c78a28"
+    },
+    {
+      "cell_id": "IRT|2PL|ML|regular_partial_outside_registered_inference_scope|item_a_Wald_CI95",
+      "id": "h699:aa9bb4950bdd1c1792ab"
+    },
+    {
+      "cell_id": "IRT|2PL|ML|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
+      "id": "h699:385dca3ca96a0e269062"
+    },
+    {
+      "cell_id": "IRT|2PL|MAP|regular_partial_outside_registered_inference_scope|item_a_Wald_CI95",
+      "id": "h699:bfbf8eafb5cf11d622bc"
+    },
+    {
+      "cell_id": "IRT|2PL|MAP|regular_partial_outside_registered_inference_scope|item_b_Wald_CI95",
+      "id": "h699:4ceebdcc63aa7858e350"
+    }
+  ],
+  "ML4PL": {
+    "candidate_only": true,
+    "actual_mirt_ML_calibration": "NOT EXECUTED",
+    "original_admission": "WITHHELD"
+  },
+  "polytomous": {
+    "current_kernel_reused": true,
+    "new_R_reference": "NOT EXECUTED",
+    "original_promotions": 0
+  },
+  "control_variate": {
+    "protocol_only": true,
+    "measured_correlation": null,
+    "reason": "No aligned cluster-level coverage/control outcomes and independent control mean were identified in reused aggregate summaries."
+  }
+}

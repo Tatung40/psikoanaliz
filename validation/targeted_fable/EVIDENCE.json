@@ -1,0 +1,85 @@
+{
+  "run": 49367834418,
+  "job": 151932262522,
+  "sha": "4bf2d941f8f7cb6a0de4de234c897f6ac1c219e4",
+  "artifact": 16796428455,
+  "digest": "sha256:03323ad11a9bc5e319fca3d7cfb78e76d0d3e7ce30917dec26df9de6ab7f4ae1",
+  "results": {
+    "finite_guard_cases": 60,
+    "SEE_before": [
+      -13421772.8,
+      13421772.8
+    ],
+    "SEE_after": [
+      0.061,
+      0.061
+    ],
+    "derivatives": [
+      {
+        "case": "1PL_fixed",
+        "estimation": "ML",
+        "Hessian_gap": 0.000014235563970732557
+      },
+      {
+        "case": "1PL_fixed",
+        "estimation": "MAP",
+        "Hessian_gap": 0.0000061189084992197
+      },
+      {
+        "case": "1PL_common",
+        "estimation": "ML",
+        "Hessian_gap": 0.000008832620181031814
+      },
+      {
+        "case": "1PL_common",
+        "estimation": "MAP",
+        "Hessian_gap": 0.000008853610641068599
+      },
+      {
+        "case": "2PL",
+        "estimation": "ML",
+        "Hessian_gap": 0.0000037354097779385143
+      },
+      {
+        "case": "2PL",
+        "estimation": "MAP",
+        "Hessian_gap": 0.0000036933661979876575
+      },
+      {
+        "case": "4PL",
+        "estimation": "ML",
+        "Hessian_gap": 0.000015958339457777804
+      }
+    ],
+    "centered_Gram_gap": 1.3322676295501878e-15,
+    "timings": [
+      {
+        "candidate": 0.011725733000000016,
+        "baseline": 0.01251626699999997
+      },
+      {
+        "baseline": 0.012538074999999982,
+        "candidate": 0.011224489999999976
+      },
+      {
+        "candidate": 0.011365648999999978,
+        "baseline": 0.012584878999999938
+      },
+      {
+        "baseline": 0.012440834999999928,
+        "candidate": 0.011241193000000038
+      },
+      {
+        "candidate": 0.01143052500000008,
+        "baseline": 0.012340716999999946
+      }
+    ],
+    "new_fits": 0,
+    "original_promotions": 0,
+    "median_evaluator_cpu_seconds": {
+      "baseline": 0.00012516266999999969,
+      "candidate": 0.00011365648999999977
+    },
+    "ratio": 1.1012364538091923
+  }
+}
