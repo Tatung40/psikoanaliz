@@ -1,0 +1,31 @@
+Transcribed verbatim from executions on 2026-12-14 (R 4.3.3). catR 3.16 = cran/catR tag 3.16; catR 3.17 = cran/catR 112a2ef.
+Usage: Rscript <script> <catR library path>   (script 01 was run on 3.16 and 3.17)
+
+== 01 (catR 3.16 and 3.17, identical)
+ML   catR 0.79172609 ref 0.79172280 | SEM catR 0.74764542 ref 0.74764542
+EAP  catR 0.53997899 ref(33-pt, N(0,1)) 0.53998030 | SEM catR 0.61083262 ref 0.61083622
+NA   catR(with NA) 1.146315 | catR(dropped) 1.14631467 | ref 1.14630942 | SEM with NA 0.8808439 dropped 0.88084385 ref 0.88084191
+ML all-correct: 4  SEM: 3.669074
+
+== 02 (catR 3.16 and 3.17, identical; D = 1.7, theta = 0.37)
+4PL  |P-ref| 0.00e+00  |dP| 2.41e-10  |d2P| 4.24e-09  |I - closed form| 3.89e-16  |I - P'^2/(P(1-P))| 4.92e-10
+GRM  sum P 1.000000000000000 |dP| 1.66e-09 |I| 1.12e-09 |J| 6.22e-09
+GPCM sum P 1.000000000000000 |dP| 1.76e-01 |I| 1.36e+00 |J| 2.15e-01
+PCM  sum P 1.000000000000000 |dP| 1.57e-01 |I| 1.20e+00 |J| 1.36e-01
+NRM  sum P 1.000000000000000 |dP| 3.28e-10 |I| 1.44e-09 |J| 2.71e-10
+ML  theta 0.74973085 ref 0.74972965 | SE 0.54299953 ref 0.54299953
+BM  theta 0.58136155 ref 0.58135703 | SE 0.46601241 ref 0.46601241
+WL  theta 0.65813511 ref 0.65812789 | SE 0.53097238 ref 0.53097238
+EAP theta 0.48924914 ref 0.48924770 | SE 0.59061608 ref 0.59062169
+
+== 03 (catR 3.16)
+GPCM D=1.0 | P vs closed form 5.6e-17 | dP catR/numeric ratio 1,1,1,1 | numeric vs closed 6.1e-12 | I catR 0.985693 closed 0.985693
+GPCM D=1.7 | P vs closed form 0.0e+00 | dP catR/numeric ratio 0.588235,0.588235,0.588235,0.588235 | numeric vs closed 3.3e-11 | I catR 0.717221 closed 2.072768
+PCM D=1.0 | P vs closed form 0.0e+00 | dP catR/numeric ratio 1,1,1,1 | numeric vs closed 5.0e-12 | I catR 0.849372 closed 0.849372
+PCM D=1.7 | P vs closed form 5.6e-17 | dP catR/numeric ratio 0.588235,0.588235,0.588235,0.588235 | numeric vs closed 2.6e-11 | I catR 0.634688 closed 1.834247
+
+== 04 (catR 3.16 and 3.17, identical)
+GPCM D=1.7 ML theta 0.212365 ref 0.212378 | SE 0.690813 ref 0.406361
+GPCM D=1.7 BM theta 0.165738 ref 0.182240 | SE 0.569396 ref 0.376973
+
+== Source check: diff -rq of the R/ directories of catR 3.16 and 3.17: no differences.
