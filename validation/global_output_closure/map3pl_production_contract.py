@@ -1,5 +1,5 @@
 """Original three partial 3PL MAP runtime cells: actual R matrices, real UI/export/replay, no R rerun."""
-import copy,io,json,zipfile
+import copy,io,json,time,zipfile
 from pathlib import Path
 import numpy as np,pandas as pd,pytest
 ROOT=Path(__file__).resolve().parents[2]
@@ -80,7 +80,10 @@ def test_real_first_click_all_exports_fresh_replay_and_no_refit(tmp_path,monkeyp
  rec=app.session_state["_repro_pages"][page];assert not rec.errors,rec.errors
  names=[c["function"]for c in rec.calls];assert names.count("fit_partial")==1;idx=names.index("curvature")
  tail='import json\njson.dump(results['+str(idx)+']["tables"]["Madde_Egrilik_SS"].select_dtypes(include="number").to_numpy().tolist(),open("actual.json","w"))\n'
- replay(rec,tmp_path,tail,diagnostic=True)
+ started=time.perf_counter();replay(rec,tmp_path,tail,diagnostic=True)
+ timing=dict(replay_including_bundle_seconds=time.perf_counter()-started,deadline_seconds=60,target_seconds=48)
+ (BASE/"REPLAY_TIMING.json").write_text(json.dumps(timing,indent=2)+"\n")
+ print("MAP3PL_REPLAY_TIMING="+json.dumps(timing),flush=True)
  np.testing.assert_allclose(json.loads((tmp_path/"actual.json").read_text()),tab[numeric],atol=1e-8,rtol=0)
  app.run();assert not app.exception and calls==["3PL"] and app.session_state["python_mirt_fit_3PL"]["masked_exports"]["docx"]is bundle["docx"]
  app.radio(key="python_mirt_person_method_3PL").set_value("WLE").run()
@@ -98,6 +101,8 @@ def test_bounded_kernel_cost_and_bitwise_reference_without_refitting():
  points=[]
  for i in range(len(v)):
   p=v.copy();p[i]+=.005*max(abs(v[i]),.1);p[(i+1)%len(v)]-=.005*max(abs(v[(i+1)%len(v)]),.1);points.append(p)
+ # Exercise identical points and restoration after invalidating the per-item cache.
+ points=[v.copy(),v.copy(),*points,v.copy()]
  times=[[],[]]
  for repeat in range(3):
   values={}
