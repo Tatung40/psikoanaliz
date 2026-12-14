@@ -1,0 +1,13 @@
+diff --git a/R/clm.methods.R b/R/clm.methods.R
+index d32cfc1..d14aa1a 100644
+--- a/R/clm.methods.R
++++ b/R/clm.methods.R
+@@ -102,7 +102,7 @@ vcov.clm <-
+         if(any(evd$values < tol))
+             stop(gettextf("Cannot compute vcov: \nHessian is not positive definite with min eigenvalue = %g",
+                           min(evd$values)))
+-        cov <- with(evd, vectors %*% diag(1/values) %*% t(vectors))
++        cov <- with(evd, vectors %*% diag(1/values, nrow = length(values)) %*% t(vectors))
+     }
+     else if(method == "Cholesky") {
+         cholH <- try(chol(H), silent=TRUE)

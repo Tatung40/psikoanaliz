@@ -1,0 +1,16 @@
+diff --git a/R/clm.profile.R b/R/clm.profile.R
+index 9361134..e2e9c1c 100644
+--- a/R/clm.profile.R
++++ b/R/clm.profile.R
+@@ -223,9 +223,9 @@ profile.clm.zeta <-
+   ## For each which.zeta move up or down, fit the model and store the
+   ## signed likelihood root statistic and parameter values:
+   for(wz in which.zeta) {
+-    if(alias.wz[wz]) next ## ignore aliased coef
++    if(fitted$aliased$zeta[wz]) next ## ignore aliased coef
+     ## rem: which columns of S to remove
+-    rem <- (which.zeta - cumsum(alias.wz))[wz]
++    rem <- wz - sum(fitted$aliased$zeta[seq_len(wz)]) ## position among non-aliased zeta
+     par.wz <- matrix(coef(fitted), nrow = 1) ## MLE
+     wz.name <- zeta.names[wz]
+     lroot.wz <- 0 ## lroot at MLE

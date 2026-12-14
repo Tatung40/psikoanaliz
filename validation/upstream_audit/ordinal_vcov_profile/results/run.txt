@@ -1,0 +1,61 @@
+== lo (expected exit: lo 3, lp 0; A=1 B=2)
+ordinal 2026.7.26 
+eigen : non-conformable arguments 
+      analytic            clm       Cholesky            svd          eigen 
+0.219780219780 0.219780219752 0.219780219752 0.219780219752             NA 
+            qr 
+0.219780219752 
+A ok: FALSE 
+                    2.5 %    97.5 %
+sca.contactyes -0.6579173 0.4847593
+sca.tempwarm   -0.4862156 0.7781899
+which.zeta = 2: Error in if (alias.wz[wz]) next : missing value where TRUE/FALSE needed
+               2.5 % 97.5 %
+sca.contactyes    NA     NA
+sca.tempwarm      NA     NA
+independent refit reference for sca.tempwarm: (-0.4862043, 0.7781858)
+B ok: FALSE 
+status 3 
+exit 3
+== lp (expected exit: lo 3, lp 0; A=1 B=2)
+ordinal 2026.7.26 
+      analytic            clm       Cholesky            svd          eigen 
+0.219780219780 0.219780219752 0.219780219752 0.219780219752 0.219780219752 
+            qr 
+0.219780219752 
+A ok: TRUE 
+                    2.5 %    97.5 %
+sca.contactyes -0.6579173 0.4847593
+sca.tempwarm   -0.4862156 0.7781899
+     2.5 %     97.5 % 
+-0.4862156  0.7781899 
+                    2.5 %    97.5 %
+sca.contactyes -0.6579173 0.4847593
+sca.tempwarm   -0.4862156 0.7781899
+independent refit reference for sca.tempwarm: (-0.4862043, 0.7781858)
+B ok: TRUE 
+status 0 
+exit 0
+== independent likelihood reference (sca.tempwarm)
+logLik ref -91.8067560573 clm -91.8067560573
+ ref_lower  ref_upper 
+-0.4862043  0.7781858 
+== unpatched vs patched: default vcov, all methods, coef tables, Wald CIs, clmm vcov
+  vc  vcm   se   ci   mm 
+TRUE TRUE TRUE TRUE TRUE 
+== upstream tests
+lo test.clm.profile.R OK
+lo confint.R OK
+lo test-all.R OK
+lo test.general.R OK
+lo testCLM.R OK
+lo test0weights.R OK
+lo testthat pass 56 fail 0 err 4 
+lp test.clm.profile.R OK
+lp confint.R OK
+lp test-all.R OK
+lp test.general.R OK
+lp testCLM.R OK
+lp test0weights.R OK
+lp testthat pass 56 fail 0 err 4 
+R version 4.3.3 (2024-02-29) 
