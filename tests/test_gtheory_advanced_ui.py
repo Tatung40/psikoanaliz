@@ -10,7 +10,7 @@ from core import generalizability_advanced as ga
 from tests.test_generalizability_ui import app, PAGE, ROOT, fake_r
 
 
-def test_canonical_reml_has_no_engine_choice_and_missing_r_fails_closed(monkeypatch):
+def test_canonical_reml_has_no_engine_choice_and_missing_r_fails_closed(monkeypatch, fake_r):
     at=app()
     assert not any(x.key=='gt_engine'for x in at.selectbox)
     assert at.session_state['gt_result']['settings']['engine']=='R lme4 REML'
@@ -56,7 +56,7 @@ def test_actual_multivariate_word_python_exports_and_stale_data():
     assert not {b.key for b in at.get('download_button')}&{'gt_mv_xlsx','gt_mv_zip','academic_word','repro_py','repro_zip'}
 
 
-def test_d_optimization_downloads_and_settings_invalidation():
+def test_d_optimization_downloads_and_settings_invalidation(fake_r):
     at=app()
     at.button(key='gt_search_run').click().run()
     assert not at.exception and not at.error
