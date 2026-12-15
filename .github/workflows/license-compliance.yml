@@ -46,3 +46,31 @@ jobs:
             container_inventory.json
             image_id.txt
             base_image_digest.txt
+  corresponding-source:
+    # Assembles the exact corresponding source of the image built in this job (Debian, CRAN, PyPI) and verifies it.
+    # Fails on any missing or mismatching required source. Wheel-bundled GCC runtimes are reported as BLOCKED.
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.body, '<!-- corresponding-source -->') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t psikoanaliz:release .
+      - run: |
+          docker run --rm --entrypoint sh -v "$PWD/tools:/inv:ro" psikoanaliz:release /inv/container_inventory.sh > container_inventory.json
+          docker image inspect psikoanaliz:release --format '{{.Id}}' | tee image_id.txt
+      - name: Assemble and verify corresponding source
+        run: python3 tools/assemble_corresponding_source.py container_inventory.json corresponding-source
+      - name: Package with digests (printed to the log)
+        if: always()
+        run: |
+          cp container_inventory.json image_id.txt corresponding-source/ 2>/dev/null || true
+          tar -cf corresponding-source.tar corresponding-source
+          sha256sum corresponding-source.tar corresponding-source/SOURCES.sha256 corresponding-source/COMPLETENESS.json image_id.txt
+          du -sh corresponding-source
+          echo "COMPLETENESS-BEGIN"; cat corresponding-source/COMPLETENESS.json; echo; echo "COMPLETENESS-END"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: corresponding-source
+          path: corresponding-source.tar
+          retention-days: 90
