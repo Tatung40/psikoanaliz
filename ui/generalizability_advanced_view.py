@@ -9,6 +9,7 @@ import streamlit as st
 
 from core import generalizability_advanced as ga
 from core import multivariate_reml as mv_reml
+from core import gtheory_multivariate_reml as mv_interior
 from core.python_mirt_dif import fingerprint
 from core.reproducible import displayed
 from ui.dimensionality_localfit_view import _safe, _xlsx, _zip, _png_lines
@@ -105,6 +106,44 @@ def render(data, result=None):
                                ('Boyut','dimension',('Dimension','dimension')),('Puan','score',('score','Score'))]:
         default=next((c for c in defaults if c in cols),cols[0])
         selected[key]=st.selectbox('Çok değişkenli '+label,cols,index=cols.index(default),key='gt_mv_'+key)
+    if st.checkbox('Çok değişkenli REML ve alt puan değeri (eksik veri; yalnız iç çözüm)',value=False,key='gt_mvi_enable'):
+        n_sub=int(st.number_input('Alt puan madde/yüzey sayısı (n′)',1,1000,10,key='gt_mvi_n'))
+        wtext=st.text_input('Bileşik ağırlıkları (boş = eşit)',key='gt_mvi_weights')
+        ikey=fingerprint(data,(selected,n_sub,wtext))
+        if st.session_state.get('gt_mvi_key')!=ikey:
+            st.session_state.pop('gt_mvi_result',None);st.session_state['gt_mvi_key']=ikey
+        if st.button('REML ve PRMSE/VAR hesapla',key='gt_mvi_run'):
+            st.session_state.pop('gt_mvi_result',None)
+            try:
+                fitted=mv_interior.fit(data,selected['person'],selected['facet'],selected['dimension'],selected['score'])
+                if fitted['status']!='INTERIOR REML':
+                    st.error('Sertifikasız: REML çözümü iç bölgede değil (sınır/tekil kovaryans) veya durağanlık sağlanamadı. Sonuç ve dışa aktarım gösterilmez.')
+                else:
+                    weights=[float(x.strip()) for x in wtext.split(',')] if wtext.strip() else None
+                    value=mv_interior.subscore_value(fitted['universe'],fitted['residual'],n_sub,weights)
+                    st.session_state['gt_mvi_result']={'fit':fitted,'value':value,'n':n_sub,'weights':weights}
+            except (ValueError,TypeError,KeyError,np.linalg.LinAlgError) as exc:
+                st.error(str(exc))
+        res=st.session_state.get('gt_mvi_result')
+        if res:
+            fitted,value=res['fit'],res['value']
+            displayed(fitted,value)
+            dims=fitted['dimensions']
+            st.caption('Bağlantılı birey × yüzey REML; birey ve yüzey rastgele; eksik olay/puanlar yok sayılabilir (MAR) varsayımıyla. '
+                       'Yerel iç maksimum: durağanlık ve Hessian sertifikalı; genel optimalite iddiası yoktur.')
+            st.caption('PRMSE (Haberman, 2008) ve VAR (Feinberg ve Wainer, 2014) eklenti kestirimleridir; örnekleme belirsizliği, güven aralığı ve karar hata oranı verilmez.')
+            tables={'universe_covariance':pd.DataFrame(fitted['universe'],index=dims,columns=dims),
+                    'item_covariance':pd.DataFrame(fitted['item'],index=dims,columns=dims),
+                    'residual_covariance':pd.DataFrame(fitted['residual'],index=dims,columns=dims),
+                    'subscore_value':value.set_index(pd.Index(dims,name='dimension'))}
+            titles={'universe_covariance':'Evren puanı kovaryansı (REML)','item_covariance':'Yüzey kovaryansı (REML)',
+                    'residual_covariance':'Artık kovaryansı (REML)','subscore_value':'Alt puan değeri: PRMSE ve VAR'}
+            for name,table in tables.items():
+                st.subheader(titles[name]);st.dataframe(table)
+            _downloads(tables,{'engine':'linked multivariate REML (interior)','status':fitted['status'],'reml_loglik':fitted['reml_loglik'],
+                               'max_abs_gradient':fitted['max_abs_gradient'],'min_eigenvalues':fitted['min_eigenvalues'],'counts':fitted['counts'],
+                               'n_subscore':res['n'],'weights':res['weights'],'scope':fitted['scope'],
+                               'evidence':'validation/gtheory_mvreml (PROTOCOL.json, PROTOCOL_E.json)'},'gt_mvi')
     experimental=st.checkbox('Deneysel çok değişkenli REML (yalnız kovaryans)',value=False,key='gt_mv_reml_enable')
     if experimental:
         st.warning('Deneysel çapraz birey × yüzey REML. En fazla 256 gözlenen puan, 2–5 boyut. Yalnız kovaryans; G/Phi ve GA yok.')

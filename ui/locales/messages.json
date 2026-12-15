@@ -16568,5 +16568,16 @@
     "en": "EXPERIMENTAL — Experimental multivariate REML (covariance only)"
   }
 ,
- "fable.pcm_scope": {"tr":"PCM N500/J8/C4/ML için kayıtlı tam veri ve (satır+2×madde)%17 maskesinde, bağımsız popülasyon beyanı ve tüm kapılar sağlanırsa ayrı PCM kapsam aralıkları kullanılabilir. Diğer eksik desenlerde eğrilik yalnız sınırlı sayısal kanıttır; p veya genel kapsama sertifikası yok.","en":"Separate PCM scoped intervals are available for the registered N500/J8/C4/ML population with complete responses or the (row+2×item)%17 mask, an explicit independent-population declaration and all admission gates. Other missing patterns retain limited numerical curvature evidence. No p-values or general coverage certification."}
+ "fable.pcm_scope": {"tr":"PCM N500/J8/C4/ML için kayıtlı tam veri ve (satır+2×madde)%17 maskesinde, bağımsız popülasyon beyanı ve tüm kapılar sağlanırsa ayrı PCM kapsam aralıkları kullanılabilir. Diğer eksik desenlerde eğrilik yalnız sınırlı sayısal kanıttır; p veya genel kapsama sertifikası yok.","en":"Separate PCM scoped intervals are available for the registered N500/J8/C4/ML population with complete responses or the (row+2×item)%17 mask, an explicit independent-population declaration and all admission gates. Other missing patterns retain limited numerical curvature evidence. No p-values or general coverage certification."},
+ "gtheory.mvi.enable": {"tr": "Çok değişkenli REML ve alt puan değeri (eksik veri; yalnız iç çözüm)", "en": "Multivariate REML and subscore value (missing data; interior solutions only)"},
+ "gtheory.mvi.n": {"tr": "Alt puan madde/yüzey sayısı (n′)", "en": "Number of items/facet conditions per subscore (n′)"},
+ "gtheory.mvi.weights": {"tr": "Bileşik ağırlıkları (boş = eşit)", "en": "Composite weights (blank = equal)"},
+ "gtheory.mvi.run": {"tr": "REML ve PRMSE/VAR hesapla", "en": "Compute REML and PRMSE/VAR"},
+ "gtheory.mvi.refusal": {"tr": "Sertifikasız: REML çözümü iç bölgede değil (sınır/tekil kovaryans) veya durağanlık sağlanamadı. Sonuç ve dışa aktarım gösterilmez.", "en": "Not certified: the REML solution is not interior (boundary/singular covariance) or stationarity was not reached. No results or exports are shown."},
+ "gtheory.mvi.caption1": {"tr": "Bağlantılı birey × yüzey REML; birey ve yüzey rastgele; eksik olay/puanlar yok sayılabilir (MAR) varsayımıyla. Yerel iç maksimum: durağanlık ve Hessian sertifikalı; genel optimalite iddiası yoktur.", "en": "Linked person × facet REML with random persons and facet conditions; missing events/scores assumed ignorable (MAR). Local interior maximum with stationarity and Hessian certificates; no claim of global optimality."},
+ "gtheory.mvi.caption2": {"tr": "PRMSE (Haberman, 2008) ve VAR (Feinberg ve Wainer, 2014) eklenti kestirimleridir; örnekleme belirsizliği, güven aralığı ve karar hata oranı verilmez.", "en": "PRMSE (Haberman, 2008) and VAR (Feinberg & Wainer, 2014) are plug-in estimates; no sampling uncertainty, confidence intervals or decision error rates are given."},
+ "gtheory.mvi.t_universe": {"tr": "Evren puanı kovaryansı (REML)", "en": "Universe-score covariance (REML)"},
+ "gtheory.mvi.t_item": {"tr": "Yüzey kovaryansı (REML)", "en": "Facet covariance (REML)"},
+ "gtheory.mvi.t_residual": {"tr": "Artık kovaryansı (REML)", "en": "Residual covariance (REML)"},
+ "gtheory.mvi.t_value": {"tr": "Alt puan değeri: PRMSE ve VAR", "en": "Subscore value: PRMSE and VAR"}
 }

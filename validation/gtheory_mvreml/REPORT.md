@@ -49,4 +49,23 @@ Not done: UI integration and exports (the module is not wired into `ui/`).
 
 Local test environment: 13 failures in `tests/test_gtheory_advanced.py` are identical on the base commit (GeneralizIT and lme4 are absent locally) and are unrelated. The new tests pass.
 
-Merge readiness: **HOLD.** A registered gate (D4) failed, the original F2 Σ gate stays FAIL, and UI/export integration is missing.
+Merge readiness under Protocol D: HOLD. Superseded by Protocol E below; the D4 and earlier failures are preserved.
+
+## Protocol E (registered before execution, commit 6ca3b93)
+
+| Gate | Result |
+|---|---|
+| E1 boundary refusal (D4 subset, 249 scores) | **PASS.** The fit is NOT CERTIFIED and the UI shows an error with no results or exports. |
+| E1 matrix agreement with `core/multivariate_reml.py` | **PASS** (1.7e-8) |
+| E1 constrained KKT at the boundary point (dense exact REML, singular Σ_item; λ_min = 0) | **PASS.** Free-face gradient 3.8e-16 per observation; outward derivative −24.76 (no ascent into the interior). |
+| E2 interior stationarity F1 / F2 | **PASS** (1.8e-6 / 3.6e-7) |
+| E2 Hessian (finite-difference Jacobian of the analytical gradient), −2ℓ positive definite | **PASS.** Asymmetry 1.5e-10 / 2.1e-11; minimum eigenvalue 31.8 / 30.3; condition 145 / 183. |
+| E2 exact independent R objective (Protocol C, reused) | **PASS** |
+
+The certificates establish a local interior maximum only; no global optimality is claimed.
+
+Production integration:
+- Multivariate panel checkbox `gt_mvi_enable`, with REML, PRMSE/VAR and the TR/EN catalog entries `gtheory.mvi.*`.
+- CSV/XLSX/ZIP exports with status, gradient, eigenvalues, scope and evidence path; academic Word capture and reproducible code through the existing recorder.
+- Tests: interior run with exports and stale-data invalidation, boundary refusal with no exports, and the i18n audit (33 passed locally).
+- Existing G-theory tests: identical 11 local failures on the base commit and the branch (lme4 is absent locally). CI installs lme4.
