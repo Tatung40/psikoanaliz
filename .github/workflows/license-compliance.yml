@@ -31,9 +31,16 @@ jobs:
           docker run --rm --entrypoint sh -v "$PWD/tools:/inv:ro" psikoanaliz:inventory /inv/container_inventory.sh > container_inventory.json
           docker image inspect psikoanaliz:inventory --format '{{.Id}}' > image_id.txt
           python3 -c "import json; d=json.load(open('container_inventory.json')); print(len(d['os_packages']),'OS', len(d['r_packages']),'R', len(d['python']),'Python')"
+          docker image inspect python:3.11-slim-bookworm --format '{{json .RepoDigests}}' > base_image_digest.txt
+      - name: "Print inventory to the log (verifiable copy: sha256 then gzip+base64)"
+        run: |
+          sha256sum container_inventory.json image_id.txt base_image_digest.txt
+          echo "INVENTORY-B64-BEGIN"; gzip -9nc container_inventory.json | base64 -w0; echo; echo "INVENTORY-B64-END"
+          cat image_id.txt base_image_digest.txt
       - uses: actions/upload-artifact@v4
         with:
           name: container-license-inventory
           path: |
             container_inventory.json
             image_id.txt
+            base_image_digest.txt
