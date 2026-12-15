@@ -14,6 +14,10 @@ RUN python -m pip install --no-cache-dir -r requirements.txt
 RUN Rscript -e 'options(repos=c(CRAN="https://cloud.r-project.org")); install.packages("remotes"); remotes::install_version("TAM",version="4.3-25",upgrade="never",dependencies=NA); stopifnot(as.character(packageVersion("TAM"))=="4.3.25")'
 # Optional native R mirt backend (advanced MIRT): exact pinned version at build time only; never installed during analysis.
 RUN Rscript -e 'options(repos=c(CRAN="https://cloud.r-project.org")); install.packages(c("jsonlite","nloptr")); remotes::install_version("Deriv",version="4.2.0",upgrade="never"); remotes::install_version("mirt",version="1.48",upgrade="never",dependencies=NA); stopifnot(as.character(packageVersion("mirt"))=="1.48"); library(nloptr); library(jsonlite)'
+# Canonical univariate G-theory runtime: same source pin as independent R evidence.
+# Provision at image build only; the app never installs or substitutes an estimator.
+COPY scripts/install_gtheory_runtime.R /tmp/install_gtheory_runtime.R
+RUN Rscript /tmp/install_gtheory_runtime.R runtime && rm /tmp/install_gtheory_runtime.R
 COPY . .
 RUN python -c 'from core.mfrm import engine_available; ok,why=engine_available(); assert ok,why; print("MFRM R/TAM READY")'
 RUN python -c 'from core.mirt_r_backend import engine_available; ok,why=engine_available(); assert ok,why; print("MIRT R BACKEND READY", why)'

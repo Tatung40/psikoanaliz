@@ -1,12 +1,12 @@
 name: Library-first structured G-theory design validation
 on:
   pull_request:
-    paths: ['core/generalizability*','scripts/gtheory_reml.R','ui/generalizability_advanced_view.py','validation/gtheory_designs/**','tests/test_gtheory_designs.py','.github/workflows/gtheory-designs.yml']
+    paths: ['core/generalizability*','scripts/gtheory_reml.R','scripts/install_gtheory_runtime.R','.github/actions/setup-gtheory-runtime/**','ui/generalizability_advanced_view.py','validation/gtheory_designs/**','tests/test_gtheory_designs.py','.github/workflows/gtheory-designs.yml']
 permissions: {contents: read}
 env: {PYTHONPATH: '.', OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', MKL_NUM_THREADS: '1'}
 jobs:
   design-contracts:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
@@ -19,16 +19,8 @@ jobs:
           python -m tools.inventory_reproducible
           git diff --exit-code -- validation/REPRODUCIBLE_ANALYSIS_INVENTORY.json
           pytest -q tests/test_gtheory_designs.py tests/test_gtheory_advanced_evidence.py tests/test_master_gt_source_amendment.py tests/test_generalizability_ui.py tests/test_gtheory_advanced_ui.py
-      - uses: r-lib/actions/setup-r@v2
-        with: {r-version: '4.6.1', use-public-rspm: true}
-      - uses: r-lib/actions/setup-r-dependencies@v2
-        with:
-          packages: |
-            any::lme4@2.1-0
-            any::jsonlite
-            any::gtheory
-            any::glmmTMB
-          cache-version: 1
+      - uses: ./.github/actions/setup-gtheory-runtime
+        with: {mode: validation}
       - name: Registered library comparisons, exports and one fresh replay
         run: timeout 600 python validation/gtheory_designs/run.py
       - name: Preserve every actual outcome including failures
