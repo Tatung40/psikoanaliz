@@ -1,6 +1,6 @@
-# Files whose redistribution rights are unverified. Withdrawn from the public tree (D8, round 8); still listed so that
-# context via .dockerignore; source archives via .gitattributes export-ignore) and stay in the repository and its
-# history as scientific evidence. See licenses/LSAT6_RIGHTS.md.
+# Files whose redistribution rights are unverified (licenses/LSAT6_RIGHTS.md). Withdrawn from the public tree (D8);
+# kept excluded from the image (.dockerignore) and git archive (.gitattributes) as a guard against reintroduction.
+# Exact blobs remain in history and are bound by validation/r_mirt_phase2/evidence/LSAT6_WITHDRAWN.json.
 validation/r_mirt_phase2/evidence/lsat6_histogram.csv
 validation/r_mirt_phase2/evidence/lsat6_items.csv
 validation/r_mirt_phase2/evidence/lsat6_summary.json
