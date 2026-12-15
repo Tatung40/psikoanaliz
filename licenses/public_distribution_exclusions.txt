@@ -1,4 +1,4 @@
-# Files whose redistribution rights are unverified. They are excluded from public distributions (container build
+# Files whose redistribution rights are unverified. Withdrawn from the public tree (D8, round 8); still listed so that
 # context via .dockerignore; source archives via .gitattributes export-ignore) and stay in the repository and its
 # history as scientific evidence. See licenses/LSAT6_RIGHTS.md.
 validation/r_mirt_phase2/evidence/lsat6_histogram.csv

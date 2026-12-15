@@ -16,3 +16,10 @@
   - (c) rewrite history, which this audit does not do.
 
   None is executed.
+
+## D8 resolved (round 8, owner directive 2026-12-15 12:03 +03)
+- The four files are removed from the public tree (`git rm`). History is not rewritten, so they remain in commits up to main 8d12ff5.
+- `validation/r_mirt_phase2/evidence/LSAT6_WITHDRAWN.json` records each file's git blob id and sha256.
+- `validation/r_mirt_phase2/withdrawn_evidence.py` reads the exact blobs from the git object store and fetches the pinned main commit if the checkout is shallow. It verifies both digests before use.
+- `tests/test_phase2_browser_data.py` and `validation/r_mirt_phase2/check_wright_browser.py` run the same assertions as before on the same bytes; no assertion or tolerance changed.
+- Remaining exposure: history only. Removing that requires a history rewrite, which is not authorized.

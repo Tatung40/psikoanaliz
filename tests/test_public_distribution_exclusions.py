@@ -8,8 +8,13 @@ def _listed():
     return [l for l in (ROOT / "licenses/public_distribution_exclusions.txt").read_text().splitlines() if l and not l.startswith("#")]
 
 
-def test_excluded_files_are_retained_as_evidence():
-    assert _listed() and all((ROOT / p).is_file() for p in _listed())
+def test_excluded_files_withdrawn_from_tree_but_hash_bound_in_history():
+    import json
+    from validation.r_mirt_phase2.withdrawn_evidence import read
+    m = json.loads((ROOT / "validation/r_mirt_phase2/evidence/LSAT6_WITHDRAWN.json").read_text())
+    assert _listed() and set(_listed()) == set(m["files"])
+    for p in _listed():
+        assert not (ROOT / p).exists() and read(p)
 
 
 def test_exclusions_applied_to_container_and_source_archives():

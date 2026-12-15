@@ -56,9 +56,13 @@ def main(output):
             assert actual['range'][0]<min(theta.min(),items.b.min()) and actual['range'][1]>max(theta.max(),items.b.max())
             page.screenshot(path=str(out/'rasch_wright.png'),full_page=True)
             # Real public LSAT6 is a separate actual fit; only aggregates saved.
-            real=json.loads((root/'lsat6_summary.json').read_text())
-            ri=pd.read_csv(root/'lsat6_items.csv');rh=pd.read_csv(root/'lsat6_histogram.csv')
-            rf=pio.from_json((root/'lsat6_wright.json').read_text())
+            # Withdrawn from the public tree (D8); exact blobs from history, git and sha256 digests verified.
+            from validation.r_mirt_phase2.withdrawn_evidence import read as _wd
+            import io as _io
+            _g=lambda n:_wd('validation/r_mirt_phase2/evidence/lsat6_'+n)
+            real=json.loads(_g('summary.json'))
+            ri=pd.read_csv(_io.BytesIO(_g('items.csv')));rh=pd.read_csv(_io.BytesIO(_g('histogram.csv')))
+            rf=pio.from_json(_g('wright.json').decode())
             assert real['status']=='PASS' and real['converged'] is True and real['fits']==1
             assert real['respondent_rows_saved'] is False and real['N']==1000 and len(ri)==5
             assert ri.b.is_monotonic_increasing and int(rh['Kişi sayısı'].sum())==real['N']
