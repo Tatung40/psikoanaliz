@@ -81,6 +81,10 @@
     {
       "old": "             AIC=AIC(fit), BIC=BIC(fit), observations=nrow(d), REML=TRUE,",
       "new": "             AIC=AIC(fit), BIC=BIC(fit), observations=nrow(d), REML=TRUE,\n             fixed_rank=qr(lme4::getME(fit,'X'))$rank,\n             formula=paste(deparse(formula),collapse=''),"
+    },
+    {
+      "old": "                 control=lme4::lmerControl(optimizer='bobyqa', optCtrl=list(maxfun=100000)))",
+      "new": "                 control=lme4::lmerControl(optimizer='bobyqa', optCtrl=list(maxfun=100000),\n                   calc.derivs=if (structured && length(terms)>=10L) TRUE else NULL))"
     }
   ]
 }

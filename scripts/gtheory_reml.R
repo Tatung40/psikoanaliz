@@ -29,7 +29,8 @@ for (f in if(structured)plan$facets else intersect(c('p','i','r'), names(d))) d[
 stopifnot(!anyNA(d), all(is.finite(d$score)))
 formula <- stats::as.formula(paste('score ~ 1 +', paste(c(fixed_terms,paste0('(1|',terms,')')),collapse=' + ')))
 fit <- lme4::lmer(formula, data=d, REML=TRUE,
-                 control=lme4::lmerControl(optimizer='bobyqa', optCtrl=list(maxfun=100000)))
+                 control=lme4::lmerControl(optimizer='bobyqa', optCtrl=list(maxfun=100000),
+                   calc.derivs=if (structured && length(terms)>=10L) TRUE else NULL))
 component_name <- function(g) {
   if (g=='Residual') return(residual_name)
   for (t in terms) if (setequal(strsplit(g,':',fixed=TRUE)[[1]], strsplit(t,':',fixed=TRUE)[[1]])) return(t)

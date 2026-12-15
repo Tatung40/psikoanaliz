@@ -1,6 +1,6 @@
 from pathlib import Path
 from functools import lru_cache
-import os,shutil,subprocess
+import json,os,shutil,subprocess
 import pandas as pd
 import pytest
 from streamlit.testing.v1 import AppTest
@@ -53,7 +53,23 @@ def test_g_example_loads_maps_and_runs_real_g_d(design,monkeypatch,record_proper
     assert not at.error,[e.value for e in at.error]
     assert at.session_state['gt_result']['settings']['engine']=='R lme4 REML'
     assert at.session_state['gt_result']['settings']['design']==design
-    assert len(at.session_state['gt_result']['d']) in (2,4)
+    result=at.session_state['gt_result']
+    if result['status']=='NOT CERTIFIED':
+        # These two legacy teaching fixtures were generated with no person-by-facet
+        # interaction effects. A singular real REML fit must not fabricate D rows.
+        assert design in ('p x i x r','p x (r:i)'),(design,result['settings']['convergence'])
+        diag=result['settings']['convergence']
+        assert diag['singular'],diag
+        assert not result['settings']['boundary_variance_audit']['passed']
+        assert result['variance']['Variance'].notna().all()
+        assert (result['variance']['Variance']>=0).all()
+        assert result['g'].isna().all().all()
+        assert result['errors'].empty and result['d'].empty and result['profile_ci'].empty
+        assert any('G/Phi/D çıkarımları kapalı' in str(w.value) for w in at.warning)
+        record_property('gtheory_scientific_refusal',json.dumps(diag,ensure_ascii=False))
+    else:
+        assert result['status'] in ('LIBRARY TESTED','NUMERICALLY VALIDATED','BOUNDARY POINT / LIMITED NUMERICAL')
+        assert len(result['d']) in (2,4)
     assert at.session_state['nav_page']==E.G_PAGE
     assert {b.key for b in at.get('download_button')} >= {'gt_csv','gt_xlsx','gt_png','gt_zip'}
     at.run();assert not at.exception and 'gt_result' in at.session_state

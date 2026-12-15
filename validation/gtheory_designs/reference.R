@@ -36,6 +36,13 @@ budget<-function(v){
  c("rho^2"=U/(U+R),"phi^2"=U/(U+A),relative_sem=sqrt(R),absolute_sem=sqrt(A))
 }
 expected<-unlist(cfg$coefficients[c("rho^2","phi^2","relative_sem","absolute_sem")])
+if(length(expected)!=4L || !all(is.finite(expected))){
+ # Retain independent objective evidence even when the G/D admissibility gate refuses.
+ # This is still a failed registered coefficient case; no synthetic values or promotion.
+ result$coefficient_refusal<-TRUE;result$passed<-FALSE
+ write_json(result,file.path(folder,"R_RAW.json"),auto_unbox=TRUE,digits=NA,pretty=TRUE)
+ quit(status=1)
+}
 point_budget<-unname(budget(v));result$independent_budget_gap<-max(abs(point_budget-unname(expected)))
 result$passed<-result$passed&&result$independent_budget_gap<=1e-8
 if(cfg$gtheory){

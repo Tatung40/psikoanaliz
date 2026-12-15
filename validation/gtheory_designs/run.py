@@ -51,9 +51,11 @@ for name,spec in CASES.items():
   prepared.to_csv(case/'data.csv',index=False)
   result['variance'][['Variance']].to_csv(case/'variance.csv',index_label='source')
   coeff={**result['g'].iloc[0].to_dict(),**(result['errors'].iloc[0].to_dict()if not result['errors'].empty else {})}
+  # RFC-compliant JSON: a scientifically withheld estimate is null, never NaN.
+  coeff={k:float(v) if np.isfinite(v) else None for k,v in coeff.items()}
   config=dict(plan=check['plan'],counts=counts,logLik=result['settings']['convergence']['logLik'],
               coefficients=coeff,glmmTMB=entry['glmmTMB'],gtheory=entry['gtheory'])
-  (case/'case.json').write_text(json.dumps(config,indent=2))
+  (case/'case.json').write_text(json.dumps(config,indent=2,allow_nan=False))
   # Archive all actual diagnostics before independent comparisons.
   (case/'PYTHON_RAW.json').write_text(json.dumps(dict(settings=result['settings'],coefficients=coeff),indent=2))
   from ui.generalizability_view import exports
@@ -77,10 +79,13 @@ for name,spec in CASES.items():
    assert done.returncode==0,done.stderr[-2000:]
    np.testing.assert_allclose(json.loads((replay/'replayed.json').read_text()),result['variance'].Variance,rtol=1e-8,atol=1e-8)
    entry['fresh_replay']=True
+  raw=case/'R_RAW.json'
+  raw.unlink(missing_ok=True)  # never mistake stale evidence for this invocation
   done=subprocess.run(['Rscript',str(ROOT/'validation/gtheory_designs/reference.R'),str(case)],capture_output=True,text=True,timeout=120)
   (case/'R.log').write_text(done.stdout+'\n'+done.stderr)
-  entry['R']=json.loads((case/'R_RAW.json').read_text())
-  assert done.returncode==0,done.stderr[-1500:]
+  if raw.is_file():entry['R']=json.loads(raw.read_text())
+  assert done.returncode==0,(done.stderr or done.stdout or repr(entry.get('R')))[-1500:]
+  assert raw.is_file(),'R reference exited without R_RAW.json'
   assert result['status']=='LIBRARY TESTED' and entry['coefficients_available'],'No admitted G/D for this fixture'
   entry['passed']=True
  except Exception:entry['error']=traceback.format_exc()
