@@ -16642,5 +16642,9 @@
   "canonical.gt.structured": {
     "tr": "Yapılandırılmış desen",
     "en": "Structured design"
+  },
+  "canonical.gt.refusal": {
+    "tr": "Modelin yakınsama veya tekillik kontrolü başarısız. G/Phi/D çıkarımları kapalı.",
+    "en": "The model failed its convergence or singularity check. G/Phi/D inferences are unavailable."
   }
 }
