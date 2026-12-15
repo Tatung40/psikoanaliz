@@ -73,4 +73,5 @@ Decide the policy for:
 - **D8:** LSAT6 derived aggregates. Keep them excluded from public distributions, or obtain rights confirmation from LSAC or the dataset maintainers.
 - **D9 (RESOLVED, round 5):** the source was the Claude-written prototype from the owner's claude.ai chat of 2026-10-16, which mirrors mirt 1.48 (GPL ≥3) source; see licenses/IRT_ITEMFIT_PROVENANCE.md. Its header is included in the D7 patch.
 - **D10:** choose the corresponding-source method (ship sources, written offer, or §6(d) server) before any image is conveyed.
+- **D12:** the `production-contract` wall-clock benchmark (map3pl_production_contract.py:123) is non-deterministic on shared runners. Choose whether to keep it as a merge gate, re-run it, or redesign it; this audit has not changed it.
 - **D11:** approve or reject each of the 7 recorded exceptions individually (`licenses/RECORDED_EXCEPTIONS_VERIFICATION.md`).
