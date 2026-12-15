@@ -103,3 +103,7 @@ Reconciled with the independent audit: licenses/GROK_AUDIT_RECONCILIATION.md. De
   - `historical`: hardware gate; it requires an AVX-512 SkylakeX runner and refuses PASS otherwise. The same gate passed on other branches when such a runner was assigned.
   - `d4`: aggregates `historical`.
   - A re-run did not change any of the three.
+
+## Round 8
+- **D8 resolved:** LSAT6 withdrawn from the tree (licenses/LSAT6_RIGHTS.md).
+- **D10:** corresponding source verified complete except the wheel-bundled GCC runtimes (licenses/DISTRIBUTION_NOTICE.md). Docker conveyance is blocked on that one component.

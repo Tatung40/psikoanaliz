@@ -45,7 +45,7 @@ The GPLv3 LICENSE is in place. The project's own code is GPL-3.0-or-later; the c
 
 | Channel | Notices shipped | Source obligation | Status |
 |---|---|---|---|
-| **GitHub repository** (public) | LICENSE, REUSE.toml, SPDX headers, COPYRIGHT_NOTICE, THIRD_PARTY_LICENSES, licenses/** | Repository is the source | **Restricted:** the LSAT6 derived files (rights unverified) are publicly visible at the tip and in history (D8) |
+| **GitHub repository** (public) | LICENSE, REUSE.toml, SPDX headers, COPYRIGHT_NOTICE, THIRD_PARTY_LICENSES, licenses/** | Repository is the source | Ready. LSAT6 is withdrawn from the tree (D8); the exact blobs remain only in pre-existing history (no rewrite) |
 | **Hosted app** (Streamlit) | In-app bilingual page "13. Lisanslar ve Akademik Atıflar": licence summary, FTL credit, elkjs source link, downloads of all notice files | Frontend JS is conveyed: elkjs source link given (EPL-2.0 §3.2); Python/R backend not conveyed | Ready (technical) |
 | **Reproducible ZIP** | LICENSE, COPYRIGHT_NOTICE, THIRD_PARTY_LICENSES, REFERENCES, CITATION.cff, licenses/upstream/* (GPL-3.0.txt, ADAPTED_GPL_CODE.md, Pingouin/krippendorff texts) | Ships source (core/*.py), so no separate offer is needed | Ready (tests/test_reproducible_notices.py) |
 | **Docker image** | All repository notices (COPY), wheel licence files, Debian copyright, R licences; LSAT6 and .git excluded | Must provide GPL/LGPL sources (GPL-2-only R packages, GCC runtime libraries, Debian) per D10 before any conveyance | **Blocked for conveyance until D10**; private or hosted use is unaffected |
@@ -56,3 +56,30 @@ Permanent gates (.github/workflows/license-compliance.yml, run on every PR and e
 - `license_inventory.py --check` and `--release`;
 - notice-file presence;
 - tests for SPDX headers and the verbatim GPLv3 text (test_license_headers.py), distribution exclusions, ZIP notices and the licences page.
+
+## Docker conveyance procedure (D10, round 8)
+1. Run `license-compliance.yml` → job `corresponding-source` (workflow_dispatch). It builds the image, inventories it, and downloads and verifies:
+   - every Debian source package at the exact installed version (.dsc sha256 chain);
+   - every CRAN tarball;
+   - every PyPI sdist (PyPI sha256).
+
+   It fails on any missing required source.
+2. Convey the image only **together with** that job's `corresponding-source.tar` for the **same image id** (GPLv3 §6(a) / GPLv2 §3(a) / LGPL-2.1 §6(a)), plus the repository notices already inside the image. If the tar is published as a release asset, keep it available for as long as the image is offered.
+3. **BLOCKED component:** the GCC runtimes grafted into the numpy and scipy wheels (libgfortran: GPL-3.0-or-later WITH GCC-exception-3.1; libquadmath: LGPL-2.1-or-later). Their exact GCC source release cannot be verified, because the binaries are stripped; the co-bundled OpenBLAS shows GCC 10.2.1 20210130, which is evidence, not proof. **Conveying the Docker image is therefore blocked** until one of:
+   - (a) the numpy/scipy build provenance names the exact GCC release, whose source is then added; or
+   - (b) the image uses numpy/scipy builds whose runtime source is verifiable, which needs scientific re-validation and is not done here.
+
+   Hosted use (no conveyance) is unaffected.
+
+### Verified assembly (run 49504036758, job corresponding-source, commit be9b2bf)
+- **Result:** success, no problems. Complete apart from the BLOCKED component.
+  - 163 Debian source packages (every .dsc file sha256-verified);
+  - 85 CRAN tarballs: 70 site-library packages plus 15 recommended packages recorded as CRAN;
+  - 73 PyPI sdists, all PyPI-sha256-verified, with none missing.
+  - 672 files, 990 MB in total.
+- **Digests:**
+  - corresponding-source.tar: sha256 ae26750284f6019cd4b6aa2592740cdf7e78c861e75d19aa2134fc970d4f0740;
+  - SOURCES.sha256: sha256 2ae7ba2a…;
+  - COMPLETENESS.json: copy in licenses/corresponding_source_COMPLETENESS.json.
+- **Artifact:** 1,031,347,241 bytes, digest sha256:5190468b…, expires 2027-03-15. Attach it to any image release, or regenerate it for each built image id; the GitHub artifact alone does not satisfy multi-year availability.
+- Image id assembled: sha256:c0b2c0c835877f9659646354ee69e14c1cefddeb5c268ff928c2dbcc92fe1007 (sources correspond to this image only).

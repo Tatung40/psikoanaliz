@@ -19,3 +19,8 @@
 - **D10 (blocker for Docker conveyance):** assemble sources or sign the written offer. GPL-2-only R packages and the GCC runtime are included; the GCC version must come from the numpy/scipy build records.
 - **D12:** performance benchmark gate; plus the hardware-gated `historical`/`d4` jobs, which need an AVX-512 runner.
 - **Confirm at review:** executed decisions D4/D7, D11 and D13.
+
+## Round 8 (owner directive 2026-12-15 12:03 +03)
+- **D8: RESOLVED.** LSAT6 is withdrawn from the tree; the exact blobs are hash-bound in history and the regression assertions are unchanged.
+- **D10: EXECUTED.** Corresponding source was assembled and verified for every Debian, CRAN and PyPI component of image sha256:c0b2c0c8… (run 49504036758).
+- **D10: remaining BLOCKER.** The exact source release of the GCC runtimes grafted into the numpy/scipy wheels cannot be verified, so **Docker conveyance stays blocked**. Unblock by obtaining the numpy/scipy build provenance that names the exact GCC release, or by switching to verifiable builds with re-validation.

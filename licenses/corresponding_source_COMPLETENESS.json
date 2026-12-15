@@ -1,0 +1,12 @@
+{
+  "debian_source_packages": 163,
+  "cran_packages": 85,
+  "python_distributions": 73,
+  "python_without_sdist_permissive": [],
+  "files": 672,
+  "problems": [],
+  "blocked_components": {
+    "numpy.libs/libgfortran, numpy.libs/libquadmath, scipy.libs/libgfortran, scipy.libs/libquadmath": "Wheel-bundled GCC runtime (GPL-3.0-or-later WITH GCC-exception-3.1; LGPL-2.1-or-later). Binaries are stripped (.comment empty); co-bundled OpenBLAS was built with GCC 10.2.1 20210130 (manylinux2014 devtoolset-10), but the exact GCC source release of the grafted runtime cannot be verified from the artifacts."
+  },
+  "complete_except_blocked": true
+}
