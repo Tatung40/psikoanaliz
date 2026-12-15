@@ -16,10 +16,12 @@ jobs:
       - run: python -m pip install -r requirements.txt packaging license-expression==30.4.4
       - name: "Strict SPDX check: fail on unknown or unrecorded licences (recorded is not approved; release gate uses --release)"
         run: python tools/license_inventory.py --check
+      - name: "Release gate: every non-permissive licence individually approved (technical approval, not legal clearance)"
+        run: python tools/license_inventory.py --release
       - name: Required notice files present
-        run: test -f COPYRIGHT_NOTICE.md && test -f THIRD_PARTY_LICENSES.md && test -f REFERENCES.md && test -f CITATION.cff && ls licenses/upstream/*.txt
+        run: test -f COPYRIGHT_NOTICE.md && test -f THIRD_PARTY_LICENSES.md && test -f REFERENCES.md && test -f CITATION.cff && test -f LICENSE && test -f REUSE.toml && ls licenses/upstream/*.txt
       - name: Strict SPDX evaluation tool self-test
-        run: python -m pytest -q tests/test_license_inventory.py tests/test_reproducible_notices.py
+        run: python -m pytest -q tests/test_license_inventory.py tests/test_reproducible_notices.py tests/test_license_headers.py tests/test_public_distribution_exclusions.py tests/test_licenses_page.py
   container-inventory:
     if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.body, '<!-- container-inventory -->') }}
     runs-on: ubuntu-latest

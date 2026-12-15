@@ -1,3 +1,20 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Portions of this file (equip_freq, circle_arc) are adapted from the R package "equate", version 2.0.9,
+# files R/equipercentile.R (function equip) and R/circlearc.R (function circlearc),
+# by Anthony Albano <tony.d.albano@gmail.com> (author and maintainer; CRAN Date/Publication 2026-02-24),
+# distributed under the GNU General Public License version 3 (DESCRIPTION: "License: GPL-3").
+# Source: https://cran.r-project.org/package=equate  (mirror: github.com/cran/equate tag 2.0.9,
+# commit 6f5dc04273ebc17de40f2153da377d672928f8fd). The package contains no separate copyright statement;
+# copyright is held by its author(s).
+# Modifications: translated from R to Python by the EserPsychometrics contributors (2026); see git history.
+#
+# This file is free software: you can redistribute it and/or modify it under the terms of the GNU General
+# Public License as published by the Free Software Foundation, version 3 of the License.
+# (equate grants GPL version 3 only, so this file, as a whole, is GPL-3.0-only; owner decision D4.)
+# This file is distributed WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+# FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+# You should have received a copy of the GNU General Public License along with this program.
+# If not, see <https://www.gnu.org/licenses/>.
 """Classical (observed-score) test equating: EG, SG and NEAT designs.
 
 Standard methods as documented by Kolen & Brennan (2014, ch. 2-5) and implemented in the R package

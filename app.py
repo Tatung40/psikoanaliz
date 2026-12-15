@@ -235,7 +235,8 @@ NAV_GROUPS = {
     "🤝 Puanlayıcı": [("Puanlayıcı Güvenirliği ve Uyum", [("Puanlayıcı Güvenirliği ve Uyum", "Puanlayıcı Güvenirliği ve Uyum")])],
     "📄 Raporlar": [("Raporlama", [("Raporlama", "10. Raporlama")]),
                    ("Formüller ve Yöntemler", [("Formüller ve Yöntemler", "11. Formüller ve Yöntemler")]),
-                   ("Kullanım Kılavuzu", [("Kullanım Kılavuzu", "12. Kullanım Kılavuzu")])],
+                   ("Kullanım Kılavuzu", [("Kullanım Kılavuzu", "12. Kullanım Kılavuzu")]),
+                   ("Lisanslar ve Akademik Atıflar", [("Lisanslar ve Akademik Atıflar", "13. Lisanslar ve Akademik Atıflar")])],
 }
 
 
@@ -1078,6 +1079,10 @@ elif selected_page == "11. Formüller ve Yöntemler":
 # =============================================================================
 # SAYFA 12: KULLANIM KILAVUZU
 # =============================================================================
+elif selected_page == "13. Lisanslar ve Akademik Atıflar":
+    from ui.licenses_view import render as _render_licenses
+    _render_licenses()
+
 elif selected_page == "12. Kullanım Kılavuzu":
     render_academic_header()
     st.subheader("📖 Kullanım Kılavuzu ve Sıkça Sorulan Sorular")

@@ -49,7 +49,7 @@
    "license_files": [
     "certifi-2026.11.20.dist-info/licenses/LICENSE"
    ],
-   "status": "RECORDED (not approved)",
+   "status": "APPROVED",
    "direct": false
   },
   "charset-normalizer": {
@@ -291,7 +291,7 @@
    "license_files": [
     "krippendorff-0.9.0.dist-info/licenses/LICENSE.txt"
    ],
-   "status": "RECORDED (not approved)",
+   "status": "APPROVED",
    "direct": true
   },
   "lxml": {
@@ -341,7 +341,7 @@
     "matplotlib/mpl-data/fonts/ttf/LICENSE_DEJAVU",
     "matplotlib/mpl-data/fonts/ttf/LICENSE_STIX"
    ],
-   "status": "RECORDED (not approved)",
+   "status": "APPROVED",
    "direct": true
   },
   "mirt": {
@@ -401,7 +401,7 @@
     "numpy/ma/LICENSE",
     "numpy/random/LICENSE.md"
    ],
-   "status": "RECORDED (not approved)",
+   "status": "APPROVED",
    "direct": true
   },
   "openpyxl": {
@@ -504,7 +504,7 @@
    "license_files": [
     "pingouin-0.6.1.dist-info/licenses/LICENSE"
    ],
-   "status": "RECORDED (not approved)",
+   "status": "APPROVED",
    "direct": true
   },
   "plotly": {
@@ -562,7 +562,7 @@
     "pyarrow-26.0.1.dist-info/licenses/LICENSE.txt",
     "pyarrow-26.0.1.dist-info/licenses/NOTICE.txt"
    ],
-   "status": "RECORDED (not approved)",
+   "status": "APPROVED",
    "direct": false
   },
   "pydeck": {
@@ -742,7 +742,7 @@
     "scipy/integrate/LICENSE_DOP",
     "scipy/spatial/qhull_src/COPYING_QHULL.txt"
    ],
-   "status": "RECORDED (not approved)",
+   "status": "APPROVED",
    "direct": true
   },
   "seaborn": {

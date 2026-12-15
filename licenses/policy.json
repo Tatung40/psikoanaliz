@@ -147,7 +147,64 @@
    "use": "transitive via streamlit"
   }
  },
- "approved": {},
+ "approved": {
+  "pingouin": {
+   "version": "0.6.1",
+   "decision": "TECHNICAL APPROVAL under the owner directive of 2026-12-15 (obligations verified in licenses/RECORDED_EXCEPTIONS_VERIFICATION.md). This is NOT a legal clearance.",
+   "conditions": "GPL-3.0-only: ship licence text (licenses/upstream/pingouin-0.6.1-LICENSE.txt); combined conveyance GPL-3.0-only; pure-Python wheel = corresponding source",
+   "approver": "Owner directive of 2026-12-15 10:49 +03 (Mehmet Taha Eser), executed by Claude; owner confirms at PR review",
+   "date": "2026-12-15",
+   "reference": "PR #299; licenses/RECORDED_EXCEPTIONS_VERIFICATION.md"
+  },
+  "krippendorff": {
+   "version": "0.9.0",
+   "decision": "TECHNICAL APPROVAL under the owner directive of 2026-12-15 (obligations verified in licenses/RECORDED_EXCEPTIONS_VERIFICATION.md). This is NOT a legal clearance.",
+   "conditions": "GPL-3.0-or-later: ship licence text (licenses/upstream/krippendorff-0.9.0-LICENSE.txt); pure-Python wheel = corresponding source",
+   "approver": "Owner directive of 2026-12-15 10:49 +03 (Mehmet Taha Eser), executed by Claude; owner confirms at PR review",
+   "date": "2026-12-15",
+   "reference": "PR #299; licenses/RECORDED_EXCEPTIONS_VERIFICATION.md"
+  },
+  "certifi": {
+   "version": "2026.11.20",
+   "decision": "TECHNICAL APPROVAL under the owner directive of 2026-12-15 (obligations verified in licenses/RECORDED_EXCEPTIONS_VERIFICATION.md). This is NOT a legal clearance.",
+   "conditions": "MPL-2.0: unmodified; on conveyance state source location (PyPI sdist certifi 2026.11.20)",
+   "approver": "Owner directive of 2026-12-15 10:49 +03 (Mehmet Taha Eser), executed by Claude; owner confirms at PR review",
+   "date": "2026-12-15",
+   "reference": "PR #299; licenses/RECORDED_EXCEPTIONS_VERIFICATION.md"
+  },
+  "numpy": {
+   "version": "2.4.6",
+   "decision": "TECHNICAL APPROVAL under the owner directive of 2026-12-15 (obligations verified in licenses/RECORDED_EXCEPTIONS_VERIFICATION.md). This is NOT a legal clearance.",
+   "conditions": "Bundled libgfortran (GPL-3.0-or-later WITH GCC-exception-3.1) and libquadmath (LGPL-2.1-or-later): keep LICENSE.txt; offer library source on conveyance (D10); GCC version from build records",
+   "approver": "Owner directive of 2026-12-15 10:49 +03 (Mehmet Taha Eser), executed by Claude; owner confirms at PR review",
+   "date": "2026-12-15",
+   "reference": "PR #299; licenses/RECORDED_EXCEPTIONS_VERIFICATION.md"
+  },
+  "scipy": {
+   "version": "1.17.1",
+   "decision": "TECHNICAL APPROVAL under the owner directive of 2026-12-15 (obligations verified in licenses/RECORDED_EXCEPTIONS_VERIFICATION.md). This is NOT a legal clearance.",
+   "conditions": "Same GCC runtime/libquadmath conditions as numpy; Qhull notice retained",
+   "approver": "Owner directive of 2026-12-15 10:49 +03 (Mehmet Taha Eser), executed by Claude; owner confirms at PR review",
+   "date": "2026-12-15",
+   "reference": "PR #299; licenses/RECORDED_EXCEPTIONS_VERIFICATION.md"
+  },
+  "matplotlib": {
+   "version": "3.11.2",
+   "decision": "TECHNICAL APPROVAL under the owner directive of 2026-12-15 (obligations verified in licenses/RECORDED_EXCEPTIONS_VERIFICATION.md). This is NOT a legal clearance.",
+   "conditions": "Keep LICENSE (fonts OFL-1.1, BaKoMa, Bitstream-Charter, Yorick notice); FreeType under FTL with credit in COPYRIGHT_NOTICE.md",
+   "approver": "Owner directive of 2026-12-15 10:49 +03 (Mehmet Taha Eser), executed by Claude; owner confirms at PR review",
+   "date": "2026-12-15",
+   "reference": "PR #299; licenses/RECORDED_EXCEPTIONS_VERIFICATION.md"
+  },
+  "pyarrow": {
+   "version": "26.0.1",
+   "decision": "TECHNICAL APPROVAL under the owner directive of 2026-12-15 (obligations verified in licenses/RECORDED_EXCEPTIONS_VERIFICATION.md). This is NOT a legal clearance.",
+   "conditions": "Apache-2.0: reproduce NOTICE.txt on conveyance; bundled ZPL-2.1 and protobuf BSD-3-Clause notices retained",
+   "approver": "Owner directive of 2026-12-15 10:49 +03 (Mehmet Taha Eser), executed by Claude; owner confirms at PR review",
+   "date": "2026-12-15",
+   "reference": "PR #299; licenses/RECORDED_EXCEPTIONS_VERIFICATION.md"
+  }
+ },
  "bundled_text_map": {
   "matplotlib": {
    "version": "3.11.2",

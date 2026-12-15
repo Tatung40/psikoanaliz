@@ -22,7 +22,7 @@ def test_registry_covers_actual_routes_and_has_three_distinct_levels():
             for c in n.comparators:
                 if isinstance(c,ast.Constant) and isinstance(c.value,str):routed.add(c.value)
                 elif isinstance(c,(ast.Tuple,ast.List)):routed.update(v.value for v in c.elts if isinstance(v,ast.Constant))
-    excluded={'1. Ana Sayfa','2. Veri Yükleme','11. Formüller ve Yöntemler','12. Kullanım Kılavuzu'}
+    excluded={'1. Ana Sayfa','2. Veri Yükleme','11. Formüller ve Yöntemler','12. Kullanım Kılavuzu','13. Lisanslar ve Akademik Atıflar'}
     assert routed-excluded <= set(E.analysis_catalog())
     assert all(len(E.available(page))>=3 for page in E.analysis_catalog())
     r=list(E.registry().values())

@@ -39,3 +39,20 @@ licenses/container_source_manifest.csv identifies all 452 components. Before con
 
 ### Written offer (template; owner signs and fills in the bracketed fields)
 > For at least three years from the date you received this image, and for as long as we offer spare parts or customer support for it, [Owner name, postal address, e-mail] will give anyone who has this offer, for a charge no more than the cost of physically performing the distribution, a complete machine-readable copy of the corresponding source code for every GPL/LGPL-licensed component in image [image digest], on a durable physical medium customarily used for software interchange, or by download from a network server at no charge.
+
+## Channel requirements and readiness (round 7, adopted arrangement)
+The GPLv3 LICENSE is in place. The project's own code is GPL-3.0-or-later; the combined work is GPL-3.0-only; earlier MIT grants are kept (README).
+
+| Channel | Notices shipped | Source obligation | Status |
+|---|---|---|---|
+| **GitHub repository** (public) | LICENSE, REUSE.toml, SPDX headers, COPYRIGHT_NOTICE, THIRD_PARTY_LICENSES, licenses/** | Repository is the source | **Restricted:** the LSAT6 derived files (rights unverified) are publicly visible at the tip and in history (D8) |
+| **Hosted app** (Streamlit) | In-app bilingual page "13. Lisanslar ve Akademik Atıflar": licence summary, FTL credit, elkjs source link, downloads of all notice files | Frontend JS is conveyed: elkjs source link given (EPL-2.0 §3.2); Python/R backend not conveyed | Ready (technical) |
+| **Reproducible ZIP** | LICENSE, COPYRIGHT_NOTICE, THIRD_PARTY_LICENSES, REFERENCES, CITATION.cff, licenses/upstream/* (GPL-3.0.txt, ADAPTED_GPL_CODE.md, Pingouin/krippendorff texts) | Ships source (core/*.py), so no separate offer is needed | Ready (tests/test_reproducible_notices.py) |
+| **Docker image** | All repository notices (COPY), wheel licence files, Debian copyright, R licences; LSAT6 and .git excluded | Must provide GPL/LGPL sources (GPL-2-only R packages, GCC runtime libraries, Debian) per D10 before any conveyance | **Blocked for conveyance until D10**; private or hosted use is unaffected |
+| **PyPI** (future) | sdist/wheel must include LICENSE, notices and licenses/**; metadata `License-Expression: GPL-3.0-only`, `License-File` entries | The sdist is the source | Not packaged; requirements defined here |
+| **CRAN** (future) | DESCRIPTION `License: GPL-3`; inst/COPYRIGHTS listing equate/kequate/mirt-derived code and authors (`cph` roles) | CRAN tarball is the source | No R package exists; requirements defined here |
+
+Permanent gates (.github/workflows/license-compliance.yml, run on every PR and every push to main):
+- `license_inventory.py --check` and `--release`;
+- notice-file presence;
+- tests for SPDX headers and the verbatim GPLv3 text (test_license_headers.py), distribution exclusions, ZIP notices and the licences page.

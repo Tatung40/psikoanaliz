@@ -1,3 +1,14 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# The S-X2 computation in this file is adapted (via an AI-assisted reference prototype, 2026-10-16) from the
+# R package "mirt", version 1.48 (R/itemfit.R S_X2 block; R/fscores.internal.R EAPsum(S_X2 = TRUE);
+# R/utils.R makeObstables, collapseCells; src/Estep.cpp calcL1_cpp), by Phil Chalmers <rphilip.chalmers@gmail.com>
+# (aut, cre) and contributors, distributed under "GPL (>= 3)". Source: https://cran.r-project.org/package=mirt
+# (mirror: github.com/cran/mirt tag 1.48, commit 4cde10ce7be9453bacff60d21841f09dac0f9469).
+# Modifications: Python implementation by the EserPsychometrics contributors (2026); see git history.
+#
+# This file is free software: you can redistribute it and/or modify it under the terms of the GNU General
+# Public License as published by the Free Software Foundation, either version 3 of the License, or (at your
+# option) any later version. It is distributed WITHOUT ANY WARRANTY; see <https://www.gnu.org/licenses/>.
 """S-X² for unidimensional dichotomous IRT; mirt-style total-score pooling.
 
 Based on the separately supplied reference implementation and tested against

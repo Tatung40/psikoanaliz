@@ -1,3 +1,8 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Mehmet Taha Eser and EserPsychometrics contributors.
+# Uses, as separately installed libraries (not copied here): Pingouin 0.6.1 (Raphael Vallat; GPL-3.0-only) and
+# krippendorff 0.9.0 (Santiago Castro; GPL-3.0-or-later; based on Thomas Grill's implementation).
+# The combined program is distributed under GPL-3.0-only; see licenses/DISTRIBUTION_NOTICE.md.
 """Inter-rater reliability and agreement: 30 preregistered methods (core/rater_methods.json).
 
 Data model: WIDE = one row per rated unit, one column per rater (default); LONG = unit, rater, score;
