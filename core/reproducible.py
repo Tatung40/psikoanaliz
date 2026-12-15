@@ -703,7 +703,14 @@ def bundle(manifest, python):
             if name not in present:
                 archive.write(path, name)
                 present.add(name)
-        archive.writestr('README.txt', 'Exact prepared inputs are embedded in analysis.py and analysis-input.json.\n'
+        # Licence, attribution and citation notices conveyed with the project sources (no licence is inferred).
+        for notice in ['LICENSE', 'COPYRIGHT_NOTICE.md', 'THIRD_PARTY_LICENSES.md', 'REFERENCES.md', 'CITATION.cff',
+                       *sorted(str(p.relative_to(ROOT)) for p in (ROOT / 'licenses' / 'upstream').glob('*'))]:
+            if (ROOT / notice).is_file() and notice not in present:
+                archive.write(ROOT / notice, notice)
+                present.add(notice)
+        archive.writestr('README.txt', 'Licence, copyright and citation notices: see COPYRIGHT_NOTICE.md and THIRD_PARTY_LICENSES.md.\n'
+                         'Exact prepared inputs are embedded in analysis.py and analysis-input.json.\n'
                          'Do not reapply category coding, filtering or missing-value preprocessing.\n'
                          'Install requirements-repro.txt in a virtual environment. No packages are installed automatically.\n'
                          'Python reuses the bundled PsikoAnaliz engine; this is not an independent reference.\n'

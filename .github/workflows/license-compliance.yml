@@ -1,0 +1,19 @@
+name: License compliance (fail-closed)
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions: {contents: read}
+jobs:
+  python-licenses:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -r requirements.txt packaging
+      - name: Resolved dependency licenses must be permissive or recorded for the exact version
+        run: python tools/license_inventory.py --check
+      - name: Required notice files present
+        run: test -f COPYRIGHT_NOTICE.md && test -f THIRD_PARTY_LICENSES.md && test -f REFERENCES.md && test -f CITATION.cff && ls licenses/upstream/*.txt

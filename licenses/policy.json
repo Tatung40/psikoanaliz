@@ -1,0 +1,22 @@
+{
+ "note": "Fail-closed policy. ALLOWED means the declared license is permissive and needs only notice preservation; it is not a legal clearance. Copyleft, unknown or unclassified licenses fail CI unless recorded below for the exact version after owner review. Editing this file is an owner decision. Recorded exceptions are version-pinned: any version change, new copyleft package or undeterminable license fails CI until re-reviewed.",
+ "allow_pattern": "\\b(MIT|BSD|Apache|ISC|PSF|Python Software Foundation|Matplotlib|HPND|Unlicense|0BSD|Zlib|MIT-CMU|CC0)\\b",
+ "copyleft_pattern": "\\b(GPL|LGPL|AGPL|General Public License|MPL|Mozilla Public License|EPL|CDDL|EUPL|OSL|CeCILL)\\b",
+ "reviewed_exceptions": {
+  "pingouin": {
+   "version": "0.6.1",
+   "license": "GPL-3.0 (wheel METADATA License: GPL-3.0; full GPLv3 text in dist-info/licenses/LICENSE)",
+   "status": "RECORDED COPYLEFT - owner/legal decision pending; direct import in core/rater_reliability.py and core/ctt_dual_engine.py"
+  },
+  "krippendorff": {
+   "version": "0.9.0",
+   "license": "GPL-3.0-or-later (wheel License-Expression)",
+   "status": "RECORDED COPYLEFT - owner/legal decision pending; direct import in core/rater_reliability.py"
+  },
+  "certifi": {
+   "version": "2026.11.20",
+   "license": "MPL-2.0 (file-level weak copyleft; unmodified CA bundle)",
+   "status": "RECORDED WEAK COPYLEFT - transitive (requests); preserve notice, offer source of the unmodified files if distributed"
+  }
+ }
+}
