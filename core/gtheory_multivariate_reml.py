@@ -53,7 +53,7 @@ class _Design:
             self.groups.append((pattern, p_ix[rows], i_ix[rows], np.where(obs[rows], Y[rows], 0.)))
         self.q = k * (1 + self.P + self.I)
 
-    def neg2reml(self, Sp, Si, Se):
+    def neg2reml(self, Sp, Si, Se, gradient=False):
         k, P, I = self.K, self.P, self.I
         XX = np.zeros((k, k)); XZp = np.zeros((P, k, k)); XZi = np.zeros((I, k, k))
         ZpZp = np.zeros((P, k, k)); ZiZi = np.zeros((I, k, k)); ZpZi = np.zeros((P, I, k, k))
@@ -87,7 +87,28 @@ class _Design:
         sol = cho_solve(cf, rhs)
         logC = 2 * np.log(np.diag(cf[0])).sum()
         logG = P * np.linalg.slogdet(Sp)[1] + I * np.linalg.slogdet(Si)[1]
-        return logR + logG + logC + yRy - rhs @ sol + (self.n - k) * np.log(2 * np.pi), sol[:k]
+        value = logR + logG + logC + yRy - rhs @ sol + (self.n - k) * np.log(2 * np.pi)
+        if not gradient:
+            return value, sol[:k]
+        # Henderson identities: dl/dS_p = 1/2 S_p^-1 [sum_a (u_a u_a' + C^aa)] S_p^-1 - P/2 S_p^-1 (same for S_i);
+        # dl/dS_e = 1/2 sum_events pad[R^-1 (e e' + W C^-1 W') R^-1 - R^-1].  Returned as d(-2l)/dSigma.
+        Ci = cho_solve(cf, np.eye(q))
+        up, ui = sol[o1:o2].reshape(P, k), sol[o2:].reshape(I, k)
+        Cpp = np.einsum('akal->akl', Ci[o1:o2, o1:o2].reshape(P, k, P, k))
+        Cii = np.einsum('bkbl->bkl', Ci[o2:, o2:].reshape(I, k, I, k))
+        gp = Gp @ (up.T @ up + Cpp.sum(0)) @ Gp - P * Gp
+        gi = Gi @ (ui.T @ ui + Cii.sum(0)) @ Gi - I * Gi
+        Cff = Ci[:k, :k]; Cfp = Ci[:k, o1:o2].reshape(k, P, k).transpose(1, 0, 2); Cfi = Ci[:k, o2:].reshape(k, I, k).transpose(1, 0, 2)
+        Cpi = Ci[o1:o2, o2:].reshape(P, k, I, k).transpose(0, 2, 1, 3)
+        ge = np.zeros((k, k)); beta = sol[:k]
+        for pattern, pi, ii, Y in self.groups:
+            S = np.ix_(pattern, pattern); Rinv = np.zeros((k, k)); Rinv[S] = np.linalg.inv(Se[S])
+            E = (Y - (beta + up[pi] + ui[ii])) * pattern
+            M = (Cff + Cfp[pi] + Cfp[pi].transpose(0, 2, 1) + Cfi[ii] + Cfi[ii].transpose(0, 2, 1) + Cpp[pi] + Cii[ii]
+                 + Cpi[pi, ii] + Cpi[pi, ii].transpose(0, 2, 1))
+            A = E.T @ E + (M * np.outer(pattern, pattern)).sum(0)
+            ge += Rinv @ A @ Rinv - len(pi) * Rinv
+        return value, sol[:k], (-gp, -gi, -ge)
 
 
 def fit(data, person, item, dimension, score, start=None):
@@ -103,12 +124,14 @@ def fit(data, person, item, dimension, score, start=None):
         except (np.linalg.LinAlgError, ValueError):
             return np.inf
 
-    def grad(x, h=1e-6):
-        g = np.empty_like(x)
-        for j in range(len(x)):
-            e = np.zeros_like(x); e[j] = h
-            g[j] = (f(x + e) - f(x - e)) / (2 * h)
-        return g
+    def grad(x):
+        out = []
+        G = d.neg2reml(*unpack(x), gradient=True)[2]
+        for j in range(3):
+            L = _chol(x[j * t:(j + 1) * t], k); dL = 2 * G[j] @ L  # d(-2l)/dL for symmetric gradient G
+            dL[np.diag_indices(k)] *= np.diag(L)                   # log-diagonal parameterisation
+            out.append(dL[np.tril_indices(k)])
+        return np.concatenate(out)
 
     if start is None:
         v = data.groupby(dimension)[score].var().reindex(d.dims).to_numpy()
@@ -120,7 +143,7 @@ def fit(data, person, item, dimension, score, start=None):
         g = grad(x)
         if np.abs(g).max() <= 1e-6:
             break
-        H = np.array([(grad(x + e) - grad(x - e)) / 2e-5 for e in np.eye(len(x)) * 1e-5])
+        H = np.array([(grad(x + e) - grad(x - e)) / 2e-5 for e in np.eye(len(x)) * 1e-5])  # FD Jacobian of exact gradient
         step = np.linalg.solve((H + H.T) / 2, g)
         a = 1.
         while f(x - a * step) > f(x) and a > 1e-6:

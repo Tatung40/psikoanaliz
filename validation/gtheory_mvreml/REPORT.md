@@ -25,3 +25,28 @@ Disclosed deviation: the production `multivariate()` function caps persons at 10
 CPU: Python 12.9 s (F1) and 153.0 s (F2). R elapsed times are in r_results.json.
 
 Limits: plug-in estimates only. There are no standard errors, intervals or coverage for the variance components, PRMSE or VAR; no nested p×(i:v) or multi-facet designs; no boundary solutions. The facet R package was not used (it depends on brms).
+
+## Closure pass (B)
+
+Each protocol was registered before it was executed. The REML maximiser is unchanged; only its gradient computation changed.
+
+| Protocol | Result |
+|---|---|
+| B: R's TMB objective and AD gradient at both points | **FAIL (final).** TMB prefers its own point by 1.5e-5 (F1) and 4.3e-5 (F2), failing the F1 control too. The TMB objective is non-monotone between the points at the 1e-5–5e-5 level, so it cannot resolve these differences. |
+| C: independent exact REML objective (base R + Matrix) | **PASS.** It equals the Python objective to ≤ 6.4e-12, and the Python point is higher than the glmmTMB point by 1.3e-6 (F1) and 2.6e-6 (F2). **F2 is RESOLVED UNDER PROTOCOL C**; the original F2 Σ-gate FAIL and the Protocol B FAIL stay archived. |
+| D1: analytical REML gradient (Henderson identities) vs finite differences | **PASS** (5.3e-7 relative; gate 1e-6) |
+| D2: original gates rerun against the archived R results | F1 all PASS. F2 Σ gate FAIL, unchanged (1.75e-4); all other F2 gates PASS. |
+| D3: exact objective rerun | **PASS** (identity ≤ 2.3e-12; Python point higher) |
+| D4: 249-score subset vs the existing `core/multivariate_reml.py` | **FAIL as registered.** The subset's REML maximum is a boundary point (item Σ minimum eigenvalue −4.6e-17 in the existing module). The new module withholds certification (status NOT CERTIFIED, item minimum eigenvalue 4.1e-9 < 1e-8) while matching all matrices to 1.7e-8 at gradient 5.1e-7. The gate assumed an interior case, wrongly; the failure stays final. |
+
+CPU after the analytical gradient: 2.8 s (F1) and 1.6 s (F2), previously 12.9 s and 153 s.
+
+PRMSE/VAR estimands verified: the formula agrees with the explicit R covariance construction to 1.9e-15.
+
+Missing data: F2 (15% of events and 5% of scores MCAR) passes every gate except the archived Σ gate; ignorability is assumed (MAR), not tested.
+
+Not done: UI integration and exports (the module is not wired into `ui/`).
+
+Local test environment: 13 failures in `tests/test_gtheory_advanced.py` are identical on the base commit (GeneralizIT and lme4 are absent locally) and are unrelated. The new tests pass.
+
+Merge readiness: **HOLD.** A registered gate (D4) failed, the original F2 Σ gate stays FAIL, and UI/export integration is missing.
