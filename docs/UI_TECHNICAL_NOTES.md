@@ -82,6 +82,9 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 - Yerel R yoksa REML NOT EXECUTED. facet doğrudan kurulmaz: zorunlu dışlanan bağımlılıkları vardır. Sabit yüzeyler, genel çok değişkenli REML ve keyfi evren/hata tanımları UNSUPPORTED. PRMSE/VAR: bağımsız yöntem tanımı doğrulanmadı; hesap ve sertifikasyon kapalı.
 - Yeni REML G/D sayısal kanıtı: p×i, p×r, p×i×r ve p×(r:i) kayıtlı örnekleri. p×(i:r) sıfır-sınırında yalnız tanımlanmış kovaryans yapısı ve varyans-KKT kapıları geçerse nokta G/Phi/SEM/D açıktır. Diğer veriler için genel geçerlilik iddiası yoktur.
 - evrensel tasarım sertifikası değildir.
+- Yerel iç maksimum: durağanlık ve Hessian sertifikalı;
+- genel optimalite iddiası yoktur.
+- örnekleme belirsizliği, güven aralığı ve karar hata oranı verilmez.
 - Katsayı güven aralığı ve genel sertifika verilmez;
 - bağımsız sayısal kanıt yalnız kayıtlı fikstür kapsamındadır.
 - genel optimalite/sertifika iddiası yoktur.
