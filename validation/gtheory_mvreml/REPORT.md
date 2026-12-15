@@ -64,8 +64,4 @@ Merge readiness under Protocol D: HOLD. Superseded by Protocol E below; the D4 a
 
 The certificates establish a local interior maximum only; no global optimality is claimed.
 
-Production integration:
-- Multivariate panel checkbox `gt_mvi_enable`, with REML, PRMSE/VAR and the TR/EN catalog entries `gtheory.mvi.*`.
-- CSV/XLSX/ZIP exports with status, gradient, eigenvalues, scope and evidence path; academic Word capture and reproducible code through the existing recorder.
-- Tests: interior run with exports and stale-data invalidation, boundary refusal with no exports, and the i18n audit (33 passed locally).
-- Existing G-theory tests: identical 11 local failures on the base commit and the branch (lme4 is absent locally). CI installs lme4.
+Production integration withdrawn: UI, TR/EN, exports and reproducibility wiring were removed from this branch to avoid duplicating and conflicting with Codex PR #298 (317bd1a). That PR makes `core/multivariate_reml.py` the canonical multivariate REML route. This branch keeps the engine, the validation evidence and the engine tests. E1 shows the two engines agree to 1.7e-8 on the shared boundary case.

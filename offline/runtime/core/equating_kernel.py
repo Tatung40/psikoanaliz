@@ -1,0 +1,130 @@
+"""Kernel equating (von Davier, Holland & Thayer, 2004), ported from R kequate 1.6.4 (``smoothed = FALSE`` paths).
+
+Score probabilities are supplied directly; presmoothed probabilities can be passed in the same way.
+- Continuization with gaussian, logistic (slog = 1) or uniform (bunif = 0.5) kernels; variance uses
+  N/(N-1).
+- Bandwidths minimize PEN1 (KPEN = 0) with Brent's method over [0, 4] (EG, via bandwidth.select) or [0, 10]
+  (SG, CB, NEAT), or over [0, 1/(2 bunif (1 - 0.61803))] for the uniform kernel.
+- Designs: EG, SG, CB (wcb = 1/2), NEAT post-stratification (PSE, w = 1/2) and NEAT chained (CE).
+SEE, standard errors and the NEC (covariate) design are not produced.
+"""
+from __future__ import annotations
+
+import numpy as np
+from scipy.optimize import brentq, fminbound
+from scipy.special import expit
+from scipy.stats import norm
+
+KERNELS = ("gaussian", "logistic", "uniform")
+DESIGNS = ("EG", "SG", "CB", "NEAT_PSE", "NEAT_CE")
+SLOG, BUNIF = 1., .5
+TOL_OPT = np.sqrt(np.finfo(float).eps)
+
+
+def _shrink(var, h, kernel):
+    if kernel == "gaussian":
+        return np.sqrt(var / (var + h ** 2))
+    if kernel == "logistic":
+        return np.sqrt(var / (var + (np.pi ** 2 * SLOG ** 2 / 3) * h ** 2))
+    return np.sqrt(var / (var + (BUNIF ** 2 / 3) * h ** 2))
+
+
+def _K(z, kernel):
+    if kernel == "gaussian":
+        return norm.cdf(z)
+    if kernel == "logistic":
+        return expit(z / SLOG)
+    return np.clip((z + BUNIF) / (2 * BUNIF), 0, 1)
+
+
+def _k(z, kernel):
+    if kernel == "gaussian":
+        return norm.pdf(z)
+    if kernel == "logistic":
+        q = expit(z / SLOG)
+        return q * (1 - q) / SLOG
+    return ((z >= -BUNIF) & (z <= BUNIF)) / (2 * BUNIF)
+
+
+def moments(r, x, n):
+    m = float(x @ r)
+    return m, float(n / (n - 1) * (x ** 2 @ r - m ** 2))
+
+
+def cdf_at(points, r, x, h, mean, var, kernel):
+    a = _shrink(var, h, kernel)
+    z = (np.asarray(points, float)[:, None] - a * x[None, :] - (1 - a) * mean) / (a * h)
+    return _K(z, kernel) @ r
+
+
+def pen(h, r, x, mean, var, kernel):
+    a = _shrink(var, h, kernel)
+    z = (x[:, None] - a * x[None, :] - (1 - a) * mean) / (a * h)
+    return float(np.sum((r - (_k(z, kernel) / (a * h)) @ r) ** 2))
+
+
+def bandwidth(r, x, n, kernel, ulimit):
+    mean, var = moments(r, x, n)
+    upper = 1 / (2 * BUNIF * (1 - .61803)) if kernel == "uniform" else ulimit
+    return float(fminbound(pen, 0, upper, args=(r, x, mean, var, kernel), xtol=TOL_OPT))
+
+
+def invert(u, r, x, h, mean, var, kernel):
+    lo, hi = x.min() - 1000, x.max() + 1000
+    return np.array([brentq(lambda t: cdf_at([t], r, x, h, mean, var, kernel)[0] - ui, lo, hi, xtol=1e-14, rtol=4 * np.finfo(float).eps)
+                     for ui in u])
+
+
+def _prob(m, name):
+    m = np.asarray(m, float)
+    if np.any(m < 0) or not np.isclose(m.sum(), 1, atol=1e-9):
+        raise ValueError(f"{name}: olasılıklar negatif olmamalı ve toplamı 1 olmalı")
+    return m
+
+
+def kernel_equate(design, *, kernel="gaussian", x=None, y=None, a=None, r=None, s=None, P=None, Q=None,
+                  P12=None, P21=None, N=None, M=None, w=.5, wcb=.5):
+    """Equated X scores on the Y scale (eqYx) with bandwidths; kequate conventions throughout."""
+    if design not in DESIGNS or kernel not in KERNELS:
+        raise ValueError("Desteklenmeyen çekirdek eşitleme deseni veya çekirdek")
+    if not (N and N > 1) or (design in ("EG", "CB", "NEAT_PSE", "NEAT_CE") and not (M and M > 1)):
+        raise ValueError("Örneklem büyüklükleri (N, M) > 1 olmalı")
+    if design == "EG":
+        r, s = _prob(r, "r"), _prob(s, "s"); x = np.arange(len(r), dtype=float); y = np.arange(len(s), dtype=float)
+        hx, hy = bandwidth(r, x, N, kernel, 4.), bandwidth(s, y, M, kernel, 4.)
+        (mx, vx), (my, vy) = moments(r, x, N), moments(s, y, M)
+        h = dict(hx=hx, hy=hy)
+    elif design in ("SG", "CB"):
+        if design == "SG":
+            P = _prob(P, "P"); r, s = P.sum(1), P.sum(0)
+        else:
+            P12, P21 = _prob(P12, "P12"), _prob(P21, "P21")
+            r = wcb * P12.sum(1) + (1 - wcb) * P21.sum(1); s = wcb * P12.sum(0) + (1 - wcb) * P21.sum(0)
+        x = np.arange(len(r), dtype=float); y = np.arange(len(s), dtype=float)
+        hx, hy = bandwidth(r, x, N, kernel, 10.), bandwidth(s, y, N, kernel, 10.)  # kequate uses N for both
+        (mx, vx), (my, vy) = moments(r, x, N), moments(s, y, N)
+        h = dict(hx=hx, hy=hy)
+    else:
+        P, Q = _prob(P, "P"), _prob(Q, "Q")
+        if P.shape[1] != Q.shape[1]:
+            raise ValueError("NEAT: iki grubun ortak test ölçeği aynı olmalı")
+        tP, tQ = P.sum(0), Q.sum(0)
+        if np.any(tP <= 0) or np.any(tQ <= 0):
+            raise ValueError("NEAT çekirdek eşitleme: her ortak test puanı iki grupta da gözlenmeli")
+        x = np.arange(P.shape[0], dtype=float); y = np.arange(Q.shape[0], dtype=float); av = np.arange(P.shape[1], dtype=float)
+        if design == "NEAT_PSE":
+            r = (P * (w + (1 - w) * tQ / tP)).sum(1); s = (Q * (1 - w + w * tP / tQ)).sum(1)
+            hx, hy = bandwidth(r, x, N, kernel, 10.), bandwidth(s, y, M, kernel, 10.)
+            (mx, vx), (my, vy) = moments(r, x, N), moments(s, y, M)
+            h = dict(hx=hx, hy=hy)
+        else:
+            rP, sQ = P.sum(1), Q.sum(1)
+            hxP, hyQ = bandwidth(rP, x, N, kernel, 10.), bandwidth(sQ, y, M, kernel, 10.)
+            haP, haQ = bandwidth(tP, av, N, kernel, 10.), bandwidth(tQ, av, M, kernel, 10.)
+            (mx, vx), (my, vy) = moments(rP, x, N), moments(sQ, y, M)
+            (maP, vaP), (maQ, vaQ) = moments(tP, av, N), moments(tQ, av, M)
+            eAx = invert(cdf_at(x, rP, x, hxP, mx, vx, kernel), tP, av, haP, maP, vaP, kernel)
+            eqYx = invert(cdf_at(eAx, tQ, av, haQ, maQ, vaQ, kernel), sQ, y, hyQ, my, vy, kernel)
+            return dict(design=design, kernel=kernel, eqYx=eqYx, h=dict(hxP=hxP, hyQ=hyQ, haP=haP, haQ=haQ), eAx=eAx)
+    eqYx = invert(cdf_at(x, r, x, h["hx"], mx, vx, kernel), s, y, h["hy"], my, vy, kernel)
+    return dict(design=design, kernel=kernel, eqYx=eqYx, h=h, r=r, s=s)
