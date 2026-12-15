@@ -11,14 +11,26 @@ specs <- list('p x i'=c('p','i'), 'p x r'=c('p','r'),
               'p x (i:r)'=c('p','r','r:i','p:r'))
 residuals <- c('p x i'='p:i','p x r'='p:r','p x i x r'='p:i:r',
                'p x (r:i)'='p:i:r','p x (i:r)'='p:r:i')
-design <- args[2]; if (!design %in% names(specs)) stop('Unsupported design')
-terms <- specs[[design]]; residual_name <- residuals[[design]]
+design <- args[2]
+structured <- startsWith(design,'json:')
+fixed_terms <- character()
+if(structured) {
+  plan <- jsonlite::fromJSON(substring(design,6))
+  terms <- plan$random_terms; residual_name <- plan$residual; fixed_terms <- plan$fixed_terms
+  stopifnot(length(terms)>0,all(grepl('^[a-z][a-z0-9]*(:[a-z][a-z0-9]*)*$',terms)),
+    all(grepl('^[a-z][a-z0-9]*(:[a-z][a-z0-9]*)*$',fixed_terms)),
+    length(plan$facets)>=2,length(plan$facets)<=5,all(grepl('^[a-z][a-z0-9]*$',plan$facets)))
+} else {
+  if (!design %in% names(specs)) stop('Unsupported design')
+  terms <- specs[[design]]; residual_name <- residuals[[design]]
+}
 d <- read.csv(args[1], check.names=FALSE)
-for (f in intersect(c('p','i','r'), names(d))) d[[f]] <- factor(d[[f]])
+for (f in if(structured)plan$facets else intersect(c('p','i','r'), names(d))) d[[f]] <- factor(d[[f]])
 stopifnot(!anyNA(d), all(is.finite(d$score)))
-formula <- stats::as.formula(paste('score ~ 1 +', paste(paste0('(1|',terms,')'),collapse=' + ')))
+formula <- stats::as.formula(paste('score ~ 1 +', paste(c(fixed_terms,paste0('(1|',terms,')')),collapse=' + ')))
 fit <- lme4::lmer(formula, data=d, REML=TRUE,
-                 control=lme4::lmerControl(optimizer='bobyqa', optCtrl=list(maxfun=100000)))
+                 control=lme4::lmerControl(optimizer='bobyqa', optCtrl=list(maxfun=100000),
+                   calc.derivs=if (structured && length(terms)>=10L) TRUE else NULL))
 component_name <- function(g) {
   if (g=='Residual') return(residual_name)
   for (t in terms) if (setequal(strsplit(g,':',fixed=TRUE)[[1]], strsplit(t,':',fixed=TRUE)[[1]])) return(t)
@@ -43,6 +55,8 @@ diag <- list(converged=converged, singular=lme4::isSingular(fit,tol=1e-4),
              boundary_components=as.list(variance$source[variance$Variance <= .Machine$double.eps]),
              intercept=as.numeric(lme4::fixef(fit)[1]), logLik=as.numeric(logLik(fit)),
              AIC=AIC(fit), BIC=BIC(fit), observations=nrow(d), REML=TRUE,
+             fixed_rank=qr(lme4::getME(fit,'X'))$rank,
+             formula=paste(deparse(formula),collapse=''),
              versions=list(R=R.version.string,lme4=as.character(packageVersion('lme4')),
                            lme4_DESCRIPTION=utils::packageDescription('lme4')$Version,
                            Matrix=as.character(packageVersion('Matrix')),jsonlite=as.character(packageVersion('jsonlite'))))

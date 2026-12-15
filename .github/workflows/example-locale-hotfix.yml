@@ -1,7 +1,7 @@
 name: Live bilingual example and upload regression
 on:
   pull_request:
-    paths: ['ui/i18n.py', 'ui/locales/**', 'ui/example_datasets_view.py', 'ui/academic_word.py', 'ui/presentation.py', 'app.py', 'pages/**', 'reports/**', 'tests/test_i18n.py', 'tests/test_examples_locale.py', 'tools/audit_i18n.py', 'validation/browser_examples_locale.py', 'validation/browser_localization_routes.py', 'validation/examples_locale_app.py', '.github/workflows/example-locale-hotfix.yml']
+    paths: ['ui/i18n.py', 'ui/locales/**', 'ui/example_datasets_view.py', 'ui/academic_word.py', 'ui/presentation.py', 'app.py', 'pages/**', 'reports/**', 'tests/test_i18n.py', 'tests/test_example_datasets_ui.py', 'scripts/install_gtheory_runtime.R', '.github/actions/setup-gtheory-runtime/**', 'tests/test_examples_locale.py', 'tools/audit_i18n.py', 'validation/browser_examples_locale.py', 'validation/browser_localization_routes.py', 'validation/examples_locale_app.py', '.github/workflows/example-locale-hotfix.yml']
 permissions: {contents: read}
 jobs:
   browser-and-contracts:
@@ -13,11 +13,14 @@ jobs:
       OMP_NUM_THREADS: '1'
       MKL_NUM_THREADS: '1'
       RAYON_NUM_THREADS: '1'
+      REQUIRE_GT_UI_R: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.11', cache: pip}
       - run: pip install -r requirements.txt playwright
+      - uses: ./.github/actions/setup-gtheory-runtime
+        with: {mode: runtime}
       - name: Real Streamlit serialization and locale/data callback contracts
         run: python -m pytest -q tests/test_examples_locale.py tests/test_i18n.py tests/test_example_datasets_ui.py --junitxml=locale-browser-output/unit.xml
       - name: Static localization coverage, including ASCII-only Turkish copy

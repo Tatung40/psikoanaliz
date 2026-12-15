@@ -31,6 +31,10 @@ METHOD = ('R lme4 REML; tüm yüzeyler rastgele, birey ölçme nesnesidir. '
 
 
 def _terms(design):
+    if isinstance(design,dict):
+        from core.generalizability_designs import specification
+        plan=specification(design)
+        return plan['random_terms'],plan['residual']
     if design not in gt.DESIGNS:
         raise ValueError('UNSUPPORTED: bu rastgele yüzey deseni doğrulanmadı.')
     if design == 'p x i':
@@ -45,6 +49,10 @@ def _terms(design):
 
 def structure(data, design, columns, score, fixed_facets=None):
     """Missing observation cells allowed; NA scores, duplicates and confounding are not."""
+    if isinstance(design,dict):
+        if fixed_facets:raise ValueError("Declare fixed facets in the design specification")
+        from core.generalizability_designs import structure as general_structure
+        return general_structure(data,design,columns,score)
     if fixed_facets:
         raise ValueError('UNSUPPORTED: sabit yüzeyler için ayrı bilimsel sözleşme gerekir.')
     _terms(design)
@@ -104,6 +112,9 @@ def structure(data, design, columns, score, fixed_facets=None):
 
 
 def _select_engine(data, design, columns, score, engine='auto'):
+    if isinstance(design,dict):
+        if engine not in ('auto','REML'):raise ValueError('Structured designs require REML')
+        return 'REML'
     if engine not in ('auto', 'ANOVA', 'REML'):
         raise ValueError('Desteklenen motorlar: auto, ANOVA, REML.')
     if engine != 'auto':
@@ -117,6 +128,9 @@ def _select_engine(data, design, columns, score, engine='auto'):
 
 
 def _coefficient_row(variance, design, counts):
+    if isinstance(design,dict):
+        from core.generalizability_designs import coefficient_row
+        return coefficient_row(variance,design,counts)
     value = variance.coefficient_variance
     universe = float(value.loc['p'])
     relative = absolute = 0.
@@ -139,6 +153,12 @@ def d_study(result, scenarios):
     if result['status'] not in ('LIBRARY TESTED', 'NUMERICALLY VALIDATED', 'BOUNDARY POINT / LIMITED NUMERICAL') or (result['status']=='BOUNDARY POINT / LIMITED NUMERICAL' and not result['settings'].get('boundary_variance_audit',{}).get('passed')):
         raise ValueError('Yakınsamayan/tekil modelden D çıkarımı yapılamaz.')
     counts = result['counts']
+    spec=result['settings']['design']
+    if isinstance(spec,dict):
+        from core.generalizability_designs import specification
+        plan=specification(spec)
+        for f in set(plan['fixed'])|set(plan['closure']['p']):
+            if scenarios.get(f)!=[counts[f]]:raise ValueError('Fixed facets and object strata cannot change in D targets')
     if set(scenarios) != set(counts) or scenarios.get('p') != [counts['p']]:
         raise ValueError('Yüzeyler aynı, birey sayısı sabit olmalıdır.')
     if any(not isinstance(v, list) or not v or len(v) != len(set(v)) or
@@ -156,6 +176,7 @@ def d_study(result, scenarios):
 
 
 def analyze(data, design, columns, score, scenarios=None, engine='auto', fixed_facets=None, profile=False):
+    if isinstance(design,dict) and profile:raise ValueError('Structured design profile intervals require separate evidence')
     if fixed_facets:
         raise ValueError('UNSUPPORTED: sabit yüzey varsayımı doğrulanmadı.')
     chosen = _select_engine(data, design, columns, score, engine)
@@ -173,7 +194,7 @@ def analyze(data, design, columns, score, scenarios=None, engine='auto', fixed_f
         df.assign(score=(df.score-center)/scale).to_csv(folder/'data.csv', index=False)
         try:
             run = subprocess.run([rscript, str(ROOT/'scripts/gtheory_reml.R'), str(folder/'data.csv'),
-                                  design, str(folder), 'profile' if profile else 'none'],
+                                  ('json:'+json.dumps(validation['plan'])if isinstance(design,dict)else design), str(folder), 'profile' if profile else 'none'],
                                  capture_output=True, text=True, timeout=180)
         except subprocess.TimeoutExpired as exc:
             raise ValueError('R REML/profil 180 saniye bütçesinde bitmedi; sonuç ve çıkarım yok.') from exc
@@ -184,7 +205,7 @@ def analyze(data, design, columns, score, scenarios=None, engine='auto', fixed_f
         diagnostics['standardized_logLik'] = diagnostics['logLik']
         # Restricted likelihood uses N-rank(X), not N; X is the intercept here.
         for name in ('logLik','AIC','BIC'):
-            diagnostics[name] += (-1 if name=='logLik' else 2)*(len(df)-1)*np.log(scale)
+            diagnostics[name] += (-1 if name=='logLik' else 2)*(len(df)-validation.get('fixed_rank',1))*np.log(scale)
         diagnostics['likelihood_definition'] = 'REML, N-1 residual contrasts; original score units. AIC/BIC not ML model-comparison statistics.'
         variance = pd.read_csv(folder/'variance.csv').set_index('source')
         variance['Variance'] *= scale**2
@@ -195,7 +216,7 @@ def analyze(data, design, columns, score, scenarios=None, engine='auto', fixed_f
         effects = pd.read_csv(folder/'random_effects.csv')
         effects['deviation'] *= scale
         effects['conditional_sd'] *= scale
-        effects['estimated_universe_score'] = np.where(effects.term=='p',diagnostics['intercept']*scale+center+effects.deviation,np.nan)
+        effects['estimated_universe_score'] = np.nan if isinstance(design,dict) else np.where(effects.term=='p',diagnostics['intercept']*scale+center+effects.deviation,np.nan)
         effects['original_label'] = [validation['levels']['p'][int(level)]['label'] if term=='p' else str(level)
                                       for term,level in zip(effects.term,effects.level)]
         ci = pd.read_csv(folder/'profile_ci.csv')
@@ -203,7 +224,7 @@ def analyze(data, design, columns, score, scenarios=None, engine='auto', fixed_f
             ci[['lower', 'upper']] *= scale**2
     valid = diagnostics['converged'] and not diagnostics['singular'] and diagnostics['hessian_pd']
     boundary = {'passed':False}
-    if not valid and diagnostics.get('singular'):
+    if not valid and diagnostics.get('singular') and not isinstance(design,dict):
         from core.generalizability_boundary import audit
         boundary = audit(df, variance, design)
     status = 'LIBRARY TESTED' if valid else 'BOUNDARY POINT / LIMITED NUMERICAL' if boundary['passed'] else 'NOT CERTIFIED'
@@ -218,15 +239,22 @@ def analyze(data, design, columns, score, scenarios=None, engine='auto', fixed_f
                 'seed': 'Not applicable: deterministic REML', 'convergence': diagnostics,
                 'r_script_sha256': hashlib.sha256((ROOT/'scripts/gtheory_reml.R').read_bytes()).hexdigest()}
     settings['boundary_variance_audit'] = boundary
+    if isinstance(design,dict):
+        settings.update(design_plan=validation['plan'],fixed_facets=validation['plan']['fixed'],
+            qualified_scope='EXPERIMENTAL; new design scopes recorded separately; original699 unchanged',
+            coefficient_scope='Uniform balanced NEW D target, conditional on fixed facets; p comparisons within its parent strata',
+            coefficients_admissible=validation['coefficients_admissible'])
     result = {'variance': variance, 'counts': counts, 'settings': settings, 'status': status,
               'method': METHOD, 'log': log,
               'diagnostics': pd.DataFrame([{k:json.dumps(v,ensure_ascii=False) if isinstance(v,(dict,list)) else v
                                            for k,v in diagnostics.items()}]),
               'random_effects': effects, 'profile_ci': ci,
               'anova': pd.DataFrame(columns=['SS','df','MS']), 'henderson': pd.DataFrame()}
+    if isinstance(design,dict):
+        result['method']='R lme4 REML; deneysel yapılandırılmış desen. Katsayılar sabit yüzeylere koşullu, yeni dengeli D hedefi içindir; yuvalı bireyler kendi ebeveyn tabakaları içinde karşılaştırılır. Tanımlanabilir bileşenler ve geçerli yakınsama gerekir. Genel sertifika, parametre GA veya 699 hücre durum değişikliği yoktur.'
     targets = scenarios or {f:[n] for f,n in counts.items()}
     settings['scenarios'] = targets
-    if valid or boundary['passed']:
+    if (valid or boundary['passed']) and validation.get('coefficients_admissible',True):
         if boundary['passed']:
             result['method'] += ' Tanımlı sıfır-sınır varyansında yalnız nokta G/Phi/SEM/D; eski yakınsama tanıları korunur, SH/GA kapalıdır.'
             result['profile_ci'] = result['profile_ci'].iloc[:0].copy()
@@ -242,6 +270,7 @@ def analyze(data, design, columns, score, scenarios=None, engine='auto', fixed_f
 
 
 def optimize_design(result, scenarios, target_g=.8, target_phi=.8, event_cost=1., facet_costs=None, budget=None):
+    if isinstance(result['settings']['design'],dict):raise ValueError('Structured cost optimization requires explicit stratum costs')
     if not 0 < target_g <= 1 or not 0 < target_phi <= 1 or not np.isfinite(event_cost) or event_cost < 0:
         raise ValueError('Hedef ve maliyetler geçersiz.')
     costs = facet_costs or {}
@@ -402,3 +431,15 @@ def _example(kind='unbalanced'):
 # Preparation/example utilities must not be recorded as completed analyses.
 select_engine = _select_engine
 example = _example
+
+
+def design_tables(result,target):
+    """Reuse the existing report schema; nested-object counts are within strata."""
+    tables=gt.report_tables(result,target)
+    spec=result['settings']['design']
+    if isinstance(spec,dict):
+        from core.generalizability_designs import specification
+        person=set(specification(spec)['closure']['p'])
+        columns=[f for f in result['counts']if f not in person]
+        tables['d']['measurement_units_per_person']=tables['d'][columns].prod(axis=1)if columns else 1
+    return tables

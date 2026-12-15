@@ -1,4 +1,6 @@
 from pathlib import Path
+from functools import lru_cache
+import json,os,shutil,subprocess
 import pandas as pd
 import pytest
 from streamlit.testing.v1 import AppTest
@@ -21,14 +23,53 @@ def choose(at,page,d):
     return at
 
 
+@lru_cache(maxsize=1)
+def _g_runtime_available():
+    r=shutil.which('Rscript')
+    if not r:return False
+    probe=subprocess.run([r,'--vanilla','-e',
+        'stopifnot(requireNamespace("lme4",quietly=TRUE),requireNamespace("jsonlite",quietly=TRUE));stopifnot(getNamespaceVersion("lme4")==package_version("2.1-0"))'],
+        capture_output=True,text=True,timeout=30)
+    return probe.returncode==0
+
+
 @pytest.mark.parametrize('design',list(E.DESIGNS))
-def test_g_example_loads_maps_and_runs_real_g_d(design):
+def test_g_example_loads_maps_and_runs_real_g_d(design,monkeypatch,record_property):
+    from core import generalizability as historical
+    def forbidden(*a,**k):raise AssertionError('ANOVA fallback is forbidden')
+    monkeypatch.setattr(historical,'analyze',forbidden)
+    available=_g_runtime_available()
+    if os.environ.get('REQUIRE_GT_UI_R')=='1':assert available,'Pinned lme4 REML runtime required for these real UI comparisons'
     d=next(d for d in E.registry().values() if d.family=='g' and d.design==design and d.level==0)
     at=app(E.G_PAGE)
     choose(at,E.G_PAGE,d)
-    assert not at.error
+    record_property('gtheory_real_REML_executed',available)
+    if not available:
+        assert at.error,'Unavailable R must be reported, never replaced'
+        assert 'gt_result'not in at.session_state
+        assert any('Rscript'in e.value or 'lme4'in e.value for e in at.error),[e.value for e in at.error]
+        assert not {b.key for b in at.get('download_button')}&{'gt_csv','gt_xlsx','gt_png','gt_zip'}
+        return
+    assert not at.error,[e.value for e in at.error]
+    assert at.session_state['gt_result']['settings']['engine']=='R lme4 REML'
     assert at.session_state['gt_result']['settings']['design']==design
-    assert len(at.session_state['gt_result']['d']) in (2,4)
+    result=at.session_state['gt_result']
+    if result['status']=='NOT CERTIFIED':
+        # These two legacy teaching fixtures were generated with no person-by-facet
+        # interaction effects. A singular real REML fit must not fabricate D rows.
+        assert design in ('p x i x r','p x (r:i)'),(design,result['settings']['convergence'])
+        diag=result['settings']['convergence']
+        assert diag['singular'],diag
+        assert not result['settings']['boundary_variance_audit']['passed']
+        assert result['variance']['Variance'].notna().all()
+        assert (result['variance']['Variance']>=0).all()
+        assert result['g'].isna().all().all()
+        assert result['errors'].empty and result['d'].empty and result['profile_ci'].empty
+        assert any('G/Phi/D çıkarımları kapalı' in str(w.value) for w in at.warning)
+        record_property('gtheory_scientific_refusal',json.dumps(diag,ensure_ascii=False))
+    else:
+        assert result['status'] in ('LIBRARY TESTED','NUMERICALLY VALIDATED','BOUNDARY POINT / LIMITED NUMERICAL')
+        assert len(result['d']) in (2,4)
     assert at.session_state['nav_page']==E.G_PAGE
     assert {b.key for b in at.get('download_button')} >= {'gt_csv','gt_xlsx','gt_png','gt_zip'}
     at.run();assert not at.exception and 'gt_result' in at.session_state
