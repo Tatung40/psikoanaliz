@@ -13,3 +13,9 @@
 - rights in the LSAT6 summary statistics;
 - whether GPL-2-only and GPL-3 R packages can share one process;
 - the earlier items L1-L6.
+
+## Remaining after round 7
+- **D8 (blocker for the GitHub channel only):** LSAT6 derived files are public and their rights are unverified. They cannot be removed without breaking a regression test (tests/test_phase2_browser_data.py) or rewriting history. Options: make the repository private, accept the residual risk, or remove them from the tip and amend that test.
+- **D10 (blocker for Docker conveyance):** assemble sources or sign the written offer. GPL-2-only R packages and the GCC runtime are included; the GCC version must come from the numpy/scipy build records.
+- **D12:** performance benchmark gate; plus the hardware-gated `historical`/`d4` jobs, which need an AVX-512 runner.
+- **Confirm at review:** executed decisions D4/D7, D11 and D13.

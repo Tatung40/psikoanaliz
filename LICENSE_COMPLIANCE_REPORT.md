@@ -92,3 +92,14 @@ See RELEASE_LICENSE_CHECKLIST.md for concrete acceptance gates. This is document
 
 ## Round 6
 Reconciled with the independent audit: licenses/GROK_AUDIT_RECONCILIATION.md. Decisions: licenses/OWNER_DECISION_SHEET.md.
+
+## Round 7 (owner directive 2026-12-15 10:49 +03)
+- **Licensing:** verbatim GPLv3 LICENSE, README, SPDX and attribution headers on 5 files, REUSE.toml.
+  - Comment-only changes to pinned engine sources are bound to their certified evidence through documented exact reversals: `equating_ctt.py` → blob cb7df16a; `reproducible.py` notice block → D4 pin. The GA, 4PL and D4 source checks pass.
+- **Dependency decisions:** technical approval for each of the 7 recorded licences, with conditions and an approver/date/reference record (licenses/policy.json). Legal clearance is NOT given. The `--release` gate passes and runs in CI.
+- **Hosted app:** bilingual page "13. Lisanslar ve Akademik Atıflar" (tests/test_licenses_page.py); i18n audit COMPLETE.
+- **CI at a7603fb:** 32 checks succeed, 4 are skipped by design, and 3 fail. None of the 3 is a licence, scientific or code regression:
+  - `production-contract`: wall-clock benchmark (D12; current kernel median not consistently below baseline).
+  - `historical`: hardware gate; it requires an AVX-512 SkylakeX runner and refuses PASS otherwise. The same gate passed on other branches when such a runner was assigned.
+  - `d4`: aggregates `historical`.
+  - A re-run did not change any of the three.
