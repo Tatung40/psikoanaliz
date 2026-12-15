@@ -1,0 +1,80 @@
+name: PR299 MAP3PL one-shot validation
+on:
+  push:
+    branches: ['fix/pr299-map3pl-one-shot']
+    paths: ['.github/workflows/pr299-map3pl-one-shot.yml']
+permissions: {contents: write, actions: read}
+env: {PYTHONPATH: '.', OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', MKL_NUM_THREADS: '1', RAYON_NUM_THREADS: '1'}
+jobs:
+  production-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: python -m pip install -r requirements.txt pytest
+      - uses: actions/download-artifact@v4
+        with:
+          name: mega-univariate-R-raw
+          run-id: 47541868939
+          github-token: ${{ github.token }}
+          path: validation-output/map3pl_production/original
+      - uses: actions/download-artifact@v4
+        with:
+          name: map3pl-cachefree-item-raw
+          run-id: 48102189959
+          github-token: ${{ github.token }}
+          path: validation-output/map3pl_production/R
+      - uses: actions/download-artifact@v4
+        with:
+          name: map3pl-cachefree-comparison
+          run-id: 48102189959
+          github-token: ${{ github.token }}
+          path: validation-output/map3pl_production/summary
+      - name: Apply one candidate in workspace only
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json,hashlib
+          from validation.source_reversal import original_bytes
+          root=Path.cwd();name="validation/mega_scientific_closure/univariate_kernel.py"
+          path=root/name;before=path.read_text();original=original_bytes(root,name).decode()
+          anchor='patterns,freq=np.unique(coded,axis=0,return_counts=True)\n'
+          assert original.count(anchor)==1
+          after=original.replace(anchor,anchor+' selections=[(patterns[:,j]>=0,patterns[patterns[:,j]>=0,j])for j in range(cfg["J"])];logweights=np.log(weights)\n',1)
+          old='   obs=patterns[:,j]>=0;logs[obs]+=logp[:,j,:][:,patterns[obs,j]].T'
+          new='   obs,categories=selections[j];logs[obs]+=logp[:,j,:][:,categories].T'
+          assert after.count(old)==1
+          after=after.replace(old,new,1)
+          old='  return float(freq@logsumexp(logs+np.log(weights),axis=1))'
+          new='  logs+=logweights\n  return float(freq@logsumexp(logs,axis=1))'
+          assert after.count(old)==1
+          after=after.replace(old,new,1)
+          p=root/"validation/SOURCE_REVERSALS.json";rev=json.loads(p.read_text())
+          rev[name].insert(0,[after,before]);p.write_text(json.dumps(rev,ensure_ascii=False,indent=2)+"\n")
+          path.write_text(after)
+          assert original_bytes(root,name).decode()==original
+          p=root/"validation/SOURCE_AMENDMENTS.json";a=json.loads(p.read_text())
+          a["amendments"][name].append(dict(branch="fix/pr299-map3pl-one-shot",from_sha256=hashlib.sha256(before.encode()).hexdigest(),to_sha256=hashlib.sha256(after.encode()).hexdigest(),changes=["Discard failed cached full gathers; restore compact original log probabilities. Hoist immutable observation selectors and add fixed logweights in place, preserving each floating-point addition and item order."],evidence_impact="One-shot unchanged four-test production contract. Strict bitwise likelihood and Richardson Hessian equality, independent archived R matrix and original 60-second replay gate required; no status promotion."))
+          p.write_text(json.dumps(a,ensure_ascii=False,indent=2)+"\n")
+          print("Exact historical reversal PASS; candidate unvalidated until production contracts pass.")
+          
+          PY
+      - name: Genuine new production acceptance, no R or simulation repeats
+        run: |
+          python -m py_compile core/irt_masked_univariate.py core/reproducible.py validation/global_output_closure/map3pl_production_contract.py validation/global_output_closure/map3pl_run_production.py
+          python validation/global_output_closure/map3pl_run_production.py
+      - name: Commit and push only after all unchanged contracts PASS
+        run: |
+          git config user.name "Codex"
+          git config user.email "codex@users.noreply.github.com"
+          git add validation/mega_scientific_closure/univariate_kernel.py validation/SOURCE_REVERSALS.json validation/SOURCE_AMENDMENTS.json
+          git commit -m "MAP3PL: eliminate fixed likelihood temporaries; four production contracts PASS"
+          git push origin HEAD:fix/pr299-map3pl-one-shot
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr299-map3pl-one-shot-evidence
+          path: validation-output/map3pl_production/PRODUCTION_EVIDENCE.json
+          if-no-files-found: error
