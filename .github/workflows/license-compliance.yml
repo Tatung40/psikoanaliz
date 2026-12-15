@@ -1,5 +1,6 @@
 name: License compliance (fail-closed)
 on:
+  workflow_dispatch:
   pull_request:
   push:
     branches: [main]
@@ -12,8 +13,27 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
-      - run: python -m pip install -r requirements.txt packaging
-      - name: Resolved dependency licenses must be permissive or recorded for the exact version
+      - run: python -m pip install -r requirements.txt packaging license-expression==30.4.4
+      - name: Strict SPDX: fail on unknown/unrecorded licences (recorded != approved; release gate uses --release)
         run: python tools/license_inventory.py --check
       - name: Required notice files present
         run: test -f COPYRIGHT_NOTICE.md && test -f THIRD_PARTY_LICENSES.md && test -f REFERENCES.md && test -f CITATION.cff && ls licenses/upstream/*.txt
+      - name: Strict SPDX evaluation tool self-test
+        run: python -m pytest -q tests/test_license_inventory.py tests/test_reproducible_notices.py
+  container-inventory:
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.body, '<!-- container-inventory -->') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t psikoanaliz:inventory .
+      - run: |
+          docker run --rm --entrypoint sh -v "$PWD/tools:/inv:ro" psikoanaliz:inventory /inv/container_inventory.sh > container_inventory.json
+          docker image inspect psikoanaliz:inventory --format '{{.Id}}' > image_id.txt
+          python3 -c "import json; d=json.load(open('container_inventory.json')); print(len(d['os_packages']),'OS', len(d['r_packages']),'R', len(d['python']),'Python')"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: container-license-inventory
+          path: |
+            container_inventory.json
+            image_id.txt

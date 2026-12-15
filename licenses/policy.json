@@ -1,22 +1,172 @@
 {
- "note": "Fail-closed policy. ALLOWED means the declared license is permissive and needs only notice preservation; it is not a legal clearance. Copyleft, unknown or unclassified licenses fail CI unless recorded below for the exact version after owner review. Editing this file is an owner decision. Recorded exceptions are version-pinned: any version change, new copyleft package or undeterminable license fails CI until re-reviewed.",
- "allow_pattern": "\\b(MIT|BSD|Apache|ISC|PSF|Python Software Foundation|Matplotlib|HPND|Unlicense|0BSD|Zlib|MIT-CMU|CC0)\\b",
- "copyleft_pattern": "\\b(GPL|LGPL|AGPL|General Public License|MPL|Mozilla Public License|EPL|CDDL|EUPL|OSL|CeCILL)\\b",
- "reviewed_exceptions": {
+ "note": "Fail-closed licence policy. permissive_spdx lists SPDX ids whose only obligations are notice preservation (an engineering classification, not legal clearance). manual_spdx records reviewer determinations pinned to version and licence-file hash. recorded = facts about known non-permissive terms (NOT an approval). approved = owner/legal approvals; only the project owner (with legal advice where needed) may add entries, each with approver, date and reference. Editing approved is an owner decision.",
+ "permissive_spdx": [
+  "MIT",
+  "MIT-CMU",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "BSD-3-Clause-Open-MPI",
+  "0BSD",
+  "Apache-2.0",
+  "ISC",
+  "PSF-2.0",
+  "Python-2.0",
+  "Zlib",
+  "CC0-1.0",
+  "Unlicense",
+  "HPND",
+  "LicenseRef-Matplotlib"
+ ],
+ "manual_spdx": {
+  "cycler": {
+   "version": "0.12.1",
+   "spdx": "BSD-3-Clause",
+   "license_file": "cycler-0.12.1.dist-info/LICENSE",
+   "sha256": "f1218143d766da3fea66f13396b7f15df46a83303f29bf96ba6e98eb4d42f408",
+   "basis": "3-clause text (non-endorsement clause present)"
+  },
+  "itsdangerous": {
+   "version": "2.2.0",
+   "spdx": "BSD-3-Clause",
+   "license_file": "itsdangerous-2.2.0.dist-info/LICENSE.txt",
+   "sha256": "63af09891b6be8ad1a4252ed43af0f4efba7fc948e228367bed7f3c5ae0b09d7",
+   "basis": "3-clause text"
+  },
+  "jinja2": {
+   "version": "3.1.6",
+   "spdx": "BSD-3-Clause",
+   "license_file": "jinja2-3.1.6.dist-info/licenses/LICENSE.txt",
+   "sha256": "3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b",
+   "basis": "3-clause text"
+  },
+  "kiwisolver": {
+   "version": "1.5.1",
+   "spdx": "BSD-3-Clause",
+   "license_file": "kiwisolver-1.5.1.dist-info/licenses/LICENSE",
+   "sha256": "529c40e5f67f2f88904657a9f7879ae2f8dc76bc9bfef9cb10d988b48804ed61",
+   "basis": "states Modified (New/Revised) BSD"
+  },
+  "patsy": {
+   "version": "1.0.3",
+   "spdx": "BSD-2-Clause AND PSF-2.0",
+   "license_file": "patsy-1.0.3.dist-info/licenses/LICENSE.txt",
+   "sha256": "3f24a323933d367910f328abfb21f8d17891ef3867d941015de7293a5ba84ebc",
+   "basis": "bulk 2-clause BSD; patsy.compat under PSF-2.0"
+  },
+  "scipy": {
+   "version": "1.18.1",
+   "spdx": "BSD-3-Clause",
+   "license_file": "scipy-1.18.1.dist-info/LICENSE.txt",
+   "sha256": "17e7db9ffa4913121fa2df484633a362456a482da736c99db4711a98473770ea",
+   "basis": "SciPy 3-clause text; bundled components are read from License: lines"
+  },
+  "seaborn": {
+   "version": "0.13.2",
+   "spdx": "BSD-3-Clause",
+   "license_file": "seaborn-0.13.2.dist-info/LICENSE.md",
+   "sha256": "357ad276e086fab501163d4e9a0ae13c2fd0647eb08d2305fbc0ca3813892601",
+   "basis": "3-clause text"
+  },
+  "matplotlib": {
+   "version": "3.11.2",
+   "spdx": "LicenseRef-Matplotlib",
+   "license_file": "matplotlib-3.11.2.dist-info/LICENSE",
+   "sha256": "822e8e528147569a41975592aee19c11992ab667ba50451cd929031d5fc74491",
+   "basis": "Matplotlib licence agreement (PSF-based); not on the SPDX list"
+  },
+  "raschpy": {
+   "version": "1.4.0",
+   "spdx": "Apache-2.0",
+   "license_file": "raschpy-1.4.0.dist-info/licenses/LICENSE",
+   "sha256": "f135744c6ca4ad65b5dd1606e5631eea9d3a2907609237a64c3e01f65cad5d9e",
+   "basis": "full Apache-2.0 text"
+  },
+  "generalizit": {
+   "version": "0.1.2",
+   "spdx": "MIT",
+   "license_file": "generalizit-0.1.2.dist-info/licenses/LICENSE",
+   "sha256": "b73e9480b7fa68990f4e1b115a241a3113c6e6a565aa6e1a4c15e40d1c7f6f13",
+   "basis": "MIT text, Copyright (c) 2024 Tyler Smith"
+  },
+  "packaging": {
+   "version": "25.0",
+   "spdx": "Apache-2.0 OR BSD-2-Clause",
+   "license_file": "packaging-25.0.dist-info/licenses/LICENSE",
+   "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+   "basis": "dual licence (either)"
+  },
+  "pydeck": {
+   "version": "0.9.4",
+   "spdx": "Apache-2.0",
+   "license_file": "pydeck-0.9.4.dist-info/licenses/LICENSE.txt",
+   "sha256": "fa22bc5599b857a628e0757d4a95024f4c392aa2a4321053d61f34ce505d6d90",
+   "basis": "Apache-2.0 notice"
+  }
+ },
+ "recorded": {
   "pingouin": {
    "version": "0.6.1",
-   "license": "GPL-3.0 (wheel METADATA License: GPL-3.0; full GPLv3 text in dist-info/licenses/LICENSE)",
-   "status": "RECORDED COPYLEFT - owner/legal decision pending; direct import in core/rater_reliability.py and core/ctt_dual_engine.py"
+   "terms": "GPL-3.0 (METADATA License: GPL-3.0; GPLv3 text)",
+   "use": "in-process import: core/rater_reliability.py, core/ctt_dual_engine.py"
   },
   "krippendorff": {
    "version": "0.9.0",
-   "license": "GPL-3.0-or-later (wheel License-Expression)",
-   "status": "RECORDED COPYLEFT - owner/legal decision pending; direct import in core/rater_reliability.py"
+   "terms": "GPL-3.0-or-later",
+   "use": "in-process import: core/rater_reliability.py"
   },
   "certifi": {
    "version": "2026.11.20",
-   "license": "MPL-2.0 (file-level weak copyleft; unmodified CA bundle)",
-   "status": "RECORDED WEAK COPYLEFT - transitive (requests); preserve notice, offer source of the unmodified files if distributed"
+   "terms": "MPL-2.0 (unmodified files)",
+   "use": "transitive via requests"
+  },
+  "numpy": {
+   "version": "2.5.5",
+   "terms": "bundled libgfortran: GPL-3.0-or-later WITH GCC-exception-3.1",
+   "use": "bundled shared runtime in wheel"
+  },
+  "scipy": {
+   "version": "1.18.1",
+   "terms": "bundled libgfortran GPL-3.0-or-later WITH GCC-exception-3.1; libquadmath LGPL-2.1-or-later",
+   "use": "bundled shared runtime in wheel"
+  },
+  "matplotlib": {
+   "version": "3.11.2",
+   "terms": "bundled fonts/code: OFL-1.1, Bitstream-Charter, BaKoMa fonts licence, FTL OR GPL-2.0-or-later (FreeType), Qhull, gist/yorick colormap BSD-style text",
+   "use": "plotting/exports; fonts are redistributed inside the wheel"
+  },
+  "pyarrow": {
+   "version": "26.0.1",
+   "terms": "bundled components incl. ZPL-2.1 and one unidentified BSD-style text",
+   "use": "transitive via streamlit"
   }
+ },
+ "approved": {},
+ "bundled_text_map": {
+  "matplotlib": {
+   "version": "3.11.2",
+   "map": {
+    "BSD-style license for gist/yorick colormaps.": "LicenseRef-Matplotlib-gist-yorick-colormaps",
+    "BaKoMa Fonts Licence": "LicenseRef-BaKoMa-Fonts"
+   }
+  },
+  "pyarrow": {
+   "version": "26.0.1",
+   "map": {
+    "3-clause BSD": "BSD-3-Clause",
+    "Apache 2.0": "Apache-2.0",
+    "Apache License Version 2.0 http://www.apache.org/licenses/LICENSE-2.0": "Apache-2.0",
+    "http://www.apache.org/licenses/LICENSE-2.0": "Apache-2.0",
+    "BSD 2-Clause": "BSD-2-Clause",
+    "The MIT License (MIT)": "MIT",
+    "Zope Public License (ZPL) Version 2.1.": "ZPL-2.1",
+    "Redistribution and use in source and binary forms, with or without": "LicenseRef-pyarrow-bundled-unidentified-BSD-style"
+   }
+  }
+ },
+ "license_refs": {
+  "LicenseRef-Matplotlib": "Matplotlib licence agreement (PSF-based), matplotlib LICENSE file",
+  "LicenseRef-Matplotlib-gist-yorick-colormaps": "BSD-style text for gist/yorick colormaps in matplotlib licence files",
+  "LicenseRef-BaKoMa-Fonts": "BaKoMa Fonts Licence in matplotlib LICENSE_BAKOMA",
+  "LicenseRef-pyarrow-bundled-unidentified-BSD-style": "pyarrow LICENSE.txt bundled component whose License: line is truncated; not yet identified"
  }
 }

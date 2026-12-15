@@ -60,7 +60,7 @@ def test_standalone_zip_executes_actual_prepared_data_outside_repository(tmp_pat
     assert run.returncode == 0, run.stderr
     actual = pd.read_json(tmp_path / 'actual.json', orient='split')
     pd.testing.assert_frame_equal(actual, expected, check_dtype=False)
-    pd.testing.assert_frame_equal(pd.read_json(tmp_path / 'correlation.json', orient='split'), sample().corr())
+    pd.testing.assert_frame_equal(pd.read_json(tmp_path / 'correlation.json', orient='split', convert_axes=False), sample().corr())
     assert not list(tmp_path.rglob('*.R'))
     assert not (tmp_path / 'runtime/core/reproducible_r.py').exists()
     assert 'NOT INSTALLED' not in (tmp_path / 'requirements-repro.txt').read_text()
@@ -317,7 +317,7 @@ def test_replay_uses_live_producer_not_saved_parameter_snapshot(tmp_path):
     script.write_text(code + '\nresults[1].to_json("correlation.json", orient="split", double_precision=15)\n')
     run = subprocess.run([sys.executable, str(script)], cwd=tmp_path, env=dict(os.environ, PYTHONPATH=''), capture_output=True, text=True, timeout=30)
     assert run.returncode == 0, run.stderr
-    pd.testing.assert_frame_equal(pd.read_json(tmp_path / 'correlation.json', orient='split'), changed.corr())
+    pd.testing.assert_frame_equal(pd.read_json(tmp_path / 'correlation.json', orient='split', convert_axes=False), changed.corr())
     assert not np.allclose(changed.corr(), sample().corr())
 
 
