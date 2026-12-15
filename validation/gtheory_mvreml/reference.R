@@ -6,7 +6,7 @@ explicit <- function(Sp, Se, n, w = rep(1, nrow(Sp))) {
   ## all n*K item scores of one person for a fixed form: cov = 1 1' (x) Sp + I_n (x) Se (item effects fixed for the form)
   K <- nrow(Sp); V <- kronecker(matrix(1, n, n), Sp) + kronecker(diag(n), Se)
   A <- kronecker(matrix(1 / n, 1, n), diag(K))            # K subscores = item means
-  Cx <- A %*% V %*% t(A); Ct <- kronecker(matrix(1, 1, n), Sp) %*% t(A) / n  # cov(tau, subscores) = Sp
+  Cx <- A %*% V %*% t(A); Ct <- kronecker(matrix(1, 1, n), Sp) %*% t(A)       # cov(tau, subscores) = Sp
   s <- diag(Sp) / diag(Cx); x <- as.vector(Ct %*% w)^2 / (diag(Sp) * as.numeric(t(w) %*% Cx %*% w))
   list(PRMSE_s = s, PRMSE_x = x, VAR = s / x) }
 for (nm in c("F1", "F2")) {

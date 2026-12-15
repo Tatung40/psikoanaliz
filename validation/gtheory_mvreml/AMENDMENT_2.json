@@ -1,0 +1,8 @@
+{
+ "schema": 1,
+ "registered_before_recomputation": true,
+ "attempt2_result": "archived in attempt2/: F1 passes R convergence/pdHess, Python interior, Sigma (4.1e-5), logLik (1.8e-5) and balanced REML-MoM identity; F2 FAILS the Sigma gate (1.75e-4 > 1e-4) with convergence 0/pdHess TRUE and logLik gap 4.1e-5. Both PRMSE/VAR gates failed by a factor of exactly n'^2 = 100 in PRMSE_x.",
+ "reference_defect": "reference.R explicit(): cov(tau, subscores) = kronecker(1_n', Sp) %*% t(A) already equals Sp; the extra '/ n' divided it by n' (an error in the independent reference script, not in production). Correction: remove '/ n'.",
+ "amendment": "Recompute only explicit() from the archived R REML matrices of attempt 2 (no refit). F2 Sigma FAIL stays final under the attempt-1 policy (no further optimizer repair). Diagnostic only: evaluate the Python REML objective at the R matrices to locate which optimizer is short of the maximum; this cannot change any gate.",
+ "gates_unchanged": true
+}
