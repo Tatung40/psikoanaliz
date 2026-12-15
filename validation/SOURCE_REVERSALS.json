@@ -122,5 +122,11 @@
       " # Remove a reference before averaging to retain small differences at large offsets.\n shifted=D-D[:,:1]\n centered=shifted-(shifted@p)[:,None]\n return np.einsum(\"ri,i,ri->r\",centered,p,centered)/n",
       " return(np.sum(D*D*p,axis=1)-(D@p)**2)/n"
     ]
+  ],
+  "core/equating_ctt.py": [
+    [
+      "# SPDX-License-Identifier: GPL-3.0-only\n# Portions of this file (equip_freq, circle_arc) are adapted from the R package \"equate\", version 2.0.9,\n# files R/equipercentile.R (function equip) and R/circlearc.R (function circlearc),\n# by Anthony Albano <tony.d.albano@gmail.com> (author and maintainer; CRAN Date/Publication 2026-02-24),\n# distributed under the GNU General Public License version 3 (DESCRIPTION: \"License: GPL-3\").\n# Source: https://cran.r-project.org/package=equate  (mirror: github.com/cran/equate tag 2.0.9,\n# commit 6f5dc04273ebc17de40f2153da377d672928f8fd). The package contains no separate copyright statement;\n# copyright is held by its author(s).\n# Modifications: translated from R to Python by the EserPsychometrics contributors (2026); see git history.\n#\n# This file is free software: you can redistribute it and/or modify it under the terms of the GNU General\n# Public License as published by the Free Software Foundation, version 3 of the License.\n# (equate grants GPL version 3 only, so this file, as a whole, is GPL-3.0-only; owner decision D4.)\n# This file is distributed WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or\n# FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.\n# You should have received a copy of the GNU General Public License along with this program.\n# If not, see <https://www.gnu.org/licenses/>.\n",
+      ""
+    ]
   ]
 }

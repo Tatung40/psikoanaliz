@@ -642,6 +642,18 @@
         ],
         "evidence_impact": "SOURCE_REVERSALS.json restores this guard's original bytes exactly. core.historical_source contains the already documented adapter-only pair, checked against frozen c71a422a7768ddf91544669aad87af30f686baf8 and durable baseline SHA256. No evidence hash, data, scope, KKT/identity/statistical gate or threshold changes; raw source cache invalidation retained. Targeted verification before PR required; no MC or performance/source arithmetic change."
       }
+    ],
+    "core/equating_ctt.py": [
+      {
+        "from_sha256": "cb7df16a81e4fd8e621d076eb1c3600fb4dc5e17",
+        "to_sha256": "52febcae807af6dbebf6807602b4647eca934af8",
+        "digest": "git blob (sha1)",
+        "branch": "audit/license-provenance-20261215",
+        "changes": [
+          "Comment-only SPDX and upstream-attribution header (equate 2.0.9, GPL-3) prepended under the owner licensing directive of 2026-12-15; no code, estimand or threshold change."
+        ],
+        "evidence_impact": "SOURCE_REVERSALS.json removes exactly this header, restoring the certified bytes (blob cb7df16a…); any other edit still changes the digest. Pinned GA evidence remains bound to the original source."
+      }
     ]
   }
 }
