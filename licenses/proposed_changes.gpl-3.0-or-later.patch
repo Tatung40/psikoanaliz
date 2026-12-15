@@ -679,7 +679,7 @@ index 0000000..f288702
 +Public License instead of this License.  But first, please read
 +<https://www.gnu.org/licenses/why-not-lgpl.html>.
 diff --git a/README.md b/README.md
-index c517ca2..b36ad3b 100644
+index c517ca2..b4d3ac6 100644
 --- a/README.md
 +++ b/README.md
 @@ -1,7 +1,7 @@
@@ -687,15 +687,16 @@ index c517ca2..b36ad3b 100644
  
  **Geliştirici:** Doç. Dr. Mehmet Taha Eser  
 -**Lisans:** Önceki MIT beyanının kapsamı ve üçüncü taraf yükümlülükleri incelenmektedir; mevcut izinler değiştirilmemektedir. [Lisans ve atıf envanteri](THIRD_PARTY_LICENSES.md) · [Telif bildirimi](COPYRIGHT_NOTICE.md) · [Bilimsel atıflar](REFERENCES.md)  
-+**Lisans / License:** Bu commit'ten itibaren projenin kendi katkıları GNU GPL sürüm 3 veya (tercihinize göre) sonraki bir sürüm (GPL-3.0-or-later) kapsamındadır; bkz. [LICENSE](LICENSE). Daha önce MIT beyanıyla yayımlanmış sürümler ve kopyalar için verilmiş MIT izinleri geçerliliğini korur. Üçüncü taraf bileşenler kendi lisanslarına tabidir. [Lisans ve atıf envanteri](THIRD_PARTY_LICENSES.md) · [Telif bildirimi](COPYRIGHT_NOTICE.md) · [Bilimsel atıflar](REFERENCES.md)  
++**Lisans / License:** Bu commit'ten itibaren projenin özgün katkıları GPL-3.0-or-later kapsamındadır; GPL-3.0-only bileşenler (Pingouin, equate'ten uyarlanan kod) nedeniyle birleşik dağıtım bir bütün olarak GPL-3.0-only koşullarına tabidir; bkz. [LICENSE](LICENSE) ve [licenses/DISTRIBUTION_NOTICE.md](licenses/DISTRIBUTION_NOTICE.md). Daha önce MIT beyanıyla yayımlanmış sürümler ve kopyalar için verilmiş MIT izinleri geçerliliğini korur. Üçüncü taraf bileşenler kendi lisanslarına tabidir. [Lisans ve atıf envanteri](THIRD_PARTY_LICENSES.md) · [Telif bildirimi](COPYRIGHT_NOTICE.md) · [Bilimsel atıflar](REFERENCES.md)  
  **Maliyet:** 0 TL (Tamamen Açık Kaynak ve Ücretsiz Barındırma Uyumlu)
  
  PsikoAnaliz; eğitimde ve psikolojide ölçme ve değerlendirme uzmanları, psikometristler, öğretmenler, akademisyenler ve lisansüstü araştırmacılar için geliştirilmiş kapsamlı, Türkçe, web tabanlı bir Klasik Test Kuramı (KTK / CTT) analiz platformudur.
 diff --git a/core/equating_ctt.py b/core/equating_ctt.py
-index cb7df16..4437b6e 100644
+index cb7df16..52febca 100644
 --- a/core/equating_ctt.py
 +++ b/core/equating_ctt.py
 @@ -1,3 +1,20 @@
++# SPDX-License-Identifier: GPL-3.0-only
 +# Portions of this file (equip_freq, circle_arc) are adapted from the R package "equate", version 2.0.9,
 +# files R/equipercentile.R (function equip) and R/circlearc.R (function circlearc),
 +# by Anthony Albano <tony.d.albano@gmail.com> (author and maintainer; CRAN Date/Publication 2026-02-24),
@@ -707,8 +708,7 @@ index cb7df16..4437b6e 100644
 +#
 +# This file is free software: you can redistribute it and/or modify it under the terms of the GNU General
 +# Public License as published by the Free Software Foundation, version 3 of the License.
-+# [Owner decision D4: if the project adopts GPL-3.0-or-later for its own contributions, state "either version 3
-+#  of the License, or (at your option) any later version" ONLY for those contributions; equate's own grant is GPL-3.]
++# (equate grants GPL version 3 only, so this file, as a whole, is GPL-3.0-only; owner decision D4.)
 +# This file is distributed WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
 +# FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
 +# You should have received a copy of the GNU General Public License along with this program.
@@ -717,10 +717,11 @@ index cb7df16..4437b6e 100644
  
  Standard methods as documented by Kolen & Brennan (2014, ch. 2-5) and implemented in the R package
 diff --git a/core/equating_kernel.py b/core/equating_kernel.py
-index e1f543d..5c8d9ce 100644
+index e1f543d..09045bd 100644
 --- a/core/equating_kernel.py
 +++ b/core/equating_kernel.py
-@@ -1,3 +1,20 @@
+@@ -1,3 +1,21 @@
++# SPDX-License-Identifier: GPL-3.0-only
 +# This file is a non-literal adaptation of the R package "kequate", version 1.6.4, file R/kernel.R
 +# (functions cdf, PEN, bandwidth.select, eqinv, kequateEG, kequateSG, kequateCB, kequateNEAT_PSE,
 +# kequateNEAT_CE), by Björn Andersson <bjoern.h.andersson@gmail.com> (aut, cre; ORCID 0000-0002-9007-2440),
@@ -733,8 +734,8 @@ index e1f543d..5c8d9ce 100644
 +# Modifications: re-expressed in vectorized Python by the EserPsychometrics contributors (2026); PEN2,
 +# SEE/SEED and NEC paths omitted; see git history.
 +#
-+# Licensed under the GNU General Public License version 3 (kequate's GPL-3 option), which is compatible with
-+# GPL-3.0-or-later. [Owner decision D4.]
++# Licensed under the GNU General Public License version 3 only, electing the GPL-3 option of kequate's
++# "GPL-2 | GPL-3" grant (both options are version-only). [Owner decision D4.]
 +# This file is distributed WITHOUT ANY WARRANTY; see the GNU General Public License for details.
 +# You should have received a copy of the GNU General Public License along with this program.
 +# If not, see <https://www.gnu.org/licenses/>.
@@ -742,10 +743,11 @@ index e1f543d..5c8d9ce 100644
  
  Score probabilities are supplied directly; presmoothed probabilities can be passed in the same way.
 diff --git a/core/irt_itemfit.py b/core/irt_itemfit.py
-index e3f03b9..e0db3fc 100644
+index e3f03b9..fa1086e 100644
 --- a/core/irt_itemfit.py
 +++ b/core/irt_itemfit.py
-@@ -1,3 +1,13 @@
+@@ -1,3 +1,14 @@
++# SPDX-License-Identifier: GPL-3.0-or-later
 +# The S-X2 computation in this file is adapted (via an AI-assisted reference prototype, 2026-10-16) from the
 +# R package "mirt", version 1.48 (R/itemfit.R S_X2 block; R/fscores.internal.R EAPsum(S_X2 = TRUE);
 +# R/utils.R makeObstables, collapseCells; src/Estep.cpp calcL1_cpp), by Phil Chalmers <rphilip.chalmers@gmail.com>

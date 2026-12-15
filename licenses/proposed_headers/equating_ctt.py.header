@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only
 # Portions of this file (equip_freq, circle_arc) are adapted from the R package "equate", version 2.0.9,
 # files R/equipercentile.R (function equip) and R/circlearc.R (function circlearc),
 # by Anthony Albano <tony.d.albano@gmail.com> (author and maintainer; CRAN Date/Publication 2026-02-24),
@@ -9,8 +10,7 @@
 #
 # This file is free software: you can redistribute it and/or modify it under the terms of the GNU General
 # Public License as published by the Free Software Foundation, version 3 of the License.
-# [Owner decision D4: if the project adopts GPL-3.0-or-later for its own contributions, state "either version 3
-#  of the License, or (at your option) any later version" ONLY for those contributions; equate's own grant is GPL-3.]
+# (equate grants GPL version 3 only, so this file, as a whole, is GPL-3.0-only; owner decision D4.)
 # This file is distributed WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
 # FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
 # You should have received a copy of the GNU General Public License along with this program.

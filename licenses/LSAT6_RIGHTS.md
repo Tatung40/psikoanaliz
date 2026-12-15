@@ -6,3 +6,13 @@
 - **Rdatasets README** (HEAD) states that the code is licensed under GPL-3. It also says the maintainer was unable to find a definitive answer on the data's licence, that his understanding is they are free to redistribute, and that rights owners may ask for removal.
 - **Conclusion:** no licensor has granted redistribution rights for the LSAT6 data that can be verified. Raw data: do not redistribute. Derived aggregates: the risk is lower but not cleared, and this is a legal-review item. The aggregates are excluded from the proposed public distribution manifest (`licenses/public_distribution_exclusions.txt`) and kept in the repository as historical evidence.
 - **Correction:** `validation/evidence/p5_browser/poly_ordinal.csv` was mis-tagged as external by name. It is seeded simulated data: `browser_e2e_polytomous_dif.py:185-189` (`ordinal_data`, `default_rng(seed)`) and line 253 (`to_csv`).
+
+## Correction (round 6): public exposure
+- **The repository is public.** The four LSAT6 files are on GitHub at the branch tip and in history (first commit 9de589c), so `export-ignore` and `.dockerignore` do not stop public access.
+- **Container leak closed:** before this round, `COPY . .` also copied `.git`, which held these blobs. `.git` is now excluded; git is not installed in the image, so the commit SHA in exports was already "UNKNOWN".
+- **Options (owner decision D8):**
+  - (a) keep the files public (lowest evidence impact; residual rights risk);
+  - (b) `git rm` them from the tip and keep a sealed private copy plus the sha256 values in licenses/data_provenance.csv; history still exposes them;
+  - (c) rewrite history, which this audit does not do.
+
+  None is executed.

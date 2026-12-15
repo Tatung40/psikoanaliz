@@ -8,8 +8,15 @@ Status: this notice is prepared for distribution. The licence choice itself (D7)
   - code adapted from R equate 2.0.9 (GPL-3), kequate 1.6.4 (GPL-2 | GPL-3) and mirt 1.48 (GPL ≥3);
   - see licenses/EQUATING_PORT_PROVENANCE.md and licenses/IRT_ITEMFIT_PROVENANCE.md.
 
-  A conveyed combination is therefore distributable only under **GPL-3.0** terms as a whole. All dependency licences listed in THIRD_PARTY_LICENSES.md are compatible with GPL-3.0. Under GPL-3.0, FreeType (bundled in matplotlib) is used under its GPL-2.0-or-later option.
-- **Excluded:** files with unverified rights are not distributed (licenses/public_distribution_exclusions.txt).
+  A conveyed combination of the Python application is therefore distributable only under **GPL-3.0-only** terms as a whole, because Pingouin and equate grant version 3 only. Project-original files may still carry GPL-3.0-or-later, but "or later" cannot be exercised for the combination while those components remain.
+- **FreeType 2.14.3** (statically bundled in matplotlib ft2font): used under the **FTL** option. The FTL is GPLv3-compatible and requires only the credit below, with no source obligation. The earlier GPL-2.0-or-later election is withdrawn.
+- **Streamlit frontend JavaScript** is transmitted to every browser, so it is conveyed even in a hosted deployment:
+  - **elkjs 0.12.1** (shipped as `static/js/elk-*.js`) is EPL-2.0, with GPL-3.0-or-later designated as a Secondary License (Exhibit A in licenses/third_party/streamlit-1.68.0/NOTICES). Under EPL-2.0 §3.2, recipients must be told how to obtain the source: https://github.com/kieler/elkjs (tag 0.12.1).
+  - jszip (MIT OR GPL-3.0-or-later) is not in the 1.68.0 shipped bundle (no match in static/); if it is ever present, MIT is elected.
+- **GCC runtime:** libgfortran (GPL-3.0-or-later WITH GCC-exception-3.1) and libquadmath (LGPL-2.1-or-later) are shipped as library binaries in numpy.libs/scipy.libs. The exception covers programs combined with them, not the libraries themselves, so their source must be offered on conveyance (GPLv3 §6, LGPL-2.1 §6). The GCC version cannot be recovered from the stripped binaries (`readelf -p .comment` is empty) and must be taken from the numpy 2.4.6 / scipy 1.17.1 build records.
+- **GPL-2-only R packages in the image:** mvtnorm, permute, sessioninfo, vegan (codetools: "GPL", any version). They are installed as separate, unmodified packages and run in the R subprocess, not linked to the GPL-3 Python application. For these, a GPLv3 §6(d) server alone is not enough; use GPLv2 §3(a) (source with the image), §3(b) (3-year written offer), or equivalent access to the source from the same place the image is downloaded.
+- **Excluded** from the image (.dockerignore, which also excludes `.git`) and from `git archive`: files with unverified rights (licenses/public_distribution_exclusions.txt). They remain publicly visible in the GitHub repository and its history (see licenses/LSAT6_RIGHTS.md).
+- **ZIP export:** ships all `core/*.py`, including the three GPL-adapted files, together with licenses/upstream/GPL-3.0.txt and ADAPTED_GPL_CODE.md (GPLv3 §4 and §5(a) notices). The files are in source form, so no further source offer is needed for them.
 
 ## Notices that must accompany every conveyed copy
 These are all in the repository and copied into the image by `COPY . .`:
@@ -20,7 +27,9 @@ These are all in the repository and copied into the image by `COPY . .`:
 - Debian /usr/share/doc/*/copyright;
 - R package licence fields and files in /usr/lib/R and /usr/local/lib/R/site-library.
 
-Credit: this product includes FreeType (www.freetype.org), copyright The FreeType Project.
+FTL credit (FreeType 2.14.3, FTL.TXT §3): "Portions of this software are copyright © 2026 The FreeType Project (www.freetype.org). All rights reserved." The year is that of the VER-2-14-3 release commit c740f0fd (2026-03-22). Text: licenses/third_party/freetype-2.14.3/FTL.TXT.
+
+Hosted deployment: the app UI should link to these notices and to the elkjs source (owner decision D13). Until then they are available only in the public repository.
 
 ## Corresponding source (GPLv2 §3 / GPLv3 §6; LGPL)
 licenses/container_source_manifest.csv identifies all 452 components. Before conveying, choose one of:

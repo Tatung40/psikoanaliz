@@ -89,3 +89,6 @@ See RELEASE_LICENSE_CHECKLIST.md for concrete acceptance gates. This is document
   - The bitwise-equality assertions in the same test passed.
   - This is runner timing variance, not a defect introduced here. The threshold is not relaxed.
 - **CI final (ade916b):** 23 checks pass and 4 are skipped by design. The one failure is `production-contract`, whose wall-clock benchmark assertion is non-deterministic. Over 12 runs on this branch it passed 5 times and failed 7, with alternating results on commits that did not touch the timed code: 6347c1c passed while 14a02b7 failed, and f7f41db passed on attempt 3. The bitwise assertions passed on every run. Changing the benchmark (repeats or criterion) would alter a validation contract, so it is left as an owner decision (D12).
+
+## Round 6
+Reconciled with the independent audit: licenses/GROK_AUDIT_RECONCILIATION.md. Decisions: licenses/OWNER_DECISION_SHEET.md.

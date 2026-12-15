@@ -27,7 +27,7 @@ GPL-3.0-or-later is compatible with all of these and with the permissive depende
 - It does not decide legal questions L1–L6 in OWNER_LICENSE_DECISIONS.md.
 
 ## Prepared change set (round 4; NOT applied)
-`licenses/proposed_changes.gpl-3.0-or-later.patch` (sha256 prefix 02eff9a841bb1b57; round 5 adds the mirt-derived header on core/irt_itemfit.py). It applies cleanly to this branch (`git apply --check`), and the patched files compile. It contains:
+`licenses/proposed_changes.gpl-3.0-or-later.patch` (sha256 prefix 06e20a1646ad9d06; round 6 adds SPDX identifiers and states that the combined work is GPL-3.0-only). It applies cleanly to this branch (`git apply --check`), and the patched files compile. It contains:
 1. `LICENSE`: the verbatim GPLv3 text (sha256 3972dc97…b9c36986, identical to Debian's /usr/share/common-licenses/GPL-3);
 2. the README licence line: GPL-3.0-or-later for the project's own contributions from the adopting commit, with an explicit statement that earlier MIT grants remain valid;
 3. comment-only attribution and licence headers on `core/equating_ctt.py` (equate, GPL-3), `core/equating_kernel.py` (kequate, GPL-3 option) and `core/irt_itemfit.py` (mirt, GPL ≥3). Behaviour is unchanged.

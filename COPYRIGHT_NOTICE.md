@@ -10,6 +10,7 @@ External libraries, algorithms, datasets and artwork are not claimed as original
 - R mirt 1.48: Phil Chalmers and contributors (GPL >= 3). The S-X² computation in core/irt_itemfit.py is adapted from mirt's itemfit/EAPsum/collapseCells logic (licenses/IRT_ITEMFIT_PROVENANCE.md).
 - R equate 2.0.9: Anthony Albano (GPL-3). equip_freq and circle_arc in core/equating_ctt.py are adapted from equate's equip and circlearc.
 - R kequate 1.6.4: Björn Andersson, Kenny Bränberg and Marie Wiberg (GPL-2 | GPL-3). core/equating_kernel.py is a non-literal adaptation (licenses/EQUATING_PORT_PROVENANCE.md).
+- FreeType 2.14.3 (bundled in matplotlib's ft2font), used under the FreeType License (FTL): Portions of this software are copyright © 2026 The FreeType Project (www.freetype.org). All rights reserved. (FTL text: licenses/third_party/freetype-2.14.3/FTL.TXT.)
 - TAM: Alexander Robitzsch, Thomas Kiefer and Margaret Wu.
 - lme4: Douglas Bates, Martin Mächler, Ben Bolker, Steve Walker and other contributors.
 

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 # The S-X2 computation in this file is adapted (via an AI-assisted reference prototype, 2026-10-16) from the
 # R package "mirt", version 1.48 (R/itemfit.R S_X2 block; R/fscores.internal.R EAPsum(S_X2 = TRUE);
 # R/utils.R makeObstables, collapseCells; src/Estep.cpp calcL1_cpp), by Phil Chalmers <rphilip.chalmers@gmail.com>
