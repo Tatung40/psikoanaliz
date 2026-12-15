@@ -18,7 +18,33 @@ for name,spec in CASES.items():
   data=fixture(spec,name=='partial');columns={f:f for f in spec['facets']}
   prepared,counts,check=ga.structure(data,spec,columns,'score')
   rec=Recorder('Structured G design')
-  result=rec.invoke(ga.analyze,(data,spec,columns,'score'),{'engine':'REML'})
+  if name=='mixed':
+   # One actual library fit through the canonical UI, reused for R comparisons.
+   from streamlit.testing.v1 import AppTest
+   page='Genellenebilirlik Kuramı (G ve D Çalışmaları)'
+   app=AppTest.from_file(str(ROOT/'app.py'),default_timeout=240)
+   for k,v in dict(raw_df=data,nav_page=page,gt_design='Yapılandırılmış desen',
+                  gt_structured_fixed=['i'],_presentation_locale='tr').items():app.session_state[k]=v
+   app.run();assert not app.exception and not app.error
+   app.button(key='gt_structured_run').click().run()
+   assert not app.exception and not app.error
+   result=app.session_state['gt_structured_result']
+   assert not any(x.key=='gt_engine'for x in app.selectbox)
+   before=result
+   for locale in ('en','tr'):
+    app.radio(key='_presentation_locale_control').set_value(locale).run()
+    assert app.session_state['_presentation_locale']==locale
+    from ui.i18n import t
+    assert any(e.label==t('gtdesign.title',locale)for e in app.expander)
+    assert not app.exception and not app.error and app.session_state['gt_structured_result']is before
+   rec=app.session_state['_repro_pages'][page]
+   assert not rec.errors
+   from docx import Document
+   academic=Document(io.BytesIO(app.session_state['_academic_history'][page]['docx']))
+   assert academic.tables
+   entry['actual_TR_EN_UI_and_Word']=True
+  else:
+   result=rec.invoke(ga.analyze,(data,spec,columns,'score'),{'engine':'REML'})
   entry.update(status=result['status'],coefficients_available=not result['d'].empty,
                kernel_condition=check['kernel_condition'],formula=result['settings']['convergence']['formula'])
   assert result['settings']['convergence']['fixed_rank']==check['fixed_rank']
@@ -44,7 +70,9 @@ for name,spec in CASES.items():
   if name=='mixed':
    replay=case/'replay';replay.mkdir(exist_ok=True)
    with zipfile.ZipFile(io.BytesIO(bundle(manifest,code)))as archive:archive.extractall(replay)
-   (replay/'analysis.py').write_text(code+'\nimport json\njson.dump(results[-1]["variance"].Variance.tolist(),open("replayed.json","w"))\n')
+   indices=[i for i,c in enumerate(manifest['calls'])if c['module']=='core.generalizability_advanced'and c['function']=='analyze']
+   assert len(indices)==1
+   (replay/'analysis.py').write_text(code+'\nimport json\njson.dump(results['+str(indices[0])+']["variance"].Variance.tolist(),open("replayed.json","w"))\n')
    done=subprocess.run([os.sys.executable,'analysis.py'],cwd=replay,capture_output=True,text=True,timeout=60)
    assert done.returncode==0,done.stderr[-2000:]
    np.testing.assert_allclose(json.loads((replay/'replayed.json').read_text()),result['variance'].Variance,rtol=1e-8,atol=1e-8)

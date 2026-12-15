@@ -49,23 +49,16 @@ def _levels(text):
 @capture_view
 def render(data, item_cols=()):
     st.header(PAGE)
-    st.caption('GeneralizIT ANOVA / isteğe bağlı R lme4 REML · Rastgele yüzeyler · Genel sertifika değildir')
+    st.caption('Tek değişkenli: R lme4 REML · Çok değişkenli: doğrulanmış MV-REML · Genel sertifika değildir')
     tabs = st.tabs(['Veri ve Desen', 'G Çalışması', 'Varyans Bileşenleri',
                     'D Çalışması', 'Grafikler', 'Akademik Rapor', 'Gelişmiş Çalışmalar'])
     with tabs[0]:
-        st.info('CSV/XLSX için ortak Veri Yükleme ekranını kullanın. ANOVA dengeli/tam veriyi kullanır. '
-                'Tanımlanabilir eksik hücre/dengesiz veride R lme4 REML seçilebilir; R kurulu değilse çalıştırılmaz. '
-                'Eksik puan sessiz silinmez. Sabit yüzeyler ve (p:r) × i kapalıdır.')
-        engine = st.selectbox('Kestirim yöntemi', ['auto', 'ANOVA', 'REML'], key='gt_engine',
-                              format_func=lambda x:{'auto':'Otomatik: dengeli ANOVA / uygun dengesiz REML',
-                                                    'ANOVA':'GeneralizIT ANOVA (mevcut)', 'REML':'R lme4 REML'}[x])
-        profile = st.checkbox('REML varyansları için profil GA (isteğe bağlı; daha yavaş)',
-                              value=False, disabled=engine=='ANOVA', key='gt_profile')
+        st.info('Tek değişkenli G çalışmaları R lme4 REML ile kestirilir. R yoksa analiz yapılmaz; ANOVA veya ML ikame edilmez. Eski GeneralizIT kayıtları yeniden üretim için korunur.')
         form = st.radio('Veri biçimi', ['Uzun', 'Geniş (birey × madde)', 'Çok değişkenli (uzun)'], key='gt_format', horizontal=True)
         if form=='Çok değişkenli (uzun)':
             st.session_state.pop('gt_result',None)
             from ui.generalizability_advanced_view import render as render_advanced
-            render_advanced(data)
+            render_advanced(data,multivariate_only=True)
             return
         source = data
         if form.startswith('Geniş'):
@@ -80,7 +73,12 @@ def render(data, item_cols=()):
                 return
             design, columns, score = 'p x i', {'p': 'p', 'i': 'i'}, 'score'
         else:
-            design = st.selectbox('Desen', list(gt.DESIGNS), key='gt_design')
+            design = st.selectbox('Desen', [*gt.DESIGNS,'Yapılandırılmış desen'], key='gt_design')
+            if design=='Yapılandırılmış desen':
+                st.session_state.pop('gt_result',None)
+                from ui.generalizability_advanced_view import _structured_design
+                _structured_design(source,enabled=True)
+                return
             columns = {}
             for f in gt.DESIGNS[design]:
                 options = list(source.columns)
@@ -90,15 +88,11 @@ def render(data, item_cols=()):
             options = list(source.columns)
             score = st.selectbox('Puan', options,
                 index=options.index('score') if 'score' in options else len(options) - 1, key='gt_score')
+        profile = st.checkbox('REML varyansları için profil GA (isteğe bağlı; daha yavaş)',value=False,key='gt_profile')
         st.checkbox('Sabit yüzeyler (NOT VALIDATED)', value=False, disabled=True, key='gt_fixed')
         try:
-            chosen = ga.select_engine(source, design, columns, score, engine)
-            if profile and chosen != 'REML':
-                raise ValueError('Profil GA için REML yöntemini açıkça seçin.')
-            if chosen=='ANOVA':
-                prepared, counts = gt.prepare(source, design, columns, score)
-            else:
-                prepared, counts, _ = ga.structure(source, design, columns, score)
+            chosen = 'REML'
+            prepared, counts, _ = ga.structure(source, design, columns, score)
         except (ValueError, KeyError, TypeError) as exc:
             st.session_state.pop('gt_result', None)
             st.error(str(exc))
@@ -121,7 +115,7 @@ def render(data, item_cols=()):
             st.error(str(exc))
             return
         target = float(st.number_input('Hedef güvenirlik (Eρ² ve Φ)', 0.01, 0.99, 0.80, 0.01, key='gt_target'))
-        key = fingerprint(data, (form, design, columns, score, scenarios, target, engine, chosen, profile, '0.1.2', boundary_fingerprint(),
+        key = fingerprint(data, (form, design, columns, score, scenarios, target, 'R-lme4-REML', chosen, profile, '0.1.2', boundary_fingerprint(),
                                  (person, tuple(items)) if form.startswith('Geniş') else ()))
         if st.session_state.get('gt_key') != key:
             st.session_state.pop('gt_result', None)
@@ -131,8 +125,7 @@ def render(data, item_cols=()):
             st.session_state.pop('gt_result', None)
             try:
                 with st.spinner('G/D çalışmaları hesaplanıyor…'):
-                    st.session_state['gt_result'] = (gt.analyze(source, design, columns, score, scenarios) if chosen=='ANOVA' else
-                        ga.analyze(source, design, columns, score, scenarios, engine='REML', profile=profile))
+                    st.session_state['gt_result'] = ga.analyze(source, design, columns, score, scenarios, engine='REML', profile=profile)
             except (ValueError, TypeError, ArithmeticError) as exc:
                 st.error(f'Analiz engellendi: {exc}')
     with tabs[6]:
@@ -152,8 +145,6 @@ def render(data, item_cols=()):
         st.metric('Φ (mutlak)', f"{result['g'].loc['p', 'phi^2']:.4f}")
         st.dataframe(result['anova'])
         st.caption(result['method'])
-        with st.expander('GeneralizIT özgün Henderson tablosu (T ≠ SS)'):
-            st.dataframe(result['henderson'])
         st.dataframe(result['errors'])
         if 'budget' in result:
             e = result['errors'].iloc[0]

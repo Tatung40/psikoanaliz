@@ -8,6 +8,33 @@ ROOT=Path(__file__).resolve().parents[1]
 PAGE='Genellenebilirlik Kuramı (G ve D Çalışmaları)'
 
 
+
+@pytest.fixture(autouse=True)
+def fake_r(monkeypatch):
+    """UI wiring only. Actual REML numerics use the eight independent R cases."""
+    import json,types,numpy as np
+    from core import generalizability_advanced as ga
+    real_run=ga.subprocess.run
+    calls=[]
+    monkeypatch.setattr(ga.shutil,'which',lambda name:'/fixture/Rscript'if name=='Rscript'else None)
+    def run(command,*a,**kw):
+        if len(command)<2 or not str(command[1]).endswith('gtheory_reml.R'):
+            return real_run(command,*a,**kw)
+        calls.append(command)
+        design=command[3];folder=Path(command[4]);d=pd.read_csv(command[2])
+        terms,residual=ga._terms(design)
+        pd.DataFrame({'source':terms+[residual],'Variance':[1.]+[.2]*len(terms)}).to_csv(folder/'variance.csv',index=False)
+        n=d.p.nunique()
+        pd.DataFrame({'term':['p']*n,'level':range(n),'deviation':np.linspace(-1,1,n),'conditional_sd':[.1]*n}).to_csv(folder/'random_effects.csv',index=False)
+        pd.DataFrame(columns=['source','lower','upper']).to_csv(folder/'profile_ci.csv',index=False)
+        diag=dict(converged=True,singular=False,hessian_pd=True,hessian_min=1.,max_scaled_gradient=0.,
+            intercept=0.,logLik=-10.,AIC=26.,BIC=28.,versions={'R':'UI FIXTURE / NOT NUMERICAL EVIDENCE','lme4':'2.1-0'})
+        (folder/'diagnostics.json').write_text(json.dumps(diag))
+        return types.SimpleNamespace(returncode=0,stdout='UI fixture; no numerical claim',stderr='')
+    monkeypatch.setattr(ga.subprocess,'run',run)
+    return calls
+
+
 def app():
     d=pd.read_csv(ROOT/'validation/generalizability/balanced.csv')
     d=d[d.r==0].drop(columns='r').reset_index(drop=True)
@@ -54,7 +81,7 @@ def test_unchanged_results_persist_navigation_and_python_export():
     assert {b.key for b in at.get('download_button')} >= {'gt_xlsx','gt_zip','gt_csv','gt_png','repro_py','repro_zip'}
 
 
-def test_wide_input_actual_library_run():
+def test_wide_input_canonical_reml_routing():
     at=app()
     d=at.session_state['raw_df'].pivot(index='p',columns='i',values='score').reset_index()
     d.columns=['person','A','B','C']

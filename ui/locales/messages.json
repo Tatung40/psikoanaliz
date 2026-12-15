@@ -16626,5 +16626,21 @@
   "gtdesign.method": {
     "tr": "R lme4 REML; deneysel yapılandırılmış desen. Katsayılar sabit yüzeylere koşullu, yeni dengeli D hedefi içindir; yuvalı bireyler kendi ebeveyn tabakaları içinde karşılaştırılır. Tanımlanabilir bileşenler ve geçerli yakınsama gerekir. Genel sertifika, parametre GA veya 699 hücre durum değişikliği yoktur.",
     "en": "R lme4 REML; experimental structured design. Coefficients condition on fixed facets and describe a new balanced D target; nested persons are compared within parent strata. Identifiable components and valid convergence are required. No general certification, parameter intervals or changes to the699 original statuses."
+  },
+  "canonical.gt.heading": {
+    "tr": "Tek değişkenli: R lme4 REML · Çok değişkenli: doğrulanmış MV-REML · Genel sertifika değildir",
+    "en": "Univariate: R lme4 REML · Multivariate: validated MV-REML · No general certification"
+  },
+  "canonical.gt.note": {
+    "tr": "Tek değişkenli G çalışmaları R lme4 REML ile kestirilir. R yoksa analiz yapılmaz; ANOVA veya ML ikame edilmez. Eski GeneralizIT kayıtları yeniden üretim için korunur.",
+    "en": "Univariate G studies use R lme4 REML. Without R, analysis is unavailable; ANOVA or ML is never substituted. Historical GeneralizIT records remain available for reproducibility."
+  },
+  "canonical.gt.mv": {
+    "tr": "Çok değişkenli G — doğrulanmış MV-REML",
+    "en": "Multivariate G — validated MV-REML"
+  },
+  "canonical.gt.structured": {
+    "tr": "Yapılandırılmış desen",
+    "en": "Structured design"
   }
 }

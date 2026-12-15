@@ -17,3 +17,11 @@ Current generic resource envelope:2–5 facets,4–500 observations,2–100 leve
 The existing UI, cached results, academic text, CSV/XLSX/ZIP exports and standalone Python/R replay are reused. Language changes affect presentation only. Runtime R/package availability is explicit; no estimator fallback or package auto-installation.
 
 See validation/gtheory_designs/PROTOCOL.json for the prospective minimum comparison cases, independent exact-R and glmmTMB gates, and withheld combinations. Actual coverage and discrepancies are determined by CI artifacts, not by the presence of a formula mapping.
+
+## Canonical production routing
+
+The application has one estimator per analysis: univariate calls always use R lme4 REML (including balanced data); multivariate calls always use core.multivariate_reml. There is no UI estimator selector, automatic ANOVA switch, ML fallback or multivariate MoM option. Missing R causes explicit refusal. The existing multivariate covariance-only admission limits remain; switching estimators cannot bypass them.
+
+Historical core.generalizability and GeneralizIT results, low-level legacy APIs, archived sources and certificates remain available for exact reproducibility. They are not alternatives in the production UI. Existing historical auto/ANOVA call semantics are retained; new production code always passes engine="REML" explicitly.
+
+Source integrity: new design amendments must be reversed in sequence, since later replacements can overwrite earlier anchors. The R bridge is registered explicitly and checked against the original immutable R source hash. Both R and Python reject unregistered edits; no evidence hashes are replaced. UI-wiring fixtures are labelled non-numerical evidence; eight actual R design comparisons and the real mixed-design UI/Word/replay case remain mandatory.

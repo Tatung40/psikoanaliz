@@ -5,7 +5,8 @@ ROOT=Path(__file__).resolve().parents[2]
 PROOF=ROOT/"validation/global_output_closure/MASTER_GT_SOURCE_AMENDMENT.json"
 def scoped_source_matches(name,pinned,raw):
  from validation.gtheory_designs.source_view import restore
- raw=restore(name,raw)
+ try:raw=restore(name,raw)
+ except (ValueError,KeyError,UnicodeError):return False
  actual=hashlib.sha256(raw).hexdigest()
  if actual==pinned:return True
  try:

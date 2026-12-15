@@ -47,5 +47,11 @@
   ],
   "execution": "One isolated automatic targeted CI; save raw before comparison, all cases archived even on failure; CI pending => checkpoint/end, no polling",
   "readiness": "PENDING independent execution; no claimed R discrepancies or merge readiness before evidence",
-  "fixtures": "Deterministic nested/crossed levels, hierarchical orthogonal contrast projections, sine residuals; no RNG or simulation campaign. All data reproducible in tests/test_gtheory_designs.py."
+  "fixtures": "Deterministic nested/crossed levels, hierarchical orthogonal contrast projections, sine residuals; no RNG or simulation campaign. All data reproducible in tests/test_gtheory_designs.py.",
+  "canonical_production": {
+    "univariate": "Always R lme4 REML, explicit engine=REML in UI; no selection/fallback",
+    "multivariate": "Only independently R-validated core.multivariate_reml, existing covariance-only scope",
+    "historical": "GeneralizIT engines/APIs and evidence remain unchanged for reproducibility",
+    "UI": "Mixed case reuses its one actual lme4 fit from the real UI; actual TR/EN radio switching must retain the identical result and Word/report/export consistency. MV engine/kernel is byte-identical and uses prior fixed numerical oracle."
+  }
 }
