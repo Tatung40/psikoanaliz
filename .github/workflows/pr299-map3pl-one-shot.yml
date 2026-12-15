@@ -54,7 +54,10 @@ jobs:
           p=root/"validation/SOURCE_REVERSALS.json";rev=json.loads(p.read_text())
           rev[name].insert(0,[after,before]);p.write_text(json.dumps(rev,ensure_ascii=False,indent=2)+"\n")
           path.write_text(after)
-          assert original_bytes(root,name).decode()==original
+          # The reversal module loads its JSON registry at import time. Verify in a fresh process.
+          import subprocess,sys
+          restored=subprocess.check_output([sys.executable,'-c','import sys; from pathlib import Path; from validation.source_reversal import original_bytes; sys.stdout.buffer.write(original_bytes(Path.cwd(),sys.argv[1]))',name],cwd=root)
+          assert restored==original.encode(), 'Exact historical source reversal mismatch'
           p=root/"validation/SOURCE_AMENDMENTS.json";a=json.loads(p.read_text())
           a["amendments"][name].append(dict(branch="fix/pr299-map3pl-one-shot",from_sha256=hashlib.sha256(before.encode()).hexdigest(),to_sha256=hashlib.sha256(after.encode()).hexdigest(),changes=["Discard failed cached full gathers; restore compact original log probabilities. Hoist immutable observation selectors and add fixed logweights in place, preserving each floating-point addition and item order."],evidence_impact="One-shot unchanged four-test production contract. Strict bitwise likelihood and Richardson Hessian equality, independent archived R matrix and original 60-second replay gate required; no status promotion."))
           p.write_text(json.dumps(a,ensure_ascii=False,indent=2)+"\n")
