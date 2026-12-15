@@ -71,6 +71,6 @@ Decide the policy for:
 ## Round 4 decisions requested
 - **D7:** apply or reject `licenses/proposed_changes.gpl-3.0-or-later.patch` (LICENSE, README line, equating headers) after legal review.
 - **D8:** LSAT6 derived aggregates. Keep them excluded from public distributions, or obtain rights confirmation from LSAC or the dataset maintainers.
-- **D9:** identify the "separately supplied reference implementation" behind `core/irt_itemfit.py`: author, licence and how it was supplied.
+- **D9 (RESOLVED, round 5):** the source was the Claude-written prototype from the owner's claude.ai chat of 2026-10-16, which mirrors mirt 1.48 (GPL ≥3) source; see licenses/IRT_ITEMFIT_PROVENANCE.md. Its header is included in the D7 patch.
 - **D10:** choose the corresponding-source method (ship sources, written offer, or §6(d) server) before any image is conveyed.
 - **D11:** approve or reject each of the 7 recorded exceptions individually (`licenses/RECORDED_EXCEPTIONS_VERIFICATION.md`).

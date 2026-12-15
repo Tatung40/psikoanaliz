@@ -79,3 +79,12 @@ See RELEASE_LICENSE_CHECKLIST.md for concrete acceptance gates. This is document
   - `core/irt_itemfit.py` says it is "Based on the separately supplied reference implementation". The origin is not in the repository.
   - `validation/performance/batched_4pl_candidate.py` was adapted from an archived ChatGPT prototype (AI-assisted).
   - Neither origin is inferred here.
+
+## Round 5 (f7f41db →)
+- **Pingouin and krippendorff:** verbatim licence texts added to licenses/upstream, with authors, URLs, Thomas Grill's credit and a note that the corresponding source is complete (pure-Python wheels). COPYRIGHT_NOTICE.md updated. The ZIP export bundles licenses/upstream.
+- **D9 resolved:** core/irt_itemfit.py is adapted from mirt 1.48 (GPL ≥3) via an AI-written prototype (licenses/IRT_ITEMFIT_PROVENANCE.md). Its attribution header is in the D7 patch.
+- **Distribution notice** prepared: licenses/DISTRIBUTION_NOTICE.md, covering GPL-3.0 terms for a combined conveyance, the required notices, the corresponding-source options and a written-offer template.
+- **CI:** `production-contract` (map3pl-production.yml) runs because this PR touches core/reproducible.py. Its benchmark assertion `current_median < baseline_median` compares wall-clock times on a shared runner.
+  - It passed at 053ff47 and failed at 74a41de and f7f41db, which changed no timed code (the univariate kernels are untouched).
+  - The bitwise-equality assertions in the same test passed.
+  - This is runner timing variance, not a defect introduced here. The threshold is not relaxed.
