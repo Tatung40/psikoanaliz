@@ -37,6 +37,7 @@ Approval means adding an entry under `approved` with approver, date, version and
 - If yes: adopt `SOURCE_DISTRIBUTION_PLAN.md` and run the container inventory job.
 
 ## D4. Ported code
+The evidence is in licenses/EQUATING_PORT_PROVENANCE.md. The equate-derived functions are code adaptations. The kequate-derived module is a declared port and has not been cleared.
 These files state that they are ported from GPL R packages:
 - `core/equating_ctt.py`: R equate 2.0.9, GPL-3.
 - `core/equating_kernel.py`: R kequate 1.6.4, GPL-2 | GPL-3.

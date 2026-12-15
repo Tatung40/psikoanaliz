@@ -11,7 +11,7 @@ Date: 2026-12-15. Reviewed main 8d12ff5271dcd248951933308128af29fb05dc7d. Scope:
 | L06 | Medium | AI-assisted implementations, audit patches, datasets, assets and history not fully audited | UNKNOWN: complete file-level provenance and rights review |
 | L07 | High | Floating dependency ranges and unrecorded transitive/runtime components | RESOLVED for Python: a 70-package inventory evaluated with strict SPDX expressions (wheel License-Expression, strict-SPDX License fields, or manual determinations pinned to the version and the licence-file SHA-256; bundled `License:` lines are included), a CycloneDX SBOM, and fail-closed CI. Rust: python mirt's embedded SBOM has 34 crates, all permissive. Container OS/R: the `container-inventory` CI job and `tools/container_inventory.sh` produce it per image digest; no image has been inventoried yet. Frontend: the Streamlit wheel ships no third-party notices (open) |
 | L08 | Medium | Offline reproducibility ZIP (`core/reproducible.py`) conveys project sources | RESOLVED: the ZIP now carries COPYRIGHT_NOTICE.md, THIRD_PARTY_LICENSES.md, REFERENCES.md, CITATION.cff and licenses/upstream. A project LICENSE is added automatically once the owner commits one |
-| L10 | High | `core/equating_ctt.py` says it is ported from R equate 2.0.9 (GPL-3); `core/equating_kernel.py` says it is ported from R kequate 1.6.4 (GPL-2 \| GPL-3); licences verified from the cran mirror DESCRIPTION files | OWNER/LEGAL DECISION (OWNER_LICENSE_DECISIONS.md D4); code unchanged |
+| L10 | High | `core/equating_ctt.py` says it is ported from R equate 2.0.9 (GPL-3); `core/equating_kernel.py` says it is ported from R kequate 1.6.4 (GPL-2 \| GPL-3); licences verified from the cran mirror DESCRIPTION files. Trace (licenses/EQUATING_PORT_PROVENANCE.md): `equip_freq`/`circle_arc` are line-level translations of equate `equip`/`circlearc` (code adaptation); the kernel module is a declared port, not yet excluded as an adaptation | OWNER/LEGAL DECISION (OWNER_LICENSE_DECISIONS.md D4); code unchanged |
 | L11 | Medium | Strict SPDX evaluation found more non-permissive terms bundled in wheels: the GCC runtime (GPL-3.0-or-later WITH GCC-exception-3.1) in numpy/scipy, libquadmath (LGPL-2.1-or-later) in scipy, font and other licences in matplotlib, ZPL-2.1 and one unidentified BSD-style text in pyarrow | RECORDED, not approved; `--release` fails until the owner approves them |
 | L12 | Medium | File-level provenance (`licenses/provenance_register.csv`, 3711 files from full history): 892 AI-assisted (commit metadata), 495 datasets/assets with unverified rights, 4 upstream patches (R base `src/appl/lbfgsb.c`), 17 third-party indicators | INVENTORIED; rights decisions open (D5, D6). Squash merges can hide AI trailers, so absence of a marker proves nothing |
 | L09 | Medium | The Dockerfile does not install lme4, although scripts/gtheory_reml.R requires lme4 2.1-0 | OPERATIONAL: fix before an image is offered; once it is installed, the image redistributes lme4 (GPL >= 2) |
@@ -35,3 +35,17 @@ Recommended choices for review:
 - Alternatively, replace Pingouin and krippendorff with independently validated permissive implementations under a prospective scientific protocol, without changing any thresholds. Final decision requires owner and qualified legal review. See https://www.gnu.org/licenses/gpl-faq.html and https://www.gnu.org/licenses/gpl-3.0.html.
 
 See RELEASE_LICENSE_CHECKLIST.md for concrete acceptance gates. This is documentation-only remediation; no estimator, data, historical evidence or original699 status changes.
+
+## Round 3 additions (053ff47 →)
+- **L13 Streamlit frontend notices.** The Streamlit 1.68.0 wheel ships no third-party notices. The upstream `NOTICES` file (tag 1.68.0, commit 0dfc24a6, 430 entries) is now kept verbatim, together with its LICENSE and font licences, in `licenses/third_party/streamlit-1.68.0/`. It includes elkjs (EPL-2.0, with GPL-3.0-or-later as secondary licence) and jszip (MIT OR GPL-3.0-or-later), each with a permissive option available. Those notices must be distributed with any conveyed image.
+- **L14 Data provenance.** `tools/data_provenance.py` writes `licenses/data_provenance.csv` (sha256, first commit, evidence) for the 495 rights-unverified files:
+
+  | Tier | Files | Evidence |
+  |---|---|---|
+  | GENERATED | 133 | file-level generator evidence |
+  | GENERATED-GROUP | 151 | a seeded or simulating script writes into the directory |
+  | EXTERNAL-NAMED | 3 | LSAT6 data; rights need confirmation |
+  | UNRESOLVED | 208 | first-commit subject recorded; no provenance was inferred |
+
+  The tiers are evidence, not rights clearance.
+- **L15 GPL proposal.** A scoped proposal is in `licenses/GPL_LICENSING_PROPOSAL.md`. It is not applied and needs owner and legal approval.
