@@ -53,6 +53,10 @@
     [
       "    if modules.intersection({'core.irt_global_fit', 'core.irt_python_mirt_adapter'}):\n        for relative in ('validation/source_reversal.py', 'validation/SOURCE_REVERSALS.json',\n                         'validation/source_pins.py', 'validation/SOURCE_AMENDMENTS.json',\n                         'validation/performance/PRODUCTION_AMENDMENT.json'):\n            asset=ROOT/relative\n            if asset.is_file() and asset not in assets:assets.append(asset)\n",
       ""
+    ],
+    [
+      "        # Licence, attribution and citation notices conveyed with the project sources (no licence is inferred).\n        for notice in ['LICENSE', 'COPYRIGHT_NOTICE.md', 'THIRD_PARTY_LICENSES.md', 'REFERENCES.md', 'CITATION.cff',\n                       *sorted(str(p.relative_to(ROOT)) for p in (ROOT / 'licenses' / 'upstream').glob('*'))]:\n            if (ROOT / notice).is_file() and notice not in present:\n                archive.write(ROOT / notice, notice)\n                present.add(notice)\n        archive.writestr('README.txt', 'Licence, copyright and citation notices: see COPYRIGHT_NOTICE.md and THIRD_PARTY_LICENSES.md.\\n'\n                         'Exact prepared inputs are embedded in analysis.py and analysis-input.json.\\n'\n",
+      "        archive.writestr('README.txt', 'Exact prepared inputs are embedded in analysis.py and analysis-input.json.\\n'\n"
     ]
   ],
   "tests/test_certification_q123.py": [

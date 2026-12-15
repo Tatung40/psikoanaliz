@@ -510,6 +510,16 @@
           "admission": "No new R fit, simulation, inference claim or scope. Existing independent R and scientific admission remain required. Production integration new-HEAD CI pending.",
           "scope": "Complete cold/default-prior 4PL MAP N3000/J12/GH61/max50000/tol1e-10 only, pinned mirt1.2.0/numpy2.2.6/scipy1.15.3/Python3.11/Linux x86_64 single-thread ABI. No 699 status changes."
         }
+      },
+      {
+        "from_sha256": "9d5b7b15b731e17aaa3034820f1507a1b3f5d63d",
+        "to_sha256": "d421f1ee9e3c862a5c23ff8c4ba33743d8966b98",
+        "digest": "git blob (sha1)",
+        "branch": "audit/license-provenance-20261215",
+        "changes": [
+          "bundle(): copy LICENSE, COPYRIGHT_NOTICE.md, THIRD_PARTY_LICENSES.md, REFERENCES.md, CITATION.cff and licenses/upstream/* into the export ZIP and prefix README.txt with a notice line (licence compliance, commit b447f7d). No calculation, input, output value or export of results changes."
+        ],
+        "evidence_impact": "Exact reversal in SOURCE_REVERSALS.json and validation/targeted_fable/replay_amendment.py restores the pinned bytes; any other edit still changes the digest."
       }
     ],
     "validation/binary_global_fit/audit.py": [
