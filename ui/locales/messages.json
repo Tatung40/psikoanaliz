@@ -16571,6 +16571,82 @@
     "tr": "PCM N500/J8/C4/ML için kayıtlı tam veri ve (satır+2×madde)%17 maskesinde, bağımsız popülasyon beyanı ve tüm kapılar sağlanırsa ayrı PCM kapsam aralıkları kullanılabilir. Diğer eksik desenlerde eğrilik yalnız sınırlı sayısal kanıttır; p veya genel kapsama sertifikası yok.",
     "en": "Separate PCM scoped intervals are available for the registered N500/J8/C4/ML population with complete responses or the (row+2×item)%17 mask, an explicit independent-population declaration and all admission gates. Other missing patterns retain limited numerical curvature evidence. No p-values or general coverage certification."
   },
+  "gtdesign.title": {
+    "tr": "Yapılandırılmış G deseni — R lme4",
+    "en": "Structured G design — R lme4"
+  },
+  "gtdesign.enable": {
+    "tr": "Yeni desen eşlemesini etkinleştir (deneysel)",
+    "en": "Enable new design mapping (experimental)"
+  },
+  "gtdesign.facets": {
+    "tr": "Kanonik yüzeyler (p = birey)",
+    "en": "Canonical facets (p = person)"
+  },
+  "gtdesign.preset": {
+    "tr": "Başlangıç deseni",
+    "en": "Starting design"
+  },
+  "gtdesign.custom": {
+    "tr": "Özel",
+    "en": "Custom"
+  },
+  "gtdesign.fixed": {
+    "tr": "Sabit yüzeyler",
+    "en": "Fixed facets"
+  },
+  "gtdesign.parents": {
+    "tr": "Her yüzeyin ebeveynleri",
+    "en": "Parents of each facet"
+  },
+  "gtdesign.rep": {
+    "tr": "Hücre başına açık tekrar var",
+    "en": "Explicit replication within cells"
+  },
+  "gtdesign.score": {
+    "tr": "Yapılandırılmış desen puanı",
+    "en": "Structured design score"
+  },
+  "gtdesign.run": {
+    "tr": "Yapılandırılmış REML çalıştır",
+    "en": "Run structured REML"
+  },
+  "gtdesign.warning": {
+    "tr": "Deneysel kapsam. G/Phi/SEM yeni dengeli hedef içindir; birey karşılaştırması ebeveyn tabakaları içindedir. Genel sertifika ve parametre GA yoktur.",
+    "en": "Experimental scope. G/Phi/SEM describe a new balanced target; person comparisons are within parent strata. No general certification or parameter intervals."
+  },
+  "gtdesign.withheld": {
+    "tr": "Katsayılar kapalı: birey–hata ayrımı veya yakınsama kapısı geçmedi. Ham varyanslar ve tanılar korunur.",
+    "en": "Coefficients withheld: object/error separation or convergence failed. Raw variances and diagnostics are retained."
+  },
+  "gtdesign.scope": {
+    "tr": "Kolonlar, sabit yüzeyler, yuvalanma ve tekrar açıkça seçilir. Eksik puan silinmez; yalnız eksik hücreye izin verilir.",
+    "en": "Select columns, fixed facets, nesting and replication explicitly. Missing scores are rejected; missing cells are permitted."
+  },
+  "gtdesign.method": {
+    "tr": "R lme4 REML; deneysel yapılandırılmış desen. Katsayılar sabit yüzeylere koşullu, yeni dengeli D hedefi içindir; yuvalı bireyler kendi ebeveyn tabakaları içinde karşılaştırılır. Tanımlanabilir bileşenler ve geçerli yakınsama gerekir. Genel sertifika, parametre GA veya 699 hücre durum değişikliği yoktur.",
+    "en": "R lme4 REML; experimental structured design. Coefficients condition on fixed facets and describe a new balanced D target; nested persons are compared within parent strata. Identifiable components and valid convergence are required. No general certification, parameter intervals or changes to the699 original statuses."
+  },
+  "canonical.gt.heading": {
+    "tr": "Tek değişkenli: R lme4 REML · Çok değişkenli: doğrulanmış MV-REML · Genel sertifika değildir",
+    "en": "Univariate: R lme4 REML · Multivariate: validated MV-REML · No general certification"
+  },
+  "canonical.gt.note": {
+    "tr": "Tek değişkenli G çalışmaları R lme4 REML ile kestirilir. R yoksa analiz yapılmaz; ANOVA veya ML ikame edilmez. Eski GeneralizIT kayıtları yeniden üretim için korunur.",
+    "en": "Univariate G studies use R lme4 REML. Without R, analysis is unavailable; ANOVA or ML is never substituted. Historical GeneralizIT records remain available for reproducibility."
+  },
+  "canonical.gt.mv": {
+    "tr": "Çok değişkenli G — doğrulanmış MV-REML",
+    "en": "Multivariate G — validated MV-REML"
+  },
+  "canonical.gt.structured": {
+    "tr": "Yapılandırılmış desen",
+    "en": "Structured design"
+  },
+  "canonical.gt.refusal": {
+    "tr": "Modelin yakınsama veya tekillik kontrolü başarısız. G/Phi/D çıkarımları kapalı.",
+    "en": "The model failed its convergence or singularity check. G/Phi/D inferences are unavailable."
+  },
   "nav.licenses": {
     "tr": "Lisanslar ve Akademik Atıflar",
     "en": "Licences and Academic Credits"
