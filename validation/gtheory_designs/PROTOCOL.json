@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "preregistered_before_execution": true,
+  "base": "8d12ff5271dcd248951933308128af29fb05dc7d",
+  "estimator": "Existing scripts/gtheory_reml.R lme4::lmer Gaussian REML, same bobyqa/maxfun100000/version2.1-0; no duplicate estimator",
+  "scope": "Separate EXPERIMENTAL design API; no original699 ID/status or historical failure mutation",
+  "library_first": {
+    "gtheory": "CRAN0.1.2 tree505281bcd38f9b85e976c1cf3c8c1ebbcce88434: gstudy.univariate delegates lmer. dstudy uses median unbalanced counts; multivariate fits strata independently. Direct lme4 retains full diagnostics and exact declared balanced D target; no source copied.",
+    "multivariate": "Retain core/multivariate_reml.py byte-exact; reuse archived exact-R evidence, not gtheory's separate univariate strata"
+  },
+  "designs": {
+    "notation": "child:parent; p:i:r means p within i within r; parentheses specify crossings",
+    "representation": "Ancestor-closed component subsets; pure fixed subsets enter X, remaining variance kernels enter random intercepts. Unreplicated highest interaction aliases residual; replicated design separates highest random interaction and residual.",
+    "supported": "2–5 facets including p; acyclic nesting with multiple parents, missing cells/partial crossing, fixed facets with fixed ancestors, repeated observations explicitly declared. All structural/sampling limitations are explicit, not blanket universal support.",
+    "identification": "Project kernels through full fixed-effect orthogonal complement; normalized Gram PD/condition<=1e10. No aliased component silently omitted; missing values not silently deleted.",
+    "resources": "Generic deterministic dense identification <=500 rows, <=100 levels per facet; legacy paths untouched"
+  },
+  "coefficients": {
+    "target": "Uniform balanced NEW D target, not actual unbalanced observation means. Fixed-facet levels and p-parent strata cannot change. Relative comparisons WITHIN p-parent strata.",
+    "universe": "Random components containing p and no resampled random facets, averaged over fixed facet levels.",
+    "errors": "Absolute: all components involving resampled random facets. Relative: those also containing p. Divide by product of balanced target counts outside p/its ancestors, including finite fixed averaging and declared replications.",
+    "refusal": "Unidentified object-vs-residual separation, nonconvergence, invalid Hessian, generic zero/singular boundary, nonpositive universe => coefficient withholding; no SE/CI promotion."
+  },
+  "minimum_cases": [
+    "p x i complete existing kernel reference",
+    "p x i missing-cell",
+    "p:i:r replicated",
+    "p:r:i replicated",
+    "(p:i) x r replicated",
+    "(p:r) x i replicated",
+    "p x i x r fixed i",
+    "p x i x r x s multifacet"
+  ],
+  "comparisons": {
+    "adapter_vs_direct_point": "Same retained fit, direct exact REML objective differences <=1e-6; no redundant refit",
+    "gtheory": "Use documented gtheory::dstudy on appropriate already-scaled all-random components, no median substitution for missing cells",
+    "glmmTMB": "Independent REML two representative new designs only, covariance components rtol2e-4/atol2e-4*max(1,reference variance scale), coefficients atol2e-4; differences retained even on failure",
+    "identities": "Manual balanced fixed/mixed/nested variance budgets and SEM, analytic1e-10 tolerances",
+    "replay_exports": "Existing recorder/bundle/report/CSV/XLSX machinery; standalone dictionary design is serialized. TR/EN labels canonical keys unchanged"
+  },
+  "prohibited": [
+    "MC",
+    "new estimation engines",
+    "automatic inference certification",
+    "legacy hash replacement",
+    "merging"
+  ],
+  "execution": "One isolated automatic targeted CI; save raw before comparison, all cases archived even on failure; CI pending => checkpoint/end, no polling",
+  "readiness": "PENDING independent execution; no claimed R discrepancies or merge readiness before evidence",
+  "fixtures": "Deterministic nested/crossed levels, hierarchical orthogonal contrast projections, sine residuals; no RNG or simulation campaign. All data reproducible in tests/test_gtheory_designs.py."
+}

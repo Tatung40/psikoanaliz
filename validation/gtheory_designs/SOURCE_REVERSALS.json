@@ -1,0 +1,86 @@
+{
+  "core/generalizability_advanced.py": [
+    {
+      "old": "def _terms(design):\n",
+      "new": "def _terms(design):\n    if isinstance(design,dict):\n        from core.generalizability_designs import specification\n        plan=specification(design)\n        return plan['random_terms'],plan['residual']\n"
+    },
+    {
+      "old": "    \"\"\"Missing observation cells allowed; NA scores, duplicates and confounding are not.\"\"\"\n",
+      "new": "    \"\"\"Missing observation cells allowed; NA scores, duplicates and confounding are not.\"\"\"\n    if isinstance(design,dict):\n        if fixed_facets:raise ValueError(\"Declare fixed facets in the design specification\")\n        from core.generalizability_designs import structure as general_structure\n        return general_structure(data,design,columns,score)\n"
+    },
+    {
+      "old": "def _select_engine(data, design, columns, score, engine='auto'):\n",
+      "new": "def _select_engine(data, design, columns, score, engine='auto'):\n    if isinstance(design,dict):\n        if engine not in ('auto','REML'):raise ValueError('Structured designs require REML')\n        return 'REML'\n"
+    },
+    {
+      "old": "def _coefficient_row(variance, design, counts):\n",
+      "new": "def _coefficient_row(variance, design, counts):\n    if isinstance(design,dict):\n        from core.generalizability_designs import coefficient_row\n        return coefficient_row(variance,design,counts)\n"
+    },
+    {
+      "old": "    counts = result['counts']\n",
+      "new": "    counts = result['counts']\n    spec=result['settings']['design']\n    if isinstance(spec,dict):\n        from core.generalizability_designs import specification\n        plan=specification(spec)\n        for f in set(plan['fixed'])|set(plan['closure']['p']):\n            if scenarios.get(f)!=[counts[f]]:raise ValueError('Fixed facets and object strata cannot change in D targets')\n"
+    },
+    {
+      "old": "                                  design, str(folder), 'profile' if profile else 'none'],",
+      "new": "                                  ('json:'+json.dumps(validation['plan'])if isinstance(design,dict)else design), str(folder), 'profile' if profile else 'none'],"
+    },
+    {
+      "old": "*(len(df)-1)*np.log(scale)",
+      "new": "*(len(df)-validation.get('fixed_rank',1))*np.log(scale)"
+    },
+    {
+      "old": "        effects['estimated_universe_score'] = np.where(effects.term=='p',diagnostics['intercept']*scale+center+effects.deviation,np.nan)",
+      "new": "        effects['estimated_universe_score'] = np.nan if isinstance(design,dict) else np.where(effects.term=='p',diagnostics['intercept']*scale+center+effects.deviation,np.nan)"
+    },
+    {
+      "old": "    if not valid and diagnostics.get('singular'):\n",
+      "new": "    if not valid and diagnostics.get('singular') and not isinstance(design,dict):\n"
+    },
+    {
+      "old": "    settings['boundary_variance_audit'] = boundary\n",
+      "new": "    settings['boundary_variance_audit'] = boundary\n    if isinstance(design,dict):\n        settings.update(design_plan=validation['plan'],fixed_facets=validation['plan']['fixed'],\n            qualified_scope='EXPERIMENTAL; new design scopes recorded separately; original699 unchanged',\n            coefficient_scope='Uniform balanced NEW D target, conditional on fixed facets; p comparisons within its parent strata',\n            coefficients_admissible=validation['coefficients_admissible'])\n"
+    },
+    {
+      "old": "    targets = scenarios or {f:[n] for f,n in counts.items()}\n",
+      "new": "    if isinstance(design,dict):\n        result['method']='R lme4 REML; EXPERIMENTAL structured design. '+settings['coefficient_scope']+'. Identifiable covariance kernels required; no general certification, parameter CI or original699 promotion.'\n    targets = scenarios or {f:[n] for f,n in counts.items()}\n"
+    },
+    {
+      "old": "    if valid or boundary['passed']:\n",
+      "new": "    if (valid or boundary['passed']) and validation.get('coefficients_admissible',True):\n"
+    },
+    {
+      "old": "def analyze(data, design, columns, score, scenarios=None, engine='auto', fixed_facets=None, profile=False):\n",
+      "new": "def analyze(data, design, columns, score, scenarios=None, engine='auto', fixed_facets=None, profile=False):\n    if isinstance(design,dict) and profile:raise ValueError('Structured design profile intervals require separate evidence')\n"
+    },
+    {
+      "old": "        result['method']='R lme4 REML; EXPERIMENTAL structured design. '+settings['coefficient_scope']+'. Identifiable covariance kernels required; no general certification, parameter CI or original699 promotion.'",
+      "new": "        result['method']='R lme4 REML; deneysel yapılandırılmış desen. Katsayılar sabit yüzeylere koşullu, yeni dengeli D hedefi içindir; yuvalı bireyler kendi ebeveyn tabakaları içinde karşılaştırılır. Tanımlanabilir bileşenler ve geçerli yakınsama gerekir. Genel sertifika, parametre GA veya 699 hücre durum değişikliği yoktur.'"
+    },
+    {
+      "old": "def optimize_design(result, scenarios, target_g=.8, target_phi=.8, event_cost=1., facet_costs=None, budget=None):\n",
+      "new": "def optimize_design(result, scenarios, target_g=.8, target_phi=.8, event_cost=1., facet_costs=None, budget=None):\n    if isinstance(result['settings']['design'],dict):raise ValueError('Structured cost optimization requires explicit stratum costs')\n"
+    },
+    {
+      "old": "",
+      "new": "\n\ndef design_tables(result,target):\n    \"\"\"Reuse the existing report schema; nested-object counts are within strata.\"\"\"\n    tables=gt.report_tables(result,target)\n    spec=result['settings']['design']\n    if isinstance(spec,dict):\n        from core.generalizability_designs import specification\n        person=set(specification(spec)['closure']['p'])\n        columns=[f for f in result['counts']if f not in person]\n        tables['d']['measurement_units_per_person']=tables['d'][columns].prod(axis=1)if columns else 1\n    return tables\n"
+    }
+  ],
+  "scripts/gtheory_reml.R": [
+    {
+      "old": "design <- args[2]; if (!design %in% names(specs)) stop('Unsupported design')\nterms <- specs[[design]]; residual_name <- residuals[[design]]",
+      "new": "design <- args[2]\nstructured <- startsWith(design,'json:')\nfixed_terms <- character()\nif(structured) {\n  plan <- jsonlite::fromJSON(substring(design,6))\n  terms <- plan$random_terms; residual_name <- plan$residual; fixed_terms <- plan$fixed_terms\n  stopifnot(length(terms)>0,all(grepl('^[a-z][a-z0-9]*(:[a-z][a-z0-9]*)*$',terms)),\n    all(grepl('^[a-z][a-z0-9]*(:[a-z][a-z0-9]*)*$',fixed_terms)),\n    length(plan$facets)>=2,length(plan$facets)<=5,all(grepl('^[a-z][a-z0-9]*$',plan$facets)))\n} else {\n  if (!design %in% names(specs)) stop('Unsupported design')\n  terms <- specs[[design]]; residual_name <- residuals[[design]]\n}"
+    },
+    {
+      "old": "for (f in intersect(c('p','i','r'), names(d))) d[[f]] <- factor(d[[f]])",
+      "new": "for (f in if(structured)plan$facets else intersect(c('p','i','r'), names(d))) d[[f]] <- factor(d[[f]])"
+    },
+    {
+      "old": "formula <- stats::as.formula(paste('score ~ 1 +', paste(paste0('(1|',terms,')'),collapse=' + ')))",
+      "new": "formula <- stats::as.formula(paste('score ~ 1 +', paste(c(fixed_terms,paste0('(1|',terms,')')),collapse=' + ')))"
+    },
+    {
+      "old": "             AIC=AIC(fit), BIC=BIC(fit), observations=nrow(d), REML=TRUE,",
+      "new": "             AIC=AIC(fit), BIC=BIC(fit), observations=nrow(d), REML=TRUE,\n             fixed_rank=qr(lme4::getME(fit,'X'))$rank,\n             formula=paste(deparse(formula),collapse=''),"
+    }
+  ]
+}

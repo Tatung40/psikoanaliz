@@ -23,6 +23,7 @@ def _downloads(tables, settings, prefix):
 
 
 def render(data, result=None):
+    _structured_design(data)
     st.subheader('Veri setimi nasıl hazırlamalıyım?')
     st.info('Her satır bir puanlama olayıdır. Birey = ölçme nesnesi; madde/görev/puanlayıcı = yüzey; '
             'Dimension = alt ölçek; Score = gözlenen sayısal puan. Çok değişkenli yolda aynı birey×yüzey olayları '
@@ -186,3 +187,52 @@ def render(data, result=None):
             st.caption(opt['status']+f" · Hedef katsayı={opt['coefficient']:.6f}")
             if constrained:st.warning('Sınırlı SLSQP yalnız yerel optimumdur; genel optimalite/sertifika iddiası yoktur.')
             _downloads({'weights':table},{**settings,**{k:v for k,v in opt.items() if k!='weights'}},'gt_mv_optimization')
+
+
+def _structured_design(data):
+    from ui.i18n import t, language
+    def text(key):return t('gtdesign.'+key,language(st.session_state))
+    with st.expander(text('title'),expanded=False):
+        if not st.checkbox(text('enable'),key='gt_structured_enable'):return
+        st.caption(text('scope'));st.warning(text('warning'))
+        preset=st.selectbox(text('preset'),['custom','p:i:r','p:r:i','(p:i) x r','(p:r) x i'],key='gt_structured_preset',
+            format_func=lambda x:text('custom')if x=='custom'else x)
+        facets=st.multiselect(text('facets'),['p','i','r','s','t'],default=['p','i','r'],key='gt_structured_facets')
+        parents={}
+        for f in facets:
+            parents[f]=st.multiselect(text('parents')+' '+f,[q for q in facets if q!=f],key='gt_structured_parent_'+f)
+        fixed=st.multiselect(text('fixed'),[f for f in facets if f!='p'],key='gt_structured_fixed')
+        replicated=st.checkbox(text('rep'),key='gt_structured_rep')
+        spec=dict(facets=facets,parents={f:p for f,p in parents.items()if p},fixed=fixed,replicated=replicated)
+        if preset!='custom':
+            # Keep schema construction in the shared mapped analyzer.
+            ps={'p:i:r':{'p':['i'],'i':['r']},'p:r:i':{'p':['r'],'r':['i']},
+                '(p:i) x r':{'p':['i']},'(p:r) x i':{'p':['r']}}
+            spec=dict(facets=['p','i','r'],parents=ps[preset],fixed=[],replicated=True)
+        columns={}
+        for f in spec['facets']:
+            options=list(data.columns);default=options.index(f)if f in options else min(len(columns),len(options)-1)
+            columns[f]=st.selectbox(f,options,index=default,key='gt_structured_column_'+f)
+        options=list(data.columns)
+        score=st.selectbox(text('score'),options,index=options.index('score')if 'score'in options else len(options)-1,key='gt_structured_score')
+        key=fingerprint(data,(spec,columns,score))
+        if st.session_state.get('gt_structured_key')!=key:
+            st.session_state.pop('gt_structured_result',None);st.session_state['gt_structured_key']=key
+        if st.button(text('run'),key='gt_structured_run'):
+            st.session_state.pop('gt_structured_result',None)
+            try:st.session_state['gt_structured_result']=ga.analyze(data,spec,columns,score,engine='REML')
+            except (ValueError,TypeError,KeyError,np.linalg.LinAlgError)as exc:st.error(str(exc))
+        result=st.session_state.get('gt_structured_result')
+        if result:
+            displayed(result)
+            st.caption(result['method'])
+            st.dataframe(result['variance']);st.dataframe(result['diagnostics'])
+            if result['d'].empty:st.warning(text('withheld'))
+            else:
+                st.dataframe(result['g']);st.dataframe(result['errors']);st.dataframe(result['d'])
+            # Same academic report and exports as the original G screen.
+            from ui.generalizability_view import exports
+            tables,files,report=exports(result,.8,ga.design_tables(result,.8))
+            st.text(report)
+            st.download_button('XLSX indir',files['G_D.xlsx'],'G_structured.xlsx',key='gt_structured_xlsx',on_click='ignore')
+            st.download_button('ZIP (CSV/XLSX/PNG/rapor)',_zip(files),'G_structured.zip',key='gt_structured_zip',on_click='ignore')
