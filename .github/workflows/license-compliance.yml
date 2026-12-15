@@ -74,3 +74,25 @@ jobs:
           name: corresponding-source
           path: corresponding-source.tar
           retention-days: 90
+  gcc-runtime-provenance:
+    # Exact binary-match identification of GCC runtimes grafted into the numpy/scipy wheels and their source RPMs.
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.body, '<!-- corresponding-source -->') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq rpm2cpio cpio rpm binutils >/dev/null
+          python -m pip install -q numpy==2.4.6 scipy==1.17.1
+      - name: Identify and fetch exact sources
+        run: python tools/trace_gcc_runtime.py "$(python -c 'import site;print(site.getsitepackages()[0])')" gcc-runtime-source
+      - name: Digests and report to the log
+        if: always()
+        run: |
+          tar -cf gcc-runtime-source.tar gcc-runtime-source; sha256sum gcc-runtime-source.tar gcc-runtime-source/*
+          echo "GCCPROV-BEGIN"; cat gcc-runtime-source/GCC_RUNTIME_PROVENANCE.json; echo; echo "GCCPROV-END"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: gcc-runtime-source, path: gcc-runtime-source.tar, retention-days: 90}
