@@ -24,3 +24,6 @@
 - **D8: RESOLVED.** LSAT6 is withdrawn from the tree; the exact blobs are hash-bound in history and the regression assertions are unchanged.
 - **D10: EXECUTED.** Corresponding source was assembled and verified for every Debian, CRAN and PyPI component of image sha256:c0b2c0c8… (run 49504036758).
 - **D10: remaining BLOCKER.** The exact source release of the GCC runtimes grafted into the numpy/scipy wheels cannot be verified, so **Docker conveyance stays blocked**. Unblock by obtaining the numpy/scipy build provenance that names the exact GCC release, or by switching to verifiable builds with re-validation.
+
+## Round 9
+- **D10: RESOLVED.** The GCC runtimes were binary-matched to exact RPMs, and their source RPMs are in the archive. The corresponding source is complete for image sha256:567e282e… (run 49516977181). Docker may be conveyed together with that archive.

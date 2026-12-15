@@ -65,11 +65,16 @@ Permanent gates (.github/workflows/license-compliance.yml, run on every PR and e
 
    It fails on any missing required source.
 2. Convey the image only **together with** that job's `corresponding-source.tar` for the **same image id** (GPLv3 §6(a) / GPLv2 §3(a) / LGPL-2.1 §6(a)), plus the repository notices already inside the image. If the tar is published as a release asset, keep it available for as long as the image is offered.
-3. **BLOCKED component:** the GCC runtimes grafted into the numpy and scipy wheels (libgfortran: GPL-3.0-or-later WITH GCC-exception-3.1; libquadmath: LGPL-2.1-or-later). Their exact GCC source release cannot be verified, because the binaries are stripped; the co-bundled OpenBLAS shows GCC 10.2.1 20210130, which is evidence, not proof. **Conveying the Docker image is therefore blocked** until one of:
-   - (a) the numpy/scipy build provenance names the exact GCC release, whose source is then added; or
-   - (b) the image uses numpy/scipy builds whose runtime source is verifiable, which needs scientific re-validation and is not done here.
+3. **GCC runtimes (resolved, round 9).** Each library grafted into the image's numpy and scipy wheels was identified by an **exact match of its .text and .rodata sections** (sections auditwheel/patchelf do not alter) against the library inside candidate RPMs (tools/trace_gcc_runtime.py; evidence in licenses/gcc_runtime_provenance.json). The local and CI section hashes are identical.
 
-   Hosted use (no conveyance) is unaffected.
+| Shipped library | Matching binary RPM | Source RPM (included in the archive) |
+|---|---|---|
+| numpy.libs and scipy.libs `libgfortran-040039e1-0352e75f.so.5.0.0` (via scipy-openblas) | CentOS 7 `libgfortran5-8.3.1-2.1.1.el7` | `gcc-libraries-8.3.1-2.1.1.el7.src.rpm` (vault.centos.org 7.9.2009 os) |
+| numpy.libs and scipy.libs `libquadmath-96973f99-934c22de.so.0.0.0` | CentOS 7 `libquadmath-4.8.5-44.el7` | `gcc-4.8.5-44.el7.src.rpm` (vault.centos.org 7.9.2009 os) |
+| scipy.libs `libgfortran-8f1e9814.so.5.0.0` | AlmaLinux 8 `libgfortran-8.5.0-18.el8.alma` | `gcc-8.5.0-18.el8.alma.src.rpm` (repo.almalinux.org vault 8.8 BaseOS) |
+| scipy.libs `libquadmath-828275a7.so.0.0.0` | AlmaLinux 8 `libquadmath-8.5.0-18.el8.alma` | same as above |
+
+The numpy/scipy build configuration (`show_config`: scipy-openblas 0.3.31.188.0 / 0.3.30; gfortran 14.2.1 on manylinux_2_28) is consistent with these origins, but the binary match is the proof.
 
 ### Verified assembly (run 49504036758, job corresponding-source, commit be9b2bf)
 - **Result:** success, no problems. Complete apart from the BLOCKED component.
@@ -83,3 +88,15 @@ Permanent gates (.github/workflows/license-compliance.yml, run on every PR and e
   - COMPLETENESS.json: copy in licenses/corresponding_source_COMPLETENESS.json.
 - **Artifact:** 1,031,347,241 bytes, digest sha256:5190468b…, expires 2027-03-15. Attach it to any image release, or regenerate it for each built image id; the GitHub artifact alone does not satisfy multi-year availability.
 - Image id assembled: sha256:c0b2c0c835877f9659646354ee69e14c1cefddeb5c268ff928c2dbcc92fe1007 (sources correspond to this image only).
+
+### Complete archive (round 9; run 49516977181, job corresponding-source)
+- **COMPLETENESS:**
+  - `complete: true`;
+  - `problems: []`;
+  - `blocked_components: {}`;
+  - 163 Debian, 85 CRAN and 73 PyPI sources, plus the 3 GCC source RPMs in `gcc-runtime/`, each binary-matched from the image's own wheel libraries.
+- **Image:** sha256:567e282e0aeb4dad33abef330ae502892ad563f0a6a71993c3806ef1277758f5 (the sources correspond to this image).
+- **Archive:**
+  - corresponding-source.tar sha256 947ccfc71fb35909d65c3fe4808ae9556b1440a03a63db4d32e0698549ca7b87;
+  - artifact: 1,313,662,407 bytes, digest sha256:d3ada831…, expires 2027-03-15.
+- **Docker conveyance: ALLOWED** when the image is conveyed with the archive from the same job run (same image id) and kept available for as long as the image is offered. Rebuilding gives a new image id, so re-run the job.

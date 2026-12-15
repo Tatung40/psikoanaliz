@@ -107,3 +107,6 @@ Reconciled with the independent audit: licenses/GROK_AUDIT_RECONCILIATION.md. De
 ## Round 8
 - **D8 resolved:** LSAT6 withdrawn from the tree (licenses/LSAT6_RIGHTS.md).
 - **D10:** corresponding source verified complete except the wheel-bundled GCC runtimes (licenses/DISTRIBUTION_NOTICE.md). Docker conveyance is blocked on that one component.
+
+## Round 9
+- **D10 resolved:** exact GCC runtime sources identified by binary match and included; the Docker corresponding-source archive is complete (licenses/DISTRIBUTION_NOTICE.md).
