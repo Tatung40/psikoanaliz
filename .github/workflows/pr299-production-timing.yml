@@ -1,0 +1,47 @@
+name: PR299 isolated production timing validation
+on:
+  push:
+    branches: ['fix/pr299-production-timing-isa']
+permissions: {contents: read, actions: read}
+env: {PYTHONPATH: '.', OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', MKL_NUM_THREADS: '1', RAYON_NUM_THREADS: '1'}
+jobs:
+  production-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: python -m pip install -r requirements.txt pytest
+      - uses: actions/download-artifact@v4
+        with:
+          name: mega-univariate-R-raw
+          run-id: 47541868939
+          github-token: ${{ github.token }}
+          path: validation-output/map3pl_production/original
+      - uses: actions/download-artifact@v4
+        with:
+          name: map3pl-cachefree-item-raw
+          run-id: 48102189959
+          github-token: ${{ github.token }}
+          path: validation-output/map3pl_production/R
+      - uses: actions/download-artifact@v4
+        with:
+          name: map3pl-cachefree-comparison
+          run-id: 48102189959
+          github-token: ${{ github.token }}
+          path: validation-output/map3pl_production/summary
+      - name: Exact reversals, edge masks and original inventory
+        run: |
+          python -m pytest -q tests/test_pr299_masked_accumulation.py tests/test_map3pl_inventory_guards.py
+          git diff --exit-code -- validation/global_output_closure/MASTER_INVENTORY.json
+      - name: Genuine new production acceptance, no R or simulation repeats
+        run: |
+          python -m py_compile core/irt_masked_univariate.py core/reproducible.py validation/global_output_closure/map3pl_production_contract.py validation/global_output_closure/map3pl_run_production.py
+          python validation/global_output_closure/map3pl_run_production.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr299-isolated-production-evidence
+          path: validation-output/map3pl_production/PRODUCTION_EVIDENCE.json
+          if-no-files-found: error

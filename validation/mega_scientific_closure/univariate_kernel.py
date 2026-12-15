@@ -44,6 +44,9 @@ def function(cfg,model,x,nodes,weights):
  a=np.asarray(x,float);missing=~np.isfinite(a);coded=np.where(missing,-1,a).astype(int);patterns,freq=np.unique(coded,axis=0,return_counts=True)
  selections=[(np.flatnonzero(patterns[:,j]>=0),patterns[patterns[:,j]>=0,j])for j in range(cfg["J"])];logweights=np.log(weights)
  selected_logp=[None]*cfg["J"]
+ # Complete row gathers plus ufunc masks avoid advanced-index read/write copies.
+ all_categories=[np.maximum(patterns[:,j],0)for j in range(cfg["J"])]
+ observed=[(patterns[:,j]>=0)[:,None]for j in range(cfg["J"])]
  cached_parameters=None;cached_logp=None
  def ll(v):
   nonlocal cached_parameters,cached_logp
@@ -57,7 +60,7 @@ def function(cfg,model,x,nodes,weights):
     if cached_logp is None:cached_logp=np.empty((len(nodes),cfg["J"],2))
     cached_logp[:,changed,:]=np.stack((lq,lp),axis=-1);cached_parameters=parameters.copy()
     for j in np.flatnonzero(changed):
-     obs,categories=selections[j];selected_logp[j]=cached_logp[:,j,:][:,categories].T
+     selected_logp[j]=cached_logp[:,j,:][:,all_categories[j]].T
    logp=cached_logp
   else:
    p=np.asarray(model.probability(nodes[:,None]),float)
@@ -65,7 +68,10 @@ def function(cfg,model,x,nodes,weights):
    with np.errstate(divide="ignore"):logp=np.log(p)
   logs=np.zeros((len(patterns),len(nodes)))
   for j in range(cfg["J"]):
-   obs,categories=selections[j];logs[obs]+=(selected_logp[j]if cfg["case"]in("1PL_fixed","1PL_common","2PL","3PL")else logp[:,j,:][:,categories].T)
+   if cfg["case"]in("1PL_fixed","1PL_common","2PL","3PL"):
+    np.add(logs,selected_logp[j],out=logs,where=observed[j])
+   else:
+    obs,categories=selections[j];logs[obs]+=logp[:,j,:][:,categories].T
   return float(freq@logsumexp(logs+logweights,axis=1))
  def posterior(v):return ll(v)+prior(cfg,v)
  posterior.loglik=ll

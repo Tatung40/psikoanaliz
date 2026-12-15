@@ -71,6 +71,18 @@
   ],
   "validation/mega_scientific_closure/univariate_kernel.py": [
     [
+      " selected_logp=[None]*cfg[\"J\"]\n # Complete row gathers plus ufunc masks avoid advanced-index read/write copies.\n all_categories=[np.maximum(patterns[:,j],0)for j in range(cfg[\"J\"])]\n observed=[(patterns[:,j]>=0)[:,None]for j in range(cfg[\"J\"])]\n",
+      " selected_logp=[None]*cfg[\"J\"]\n"
+    ],
+    [
+      "     selected_logp[j]=cached_logp[:,j,:][:,all_categories[j]].T\n",
+      "     obs,categories=selections[j];selected_logp[j]=cached_logp[:,j,:][:,categories].T\n"
+    ],
+    [
+      "   if cfg[\"case\"]in(\"1PL_fixed\",\"1PL_common\",\"2PL\",\"3PL\"):\n    np.add(logs,selected_logp[j],out=logs,where=observed[j])\n   else:\n    obs,categories=selections[j];logs[obs]+=logp[:,j,:][:,categories].T\n",
+      "   obs,categories=selections[j];logs[obs]+=(selected_logp[j]if cfg[\"case\"]in(\"1PL_fixed\",\"1PL_common\",\"2PL\",\"3PL\")else logp[:,j,:][:,categories].T)\n"
+    ],
+    [
       " selections=[(np.flatnonzero(patterns[:,j]>=0),patterns[patterns[:,j]>=0,j])for j in range(cfg[\"J\"])];logweights=np.log(weights)\n selected_logp=[None]*cfg[\"J\"]\n cached_parameters=None;cached_logp=None\n",
       " selections=[(patterns[:,j]>=0,patterns[patterns[:,j]>=0,j])for j in range(cfg[\"J\"])];logweights=np.log(weights)\n cached_parameters=None;cached_logp=None\n"
     ],
