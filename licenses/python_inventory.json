@@ -1,6 +1,6 @@
 {
  "environment": {
-  "python": "3.13.18",
+  "python": "3.11.18",
   "platform": "linux"
  },
  "packages": {
@@ -89,13 +89,13 @@
    "direct": false
   },
   "contourpy": {
-   "version": "1.4.0",
+   "version": "1.3.3",
    "declared": "BSD-3-Clause",
-   "declared_basis": "License-Expression",
+   "declared_basis": "manual SPDX (pinned version + licence-file hash)",
    "bundled_component_licenses": [],
    "effective_expression": "BSD-3-Clause",
    "license_files": [
-    "contourpy-1.4.0.dist-info/licenses/LICENSE"
+    "contourpy-1.3.3.dist-info/LICENSE"
    ],
    "status": "ALLOWED",
    "direct": false
@@ -369,33 +369,34 @@
    "direct": false
   },
   "numpy": {
-   "version": "2.5.5",
+   "version": "2.4.6",
    "declared": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
    "declared_basis": "License-Expression",
    "bundled_component_licenses": [
     "BSD-3-Clause",
     "BSD-3-Clause-Open-MPI",
-    "GPL-3.0-or-later WITH GCC-exception-3.1"
+    "GPL-3.0-or-later WITH GCC-exception-3.1",
+    "LGPL-2.1-or-later"
    ],
-   "effective_expression": "(BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0) AND BSD-3-Clause AND BSD-3-Clause-Open-MPI AND GPL-3.0-or-later WITH GCC-exception-3.1",
+   "effective_expression": "(BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0) AND BSD-3-Clause AND BSD-3-Clause-Open-MPI AND GPL-3.0-or-later WITH GCC-exception-3.1 AND LGPL-2.1-or-later",
    "license_files": [
-    "numpy-2.5.5.dist-info/licenses/LICENSE.txt",
-    "numpy-2.5.5.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt",
-    "numpy-2.5.5.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING",
-    "numpy-2.5.5.dist-info/licenses/numpy/_core/src/highway/LICENSE",
-    "numpy-2.5.5.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt",
-    "numpy-2.5.5.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
-    "numpy-2.5.5.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE",
-    "numpy-2.5.5.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md",
-    "numpy-2.5.5.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt",
-    "numpy-2.5.5.dist-info/licenses/numpy/ma/LICENSE",
-    "numpy-2.5.5.dist-info/licenses/numpy/random/LICENSE.md",
-    "numpy-2.5.5.dist-info/licenses/numpy/random/src/distributions/LICENSE.md",
-    "numpy-2.5.5.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md",
-    "numpy-2.5.5.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md",
-    "numpy-2.5.5.dist-info/licenses/numpy/random/src/philox/LICENSE.md",
-    "numpy-2.5.5.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md",
-    "numpy-2.5.5.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md",
+    "numpy-2.4.6.dist-info/licenses/LICENSE.txt",
+    "numpy-2.4.6.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt",
+    "numpy-2.4.6.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING",
+    "numpy-2.4.6.dist-info/licenses/numpy/_core/src/highway/LICENSE",
+    "numpy-2.4.6.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt",
+    "numpy-2.4.6.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
+    "numpy-2.4.6.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE",
+    "numpy-2.4.6.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md",
+    "numpy-2.4.6.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt",
+    "numpy-2.4.6.dist-info/licenses/numpy/ma/LICENSE",
+    "numpy-2.4.6.dist-info/licenses/numpy/random/LICENSE.md",
+    "numpy-2.4.6.dist-info/licenses/numpy/random/src/distributions/LICENSE.md",
+    "numpy-2.4.6.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md",
+    "numpy-2.4.6.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md",
+    "numpy-2.4.6.dist-info/licenses/numpy/random/src/philox/LICENSE.md",
+    "numpy-2.4.6.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md",
+    "numpy-2.4.6.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md",
     "numpy/_core/include/numpy/random/LICENSE.txt",
     "numpy/ma/LICENSE",
     "numpy/random/LICENSE.md"
@@ -416,15 +417,15 @@
    "direct": true
   },
   "packaging": {
-   "version": "25.0",
+   "version": "26.4",
    "declared": "Apache-2.0 OR BSD-2-Clause",
-   "declared_basis": "manual SPDX (pinned version + licence-file hash)",
+   "declared_basis": "License-Expression",
    "bundled_component_licenses": [],
    "effective_expression": "Apache-2.0 OR BSD-2-Clause",
    "license_files": [
-    "packaging-25.0.dist-info/licenses/LICENSE",
-    "packaging-25.0.dist-info/licenses/LICENSE.APACHE",
-    "packaging-25.0.dist-info/licenses/LICENSE.BSD"
+    "packaging-26.4.dist-info/licenses/LICENSE",
+    "packaging-26.4.dist-info/licenses/LICENSE.APACHE",
+    "packaging-26.4.dist-info/licenses/LICENSE.BSD"
    ],
    "status": "ALLOWED",
    "direct": false
@@ -710,13 +711,13 @@
    "direct": false
   },
   "scikit-learn": {
-   "version": "1.10.0",
+   "version": "1.9.1",
    "declared": "BSD-3-Clause",
    "declared_basis": "License-Expression",
    "bundled_component_licenses": [],
    "effective_expression": "BSD-3-Clause",
    "license_files": [
-    "scikit_learn-1.10.0.dist-info/licenses/COPYING",
+    "scikit_learn-1.9.1.dist-info/licenses/COPYING",
     "sklearn/externals/array_api_compat/LICENSE",
     "sklearn/externals/array_api_extra/LICENSE"
    ],
@@ -724,7 +725,7 @@
    "direct": true
   },
   "scipy": {
-   "version": "1.18.1",
+   "version": "1.17.1",
    "declared": "BSD-3-Clause",
    "declared_basis": "manual SPDX (pinned version + licence-file hash)",
    "bundled_component_licenses": [
@@ -735,9 +736,9 @@
    ],
    "effective_expression": "BSD-3-Clause AND BSD-3-Clause AND BSD-3-Clause-Open-MPI AND GPL-3.0-or-later WITH GCC-exception-3.1 AND LGPL-2.1-or-later",
    "license_files": [
-    "scipy-1.18.1.dist-info/LICENSE.txt",
+    "scipy-1.17.1.dist-info/LICENSE.txt",
     "scipy/_lib/_uarray/LICENSE",
-    "scipy/fft/_duccfft/LICENSE.md",
+    "scipy/fft/_pocketfft/LICENSE.md",
     "scipy/integrate/LICENSE_DOP",
     "scipy/spatial/qhull_src/COPYING_QHULL.txt"
    ],
@@ -892,25 +893,25 @@
    "direct": false
   },
   "wrapt": {
-   "version": "2.6.0.dev1",
+   "version": "2.5.2",
    "declared": "BSD-2-Clause",
    "declared_basis": "License-Expression",
    "bundled_component_licenses": [],
    "effective_expression": "BSD-2-Clause",
    "license_files": [
-    "wrapt-2.6.0.dev1.dist-info/licenses/LICENSE"
+    "wrapt-2.5.2.dist-info/licenses/LICENSE"
    ],
    "status": "ALLOWED",
    "direct": false
   },
   "xarray": {
-   "version": "2026.12.0",
+   "version": "2026.9.0",
    "declared": "Apache-2.0",
    "declared_basis": "License-Expression",
    "bundled_component_licenses": [],
    "effective_expression": "Apache-2.0",
    "license_files": [
-    "xarray-2026.12.0.dist-info/licenses/LICENSE"
+    "xarray-2026.9.0.dist-info/licenses/LICENSE"
    ],
    "status": "ALLOWED",
    "direct": false

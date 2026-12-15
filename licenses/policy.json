@@ -1,5 +1,5 @@
 {
- "note": "Fail-closed licence policy. permissive_spdx lists SPDX ids whose only obligations are notice preservation (an engineering classification, not legal clearance). manual_spdx records reviewer determinations pinned to version and licence-file hash. recorded = facts about known non-permissive terms (NOT an approval). approved = owner/legal approvals; only the project owner (with legal advice where needed) may add entries, each with approver, date and reference. Editing approved is an owner decision.",
+ "note": "Fail-closed licence policy. permissive_spdx lists SPDX ids whose only obligations are notice preservation (an engineering classification, not legal clearance). manual_spdx records reviewer determinations pinned to version and licence-file hash. recorded = facts about known non-permissive terms (NOT an approval). approved = owner/legal approvals; only the project owner (with legal advice where needed) may add entries, each with approver, date and reference. Editing approved is an owner decision. Canonical inventory target: Python 3.11 on Linux x86_64 (the Dockerfile base python:3.11-slim-bookworm and CI). Other interpreters resolve different versions and fail closed until reviewed.",
  "permissive_spdx": [
   "MIT",
   "MIT-CMU",
@@ -54,11 +54,11 @@
    "basis": "bulk 2-clause BSD; patsy.compat under PSF-2.0"
   },
   "scipy": {
-   "version": "1.18.1",
+   "version": "1.17.1",
    "spdx": "BSD-3-Clause",
-   "license_file": "scipy-1.18.1.dist-info/LICENSE.txt",
-   "sha256": "17e7db9ffa4913121fa2df484633a362456a482da736c99db4711a98473770ea",
-   "basis": "SciPy 3-clause text; bundled components are read from License: lines"
+   "license_file": "scipy-1.17.1.dist-info/LICENSE.txt",
+   "sha256": "4daf14e37432e7026165979ecb7a39930707a3e89bef4876cfaf9dad36ed364a",
+   "basis": "SciPy 3-clause text; bundled components read from License: lines"
   },
   "seaborn": {
    "version": "0.13.2",
@@ -101,6 +101,13 @@
    "license_file": "pydeck-0.9.4.dist-info/licenses/LICENSE.txt",
    "sha256": "fa22bc5599b857a628e0757d4a95024f4c392aa2a4321053d61f34ce505d6d90",
    "basis": "Apache-2.0 notice"
+  },
+  "contourpy": {
+   "version": "1.3.3",
+   "spdx": "BSD-3-Clause",
+   "license_file": "contourpy-1.3.3.dist-info/LICENSE",
+   "sha256": "34170979fc64f4f5e6dfa66ef27dec314ffffc5852000c60f4836ec1dfbf156e",
+   "basis": "License: BSD 3-Clause License; 3-clause text"
   }
  },
  "recorded": {
@@ -120,12 +127,12 @@
    "use": "transitive via requests"
   },
   "numpy": {
-   "version": "2.5.5",
-   "terms": "bundled libgfortran: GPL-3.0-or-later WITH GCC-exception-3.1",
+   "version": "2.4.6",
+   "terms": "bundled libgfortran GPL-3.0-or-later WITH GCC-exception-3.1; libquadmath LGPL-2.1-or-later",
    "use": "bundled shared runtime in wheel"
   },
   "scipy": {
-   "version": "1.18.1",
+   "version": "1.17.1",
    "terms": "bundled libgfortran GPL-3.0-or-later WITH GCC-exception-3.1; libquadmath LGPL-2.1-or-later",
    "use": "bundled shared runtime in wheel"
   },

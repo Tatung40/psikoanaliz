@@ -2,20 +2,25 @@
 Baseline: 8d12ff5271dcd248951933308128af29fb05dc7d; audit date 2026-12-15. This is a partial, evidence-based inventory, not a legal certification. Third-party components retain their own terms. Dependency ranges are not installed-version evidence; exact wheel/source notices and transitive dependencies must be captured for each release.
 
 ## Python dependencies: resolved inventory and SBOM (verified 2026-12-15)
-Inputs: `requirements.txt` was resolved in a clean virtual environment (Python 3.13, Linux) from the installed wheel metadata.
+Inputs: `requirements.txt` was resolved in a clean virtual environment (Python 3.11, Linux x86_64; the same target as the Dockerfile and CI) from the installed wheel metadata.
 - `licenses/python_inventory.json`: 70 distributions (direct and transitive), with License-Expression / License / classifiers and the license files shipped in each wheel.
 - `licenses/sbom-python.cdx.json`: CycloneDX SBOM of the same environment.
 - `licenses/requirements-resolved.txt`: the exact resolved versions.
 
 Ranges in requirements.txt float, so a later install can resolve different versions. Each release needs its own inventory, and CI (`tools/license_inventory.py --check`) fails closed on any unknown, unclassified or newly appearing copyleft license.
 
-Copyleft components found (all others resolved to permissive licenses: MIT, BSD, Apache-2.0, PSF/Matplotlib, ISC and similar):
+Non-permissive terms found (the other 63 distributions evaluate as permissive SPDX expressions):
 
 | Package (resolved) | Verified license | Use in this project |
 |---|---|---|
 | pingouin 0.6.1 (Raphael Vallat) | GPL-3.0. METADATA `License: GPL-3.0`; the wheel ships the full GPLv3 text; "only" or "or later" is not stated in the metadata | In-process `import` in core/rater_reliability.py and core/ctt_dual_engine.py |
 | krippendorff 0.9.0 (Santiago Castro) | GPL-3.0-or-later (License-Expression) | In-process `import` in core/rater_reliability.py |
 | certifi 2026.11.20 (transitive) | MPL-2.0, file-level weak copyleft (unmodified CA bundle) | Indirect, through requests |
+| numpy 2.4.6, scipy 1.17.1 (bundled in the wheels) | libgfortran: GPL-3.0-or-later WITH GCC-exception-3.1; libquadmath: LGPL-2.1-or-later (from the `License:` lines in the wheel licence files) | Shared runtime libraries shipped inside the wheels |
+| matplotlib 3.11.2 (bundled) | Fonts and code: OFL-1.1, Bitstream-Charter, BaKoMa fonts licence, FTL OR GPL-2.0-or-later, Qhull and others | Shipped inside the wheel |
+| pyarrow 26.0.1 (transitive, bundled) | Includes ZPL-2.1 and one BSD-style text not yet identified | Indirect, through streamlit |
+
+Classification uses strict SPDX evaluation (`tools/license_inventory.py`). These packages are RECORDED as facts; none is APPROVED. Approval is an owner decision (OWNER_LICENSE_DECISIONS.md D2).
 
 Verified correction: the earlier "provisional / GPL-3.0 family" wording for Pingouin and "reported by PyPI" for krippendorff are replaced by the installed-wheel evidence above.
 
