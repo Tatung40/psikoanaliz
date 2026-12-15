@@ -11,6 +11,7 @@ from core import generalizability_advanced as ga
 from core.python_mirt_dif import fingerprint
 from core.generalizability_boundary import fingerprint as boundary_fingerprint
 from core.reproducible import capture_view
+from ui.presentation import essential
 from ui.dimensionality_localfit_view import _safe, _xlsx, _zip, _png_lines
 
 PAGE = 'Genellenebilirlik Kuramı (G ve D Çalışmaları)'
@@ -137,7 +138,7 @@ def render(data, item_cols=()):
     if result is None:
         return
     if result['status']=='NOT CERTIFIED':
-        st.warning('Yakınsama/tekillik/bilgi kapısı başarısız. Yalnız ham bileşenler ve tanılar korunur; G/Phi/D çıkarımları kapalı.')
+        st.warning(essential('Modelin yakınsama veya tekillik kontrolü başarısız. G/Phi/D çıkarımları kapalı.'))
     tables = gt.report_tables(result, target)
     with tabs[1]:
         st.subheader('G çalışması — birey evreni')

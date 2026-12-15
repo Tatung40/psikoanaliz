@@ -9,7 +9,9 @@ PAGE='Genellenebilirlik Kuramı (G ve D Çalışmaları)'
 
 
 
-@pytest.fixture(autouse=True)
+pytestmark = pytest.mark.usefixtures('fake_r')
+
+@pytest.fixture
 def fake_r(monkeypatch):
     """UI wiring only. Actual REML numerics use the eight independent R cases."""
     import json,types,numpy as np

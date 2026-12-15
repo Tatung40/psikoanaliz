@@ -8,6 +8,7 @@ from docx import Document
 from streamlit.testing.v1 import AppTest
 from tests.test_reproducible_page_reruns import _state,CASES
 from tests._ui_text import has_scripts, scripts
+from tests.test_generalizability_ui import fake_r  # explicit UI-only fixture; actual R comparisons run separately
 
 ROOT=Path(__file__).resolve().parents[1]
 CTT=['3B. Betimsel İstatistikler','4. Test İstatistikleri','5. Madde Analizi',
@@ -72,7 +73,7 @@ def test_actual_family_word_and_python(page,dataset,ack,button):
     at.run();_assert_word(at,page)
 
 
-def test_real_gt_word_and_missing_data_word():
+def test_real_gt_word_and_missing_data_word(fake_r):
     from tests.test_generalizability_ui import app,PAGE
     at=app();_assert_word(at,PAGE)
     at=AppTest.from_file(str(ROOT/'pages/90_Kayip_Veri_Analizi_ve_Atama.py'),default_timeout=60)
