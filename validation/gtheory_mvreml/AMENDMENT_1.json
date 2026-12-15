@@ -1,0 +1,8 @@
+{
+ "schema": 1,
+ "registered_before_rerun": true,
+ "attempt1_result": "FAIL (archived in attempt1/): glmmTMB nlminb reported convergence 1 'false convergence (8)' on F1 and F2 (pdHess TRUE); Sigma gaps 1.004e-4 (F1) and 3.37e-4 (F2) relative, above the 1e-4 gate. REML logLik gaps 1.3e-5 and 3.7e-6 passed. Python: interior, gradients 5.0e-6 and 2.5e-5; balanced REML-MoM identity 2.1e-9 passed.",
+ "disclosed_deviation": "production multivariate() refuses >100 persons (UI resource cap in generalizability.prepare); the balanced MoM identity used its formulas verbatim in run_python.py.",
+ "amendment": "Rerun the R reference unchanged in model, data, REML, dispformula and default start, with optimizer optim(method='BFGS', reltol=1e-14, maxit=1e5) instead of nlminb. Gates, thresholds, fixtures and Python results unchanged. Attempt-1 failure stays archived; if the rerun fails any gate it is recorded as FAIL with no further optimizer repair.",
+ "no_python_start_values_in_R": true
+}

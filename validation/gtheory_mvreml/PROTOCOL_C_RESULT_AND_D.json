@@ -1,0 +1,7 @@
+{
+ "schema": 1,
+ "protocol_C_result": "PASS: independent exact R REML objective equals the Python objective to 4.5e-12 (F1) and 6.4e-12 (F2); the Python point exceeds the glmmTMB point by 1.33e-6 (F1) and 2.60e-6 (F2). F2 is RESOLVED UNDER PROTOCOL C; the original F2 Sigma-gate FAIL and Protocol B FAIL stay archived.",
+ "new_finding_before_D": "On a 249-score F2 subset (persons p000-p017, items i00-i05) the v1 production optimizer stopped at max|gradient| 5.1e-4 (NOT CERTIFIED) while the existing isolated module core/multivariate_reml.py reached a 2.4e-5 higher REML value; covariances agreed to about 3e-5.",
+ "protocol_D_registered_before_execution": true,
+ "protocol_D": "Production revision: exact analytical REML gradient (Henderson mixed-model-equation identities for Sigma_p, Sigma_i, Sigma_e, chain rule through log-Cholesky) replaces finite differences; Newton polish uses the finite-difference Jacobian of the analytical gradient. Gates: (1) analytical vs central-difference gradient agreement <= 1e-6 relative on F1 at a non-stationary point; (2) all original gates in PROTOCOL.json rerun unchanged against the archived R results (Sigma gate for F2 judged as originally, its earlier FAIL kept); (3) Protocol C exact objective: Python point >= glmmTMB point - 1e-9 and identity <= 1e-6; (4) subset cross-check: certified status and REML value >= existing module value - 1e-9. v1 Python results archived as python_results_v1.json."
+}

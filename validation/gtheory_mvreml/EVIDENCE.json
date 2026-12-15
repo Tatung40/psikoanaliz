@@ -1,0 +1,88 @@
+{
+ "F1": {
+  "gates": {
+   "R_convergence_0_pdHess": true,
+   "python_interior_gradient": true,
+   "Sigma_agreement": true,
+   "loglik": true,
+   "PRMSE_VAR_formula_same_matrices": true,
+   "PRMSE_VAR_end_to_end": true,
+   "balanced_REML_MoM_identity": true
+  },
+  "passed": true,
+  "Sigma_max_rel_gap": 4.122627469529955e-05,
+  "loglik_gap": -1.8053150597552303e-05,
+  "formula_gap": 3.3586324322125587e-15,
+  "end_to_end_gap": 4.953383390134174e-06,
+  "python_cpu_seconds": 2.817170732,
+  "R_elapsed_seconds": 1.868,
+  "PRMSE_VAR_python": {
+   "PRMSE_s": [
+    0.9089759134277414,
+    0.8937761409255385
+   ],
+   "PRMSE_x": [
+    0.7496291593282826,
+    0.7510665060590317
+   ],
+   "VAR": [
+    1.2125674436707399,
+    1.1900093183695908
+   ],
+   "value_added": [
+    true,
+    true
+   ]
+  },
+  "R_versions": [
+   "1.1.8",
+   "1.9.10",
+   "R version 4.3.3 (2024-02-29)"
+  ]
+ },
+ "F2": {
+  "gates": {
+   "R_convergence_0_pdHess": true,
+   "python_interior_gradient": true,
+   "Sigma_agreement": false,
+   "loglik": true,
+   "PRMSE_VAR_formula_same_matrices": true,
+   "PRMSE_VAR_end_to_end": true
+  },
+  "passed": false,
+  "Sigma_max_rel_gap": 0.0001753508848331975,
+  "loglik_gap": -4.065133543917909e-05,
+  "formula_gap": 1.8583522510984587e-15,
+  "end_to_end_gap": 6.901034874786038e-05,
+  "python_cpu_seconds": 1.5582126889999994,
+  "R_elapsed_seconds": 9.043,
+  "PRMSE_VAR_python": {
+   "PRMSE_s": [
+    0.9283629038697309,
+    0.9046309371717911,
+    0.9015184578217227
+   ],
+   "PRMSE_x": [
+    0.6217580135550866,
+    0.6900903022443495,
+    0.538969726299366
+   ],
+   "VAR": [
+    1.4931257557285662,
+    1.310887769658117,
+    1.6726699364204773
+   ],
+   "value_added": [
+    true,
+    true,
+    true
+   ]
+  },
+  "R_versions": [
+   "1.1.8",
+   "1.9.10",
+   "R version 4.3.3 (2024-02-29)"
+  ]
+ },
+ "all_passed": false
+}

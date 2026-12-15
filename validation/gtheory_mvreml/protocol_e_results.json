@@ -1,0 +1,51 @@
+{
+ "E1": {
+  "gates": {
+   "refusal": true,
+   "matrix_agreement": true,
+   "constrained_KKT_free": true,
+   "outward_nonascent": true
+  },
+  "passed": true,
+  "matrix_gap": 1.7142052222141047e-08,
+  "n": 249,
+  "boundary_loglik_dense": -381.13222787457323,
+  "free_gradient_max_per_obs": 3.8211290445934104e-16,
+  "outward_derivative": -24.757029424695837,
+  "eigenvalues_item": [
+   0.0,
+   0.26552002304396055,
+   1.0066811330060395
+  ],
+  "refused_fit_loglik": -381.1322279709283
+ },
+ "E2_F1": {
+  "gates": {
+   "stationarity": true,
+   "hessian_symmetric": true,
+   "hessian_pd_for_minus2l": true
+  },
+  "passed": true,
+  "max_gradient": 1.8158899677146914e-06,
+  "asymmetry": 1.4600882982479077e-10,
+  "eig_min": 31.821028806344266,
+  "condition": 144.96828194553058
+ },
+ "E2_F2": {
+  "gates": {
+   "stationarity": true,
+   "hessian_symmetric": true,
+   "hessian_pd_for_minus2l": true
+  },
+  "passed": true,
+  "max_gradient": 3.5760084347155734e-07,
+  "asymmetry": 2.060231870067181e-11,
+  "eig_min": 30.333305995172285,
+  "condition": 183.35472521908144
+ },
+ "E2_exact_R_objective_reused": {
+  "F1": true,
+  "F2": true
+ },
+ "all_passed": true
+}

@@ -1,0 +1,12 @@
+{
+ "F1": {
+  "python_objective_at_python": -3747.219277955188,
+  "python_objective_at_R": -3747.2192792837805,
+  "R_higher_by": -1.3285925888339989e-06
+ },
+ "F2": {
+  "python_objective_at_python": -6618.630714199142,
+  "python_objective_at_R": -6618.630716800618,
+  "R_higher_by": -2.6014758987003006e-06
+ }
+}
