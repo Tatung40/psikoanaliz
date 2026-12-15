@@ -1,0 +1,5 @@
+# Unverified redistribution rights: exclude from git archive (licenses/public_distribution_exclusions.txt)
+validation/r_mirt_phase2/evidence/lsat6_histogram.csv export-ignore
+validation/r_mirt_phase2/evidence/lsat6_items.csv export-ignore
+validation/r_mirt_phase2/evidence/lsat6_summary.json export-ignore
+validation/r_mirt_phase2/evidence/lsat6_wright.json export-ignore

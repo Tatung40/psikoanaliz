@@ -1,0 +1,8 @@
+# LSAT6 redistribution rights: not verifiable; derived aggregates only
+
+- **What the repository contains:** `validation/r_mirt_phase2/evidence/lsat6_items.csv` (5 item b estimates) and `lsat6_histogram.csv`, plus `lsat6_wright.json` and `lsat6_summary.json` from the same writer, `check_real_rasch.py:47-57`. These are aggregates. The 1000-response raw data is not committed: `scripts/real_lsat6_ctt_pilot.py` downloads it at run time from `https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/psych/lsat6.csv`.
+- **Original source:** Bock, R. D. & Lieberman, M. (1970), Psychometrika 35(2), 179–197. The data are Law School Admission Test responses (psych `man/bock.table.Rd`).
+- **psych** (cran/psych HEAD, version 2.6.9) is `GPL (>= 2)`. That licence covers the package; the package does not state separate data terms.
+- **Rdatasets README** (HEAD) states that the code is licensed under GPL-3. It also says the maintainer was unable to find a definitive answer on the data's licence, that his understanding is they are free to redistribute, and that rights owners may ask for removal.
+- **Conclusion:** no licensor has granted redistribution rights for the LSAT6 data that can be verified. Raw data: do not redistribute. Derived aggregates: the risk is lower but not cleared, and this is a legal-review item. The aggregates are excluded from the proposed public distribution manifest (`licenses/public_distribution_exclusions.txt`) and kept in the repository as historical evidence.
+- **Correction:** `validation/evidence/p5_browser/poly_ordinal.csv` was mis-tagged as external by name. It is seeded simulated data: `browser_e2e_polytomous_dif.py:185-189` (`ordinal_data`, `default_rng(seed)`) and line 253 (`to_csv`).

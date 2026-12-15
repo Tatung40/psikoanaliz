@@ -1,0 +1,5 @@
+# Generated from licenses/public_distribution_exclusions.txt (unverified redistribution rights)
+validation/r_mirt_phase2/evidence/lsat6_histogram.csv
+validation/r_mirt_phase2/evidence/lsat6_items.csv
+validation/r_mirt_phase2/evidence/lsat6_summary.json
+validation/r_mirt_phase2/evidence/lsat6_wright.json

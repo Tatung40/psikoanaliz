@@ -1,0 +1,7 @@
+# Files whose redistribution rights are unverified. They are excluded from public distributions (container build
+# context via .dockerignore; source archives via .gitattributes export-ignore) and stay in the repository and its
+# history as scientific evidence. See licenses/LSAT6_RIGHTS.md.
+validation/r_mirt_phase2/evidence/lsat6_histogram.csv
+validation/r_mirt_phase2/evidence/lsat6_items.csv
+validation/r_mirt_phase2/evidence/lsat6_summary.json
+validation/r_mirt_phase2/evidence/lsat6_wright.json

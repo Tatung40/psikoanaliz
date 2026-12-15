@@ -4,6 +4,12 @@ Evidence tiers (no provenance is inferred from names alone):
   GENERATED: a tracked code file writes this exact file name (write call on the same line, or a writer whose
              output directory is the file's directory and whose text names the file);
   EXTERNAL-NAMED: path or a referencing comment names a known external dataset (rights must be confirmed);
+  GENERATED-GROUP: a seeded/simulating script names the file's directory and writes files;
+  COMMIT-GENERATOR: the file's first commit also adds a script that writes files and names the file, its directory
+             or its parent directory (the output was committed together with the code that produced it);
+  PATTERN-GENERATOR: a script in the same validation project (or added, possibly later deleted, in the first commit,
+             read from that commit) writes files and contains the file's name suffix of >=2 '_' parts or its full name
+             (writers that build names with paste0/f-strings);
   UNRESOLVED: no evidence found.
 Output: licenses/data_provenance.csv
 """
@@ -57,6 +63,47 @@ def main():
                 any(key in l for l in lines) and any(WRITE.search(l) for l in lines) and any(SIM.search(l) for l in lines)]
         if hits:
             o[4] = 'GENERATED-GROUP'; o[5] = ' '.join(sorted(hits)[:3])
+    # Commit-level pass (weaker than GENERATED, recorded separately).
+    added = {}
+    for o in out:
+        if o[4] != 'UNRESOLVED':
+            continue
+        c = o[3]
+        if c not in added:
+            names = subprocess.run(['git', 'show', '--name-only', '--diff-filter=A', '--format=', c], capture_output=True, text=True, cwd=ROOT).stdout.split()
+            added[c] = [n for n in names if re.search(r'\.(R|py|sh|js|mjs)$', n) and (ROOT / n).exists()]
+        p = Path(o[0]); keys = {p.name, p.stem, p.parent.name, p.parent.parent.name} - {'', 'results', 'evidence', 'output'}
+        hits = []
+        for sc in added[c]:
+            t = (ROOT / sc).read_text(errors='ignore')
+            if WRITE.search(t) and any(k in t for k in keys):
+                hits.append(sc)
+        if hits:
+            o[4] = 'COMMIT-GENERATOR'; o[5] = ' '.join(sorted(hits)[:3])
+    def suffixes(name):
+        parts = name.split('_'); return {name} | {'_'.join(parts[i:]) for i in range(1, len(parts) - 1)}
+    cache = {}
+    for o in out:
+        if o[4] != 'UNRESOLVED':
+            continue
+        p = Path(o[0]); c = o[3]; proj = '/'.join(p.parts[:2]) + '/'
+        cands = [(f, '\n'.join(l)) for f, l in code.items() if f.startswith(proj) and not f.startswith('tests/')]
+        if c not in cache:
+            names = subprocess.run(['git', 'show', '--name-only', '--format=', c], capture_output=True, text=True, cwd=ROOT).stdout.split()
+            cache[c] = [(f'{n}@{c[:7]}', subprocess.run(['git', 'show', f'{c}:{n}'], capture_output=True, text=True, cwd=ROOT).stdout)
+                        for n in names if re.search(r'\.(R|py|sh|js|mjs)$', n) and not n.startswith('tests/test_')]
+        sfx = suffixes(p.name)
+        hits = [f for f, t in cands + cache[c] if WRITE.search(t) and any(x in t for x in sfx) and (p.parent.name in t or p.parent.parent.name in t or proj.rstrip('/') in t or '@' in f)]
+        if hits:
+            o[4] = 'PATTERN-GENERATOR'; o[5] = ' '.join(sorted(set(hits))[:3])
+    import json, fnmatch
+    cur = json.loads((ROOT / 'licenses' / 'data_provenance_curated.json').read_text())['entries']
+    for o in out:
+        for e in cur:
+            if o[4] != 'UNRESOLVED' and not (e.get('override') and o[4] == 'EXTERNAL-NAMED'):
+                continue
+            if fnmatch.fnmatch(o[0], e['glob']):
+                o[4] = e['tier']; o[5] = e['evidence']; break
     subj = {}
     for o in out:
         if o[4] == 'UNRESOLVED' and o[3] not in subj:
