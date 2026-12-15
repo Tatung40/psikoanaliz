@@ -60,6 +60,22 @@ jobs:
           docker image inspect psikoanaliz:release --format '{{.Id}}' | tee image_id.txt
       - name: Assemble and verify corresponding source
         run: python3 tools/assemble_corresponding_source.py container_inventory.json corresponding-source
+      - name: GCC runtimes of the image's own numpy/scipy wheels (binary match) and their source RPMs
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq rpm2cpio cpio rpm binutils >/dev/null
+          c=$(docker create psikoanaliz:release); mkdir imgsite
+          for d in numpy.libs scipy.libs; do docker cp "$c:/usr/local/lib/python3.11/site-packages/$d" imgsite/; done; docker rm "$c"
+          python3 tools/trace_gcc_runtime.py imgsite corresponding-source/gcc-runtime
+          python3 - <<'PY'
+          import json, pathlib
+          p = pathlib.Path('corresponding-source/COMPLETENESS.json'); r = json.loads(p.read_text())
+          g = json.loads(pathlib.Path('corresponding-source/gcc-runtime/GCC_RUNTIME_PROVENANCE.json').read_text())
+          assert not g['unidentified'] and not g['missing_sources']
+          r['resolved_components'] = r.pop('blocked_components'); r['blocked_components'] = {}
+          r['gcc_runtime'] = {t: f['source_rpm'] for t, f in g['identified'].items()}
+          r['complete'] = r['complete_except_blocked'] and not r['blocked_components']
+          p.write_text(json.dumps(r, indent=2))
+          PY
       - name: Package with digests (printed to the log)
         if: always()
         run: |
