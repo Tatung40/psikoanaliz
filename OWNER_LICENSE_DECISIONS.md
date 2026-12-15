@@ -67,3 +67,10 @@ Decide the policy for:
 - L4: Corresponding-source compliance for container distribution.
 - L5: Ownership of contributions (including institutional employment terms and AI-assisted code).
 - L6: Rights in datasets.
+
+## Round 4 decisions requested
+- **D7:** apply or reject `licenses/proposed_changes.gpl-3.0-or-later.patch` (LICENSE, README line, equating headers) after legal review.
+- **D8:** LSAT6 derived aggregates. Keep them excluded from public distributions, or obtain rights confirmation from LSAC or the dataset maintainers.
+- **D9:** identify the "separately supplied reference implementation" behind `core/irt_itemfit.py`: author, licence and how it was supplied.
+- **D10:** choose the corresponding-source method (ship sources, written offer, or §6(d) server) before any image is conveyed.
+- **D11:** approve or reject each of the 7 recorded exceptions individually (`licenses/RECORDED_EXCEPTIONS_VERIFICATION.md`).

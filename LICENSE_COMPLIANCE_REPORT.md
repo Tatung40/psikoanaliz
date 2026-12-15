@@ -49,3 +49,33 @@ See RELEASE_LICENSE_CHECKLIST.md for concrete acceptance gates. This is document
 
   The tiers are evidence, not rights clearance.
 - **L15 GPL proposal.** A scoped proposal is in `licenses/GPL_LICENSING_PROPOSAL.md`. It is not applied and needs owner and legal approval.
+
+## Round 4 (74a41de →)
+- **L14 resolved:** 0 of 495 records remain UNRESOLVED.
+
+  | Tier | Files |
+  |---|---|
+  | GENERATED | 133 |
+  | GENERATED-GROUP | 151 |
+  | COMMIT-GENERATOR | 97 |
+  | PATTERN-GENERATOR | 49 |
+  | CURATED-VERIFIED (exact writer lines, historical writers included) | 48 |
+  | CURATED-DOCUMENTED (protocol hash or report only; writer not retained) | 15 |
+  | EXTERNAL-NAMED (LSAT6 aggregates) | 2 |
+
+  `poly_ordinal.csv` was corrected from external to simulated. The automatic tiers are heuristic evidence; the curated tiers cite lines (`licenses/data_provenance_curated.json`).
+- **L16 LSAT6:** redistribution rights cannot be verified (`licenses/LSAT6_RIGHTS.md`). The four derived files are excluded from the container build context and from `git archive`, and kept in the repository (`licenses/public_distribution_exclusions.txt`, test `tests/test_public_distribution_exclusions.py`).
+- **L10 refined:**
+  - equate-derived functions: literal adaptation.
+  - kequate-derived module: non-literal adaptation (function-level table in `licenses/EQUATING_PORT_PROVENANCE.md`).
+  - Exact headers are prepared in `licenses/proposed_headers/` and not applied.
+- **L17 exceptions:** each of the 7 is verified in `licenses/RECORDED_EXCEPTIONS_VERIFICATION.md`.
+  - certifi: wording corrected (certifi itself ships a modified ca-bundle).
+  - pyarrow: the "unidentified" BSD text is protobuf's BSD-3-Clause.
+  - matplotlib: the FreeType FTL option and the Yorick notice are recorded.
+  - None is approved.
+- **L18 container:** inventory verified (hash-matched); components are fully identified and no sources are assembled yet (SOURCE_DISTRIBUTION_PLAN.md).
+- **L19 owner confirmation needed:**
+  - `core/irt_itemfit.py` says it is "Based on the separately supplied reference implementation". The origin is not in the repository.
+  - `validation/performance/batched_4pl_candidate.py` was adapted from an archived ChatGPT prototype (AI-assisted).
+  - Neither origin is inferred here.
