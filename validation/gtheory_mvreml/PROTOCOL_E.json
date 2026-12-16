@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "registered_before_execution": true,
+ "preserved_failures": ["original F2 Sigma gate (EVIDENCE_v1.json, attempt2/)", "Protocol B (stationarity_results/segment diagnostic)", "Protocol D4 (protocol_d_checks.json)"],
+ "E1_boundary": {
+  "case": "the D4 subset: F2 persons p000-p017 x items i00-i05 (249 scores), unchanged",
+  "gates": {
+   "refusal": "production fit() status NOT CERTIFIED and the UI shows no matrices, PRMSE/VAR or exports for it",
+   "matrix_agreement": "max abs difference between the refused fit's matrices and core/multivariate_reml.py <= 1e-4 * max(1, max abs)",
+   "constrained_KKT": "at the existing module's boundary point, with Sigma_i = V diag(lambda) V' (lambda_min = 0 face fixed, all other coordinates free): exact analytic REML gradient on the free face (projected onto symmetric matrices orthogonal to v v' for the null eigenvector v) has max abs <= 1e-4 per observation scale (|g|/n <= 1e-6), and the outward directional derivative d(l)/d(lambda_min) at 0+ is <= 1e-8 (no ascent into the interior)"
+  }
+ },
+ "E2_interior": {
+  "cases": "F1 and F2",
+  "gates": {
+   "stationarity": "max |analytic gradient| in log-Cholesky coordinates <= 1e-4 (unchanged)",
+   "Hessian": "finite-difference Jacobian of the analytic gradient symmetric to 1e-4 relative and negative definite for l (positive definite for -2l); condition number reported, no threshold",
+   "exact_R_objective": "Protocol C identity <= 1e-6 and Python point >= glmmTMB point - 1e-9 (already executed under D3; reused, not rerun)"
+  },
+  "claim_limit": "local maximum with these certificates only; no global optimality claim"
+ },
+ "E3_production": "UI checkbox in the multivariate panel; TR/EN catalog entries; CSV/XLSX/ZIP exports with settings, status, gradient and eigenvalues; academic Word capture and reproducible-code recording through the existing page recorder; tests: AppTest end-to-end interior run with exports and stale-data invalidation, boundary refusal with no exports, i18n catalog audit.",
+ "E4_CI": "dedicated workflow installing R glmmTMB/Matrix/jsonlite and Python requirements; runs the R references and targeted tests; PR body requests the full regression suite"
+}

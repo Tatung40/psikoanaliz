@@ -22,7 +22,11 @@ def _downloads(tables, settings, prefix):
     st.download_button('ZIP (CSV/XLSX/ayarlar)',_zip(files),prefix+'.zip',key=prefix+'_zip',on_click='ignore')
 
 
-def render(data, result=None):
+def render(data, result=None, multivariate_only=False):
+    if multivariate_only:
+        _multivariate(data)
+        return
+    _structured_design(data)
     st.subheader('Veri setimi nasıl hazırlamalıyım?')
     st.info('Her satır bir puanlama olayıdır. Birey = ölçme nesnesi; madde/görev/puanlayıcı = yüzey; '
             'Dimension = alt ölçek; Score = gözlenen sayısal puan. Çok değişkenli yolda aynı birey×yüzey olayları '
@@ -95,94 +99,80 @@ def render(data, result=None):
                 row=result['errors'].iloc[0]
                 st.metric('Phi-cut (kare kayıp)',f"{ga.phi_cut(row.universe,row.absolute_error,mean,cut):.6f}")
                 st.caption('Standart Phi veya sınıflama doğruluğu değildir; beklenen kareli kesim uzaklığı oranıdır. Parametre GA üretmez.')
-    st.subheader('Çok değişkenli G — dengeli birey × tek rastgele yüzey')
-    enabled=st.checkbox('Çok değişkenli analizi etkinleştir',value=False,key='gt_mv_enable')
-    if not enabled:
-        st.session_state.pop('gt_mv_result',None);return
-    cols=list(data.columns)
+    return
+
+
+def _multivariate(data):
+    st.subheader('Çok değişkenli G — doğrulanmış MV-REML')
+    st.warning('Deneysel çapraz birey × yüzey REML. En fazla 256 gözlenen puan, 2–5 boyut. Yalnız kovaryans; G/Phi ve GA yok.')
     selected={}
+    cols=list(data.columns)
     for label,key,defaults in [('Birey','person',('p','Person')),('Yüzey','facet',('i','Item')),
                                ('Boyut','dimension',('Dimension','dimension')),('Puan','score',('score','Score'))]:
         default=next((c for c in defaults if c in cols),cols[0])
         selected[key]=st.selectbox('Çok değişkenli '+label,cols,index=cols.index(default),key='gt_mv_'+key)
-    experimental=st.checkbox('Deneysel çok değişkenli REML (yalnız kovaryans)',value=False,key='gt_mv_reml_enable')
-    if experimental:
-        st.warning('Deneysel çapraz birey × yüzey REML. En fazla 256 gözlenen puan, 2–5 boyut. Yalnız kovaryans; G/Phi ve GA yok.')
-        remlkey=fingerprint(data,selected)
-        if st.session_state.get('gt_reml_key')!=remlkey:
-            st.session_state.pop('gt_reml_result',None)
-            st.session_state['gt_reml_key']=remlkey
-        if st.button('Deneysel REML kovaryansını hesapla',key='gt_reml_run'):
-            st.session_state.pop('gt_reml_result',None)
-            try:
-                st.session_state['gt_reml_result']=mv_reml.multivariate(data,**selected)
-            except (ValueError,TypeError,KeyError,np.linalg.LinAlgError) as exc:
-                st.error(str(exc))
-        raw=st.session_state.get('gt_reml_result')
-        if raw:
-            displayed(raw)
-            st.caption('EXPERIMENTAL — Deneysel çok değişkenli REML (yalnız kovaryans)')
-            tables={name+'_raw':pd.DataFrame(M,index=raw['dimensions'],columns=raw['dimensions']) for name,M in raw['matrices'].items()}
-            for name,table in tables.items():
-                st.subheader(name)
-                st.dataframe(table)
-            st.json(raw['diagnostics'])
-            _downloads(tables,{**raw['settings'],'status':raw['status'],'dimensions':raw['dimensions'],
-                               'diagnostics':raw['diagnostics']},'gt_experimental_reml')
-        return
-    n=int(st.number_input('Bileşik D yüzey sayısı',2,100,4,key='gt_mv_n'))
-    text=st.text_input('Boyut ağırlıkları (boş = eşit; sütun sırası sonuçta gösterilir)',key='gt_mv_weights')
-    negative=st.checkbox('Negatif ağırlıklara açıkça izin ver',value=False,key='gt_mv_negative')
-    key=fingerprint(data,(selected,n,text,negative))
+    key=fingerprint(data,(selected,'MV-REML-canonical-v1'))
     if st.session_state.get('gt_mv_key')!=key:
         st.session_state.pop('gt_mv_result',None);st.session_state['gt_mv_key']=key
     if st.button('Çok değişkenli G çalışmasını çalıştır',key='gt_mv_run'):
         st.session_state.pop('gt_mv_result',None)
-        try:
-            raw=ga.multivariate(data,**selected)
-            weights=[float(x.strip()) for x in text.split(',')] if text.strip() else None
-            coefficients=ga.composite(raw,n,weights,negative)
-            st.session_state['gt_mv_result']={'raw':raw,'coefficients':coefficients}
-        except (ValueError,TypeError,KeyError) as exc:st.error(str(exc))
-    result_mv=st.session_state.get('gt_mv_result')
-    if result_mv:
-        raw=result_mv['raw'];c=result_mv['coefficients']
-        displayed(raw,c)
-        st.caption('Matris MoM; ayrı tek değişkenli REML uyumları değildir. Boyut sırası: '+', '.join(raw['dimensions']))
-        st.caption('Evren ve hata kovaryans bileşenleri aynı birey/yüzey olaylarından birlikte kestirilmiştir. '
-                   'Katsayı güven aralığı ve genel sertifika verilmez; bağımsız sayısal kanıt yalnız kayıtlı fikstür kapsamındadır.')
-        tables={k:v for k,v in c.items() if isinstance(v,pd.DataFrame)}
-        tables.update({name+'_raw':pd.DataFrame(v,index=raw['dimensions'],columns=raw['dimensions']) for name,v in raw['matrices'].items()})
-        titles={'dimension_coefficients':'Boyut katsayıları','composite':'Bileşik katsayılar',
-                'universe_covariance':'Evren puanı kovaryansı','relative_error_covariance':'Göreli hata kovaryansı',
-                'absolute_error_covariance':'Mutlak hata kovaryansı'}
+        try:st.session_state['gt_mv_result']={'raw':mv_reml.multivariate(data,**selected)}
+        except (ValueError,TypeError,KeyError,np.linalg.LinAlgError)as exc:st.error(str(exc))
+    result=st.session_state.get('gt_mv_result')
+    if result:
+        raw=result['raw'];displayed(raw)
+        st.caption('EXPERIMENTAL — Deneysel çok değişkenli REML (yalnız kovaryans)')
+        tables={name+'_raw':pd.DataFrame(M,index=raw['dimensions'],columns=raw['dimensions'])for name,M in raw['matrices'].items()}
         for name,table in tables.items():
-            st.subheader(titles.get(name,name));st.dataframe(table)
-        st.plotly_chart(px.imshow(c['universe_covariance'],text_auto='.3f',title='Evren puanı kovaryansı'),use_container_width=True)
-        files={k+'.csv':_safe(v).to_csv(index=True).encode('utf-8-sig') for k,v in tables.items()}
-        files['covariance.png']=_png_lines(list(range(len(raw['dimensions']))),
-            {name:np.diag(m) for name,m in raw['matrices'].items()},'Boyuta göre ham varyans','Boyut','Varyans')
-        files['tables.xlsx']=_xlsx(tables)
-        settings={**raw['settings'],'weights':c['weights'].tolist(),'n_facet':n,'status':raw['status'],
-                  'limitations':'Balanced complete p x one random facet only; no coefficient CI or blanket certification'}
-        files['settings.json']=json.dumps(settings,ensure_ascii=False,indent=2).encode()
-        st.download_button('Çok değişkenli XLSX indir',files['tables.xlsx'],'G_multivariate.xlsx',key='gt_mv_xlsx',on_click='ignore')
-        st.download_button('Çok değişkenli ZIP (CSV/XLSX/PNG)',_zip(files),'G_multivariate.zip',key='gt_mv_zip',on_click='ignore')
-        constrained=st.checkbox('Ağırlık optimizasyonunda negatif ağırlıkları engelle',value=True,key='gt_mv_opt_nonnegative')
-        absolute=st.checkbox('Mutlak Phi ağırlık hedefi',value=True,key='gt_mv_opt_absolute')
-        optkey=fingerprint(data,(key,constrained,absolute))
-        if st.session_state.get('gt_mv_opt_key')!=optkey:
-            st.session_state.pop('gt_mv_opt_result',None);st.session_state['gt_mv_opt_key']=optkey
-        if st.button('Ağırlıkları optimize et',key='gt_mv_opt_run'):
-            st.session_state.pop('gt_mv_opt_result',None)
-            try:
-                st.session_state['gt_mv_opt_result']=ga.optimize_weights(raw,n,absolute,constrained)
-            except ValueError as exc:st.error(str(exc))
-        opt=st.session_state.get('gt_mv_opt_result')
-        if opt:
-            displayed(opt)
-            table=pd.DataFrame({'dimension':raw['dimensions'],'weight':opt['weights']})
-            st.dataframe(table)
-            st.caption(opt['status']+f" · Hedef katsayı={opt['coefficient']:.6f}")
-            if constrained:st.warning('Sınırlı SLSQP yalnız yerel optimumdur; genel optimalite/sertifika iddiası yoktur.')
-            _downloads({'weights':table},{**settings,**{k:v for k,v in opt.items() if k!='weights'}},'gt_mv_optimization')
+            st.subheader(name);st.dataframe(table)
+        st.json(raw['diagnostics'])
+        _downloads(tables,{**raw['settings'],'status':raw['status'],'dimensions':raw['dimensions'],'diagnostics':raw['diagnostics']},'gt_mv')
+
+
+def _structured_design(data,enabled=False):
+    from ui.i18n import t, language
+    def text(key):return t('gtdesign.'+key,language(st.session_state))
+    with st.expander(text('title'),expanded=False):
+        if not enabled and not st.checkbox(text('enable'),key='gt_structured_enable'):return
+        st.caption(text('scope'));st.warning(text('warning'))
+        preset=st.selectbox(text('preset'),['custom','p:i:r','p:r:i','(p:i) x r','(p:r) x i'],key='gt_structured_preset',
+            format_func=lambda x:text('custom')if x=='custom'else x)
+        facets=st.multiselect(text('facets'),['p','i','r','s','t'],default=['p','i','r'],key='gt_structured_facets')
+        parents={}
+        for f in facets:
+            parents[f]=st.multiselect(text('parents')+' '+f,[q for q in facets if q!=f],key='gt_structured_parent_'+f)
+        fixed=st.multiselect(text('fixed'),[f for f in facets if f!='p'],key='gt_structured_fixed')
+        replicated=st.checkbox(text('rep'),key='gt_structured_rep')
+        spec=dict(facets=facets,parents={f:p for f,p in parents.items()if p},fixed=fixed,replicated=replicated)
+        if preset!='custom':
+            # Keep schema construction in the shared mapped analyzer.
+            ps={'p:i:r':{'p':['i'],'i':['r']},'p:r:i':{'p':['r'],'r':['i']},
+                '(p:i) x r':{'p':['i']},'(p:r) x i':{'p':['r']}}
+            spec=dict(facets=['p','i','r'],parents=ps[preset],fixed=[],replicated=True)
+        columns={}
+        for f in spec['facets']:
+            options=list(data.columns);default=options.index(f)if f in options else min(len(columns),len(options)-1)
+            columns[f]=st.selectbox(f,options,index=default,key='gt_structured_column_'+f)
+        options=list(data.columns)
+        score=st.selectbox(text('score'),options,index=options.index('score')if 'score'in options else len(options)-1,key='gt_structured_score')
+        key=fingerprint(data,(spec,columns,score))
+        if st.session_state.get('gt_structured_key')!=key:
+            st.session_state.pop('gt_structured_result',None);st.session_state['gt_structured_key']=key
+        if st.button(text('run'),key='gt_structured_run'):
+            st.session_state.pop('gt_structured_result',None)
+            try:st.session_state['gt_structured_result']=ga.analyze(data,spec,columns,score,engine='REML')
+            except (ValueError,TypeError,KeyError,np.linalg.LinAlgError)as exc:st.error(str(exc))
+        result=st.session_state.get('gt_structured_result')
+        if result:
+            displayed(result)
+            st.caption(result['method'])
+            st.dataframe(result['variance']);st.dataframe(result['diagnostics'])
+            if result['d'].empty:st.warning(text('withheld'))
+            else:
+                st.dataframe(result['g']);st.dataframe(result['errors']);st.dataframe(result['d'])
+            # Same academic report and exports as the original G screen.
+            from ui.generalizability_view import exports
+            tables,files,report=exports(result,.8,ga.design_tables(result,.8))
+            st.text(report)
+            st.download_button('XLSX indir',files['G_D.xlsx'],'G_structured.xlsx',key='gt_structured_xlsx',on_click='ignore')
+            st.download_button('ZIP (CSV/XLSX/PNG/rapor)',_zip(files),'G_structured.zip',key='gt_structured_zip',on_click='ignore')

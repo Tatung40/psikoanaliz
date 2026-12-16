@@ -1,0 +1,24 @@
+{
+ "gate1_analytic_gradient_rel_gap_F1": 5.349018450618555e-07,
+ "gate1_pass": true,
+ "gate4": {
+  "scores": 249,
+  "new_status": "NOT CERTIFIED",
+  "new_reml_loglik": -381.1322279709283,
+  "new_max_abs_gradient": 5.071845385836853e-07,
+  "existing_module_nll": 381.1322278745733,
+  "max_abs_matrix_gap": 1.7142052222141047e-08,
+  "existing_module_min_eigenvalues": {
+   "universe": 0.31951935225239275,
+   "facet": -4.597017211338539e-17,
+   "residual": 0.3850882903968957
+  },
+  "new_module_min_eigenvalues": {
+   "person": 0.319519350332889,
+   "item": 4.083229627273354e-09,
+   "residual": 0.3850882902273983
+  },
+  "existing_module_point_exact_loglik": null,
+  "pass": false
+ }
+}

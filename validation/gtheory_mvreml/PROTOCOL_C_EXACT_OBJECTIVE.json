@@ -1,0 +1,13 @@
+{
+ "schema": 1,
+ "registered_before_execution": true,
+ "protocol_B_outcome": "FAIL (final): R's TMB objective prefers its own point by 1.5e-5 (F1) and 4.3e-5 (F2), so the gate R_objective_prefers_python fails in both fixtures including the F1 control; the R AD gradient is 2.3e-2/5.6e-2 at R's optimum and 2.9e-5/4.9e-6 at the Python point; Newton cosines 0.99999. Diagnostic: the TMB objective is non-monotone on the segment between the points at the 1e-5 to 5e-5 level (stationarity_diagnostic_segment.json), i.e. it cannot resolve differences of this size.",
+ "method": "Independent exact REML objective written in base R + Matrix from the model definition (dense V = Z_p(I x S_p)Z_p' + Z_i(I x S_i)Z_i' + blockdiag S_e over observed coordinates; -2l = (n-K)log 2pi + log|V| + log|X'V^-1 X| + y'Py), no TMB/lme4/Python code. Evaluate at the Python point and at R's glmmTMB point (residual S_e + sigma_fixed^2 I).",
+ "gates_C": {
+  "objective_identity": "|exact R objective at the Python point - Python objective value| <= 1e-6 (same estimand and constants)",
+  "python_point_is_higher": "exact R logLik(Python point) >= exact R logLik(R point) - 1e-9",
+  "F1_control": "same gates on F1"
+ },
+ "outcome_rule": "If all pass, F2 is recorded as RESOLVED UNDER PROTOCOL C (the glmmTMB reference stopped short; the Python point maximises the exact REML objective). The original F2 Sigma-gate FAIL and the Protocol B FAIL remain archived. Any failure is final.",
+ "no_reoptimization": true
+}

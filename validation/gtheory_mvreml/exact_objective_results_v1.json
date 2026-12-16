@@ -1,0 +1,28 @@
+{
+  "F1": {
+    "exact_logLik_python_point": -3747.21927795519,
+    "exact_logLik_R_point": -3747.21927928378,
+    "python_reported": -3747.21927795519,
+    "identity_gap": -4.54747350886464e-12,
+    "python_minus_R": 1.32858667711844e-06,
+    "gates": {
+      "objective_identity": true,
+      "python_point_is_higher": true
+    },
+    "passed": true,
+    "elapsed_seconds": 3.961
+  },
+  "F2": {
+    "exact_logLik_python_point": -6618.63071419915,
+    "exact_logLik_R_point": -6618.63071680062,
+    "python_reported": -6618.63071419914,
+    "identity_gap": -6.3664629124105e-12,
+    "python_minus_R": 2.60147226072149e-06,
+    "gates": {
+      "objective_identity": true,
+      "python_point_is_higher": true
+    },
+    "passed": true,
+    "elapsed_seconds": 21.869
+  }
+}

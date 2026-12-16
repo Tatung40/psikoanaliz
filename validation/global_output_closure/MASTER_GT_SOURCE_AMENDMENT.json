@@ -49,6 +49,29 @@
         }
       ],
       "impact": "Only registered identified boundary-point result expectation; adds KKT1e-5, finite G/D and empty profile-CI checks. Existing DGP, reference/calibration code, all comparison tolerances and unsupported singular refusals unchanged."
+    },
+    "scripts/gtheory_reml.R": {
+      "from_sha256": "07f6c51165f7888618f8454c950a84936f77502098d47d182628133208a35589",
+      "to_sha256": "438c903e377dbea2a77abf4ff4cda36ca817a6501abc5e0f7e9f3772fcb90786",
+      "replacements": [
+        {
+          "old": "design <- args[2]; if (!design %in% names(specs)) stop('Unsupported design')\nterms <- specs[[design]]; residual_name <- residuals[[design]]",
+          "new": "design <- args[2]\nstructured <- startsWith(design,'json:')\nfixed_terms <- character()\nif(structured) {\n  plan <- jsonlite::fromJSON(substring(design,6))\n  terms <- plan$random_terms; residual_name <- plan$residual; fixed_terms <- plan$fixed_terms\n  stopifnot(length(terms)>0,all(grepl('^[a-z][a-z0-9]*(:[a-z][a-z0-9]*)*$',terms)),\n    all(grepl('^[a-z][a-z0-9]*(:[a-z][a-z0-9]*)*$',fixed_terms)),\n    length(plan$facets)>=2,length(plan$facets)<=5,all(grepl('^[a-z][a-z0-9]*$',plan$facets)))\n} else {\n  if (!design %in% names(specs)) stop('Unsupported design')\n  terms <- specs[[design]]; residual_name <- residuals[[design]]\n}"
+        },
+        {
+          "old": "for (f in intersect(c('p','i','r'), names(d))) d[[f]] <- factor(d[[f]])",
+          "new": "for (f in if(structured)plan$facets else intersect(c('p','i','r'), names(d))) d[[f]] <- factor(d[[f]])"
+        },
+        {
+          "old": "formula <- stats::as.formula(paste('score ~ 1 +', paste(paste0('(1|',terms,')'),collapse=' + ')))",
+          "new": "formula <- stats::as.formula(paste('score ~ 1 +', paste(c(fixed_terms,paste0('(1|',terms,')')),collapse=' + ')))"
+        },
+        {
+          "old": "             AIC=AIC(fit), BIC=BIC(fit), observations=nrow(d), REML=TRUE,",
+          "new": "             AIC=AIC(fit), BIC=BIC(fit), observations=nrow(d), REML=TRUE,\n             fixed_rank=qr(lme4::getME(fit,'X'))$rank,\n             formula=paste(deparse(formula),collapse=''),"
+        }
+      ],
+      "impact": "Exact registered structured-design branch reversal; original R likelihood, optimizer and package-version pin unchanged. Canonical historical bytes verified through source_view.restore; no evidence pin replacement."
     }
   },
   "scope": "Source compatibility only: approved projected-kernel/KKT boundary-zero point path. Original R fits, non-boundary coefficient equations, source/evidence hashes and frozen safety-rejection records are preserved. No interval promotion.",

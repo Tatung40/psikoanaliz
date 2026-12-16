@@ -1,0 +1,16 @@
+{
+ "schema": 1,
+ "registered_before_execution": true,
+ "purpose": "Resolve the F2 Sigma disagreement without re-optimizing either side and without changing the archived F2 FAIL (attempt2/, EVIDENCE.json).",
+ "method": "Cross-evaluate R's own exact REML objective and its automatic-differentiation gradient (glmmTMB/TMB m$obj$fn, m$obj$gr; Laplace is exact for this linear Gaussian model) at the Python REML point, mapped to glmmTMB's theta (log SD, put_cor correlation parameters; residual block Sigma_e - sigma_fixed^2 I). Python side: exact objective and central-difference gradient/Hessian at both points.",
+ "gates_F2B": {
+  "R_objective_prefers_python": "R REML logLik at the Python point >= R REML logLik at R's optimum - 1e-9",
+  "R_stationarity_python_point": "max |R AD gradient| at the Python point <= 1e-4 (same bound as the Python gradient gate)",
+  "R_gradient_explains_gap": "the Newton prediction H^-1 g from R's AD gradient at R's optimum reproduces the observed Sigma gap direction (cosine >= 0.9)",
+  "hessian_conditioning": "R AD Hessian at the Python point positive definite; condition number reported, no threshold",
+  "F1_control": "the same gates applied to F1 must pass"
+ },
+ "outcome_rule": "If all F2B gates pass, F2 is recorded as RESOLVED UNDER PROTOCOL B (R optimizer stopped short on a flat ridge; the Python point is the REML maximum under both objectives). The original F2 Sigma-gate FAIL remains archived and is not rewritten. Any gate failure is final.",
+ "no_reoptimization": true,
+ "thresholds_unchanged": true
+}
