@@ -1,0 +1,11 @@
+# Project policy (owner instruction, permanent)
+- Keep the repository and deliverables professional and research-oriented.
+- Do not insert AI branding, promotional signatures, session links or unnecessary AI-generated/AI-assisted labels into new content. This covers code, docs, reports, interfaces, commit messages, PRs, issues and correspondence. Add no Co-Authored-By or session trailers. The policy is prospective: existing commits and records stay unchanged.
+- Preserve accurate authorship, contributor identities, provenance, copyright notices, licence obligations and historical records. These include CODE_PROVENANCE.md, SCIENTIFIC_CONTRIBUTIONS.md, COPYRIGHT_NOTICE.md, LICENSE*, THIRD_PARTY_LICENSES.md, licenses/ and git history. Never fabricate sole authorship, never impersonate contributors, and never rewrite history to conceal contributions.
+- Where AI-use disclosure is legally, academically, ethically, institutionally or contractually required, preserve that disclosure and notify the owner. Examples include licence/release checklists, journal, funder or institutional rules.
+- Keep accurate internal development and validation records. Prioritise proofs, scientific results, reproducibility, methodological transparency and technical quality.
+- Do not modify scientific evidence or certification statuses: the 699-cell inventory and its statuses, Policy D, gates, priors and recorded failures. Never relax frozen tolerances or change gates retrospectively.
+- Never commit raw participant data (e.g. *.sav study files).
+- No paid services or expenditure without explicit owner approval.
+- No production changes, merges, public release or external submission without explicit owner authorization.
+- Commit only after the verification relevant to the change passes.
