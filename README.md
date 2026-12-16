@@ -1,7 +1,7 @@
 # PsikoAnaliz — Klasik Test Kuramı Analiz Platformu
 
 **Geliştirici:** Doç. Dr. Mehmet Taha Eser  
-**Lisans:** Açık Kaynak (MIT)  
+**Lisans / License:** Bu commit'ten itibaren projenin özgün katkıları GPL-3.0-or-later kapsamındadır; GPL-3.0-only bileşenler (Pingouin, equate'ten uyarlanan kod) nedeniyle birleşik dağıtım bir bütün olarak GPL-3.0-only koşullarına tabidir; bkz. [LICENSE](LICENSE) ve [licenses/DISTRIBUTION_NOTICE.md](licenses/DISTRIBUTION_NOTICE.md). Daha önce MIT beyanıyla yayımlanmış sürümler ve kopyalar için verilmiş MIT izinleri geçerliliğini korur. Üçüncü taraf bileşenler kendi lisanslarına tabidir. [Lisans ve atıf envanteri](THIRD_PARTY_LICENSES.md) · [Telif bildirimi](COPYRIGHT_NOTICE.md) · [Bilimsel atıflar](REFERENCES.md)  
 **Maliyet:** 0 TL (Tamamen Açık Kaynak ve Ücretsiz Barındırma Uyumlu)
 
 PsikoAnaliz; eğitimde ve psikolojide ölçme ve değerlendirme uzmanları, psikometristler, öğretmenler, akademisyenler ve lisansüstü araştırmacılar için geliştirilmiş kapsamlı, Türkçe, web tabanlı bir Klasik Test Kuramı (KTK / CTT) analiz platformudur.
@@ -134,7 +134,7 @@ Tarayıcınızda otomatik olarak `http://localhost:8501` adresi açılacaktır.
 
 Uygulamanın internet üzerinden her cihazdan (bilgisayar, tablet, telefon) 7/24 erişilebilir olması için Streamlit Community Cloud kullanılır:
 
-1. **GitHub Deposu:** [https://github.com/Tatung40/psikoanaliz](https://github.com/Tatung40/psikoanaliz) (PRIVATE)
+1. **GitHub Deposu:** [https://github.com/Tatung40/psikoanaliz](https://github.com/Tatung40/psikoanaliz) (PUBLIC)
 2. **Tek Tıkla Dağıtım Bağlantısı:**
    [https://share.streamlit.io/deploy?repository=Tatung40/psikoanaliz&branch=main&mainModule=app.py](https://share.streamlit.io/deploy?repository=Tatung40/psikoanaliz&branch=main&mainModule=app.py)
 3. **Ayarlar:**

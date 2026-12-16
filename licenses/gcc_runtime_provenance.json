@@ -1,0 +1,116 @@
+{
+  "targets": {
+    "numpy.libs/libgfortran-040039e1-0352e75f.so.5.0.0": {
+      ".text": "774dd2e9d04a30d4b1e68bac3fe0b023bf85a30388d90942c03c8cc2c57da790",
+      ".rodata": "ac4fb77497638a59b0fcdb3211ec95949697e4296732e246d45b401fbd459e2e"
+    },
+    "numpy.libs/libquadmath-96973f99-934c22de.so.0.0.0": {
+      ".text": "4dcdf3ba6ed0886a109161a4cdb6701252fb46496c77f1ac425951dfa6860458",
+      ".rodata": "e136180b0009974224ea550f3caadad87dfa57095c50427d0aa0d54e8be69d35"
+    },
+    "scipy.libs/libgfortran-040039e1-0352e75f.so.5.0.0": {
+      ".text": "774dd2e9d04a30d4b1e68bac3fe0b023bf85a30388d90942c03c8cc2c57da790",
+      ".rodata": "ac4fb77497638a59b0fcdb3211ec95949697e4296732e246d45b401fbd459e2e"
+    },
+    "scipy.libs/libgfortran-8f1e9814.so.5.0.0": {
+      ".text": "fd69c1360c73d6aa595bbe03bf9d11725de31f9f658fdd74ae11a8114fb0a784",
+      ".rodata": "80d0e692052fb23a9855230d9af7cb1bf8459fc38bdd258671957e1fa9349609"
+    },
+    "scipy.libs/libquadmath-828275a7.so.0.0.0": {
+      ".text": "4425e7ca4dfe60074f61032f0f97cff167434f95c213057b269580de2002f140",
+      ".rodata": "db684df2071208d9df9abb5a94a2ffd65a48fdc93a678792751ba1d5c18fe7b2"
+    },
+    "scipy.libs/libquadmath-96973f99-934c22de.so.0.0.0": {
+      ".text": "4dcdf3ba6ed0886a109161a4cdb6701252fb46496c77f1ac425951dfa6860458",
+      ".rodata": "e136180b0009974224ea550f3caadad87dfa57095c50427d0aa0d54e8be69d35"
+    }
+  },
+  "identified": {
+    "numpy.libs/libgfortran-040039e1-0352e75f.so.5.0.0": {
+      "rpm": "https://vault.centos.org/7.9.2009/os/x86_64/Packages/libgfortran5-8.3.1-2.1.1.el7.x86_64.rpm",
+      "rpm_sha256": "f0bebfc9c53dbbd867f3e6a509afb3352a7a9bd2bee0f34f798f7d17b7ff9f66",
+      "file": "usr/lib64/libgfortran.so.5.0.0",
+      "sections_sha256": {
+        ".text": "774dd2e9d04a30d4b1e68bac3fe0b023bf85a30388d90942c03c8cc2c57da790",
+        ".rodata": "ac4fb77497638a59b0fcdb3211ec95949697e4296732e246d45b401fbd459e2e"
+      },
+      "source_rpm": "gcc-libraries-8.3.1-2.1.1.el7.src.rpm",
+      "source_rpm_sha256": "cf2a1d2c2e5a56eb2e495c2638e64769b73db07555e1f7ce34cbd9feff6891f5"
+    },
+    "scipy.libs/libgfortran-040039e1-0352e75f.so.5.0.0": {
+      "rpm": "https://vault.centos.org/7.9.2009/os/x86_64/Packages/libgfortran5-8.3.1-2.1.1.el7.x86_64.rpm",
+      "rpm_sha256": "f0bebfc9c53dbbd867f3e6a509afb3352a7a9bd2bee0f34f798f7d17b7ff9f66",
+      "file": "usr/lib64/libgfortran.so.5.0.0",
+      "sections_sha256": {
+        ".text": "774dd2e9d04a30d4b1e68bac3fe0b023bf85a30388d90942c03c8cc2c57da790",
+        ".rodata": "ac4fb77497638a59b0fcdb3211ec95949697e4296732e246d45b401fbd459e2e"
+      },
+      "source_rpm": "gcc-libraries-8.3.1-2.1.1.el7.src.rpm",
+      "source_rpm_sha256": "cf2a1d2c2e5a56eb2e495c2638e64769b73db07555e1f7ce34cbd9feff6891f5"
+    },
+    "numpy.libs/libquadmath-96973f99-934c22de.so.0.0.0": {
+      "rpm": "https://vault.centos.org/7.9.2009/os/x86_64/Packages/libquadmath-4.8.5-44.el7.x86_64.rpm",
+      "rpm_sha256": "72c210666a44092430a965f8319492faf4950959d56650067d0629ee71caa2ab",
+      "file": "usr/lib64/libquadmath.so.0.0.0",
+      "sections_sha256": {
+        ".text": "4dcdf3ba6ed0886a109161a4cdb6701252fb46496c77f1ac425951dfa6860458",
+        ".rodata": "e136180b0009974224ea550f3caadad87dfa57095c50427d0aa0d54e8be69d35"
+      },
+      "source_rpm": "gcc-4.8.5-44.el7.src.rpm",
+      "source_rpm_sha256": "642c4085f6af9565e39583e54a9d7a5d9e6b93dd8c8e9474aec8a892d6c7aa36"
+    },
+    "scipy.libs/libquadmath-96973f99-934c22de.so.0.0.0": {
+      "rpm": "https://vault.centos.org/7.9.2009/os/x86_64/Packages/libquadmath-4.8.5-44.el7.x86_64.rpm",
+      "rpm_sha256": "72c210666a44092430a965f8319492faf4950959d56650067d0629ee71caa2ab",
+      "file": "usr/lib64/libquadmath.so.0.0.0",
+      "sections_sha256": {
+        ".text": "4dcdf3ba6ed0886a109161a4cdb6701252fb46496c77f1ac425951dfa6860458",
+        ".rodata": "e136180b0009974224ea550f3caadad87dfa57095c50427d0aa0d54e8be69d35"
+      },
+      "source_rpm": "gcc-4.8.5-44.el7.src.rpm",
+      "source_rpm_sha256": "642c4085f6af9565e39583e54a9d7a5d9e6b93dd8c8e9474aec8a892d6c7aa36"
+    },
+    "scipy.libs/libgfortran-8f1e9814.so.5.0.0": {
+      "rpm": "https://repo.almalinux.org/vault/8.8/BaseOS/x86_64/os/Packages/libgfortran-8.5.0-18.el8.alma.x86_64.rpm",
+      "rpm_sha256": "8ab9404b533dd0c4ef28ad7ff4e540ae6ea0ad62eaa3cc57c0941662f98e8d06",
+      "file": "usr/lib64/libgfortran.so.5.0.0",
+      "sections_sha256": {
+        ".text": "fd69c1360c73d6aa595bbe03bf9d11725de31f9f658fdd74ae11a8114fb0a784",
+        ".rodata": "80d0e692052fb23a9855230d9af7cb1bf8459fc38bdd258671957e1fa9349609"
+      },
+      "source_rpm": "gcc-8.5.0-18.el8.alma.src.rpm",
+      "source_rpm_sha256": "164dd5e0d4f6f4c62e27bae969a75991da399d9746ad321b9db480886d38abf8"
+    },
+    "scipy.libs/libquadmath-828275a7.so.0.0.0": {
+      "rpm": "https://repo.almalinux.org/vault/8.8/BaseOS/x86_64/os/Packages/libquadmath-8.5.0-18.el8.alma.x86_64.rpm",
+      "rpm_sha256": "4438d31de1a1ddf561e24182be4edff1cbf91ca570cce56b9085b7e1b82d0c61",
+      "file": "usr/lib64/libquadmath.so.0.0.0",
+      "sections_sha256": {
+        ".text": "4425e7ca4dfe60074f61032f0f97cff167434f95c213057b269580de2002f140",
+        ".rodata": "db684df2071208d9df9abb5a94a2ffd65a48fdc93a678792751ba1d5c18fe7b2"
+      },
+      "source_rpm": "gcc-8.5.0-18.el8.alma.src.rpm",
+      "source_rpm_sha256": "164dd5e0d4f6f4c62e27bae969a75991da399d9746ad321b9db480886d38abf8"
+    }
+  },
+  "source_rpms": {
+    "gcc-libraries-8.3.1-2.1.1.el7.src.rpm": {
+      "url": "https://vault.centos.org/7.9.2009/os/Source/SPackages/gcc-libraries-8.3.1-2.1.1.el7.src.rpm",
+      "sha256": "cf2a1d2c2e5a56eb2e495c2638e64769b73db07555e1f7ce34cbd9feff6891f5",
+      "bytes": 137336608
+    },
+    "gcc-4.8.5-44.el7.src.rpm": {
+      "url": "https://vault.centos.org/7.9.2009/os/Source/SPackages/gcc-4.8.5-44.el7.src.rpm",
+      "sha256": "642c4085f6af9565e39583e54a9d7a5d9e6b93dd8c8e9474aec8a892d6c7aa36",
+      "bytes": 79314655
+    },
+    "gcc-8.5.0-18.el8.alma.src.rpm": {
+      "url": "https://repo.almalinux.org/vault/8.8/BaseOS/Source/Packages/gcc-8.5.0-18.el8.alma.src.rpm",
+      "sha256": "164dd5e0d4f6f4c62e27bae969a75991da399d9746ad321b9db480886d38abf8",
+      "bytes": 65663679
+    }
+  },
+  "candidates_tried": 22,
+  "unidentified": [],
+  "missing_sources": []
+}

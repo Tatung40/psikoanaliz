@@ -16646,5 +16646,29 @@
   "canonical.gt.refusal": {
     "tr": "Modelin yakınsama veya tekillik kontrolü başarısız. G/Phi/D çıkarımları kapalı.",
     "en": "The model failed its convergence or singularity check. G/Phi/D inferences are unavailable."
+  },
+  "nav.licenses": {
+    "tr": "Lisanslar ve Akademik Atıflar",
+    "en": "Licences and Academic Credits"
+  },
+  "route.licenses": {
+    "tr": "13. Lisanslar ve Akademik Atıflar",
+    "en": "13. Licences and Academic Credits"
+  },
+  "licenses.intro": {
+    "tr": "Bu uygulamanın kendi kodu GPL-3.0-or-later; birleşik dağıtım GPL-3.0-only koşullarına tabidir. Daha önce MIT ile verilen izinler geçerlidir. Üçüncü taraf bileşenler kendi lisanslarına tabidir. Aşağıdaki metinler depodaki özgün bildirimlerdir (İngilizce).",
+    "en": "This application's own code is GPL-3.0-or-later; the combined distribution is governed by GPL-3.0-only. Earlier MIT grants remain valid. Third-party components remain under their own licences. The texts below are the repository's original notices (in English)."
+  },
+  "licenses.credits": {
+    "tr": "Akademik atıflar",
+    "en": "Academic credits"
+  },
+  "licenses.files": {
+    "tr": "Lisans ve bildirim dosyaları",
+    "en": "Licence and notice files"
+  },
+  "licenses.js": {
+    "tr": "Tarayıcıya gönderilen arayüz bileşenleri (ör. elkjs 0.12.1, EPL-2.0) için kaynak bağlantıları Streamlit bildirim dosyasındadır.",
+    "en": "Source locations for frontend components sent to your browser (e.g. elkjs 0.12.1, EPL-2.0) are listed in the Streamlit notices file."
   }
 }

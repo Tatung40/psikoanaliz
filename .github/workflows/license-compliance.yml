@@ -1,0 +1,114 @@
+name: License compliance (fail-closed)
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main]
+permissions: {contents: read}
+jobs:
+  python-licenses:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -r requirements.txt packaging license-expression==30.4.4
+      - name: "Strict SPDX check: fail on unknown or unrecorded licences (recorded is not approved; release gate uses --release)"
+        run: python tools/license_inventory.py --check
+      - name: "Release gate: every non-permissive licence individually approved (technical approval, not legal clearance)"
+        run: python tools/license_inventory.py --release
+      - name: Required notice files present
+        run: test -f COPYRIGHT_NOTICE.md && test -f THIRD_PARTY_LICENSES.md && test -f REFERENCES.md && test -f CITATION.cff && test -f LICENSE && test -f REUSE.toml && ls licenses/upstream/*.txt
+      - name: Strict SPDX evaluation tool self-test
+        run: python -m pytest -q tests/test_license_inventory.py tests/test_reproducible_notices.py tests/test_license_headers.py tests/test_public_distribution_exclusions.py tests/test_licenses_page.py
+  container-inventory:
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.body, '<!-- container-inventory -->') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t psikoanaliz:inventory .
+      - run: |
+          docker run --rm --entrypoint sh -v "$PWD/tools:/inv:ro" psikoanaliz:inventory /inv/container_inventory.sh > container_inventory.json
+          docker image inspect psikoanaliz:inventory --format '{{.Id}}' > image_id.txt
+          python3 -c "import json; d=json.load(open('container_inventory.json')); print(len(d['os_packages']),'OS', len(d['r_packages']),'R', len(d['python']),'Python')"
+          docker pull -q python:3.11-slim-bookworm >/dev/null && docker image inspect python:3.11-slim-bookworm --format '{{json .RepoDigests}}' > base_image_digest.txt
+      - name: "Print inventory to the log (verifiable copy: sha256 then gzip+base64)"
+        run: |
+          sha256sum container_inventory.json image_id.txt base_image_digest.txt
+          echo "INVENTORY-B64-BEGIN"; gzip -9nc container_inventory.json | base64 -w0; echo; echo "INVENTORY-B64-END"
+          cat image_id.txt base_image_digest.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: container-license-inventory
+          path: |
+            container_inventory.json
+            image_id.txt
+            base_image_digest.txt
+  corresponding-source:
+    # Assembles the exact corresponding source of the image built in this job (Debian, CRAN, PyPI) and verifies it.
+    # Fails on any missing or mismatching required source. Wheel-bundled GCC runtimes are reported as BLOCKED.
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.body, '<!-- corresponding-source -->') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t psikoanaliz:release .
+      - run: |
+          docker run --rm --entrypoint sh -v "$PWD/tools:/inv:ro" psikoanaliz:release /inv/container_inventory.sh > container_inventory.json
+          docker image inspect psikoanaliz:release --format '{{.Id}}' | tee image_id.txt
+      - name: Assemble and verify corresponding source
+        run: python3 tools/assemble_corresponding_source.py container_inventory.json corresponding-source
+      - name: GCC runtimes of the image's own numpy/scipy wheels (binary match) and their source RPMs
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq rpm2cpio cpio rpm binutils >/dev/null
+          c=$(docker create psikoanaliz:release); mkdir imgsite
+          for d in numpy.libs scipy.libs; do docker cp "$c:/usr/local/lib/python3.11/site-packages/$d" imgsite/; done; docker rm "$c"
+          python3 tools/trace_gcc_runtime.py imgsite corresponding-source/gcc-runtime
+          python3 - <<'PY'
+          import json, pathlib
+          p = pathlib.Path('corresponding-source/COMPLETENESS.json'); r = json.loads(p.read_text())
+          g = json.loads(pathlib.Path('corresponding-source/gcc-runtime/GCC_RUNTIME_PROVENANCE.json').read_text())
+          assert not g['unidentified'] and not g['missing_sources']
+          r['resolved_components'] = r.pop('blocked_components'); r['blocked_components'] = {}
+          r['gcc_runtime'] = {t: f['source_rpm'] for t, f in g['identified'].items()}
+          r['complete'] = r['complete_except_blocked'] and not r['blocked_components']
+          p.write_text(json.dumps(r, indent=2))
+          PY
+      - name: Package with digests (printed to the log)
+        if: always()
+        run: |
+          cp container_inventory.json image_id.txt corresponding-source/ 2>/dev/null || true
+          tar -cf corresponding-source.tar corresponding-source
+          sha256sum corresponding-source.tar corresponding-source/SOURCES.sha256 corresponding-source/COMPLETENESS.json image_id.txt
+          du -sh corresponding-source
+          echo "COMPLETENESS-BEGIN"; cat corresponding-source/COMPLETENESS.json; echo; echo "COMPLETENESS-END"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: corresponding-source
+          path: corresponding-source.tar
+          retention-days: 90
+  gcc-runtime-provenance:
+    # Exact binary-match identification of GCC runtimes grafted into the numpy/scipy wheels and their source RPMs.
+    if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.body, '<!-- corresponding-source -->') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq rpm2cpio cpio rpm binutils >/dev/null
+          python -m pip install -q numpy==2.4.6 scipy==1.17.1
+      - name: Identify and fetch exact sources
+        run: python tools/trace_gcc_runtime.py "$(python -c 'import site;print(site.getsitepackages()[0])')" gcc-runtime-source
+      - name: Digests and report to the log
+        if: always()
+        run: |
+          tar -cf gcc-runtime-source.tar gcc-runtime-source; sha256sum gcc-runtime-source.tar gcc-runtime-source/*
+          echo "GCCPROV-BEGIN"; cat gcc-runtime-source/GCC_RUNTIME_PROVENANCE.json; echo; echo "GCCPROV-END"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: gcc-runtime-source, path: gcc-runtime-source.tar, retention-days: 90}

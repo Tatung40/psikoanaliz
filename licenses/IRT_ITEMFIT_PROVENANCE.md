@@ -1,0 +1,9 @@
+# D9: provenance of core/irt_itemfit.py ("separately supplied reference implementation")
+
+- **Added by:** commit 4ee316132f23163a66b78c25003bcab3a3061202 (Tatung40, 2026-10-16), the S-X² module (132 lines). The commit message has no body.
+- **The "separately supplied reference implementation"** is the reference prototype written by Claude in the owner's claude.ai conversation "S-X² item-fit implementation diagnosis" (bd2801ec-5c82-4932-9140-0f31a6d93ebd, 2026-10-16). Its docstring reads: "Reference prototype: mirt-compatible S-X2 for dichotomous unidimensional items. Mirrors mirt 1.48 (commit a955235): itemfit.R (S_X2 block), fscores.internal.R::EAPsum(S_X2=TRUE), utils.R::makeObstables / collapseCells." In that conversation the prototype was derived by reading those R/C++ functions (`R/itemfit.R` L799-885, `R/fscores.internal.R` L777-918, `R/utils.R` L2392-2546, `src/Estep.cpp::calcL1_cpp` L369-417) and validated against compiled mirt.
+- **Upstream:** R package mirt 1.48 (cran/mirt tag 1.48, commit 4cde10ce7be9453bacff60d21841f09dac0f9469; Date/Publication 2026-10-06), `License: GPL (>= 3)`.
+  - Author and maintainer: Phil Chalmers <rphilip.chalmers@gmail.com>, ORCID 0000-0001-5332-2810.
+  - Contributors: Joshua Pritikin, Alexander Robitzsch, Mateusz Zoltak, KwonHyun Kim, Carl F. Falk, Adam Meade, Lennart Schneider, David King, Chen-Wei Liu, Ogreden Oguzhan, Samuel Huang.
+- **Classification:** an AI-assisted adaptation of mirt source logic. It mirrors mirt's implementation choices: a 61-point grid on [-6, 6], observed group sizes, and the collapseCells rules. Treat it as derived from GPL ≥3 code. GPL (>= 3) is compatible with GPL-3.0-only and GPL-3.0-or-later distribution.
+- **Action:** a comment-only attribution header is prepared (`licenses/proposed_headers/irt_itemfit.py.header`) and included in the GPL patch. It is not applied.

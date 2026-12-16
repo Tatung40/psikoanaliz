@@ -1,0 +1,8 @@
+# Generated from licenses/public_distribution_exclusions.txt (unverified redistribution rights)
+validation/r_mirt_phase2/evidence/lsat6_histogram.csv
+validation/r_mirt_phase2/evidence/lsat6_items.csv
+validation/r_mirt_phase2/evidence/lsat6_summary.json
+validation/r_mirt_phase2/evidence/lsat6_wright.json
+
+# Repository history (contains the excluded files above); git is not installed in the image, so core/reproducible.py already reports UNKNOWN for the commit
+.git

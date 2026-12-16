@@ -510,6 +510,16 @@
           "admission": "No new R fit, simulation, inference claim or scope. Existing independent R and scientific admission remain required. Production integration new-HEAD CI pending.",
           "scope": "Complete cold/default-prior 4PL MAP N3000/J12/GH61/max50000/tol1e-10 only, pinned mirt1.2.0/numpy2.2.6/scipy1.15.3/Python3.11/Linux x86_64 single-thread ABI. No 699 status changes."
         }
+      },
+      {
+        "from_sha256": "9d5b7b15b731e17aaa3034820f1507a1b3f5d63d",
+        "to_sha256": "d421f1ee9e3c862a5c23ff8c4ba33743d8966b98",
+        "digest": "git blob (sha1)",
+        "branch": "audit/license-provenance-20261215",
+        "changes": [
+          "bundle(): copy LICENSE, COPYRIGHT_NOTICE.md, THIRD_PARTY_LICENSES.md, REFERENCES.md, CITATION.cff and licenses/upstream/* into the export ZIP and prefix README.txt with a notice line (licence compliance, commit b447f7d). No calculation, input, output value or export of results changes."
+        ],
+        "evidence_impact": "Exact reversal in SOURCE_REVERSALS.json and validation/targeted_fable/replay_amendment.py restores the pinned bytes; any other edit still changes the digest."
       }
     ],
     "validation/binary_global_fit/audit.py": [
@@ -593,6 +603,15 @@
           "Precompute integer observed-pattern/category indices; retain binary per-item gathered log probabilities until that item's physical parameter bits change. Original item loop and summation order, logsumexp, prior, model validation, Richardson Hessians and numerical tolerances unchanged."
         ],
         "evidence_impact": "Exact intermediate and original source reversal checked before push; immutable historical hashes unchanged. Bounded paired saved-point bitwise likelihood/Richardson checks run before all four existing MAP3PL production contracts in automatic CI. No new science/refits beyond the existing two production software fits, no statuses or 699-cell changes. Replay target48 seconds; original deadline60 seconds. New runtime/equality evidence pending execution, never presumed PASS."
+      },
+      {
+        "branch": "fix/pr299-map3pl-one-shot",
+        "from_sha256": "1daf9f5024904d8faa4aafcd637b6ca1773595d7e0174353806fc5e14f6d713b",
+        "to_sha256": "4460f288225009ba74f7cd54727a0e9aa82c05cbcf7e36d9c946ea0365daed07",
+        "changes": [
+          "Discard failed cached full gathers; restore compact original log probabilities. Hoist immutable observation selectors and add fixed logweights in place, preserving each floating-point addition and item order."
+        ],
+        "evidence_impact": "One-shot unchanged four-test production contract. Strict bitwise likelihood and Richardson Hessian equality, independent archived R matrix and original 60-second replay gate required; no status promotion."
       }
     ],
     "tests/test_certification_q123.py": [
@@ -641,6 +660,18 @@
           "Use repo-owned offline exact adapter reversal instead of hashing amended adapter bytes as if they were the historical source. All other sources remain strict raw-byte comparisons."
         ],
         "evidence_impact": "SOURCE_REVERSALS.json restores this guard's original bytes exactly. core.historical_source contains the already documented adapter-only pair, checked against frozen c71a422a7768ddf91544669aad87af30f686baf8 and durable baseline SHA256. No evidence hash, data, scope, KKT/identity/statistical gate or threshold changes; raw source cache invalidation retained. Targeted verification before PR required; no MC or performance/source arithmetic change."
+      }
+    ],
+    "core/equating_ctt.py": [
+      {
+        "from_sha256": "cb7df16a81e4fd8e621d076eb1c3600fb4dc5e17",
+        "to_sha256": "52febcae807af6dbebf6807602b4647eca934af8",
+        "digest": "git blob (sha1)",
+        "branch": "audit/license-provenance-20261215",
+        "changes": [
+          "Comment-only SPDX and upstream-attribution header (equate 2.0.9, GPL-3) prepended under the owner licensing directive of 2026-12-15; no code, estimand or threshold change."
+        ],
+        "evidence_impact": "SOURCE_REVERSALS.json removes exactly this header, restoring the certified bytes (blob cb7df16a…); any other edit still changes the digest. Pinned GA evidence remains bound to the original source."
       }
     ]
   }

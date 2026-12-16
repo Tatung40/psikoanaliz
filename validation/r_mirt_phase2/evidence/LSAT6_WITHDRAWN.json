@@ -1,0 +1,12 @@
+{
+  "status": "WITHDRAWN FROM THE PUBLIC TREE (redistribution rights unverified; licenses/LSAT6_RIGHTS.md)",
+  "authorization": "Owner directive of 2026-12-15 12:03 +03 (PR #299), resolving D8",
+  "history_commit": "8d12ff5271dcd248951933308128af29fb05dc7d",
+  "note": "Not deleted from history (no rewrite). The regression test reads these exact blobs from the git object store and checks both identities.",
+  "files": {
+    "validation/r_mirt_phase2/evidence/lsat6_histogram.csv": {"git_blob": "125db546057efbe2f61fa382367b92d7e3f79149", "sha256": "eba2d2393c297e9fa753dd773fdf53583e4d524bdfe19405812dbca5b2136e72"},
+    "validation/r_mirt_phase2/evidence/lsat6_items.csv": {"git_blob": "597ae7cc8854df59e2b633716567060026abc77c", "sha256": "9ae69ea732440c7d1355c326ab25da3657d9367cee6c00207a1a0c65c13b6ed7"},
+    "validation/r_mirt_phase2/evidence/lsat6_summary.json": {"git_blob": "6b7fb56f379d6c51701e95bde11de83bc5fc684c", "sha256": "a9ab86e592d2cf4bb94f227e4293f1f71eeddda47ddd5755e7c6566c09d10484"},
+    "validation/r_mirt_phase2/evidence/lsat6_wright.json": {"git_blob": "21471ebb1016f05e23adeef78988c2be08742bee", "sha256": "0ed42f466a503f72c8a75e7395b5d95d00fc3b599508993e2248b94dc2df7518"}
+  }
+}

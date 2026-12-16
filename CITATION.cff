@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite this software and the underlying methods and libraries actually used; see REFERENCES.md and THIRD_PARTY_LICENSES.md."
+title: "EserPsychometrics (PsikoAnaliz)"
+type: software
+authors:
+  - family-names: Eser
+    given-names: Mehmet Taha
+repository-code: "https://github.com/Tatung40/psikoanaliz"

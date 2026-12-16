@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# This file is a non-literal adaptation of the R package "kequate", version 1.6.4, file R/kernel.R
+# (functions cdf, PEN, bandwidth.select, eqinv, kequateEG, kequateSG, kequateCB, kequateNEAT_PSE,
+# kequateNEAT_CE), by Björn Andersson <bjoern.h.andersson@gmail.com> (aut, cre; ORCID 0000-0002-9007-2440),
+# Kenny Bränberg (aut) and Marie Wiberg (aut; ORCID 0000-0001-5549-8262); CRAN Date/Publication 2022-04-13,
+# distributed under "GPL-2 | GPL-3" (DESCRIPTION). Source: https://cran.r-project.org/package=kequate
+# (mirror: github.com/cran/kequate tag 1.6.4, commit 4be8d73452922daef21ff1109e63f407ffa3b16b).
+# The package contains no separate copyright statement; copyright is held by its authors.
+# Method: von Davier, A. A., Holland, P. W. & Thayer, D. T. (2004), The Kernel Method of Test Equating,
+# Springer, doi:10.1007/b97446.
+# Modifications: re-expressed in vectorized Python by the EserPsychometrics contributors (2026); PEN2,
+# SEE/SEED and NEC paths omitted; see git history.
+#
+# Licensed under the GNU General Public License version 3 only, electing the GPL-3 option of kequate's
+# "GPL-2 | GPL-3" grant (both options are version-only). [Owner decision D4.]
+# This file is distributed WITHOUT ANY WARRANTY; see the GNU General Public License for details.
+# You should have received a copy of the GNU General Public License along with this program.
+# If not, see <https://www.gnu.org/licenses/>.

@@ -1,3 +1,7 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Mehmet Taha Eser and EserPsychometrics contributors.
+# Uses, as a separately installed library (not copied here): Pingouin 0.6.1 (Raphael Vallat; GPL-3.0-only).
+# The combined program is distributed under GPL-3.0-only; see licenses/DISTRIBUTION_NOTICE.md.
 """Independent Cronbach alpha check and conservative CTT item flags."""
 import numpy as np
 import pandas as pd

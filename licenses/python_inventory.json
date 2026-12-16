@@ -1,0 +1,932 @@
+{
+ "environment": {
+  "python": "3.11.18",
+  "platform": "linux"
+ },
+ "packages": {
+  "altair": {
+   "version": "6.4.0",
+   "declared": "BSD-3-Clause",
+   "declared_basis": "License-Expression",
+   "bundled_component_licenses": [],
+   "effective_expression": "BSD-3-Clause",
+   "license_files": [
+    "altair-6.4.0.dist-info/licenses/LICENSE"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "anyio": {
+   "version": "4.16.0",
+   "declared": "MIT",
+   "declared_basis": "License-Expression",
+   "bundled_component_licenses": [],
+   "effective_expression": "MIT",
+   "license_files": [
+    "anyio-4.16.0.dist-info/licenses/LICENSE"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "attrs": {
+   "version": "26.1.0",
+   "declared": "MIT",
+   "declared_basis": "License-Expression",
+   "bundled_component_licenses": [],
+   "effective_expression": "MIT",
+   "license_files": [
+    "attrs-26.1.0.dist-info/licenses/LICENSE"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "certifi": {
+   "version": "2026.11.20",
+   "declared": "MPL-2.0",
+   "declared_basis": "License field (strict SPDX)",
+   "bundled_component_licenses": [],
+   "effective_expression": "MPL-2.0",
+   "license_files": [
+    "certifi-2026.11.20.dist-info/licenses/LICENSE"
+   ],
+   "status": "APPROVED",
+   "direct": false
+  },
+  "charset-normalizer": {
+   "version": "3.5.3",
+   "declared": "MIT",
+   "declared_basis": "License field (strict SPDX)",
+   "bundled_component_licenses": [],
+   "effective_expression": "MIT",
+   "license_files": [
+    "charset_normalizer-3.5.3.dist-info/licenses/LICENSE"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "click": {
+   "version": "8.5.1",
+   "declared": "BSD-3-Clause",
+   "declared_basis": "License-Expression",
+   "bundled_component_licenses": [],
+   "effective_expression": "BSD-3-Clause",
+   "license_files": [
+    "click-8.5.1.dist-info/licenses/LICENSE.txt"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "cloudpickle": {
+   "version": "3.1.3",
+   "declared": "BSD-3-Clause",
+   "declared_basis": "License-Expression",
+   "bundled_component_licenses": [],
+   "effective_expression": "BSD-3-Clause",
+   "license_files": [
+    "cloudpickle-3.1.3.dist-info/licenses/LICENSE"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "contourpy": {
+   "version": "1.3.3",
+   "declared": "BSD-3-Clause",
+   "declared_basis": "manual SPDX (pinned version + licence-file hash)",
+   "bundled_component_licenses": [],
+   "effective_expression": "BSD-3-Clause",
+   "license_files": [
+    "contourpy-1.3.3.dist-info/LICENSE"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "cycler": {
+   "version": "0.12.1",
+   "declared": "BSD-3-Clause",
+   "declared_basis": "manual SPDX (pinned version + licence-file hash)",
+   "bundled_component_licenses": [],
+   "effective_expression": "BSD-3-Clause",
+   "license_files": [
+    "cycler-0.12.1.dist-info/LICENSE"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "et-xmlfile": {
+   "version": "2.0.0",
+   "declared": "MIT",
+   "declared_basis": "License field (strict SPDX)",
+   "bundled_component_licenses": [],
+   "effective_expression": "MIT",
+   "license_files": [
+    "et_xmlfile-2.0.0.dist-info/LICENCE.python",
+    "et_xmlfile-2.0.0.dist-info/LICENCE.rst"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "fonttools": {
+   "version": "4.69.1",
+   "declared": "MIT",
+   "declared_basis": "License field (strict SPDX)",
+   "bundled_component_licenses": [],
+   "effective_expression": "MIT",
+   "license_files": [
+    "fonttools-4.69.1.dist-info/licenses/LICENSE",
+    "fonttools-4.69.1.dist-info/licenses/LICENSE.external"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "formulaic": {
+   "version": "1.2.2",
+   "declared": "MIT",
+   "declared_basis": "License-Expression",
+   "bundled_component_licenses": [],
+   "effective_expression": "MIT",
+   "license_files": [
+    "formulaic-1.2.2.dist-info/licenses/LICENSE"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "generalizit": {
+   "version": "0.1.2",
+   "declared": "MIT",
+   "declared_basis": "manual SPDX (pinned version + licence-file hash)",
+   "bundled_component_licenses": [],
+   "effective_expression": "MIT",
+   "license_files": [
+    "generalizit-0.1.2.dist-info/licenses/LICENSE"
+   ],
+   "status": "ALLOWED",
+   "direct": true
+  },
+  "h11": {
+   "version": "0.16.0",
+   "declared": "MIT",
+   "declared_basis": "License field (strict SPDX)",
+   "bundled_component_licenses": [],
+   "effective_expression": "MIT",
+   "license_files": [
+    "h11-0.16.0.dist-info/licenses/LICENSE.txt"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "idna": {
+   "version": "3.22",
+   "declared": "BSD-3-Clause",
+   "declared_basis": "License-Expression",
+   "bundled_component_licenses": [],
+   "effective_expression": "BSD-3-Clause",
+   "license_files": [
+    "idna-3.22.dist-info/licenses/LICENSE.md"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "iniconfig": {
+   "version": "2.3.1",
+   "declared": "MIT",
+   "declared_basis": "License-Expression",
+   "bundled_component_licenses": [],
+   "effective_expression": "MIT",
+   "license_files": [
+    "iniconfig-2.3.1.dist-info/licenses/LICENSE"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "interface-meta": {
+   "version": "2.0.1",
+   "declared": "MIT",
+   "declared_basis": "License field (strict SPDX)",
+   "bundled_component_licenses": [],
+   "effective_expression": "MIT",
+   "license_files": [
+    "interface_meta-2.0.1.dist-info/licenses/LICENSE"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "itsdangerous": {
+   "version": "2.2.0",
+   "declared": "BSD-3-Clause",
+   "declared_basis": "manual SPDX (pinned version + licence-file hash)",
+   "bundled_component_licenses": [],
+   "effective_expression": "BSD-3-Clause",
+   "license_files": [
+    "itsdangerous-2.2.0.dist-info/LICENSE.txt"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "jinja2": {
+   "version": "3.1.6",
+   "declared": "BSD-3-Clause",
+   "declared_basis": "manual SPDX (pinned version + licence-file hash)",
+   "bundled_component_licenses": [],
+   "effective_expression": "BSD-3-Clause",
+   "license_files": [
+    "jinja2-3.1.6.dist-info/licenses/LICENSE.txt"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "joblib": {
+   "version": "1.6.0",
+   "declared": "BSD-3-Clause",
+   "declared_basis": "License-Expression",
+   "bundled_component_licenses": [],
+   "effective_expression": "BSD-3-Clause",
+   "license_files": [
+    "joblib-1.6.0.dist-info/licenses/LICENSE.txt"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "jsonschema": {
+   "version": "4.26.0",
+   "declared": "MIT",
+   "declared_basis": "License-Expression",
+   "bundled_component_licenses": [],
+   "effective_expression": "MIT",
+   "license_files": [
+    "jsonschema-4.26.0.dist-info/licenses/COPYING"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "jsonschema-specifications": {
+   "version": "2025.9.1",
+   "declared": "MIT",
+   "declared_basis": "License-Expression",
+   "bundled_component_licenses": [],
+   "effective_expression": "MIT",
+   "license_files": [
+    "jsonschema_specifications-2025.9.1.dist-info/licenses/COPYING"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "kiwisolver": {
+   "version": "1.5.1",
+   "declared": "BSD-3-Clause",
+   "declared_basis": "manual SPDX (pinned version + licence-file hash)",
+   "bundled_component_licenses": [],
+   "effective_expression": "BSD-3-Clause",
+   "license_files": [
+    "kiwisolver-1.5.1.dist-info/licenses/LICENSE"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "krippendorff": {
+   "version": "0.9.0",
+   "declared": "GPL-3.0-or-later",
+   "declared_basis": "License-Expression",
+   "bundled_component_licenses": [],
+   "effective_expression": "GPL-3.0-or-later",
+   "license_files": [
+    "krippendorff-0.9.0.dist-info/licenses/LICENSE.txt"
+   ],
+   "status": "APPROVED",
+   "direct": true
+  },
+  "lxml": {
+   "version": "6.2.1",
+   "declared": "BSD-3-Clause",
+   "declared_basis": "License field (strict SPDX)",
+   "bundled_component_licenses": [],
+   "effective_expression": "BSD-3-Clause",
+   "license_files": [
+    "lxml-6.2.1.dist-info/licenses/LICENSE.txt",
+    "lxml-6.2.1.dist-info/licenses/LICENSES.txt"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "markupsafe": {
+   "version": "3.0.4",
+   "declared": "BSD-3-Clause",
+   "declared_basis": "License-Expression",
+   "bundled_component_licenses": [],
+   "effective_expression": "BSD-3-Clause",
+   "license_files": [
+    "markupsafe-3.0.4.dist-info/licenses/LICENSE.txt"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "matplotlib": {
+   "version": "3.11.2",
+   "declared": "LicenseRef-Matplotlib",
+   "declared_basis": "manual SPDX (pinned version + licence-file hash)",
+   "bundled_component_licenses": [
+    "Apache-2.0",
+    "Bitstream-Charter",
+    "CC0-1.0",
+    "FTL OR GPL-2.0-or-later",
+    "LicenseRef-BaKoMa-Fonts",
+    "LicenseRef-Matplotlib-gist-yorick-colormaps",
+    "MIT",
+    "MIT-Modern-Variant",
+    "OFL-1.1",
+    "Qhull"
+   ],
+   "effective_expression": "LicenseRef-Matplotlib AND Apache-2.0 AND Bitstream-Charter AND CC0-1.0 AND (FTL OR GPL-2.0-or-later) AND LicenseRef-BaKoMa-Fonts AND LicenseRef-Matplotlib-gist-yorick-colormaps AND MIT AND MIT-Modern-Variant AND OFL-1.1 AND Qhull",
+   "license_files": [
+    "matplotlib-3.11.2.dist-info/LICENSE",
+    "matplotlib/mpl-data/fonts/ttf/LICENSE_DEJAVU",
+    "matplotlib/mpl-data/fonts/ttf/LICENSE_STIX"
+   ],
+   "status": "APPROVED",
+   "direct": true
+  },
+  "mirt": {
+   "version": "1.2.0",
+   "declared": "MIT",
+   "declared_basis": "License field (strict SPDX)",
+   "bundled_component_licenses": [],
+   "effective_expression": "MIT",
+   "license_files": [
+    "mirt-1.2.0.dist-info/licenses/LICENSE"
+   ],
+   "status": "ALLOWED",
+   "direct": true
+  },
+  "narwhals": {
+   "version": "2.31.0",
+   "declared": "MIT",
+   "declared_basis": "License-Expression",
+   "bundled_component_licenses": [],
+   "effective_expression": "MIT",
+   "license_files": [
+    "narwhals-2.31.0.dist-info/licenses/LICENSE.md"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "numpy": {
+   "version": "2.4.6",
+   "declared": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+   "declared_basis": "License-Expression",
+   "bundled_component_licenses": [
+    "BSD-3-Clause",
+    "BSD-3-Clause-Open-MPI",
+    "GPL-3.0-or-later WITH GCC-exception-3.1",
+    "LGPL-2.1-or-later"
+   ],
+   "effective_expression": "(BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0) AND BSD-3-Clause AND BSD-3-Clause-Open-MPI AND GPL-3.0-or-later WITH GCC-exception-3.1 AND LGPL-2.1-or-later",
+   "license_files": [
+    "numpy-2.4.6.dist-info/licenses/LICENSE.txt",
+    "numpy-2.4.6.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt",
+    "numpy-2.4.6.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING",
+    "numpy-2.4.6.dist-info/licenses/numpy/_core/src/highway/LICENSE",
+    "numpy-2.4.6.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt",
+    "numpy-2.4.6.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
+    "numpy-2.4.6.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE",
+    "numpy-2.4.6.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md",
+    "numpy-2.4.6.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt",
+    "numpy-2.4.6.dist-info/licenses/numpy/ma/LICENSE",
+    "numpy-2.4.6.dist-info/licenses/numpy/random/LICENSE.md",
+    "numpy-2.4.6.dist-info/licenses/numpy/random/src/distributions/LICENSE.md",
+    "numpy-2.4.6.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md",
+    "numpy-2.4.6.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md",
+    "numpy-2.4.6.dist-info/licenses/numpy/random/src/philox/LICENSE.md",
+    "numpy-2.4.6.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md",
+    "numpy-2.4.6.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md",
+    "numpy/_core/include/numpy/random/LICENSE.txt",
+    "numpy/ma/LICENSE",
+    "numpy/random/LICENSE.md"
+   ],
+   "status": "APPROVED",
+   "direct": true
+  },
+  "openpyxl": {
+   "version": "3.1.5",
+   "declared": "MIT",
+   "declared_basis": "License field (strict SPDX)",
+   "bundled_component_licenses": [],
+   "effective_expression": "MIT",
+   "license_files": [
+    "openpyxl-3.1.5.dist-info/LICENCE.rst"
+   ],
+   "status": "ALLOWED",
+   "direct": true
+  },
+  "packaging": {
+   "version": "26.4",
+   "declared": "Apache-2.0 OR BSD-2-Clause",
+   "declared_basis": "License-Expression",
+   "bundled_component_licenses": [],
+   "effective_expression": "Apache-2.0 OR BSD-2-Clause",
+   "license_files": [
+    "packaging-26.4.dist-info/licenses/LICENSE",
+    "packaging-26.4.dist-info/licenses/LICENSE.APACHE",
+    "packaging-26.4.dist-info/licenses/LICENSE.BSD"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "pandas": {
+   "version": "3.1.2",
+   "declared": "BSD-3-Clause",
+   "declared_basis": "License-Expression",
+   "bundled_component_licenses": [],
+   "effective_expression": "BSD-3-Clause",
+   "license_files": [
+    "pandas-3.1.2.dist-info/licenses/LICENSE",
+    "pandas-3.1.2.dist-info/licenses/LICENSES/BOTTLENECK_LICENCE",
+    "pandas-3.1.2.dist-info/licenses/LICENSES/DATEUTIL_LICENSE",
+    "pandas-3.1.2.dist-info/licenses/LICENSES/HAVEN_LICENSE",
+    "pandas-3.1.2.dist-info/licenses/LICENSES/KLIB_LICENSE",
+    "pandas-3.1.2.dist-info/licenses/LICENSES/MUSL_LICENSE",
+    "pandas-3.1.2.dist-info/licenses/LICENSES/NUMPY_LICENSE",
+    "pandas-3.1.2.dist-info/licenses/LICENSES/PACKAGING_LICENSE",
+    "pandas-3.1.2.dist-info/licenses/LICENSES/PSF_LICENSE",
+    "pandas-3.1.2.dist-info/licenses/LICENSES/PYPERCLIP_LICENSE",
+    "pandas-3.1.2.dist-info/licenses/LICENSES/PYUPGRADE_LICENSE",
+    "pandas-3.1.2.dist-info/licenses/LICENSES/SAS7BDAT_LICENSE",
+    "pandas-3.1.2.dist-info/licenses/LICENSES/STATSBASE_JL_LICENSE",
+    "pandas-3.1.2.dist-info/licenses/LICENSES/ULTRAJSON_LICENSE",
+    "pandas-3.1.2.dist-info/licenses/LICENSES/XSIMD_LICENSE",
+    "pandas-3.1.2.dist-info/licenses/subprojects/fast_float-8.2.10/LICENSE-APACHE",
+    "pandas-3.1.2.dist-info/licenses/subprojects/fast_float-8.2.10/LICENSE-BOOST",
+    "pandas-3.1.2.dist-info/licenses/subprojects/fast_float-8.2.10/LICENSE-MIT"
+   ],
+   "status": "ALLOWED",
+   "direct": true
+  },
+  "pandas-flavor": {
+   "version": "0.8.1",
+   "declared": "MIT",
+   "declared_basis": "License field (strict SPDX)",
+   "bundled_component_licenses": [],
+   "effective_expression": "MIT",
+   "license_files": [
+    "pandas_flavor-0.8.1.dist-info/licenses/LICENSE"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "patsy": {
+   "version": "1.0.3",
+   "declared": "BSD-2-Clause AND PSF-2.0",
+   "declared_basis": "manual SPDX (pinned version + licence-file hash)",
+   "bundled_component_licenses": [],
+   "effective_expression": "BSD-2-Clause AND PSF-2.0",
+   "license_files": [
+    "patsy-1.0.3.dist-info/licenses/LICENSE.txt"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "pillow": {
+   "version": "13.0.0",
+   "declared": "MIT-CMU",
+   "declared_basis": "License-Expression",
+   "bundled_component_licenses": [],
+   "effective_expression": "MIT-CMU",
+   "license_files": [
+    "pillow-13.0.0.dist-info/licenses/LICENSE"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "pingouin": {
+   "version": "0.6.1",
+   "declared": "GPL-3.0",
+   "declared_basis": "License field (strict SPDX)",
+   "bundled_component_licenses": [],
+   "effective_expression": "GPL-3.0-only",
+   "license_files": [
+    "pingouin-0.6.1.dist-info/licenses/LICENSE"
+   ],
+   "status": "APPROVED",
+   "direct": true
+  },
+  "plotly": {
+   "version": "7.2.0",
+   "declared": "MIT",
+   "declared_basis": "License-Expression",
+   "bundled_component_licenses": [],
+   "effective_expression": "MIT",
+   "license_files": [
+    "../../../share/jupyter/labextensions/jupyterlab-plotly/static/third-party-licenses.json",
+    "plotly-7.2.0.dist-info/licenses/LICENSE.txt",
+    "plotly/labextension/static/third-party-licenses.json"
+   ],
+   "status": "ALLOWED",
+   "direct": true
+  },
+  "pluggy": {
+   "version": "1.7.0",
+   "declared": "MIT",
+   "declared_basis": "License field (strict SPDX)",
+   "bundled_component_licenses": [],
+   "effective_expression": "MIT",
+   "license_files": [
+    "pluggy-1.7.0.dist-info/licenses/LICENSE"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "protobuf": {
+   "version": "7.37.0",
+   "declared": "BSD-3-Clause",
+   "declared_basis": "License field (strict SPDX)",
+   "bundled_component_licenses": [],
+   "effective_expression": "BSD-3-Clause",
+   "license_files": [
+    "protobuf-7.37.0.dist-info/LICENSE"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "pyarrow": {
+   "version": "26.0.1",
+   "declared": "Apache-2.0",
+   "declared_basis": "License-Expression",
+   "bundled_component_licenses": [
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "LicenseRef-pyarrow-bundled-unidentified-BSD-style",
+    "MIT",
+    "ZPL-2.1"
+   ],
+   "effective_expression": "Apache-2.0 AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND LicenseRef-pyarrow-bundled-unidentified-BSD-style AND MIT AND ZPL-2.1",
+   "license_files": [
+    "pyarrow-26.0.1.dist-info/licenses/LICENSE.txt",
+    "pyarrow-26.0.1.dist-info/licenses/NOTICE.txt"
+   ],
+   "status": "APPROVED",
+   "direct": false
+  },
+  "pydeck": {
+   "version": "0.9.4",
+   "declared": "Apache-2.0",
+   "declared_basis": "manual SPDX (pinned version + licence-file hash)",
+   "bundled_component_licenses": [],
+   "effective_expression": "Apache-2.0",
+   "license_files": [
+    "pydeck-0.9.4.dist-info/licenses/LICENSE.txt"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "pygments": {
+   "version": "2.21.0",
+   "declared": "BSD-2-Clause",
+   "declared_basis": "License-Expression",
+   "bundled_component_licenses": [],
+   "effective_expression": "BSD-2-Clause",
+   "license_files": [
+    "pygments-2.21.0.dist-info/licenses/LICENSE"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "pyparsing": {
+   "version": "3.3.3",
+   "declared": "MIT",
+   "declared_basis": "License-Expression",
+   "bundled_component_licenses": [],
+   "effective_expression": "MIT",
+   "license_files": [
+    "pyparsing-3.3.3.dist-info/licenses/LICENSE"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "pytest": {
+   "version": "9.2.0",
+   "declared": "MIT",
+   "declared_basis": "License-Expression",
+   "bundled_component_licenses": [],
+   "effective_expression": "MIT",
+   "license_files": [
+    "pytest-9.2.0.dist-info/licenses/LICENSE"
+   ],
+   "status": "ALLOWED",
+   "direct": true
+  },
+  "python-dateutil": {
+   "version": "4.0.0",
+   "declared": "BSD-3-Clause",
+   "declared_basis": "License-Expression",
+   "bundled_component_licenses": [],
+   "effective_expression": "BSD-3-Clause",
+   "license_files": [
+    "python_dateutil-4.0.0.dist-info/licenses/LICENSE"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "python-docx": {
+   "version": "1.2.0",
+   "declared": "MIT",
+   "declared_basis": "License field (strict SPDX)",
+   "bundled_component_licenses": [],
+   "effective_expression": "MIT",
+   "license_files": [
+    "python_docx-1.2.0.dist-info/licenses/LICENSE"
+   ],
+   "status": "ALLOWED",
+   "direct": true
+  },
+  "python-multipart": {
+   "version": "0.0.34",
+   "declared": "Apache-2.0",
+   "declared_basis": "License-Expression",
+   "bundled_component_licenses": [],
+   "effective_expression": "Apache-2.0",
+   "license_files": [
+    "python_multipart-0.0.34.dist-info/licenses/LICENSE.txt"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "pyyaml": {
+   "version": "6.0.5",
+   "declared": "MIT",
+   "declared_basis": "License field (strict SPDX)",
+   "bundled_component_licenses": [],
+   "effective_expression": "MIT",
+   "license_files": [
+    "pyyaml-6.0.5.dist-info/licenses/LICENSE"
+   ],
+   "status": "ALLOWED",
+   "direct": true
+  },
+  "raschpy": {
+   "version": "1.4.0",
+   "declared": "Apache-2.0",
+   "declared_basis": "manual SPDX (pinned version + licence-file hash)",
+   "bundled_component_licenses": [],
+   "effective_expression": "Apache-2.0",
+   "license_files": [
+    "raschpy-1.4.0.dist-info/licenses/LICENSE"
+   ],
+   "status": "ALLOWED",
+   "direct": true
+  },
+  "referencing": {
+   "version": "0.37.0",
+   "declared": "MIT",
+   "declared_basis": "License-Expression",
+   "bundled_component_licenses": [],
+   "effective_expression": "MIT",
+   "license_files": [
+    "referencing-0.37.0.dist-info/licenses/COPYING"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "requests": {
+   "version": "2.34.2",
+   "declared": "Apache-2.0",
+   "declared_basis": "License field (strict SPDX)",
+   "bundled_component_licenses": [],
+   "effective_expression": "Apache-2.0",
+   "license_files": [
+    "requests-2.34.2.dist-info/licenses/LICENSE",
+    "requests-2.34.2.dist-info/licenses/NOTICE"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "rpds-py": {
+   "version": "2026.9.1",
+   "declared": "MIT",
+   "declared_basis": "License-Expression",
+   "bundled_component_licenses": [],
+   "effective_expression": "MIT",
+   "license_files": [
+    "rpds_py-2026.9.1.dist-info/licenses/LICENSE"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "scikit-learn": {
+   "version": "1.9.1",
+   "declared": "BSD-3-Clause",
+   "declared_basis": "License-Expression",
+   "bundled_component_licenses": [],
+   "effective_expression": "BSD-3-Clause",
+   "license_files": [
+    "scikit_learn-1.9.1.dist-info/licenses/COPYING",
+    "sklearn/externals/array_api_compat/LICENSE",
+    "sklearn/externals/array_api_extra/LICENSE"
+   ],
+   "status": "ALLOWED",
+   "direct": true
+  },
+  "scipy": {
+   "version": "1.17.1",
+   "declared": "BSD-3-Clause",
+   "declared_basis": "manual SPDX (pinned version + licence-file hash)",
+   "bundled_component_licenses": [
+    "BSD-3-Clause",
+    "BSD-3-Clause-Open-MPI",
+    "GPL-3.0-or-later WITH GCC-exception-3.1",
+    "LGPL-2.1-or-later"
+   ],
+   "effective_expression": "BSD-3-Clause AND BSD-3-Clause AND BSD-3-Clause-Open-MPI AND GPL-3.0-or-later WITH GCC-exception-3.1 AND LGPL-2.1-or-later",
+   "license_files": [
+    "scipy-1.17.1.dist-info/LICENSE.txt",
+    "scipy/_lib/_uarray/LICENSE",
+    "scipy/fft/_pocketfft/LICENSE.md",
+    "scipy/integrate/LICENSE_DOP",
+    "scipy/spatial/qhull_src/COPYING_QHULL.txt"
+   ],
+   "status": "APPROVED",
+   "direct": true
+  },
+  "seaborn": {
+   "version": "0.13.2",
+   "declared": "BSD-3-Clause",
+   "declared_basis": "manual SPDX (pinned version + licence-file hash)",
+   "bundled_component_licenses": [],
+   "effective_expression": "BSD-3-Clause",
+   "license_files": [
+    "seaborn-0.13.2.dist-info/LICENSE.md"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "starlette": {
+   "version": "1.10.0",
+   "declared": "BSD-3-Clause",
+   "declared_basis": "License-Expression",
+   "bundled_component_licenses": [],
+   "effective_expression": "BSD-3-Clause",
+   "license_files": [
+    "starlette-1.10.0.dist-info/licenses/LICENSE.md"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "statsmodels": {
+   "version": "0.15.0",
+   "declared": "BSD-3-Clause",
+   "declared_basis": "License-Expression",
+   "bundled_component_licenses": [],
+   "effective_expression": "BSD-3-Clause",
+   "license_files": [
+    "statsmodels-0.15.0.dist-info/licenses/LICENSE.txt",
+    "statsmodels/multivariate/factor_rotation/LICENSE.txt",
+    "statsmodels/stats/libqsturng/LICENSE.txt",
+    "statsmodels/tsa/statespace/tests/results/frbny_nowcast/Nowcasting/LICENSE"
+   ],
+   "status": "ALLOWED",
+   "direct": true
+  },
+  "streamlit": {
+   "version": "1.68.0",
+   "declared": "Apache-2.0",
+   "declared_basis": "License-Expression",
+   "bundled_component_licenses": [],
+   "effective_expression": "Apache-2.0",
+   "license_files": [],
+   "status": "ALLOWED",
+   "direct": true
+  },
+  "tabulate": {
+   "version": "0.10.0",
+   "declared": "MIT",
+   "declared_basis": "License-Expression",
+   "bundled_component_licenses": [],
+   "effective_expression": "MIT",
+   "license_files": [
+    "tabulate-0.10.0.dist-info/licenses/LICENSE"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "threadpoolctl": {
+   "version": "3.8.0",
+   "declared": "BSD-3-Clause",
+   "declared_basis": "License-Expression",
+   "bundled_component_licenses": [],
+   "effective_expression": "BSD-3-Clause",
+   "license_files": [
+    "threadpoolctl-3.8.0.dist-info/licenses/LICENSE"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "typing-extensions": {
+   "version": "4.16.0",
+   "declared": "PSF-2.0",
+   "declared_basis": "License-Expression",
+   "bundled_component_licenses": [],
+   "effective_expression": "PSF-2.0",
+   "license_files": [
+    "typing_extensions-4.16.0.dist-info/licenses/LICENSE"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "tzdata": {
+   "version": "2026.6",
+   "declared": "Apache-2.0",
+   "declared_basis": "License field (strict SPDX)",
+   "bundled_component_licenses": [],
+   "effective_expression": "Apache-2.0",
+   "license_files": [
+    "tzdata-2026.6.dist-info/licenses/LICENSE",
+    "tzdata-2026.6.dist-info/licenses/licenses/LICENSE_APACHE"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "urllib3": {
+   "version": "2.8.0",
+   "declared": "MIT",
+   "declared_basis": "License-Expression",
+   "bundled_component_licenses": [],
+   "effective_expression": "MIT",
+   "license_files": [
+    "urllib3-2.8.0.dist-info/licenses/LICENSE.txt"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "uvicorn": {
+   "version": "0.57.0",
+   "declared": "BSD-3-Clause",
+   "declared_basis": "License-Expression",
+   "bundled_component_licenses": [],
+   "effective_expression": "BSD-3-Clause",
+   "license_files": [
+    "uvicorn-0.57.0.dist-info/licenses/LICENSE.md"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "watchdog": {
+   "version": "7.1.1",
+   "declared": "Apache-2.0",
+   "declared_basis": "License field (strict SPDX)",
+   "bundled_component_licenses": [],
+   "effective_expression": "Apache-2.0",
+   "license_files": [
+    "watchdog-7.1.1.dist-info/licenses/COPYING",
+    "watchdog-7.1.1.dist-info/licenses/LICENSE"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "websockets": {
+   "version": "17.4",
+   "declared": "BSD-3-Clause",
+   "declared_basis": "License-Expression",
+   "bundled_component_licenses": [],
+   "effective_expression": "BSD-3-Clause",
+   "license_files": [
+    "websockets-17.4.dist-info/licenses/LICENSE"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "wrapt": {
+   "version": "2.5.2",
+   "declared": "BSD-2-Clause",
+   "declared_basis": "License-Expression",
+   "bundled_component_licenses": [],
+   "effective_expression": "BSD-2-Clause",
+   "license_files": [
+    "wrapt-2.5.2.dist-info/licenses/LICENSE"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "xarray": {
+   "version": "2026.9.0",
+   "declared": "Apache-2.0",
+   "declared_basis": "License-Expression",
+   "bundled_component_licenses": [],
+   "effective_expression": "Apache-2.0",
+   "license_files": [
+    "xarray-2026.9.0.dist-info/licenses/LICENSE"
+   ],
+   "status": "ALLOWED",
+   "direct": false
+  },
+  "xlsxwriter": {
+   "version": "3.3.6",
+   "declared": "BSD-2-Clause",
+   "declared_basis": "License-Expression",
+   "bundled_component_licenses": [],
+   "effective_expression": "BSD-2-Clause",
+   "license_files": [
+    "xlsxwriter-3.3.6.dist-info/licenses/LICENSE.txt"
+   ],
+   "status": "ALLOWED",
+   "direct": true
+  }
+ }
+}

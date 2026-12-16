@@ -1,0 +1,2 @@
+Retrieved verbatim from github.com/streamlit/streamlit tag 1.68.0 (commit 0dfc24a6baaf9740d73d1c05cc0818215be2f89b): NOTICES (third-party notices for the frontend bundle, 430 entries), LICENSE (Apache-2.0) and font licences. The 1.68.0 wheel ships none of these files.
+Copyleft mentions in NOTICES: elkjs (EPL-2.0 with GPL-3.0-or-later as secondary licence), jszip (MIT OR GPL-3.0-or-later), and MPL-2.0 text.

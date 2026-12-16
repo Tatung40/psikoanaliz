@@ -1,0 +1,56 @@
+{
+ "note": "Manually verified evidence for records left UNRESOLVED by the automatic passes. CURATED-VERIFIED cites an exact writer line, current or historical (path@commit:line). CURATED-DOCUMENTED cites only a project document or protocol hash; no writer line is retained. Both are project-produced outputs of project code; neither is a third-party rights clearance.",
+ "entries": [
+  {
+   "glob": "validation/evidence/p5_browser/poly_ordinal.csv",
+   "tier": "CURATED-VERIFIED",
+   "override": true,
+   "evidence": "validation/browser_e2e_polytomous_dif.py:185-189,253 (ordinal_data: default_rng(seed); to_csv poly_ordinal.csv); external tag was a name false positive"
+  },
+  {
+   "glob": "tests/fixtures/mirt/[di][at]*_*.csv",
+   "tier": "CURATED-VERIFIED",
+   "evidence": "scripts/make_mirt_fixtures.py@e0f58ef:55-57 and @9373803:68-69 (simulate_irt(seed=SEED); to_csv data_{case}/items_{case}); script deleted in 5020c5d"
+  },
+  {
+   "glob": "validation-output/mirt-core/software/*/results.*",
+   "tier": "CURATED-VERIFIED",
+   "evidence": "tests/test_mirt_core_production.py:14,70 (OUT=validation-output/mirt-core/software; write_bytes results.<ext>)"
+  },
+  {
+   "glob": "validation/lord_rasch_free_scale/results/*/python_*_parameters.csv",
+   "tier": "CURATED-VERIFIED",
+   "evidence": "validation/lord_rasch_free_scale/compare.py:43 (to_csv python_{g}_parameters.csv)"
+  },
+  {
+   "glob": "validation/lord_rasch_free_scale/results/*/r_*_parameters.csv",
+   "tier": "CURATED-VERIFIED",
+   "evidence": "validation/lord_rasch_free_scale/reference.R:65 (emit r_{g}_parameters.csv)"
+  },
+  {
+   "glob": "validation/lord_rasch_free_scale/results/wide/*/r_*_parameters.csv",
+   "tier": "CURATED-VERIFIED",
+   "evidence": "validation/lord_rasch_free_scale/reference.R:65 (emit r_{g}_parameters.csv)"
+  },
+  {
+   "glob": "validation/upstream_audit/u12/submission/evidence/battery_*.rds",
+   "tier": "CURATED-VERIFIED",
+   "evidence": "validation/upstream_audit/u12/submission/battery_optim.R:2,34 (saveRDS to commandArgs out.rds)"
+  },
+  {
+   "glob": "validation/dif_classical_r/ordinal_dif078.csv",
+   "tier": "CURATED-DOCUMENTED",
+   "evidence": "validation/dif_classical_r/PROTOCOL.json:13-15 sha256 f20af1d2... matches file; source core.example_datasets dif_078 (deterministic example)"
+  },
+  {
+   "glob": "validation/four_pl_rescue/metadata_*.csv",
+   "tier": "CURATED-DOCUMENTED",
+   "evidence": "validation/four_pl_rescue/RESULT.md:6 (R mirt 1.48 run metadata); writer script not retained"
+  },
+  {
+   "glob": "validation/evidence/p5_browser*/**",
+   "tier": "CURATED-DOCUMENTED",
+   "evidence": "validation/MTK_PR62_CLAUDE_AUDIT.md:14 real-browser E2E; validation/browser_e2e_polytomous_dif.py:175-181 saves app downloads under suggested_filename; exact filename emission not confirmed"
+  }
+ ]
+}
