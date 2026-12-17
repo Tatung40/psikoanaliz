@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "protocol": "https://github.com/Tatung40/psikoanaliz/blob/06763715e9a1da35026781003027130d4678a381/validation/four_numerical_grok/PROTOCOL.json",
+  "run": 50145379361,
+  "artifact": 17156694122,
+  "artifact_sha256": "034e49b58550da4a2eadef257686d7e020e61d958eaba976f9aabe47a8c115b4",
+  "targets": [
+    "h699:a7e96ba1baf141f7e781",
+    "h699:5a2aa8815711a2d2f930"
+  ],
+  "passed": false,
+  "score_per_person": 0.0000035371609136524523,
+  "score_gate": 0.00001,
+  "logLik": -15586.80620743717,
+  "failed_slope": {
+    "item": 11,
+    "free_category_coordinate": 1,
+    "value": 6.963828582659804,
+    "strict_absolute_limit": 4.9999
+  },
+  "max_absolute_intercept": 1.98495696416698,
+  "accepted_newton_steps": 4,
+  "native_point_CPU_seconds": 94.077487931,
+  "aggregate_MNRM_CPU_seconds": 94.578696,
+  "R_information_executed": false,
+  "final_information_executed": false,
+  "new_calibrations_in_this_review": 0,
+  "verdict": "The recorded unboxed point meets the original score gate but fails the original strict slope-interior admission. No final information, covariance, SE or independent R comparison was produced. Both original numerical statuses remain unchanged. This does not prove global nonexistence of another stationary point. No repeat or threshold relaxation was performed in this review.",
+  "preserve": [
+    "MASTER_THIRD_NOMINAL_FAILURE.json",
+    "MNRM3D_INSTANCE_FAILURE.json"
+  ],
+  "objective_score_evaluations": 605
+}

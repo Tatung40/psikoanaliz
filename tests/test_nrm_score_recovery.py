@@ -48,4 +48,15 @@ class TestNRMScore(unittest.TestCase):
   self.assertEqual(d["counts_after"]["REQUIRES NUMERICAL VALIDATION"],2)
   self.assertEqual(d["counts_after"]["REQUIRES INFERENTIAL VALIDATION"],101)
   self.assertEqual({c["stable_cell_id"] for c in d["cells"] if "before_nrm_score" in c},set(TARGETS.values()))
+ def test_canonical_guard_rejects_other_changes(self):
+  from validation.global_output_closure.nrm_score_inventory import verify_transition
+  verify_transition()
+  raw=(G/"MASTER_INVENTORY.json").read_bytes()
+  d=json.loads(raw);d["cells"][0]["reason"]+=" altered"
+  with self.assertRaises(AssertionError):
+   verify_transition(json_bytes=(json.dumps(d,ensure_ascii=False,indent=2)+"\n").encode())
+  with self.assertRaises(AssertionError):
+   verify_transition(csv_bytes=(G/"MASTER_INVENTORY.csv").read_bytes()+b" ")
+  with self.assertRaises(AssertionError):
+   verify_transition(evidence_bytes=(G/"NRM_SCORE_EVIDENCE.json").read_bytes()+b" ")
 if __name__=="__main__":unittest.main()

@@ -47,5 +47,43 @@ def emit(d,records):
   (HERE/n).write_text(json.dumps(v,ensure_ascii=False,indent=2)+"\n")
  with (HERE/"MASTER_INVENTORY.csv").open("w",newline="",encoding="utf-8-sig") as f:
   w=csv.DictWriter(f,fieldnames=list(dict.fromkeys(k for c in d["cells"] for k in c)));w.writeheader();w.writerows(d["cells"])
+
+# Preserve the original bytes and admit only the evidence-gated canonical delta.
+def verify_transition(json_bytes=None,csv_bytes=None,evidence_bytes=None,records_bytes=None):
+ import copy,hashlib,io
+ def payload(value,name):
+  return (HERE/name).read_bytes() if value is None else value
+ def blob(data):
+  return hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()
+ def encode(d):
+  return (json.dumps(d,ensure_ascii=False,indent=2)+"\n").encode()
+ def csv_encode(d):
+  stream=io.StringIO(newline="")
+  w=csv.DictWriter(stream,fieldnames=list(dict.fromkeys(k for c in d["cells"] for k in c)))
+  w.writeheader();w.writerows(d["cells"])
+  return stream.getvalue().encode("utf-8-sig")
+ raw=payload(json_bytes,"MASTER_INVENTORY.json")
+ csv_raw=payload(csv_bytes,"MASTER_INVENTORY.csv")
+ evidence=payload(evidence_bytes,"NRM_SCORE_EVIDENCE.json")
+ records_raw=payload(records_bytes,"NRM_SCORE_RECOVERED_CELLS.json")
+ assert blob(evidence)=="640e8f68248397f93536438444454a35662f9539"
+ current=json.loads(raw);previous=copy.deepcopy(current)
+ for condition,sid in TARGETS.items():
+  c=next(row for row in previous["cells"] if row["stable_cell_id"]==sid)
+  assert c["before_nrm_score"]==OLD and c["after"]==NEW
+  c["after"]=c.pop("before_nrm_score")
+  c["reason"]="Must match actual nominal R API/null and label invariance; new statistic is not ordinary ordinal S-X2."
+  c["evidence"]="validation/global_output_closure/NEXT_GAPS.md"
+  c["availability_scope"]=c["data_condition"]
+ previous["counts_after"]=previous.pop("counts_before_nrm_score")
+ previous.pop("nrm_score_tranche")
+ old_json=encode(previous);old_csv=csv_encode(previous)
+ assert blob(old_json)=="2761fcf27a47c685f4e0c6b3a1993ac847de4a1c"
+ assert blob(old_csv)=="6a1c78e16fb36bdf0880ea0954173a220d1d65d0"
+ expected,records=promote(previous,json.loads(evidence))
+ assert raw==encode(expected) and csv_raw==csv_encode(expected)
+ assert records_raw==encode(records)
+ return old_json,old_csv
+
 if __name__=="__main__":
  d,_,records=build();emit(d,records)
