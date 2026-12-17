@@ -51,7 +51,7 @@ def test_conditional_policy_keeps_estimands_and_failed_prerequisites_separate():
  assert not json.loads((G/"MAP4PL_FAILURE.json").read_text())["passed"]
  assert not json.loads((G/"MAP4PL_V2_FAILURE.json").read_text())["passed"]
 
-def test_original_inventory_exact_ids_and_only_thirteen_status_promotions():
+def test_original_inventory_exact_ids_and_only_fifteen_status_promotions():
  baseline=json.loads(subprocess.check_output(["git","show","aaf326e3f6f53f4cbfcde6665f08c78685231292:validation/global_output_closure/MASTER_INVENTORY.json"],cwd=ROOT))
  current=json.loads((G/"MASTER_INVENTORY.json").read_text())
  a={c["cell_id"]:c for c in baseline["cells"]};b={c["cell_id"]:c for c in current["cells"]}
@@ -60,12 +60,14 @@ def test_original_inventory_exact_ids_and_only_thirteen_status_promotions():
  from validation.global_output_closure.map3pl_inventory import TARGETS as M3
  from validation.global_output_closure.map4pl_inventory import TARGETS as M4
  from validation.global_output_closure.link3pl_inventory import TARGETS as L3
- assert {k for k in a if a[k]["after"]!=b[k]["after"]}==M3|M4|L3
- assert len(M3|M4|L3)==13
+ from validation.global_output_closure.nrm_score_inventory import TARGETS as NRM
+ score={c["cell_id"] for c in b.values() if c["stable_cell_id"] in NRM.values()}
+ assert {k for k in a if a[k]["after"]!=b[k]["after"]}==M3|M4|L3|score
+ assert len(M3|M4|L3|score)==15 and len(score)==2
  assert Counter(c["after"]for c in b.values())==current["counts_after"]
  assert current["counts_after"]["AVAILABLE AND VALIDATED"]==310
  assert current["counts_after"]["REQUIRES INFERENTIAL VALIDATION"]==101
- assert [current["counts_after"][k]for k in("REQUIRES NUMERICAL VALIDATION","UNSUPPORTED RUNTIME")]==[4,38]
+ assert [current["counts_after"][k]for k in("REQUIRES NUMERICAL VALIDATION","UNSUPPORTED RUNTIME")]==[2,38]
 
 def differences(fun,v,h=2e-4):
  p=len(v);g=np.empty(p);H=np.empty((p,p));f=fun(v)
