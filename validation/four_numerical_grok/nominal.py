@@ -6,8 +6,7 @@ from mirt.results.fit_result import FitResult
 from core.irt_nominal_fit import nominal_g2
 ROOT=Path.cwd();OUT=ROOT/"validation-output/four-numerical/NRM";OUT.mkdir(parents=True,exist_ok=True)
 def save(name,value):(OUT/name).write_text(json.dumps(value,indent=2,allow_nan=False)+"\n")
-def run():
- start=time.process_time()
+def restore_inputs():
  e=json.loads((ROOT/"validation/evidence/r_polytomous.json").read_text())
  case=next(c for c in e["cases"]if c["model"]=="NRM")
  data=zlib.decompress(base64.b64decode(case["data"]["zlib_base64"]))
@@ -18,6 +17,10 @@ def run():
  x=pd.read_csv(io.BytesIO(data));theta=np.asarray(archived["eap"],float)
  (OUT/"data.csv").write_bytes(data);pd.DataFrame(dict(theta=theta)).to_csv(OUT/"scores.csv",index=False)
  save("input.json",dict(coef=archived["coef"],data_sha256=case["data"]["sha256"],frozen_EAP_source=case["R_raw"]["sha256"]))
+ return case,x,theta
+def run():
+ start=time.process_time()
+ case,x,theta=restore_inputs()
  params=case["R_parameters"];masks={k:np.ones(np.asarray(v).shape,bool)for k,v in params.items()}
  for a in masks.values():a[:,0]=False
  model=FitResult.from_dict(dict(model=dict(name="NRM",n_items=8,n_factors=1,item_names=list(x),n_categories=[4]*8,free_parameter_masks={k:a.tolist()for k,a in masks.items()}),parameters=params,log_likelihood=0,aic=0,bic=0,n_parameters=48,n_observations=300,converged=False,n_iterations=0)).model

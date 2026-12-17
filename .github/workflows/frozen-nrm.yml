@@ -1,0 +1,114 @@
+name: Frozen NRM only • mirt 1.48
+on:
+  push:
+    branches: ['research/four-numerical-grok-audit']
+    paths: ['.github/workflows/frozen-nrm.yml']
+permissions: {contents: read, actions: read}
+env: {PYTHONPATH: '.', OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', MKL_NUM_THREADS: '1'}
+jobs:
+  nrm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: philchalmers/mirt
+          ref: a95523595be1d3d1df60b425fab42a1a02ce612d
+          path: frozen-mirt
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '17156694122'
+          run-id: 50145379361
+          github-token: ${{ github.token }}
+          path: previous
+          merge-multiple: true
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - name: Restore original frozen data, coefficients, scores and aggregate tables
+        run: |
+          test "$(git hash-object validation/evidence/r_polytomous.json)" = bbcaa969d7863b8e5d2337690be1d283b498a37a
+          test "$(git hash-object validation/global_output_closure/MASTER_INVENTORY.json)" = 2761fcf27a47c685f4e0c6b3a1993ac847de4a1c
+          test "$(git -C frozen-mirt rev-parse HEAD)" = a95523595be1d3d1df60b425fab42a1a02ce612d
+          test "$(git hash-object frozen-mirt/R/itemfit.R)" = 951293778bb34c2d8ff72ccf4b3fc099c360475e
+          python -m pip install -q -r requirements.txt
+          python - <<'PY'
+          import json,shutil
+          import numpy as np
+          from pathlib import Path
+          from validation.four_numerical_grok.nominal import OUT,restore_inputs
+          old=Path("previous/validation-output/four-numerical")
+          for name in ("NRM_PYTHON_EXECUTION.json","NRM_R_EXECUTION.json"):
+              record=json.loads((old/name).read_text())
+              print(name,record["returncode"],record["CPU_seconds"])
+          shutil.copyfile(old/"NRM_PYTHON_EXECUTION.json",OUT.parent/"NRM_PYTHON_EXECUTION.json")
+          restore_inputs()
+          for name in ("PYTHON_RAW.json","O_E_complete.json","O_E_partial.json"):
+              shutil.copyfile(old/"NRM"/name,OUT/name)
+          frozen=json.loads((OUT/"PYTHON_RAW.json").read_text())
+          for cond in ("complete","partial"):
+              tables=json.loads((OUT/f"O_E_{cond}.json").read_text())
+              case=frozen["cases"][cond]
+              assert [[g["N"] for g in item] for item in tables]==case["group_counts"]
+              for item,expected in zip(tables,case["X2"],strict=True):
+                  total=0.
+                  for g in item:
+                      o,e=np.asarray(g["Observed"],float),np.asarray(g["Expected"],float)
+                      assert o.shape==e.shape==(4,) and np.all(e>0)
+                      total+=float(np.sum((o-e)**2/e))
+                  assert total==expected
+          PY
+      - run: sudo apt-get update -qq
+      - uses: r-lib/actions/setup-r@v2
+        with: {r-version: '4.6.1', use-public-rspm: true}
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            any::jsonlite
+            any::GPArotation
+            any::gridExtra
+            any::RcppArmadillo
+            any::vegan
+            any::Deriv
+            any::splines2
+            any::pbapply
+            any::dcurver
+            any::SimDesign
+            any::Matrix
+            any::mgcv
+            any::lattice
+      - name: Install verified source and run only the frozen R comparison
+        run: |
+          R CMD INSTALL frozen-mirt
+          Rscript -e 'stopifnot(as.character(packageVersion("mirt"))=="1.48")'
+          python - <<'PY'
+          import json,resource,subprocess,time
+          from pathlib import Path
+          out=Path("validation-output/four-numerical")
+          resource.setrlimit(resource.RLIMIT_CPU,(60,61))
+          start=time.monotonic()
+          p=subprocess.run(["Rscript","validation/four_numerical_grok/nominal.R",str(out/"NRM")],timeout=210)
+          u=resource.getrusage(resource.RUSAGE_CHILDREN)
+          rec=dict(returncode=p.returncode,CPU_seconds=u.ru_utime+u.ru_stime,wall_seconds=time.monotonic()-start)
+          print(rec)
+          (out/"NRM_R_EXECUTION.json").write_text(json.dumps(rec))
+          p.check_returncode()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frozen-nrm-raw
+          path: |
+            validation-output/four-numerical/NRM_*_EXECUTION.json
+            validation-output/four-numerical/NRM/*_RAW.json
+            validation-output/four-numerical/NRM/O_E_*.json
+            validation-output/four-numerical/NRM/R_DEFAULT_TABLE_DIAGNOSTIC_*.json
+          if-no-files-found: error
+      - run: python validation/four_numerical_grok/compare.py --nrm-only
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frozen-nrm-comparison
+          path: validation-output/four-numerical/NRM_COMPARISON.json
+          if-no-files-found: error

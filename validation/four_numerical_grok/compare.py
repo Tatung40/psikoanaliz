@@ -1,5 +1,5 @@
 """Compare only after raw evidence archival. Never changes inventory or p-value gates."""
-import json
+import json,sys
 from pathlib import Path
 import numpy as np
 ROOT=Path.cwd();OUT=ROOT/"validation-output/four-numerical"
@@ -9,12 +9,25 @@ try:
  result={}
  ids=["h699:5a6b67f30c2bc611151d","h699:fb58e213ab018a42055d"]
  for cond,cell in zip(("complete","partial"),ids):
+  for source in (py,r):
+   values=np.asarray(source["cases"][cond]["X2"],float)
+   assert values.shape==(8,) and np.isfinite(values).all()
   gap=float(max(abs(np.asarray(py["cases"][cond]["X2"])-r["cases"][cond]["X2"])))
   gates=dict(R_X2=gap<=1e-8,score_identity=py["cases"][cond]["score_identity_gap"]<=1e-8,permutation=py["cases"][cond]["permutation_gap"]<=1e-8,archived_G2=py["cases"][cond]["G2_archive_gap"]<=1e-8,center=r["cases"][cond]["center_drift"]<=1e-12)
   result[cond]=dict(stable_cell_id=cell,gates=gates,R_discrepancy=gap,passed=all(gates.values()),estimand="Simple grouped multinomial Pearson/score statistic at frozen fitted probabilities; NOT nuisance-adjusted efficient NRM score or p-value certification.")
   if all(gates.values()):report["numerical_candidates_passed"].append(cell)
  report["NRM"]=result
 except Exception as e:report["NRM"]=dict(passed=False,error=repr(e))
+if sys.argv[1:]==["--nrm-only"]:
+ assert (OUT/"NRM/R_RAW.json").is_file()
+ for label in ("PYTHON","R"):
+  record=json.loads((OUT/f"NRM_{label}_EXECUTION.json").read_text())
+  assert record["returncode"]==0
+  report[label+"_CPU_seconds"]=record["CPU_seconds"]
+ report["PYTHON_CPU_reused"]=True
+ (OUT/"NRM_COMPARISON.json").write_text(json.dumps(report,indent=2,allow_nan=False)+"\n")
+ print("NRM_COMPARISON="+json.dumps(report),flush=True)
+ raise SystemExit(0 if report["numerical_candidates_passed"]==ids else 1)
 try:
  p=ROOT/"validation-output/mnrm3d_instance"
  py=json.loads((p/"Python.json").read_text())
