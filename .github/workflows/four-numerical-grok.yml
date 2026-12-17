@@ -1,0 +1,90 @@
+name: Four original numerical cells independent Grok falsification
+on:
+  push:
+    branches: ['research/four-numerical-grok-audit']
+    paths: ['validation/four_numerical_grok/REQUEST.json']
+permissions: {contents: read, actions: read}
+env: {PYTHONPATH: '.', OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', MKL_NUM_THREADS: '1'}
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: python -m pip install -r requirements.txt
+      - run: sudo apt-get update -qq
+      - uses: r-lib/actions/setup-r@v2
+        with: {r-version: '4.6.1', use-public-rspm: true}
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: "any::mirt@1.48\nany::numDeriv\nany::jsonlite\nany::mvtnorm"
+          cache-version: 3
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16217582525'
+          run-id: 48163482355
+          github-token: ${{ github.token }}
+          path: validation-output/mnrm3d_previous
+          merge-multiple: true
+      - name: Syntax and immutable inventory
+        run: |
+          python -m py_compile validation/four_numerical_grok/*.py
+          python - <<'PY'
+          import hashlib,json,pathlib
+          p=pathlib.Path("validation/global_output_closure/MASTER_INVENTORY.json")
+          expected=json.loads(pathlib.Path("validation/four_numerical_grok/PROTOCOL.json").read_text())["original_inventory_blob"]
+          b=p.read_bytes()
+          assert hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()==expected
+          assert len(json.loads(b)["cells"])==699
+          PY
+      - name: Independent frozen NRM score reference (zero fitting)
+        id: nrm
+        continue-on-error: true
+        run: python validation/four_numerical_grok/driver.py nrm
+      - name: ONE MNRM safeguarded recovery and independent full R information; aggregate900 CPU cap
+        id: mnrm
+        if: always()
+        continue-on-error: true
+        run: python validation/four_numerical_grok/driver.py mnrm
+      - name: Preserve aggregate RAW BEFORE comparison; no response rows
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: four-numerical-grok-raw
+          path: |
+            validation/four_numerical_grok/PROTOCOL.json
+            validation/four_numerical_grok/DERIVATION.md
+            validation-output/four-numerical/*_EXECUTION.json
+            validation-output/four-numerical/MNRM_BUDGET.json
+            validation-output/four-numerical/NRM/PYTHON_RAW.json
+            validation-output/four-numerical/NRM/R_RAW.json
+            validation-output/four-numerical/NRM/O_E_*.json
+            validation-output/four-numerical/NRM/R_DEFAULT_TABLE_DIAGNOSTIC_*.json
+            validation-output/mnrm3d_instance/NEWTON_RAW.json
+            validation-output/mnrm3d_instance/RECOVERED_POINT_RAW.json
+            validation-output/mnrm3d_instance/INFORMATION_RAW.json
+            validation-output/mnrm3d_instance/Python.json
+            validation-output/mnrm3d_instance/R_INFORMATION.json
+            validation-output/mnrm3d_instance/R_RAW_HESSIANS.json
+            validation-output/mnrm3d_instance/R_RAW_COVARIANCE.json
+          if-no-files-found: error
+      - name: Strict independent comparison; no status mutation
+        if: always()
+        run: python validation/four_numerical_grok/compare.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: four-numerical-grok-comparison
+          path: validation-output/four-numerical/COMPARISON.json
+          if-no-files-found: error
+      - name: Preserve upstream process failures
+        if: always()
+        env:
+          NRM: ${{ steps.nrm.outcome }}
+          MNRM: ${{ steps.mnrm.outcome }}
+        run: |
+          test "$NRM" = success
+          test "$MNRM" = success

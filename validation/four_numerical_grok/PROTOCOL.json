@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "status": "PROSPECTIVE_NOT_CERTIFIED",
+  "base": "26b04672696a76ec3937919ce951ec61e54f0807",
+  "targets": [
+    "h699:a7e96ba1baf141f7e781",
+    "h699:5a2aa8815711a2d2f930",
+    "h699:5a6b67f30c2bc611151d",
+    "h699:fb58e213ab018a42055d"
+  ],
+  "R_mirt": {
+    "version": "1.48",
+    "tag_commit": "a95523595be1d3d1df60b425fab42a1a02ce612d",
+    "itemfit_blob": "951293778bb34c2d8ff72ccf4b3fc099c360475e"
+  },
+  "reused_N1050": {
+    "run": 48163482355,
+    "artifact": 16217582525
+  },
+  "MNRM_total_CPU_cap": 900,
+  "attempts": 1,
+  "R_calibrations": 0,
+  "new_NRM_calibrations": 0,
+  "MC": 0,
+  "production_changes": 0,
+  "original_inventory_blob": "2761fcf27a47c685f4e0c6b3a1993ac847de4a1c",
+  "nominal_gates": {
+    "statistic_absolute": 1e-8,
+    "category_permutation_absolute": 1e-8,
+    "counts": "exact",
+    "center": 1e-12
+  },
+  "MNRM_gates": "Unchanged MASTER_THIRD_NOMINAL_PROTOCOL + original strict interior admission; no estimates or covariance at a failed point",
+  "status_changes_before_actual_independent_PASS": 0
+}
