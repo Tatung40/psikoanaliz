@@ -93,7 +93,7 @@ def analyze(frame, anchors, targets, groups, *, mode="batch", adjust=(), methods
     require(frame.columns.is_unique and len(set(cols))==len(cols) and set(cols)<=set(frame), "design")
     require(methods and set(methods)<={"CMH","LR","Rasch"} and len(set(methods))==len(methods),"design")
     require(not adjust or "CMH" not in methods, "unadjusted")
-    require(not frame[cols].isna().any(), "missing")
+    require(not frame[cols].isna().to_numpy().any(), "missing")
     y = frame[anchors+targets].to_numpy(float)
     n = len(y)
     require(n and np.isfinite(y).all() and np.isin(y,np.arange(20)).all(),"coding")
