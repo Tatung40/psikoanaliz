@@ -28,7 +28,12 @@ for a,b in zip(old["cells"],new["cells"],strict=True):
     assert {k:v for k,v in a.items() if k not in allowed}=={k:v for k,v in b.items() if k not in allowed}
     assert b["before_nrm_score"]==a["after"]
 assert changed==expected
-assert {k:v for k,v in old.items() if k not in ("cells","counts_after")}=={k:v for k,v in new.items() if k not in ("cells","counts_after")}
+# Exact authorized metadata from the immutable PR301 merged inventory.
+assert "counts_before_nrm_score" not in old and "nrm_score_tranche" not in old
+assert new["counts_before_nrm_score"]==old["counts_after"]
+assert new["nrm_score_tranche"]==json.loads("{\"original_numerical_recoveries\":2,\"inferential_promotions\":0,\"remaining\":{\"numerical\":2,\"runtime\":38,\"inferential\":101},\"evidence\":\"NRM_SCORE_EVIDENCE.json\"}")
+authorized_metadata={"counts_before_nrm_score","nrm_score_tranche"}
+assert {k:v for k,v in old.items() if k not in ("cells","counts_after")}=={k:v for k,v in new.items() if k not in {"cells","counts_after"}|authorized_metadata}
 counts=old["counts_after"].copy()
 counts["REQUIRES NUMERICAL VALIDATION"]-=2
 counts["AVAILABLE WITH LIMITED EVIDENCE"]+=2
