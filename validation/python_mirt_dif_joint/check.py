@@ -44,6 +44,12 @@ for t, h in zip(dif.itertuples(), hr.itertuples()):
     add("holm", key, t.Holm_uncertified, t.Holm_R, L["p_abs"])
     add("holm_algorithm_vs_R_p.adjust", key, t.Holm_uncertified, h.Holm_R_of_python_p, L["holm_algorithm_abs"])
 out = pd.DataFrame(rows); out.to_csv(d / "comparison.csv", index=False)
+# Diagnostics only (no limit depends on them): which engine reached the higher likelihood.
+diag = py[["Model", "Groups", "Free_slopes", "Free_intercepts", "LogLik", "Iterations"]].assign(LogLik_R=r.LogLik, Iter_R=r.Iterations)
+diag["R_minus_Python"] = diag.LogLik_R - diag.LogLik
+print(diag.groupby("Model").agg(max_abs=("R_minus_Python", lambda v: v.abs().max()), R_higher=("R_minus_Python", lambda v: int((v > 1e-3).sum())),
+      Python_higher=("R_minus_Python", lambda v: int((v < -1e-3).sum())), max_iter_py=("Iterations", "max"), max_iter_R=("Iter_R", "max")).to_string())
+diag.to_csv(d / "loglik_diagnostics.csv", index=False)
 dif.to_csv(d / "lr_comparison.csv", index=False)
 bad = out[~out.ok]
 summary = out.groupby("kind").agg(n=("ok", "size"), failed=("ok", lambda v: int((~v).sum())), max_abs=("abs_error", "max"))

@@ -16,6 +16,10 @@ for (k in seq_len(nrow(spec))) {
   inv <- c(full, "free_means", "free_var")
   sv <- multipleGroup(y, 1, group = grp, itemtype = it, invariance = inv, pars = "values")
   sv <- sv[sv$item %in% names(y) & sv$est, ]
+  if (it == "Rasch") {   # identical estimand: Python 1PL/PCM fixes a = 1 AND the reference variance at 1
+    vv <- multipleGroup(y, 1, group = grp, itemtype = it, invariance = inv, pars = "values")
+    r1 <- vv$group == scope[1] & vv$name == "COV_11"; vv$value[r1] <- 1; vv$est[r1] <- FALSE
+  } else vv <- "values"
   cons <- list()
   for (item in setdiff(names(y), full)) for (nm in unique(sv$name[sv$item == item])) {
     slope <- nm == "a1" || grepl("^ak", nm); inter <- grepl("^d", nm)
@@ -23,7 +27,7 @@ for (k in seq_len(nrow(spec))) {
     pn <- sv$parnum[sv$item == item & sv$name == nm]
     if (shared && length(pn) > 1) cons[[length(cons) + 1]] <- pn
   }
-  m <- multipleGroup(y, 1, group = grp, itemtype = it, invariance = inv, constrain = cons,
+  m <- multipleGroup(y, 1, group = grp, itemtype = it, invariance = inv, constrain = cons, pars = if (is.data.frame(vv)) vv else NULL,
                      quadpts = P$solver$n_quadpts, TOL = P$solver$tol, technical = list(NCYCLES = P$solver$max_iter), verbose = FALSE)
   cf <- coef(m, simplify = TRUE)
   lat <- lapply(scope, function(n) list(Group = n, Mean = unname(cf[[n]]$means[1]), Variance = unname(cf[[n]]$cov[1, 1])))
