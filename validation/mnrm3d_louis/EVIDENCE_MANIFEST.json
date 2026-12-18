@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "commit": "e5669930c181c7f2441681f8ed3b641e9a821f9e",
+  "run": 50206219303,
+  "job": 154839232068,
+  "raw_artifact": 17187981053,
+  "raw_zip_sha256": "f1f3ab859a52e26fd8b27722b6077f6aaced02f1c1cdedf07dd37a5f63cec79a",
+  "comparison_artifact": 17186254114,
+  "comparison_zip_sha256": "bb0f635ca05b0952f13a7451b0ee2c2e168b11b9017517991621c779df4200b7",
+  "comparison_json_sha256": "5d294380f089b2b28a934d92aeb7ec4e9ac8bda9d4b32ffbecd16a62b50cd00b",
+  "members": {
+    "validation/mnrm3d_louis/PROTOCOL.json": "69dd1a377212822ee6b16532930f6771cd3ab21c6776dcafd198fb2734db1b84",
+    "validation-output/mnrm3d_louis/INFORMATION_RAW.json": "0eff30f59b0fc728870b9f06eeb9255ec3b025bd350f53cbacca07428af05239",
+    "validation-output/mnrm3d_louis/CHART_DIAGNOSTICS.json": "0c16adae1f45c438852357c992d3f0ca75f8f40d4ee3ec2de61a60eebddf583b",
+    "validation-output/mnrm3d_louis/LOUIS_DIAGNOSTICS.json": "f7de595e096da8328cebeaf3fae20ae9acb3d395eb7698bd10049b2da1feba3e",
+    "validation-output/mnrm3d_louis/NATIVE_EXECUTION.json": "f6582dfce7e4324426be992c72482e20611e6bfbbf13d82bb0a9f85d827873fa",
+    "validation-output/mnrm3d_louis/Python.json": "9f86814a78d1b958dc324298b7a6d9bc0679b98ea15b758265ec14025181715d",
+    "validation-output/mnrm3d_louis/R_CENTER_DIAGNOSTICS.json": "3b5fc79c3a2ae6c07b0e77feb22836f8236de316ef94975f709f50d8ba2633a5",
+    "validation-output/mnrm3d_louis/R_EXECUTION.json": "76bfeb900e52634b59da023de893ba9f3dafbe4b8ea7e1e5059bcac480dd82d8",
+    "validation-output/mnrm3d_louis/R_INFORMATION.json": "d46a8d5bb6e4253c630ce37bf22680ffc86e1d9fda53ab7753c3d623ccc4f2a7",
+    "validation-output/mnrm3d_louis/R_RAW_COVARIANCE.json": "d3d3327a7dc7055726e2511540513ceeb8576b62324e2c27ba55f421cfeefe4d",
+    "validation-output/mnrm3d_louis/R_RAW_HESSIANS.json": "7a3924a499b02ff9cc4d5419e303fa617bb16d71c29b8e864996502584d825de",
+    "validation-output/mnrm3d_louis/R_STABILITY.json": "c0062060625530d3adf12d6dbc4af2e40ab27a83564375a54f7934e3d6af9444",
+    "validation-output/mnrm3d_louis/VERSIONS.json": "9512a46c0784cd3c2c4341be17828735d0e16ce8ef0c22cb8acc9573768b0cb5"
+  },
+  "synthetic_aggregate_only": true
+}
