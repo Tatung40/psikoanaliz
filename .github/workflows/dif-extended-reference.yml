@@ -20,6 +20,7 @@ jobs:
       OMP_NUM_THREADS: '1'
     steps:
       - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -27,7 +28,7 @@ jobs:
       - run: python -m pip install -q -r requirements.txt
       - name: Frozen inventory and generated screen registry
         run: |
-          test "$(git hash-object validation/global_output_closure/MASTER_INVENTORY.json)" = 2761fcf27a47c685f4e0c6b3a1993ac847de4a1c
+          python validation/dif_extended/inventory_gate.py
           python -m tools.inventory_reproducible
           git diff --exit-code validation/REPRODUCIBLE_ANALYSIS_INVENTORY.json
       - run: python -m pytest -q tests/test_dif_extended.py tests/test_dif_center_ui.py
