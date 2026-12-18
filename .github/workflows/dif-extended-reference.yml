@@ -39,8 +39,8 @@ jobs:
           path: prior-r
       - name: Reuse successful immutable R reference
         run: |
-          test -f prior-r/reference.csv
-          cp prior-r/reference.csv reference.csv
+          test -f prior-r/extended-dif-aggregate-comparisons/reference.csv
+          cp prior-r/extended-dif-aggregate-comparisons/reference.csv reference.csv
           sha256sum reference.csv
       - run: python validation/dif_extended/check.py
       - uses: actions/upload-artifact@v4
