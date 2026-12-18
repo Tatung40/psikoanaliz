@@ -12,16 +12,18 @@ for (k in seq_len(nrow(spec))) {
   lev <- c(R = "reference", F0 = "F0", F1 = "F1"); g <- unname(lev[d$G3]); keep <- g %in% scope
   y <- d[keep, setdiff(names(d), "G3")]; grp <- factor(g[keep], levels = scope)   # first scope level = N(0,1) reference
   it <- itype[[s$Model]]; fs <- split(s$Free_slopes); fi <- split(s$Free_intercepts)
-  sv <- multipleGroup(y, 1, group = grp, itemtype = it, invariance = c("free_means", "free_var"), pars = "values")
+  full <- setdiff(names(y), union(fs, fi))   # items shared in every family: declared via invariance (mirt identification check)
+  inv <- c(full, "free_means", "free_var")
+  sv <- multipleGroup(y, 1, group = grp, itemtype = it, invariance = inv, pars = "values")
   sv <- sv[sv$item %in% names(y) & sv$est, ]
   cons <- list()
-  for (item in names(y)) for (nm in unique(sv$name[sv$item == item])) {
+  for (item in setdiff(names(y), full)) for (nm in unique(sv$name[sv$item == item])) {
     slope <- nm == "a1" || grepl("^ak", nm); inter <- grepl("^d", nm)
     shared <- if (slope) !(item %in% fs) else if (inter) !(item %in% fi) else TRUE
     pn <- sv$parnum[sv$item == item & sv$name == nm]
     if (shared && length(pn) > 1) cons[[length(cons) + 1]] <- pn
   }
-  m <- multipleGroup(y, 1, group = grp, itemtype = it, invariance = c("free_means", "free_var"), constrain = cons,
+  m <- multipleGroup(y, 1, group = grp, itemtype = it, invariance = inv, constrain = cons,
                      quadpts = P$solver$n_quadpts, TOL = P$solver$tol, technical = list(NCYCLES = P$solver$max_iter), verbose = FALSE)
   cf <- coef(m, simplify = TRUE)
   lat <- lapply(scope, function(n) list(Group = n, Mean = unname(cf[[n]]$means[1]), Variance = unname(cf[[n]]$cov[1, 1])))
