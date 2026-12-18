@@ -102,9 +102,10 @@ def test_existing_independent_admission_and_inventory_are_preserved():
     assert _proof()["scientific_source_blobs"]["core/irt_python_mirt_adapter.py"] == proof()["historical_adapter_blob"]
     from validation.binary_certification.certify import decide, OUT
     assert json.loads(OUT.read_text()) == decide()
-    # Original denominator, IDs and statuses are exactly the pre-integration bytes.
+    # Reconstruct and verify the exact pre-integration bytes plus the two proof-gated NRM changes.
     name = "validation/global_output_closure/MASTER_INVENTORY.json"
-    raw = (ROOT / name).read_bytes()
+    from validation.global_output_closure.nrm_score_inventory import verify_transition
+    raw, _ = verify_transition()
     assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest() == "2761fcf27a47c685f4e0c6b3a1993ac847de4a1c"
     assert len(json.loads((ROOT / name).read_text())["cells"]) == 699
 

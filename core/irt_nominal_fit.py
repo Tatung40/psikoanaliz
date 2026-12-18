@@ -27,6 +27,26 @@ def nominal_g2(responses,theta,probability,*,group_bins=10):
   stats.append(total);tables.append(rows)
  return np.asarray(stats),tables
 
+def nominal_x2(responses,theta,probability,*,group_bins=10):
+ """Grouped Pearson/score statistic at supplied scores and fixed probabilities.
+
+ Uses the nominal G2 grouping, without ordinal pooling or recalibration.
+ This is the simple grouped multinomial statistic, not the efficient
+ nuisance-adjusted NRM score test. No df, p-value or fit decision is returned.
+ """
+ _,tables=nominal_g2(responses,theta,probability,group_bins=group_bins)
+ stats=[]
+ for item in tables:
+  total=0.
+  for row in item:
+   O=np.asarray(row["Observed"],float);E=np.asarray(row["Expected"],float)
+   if not np.isfinite(E).all() or np.any(E<=0):raise ValueError("Invalid expected counts.")
+   total+=float(np.sum((O-E)**2/E))
+  if not np.isfinite(total):raise ValueError("Nonfinite nominal X2.")
+  stats.append(total)
+ return np.asarray(stats),tables
+
+
 def itemfit_table(outcome,responses,*,item_names=None):
  fit=outcome.fit;x=np.asarray(responses,float)
  if outcome.model!="NRM"or not fit.converged:raise ValueError("Yakınsamış NRM sonucu gerekli.")

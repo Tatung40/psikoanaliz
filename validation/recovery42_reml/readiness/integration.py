@@ -51,5 +51,7 @@ catalog=json.loads(Path('ui/locales/messages.json').read_text())
 for key in ('mv_reml.0','mv_reml.1','mv_reml.2','mv_reml.3'):
     assert all(catalog[key][loc] for loc in ('tr','en'))
 original=subprocess.check_output(['git','show','ca41df9:validation/global_output_closure/MASTER_INVENTORY.csv'])
-assert original==Path('validation/global_output_closure/MASTER_INVENTORY.csv').read_bytes()
+from validation.global_output_closure.nrm_score_inventory import verify_transition
+_,original_csv=verify_transition()
+assert original==original_csv
 print('INTEGRATION_PASS numerical parity, method branches, exports, offline replay, tamper rejection, inventory, locale catalog')

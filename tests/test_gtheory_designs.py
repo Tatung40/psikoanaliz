@@ -106,4 +106,7 @@ def test_original_inventory_multivariate_and_legacy_engines_byte_exact():
     pins={"core/multivariate_reml.py":"4fd16c9d87ab838ddcad705759dbebc60c01181d","core/generalizability.py":"ab0cc5993cb3b60f3855eb233bdb10ecd4045668","validation/global_output_closure/MASTER_INVENTORY.json":"2761fcf27a47c685f4e0c6b3a1993ac847de4a1c","validation/global_output_closure/MASTER_EXPANDED_INVENTORY.json":"db1ab31bdbfd36090fdfcf5013c3d4687cfce889","validation/gtheory_advanced/evidence.json":"17f782e97a275ee932d06298b1fcd9ae814b5b7e"}
     for name,pin in pins.items():
         data=(root/name).read_bytes()
+        if name=="validation/global_output_closure/MASTER_INVENTORY.json":
+            from validation.global_output_closure.nrm_score_inventory import verify_transition
+            data,_=verify_transition()
         assert hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()==pin,name

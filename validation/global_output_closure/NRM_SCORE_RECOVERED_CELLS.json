@@ -1,0 +1,16 @@
+[
+  {
+    "cell_id": "IRT|NRM|nominal_score_test|complete_nominal|item_fit_statistic",
+    "stable_cell_id": "h699:5a6b67f30c2bc611151d",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "new_scope": false
+  },
+  {
+    "cell_id": "IRT|NRM|nominal_score_test|partial_nominal|item_fit_statistic",
+    "stable_cell_id": "h699:fb58e213ab018a42055d",
+    "before": "REQUIRES NUMERICAL VALIDATION",
+    "after": "AVAILABLE WITH LIMITED EVIDENCE",
+    "new_scope": false
+  }
+]

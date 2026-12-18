@@ -17,9 +17,9 @@
     "REQUIRES INFERENTIAL VALIDATION": 101,
     "NOT APPLICABLE": 8,
     "METHODOLOGICALLY UNDEFINED": 13,
-    "AVAILABLE WITH LIMITED EVIDENCE": 225,
+    "AVAILABLE WITH LIMITED EVIDENCE": 227,
     "UNSUPPORTED RUNTIME": 38,
-    "REQUIRES NUMERICAL VALIDATION": 4
+    "REQUIRES NUMERICAL VALIDATION": 2
   },
   "changed_to_limited": 71,
   "numerical_recoveries": 51,
@@ -6386,15 +6386,16 @@
       "data_condition": "complete_nominal",
       "output": "item_fit_statistic",
       "before": "REQUIRES NUMERICAL VALIDATION",
-      "after": "REQUIRES NUMERICAL VALIDATION",
-      "reason": "Must match actual nominal R API/null and label invariance; new statistic is not ordinary ordinal S-X2.",
-      "evidence": "validation/global_output_closure/NEXT_GAPS.md",
+      "after": "AVAILABLE WITH LIMITED EVIDENCE",
+      "reason": "Frozen N300/J8/C4 supplied-score simple grouped multinomial Pearson statistic matches scalar mirt1.48 X2; label invariant, no ordinal pooling in native statistic. Not nuisance-adjusted NRM score, no p/df/fit decision, no missing-data calibration or scoring equivalence.",
+      "evidence": "validation/global_output_closure/NRM_SCORE_EVIDENCE.json",
       "validation_layer": "numerical",
-      "availability_scope": "complete_nominal",
+      "availability_scope": "Registered complete frozen-center/supplied-score API nominal_x2 only; no new UI or inference.",
       "cell_id": "IRT|NRM|nominal_score_test|complete_nominal|item_fit_statistic",
       "stable_cell_id": "h699:5a6b67f30c2bc611151d",
       "before_second_tranche": "REQUIRES NUMERICAL VALIDATION",
-      "before_third_tranche": "REQUIRES NUMERICAL VALIDATION"
+      "before_third_tranche": "REQUIRES NUMERICAL VALIDATION",
+      "before_nrm_score": "REQUIRES NUMERICAL VALIDATION"
     },
     {
       "module": "IRT",
@@ -6488,15 +6489,16 @@
       "data_condition": "partial_nominal",
       "output": "item_fit_statistic",
       "before": "REQUIRES NUMERICAL VALIDATION",
-      "after": "REQUIRES NUMERICAL VALIDATION",
-      "reason": "Must match actual nominal R API/null and label invariance; new statistic is not ordinary ordinal S-X2.",
-      "evidence": "validation/global_output_closure/NEXT_GAPS.md",
+      "after": "AVAILABLE WITH LIMITED EVIDENCE",
+      "reason": "Frozen N300/J8/C4 supplied-score simple grouped multinomial Pearson statistic matches scalar mirt1.48 X2; label invariant, no ordinal pooling in native statistic. Not nuisance-adjusted NRM score, no p/df/fit decision, no missing-data calibration or scoring equivalence.",
+      "evidence": "validation/global_output_closure/NRM_SCORE_EVIDENCE.json",
       "validation_layer": "numerical",
-      "availability_scope": "partial_nominal",
+      "availability_scope": "Registered partial frozen-center/supplied-score API nominal_x2 only; no new UI or inference.",
       "cell_id": "IRT|NRM|nominal_score_test|partial_nominal|item_fit_statistic",
       "stable_cell_id": "h699:fb58e213ab018a42055d",
       "before_second_tranche": "REQUIRES NUMERICAL VALIDATION",
-      "before_third_tranche": "REQUIRES NUMERICAL VALIDATION"
+      "before_third_tranche": "REQUIRES NUMERICAL VALIDATION",
+      "before_nrm_score": "REQUIRES NUMERICAL VALIDATION"
     },
     {
       "module": "IRT",
@@ -12295,5 +12297,24 @@
       "runtime": 38,
       "inferential": 101
     }
+  },
+  "counts_before_nrm_score": {
+    "AVAILABLE AND VALIDATED": 310,
+    "REQUIRES INFERENTIAL VALIDATION": 101,
+    "NOT APPLICABLE": 8,
+    "METHODOLOGICALLY UNDEFINED": 13,
+    "AVAILABLE WITH LIMITED EVIDENCE": 225,
+    "UNSUPPORTED RUNTIME": 38,
+    "REQUIRES NUMERICAL VALIDATION": 4
+  },
+  "nrm_score_tranche": {
+    "original_numerical_recoveries": 2,
+    "inferential_promotions": 0,
+    "remaining": {
+      "numerical": 2,
+      "runtime": 38,
+      "inferential": 101
+    },
+    "evidence": "NRM_SCORE_EVIDENCE.json"
   }
 }
