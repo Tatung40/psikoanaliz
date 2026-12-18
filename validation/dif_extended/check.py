@@ -40,6 +40,8 @@ for i in got.index[got.statistic.notna()]:
         classical_errors.append(dict(row=i,output=key,python=x,r=y,absolute=abs(x-y),
                                     relative=abs(x-y)/abs(y) if y else None,
                                     tolerance=tol,passed=bool(np.isfinite(x) and abs(x-y)<=tol)))
+classical_errors = [{key: value.item() if isinstance(value,np.generic) else value
+                     for key,value in record.items()} for record in classical_errors]
 pd.DataFrame(classical_errors).to_csv("classical_errors.csv",index=False)
 print("CLASSICAL_COMPARISONS",json.dumps(classical_errors),flush=True)
 failures=[]
