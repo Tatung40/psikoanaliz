@@ -33,3 +33,14 @@ def test_joint_three_group_2pl_contrasts():
     assert len(t.loc["Pairwise"]) == 9 and (t.loc["Pairwise"].xs("Uniform", level="Family").df == 1).all()
     assert (t.LR >= 0).all() and (t.Decision == "WITHHELD").all() and t.Converged.all()
     assert (r["tables"]["DIF"].LR > 0).all()
+
+
+def test_unverified_models_withhold_p_and_holm():
+    from core.python_mirt_dif import JOINT_R_EQUIVALENCE
+    assert {m for m, v in JOINT_R_EQUIVALENCE.items() if v == "PASS"} == {"2PL", "GRM", "GPCM", "PCM"}
+    f = pd.read_csv("tests/fixtures/irt_b10/data_dif2pl_mixed.csv")
+    i = np.arange(len(f)); f["G3"] = np.where(f.Grup == "R", "R", np.where(i % 2 == 0, "F0", "F1"))
+    items = [f"M{k}" for k in range(1, 7)]
+    t = analyze_joint(f, items=items, group="G3", levels=["R", "F0", "F1"], model="1PL", anchors=items[:2] + items[3:],
+                      studied=["M3"], max_iter=5000, tol=1e-7)["tables"]["DIF"]
+    assert t.p_uncertified.isna().all() and t.Holm_uncertified.isna().all() and t.LR.notna().all()

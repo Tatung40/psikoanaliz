@@ -230,6 +230,12 @@ def curve_tables(fit,items,labels,model):
 JOINT_STATUS=('NUMERICAL ONLY / NOT CERTIFIED: p and Holm values are reported for independent numerical '
               'comparison; no inferential calibration (size, power, anchor robustness) exists, so decisions are withheld.')
 JOINT_FAMILIES=('Omnibus','Uniform','Nonuniform')
+# Independent R mirt 1.48 gate (CI run 50303407000, PROTOCOL limits unchanged). Failing models keep fits and
+# descriptive LR, but p/Holm are withheld: 1PL LR (quadrature, max 1.6e-3 > 1e-3), 3PL/4PL/NRM unequal optima.
+JOINT_R_EQUIVALENCE={'2PL':'PASS','GRM':'PASS','GPCM':'PASS','PCM':'PASS',
+                     '1PL':'FAIL: LR limit (integration scheme)','Rasch':'FAIL: LR limit (integration scheme)',
+                     '3PL':'FAIL: engines reach different optima','4PL':'FAIL: engines reach different optima',
+                     'NRM':'FAIL: engines reach different optima'}
 
 
 def joint_families(model):
@@ -313,7 +319,7 @@ def joint_design(items,anchors,studied,families,names):
 
 
 def analyze_joint(data,*,items,group,levels,model,anchors,studied,families=None,labels=None,
-                  max_iter=20000,tol=1e-9,n_quadpts=61):
+                  max_iter=20000,tol=1e-9,n_quadpts=61,withhold_unverified=True):
     """Joint multigroup LR DIF: reference N(0,1), every other group mean/variance free, anchors equal in
     all groups. Omnibus G-group LR (df=(G-1)k) and all pairwise two-group LRs; Holm within each
     family over studied items (omnibus) and over items x pairs (pairwise). Decisions withheld."""
@@ -359,6 +365,8 @@ def analyze_joint(data,*,items,group,levels,model,anchors,studied,families=None,
     table['Holm_uncertified']=np.nan
     for _,idx in table.groupby(['Contrast','Family']).groups.items():
         table.loc[idx,'Holm_uncertified']=holm(table.loc[idx,'p_uncertified'])
+    table['R_equivalence']=JOINT_R_EQUIVALENCE.get(model,'NOT VALIDATED')
+    if withhold_unverified and table.R_equivalence.iloc[0]!='PASS':table[['p_uncertified','Holm_uncertified']]=np.nan
     for (scope,disc,inter),fit in cache.items():
         lat=[dict(Group=n,Mean=float(fit.latent_distributions[i].mean[0]),Variance=float(fit.latent_distributions[i].cov[0,0])) for i,n in enumerate(fit.group_labels)]
         fitrows.append(dict(Groups=' | '.join(scope),Free_slopes=','.join(disc),Free_intercepts=','.join(inter),LogLik=fit.log_likelihood,

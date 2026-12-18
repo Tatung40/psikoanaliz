@@ -30,7 +30,7 @@ def main(out):
         t = time.time()
         r = analyze_joint(f, items=spec["items"], group="G3", levels=["R", "F0", "F1"], model=case["model"],
                           anchors=[c for c in spec["items"] if c not in spec["studied"]], studied=spec["studied"],
-                          labels=tuple(spec.get("labels") or ()) or None, **PROTOCOL["solver"])
+                          labels=tuple(spec.get("labels") or ()) or None, withhold_unverified=False, **PROTOCOL["solver"])
         print(case["model"], round(time.time() - t, 1), "s", flush=True)
         for row in r["tables"]["Fits"].to_dict("records"):
             row["Latent"] = json.dumps(row["Latent"]); fits.append(dict(Model=case["model"], Fixture=case["fixture"], **row))

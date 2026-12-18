@@ -38,3 +38,20 @@ p and Holm values are numerical outputs only. Decisions stay WITHHELD because th
 `PROTOCOL.json` fixes the fixtures, solver settings and absolute limits before any R execution. CI runs `design.py` (Python), then `reference.R` (R 4.6.1, mirt 1.48 `multipleGroup`, constraints rebuilt independently from the archived free-parameter lists), then `check.py`.
 
 Limits are never relaxed after execution; discrepancies are diagnosed and reported.
+
+## Results: independent R gate
+
+CI run 50303407000 compared the same estimands under unchanged limits (R 4.6.1, mirt 1.48).
+
+| Model | Result |
+|---|---|
+| 2PL, GRM, GPCM, PCM | **PASS**: every converged/df/parameter/loglik/LR/latent/p/Holm check (max \|Δloglik\| ≤ 6.1e-4) |
+| 1PL | **FAIL** (LR only): max \|Δloglik\| 9.0e-4, within limit, but LR exceeds the 1e-3 limit. Cause: integration scheme (Gauss–Hermite with reweighting vs equispaced nodes) |
+| 3PL | **FAIL**: Python reached a higher likelihood than R in 18 fits (up to 3.2e-3). R's EM stopped up to 944 cycles earlier near the guessing boundary |
+| 4PL | **FAIL**: different optima. R higher in 6 fits, Python higher in 20 fits, up to 0.061 |
+| NRM | **FAIL**: R reached a higher likelihood in 2 fits (up to 0.079), so the Python NRM optimum is not reliable |
+
+- **Rasch/PCM correction made before this run.** The R reference first estimated the Rasch reference variance. Python fixes it at 1, so the R reference was changed to fix it at 1 too, giving an identical estimand. The thresholds were not changed.
+- **Holm algorithm:** matches R `p.adjust` to 5.0e-16.
+- **Failing models (1PL/Rasch, 3PL, 4PL, NRM):** p and Holm values are withheld (`JOINT_R_EQUIVALENCE`). Fits and descriptive LR are kept.
+- **No model is inferentially certified.**
