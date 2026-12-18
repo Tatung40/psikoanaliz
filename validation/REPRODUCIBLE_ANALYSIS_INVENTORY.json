@@ -129,6 +129,13 @@
     "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
   },
   {
+    "screen": "ui/dif_extended_view.py",
+    "core_imports": [
+      "core.dif_extended.analyze"
+    ],
+    "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
+  },
+  {
     "screen": "ui/dimensionality_localfit_view.py",
     "core_imports": [
       "core.dimensionality",

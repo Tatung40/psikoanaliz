@@ -1,0 +1,56 @@
+name: Extended DIF independent numerical gate
+on:
+  pull_request:
+    paths:
+      - 'core/dif_extended.py'
+      - 'ui/dif_extended_view.py'
+      - 'tests/test_dif_extended.py'
+      - 'validation/dif_extended/**'
+      - '.github/workflows/dif-extended-reference.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  paired:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      PYTHONPATH: .
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: python -m pip install -q -r requirements.txt
+      - name: Frozen inventory and generated screen registry
+        run: |
+          python validation/dif_extended/inventory_gate.py
+          python -m tools.inventory_reproducible
+          git diff --exit-code validation/REPRODUCIBLE_ANALYSIS_INVENTORY.json
+      - run: python -m pytest -q tests/test_dif_extended.py tests/test_dif_center_ui.py
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '17201581252'
+          run-id: 50239164128
+          github-token: ${{ github.token }}
+          path: prior-r
+      - name: Reuse successful immutable R reference
+        run: |
+          test -f prior-r/extended-dif-aggregate-comparisons/reference.csv
+          cp prior-r/extended-dif-aggregate-comparisons/reference.csv reference.csv
+          sha256sum reference.csv
+      - run: python validation/dif_extended/check.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: extended-dif-aggregate-comparisons
+          path: |
+            reference.csv
+            dif_errors.csv
+            classical_errors.csv
+            latent_outcomes.json
+          if-no-files-found: error
