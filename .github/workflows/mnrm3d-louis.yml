@@ -1,0 +1,102 @@
+name: MNRM3D exact Louis frozen covariance validation
+on:
+  push:
+    branches: ['research/mnrm3d-frozen-louis']
+    paths: ['validation/mnrm3d_louis/PROTOCOL.json']
+permissions: {contents: read, actions: read}
+env: {PYTHONPATH: '.', OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', MKL_NUM_THREADS: '1'}
+jobs:
+  frozen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: philchalmers/mirt
+          ref: a95523595be1d3d1df60b425fab42a1a02ce612d
+          path: frozen-mirt
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16217582525'
+          run-id: 48163482355
+          github-token: ${{ github.token }}
+          path: previous
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '17156694122'
+          run-id: 50145379361
+          github-token: ${{ github.token }}
+          path: failed
+          merge-multiple: true
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - name: Verify immutable original inventory and source
+        run: |
+          test "$(git hash-object validation/global_output_closure/MASTER_INVENTORY.json)" = 2761fcf27a47c685f4e0c6b3a1993ac847de4a1c
+          test "$(git -C frozen-mirt rev-parse HEAD)" = a95523595be1d3d1df60b425fab42a1a02ce612d
+          python -m pip install -q -r requirements.txt
+          python -m py_compile validation/mnrm3d_louis/*.py
+          python validation/mnrm3d_louis/check_toy.py
+      - run: sudo apt-get update -qq
+      - uses: r-lib/actions/setup-r@v2
+        with: {r-version: '4.6.1', use-public-rspm: true}
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            any::jsonlite
+            any::GPArotation
+            any::gridExtra
+            any::RcppArmadillo
+            any::vegan
+            any::Deriv
+            any::splines2
+            any::pbapply
+            any::dcurver
+            any::SimDesign
+            any::Matrix
+            any::mgcv
+            any::lattice
+            any::numDeriv
+            any::mvtnorm
+      - name: Install exact mirt 1.48 and execute one fixed-point validation
+        id: execute
+        continue-on-error: true
+        run: |
+          R CMD INSTALL frozen-mirt
+          Rscript -e 'stopifnot(as.character(packageVersion("mirt"))=="1.48")'
+          python validation/mnrm3d_louis/driver.py run
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mnrm3d-louis-raw
+          path: |
+            validation/mnrm3d_louis/PROTOCOL.json
+            validation-output/mnrm3d_louis/CHART_DIAGNOSTICS.json
+            validation-output/mnrm3d_louis/INFORMATION_RAW.json
+            validation-output/mnrm3d_louis/LOUIS_DIAGNOSTICS.json
+            validation-output/mnrm3d_louis/Python.json
+            validation-output/mnrm3d_louis/R_INFORMATION.json
+            validation-output/mnrm3d_louis/R_RAW_HESSIANS.json
+            validation-output/mnrm3d_louis/R_RAW_COVARIANCE.json
+            validation-output/mnrm3d_louis/R_CENTER_DIAGNOSTICS.json
+            validation-output/mnrm3d_louis/R_STABILITY.json
+            validation-output/mnrm3d_louis/VERSIONS.json
+            validation-output/mnrm3d_louis/*_EXECUTION.json
+          if-no-files-found: error
+      - name: Strict comparison
+        if: always()
+        run: python validation/mnrm3d_louis/driver.py compare
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mnrm3d-louis-comparison
+          path: validation-output/mnrm3d_louis/COMPARISON.json
+          if-no-files-found: error
+      - name: Preserve execution failures
+        if: always()
+        env:
+          OUTCOME: ${{ steps.execute.outcome }}
+        run: test "$OUTCOME" = success
