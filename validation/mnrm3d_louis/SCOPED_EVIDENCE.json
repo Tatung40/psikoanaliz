@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "qualified_status": "AVAILABLE WITH LIMITED EVIDENCE",
+  "historical_status": "REQUIRES NUMERICAL VALIDATION",
+  "historical_status_changes": 0,
+  "scope": "N1050/J12/C4 pure 4+4+4 GH15^3; fixed archived masked ML point, reference-category-3 chart, exact Louis 75-coordinate observed information and inverse; exact linear covariance back-transformation to reference category 0. No independent R calibration, production admission, general missing-data or p/CI/coverage certification.",
+  "targets": [
+    {
+      "stable_cell_id": "h699:a7e96ba1baf141f7e781",
+      "cell_id": "MIRT|MNRM3D_CFA|ML|partial|full_item_covariance"
+    },
+    {
+      "stable_cell_id": "h699:5a2aa8815711a2d2f930",
+      "cell_id": "MIRT|MNRM3D_CFA|ML|partial|item_SE_vector"
+    }
+  ],
+  "preserved_failures": [
+    {
+      "run": 47790177515,
+      "reason": "N350 slope bound"
+    },
+    {
+      "run": 48163482355,
+      "reason": "N1050 stationarity"
+    },
+    {
+      "run": 50145379361,
+      "reason": "reference-0 slope 6.963828582659804 >= 4.9999"
+    },
+    {
+      "run": 50152289462,
+      "reason": "reference-3 scalar finite-difference back-transformed stability 0.004759608772854645 > .001"
+    }
+  ],
+  "production_changes": 0,
+  "new_calibrations": 0,
+  "Monte_Carlo": 0
+}

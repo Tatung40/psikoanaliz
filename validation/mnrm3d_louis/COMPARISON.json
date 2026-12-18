@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "original_status_changes": 0,
+  "new_calibrations": 0,
+  "Monte_Carlo": 0,
+  "scope": "Reference-category-3 frozen-point numerical evidence only; old reference-0 interior FAIL preserved.",
+  "native_louis": {
+    "new_chart": {
+      "condition": 15162.957129476768,
+      "stability": 2.450105515460685e-08,
+      "analytic_vs_jacobian": 3.267184502789358e-08,
+      "min_eigenvalue": 0.02689793024954773
+    },
+    "original_chart": {
+      "condition": 21511.413385897773,
+      "stability": 2.4501055154606803e-08,
+      "analytic_vs_jacobian": 3.26718468114194e-08,
+      "min_eigenvalue": 0.01900303316990419
+    },
+    "congruence": 2.688210484248586e-14,
+    "score_gap": 4.4955663811799967e-13,
+    "likelihood_gap": 1.2732925824820995e-11
+  },
+  "gates": {
+    "SE": true,
+    "stdcov": true,
+    "probability": true,
+    "center": true,
+    "Jacobian": true,
+    "score": true,
+    "conditioning": true,
+    "Richardson": true,
+    "likelihood": true,
+    "contraction": true
+  },
+  "new_chart": {
+    "SE_gap": 6.979668513373838e-06,
+    "standardized_covariance_gap": 5.2861399131193846e-06,
+    "SE": true,
+    "stdcov": true
+  },
+  "original_chart_backtransform": {
+    "SE_gap": 1.3108502391112609e-05,
+    "standardized_covariance_gap": 4.225216842288287e-06,
+    "SE": true,
+    "stdcov": true
+  },
+  "max_probability_gap": 4.996003610813204e-16,
+  "original_R_condition": 21511.325159624717,
+  "original_R_stability": 2.216043278011888e-05,
+  "CPU_seconds": 266.781278
+}

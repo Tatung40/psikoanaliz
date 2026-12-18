@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "id": "MNRM3D_FROZEN_REFERENCE3_LOUIS_V1",
+  "authorization": "Owner approved a genuinely new exact analytic information method after the previous reference-3 scalar finite-difference failure, 2026-12-18.",
+  "targets_under_review": [
+    "h699:a7e96ba1baf141f7e781",
+    "h699:5a2aa8815711a2d2f930"
+  ],
+  "scope": "New explicitly qualified reference-category-3 chart of the same frozen masked N1050/J12/C4/pure 4+4+4 ML point, GH15^3. Numerical curvature only; no original status changes in this experiment, no CI/p/coverage or independent calibration claim.",
+  "reference_category_order": [
+    3,
+    0,
+    1,
+    2
+  ],
+  "reference_selection": "Exploratory fixed-point inspection already disclosed; not an independent confirmatory DGP or general label-invariant interior certification.",
+  "data_source": {
+    "run": 48163482355,
+    "artifact": 16217582525,
+    "generation_sha256": "6ebd1ab3db58893fb60dd76d7e97357750f39951321278b2c929fe33cc273c3f",
+    "response_sha256": "d8a3a518a99880f6890208b3332515d7f93df52cea10e16264e930812d362ddd"
+  },
+  "point_source": {
+    "run": 50145379361,
+    "artifact": 17156694122,
+    "point_sha256": "01f04a98394d75a0dd396bfe6ea3b5a16a88ba4840e0cdae61af5080f2062bbf"
+  },
+  "source_hashes": {
+    "Python/fit.json": "d6a2d4c34ef9520555104b44d3e3ea9054d83e9f6cdd0e8612fbe16f90f8d770",
+    "integration.csv": "5f58bdedfb3870c4417332da0a45c19d829e5ddc06c2ebe07db522990aa71b2a",
+    "settings.json": "912ba9e2db85f1e7de2daf338230abca3c9f2674eda1c04ae6fd475697399b8e"
+  },
+  "chart": "Each slope and intercept block transformed by T=[[0,0,-1],[1,0,-1],[0,1,-1]]; rho fixed. For w=Bv: I_v=B^T I_w B, V_v=B^-1 V_w B^-T, g_w=B^-T g_v. All 75 coordinates retained.",
+  "R": {
+    "version": "1.48",
+    "tag_commit": "a95523595be1d3d1df60b425fab42a1a02ce612d",
+    "reference": "Unmodified third_nominal_partial_reference.R: mirt probtrace, customGroup, mvtnorm, numDeriv full affine Hessian at the supplied frozen point."
+  },
+  "gates": "Unchanged numerical thresholds from MASTER_THIRD_NOMINAL_PROTOCOL; explicitly new chart must satisfy slope <4.9999, intercept <5.9999. Old chart remains an interior FAIL. Verify both charts' stationarity, likelihood, exact score transformation, full-node probability identity and covariance back-transformation; compare SE/stdcov/PD/condition/stability in both charts, without changing estimand.",
+  "no_new_calibrations": true,
+  "no_new_MC": true,
+  "attempts": 1,
+  "aggregate_scientific_CPU_cap_seconds": 900,
+  "native_CPU_cap_seconds": 300,
+  "stop": "Any failure stops; no retry, optimizer, refit, new seed, gate relaxation or status promotion. Raw aggregate artifacts before comparison; no person rows/masks.",
+  "preserves_failed_reference3": {
+    "run": 50152289462,
+    "artifact": 17161563583,
+    "artifact_sha256": "275fbcf9c435c3d2d0a6df7484856d2c571935b8432644968920c4e70643139d",
+    "original_chart_stability": 0.004759608772854645,
+    "gate": 0.001,
+    "passed": false
+  },
+  "native_information": "Exact Louis identity I=-sum(E[complete-data Hessian|y]+Cov[complete-data score|y]), full75 incl normalized GH mass rho derivatives, evaluated independently in both coordinate charts. No scalar-likelihood finite-difference Hessian as estimator. Two independently calculated score Jacobians at prospectively fixed relative steps 1e-4 and 5e-5, coordinate scale max(abs(v),.1), corroborate both charts; require standardized difference between Jacobians and each vs analytic information <=.001, symmetry <=.001. Require analytic I old vs B^T I new B standardized <=1e-8, original analytic likelihood/score identity. Same positive-definiteness/conditioning gates; independent unchanged R scalar Richardson reference .01/.005 retains both chart stability gates. No threshold relaxation."
+}
