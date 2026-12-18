@@ -3,7 +3,7 @@ import io
 import pandas as pd
 import streamlit as st
 from core.reproducible import displayed
-from core.python_mirt_dif import MODELS,FAMILIES,LIMITATION,analyze,fingerprint,prepare,support_matrix
+from core.python_mirt_dif import MODELS,FAMILIES,LIMITATION,analyze,analyze_joint,fingerprint,joint_families,prepare,support_matrix
 from reports.python_mirt_dif_report import downloads,figure
 from reports.dif_academic_docx import dif_academic_docx
 from ui.irt_solver_controls import solver_controls
@@ -29,6 +29,8 @@ def render(data=None,item_cols=(),id_col=None,group_col=None):
     group=st.selectbox('Grup sütunu',candidates,index=candidates.index(group_col) if group_col in candidates else 0,key='pmd_group')
     levels=data[group].dropna().unique().tolist()
     if len(levels)<2:st.session_state.pop(KEY,None);st.error('En az iki grup düzeyi gerekli');return
+    if len(levels)>=3 and st.checkbox('Ortak çok gruplu DIF (3+ grup, araştırma önizlemesi)',key='pmd_joint'):
+        _render_joint(data,group,levels,candidates,item_cols);return
     reference=st.selectbox('Referans grup',levels,key='pmd_reference')
     focal=st.selectbox('Odak grup',[v for v in levels if v!=reference],key='pmd_focal')
     choices=[c for c in candidates if c!=group]
@@ -115,3 +117,41 @@ def render(data=None,item_cols=(),id_col=None,group_col=None):
         st.warning(f'Word raporu üretilemedi: {exc}')
     for label,ext,mime in [('DIF — CSV','csv','text/csv'),('Tam rapor — XLSX','xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'),('Grafikler — PNG','png','image/png'),('Tüm sonuçlar — ZIP','zip','application/zip'),('Yöntem ve sınırlılıklar — Markdown','report','text/markdown')]:
         st.download_button(label,bundle[ext],'python_mirt_dif.'+('md' if ext=='report' else ext),mime,key='pmd_download_'+ext)
+
+
+JOINT_KEY='python_mirt_dif_joint_result'
+
+
+def _render_joint(data,group,levels,candidates,item_cols):
+    st.warning('Yalnız sayısal doğrulama: p ve Holm değerleri bağımsız R karşılaştırması için raporlanır; çıkarım kalibrasyonu olmadığından kararlar kapalıdır.')
+    reference=st.selectbox('Referans grup',levels,key='pmdj_reference')
+    chosen=st.multiselect('Ortak analizdeki gruplar (referans dahil, en az üç)',levels,default=levels,key='pmdj_groups')
+    choices=[c for c in candidates if c!=group]
+    items=st.multiselect('Maddeler',choices,default=[c for c in item_cols if c in choices] or choices,key='pmdj_items')
+    model=st.selectbox('Model',MODELS+('RSM',),key='pmdj_model')
+    allowed=joint_families(model)
+    if not allowed:st.error('RSM ortak DIF sonucu verilmez: public çok gruplu fabrika RSM desteklemiyor.');return
+    families=st.multiselect('DIF aileleri',allowed,default=list(allowed),key='pmdj_families')
+    labels=None
+    if model=='NRM':
+        observed=list(dict.fromkeys(str(v).strip().upper() for v in data[items].to_numpy().ravel())) if items else []
+        labels=tuple(v.strip().upper() for v in st.text_input('Nominal etiketler (açık kod sırası; başarı sırası değildir)',value=','.join(observed),key='pmdj_labels').split(','))
+    anchors=st.multiselect('Önceden belirlenmiş çapa maddeleri',items,default=items[:2],key='pmdj_anchors')
+    studied=st.multiselect('İncelenen maddeler',[c for c in items if c not in anchors],key='pmdj_studied')
+    order=[reference]+[v for v in chosen if v!=reference]
+    key=fingerprint(data,(tuple(items),group,tuple(map(str,order)),model,tuple(families),tuple(labels or ()),tuple(anchors),tuple(studied),'joint'))
+    saved=st.session_state.get(JOINT_KEY)
+    if saved is not None and saved.get('key')!=key:st.session_state.pop(JOINT_KEY,None);saved=None
+    if st.button('Ortak çok gruplu DIF çalıştır',type='primary',key='pmdj_run'):
+        try:
+            if len(order)<3:raise ValueError('En az üç grup gerekli')
+            with st.spinner('Gerçek Python mirt çok gruplu ML kestirimi'):
+                result=analyze_joint(data,items=items,group=group,levels=order,model=model,anchors=anchors,studied=studied,families=families,labels=labels)
+            saved=dict(key=key,result=result);st.session_state[JOINT_KEY]=saved
+        except Exception as exc:st.session_state.pop(JOINT_KEY,None);st.error(f'Kestirim başarısız: {exc}');return
+    if not saved:return
+    result=saved['result'];tables=result['tables'];displayed(result)
+    if not tables['Fits'].Converged.all():st.error('NOT CONVERGED — çıktılar geçici, çıkarım kapalı.')
+    for title,name in [('Omnibus ve ikili LR karşılaştırmaları','DIF'),('Model uyumu / yakınsama','Fits'),('Grup/kategori ön kontrolü','Categories'),('Doğrulanmış API destek matrisi','Support')]:
+        st.markdown('#### '+title);st.dataframe(tables[name].drop(columns=['Latent'],errors='ignore'),hide_index=True,use_container_width=True)
+    st.download_button('DIF — CSV',tables['DIF'].to_csv(index=False).encode(),'python_mirt_dif_joint.csv','text/csv',key='pmdj_download_csv')

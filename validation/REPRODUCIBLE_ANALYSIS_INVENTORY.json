@@ -425,7 +425,9 @@
       "core.python_mirt_dif.LIMITATION",
       "core.python_mirt_dif.MODELS",
       "core.python_mirt_dif.analyze",
+      "core.python_mirt_dif.analyze_joint",
       "core.python_mirt_dif.fingerprint",
+      "core.python_mirt_dif.joint_families",
       "core.python_mirt_dif.prepare",
       "core.python_mirt_dif.support_matrix"
     ],
