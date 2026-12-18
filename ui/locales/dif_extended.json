@@ -1,0 +1,134 @@
+{
+  "variable": [
+    "Gruplama",
+    "Grouping"
+  ],
+  "item": [
+    "Madde",
+    "Item"
+  ],
+  "method": [
+    "Yöntem",
+    "Method"
+  ],
+  "hypothesis": [
+    "Hipotez",
+    "Hypothesis"
+  ],
+  "groups": [
+    "Grup sayısı",
+    "Groups"
+  ],
+  "min_n": [
+    "En küçük grup",
+    "Smallest group"
+  ],
+  "strata": [
+    "Bilgi veren tabakalar",
+    "Informative strata"
+  ],
+  "statistic": [
+    "İstatistik",
+    "Statistic"
+  ],
+  "df": [
+    "sd",
+    "df"
+  ],
+  "delta_R2": [
+    "Nagelkerke ΔR²",
+    "Nagelkerke ΔR²"
+  ],
+  "uniform": [
+    "Tek biçimli",
+    "Uniform"
+  ],
+  "nonuniform": [
+    "Tek biçimli olmayan",
+    "Nonuniform"
+  ],
+  "omnibus": [
+    "Birleşik",
+    "Omnibus"
+  ],
+  "association": [
+    "Genel ilişki",
+    "General association"
+  ],
+  "ordinal": [
+    "Sıralı lojit",
+    "Ordinal logit"
+  ],
+  "logit": [
+    "İkili lojit",
+    "Binary logit"
+  ],
+  "batch": [
+    "Her değişken ayrı",
+    "Separate analyses"
+  ],
+  "intersection": [
+    "Ortak gruplar",
+    "Intersectional groups"
+  ],
+  "NOTICE": [
+    "Deneysel tarama. Sabit çapa puanı yetenek farkını tam denetlemeyebilir. Tip I hata, güç ve aile bazında hata denetimi doğrulanmadı. Yanlılık kararı verilmez.",
+    "Experimental screening. Fixed anchor scores may not control group differences in ability. Type I error, power and familywise error control are unverified. No bias decision is made."
+  ],
+  "DETAIL": [
+    "Tam veri ve önceden seçilmiş değişmez çapalar gerekir. CMH genel ilişkiyi sınar. Lojit modellerinde grup, puan × grup ve ortak etkiler iç içe modellerle karşılaştırılır. Sıralı lojit orantılı odds varsayar. Rasch modelinde yükler ve gizil artık varyansı 1, grup ortalamaları serbesttir. Holm ailesi tüm satırları kapsar. Sonuçlar araştırma amaçlıdır.",
+    "Complete data and prespecified invariant anchors are required. CMH tests general association. Nested logits compare group, score × group and joint effects. Ordinal logits assume proportional odds. Rasch fixes loadings and latent residual variance to one and estimates group mean shifts. The Holm family includes every row. Research use only."
+  ],
+  "title": [
+    "Çok gruplu DIF · araştırma",
+    "Multigroup DIF · research"
+  ],
+  "preview": [
+    "Araştırma önizlemesi. Bağımsız R karşılaştırması onaylanana kadar p değerleri gösterilmez.",
+    "Research preview. P-values are withheld pending independent R review."
+  ],
+  "data": [
+    "Ortak veri kümesi kullanılır. Gruplar en az 50 kişi içermelidir. Kategoriler 0’dan başlamalıdır.",
+    "Uses the shared dataset. Each group needs at least 50 participants. Code categories from zero."
+  ],
+  "groups_label": [
+    "Gruplama değişkenleri",
+    "Grouping variables"
+  ],
+  "design": [
+    "Tasarım",
+    "Design"
+  ],
+  "adjust": [
+    "Sayısal eş değişkenler",
+    "Numeric covariates"
+  ],
+  "anchors": [
+    "Sabit çapalar",
+    "Fixed anchors"
+  ],
+  "targets": [
+    "İncelenen maddeler",
+    "Target items"
+  ],
+  "methods": [
+    "Yöntemler",
+    "Methods"
+  ],
+  "run": [
+    "Taramayı çalıştır",
+    "Run screening"
+  ],
+  "error": [
+    "Sonuç yok. Kodlamayı, grup desteğini, model rankını ve yakınsamayı denetleyin.",
+    "Results withheld. Check coding, group support, model rank and convergence."
+  ],
+  "plot": [
+    "Satır sırasına göre test istatistiği",
+    "Test statistic by row number"
+  ],
+  "download": [
+    "Tablo ve rapor",
+    "Table and report"
+  ]
+}

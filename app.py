@@ -1217,6 +1217,8 @@ elif selected_page == "Çok Boyutlu MTK (MIRT)":
 elif selected_page == "MTK: DIF Analiz Merkezi":
     from ui.dif_center_view import render as render_dif_center
     instrument_code_capture(globals())
+    from ui.dif_extended_view import render as render_dif_extended
+    render_dif_extended(st.session_state.raw_df, st.session_state.item_cols, st.session_state.id_col)
     render_dif_center(st.session_state.raw_df,st.session_state.item_cols,
                       st.session_state.id_col,st.session_state.group_col)
 
