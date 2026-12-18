@@ -74,15 +74,61 @@ def latent(y, causes, direct):
         grad = np.r_[resid.sum(0),z.T@resid.sum(1),z[:,:direct].T@resid[:,-1]]
         return -float(count@ll), -grad
 
-    ans = minimize(objective,np.zeros(j+d+direct),jac=True,method="BFGS",
+    p = j+d+direct
+    design = np.zeros((len(data),j,p))
+    design[:,:,:j] = np.eye(j)
+    design[:,:,j:j+d] = z[:,None,:]
+    if direct:
+        design[:,-1,j+d:] = z[:,:direct]
+
+    def curvature(b):
+        base = b[:j]+(z@b[j:j+d])[:,None]
+        if direct:
+            base[:,-1] += z[:,:direct]@b[j+d:]
+        eta = base[:,None,:]+nodes[None,:,None]
+        prob = expit(eta)
+        terms = logw+(data[:,None,:]*eta-np.logaddexp(0.,eta)).sum(2)
+        post = np.exp(terms-logsumexp(terms,axis=1)[:,None])
+        score = np.einsum("iqj,ijp->iqp",data[:,None,:]-prob,design)
+        mean = np.einsum("iq,iqp->ip",post,score)
+        # Louis identity includes all nuisance/direct cross-information.
+        complete = np.einsum("i,iq,iqj,ijp,ijr->pr",
+                            count,post,prob*(1-prob),design,design,optimize=True)
+        second = np.einsum("i,iq,iqp,iqr->pr",count,post,score,score,optimize=True)
+        return complete-second+np.einsum("i,ip,ir->pr",count,mean,mean)
+
+    initial = np.zeros(p)
+    step = np.eye(p)*1e-4
+    fd = np.array([(objective(initial+e)[0]-objective(initial-e)[0])/2e-4 for e in step])
+    require(np.max(abs(fd-objective(initial)[1]))/n<1e-7,"analytic score")
+    import logging
+    old = minimize(objective,initial,jac=True,method="BFGS",
                    options={"gtol":1e-6,"maxiter":300})
-    require(ans.success and np.isfinite(ans.fun) and np.max(abs(ans.jac))/n<1e-7,"convergence")
-    # Independent central derivative of the marginal score includes nuisance cross-blocks.
-    eye = np.eye(len(ans.x))*1e-4
-    h = np.column_stack([(objective(ans.x+e)[1]-objective(ans.x-e)[1])/2e-4 for e in eye])
-    require(np.max(abs(h-h.T))<1e-5 and np.linalg.eigvalsh((h+h.T)/2).min()>0
-            and np.linalg.cond(h)<1e8,"singular")
-    return -ans.fun
+    old_h = curvature(old.x)
+    logging.getLogger(__name__).warning("LATENT_BFGS status=%s success=%s message=%s score_per_n=%s eigen_min=%s condition=%s",
+        old.status,old.success,str(old.message),np.max(abs(objective(old.x)[1]))/n,
+        np.linalg.eigvalsh(old_h).min(),np.linalg.cond(old_h))
+    ans = old
+    if not old.success or np.max(abs(objective(old.x)[1]))/n>=1e-7:
+        ans = minimize(objective,old.x,jac=True,hess=curvature,method="trust-exact",
+                   options={"gtol":1e-6,"maxiter":300})
+    value,score = objective(ans.x)
+    h = curvature(ans.x)
+    numerical = np.column_stack([(objective(ans.x+e)[1]-objective(ans.x-e)[1])/2e-4 for e in step])
+    diag = dict(status=int(ans.status),success=bool(ans.success),message=str(ans.message),
+                iterations=int(ans.nit),n=int(n),direct=int(direct),causes=int(d),
+                score_per_n=float(np.max(abs(score))/n),
+                information_min=float(np.linalg.eigvalsh(h).min()),
+                information_condition=float(np.linalg.cond(h)),
+                information_fd_gap=float(np.max(abs(h-numerical))),
+                initial_gradient_fd_per_n=float(np.max(abs(fd-objective(initial)[1]))/n))
+    import logging
+    logging.getLogger(__name__).warning("LATENT_DIAGNOSTICS %s",diag)
+    require(ans.success and np.isfinite(value) and diag["score_per_n"]<1e-7,"convergence")
+    require(np.max(abs(numerical-numerical.T))<1e-5 and
+            diag["information_fd_gap"]<1e-5 and diag["information_min"]>0 and
+            diag["information_condition"]<1e8,"singular")
+    return -value
 
 
 def analyze(frame, anchors, targets, groups, *, mode="batch", adjust=(), methods=("CMH","LR")):
