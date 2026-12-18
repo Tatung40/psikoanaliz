@@ -1,7 +1,7 @@
 """Separate research scope. Fixed disjoint anchors, complete observations, no decisions."""
 import numpy as np
 import pandas as pd
-from scipy.optimize import minimize
+from scipy.optimize import minimize, root
 from scipy.special import expit, logsumexp, roots_hermitenorm
 from scipy.stats import chi2
 from statsmodels.miscmodels.ordinal_model import OrderedModel
@@ -51,7 +51,7 @@ def regression(y, x):
     return float(fit.llf)
 
 
-def latent(y, causes, direct):
+def latent(y, causes, direct, *, adjusted=False):
     """Marginal Rasch MIMIC. Conditional residual N(0,1), fixed unit loadings.
     Last item alone may have direct effects. Collapse only identical design/response rows.
     """
@@ -110,13 +110,18 @@ def latent(y, causes, direct):
         np.linalg.eigvalsh(old_h).min(),np.linalg.cond(old_h))
     ans = old
     if not old.success or np.max(abs(objective(old.x)[1]))/n>=1e-7:
-        ans = minimize(objective,old.x,jac=True,hess=curvature,method="trust-exact",
-                   options={"gtol":1e-6,"maxiter":300})
+        if adjusted:
+            ans = root(lambda b: objective(b)[1]/n, old.x,
+                       jac=lambda b: curvature(b)/n, method="hybr",
+                       options={"xtol":1e-10,"maxfev":300})
+        else:
+            ans = minimize(objective,old.x,jac=True,hess=curvature,method="trust-exact",
+                           options={"gtol":1e-6,"maxiter":300})
     value,score = objective(ans.x)
     h = curvature(ans.x)
     numerical = np.column_stack([(objective(ans.x+e)[1]-objective(ans.x-e)[1])/2e-4 for e in step])
     diag = dict(status=int(ans.status),success=bool(ans.success),message=str(ans.message),
-                iterations=int(ans.nit),n=int(n),direct=int(direct),causes=int(d),
+                iterations=int(getattr(ans,"nit",ans.nfev)),n=int(n),direct=int(direct),causes=int(d),
                 score_per_n=float(np.max(abs(score))/n),
                 information_min=float(np.linalg.eigvalsh(h).min()),
                 information_condition=float(np.linalg.cond(h)),
@@ -193,8 +198,8 @@ def analyze(frame, anchors, targets, groups, *, mode="batch", adjust=(), methods
                     emit("logit" if response.max()==1 else "ordinal",label,lr,(r-l)*d,float(effect))
             if "Rasch" in methods:
                 data = np.column_stack((a,response))
-                reduced = latent(data,causes,0)
-                full = latent(data,causes,d)
+                reduced = latent(data,causes,0,adjusted=bool(adjust))
+                full = latent(data,causes,d,adjusted=bool(adjust))
                 emit("MIMIC" if adjust else "MG-Rasch","uniform",2*(full-reduced),d)
     # Never drop failures or shrink the family. No inferential decisions.
     out = pd.DataFrame(rows)
