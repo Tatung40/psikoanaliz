@@ -230,12 +230,12 @@ def curve_tables(fit,items,labels,model):
 JOINT_STATUS=('NUMERICAL ONLY / NOT CERTIFIED: p and Holm values are reported for independent numerical '
               'comparison; no inferential calibration (size, power, anchor robustness) exists, so decisions are withheld.')
 JOINT_FAMILIES=('Omnibus','Uniform','Nonuniform')
-# Independent R mirt 1.48 gate (CI run 50303407000, PROTOCOL limits unchanged). Failing models keep fits and
-# descriptive LR, but p/Holm are withheld: 1PL LR (quadrature, max 1.6e-3 > 1e-3), 3PL/4PL/NRM unequal optima.
-JOINT_R_EQUIVALENCE={'2PL':'PASS','GRM':'PASS','GPCM':'PASS','PCM':'PASS',
-                     '1PL':'FAIL: LR limit (integration scheme)','Rasch':'FAIL: LR limit (integration scheme)',
-                     '3PL':'FAIL: engines reach different optima','4PL':'FAIL: engines reach different optima',
-                     'NRM':'FAIL: engines reach different optima'}
+# Independent R gate, exact mirt 1.48 (CI run 50332391353, PROTOCOL limits unchanged): v1 reported-value limits and
+# v2 exact common-likelihood limits. Failing models keep fits and descriptive LR; p/Holm are withheld.
+JOINT_R_EQUIVALENCE={'1PL':'PASS','Rasch':'PASS','2PL':'PASS','GRM':'PASS','GPCM':'PASS','PCM':'PASS',
+                     '3PL':'FAIL: R stops below the Python optimum (exact likelihood, 17 fits)',
+                     '4PL':'FAIL: different optima in both directions (exact likelihood)',
+                     'NRM':'FAIL: Python non-stationary in 2 fits (exact score), R higher'}
 
 
 def joint_families(model):

@@ -55,3 +55,26 @@ CI run 50303407000 compared the same estimands under unchanged limits (R 4.6.1).
 - **Holm algorithm:** matches R `p.adjust` to 5.0e-16.
 - **Failing models (1PL/Rasch, 3PL, 4PL, NRM):** p and Holm values are withheld (`JOINT_R_EQUIVALENCE`). Fits and descriptive LR are kept.
 - **No model is inferentially certified.**
+
+## Protocol v2: exact mirt 1.48 (CI run 50332391353)
+
+The limits are unchanged from v1.
+
+- **Mapping check:** the independent evaluator reproduced every reported log-likelihood of both engines under each engine's own quadrature (to display precision).
+
+**v1 checks on each engine's reported values:**
+- 1PL, 2PL, GRM, PCM and GPCM pass every check.
+- On 1.49 the 1PL failure was an LR difference only. On the exact 1.48 pin, 1PL passes: max |Δloglik| 2.9e-4.
+
+**v2 checks under exact common likelihood** (GH-201 in each group's metric):
+
+| Model | Result |
+|---|---|
+| 1PL, 2PL, GRM, PCM, GPCM | **PASS**: \|Δℓ\| ≤ 1e-6, \|ΔLR\| ≤ 2e-6 |
+| 3PL | **FAIL**. Python's exact likelihood is higher in 17 fits (up to 4.2e-3; LR 6.4e-3). R's EM stops below the optimum, so this is not equivalence; R is not warm-started, by protocol |
+| 4PL | **FAIL**. Different optima in both directions: R higher in 6 fits, Python higher in 15 (up to 0.062; LR 0.119). The likelihood is weakly identified with c/u near their bounds |
+| NRM | **FAIL**. R's exact likelihood is higher in 2 fits (0.079). Python's exact score there is 0.23, against 7.8e-3 for R, so the Python NRM EM stops at a non-stationary point. The public API has no start-value control, so a fix would change the estimator |
+
+**Released:** 1PL/Rasch, 2PL, GRM, PCM and GPCM.
+
+**Withheld:** p and Holm values for 3PL, 4PL and NRM. Fits and descriptive LR are kept.

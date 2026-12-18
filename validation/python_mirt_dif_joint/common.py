@@ -172,6 +172,11 @@ def main(d):
     fits.to_csv(d / "common_fits.csv", index=False); lr.to_csv(d / "common_lr.csv", index=False)
     (d / "common_summary.json").write_text(json.dumps(summary, indent=1))
     print(pd.DataFrame(summary).T.to_string())
+    cols = [c for c in fits.columns if c.startswith(("gu_equal", "g_min", "u_max"))]
+    if cols: print(fits.groupby("Model")[cols].agg(["min", "max"]).dropna(how="all").to_string())
+    worst = fits.loc[fits.exact_r_minus_python.abs() > L["loglik_abs"], ["Model", "Groups", "Free_slopes", "Free_intercepts", "exact_r_minus_python"]
+                     + [c for c in ("score_max_python", "score_max_r") if c in fits]]
+    print(worst.to_string())
     return summary
 
 
