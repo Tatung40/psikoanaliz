@@ -2,7 +2,7 @@
 import numpy as np
 import pandas as pd
 from scipy.optimize import minimize, root
-from scipy.special import expit, logsumexp, roots_hermitenorm
+from scipy.special import expit, log_expit, logsumexp, roots_hermitenorm
 from scipy.stats import chi2
 from statsmodels.miscmodels.ordinal_model import OrderedModel
 import statsmodels.api as sm
@@ -36,6 +36,88 @@ def cmh(y, group, score):
     return float(u @ np.linalg.solve(v,u)), len(u), informative
 
 
+def _ordinal_nll(y, x, params):
+    """Exact proportional-odds likelihood in OrderedModel threshold coordinates.
+
+    Use log-CDF identities for internal-category probabilities; include the
+    second derivative of each exponential threshold increment.
+    """
+    p = x.shape[1]
+    k = int(y.max()) + 1
+    with np.errstate(over="ignore", invalid="ignore"):
+        increments = np.exp(params[p+1:])
+    if not np.isfinite(increments).all() or np.any(increments <= 0):
+        raise ValueError("convergence")
+    cuts = np.r_[params[p], params[p] + np.cumsum(increments)]
+    require(np.isfinite(cuts).all() and np.all(np.diff(cuts)>0), "convergence")
+    nt = len(params)
+    jac = np.zeros((k-1, nt))
+    jac[:, p] = 1.
+    for j in range(1, k-1):
+        jac[j, p+1:p+j+1] = increments[:j]
+    lin = x @ params[:p]
+    total = 0.
+    score = np.zeros(nt)
+    information = np.zeros((nt, nt))
+    for j in range(k):
+        mask = y == j
+        a = np.column_stack((-x[mask], np.zeros((mask.sum(), k-1))))
+        if j < k-1:
+            u = cuts[j] - lin[mask]
+            v = a + jac[j]
+        if j > 0:
+            l = cuts[j-1] - lin[mask]
+            w = a + jac[j-1]
+        if j == 0:
+            su = expit(-u)
+            total += log_expit(u).sum()
+            score += v.T @ su
+            information += v.T @ ((expit(u)*su)[:, None]*v)
+        elif j == k-1:
+            sl = -expit(l)
+            total += log_expit(-l).sum()
+            score += w.T @ sl
+            information += w.T @ ((expit(-l)*(-sl))[:, None]*w)
+            idx = np.arange(p+1, p+k-1)
+            information[idx, idx] -= sl.sum()*increments
+        else:
+            gap = increments[j-1]
+            denominator = -np.expm1(-gap)
+            ratio = np.exp(-gap)/denominator
+            su = expit(-u) + ratio
+            sl = -expit(l) - ratio
+            total += (log_expit(u) + log_expit(-l) + np.log(denominator)).sum()
+            score += v.T@su + w.T@sl
+            information += v.T @ ((expit(u)*expit(-u))[:, None]*v)
+            information += w.T @ ((expit(l)*expit(-l))[:, None]*w)
+            information += (np.exp(-gap)/denominator**2)*((v-w).T @ (v-w))
+            idx = np.arange(p+1, p+j+1)
+            information[idx, idx] -= su.sum()*increments[:j]
+            idx = np.arange(p+1, p+j)
+            information[idx, idx] -= sl.sum()*increments[:j-1]
+    return -float(total), -score, information
+
+
+def _complete_ordinal(y, x, model, start):
+    """Complete a failed near-stationary ordinal fit without accepting a failed solver."""
+    n = len(y)
+    start = np.asarray(start, dtype=float)
+    require(np.isfinite(start).all(), "convergence")
+    value, gradient, hessian = _ordinal_nll(y, x, start)
+    require(np.isfinite(value) and np.max(abs(gradient))/n < 1e-6, "convergence")
+    require(np.linalg.eigvalsh(hessian).min()>0 and np.linalg.cond(hessian)<1e8, "singular")
+    ans = root(lambda b: _ordinal_nll(y,x,b)[1]/n, start,
+               jac=lambda b: _ordinal_nll(y,x,b)[2]/n, method="hybr",
+               options={"xtol":1e-10,"maxfev":300})
+    value, gradient, hessian = _ordinal_nll(y,x,ans.x)
+    ll = float(model.loglike(ans.x))
+    # Match the original likelihood; never accept a materially different floored likelihood.
+    require(ans.success and np.isfinite(ll) and np.isfinite(value)
+            and abs(ll+value)/n<1e-10 and np.max(abs(gradient))/n<1e-6, "convergence")
+    require(np.linalg.eigvalsh(hessian).min()>0 and np.linalg.cond(hessian)<1e8, "singular")
+    return ans.x, ll
+
+
 def regression(y, x):
     require(np.linalg.matrix_rank(np.column_stack((np.ones(len(y)),x)))==x.shape[1]+1, "rank")
     if y.max()==1:
@@ -44,11 +126,16 @@ def regression(y, x):
     else:
         model = OrderedModel(y, x, distr="logit")
         fit = model.fit(method="bfgs", gtol=1e-9, maxiter=500, disp=False)
-    require(fit.mle_retvals["converged"] and np.isfinite(fit.llf)
-            and np.max(np.abs(model.score(fit.params)))/len(y)<1e-6, "convergence")
-    info = -model.hessian(fit.params)
+    if y.max()>1 and not fit.mle_retvals["converged"]:
+        params, ll = _complete_ordinal(y, x, model, fit.params)
+        converged = True  # _complete_ordinal requires actual root solver success.
+    else:
+        params, ll, converged = fit.params, fit.llf, fit.mle_retvals["converged"]
+    require(converged and np.isfinite(ll)
+            and np.max(np.abs(model.score(params)))/len(y)<1e-6, "convergence")
+    info = -model.hessian(params)
     require(np.linalg.eigvalsh(info).min()>0 and np.linalg.cond(info)<1e8, "singular")
-    return float(fit.llf)
+    return float(ll)
 
 
 def latent(y, causes, direct, *, adjusted=False):
@@ -117,6 +204,10 @@ def latent(y, causes, direct, *, adjusted=False):
         else:
             ans = minimize(objective,old.x,jac=True,hess=curvature,method="trust-exact",
                            options={"gtol":1e-6,"maxiter":300})
+            if not ans.success or np.max(abs(objective(ans.x)[1]))/n>=1e-7:
+                ans = root(lambda b: objective(b)[1]/n, ans.x,
+                           jac=lambda b: curvature(b)/n, method="hybr",
+                           options={"xtol":1e-10,"maxfev":300})
     value,score = objective(ans.x)
     h = curvature(ans.x)
     numerical = np.column_stack([(objective(ans.x+e)[1]-objective(ans.x-e)[1])/2e-4 for e in step])
@@ -189,7 +280,12 @@ def analyze(frame, anchors, targets, groups, *, mode="batch", adjust=(), methods
                 x0 = np.column_stack((s,cov))
                 x1 = np.column_stack((x0,dummy))
                 x2 = np.column_stack((x1,s[:,None]*dummy))
-                ll = [regression(response,x) for x in (x0,x1,x2)]
+                ll = []
+                for index, x in enumerate((x0,x1,x2)):
+                    try:
+                        ll.append(regression(response,x))
+                    except ValueError as exc:
+                        raise ValueError(f"{exc}: item={item} model=M{index}") from exc
                 freq = np.bincount(response)
                 denom = -np.expm1(2*(freq@np.log(freq/n))/n)
                 for label,l,r in (("uniform",0,1),("nonuniform",1,2),("omnibus",0,2)):
