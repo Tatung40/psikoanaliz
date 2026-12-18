@@ -26,7 +26,7 @@
 ## Contrasts and Holm
 
 - **Omnibus:** one joint G-group LR per studied item.
-- **Pairwise:** a two-group subset fit with the same anchors and specification. The pair's first group in reference order is N(0,1); the LR does not depend on this choice.
+- **Pairwise:** a two-group subset fit with the same anchors and specification. The pair's first group in reference order is N(0,1). This defines a pair-specific metric: fixed slopes and parameter bounds prevent a general claim of invariance to changing the reference.
 - **Holm:** applied within each model × contrast × family. For omnibus tests the family is the studied items; for pairwise tests it is studied items × pairs.
 
 ## What is withheld
@@ -70,11 +70,57 @@ The limits are unchanged from v1.
 
 | Model | Result |
 |---|---|
-| 1PL, 2PL, GRM, PCM, GPCM | **PASS**: \|Δℓ\| ≤ 1e-6, \|ΔLR\| ≤ 2e-6 |
+| 1PL, 2PL, GRM, PCM, GPCM | **PASS**: \|Δℓ\| ≤ 1.4e-6, \|ΔLR\| ≤ 2e-6 |
 | 3PL | **FAIL**. Python's exact likelihood is higher in 17 fits (up to 4.2e-3; LR 6.4e-3). R's EM stops below the optimum, so this is not equivalence; R is not warm-started, by protocol |
 | 4PL | **FAIL**. Different optima in both directions: R higher in 6 fits, Python higher in 15 (up to 0.062; LR 0.119). The likelihood is weakly identified with c/u near their bounds |
-| NRM | **FAIL**. R's exact likelihood is higher in 2 fits (0.079). Python's exact score there is 0.23, against 7.8e-3 for R, so the Python NRM EM stops at a non-stationary point. The public API has no start-value control, so a fix would change the estimator |
+| NRM | **FAIL**. R's common GH201 likelihood is higher in 2 fits (0.079). The original non-stationarity diagnosis based on a raw score of 0.23 was incorrect: these are bound-active solutions. See the independent audit below. |
 
 **Released:** 1PL/Rasch, 2PL, GRM, PCM and GPCM.
 
 **Withheld:** p and Holm values for 3PL, 4PL and NRM. Fits and descriptive LR are kept.
+
+## Independent takeover audit (baseline 945fc2a)
+
+See `AUDIT.md`, `RECOVERY_PROTOCOL.json` (committed before recovery), and
+`R_CROSS_START_PROTOCOL.json`. Artifact 17245735429 was produced at
+**f635e9a38ab774d88730ce2a357eb962de3e1de5**, run 50332391353. Its original bytes,
+including all failures, are retained in `validation/evidence/python_mirt_dif_joint_305/baseline`.
+
+The archived PASS labels describe the registered fixtures, not arbitrary new inputs.
+No current-fit R equivalence, global optimum, inferential calibration, or SE validation
+follows from a model name. GH201 is a common numerical quadrature, not an exact integral.
+
+Corrections to the original diagnoses:
+
+- **NRM rows 193/194:** Python intercepts stop at -6; R estimates approximately
+  -6.763/-6.730. Physical projected KKT scores in Python are already below 4e-7
+  per person. The analytic score roots reproduce R's higher likelihood but violate
+  the Python box. They are rejected as production recoveries; the limits are unchanged.
+- **4PL:** Python uses a<=5, while archived R estimates reach 20.52. The earlier
+  attribution solely to different optima or weak identification was incomplete.
+  These legacy fits do not have identical optimization domains.
+- **Holm:** the original NA handling is preserved. Direct R 4.6.1 execution confirms
+  `p.adjust(c(.01,.04,.03,NA,.005), 'holm')` returns `.03,.06,.06,NA,.02`.
+  Counting unavailable tests would require an explicit larger `n` in R and would change
+  the adjustment policy. Duplicate family requests are now rejected.
+
+Automatic PR CI audits pinned evidence and derivatives without refitting passing models.
+The historical full cold-start gate remains available only by explicit workflow dispatch;
+its known failures are preserved. No full rerun or workflow dispatch was requested here.
+
+## Reproduce only the registered recovery (optional; do not rerun to audit stored evidence)
+
+The durable evidence has `baseline/`, `recovery/`, source hashes and test records.
+`audit_archive` verifies the baseline without fitting. To reproduce the bounded experiments
+in a fresh output directory, with exact R 4.6.1 / mirt 1.48 and nloptr available:
+
+```sh
+python -m validation.python_mirt_dif_joint.audit_archive validation/evidence/python_mirt_dif_joint_305/baseline
+python -m validation.python_mirt_dif_joint.recovery validation/evidence/python_mirt_dif_joint_305/baseline work/new_recovery
+Rscript validation/python_mirt_dif_joint/cross_start.R validation/evidence/python_mirt_dif_joint_305/baseline work/new_recovery
+python -m validation.python_mirt_dif_joint.summarize_recovery validation/evidence/python_mirt_dif_joint_305/baseline work/new_recovery
+```
+
+The recovery does not modify the baseline or the production estimator. The source-archive
+hash records the installed R mirt source; the archive itself is not vendored. Source hashes
+identify the final replay implementation; the two preregistration commits precede execution.

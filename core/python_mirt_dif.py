@@ -233,9 +233,9 @@ JOINT_FAMILIES=('Omnibus','Uniform','Nonuniform')
 # Independent R gate, exact mirt 1.48 (CI run 50332391353, PROTOCOL limits unchanged): v1 reported-value limits and
 # v2 exact common-likelihood limits. Failing models keep fits and descriptive LR; p/Holm are withheld.
 JOINT_R_EQUIVALENCE={'1PL':'PASS','Rasch':'PASS','2PL':'PASS','GRM':'PASS','GPCM':'PASS','PCM':'PASS',
-                     '3PL':'FAIL: R stops below the Python optimum (exact likelihood, 17 fits)',
-                     '4PL':'FAIL: different optima in both directions (exact likelihood)',
-                     'NRM':'FAIL: Python non-stationary in 2 fits (exact score), R higher'}
+                     '3PL':'FAIL: R cold starts below Python candidates in 17 archived fits; one targeted fit recovered',
+                     '4PL':'FAIL: unmatched optimizer bounds and incomplete optimization (common likelihood)',
+                     'NRM':'FAIL: unmatched intercept bounds in 2 fits; Python satisfies boundary KKT, R higher outside its box'}
 
 
 def joint_families(model):
@@ -307,7 +307,8 @@ def _check_equal(fit,items,disc_free,int_free):
 
 def joint_design(items,anchors,studied,families,names):
     """Every fit to run: (scope groups, family, label, free_disc, free_int). Pairwise fits use two-group
-    subsets with the pair's first group (reference order) as N(0,1) reference; LR is reparameterization invariant."""
+    subsets with the pair's first group (reference order) as N(0,1) reference.
+    Each pair defines its own fixed reference metric; changing it need not preserve a bounded/fixed-slope estimand."""
     freed=[i for i in items if i not in anchors];fits=[]
     scopes=[tuple(names)]+[(a,b) for k,a in enumerate(names) for b in names[k+1:]] if len(names)>2 else [tuple(names)]
     for scope in scopes:
@@ -331,7 +332,7 @@ def analyze_joint(data,*,items,group,levels,model,anchors,studied,families=None,
     allowed=joint_families(model)
     if not allowed:raise ValueError('RSM joint DIF withheld: public multigroup factory lacks RSM')
     families=tuple(allowed if families is None else families)
-    if not families or not set(families)<=set(allowed):raise ValueError(f'Families not applicable to {model}: {allowed}')
+    if not families or len(set(families))!=len(families) or not set(families)<=set(allowed):raise ValueError(f'Families not applicable to {model}: {allowed}')
     if len(set(anchors))<2 or len(set(anchors))!=len(anchors) or not set(anchors)<=set(items):raise ValueError('At least two unique prespecified anchors')
     if not studied or len(set(studied))!=len(studied) or not set(studied)<=set(items)-set(anchors):raise ValueError('Studied items must be unique nonanchors')
     x,g,names,lab,freq,excluded=_joint_prepare(data,items,group,levels,model,labels)
@@ -366,6 +367,7 @@ def analyze_joint(data,*,items,group,levels,model,anchors,studied,families=None,
     for _,idx in table.groupby(['Contrast','Family']).groups.items():
         table.loc[idx,'Holm_uncertified']=holm(table.loc[idx,'p_uncertified'])
     table['R_equivalence']=JOINT_R_EQUIVALENCE.get(model,'NOT VALIDATED')
+    table['R_evidence_scope']='Archived protocol fixtures only; current fit not independently R-validated'
     if withhold_unverified and table.R_equivalence.iloc[0]!='PASS':table[['p_uncertified','Holm_uncertified']]=np.nan
     for (scope,disc,inter),fit in cache.items():
         lat=[dict(Group=n,Mean=float(fit.latent_distributions[i].mean[0]),Variance=float(fit.latent_distributions[i].cov[0,0])) for i,n in enumerate(fit.group_labels)]
@@ -376,7 +378,13 @@ def analyze_joint(data,*,items,group,levels,model,anchors,studied,families=None,
         Groups=names,Original_levels=[repr(v) for v in levels],N=dict(map(lambda kv:(kv[0],int(kv[1])),counts.items())),
         Excluded_other_groups=excluded,Items=items,Anchors=anchors,Studied=studied,Families=families,Category_labels=lab,
         Identification='Reference N(0,1); other group means/variances free; anchors fully equal; 3PL/4PL c/u equal in all groups',
-        Holm='Omnibus: over studied items per family; Pairwise: over items x pairs per family',Inference=False,**settings,
-        Data_SHA256=fingerprint(data[items+[group]],()),Limitations=LIMITATION)
+        Holm='Omnibus: over studied items per family; Pairwise: over items x pairs per family; unavailable p values omitted as in R p.adjust default',Inference=False,**settings,
+        R_evidence_scope='Archived protocol fixtures only; no general equivalence or current-fit stationarity/curvature guarantee',
+        Unverified_numerical_p_withheld=bool(withhold_unverified),
+        Pairwise_metric='First group of each pair fixed at N(0,1); pair-specific estimand',
+        Data_SHA256=fingerprint(data[items+[group]],()),
+        Limitations='NOT CERTIFIED. 3PL/4PL/NRM numerical p/Holm withheld by default; a validation override never enables inference. '
+        'No inference, size/power/anchor-robustness calibration, multigroup SE or global-optimum guarantee. '
+        'Anchors assumed invariant. Python optimizer bounds apply; legacy R 4PL/NRM bounds differ. NRM codes have no success order.')
     return dict(metadata=metadata,tables={'DIF':table,'Fits':pd.DataFrame(fitrows),'Categories':freq,
         'Support':pd.DataFrame([dict(Model=m,Families=', '.join(joint_families(m)) or 'WITHHELD') for m in MODELS+('RSM',)])},fits=cache)

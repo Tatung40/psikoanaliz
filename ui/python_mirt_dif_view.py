@@ -139,11 +139,12 @@ def _render_joint(data,group,levels,candidates,item_cols):
     anchors=st.multiselect('Önceden belirlenmiş çapa maddeleri',items,default=items[:2],key='pmdj_anchors')
     studied=st.multiselect('İncelenen maddeler',[c for c in items if c not in anchors],key='pmdj_studied')
     order=[reference]+[v for v in chosen if v!=reference]
-    key=fingerprint(data,(tuple(items),group,tuple(map(str,order)),model,tuple(families),tuple(labels or ()),tuple(anchors),tuple(studied),'joint'))
+    key=fingerprint(data,(tuple(items),group,tuple(order),tuple(chosen),model,tuple(families),tuple(labels or ()),tuple(anchors),tuple(studied),'joint'))
     saved=st.session_state.get(JOINT_KEY)
     if saved is not None and saved.get('key')!=key:st.session_state.pop(JOINT_KEY,None);saved=None
     if st.button('Ortak çok gruplu DIF çalıştır',type='primary',key='pmdj_run'):
         try:
+            if reference not in chosen:raise ValueError('Referans grup seçili gruplara dahil olmalı')
             if len(order)<3:raise ValueError('En az üç grup gerekli')
             with st.spinner('Gerçek Python mirt çok gruplu ML kestirimi'):
                 result=analyze_joint(data,items=items,group=group,levels=order,model=model,anchors=anchors,studied=studied,families=families,labels=labels)
@@ -154,4 +155,8 @@ def _render_joint(data,group,levels,candidates,item_cols):
     if not tables['Fits'].Converged.all():st.error('NOT CONVERGED — çıktılar geçici, çıkarım kapalı.')
     for title,name in [('Omnibus ve ikili LR karşılaştırmaları','DIF'),('Model uyumu / yakınsama','Fits'),('Grup/kategori ön kontrolü','Categories'),('Doğrulanmış API destek matrisi','Support')]:
         st.markdown('#### '+title);st.dataframe(tables[name].drop(columns=['Latent'],errors='ignore'),hide_index=True,use_container_width=True)
-    st.download_button('DIF — CSV',tables['DIF'].to_csv(index=False).encode(),'python_mirt_dif_joint.csv','text/csv',key='pmdj_download_csv')
+    st.caption('R kanıtı yalnız kayıtlı örnek veri kapsamındadır; bu verinin R eşdeğerliği ve çıkarımı doğrulanmadı.')
+    from reports.python_mirt_dif_joint_report import downloads as joint_downloads
+    bundle=joint_downloads(result)
+    for label,ext,mime in [('DIF — CSV','csv','text/csv'),('Tam rapor — XLSX','xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'),('Tüm sonuçlar — ZIP','zip','application/zip'),('Yöntem ve sınırlılıklar — Markdown','report','text/markdown')]:
+        st.download_button(label,bundle[ext],'python_mirt_dif_joint.'+('md' if ext=='report' else ext),mime,key='pmdj_download_'+ext)

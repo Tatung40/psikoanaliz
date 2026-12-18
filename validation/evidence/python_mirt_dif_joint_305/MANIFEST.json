@@ -1,0 +1,40 @@
+{
+ "baseline_head": "945fc2a0684f1846747849998934d7d68fd4337e",
+ "artifact": 17245735429,
+ "preregistration_commits": [
+  "abeeaea189be9b930bc65cc883a43b19a43399db",
+  "5419f0a11b30188f2958a21c6c65f6fd9e58e43e"
+ ],
+ "files": {
+  "R_RUNTIME_CHECK.txt": "1ba22c14b6c0b055c306511cab00e243acf0936bd3c89bead5e8175e554984c9",
+  "TEST_AUDIT.txt": "aeadc93cb3fc8b8c5f512b337ce522c69a8ec3502f8db1f33ecbf96c316a2de3",
+  "TEST_FINAL.txt": "bababac647d4fa48488d9e6f22dd7482d8ca73e81a27eb4d7247fbd570ebe4fd",
+  "TEST_GUARDS.txt": "987282f788992609c76e98c686c338f877afb870c8fd95adc268dccde5afa852",
+  "TEST_MAIN.txt": "8afbaac3126f04a19c71d150fd4f25b6783b24a01597b15433b28c8d7d105ee5",
+  "TEST_NARROW_GH.txt": "bd8f4a654a56a978e8b4a1d5022cc56f5dafcd11b0d3ce1992ad198dd43ab97c",
+  "TEST_PROBABILITY.txt": "5d435dac6796faff9d2045d12446fd703b0b7d2584c929a14509560f9cc34cd2",
+  "TEST_RECORD.txt": "b493340524a46f9c0f2d4d23f9d302e341e38efa2de2e5c39cd2847101fbf1f1",
+  "baseline/common_fits.csv": "2787efc001d0da6d6c1f608be83c07ab65957f65f59b761d272984d9e0b20dff",
+  "baseline/common_lr.csv": "fcb6b1cb265c0b6929a57e8484acb46c1e1e36bc571200826fd0ebb9731777d2",
+  "baseline/common_summary.json": "26497bea12e2317985e731be3cd2077891216f91212b8590ef0fc6134e51611d",
+  "baseline/comparison.csv": "16bf9a76bcaee7c5df346d01cee8928781fdd2dbc257da34ba260c729146035e",
+  "baseline/data_binary.csv": "34e5d2a75906dbe5078af3f7481b60aeba3d3bc912cc4959f0ef70e042fa56cb",
+  "baseline/data_ordinal.csv": "09dba2d02fb8beab7d2c787c53399f1420cb2725ce5310fca515e2b1f4df8ed1",
+  "baseline/loglik_diagnostics.csv": "347a3c0a00ee4922b8f782a6739de9d4aa1b1a57c166d5a2d9bded4d064b3059",
+  "baseline/lr_comparison.csv": "ef4007bb2547f83fa13a239708d656f821abe18746124cb880ad1ed7239dea54",
+  "baseline/python_coefficients.json": "c72a2beeff27b62f8018eabdc492be9407f4e75810eb7a96e8c7bba038c5bb2b",
+  "baseline/python_dif.csv": "649e0ef952272e0a806738a70ad1686bfa3360bee2ca13d58aaff6d69f93a508",
+  "baseline/python_fits.csv": "8aaebe7192b5c231b06b5ab59973c67a17699c7e2eb74654f8e867662208a236",
+  "baseline/r_coefficients.json": "839a773c498f8923de9fc9ccbe4758784eba38d5397b645962d72b4e15465bf3",
+  "baseline/r_fits.csv": "43dec2200f3d4158ecf4301db6b66b3d12b97d2ec43691c977afb3c121d445ff",
+  "baseline/r_holm.csv": "5bd2fe5f762aef64ed4b0175247f654152cda56e8b32dd0510481ba93f851de8",
+  "baseline/r_versions.txt": "8eaac591a6902b7edc7001e03060524e4345785b34c0882f9976fe07b324dd2c",
+  "baseline/summary.json": "0fdb296300869a34cb012af66620981c50c065c95072de45387e990040c3a0bb",
+  "recovery/cross_start_input.json": "fba571dcff158d8e398e0b9f2b466608a08abd11a2f991b1440e99df6a603544",
+  "recovery/evaluator_mapping_check.json": "f88b2a48754057d8d001768a0df70cad480bb525ce6581ba797560449c545053",
+  "recovery/r_cross_start.json": "fd9d188448a5f91a1e9fd750852db123b1958bf65c61a5a6586a86ef58a43885",
+  "recovery/r_cross_versions.txt": "4a9923ac3eb70215954864b14646db9e271c7f5a90df014fb6367b32b3f8895a",
+  "recovery/recovery.json": "70e0250f1287cc66a75fa9b2a1e658ea3d01508b26c1f56b02998742bd8ddc41",
+  "recovery/recovery_summary.json": "8cd9d4e95a3620bbb782127af96d6dc3e0a427d7d92217fbe65b9eba05287155"
+ }
+}

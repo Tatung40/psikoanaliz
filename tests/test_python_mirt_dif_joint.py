@@ -6,7 +6,7 @@ from core.python_mirt_dif import analyze_joint, holm, joint_families, joint_spec
 
 def test_holm_matches_r_p_adjust_definition():
     p = [0.01, 0.04, 0.03, np.nan, 0.005]
-    # R: p.adjust(c(.01,.04,.03,.005),"holm") = 0.03 0.06 0.06 0.02
+    # Verified directly in R 4.6.1: default n is evaluated after NA removal.
     assert np.allclose(holm(p)[[0, 1, 2, 4]], [0.03, 0.06, 0.06, 0.02], rtol=0, atol=1e-15) and np.isnan(holm(p)[3])
 
 

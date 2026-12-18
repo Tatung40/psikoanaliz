@@ -42,11 +42,19 @@ def from_r(model, q):
 def logprob(item, theta, K):
     """(Q, K) category log-probabilities."""
     if item[0] == "bin":
-        _, a, d, g, u = item; p = g + (u - g) * expit(a * theta + d)
-        return np.log(np.clip(np.c_[1 - p, p], 1e-300, None))
+        _, a, d, g, u = item
+        if not 0 <= g <= u <= 1: raise ValueError('Invalid asymptotes')
+        eta = a * theta + d
+        with np.errstate(divide='ignore'):
+            return np.c_[np.logaddexp(np.log1p(-u), np.log(u-g)+log_expit(-eta)),
+                         np.logaddexp(np.log(g), np.log(u-g)+log_expit(eta))]
     if item[0] == "cum":
-        _, a, d = item; star = np.c_[np.ones_like(theta), expit(a * theta[:, None] + np.asarray(d)[None]), np.zeros_like(theta)]
-        return np.log(np.clip(star[:, :-1] - star[:, 1:], 1e-300, None))
+        _, a, d = item; d = np.asarray(d, float)
+        if not np.isfinite(d).all() or np.any(np.diff(d)>0): raise ValueError('Invalid ordered thresholds')
+        eta = a * theta[:, None] + d[None]
+        with np.errstate(divide='ignore'):
+            middle = log_expit(eta[:, :-1]) + log_expit(-eta[:, 1:]) + np.log(-np.expm1(np.diff(d)))[None]
+        return np.c_[log_expit(-eta[:, 0]), middle, log_expit(eta[:, -1])]
     _, s, t = item; eta = np.outer(theta, s) + t
     return eta - logsumexp(eta, axis=1, keepdims=True)
 

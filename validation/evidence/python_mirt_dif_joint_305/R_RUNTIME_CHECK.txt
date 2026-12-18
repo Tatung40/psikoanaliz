@@ -1,0 +1,4 @@
+Loading required package: stats4
+Loading required package: lattice
+[1] ‘1.48’
+[1] 0.03 0.06 0.06   NA 0.02

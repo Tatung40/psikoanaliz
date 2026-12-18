@@ -16698,5 +16698,17 @@
   "ui.0319d11adbb3": {
     "tr": "En az üç grup gerekli",
     "en": "At least three groups required"
+  },
+  "ui.c32dd926cf4d": {
+    "tr": "Referans grup seçili gruplara dahil olmalı",
+    "en": "The reference group must be included in the selected groups"
+  },
+  "ui.2d97bc34d24a": {
+    "tr": "R kanıtı yalnız kayıtlı örnek veri kapsamındadır; bu verinin R eşdeğerliği ve çıkarımı doğrulanmadı.",
+    "en": "R evidence covers only the registered fixtures; R equivalence and inference for these data have not been validated."
+  },
+  "ui.d23a4d6f2e7c": {
+    "tr": "DIF aileleri",
+    "en": "DIF families"
   }
 }
