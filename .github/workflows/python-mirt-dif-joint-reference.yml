@@ -1,0 +1,70 @@
+name: Joint multigroup DIF independent R mirt gate
+on:
+  workflow_dispatch:
+    inputs:
+      full_refit:
+        description: 'Run the full cold-start design only after explicit approval; known model failures remain failures'
+        type: boolean
+        default: false
+  pull_request:
+    paths:
+      - 'core/python_mirt_dif.py'
+      - 'core/irt_python_mirt_adapter.py'
+      - 'core/irt_b14.py'
+      - 'ui/python_mirt_dif_view.py'
+      - 'tests/test_python_mirt_dif_joint.py'
+      - 'tests/test_python_mirt_dif_joint_audit.py'
+      - 'reports/python_mirt_dif_joint_report.py'
+      - 'reports/irt_b14_report.py'
+      - 'ui/locales/messages.json'
+      - 'requirements.txt'
+      - 'validation/SOURCE_AMENDMENTS.json'
+      - 'validation/SOURCE_REVERSALS.json'
+      - 'validation/python_mirt_dif_joint/**'
+      - 'validation/evidence/python_mirt_dif_joint_305/**'
+      - '.github/workflows/python-mirt-dif-joint-reference.yml'
+permissions: {contents: read}
+jobs:
+  archived-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: python -m pip install -q -r requirements.txt
+      - run: python -m pytest -q tests/test_python_mirt_dif_joint_audit.py tests/test_python_mirt_dif_joint.py -k 'not three_group and not unverified_models'
+      - name: Reuse the pinned historical evidence; do not refit passing models
+        run: |
+          mkdir -p joint_out
+          cp -R validation/evidence/python_mirt_dif_joint_305/baseline joint_out/baseline
+          python -m validation.python_mirt_dif_joint.audit_archive joint_out/baseline
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: joint-dif-archived-audit, path: joint_out, if-no-files-found: error}
+  paired:
+    if: github.event_name == 'workflow_dispatch' && inputs.full_refit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - uses: r-lib/actions/setup-r@v2
+        with: {r-version: '4.6.1', use-public-rspm: true}
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with: {packages: "cran::mirt@1.48\nany::jsonlite", dependencies: '"hard"', cache-version: 3}
+      - run: python -m pip install -q -r requirements.txt
+      - run: python -m pytest -q tests/test_python_mirt_dif_joint.py tests/test_python_mirt_dif.py
+      - run: python -m validation.python_mirt_dif_joint.design joint_out
+      - run: Rscript validation/python_mirt_dif_joint/reference.R joint_out
+      - run: Rscript -e 'stopifnot(as.character(packageVersion("mirt"))=="1.48")'
+      - run: python validation/python_mirt_dif_joint/check.py joint_out
+      - if: always()
+        run: python -m validation.python_mirt_dif_joint.common joint_out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: joint-dif-r-comparison, path: joint_out, if-no-files-found: error}

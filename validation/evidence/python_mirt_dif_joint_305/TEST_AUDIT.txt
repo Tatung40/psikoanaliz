@@ -1,0 +1,8 @@
+....................                                                     [100%]
+=============================== warnings summary ===============================
+tests/test_python_mirt_dif_joint_audit.py: 16 warnings
+  /workspace/psikoanaliz/app.py:916: SyntaxWarning: invalid escape sequence '\D'
+    > Bu analiz Klasik Test Kuramı çerçevesinde tanımlayıcı bir ön taramadır ($\Delta p = p_{ref} - p_{focal}$).
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+20 passed, 2 deselected, 16 warnings in 41.36s

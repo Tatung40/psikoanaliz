@@ -1,0 +1,24 @@
+{
+ "artifact": 17245735429,
+ "files": {
+  "common_fits.csv": "2787efc001d0da6d6c1f608be83c07ab65957f65f59b761d272984d9e0b20dff",
+  "common_lr.csv": "fcb6b1cb265c0b6929a57e8484acb46c1e1e36bc571200826fd0ebb9731777d2",
+  "common_summary.json": "26497bea12e2317985e731be3cd2077891216f91212b8590ef0fc6134e51611d",
+  "comparison.csv": "16bf9a76bcaee7c5df346d01cee8928781fdd2dbc257da34ba260c729146035e",
+  "data_binary.csv": "34e5d2a75906dbe5078af3f7481b60aeba3d3bc912cc4959f0ef70e042fa56cb",
+  "data_ordinal.csv": "09dba2d02fb8beab7d2c787c53399f1420cb2725ce5310fca515e2b1f4df8ed1",
+  "loglik_diagnostics.csv": "347a3c0a00ee4922b8f782a6739de9d4aa1b1a57c166d5a2d9bded4d064b3059",
+  "lr_comparison.csv": "ef4007bb2547f83fa13a239708d656f821abe18746124cb880ad1ed7239dea54",
+  "python_coefficients.json": "c72a2beeff27b62f8018eabdc492be9407f4e75810eb7a96e8c7bba038c5bb2b",
+  "python_dif.csv": "649e0ef952272e0a806738a70ad1686bfa3360bee2ca13d58aaff6d69f93a508",
+  "python_fits.csv": "8aaebe7192b5c231b06b5ab59973c67a17699c7e2eb74654f8e867662208a236",
+  "r_coefficients.json": "839a773c498f8923de9fc9ccbe4758784eba38d5397b645962d72b4e15465bf3",
+  "r_fits.csv": "43dec2200f3d4158ecf4301db6b66b3d12b97d2ec43691c977afb3c121d445ff",
+  "r_holm.csv": "5bd2fe5f762aef64ed4b0175247f654152cda56e8b32dd0510481ba93f851de8",
+  "r_versions.txt": "8eaac591a6902b7edc7001e03060524e4345785b34c0882f9976fe07b324dd2c",
+  "summary.json": "0fdb296300869a34cb012af66620981c50c065c95072de45387e990040c3a0bb"
+ },
+ "audit_baseline_head": "945fc2a0684f1846747849998934d7d68fd4337e",
+ "artifact_source_head": "f635e9a38ab774d88730ce2a357eb962de3e1de5",
+ "artifact_run": 50332391353
+}

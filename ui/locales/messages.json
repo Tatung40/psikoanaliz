@@ -16670,5 +16670,45 @@
   "licenses.js": {
     "tr": "Tarayıcıya gönderilen arayüz bileşenleri (ör. elkjs 0.12.1, EPL-2.0) için kaynak bağlantıları Streamlit bildirim dosyasındadır.",
     "en": "Source locations for frontend components sent to your browser (e.g. elkjs 0.12.1, EPL-2.0) are listed in the Streamlit notices file."
+  },
+  "ui.d8245b334812": {
+    "tr": "Yalnız sayısal doğrulama: p ve Holm değerleri bağımsız R karşılaştırması için raporlanır; çıkarım kalibrasyonu olmadığından kararlar kapalıdır.",
+    "en": "Numerical validation only: p and Holm values are reported for independent R comparison; decisions are withheld because no inferential calibration exists."
+  },
+  "ui.cca27ae402b8": {
+    "tr": "Ortak analizdeki gruplar (referans dahil, en az üç)",
+    "en": "Groups in the joint analysis (including the reference, at least three)"
+  },
+  "ui.32f8a4011b4c": {
+    "tr": "Ortak çok gruplu DIF çalıştır",
+    "en": "Run joint multigroup DIF"
+  },
+  "ui.e186b3f2606a": {
+    "tr": "Ortak çok gruplu DIF (3+ grup, araştırma önizlemesi)",
+    "en": "Joint multigroup DIF (3+ groups, research preview)"
+  },
+  "ui.22e07bae6bb5": {
+    "tr": "RSM ortak DIF sonucu verilmez: public çok gruplu fabrika RSM desteklemiyor.",
+    "en": "No joint RSM DIF result: the public multigroup factory does not support RSM."
+  },
+  "ui.f48f58bc8a2c": {
+    "tr": "Omnibus ve ikili LR karşılaştırmaları",
+    "en": "Omnibus and pairwise LR contrasts"
+  },
+  "ui.0319d11adbb3": {
+    "tr": "En az üç grup gerekli",
+    "en": "At least three groups required"
+  },
+  "ui.c32dd926cf4d": {
+    "tr": "Referans grup seçili gruplara dahil olmalı",
+    "en": "The reference group must be included in the selected groups"
+  },
+  "ui.2d97bc34d24a": {
+    "tr": "R kanıtı yalnız kayıtlı örnek veri kapsamındadır; bu verinin R eşdeğerliği ve çıkarımı doğrulanmadı.",
+    "en": "R evidence covers only the registered fixtures; R equivalence and inference for these data have not been validated."
+  },
+  "ui.d23a4d6f2e7c": {
+    "tr": "DIF aileleri",
+    "en": "DIF families"
   }
 }
