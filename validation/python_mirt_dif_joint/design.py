@@ -24,7 +24,7 @@ def fixture(kind):
 
 def main(out):
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
-    fits, dif, data = [], [], []
+    fits, dif, coefs = [], [], []
     for case in PROTOCOL["cases"]:
         f, spec = fixture(case["fixture"])
         t = time.time()
@@ -32,10 +32,15 @@ def main(out):
                           anchors=[c for c in spec["items"] if c not in spec["studied"]], studied=spec["studied"],
                           labels=tuple(spec.get("labels") or ()) or None, withhold_unverified=False, **PROTOCOL["solver"])
         print(case["model"], round(time.time() - t, 1), "s", flush=True)
+        for fit in r["fits"].values():   # same order as the Fits table: archived coefficients for cross-evaluation
+            coefs.append({lab: dict(mean=float(fit.latent_distributions[i].mean[0]), var=float(fit.latent_distributions[i].cov[0, 0]),
+                          items=[{k: np.atleast_1d(v).astype(float).tolist() for k, v in fit.model.get_group_model(i).get_item_parameters(j).items()}
+                                 for j in range(len(spec["items"]))]) for i, lab in enumerate(fit.group_labels)})
         for row in r["tables"]["Fits"].to_dict("records"):
             row["Latent"] = json.dumps(row["Latent"]); fits.append(dict(Model=case["model"], Fixture=case["fixture"], **row))
         dif.append(r["tables"]["DIF"].assign(Model=case["model"], Fixture=case["fixture"]))
     pd.DataFrame(fits).to_csv(out / "python_fits.csv", index=False)
+    (out / "python_coefficients.json").write_text(json.dumps(coefs))
     pd.concat(dif, ignore_index=True).to_csv(out / "python_dif.csv", index=False)
     for kind in PROTOCOL["fixtures"]:
         f, spec = fixture(kind)

@@ -41,7 +41,7 @@ Limits are never relaxed after execution; discrepancies are diagnosed and report
 
 ## Results: independent R gate
 
-CI run 50303407000 compared the same estimands under unchanged limits (R 4.6.1, mirt 1.48).
+CI run 50303407000 compared the same estimands under unchanged limits (R 4.6.1). Correction: `any::mirt@1.48` is a minimum-version request in pak, so that run actually installed **mirt 1.49**. Its results stand as archived 1.49 evidence; protocol v2 pins `cran::mirt@1.48` exactly and asserts it.
 
 | Model | Result |
 |---|---|

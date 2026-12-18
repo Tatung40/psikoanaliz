@@ -199,6 +199,7 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 - NOT CERTIFIED — p/q ve kararlar kapalı; betimsel LR ve kütüphane eğrileri.
 - SH/test/p üretilmez;
 - kategori alanı veya yanlılık sertifikası değildir.
+- Yalnız sayısal doğrulama: p ve Holm değerleri bağımsız R karşılaştırması için raporlanır; çıkarım kalibrasyonu olmadığından kararlar kapalıdır.
 
 ## ui/raschpy_mfrm_view.py
 

@@ -673,6 +673,30 @@
         ],
         "evidence_impact": "SOURCE_REVERSALS.json removes exactly this header, restoring the certified bytes (blob cb7df16a…); any other edit still changes the digest. Pinned GA evidence remains bound to the original source."
       }
+    ],
+    "core/python_mirt_dif.py": [
+      {
+        "from_sha256": "e5a6634fe6353e0221b19b429463ba75b256b012",
+        "to_sha256": "c48ecc9eccf665af1916b7ff0285f8c900eb4630",
+        "digest": "git blob (sha1)",
+        "branch": "research/dif-joint-multigroup",
+        "changes": [
+          "Additive joint 3+ group LR DIF route (PR #305): new functions/constants appended; existing two-group functions unchanged"
+        ],
+        "evidence_impact": "SOURCE_REVERSALS.json removes exactly these additions, restoring the pinned bytes (blob e5a6634f…); any other edit still changes the digest. Existing two-group DIF evidence remains bound to the original source."
+      }
+    ],
+    "ui/python_mirt_dif_view.py": [
+      {
+        "from_sha256": "75258f40c46896788e8d7438af4298368a4f9cec",
+        "to_sha256": "ce6c5993ba99b06e0c5232f2c6eba1e338ca5e41",
+        "digest": "git blob (sha1)",
+        "branch": "research/dif-joint-multigroup",
+        "changes": [
+          "Additive joint 3+ group LR DIF route (PR #305): new functions/constants appended and a guarded UI entry; the two-group route is byte-identical"
+        ],
+        "evidence_impact": "SOURCE_REVERSALS.json removes exactly these additions, restoring the pinned bytes (blob 75258f40…); any other edit still changes the digest. Existing two-group DIF evidence remains bound to the original source."
+      }
     ]
   }
 }
