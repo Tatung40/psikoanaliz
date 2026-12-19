@@ -29,7 +29,13 @@ def main(source, cold_path):
             continue
         fun = Likelihood(row, entry["coefficients"], frame, "r", "exact")
         native = Likelihood(row, entry["coefficients"], frame, "r", "r")
-        exact = diagnostics(fun, fun.x, curvature=True)
+        try:
+            exact = diagnostics(fun, fun.x, curvature=True)
+            curvature_error = None
+        except np.linalg.LinAlgError as exc:
+            exact = diagnostics(fun, fun.x, curvature=False)
+            exact.update(information_min=None, condition=None, curvature_stability=None, regular=False)
+            curvature_error = type(exc).__name__
         own = diagnostics(native, native.x, curvature=False)
         active = [a["parameter"] for a in exact["active"]]
         lat = 0.0
@@ -44,6 +50,7 @@ def main(source, cold_path):
             kkt_gh201=exact["kkt_per_person"], kkt_native=own["kkt_per_person"],
             feasible=bool(exact["feasible"] and own["feasible"]), information_min=exact.get("information_min"),
             condition=exact.get("condition"), curvature_stability=exact.get("curvature_stability"),
+            curvature_error=curvature_error,
             regular=exact.get("regular"), n_active=len(active), boundary=bool(active),
             violations=len(exact["violations"]) + len(own["violations"])))
         ll_r[k] = exact["loglik"]
@@ -66,9 +73,9 @@ def main(source, cold_path):
         max_abs_latent=max((r["delta_latent"] for r in ok), default=None),
         max_kkt_gh201=max((r["kkt_gh201"] for r in ok), default=None),
         max_kkt_native=max((r["kkt_native"] for r in ok), default=None),
-        min_information=min((r["information_min"] for r in ok if r["information_min"] is not None), default=None),
+        min_information=min((r["information_min"] if r["information_min"] is not None else -np.inf for r in ok), default=None),
         max_condition=max((r["condition"] if r["condition"] is not None and np.isfinite(r["condition"]) else np.inf for r in ok), default=None),
-        max_curvature_stability=max((r["curvature_stability"] for r in ok if r["curvature_stability"] is not None), default=None),
+        max_curvature_stability=max((r["curvature_stability"] if r["curvature_stability"] is not None and np.isfinite(r["curvature_stability"]) else np.inf for r in ok), default=None),
         max_abs_lr=max((c["delta_lr"] for c in contrasts if "delta_lr" in c), default=None),
         cpu_seconds=sum(r.get("seconds") or 0 for r in rows),
         any_boundary=any(r.get("boundary") for r in rows),
