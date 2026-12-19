@@ -1,0 +1,27 @@
+{
+ "model": "4PL",
+ "rows": 32,
+ "rows_pass": 28,
+ "errors": 0,
+ "max_d_loglik": 0.057205212411645334,
+ "max_d_LR": 0.11441436337918276,
+ "max_kkt_native_r": 0.005033708721890129,
+ "max_kkt_native_python": 1.1949739790839686e-06,
+ "max_kkt_common_r": 0.005033785220027124,
+ "max_kkt_common_python": 1.1949287054235923e-06,
+ "min_lambda_r": 0.00962140334641517,
+ "max_condition_r": 1362204.4158970292,
+ "max_stability_r": 1.4167012494798116e-05,
+ "max_latent": 0.015099119897390212,
+ "boundary_contrasts": 24,
+ "contrasts": 24,
+ "r_seconds": 1390.558,
+ "r_unconverged": 0,
+ "numerically_recovered": false,
+ "inference": "WITHHELD (boundary-active contrasts)",
+ "python_cpu": {
+  "201": 292.34802049499996,
+  "61": 245.772096228,
+  "ratio_201_over_61": 1.1895085934564027
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "model": "NRM",
+ "rows": 12,
+ "rows_pass": 12,
+ "errors": 0,
+ "max_d_loglik": 5.685305950464681e-07,
+ "max_d_LR": 5.571728252107278e-07,
+ "max_kkt_native_r": 7.946663186536894e-06,
+ "max_kkt_native_python": 3.8543080635219947e-07,
+ "max_kkt_common_r": 1.297700334908737e-05,
+ "max_kkt_common_python": 3.8531250525034957e-07,
+ "min_lambda_r": 0.22141498128116707,
+ "max_condition_r": 886.99000458147,
+ "max_stability_r": 2.1094057307384794e-08,
+ "max_latent": 0.0004214627305691998,
+ "boundary_contrasts": 2,
+ "contrasts": 8,
+ "r_seconds": 1643.813,
+ "r_unconverged": 0,
+ "numerically_recovered": true,
+ "inference": "WITHHELD (boundary-active contrasts)"
+}

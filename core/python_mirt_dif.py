@@ -233,9 +233,9 @@ JOINT_FAMILIES=('Omnibus','Uniform','Nonuniform')
 # Independent R gate, exact mirt 1.48 (CI run 50332391353, PROTOCOL limits unchanged): v1 reported-value limits and
 # v2 exact common-likelihood limits. Failing models keep fits and descriptive LR; p/Holm are withheld.
 JOINT_R_EQUIVALENCE={'1PL':'PASS','Rasch':'PASS','2PL':'PASS','GRM':'PASS','GPCM':'PASS','PCM':'PASS',
-                     '3PL':'FAIL: R cold starts below Python candidates in 17 archived fits; one targeted fit recovered',
-                     '4PL':'FAIL: unmatched optimizer bounds and incomplete optimization (common likelihood)',
-                     'NRM':'FAIL: unmatched intercept bounds in 2 fits; Python satisfies boundary KKT, R higher outside its box'}
+                     'NRM':'PASS',   # RECOVERY_PROTOCOL_V3, exact R 4.6.1/mirt 1.48 box-constrained refits, all 12 rows (run 50538772033)
+                     '3PL':'FAIL: v3 row 56 R boundary approach (c=4.4e-6, KKT 3.0e-5/person); 31/32 rows pass',
+                     '4PL':'FAIL: v3 R cold starts non-stationary in rows 77, 80, 93, 102 (KKT up to 5.0e-3/person); 28/32 rows pass'}
 
 
 def joint_families(model):
@@ -319,6 +319,19 @@ def joint_design(items,anchors,studied,families,names):
     return fits
 
 
+def _active_bounds(fit,tol=1e-6):
+    """Item parameters within tol of the library's physical box (RECOVERY_PROTOCOL_V3: such contrasts keep p/Holm withheld)."""
+    from mirt.estimation.base import _parameter_bounds
+    hits=[]
+    for gi in range(fit.n_groups):
+        m=fit.model.get_group_model(gi)
+        for j in range(m.n_items):
+            for name,v in m.get_item_parameters(j).items():
+                lo,hi=_parameter_bounds(m,name);v=np.atleast_1d(np.asarray(v,float))
+                if np.any((np.abs(v-lo)<=tol)|(np.abs(hi-v)<=tol)):hits.append(f'{fit.model.item_names[j]}/{name}')
+    return hits
+
+
 def analyze_joint(data,*,items,group,levels,model,anchors,studied,families=None,labels=None,
                   max_iter=20000,tol=1e-9,n_quadpts=61,withhold_unverified=True):
     """Joint multigroup LR DIF: reference N(0,1), every other group mean/variance free, anchors equal in
@@ -352,7 +365,9 @@ def analyze_joint(data,*,items,group,levels,model,anchors,studied,families=None,
     for d in joint_design(items,anchors,studied,families,names):
         free=run(d['scope'],*d['H1']);con=run(d['scope'],*d['H0'])
         lr,df,reason=gate(con,free,model)
-        if np.isfinite(lr) and lr>=0 and df>0 and con.converged and free.converged:
+        boundary=_active_bounds(con)+_active_bounds(free)
+        if boundary:reason=reason+'; Active physical bound ('+', '.join(sorted(set(boundary)))+'): chi-square reference not established, p/Holm withheld'
+        if np.isfinite(lr) and lr>=0 and df>0 and con.converged and free.converged and not boundary:
             from mirt.multigroup.invariance import invariance_lrt
             ref_lr=invariance_lrt(con,free)
             if ref_lr['chi2']!=lr or ref_lr['df']!=df:raise ValueError('Library LR inconsistency')
