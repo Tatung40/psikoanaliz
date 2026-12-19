@@ -1,24 +1,72 @@
 {
- "version": 3,
- "committed_before_execution": true,
- "parent": "RECOVERY_PROTOCOL.json and R_CROSS_START_PROTOCOL.json (unchanged, archived results unchanged)",
- "baseline": "validation/evidence/python_mirt_dif_joint_305/baseline (hashes in BASELINE_MANIFEST.json; LF git blobs are the evidence; CRLF working trees are not failures)",
- "environment": {"python": "3.12.14", "numpy": "2.5.5", "scipy": "1.18.1", "python_mirt": "1.2.0", "R": "4.6.1", "R_mirt": "1.48", "assert": "all versions asserted before any fit; isolated venv/CI only, user environment untouched"},
- "limits": {"loglik_abs": 1e-3, "lr_abs": 1e-3, "latent_abs": 5e-3, "p_abs": 5e-4, "kkt_per_person": 1e-5, "information": "smallest eigenvalue > 0 on inactive tangent", "condition_max": 1e8, "curvature_stability_max": 1e-3, "active_tolerance": 1e-6, "note": "identical to PROTOCOL.json / RECOVERY_PROTOCOL.json; none may change after execution"},
- "physical_box": {"a": [0.1, 5], "b": [-6, 6], "c": [0, 0.5], "u": [0.5, 1], "nrm_slopes": [-5, 5], "nrm_intercepts": [-6, 6], "rsm_locations": [-6, 6], "rsm_steps": [-6, 6], "source": "python mirt 1.2.0 estimation/base.py _ITEM_PARAMETER_BOUNDS and NRM slope rule"},
- "reporting": "Every archived row of each model is reported; no selection of successes. A model is NUMERICALLY RECOVERED only if every row and every contrast passes; otherwise UNRECOVERED with the failing rows. Inference stays WITHHELD for any contrast whose H0 or H1 fit has an active bound (chi-square reference not established), and is never certified here.",
- "3PL": {"rows": "all 32 archived 3PL specifications", "R": "independent R default starts only (no Python or archived coefficients as starts); a1 in [.1,5], g in [0,.5], coupled d-6a<=0 and -d-6a<=0 through nloptr SLSQP M-step (as R_CROSS_START_PROTOCOL); quadpts 61; TOL 1e-11; NCYCLES 100000",
-          "gates": "R native (61 equispaced nodes) projected physical KKT <= kkt_per_person and feasible; archived Python native GH61 KKT <= kkt_per_person; GH201 common likelihood per fit and LR per contrast within limits; latent within latent_abs; curvature diagnostics reported"},
- "NRM": {"rows": "193 and 194 first, then all 12 archived NRM specifications", "R": "nominal with equivalent identification (ak0=0, ak(K-1)=K-1, d0=0); intercepts d1..d(K-1) in [-6,6]; physical slopes s_c=a1*ak_c in [-5,5] as nonlinear nloptr inequalities with analytic Jacobian; independent R default starts; quadpts 61; TOL 1e-11; NCYCLES 100000",
-          "gates": "same as 3PL; exterior (infeasible) roots rejected; any active bound keeps the affected contrasts' p/Holm WITHHELD"},
- "4PL": {"rows": "all 32 archived 4PL specifications, refitted in both engines (old protocol not reinterpreted)",
-          "objective": "201-node marginal likelihood in both engines: Python mirt n_quadpts=201 (Gauss-Hermite, reweighted masses), R quadpts=201 (equispaced [-6,6]); the exact moving GH201 likelihood is the common evaluator",
-          "starts": "deterministic engine defaults (independent cold starts); identical coupled physical box (R via nloptr as for 3PL plus u in [.5,1])",
-          "gates": "native KKT and common exact-GH201 KKT <= kkt_per_person for both engines; positive stable information, condition <= condition_max; likelihood/LR/latent limits unchanged",
-          "production": "GH201 is integrated only if every gate passes AND total Python CPU for the 32 fits at 201 nodes is <= 5 x the 61-node CPU measured on the same machine; otherwise 4PL stays WITHHELD with the benchmark archived"},
- "RSM": {"model": "dedicated multigroup RSM block (not PCM, not a factory alias): unit slopes; one global step vector shared by all items and groups; origin fixed by the first step = 0; anchor locations shared; studied locations free per group; reference N(0,1); other group means/variances free; same normalized GH61 masses and box as the Python mirt route",
-          "identification": "before estimation: analytic proof plus numerical Jacobian rank = free parameter count at a random interior point, and demonstration that a joint location/step shift is removed by the origin constraint",
-          "R": "mirt 1.48 itemtype 'rsm' (gpcmIRT structure: a=1 fixed, common b_1..b_(K-1) across items, item c, first item c=0); first item must be an anchor; reference COV_11 fixed at 1 (identical estimand); equivalence uses the same limits",
-          "contrasts": "omnibus and pairwise location DIF, df=G-1 per studied item (omnibus) and 1 per pair; Holm as for the other families"},
- "prohibited": "relaxed or redefined limits; warm or cross starts counted as independent; forced convergence (e.g. stopping rules that ignore KKT); selection of successes; inference promotion; extra seed searches after failure without a new preregistration"
+  "version": 3,
+  "parent": "RECOVERY_PROTOCOL.json",
+  "baseline_head": "1d0767c2d61271035832e7640f5698a4a67e3525",
+  "artifact": 17245735429,
+  "committed_before_execution": true,
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "python_mirt": "1.2.0",
+    "r": "4.6.1",
+    "r_mirt": "1.48",
+    "r_mirt_sha256": "748dc043825630b302eabc483ec8a718de4552ccf53c21c1d6bad8cf0fcb0d28",
+    "nloptr": "2.2.1",
+    "isolation": "Prefixes under the archive environment only. The user environment is not modified."
+  },
+  "unchanged_limits": {
+    "loglik_abs": 0.001,
+    "lr_abs": 0.001,
+    "latent_abs": 0.005,
+    "kkt_per_person": 1e-5,
+    "boundary_atol": 1e-6,
+    "information_min": 0.0,
+    "condition_max": 1e8,
+    "curvature_stability_max": 0.001,
+    "p_abs": 0.0005,
+    "holm_algorithm_abs": 1e-12
+  },
+  "prohibited": [
+    "Do not relax any limit.",
+    "Do not use Python coefficients as R starts.",
+    "Do not label a cross-start as a cold start.",
+    "Do not force convergence or retry with another optimizer after a failure.",
+    "Do not promote chi-square p or Holm for a boundary-active fit.",
+    "Do not change the five passing models, public APIs, licences, historical evidence, or the 699 statuses.",
+    "CRLF working-tree bytes are not evidence failures; LF git blobs are the hash reference."
+  ],
+  "order": ["3PL", "NRM", "4PL", "RSM"],
+  "3PL": {
+    "rows": "All 32 archived specifications. Report every row.",
+    "starts": "R mirt default pars only. No Python coefficient is copied.",
+    "box": {"a": [0.1, 5], "b": [-6, 6], "c": [0, 0.5]},
+    "coupled": "d=-a*b implies d-6*a<=0 and -d-6*a<=0.",
+    "solver": {"NCYCLES": 50000, "TOL": 1e-10, "quadpts": 61, "algorithm": "NLOPT_LD_SLSQP", "xtol_rel": 1e-12, "maxeval": 2000},
+    "acceptance": "Native projected physical KKT <=1e-5 per person on GH201 and on the engine quadrature. |exact GH201 loglik difference from the archived Python coefficient| <=0.001 and the same bound on every LR. Positive inactive information, condition <=1e8, curvature stability <=0.001.",
+    "inference": "A fit with any c at 0 may be numerically equivalent and still has chi-square p/Holm withheld."
+  },
+  "NRM": {
+    "rows_first": [193, 194],
+    "then": "The other archived NRM specifications, same rule, no new starts.",
+    "box": {"physical_slopes": [-5, 5], "intercepts": [-6, 6]},
+    "identification": "Category 0 slope and intercept fixed at 0. R ak0=0, ak_(K-1)=K-1, d0=0. Inequalities constrain the composed slope a1*ak and the free intercepts, not a larger box.",
+    "exterior_roots": "Reject. Do not move the box.",
+    "inference": "If any tested LR fit has an active bound, p/Holm stay WITHHELD."
+  },
+  "4PL": {
+    "do_not": "Do not reinterpret RECOVERY_PROTOCOL.json or treat row 107 as this protocol.",
+    "objective": "Group-metric Gauss-Hermite 201: theta=mu+sd*z, weights the standard normal GH weights. This is not n_quadpts=201 reweighting and not the 61-point rectangle.",
+    "box": {"a": [0.1, 5], "b": [-6, 6], "c": [0, 0.5], "u": [0.5, 1]},
+    "starts": "One shared deterministic cold start for both engines: a=1, b=0, c=0.1, u=0.9, reference N(0,1), other means 0, variances 1. Not an archived coefficient.",
+    "acceptance": "Both engines, native and GH201 projected KKT <=1e-5 per person, positive stable information, condition <=1e8, |\u0394loglik| and |\u0394LR| <=0.001.",
+    "production": "Inspect mirt 1.48 before any fit. Integrate GH201 into production only if that objective is the one optimized and the CPU cost is recorded as acceptable. Otherwise remain WITHHELD. Do not relabel another quadrature as GH201."
+  },
+  "RSM": {
+    "not": "Not a PCM fit and not a factory alias.",
+    "model": "Unit slopes. One step vector shared by items and groups. Origin fixed by tau_1=0. Anchor locations shared. Studied locations free. Reference N(0,1). Other means and variances free. Location contrast df=G-1.",
+    "before_r": "Prove the parameter count and that the location-step shift is the only null direction, removed by tau_1=0. Then read mirt 1.48 itemtype rsm. Its kernel is gpcmIRT: z_k-z_0=sum_{j=1}^{k}[a(theta-b_{j-1})+c], a fixed at 1, steps b shared, first item c fixed at 0.",
+    "equivalence": "Compare to R only after the sign map c=-b_item, b_step=tau, and the origin translation that enforces c_anchor=0, reproduce probtrace. If that identity fails, withhold. No independent PCM substitute."
+  },
+  "stop": "No adaptive search after a failed row. Archive the failure and go to the next preregistered row only."
 }
