@@ -4,12 +4,14 @@ on:
     paths:
       - 'validation/python_mirt_dif_joint/RECOVERY_PROTOCOL_V3.json'
       - 'validation/python_mirt_dif_joint/v3_*'
+      - 'validation/python_mirt_dif_joint/rsm_identification.py'
+      - 'core/python_mirt_dif_rsm.py'
       - '.github/workflows/joint-dif-recovery-v3.yml'
 permissions: {contents: read}
 env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', B: validation/evidence/python_mirt_dif_joint_305/baseline}
 jobs:
   recovery:
-    strategy: {fail-fast: false, matrix: {part: [3PL, NRM, 4PL]}}
+    strategy: {fail-fast: false, matrix: {part: [3PL, NRM, 4PL, RSM]}}
     runs-on: ubuntu-24.04
     timeout-minutes: 340
     steps:
@@ -23,10 +25,16 @@ jobs:
         with: {r-version: '4.6.1', use-public-rspm: true}
       - uses: r-lib/actions/setup-r-dependencies@v2
         with: {packages: "cran::mirt@1.48\nany::jsonlite\nany::nloptr", dependencies: '"hard"', cache-version: 4}
-      - run: mkdir -p out && Rscript validation/python_mirt_dif_joint/v3_refit.R $B out ${{ matrix.part }}
+      - run: mkdir -p out
+      - if: matrix.part != 'RSM'
+        run: Rscript validation/python_mirt_dif_joint/v3_refit.R $B out ${{ matrix.part }}
+      - if: matrix.part == 'RSM'
+        run: python -m validation.python_mirt_dif_joint.v3_rsm design $B out && python -m validation.python_mirt_dif_joint.rsm_identification $B/data_ordinal.csv out/rsm_identification.json && Rscript validation/python_mirt_dif_joint/v3_rsm.R $B out
       - if: matrix.part == '4PL'
         run: python validation/python_mirt_dif_joint/v3_python_4pl.py $B out
-      - if: always()
+      - if: always() && matrix.part != 'RSM'
         run: python -m validation.python_mirt_dif_joint.v3_run $B out ${{ matrix.part }}
+      - if: always() && matrix.part == 'RSM'
+        run: python -m validation.python_mirt_dif_joint.v3_rsm compare $B out
       - if: always()
         run: tar czf - out | base64 -w0 | sed 's/^/V3ARCHIVE:/' ; echo
