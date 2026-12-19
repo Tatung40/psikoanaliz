@@ -7,7 +7,7 @@ import pandas as pd
 from validation.python_mirt_dif_joint import recovery as R
 from validation.python_mirt_dif_joint.common import nodes as _nodes
 
-V3 = json.loads(Path(__file__).with_name("RECOVERY_PROTOCOL_V3.json").read_text()); L = V3["limits"]
+V3 = json.loads(Path(__file__).with_name("RECOVERY_PROTOCOL_V3.json").read_text()); L = V3.get("limits") or V3["unchanged_limits"]   # identical numerical limits in both committed v3 texts
 
 
 def nodes(scheme, mean, var):

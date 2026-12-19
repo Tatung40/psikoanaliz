@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 from core.python_mirt_dif_rsm import RSMLikelihood, analyze_joint_rsm
 
-V3 = json.loads(Path(__file__).with_name("RECOVERY_PROTOCOL_V3.json").read_text()); L = V3["limits"]
+V3 = json.loads(Path(__file__).with_name("RECOVERY_PROTOCOL_V3.json").read_text()); L = V3.get("limits") or V3["unchanged_limits"]   # identical numerical limits in both committed v3 texts
 LEV = {"R": "reference", "F0": "F0", "F1": "F1"}
 
 
