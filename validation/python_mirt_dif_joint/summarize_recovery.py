@@ -14,6 +14,19 @@ from validation.python_mirt_dif_joint.common import P
 from validation.python_mirt_dif_joint.recovery import Likelihood, diagnostics
 
 
+_R_461_BUILD_STRINGS = {
+    'R version 4.6.1 (2026-06-24)',
+    'R version 4.6.1 (2026-06-24 ucrt)',
+}
+
+
+def _assert_reference_runtime(path):
+    """Accept the exact registered R release on its Linux or Windows build."""
+    lines = Path(path).read_text().splitlines()
+    if len(lines) < 2 or lines[0] not in _R_461_BUILD_STRINGS or lines[1] != 'mirt 1.48':
+        raise AssertionError('Exact R 4.6.1 / mirt 1.48 reference runtime required')
+
+
 def main(source, output):
     source, output = Path(source), Path(output)
     fits = pd.read_csv(source/'python_fits.csv', keep_default_na=False)
@@ -21,7 +34,7 @@ def main(source, output):
     recovery = json.loads((output/'recovery.json').read_text())
     cross = json.loads((output/'r_cross_start.json').read_text())
     assert len(cross)==2 and {r['row'] for r in cross}=={47,107}
-    assert (output/'r_cross_versions.txt').read_text().splitlines()[:2]==['R version 4.6.1 (2026-06-24)', 'mirt 1.48']
+    _assert_reference_runtime(output/'r_cross_versions.txt')
     result = dict(inference=False, all_model_release=False, preserved_statuses=699,
                   runtime=dict(python=platform.python_version(), numpy=np.__version__, scipy=scipy.__version__,
                                python_mirt=importlib.metadata.version('mirt')), cross_starts=[])

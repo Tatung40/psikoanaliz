@@ -67,6 +67,29 @@ def test_native_rsm_partial_invariance_requires_global_step_support():
         InvarianceSpec('strict',free_intercepts=[3]).apply_to_model(m)
 
 
+@pytest.mark.parametrize('r_build', [
+    'R version 4.6.1 (2026-06-24)',
+    'R version 4.6.1 (2026-06-24 ucrt)',
+])
+def test_recovery_summary_accepts_exact_r_release_on_supported_builds(tmp_path, r_build):
+    from validation.python_mirt_dif_joint.summarize_recovery import _assert_reference_runtime
+    versions = tmp_path/'r_cross_versions.txt'
+    versions.write_text(f'{r_build}\nmirt 1.48\nnloptr 2.2.1\n')
+    _assert_reference_runtime(versions)
+
+
+@pytest.mark.parametrize('runtime', [
+    'R version 4.6.2 (2026-10-29)\nmirt 1.48\n',
+    'R version 4.6.1 (2026-06-24 ucrt)\nmirt 1.49\n',
+])
+def test_recovery_summary_rejects_unregistered_runtime(tmp_path, runtime):
+    from validation.python_mirt_dif_joint.summarize_recovery import _assert_reference_runtime
+    versions = tmp_path/'r_cross_versions.txt'
+    versions.write_text(runtime)
+    with pytest.raises(AssertionError):
+        _assert_reference_runtime(versions)
+
+
 def test_unavailable_tests_match_r_default_holm_family():
     assert np.allclose(holm([.01,np.nan,.04])[[0,2]],[.02,.04])
     assert np.isnan(holm([np.nan])).all()
