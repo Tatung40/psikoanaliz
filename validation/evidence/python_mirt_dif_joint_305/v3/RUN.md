@@ -13,3 +13,7 @@ The run executed the protocol committed at ca95c6a (`RECOVERY_PROTOCOL_V3.json`,
 A concurrent writer later replaced that file (6358b18) and archived an independent 3PL v3 run (2cd1c64). That run reproduces the same row-56 failure: KKT 3.048e-5, guessing parameter 4.375e-6.
 
 Both texts carry the same numerical limits. Neither file is rewritten here.
+
+## RSM (corrected)
+
+Run 50544617971, source commit 7df3754, with the corrected cross-group step links. 12/12 rows pass; outputs are in `RSM/`.

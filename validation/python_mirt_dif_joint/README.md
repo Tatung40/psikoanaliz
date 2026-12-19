@@ -124,3 +124,28 @@ python -m validation.python_mirt_dif_joint.summarize_recovery validation/evidenc
 The recovery does not modify the baseline or the production estimator. The source-archive
 hash records the installed R mirt source; the archive itself is not vendored. Source hashes
 identify the final replay implementation; the two preregistration commits precede execution.
+
+## Protocol v3: exact archive environment
+
+- **Environment:** Python 3.12.14, NumPy 2.5.5, SciPy 1.18.1, Python mirt 1.2.0, R 4.6.1, R mirt 1.48.
+- **R starts:** independent R default starts under the exact Python physical box. No Python start values were used.
+- **Rows:** every archived row is reported.
+- **Limits:** unchanged.
+
+| Model | Result | Rows | max ΔlogLik | max ΔLR | max R KKT /person | min λ (R) | max cond (R) | R CPU s |
+|---|---|---|---|---|---|---|---|---|
+| NRM | NUMERICALLY RECOVERED; 2/8 boundary contrasts withheld | 12/12 | 5.7e-7 | 5.6e-7 | 7.9e-6 | 0.221 | 887 | 1644 |
+| RSM (dedicated block) | NUMERICALLY RECOVERED | 12/12 | 4.5e-8 | 8.0e-8 | 1.2e-6 | 8.19 | 46.8 | — |
+| 3PL | UNRECOVERED | 31/32 | 2.6e-6 | 5.1e-6 | 3.0e-5 (row 56) | 0.019 | 2.3e5 | 894 |
+| 4PL | UNRECOVERED | 28/32 | 0.057 | 0.114 | 5.0e-3 | 0.0096 | 1.4e6 | 1391 |
+
+**Blockers for the unrecovered models:**
+- **3PL row 56:** R's guessing parameter for item 8 stops at 4.4e-6 instead of 0, with score −0.049. It is neither on the bound nor stationary.
+- **4PL:** R cold starts are non-stationary in rows 77, 80, 93 and 102, and R's likelihood is lower there. Python is stationary on every row (KKT ≤ 1.2e-6). The Python 201-node CPU ratio was 1.19, but GH201 is not integrated into production because not every gate passed.
+- **3PL and 4PL inference:** every 3PL/4PL contrast has an active c or u bound, so their p and Holm values stay withheld.
+
+**RSM identification:** the Jacobian rank equals the free-parameter count (18). Freeing τ₁ adds a column without raising the rank, and the location/step shift changes the likelihood by only 1.8e-15.
+
+**RSM R convention:** mirt 1.48 `rsm` links steps only within the first group. The R reference therefore ties the studied items' steps across groups explicitly. The parameter counts are equal in both engines.
+
+**All models:** any contrast with an active physical bound keeps p/Holm withheld. Nothing is inferentially certified.

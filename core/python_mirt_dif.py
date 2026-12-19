@@ -233,14 +233,14 @@ JOINT_FAMILIES=('Omnibus','Uniform','Nonuniform')
 # Independent R gate, exact mirt 1.48 (CI run 50332391353, PROTOCOL limits unchanged): v1 reported-value limits and
 # v2 exact common-likelihood limits. Failing models keep fits and descriptive LR; p/Holm are withheld.
 JOINT_R_EQUIVALENCE={'1PL':'PASS','Rasch':'PASS','2PL':'PASS','GRM':'PASS','GPCM':'PASS','PCM':'PASS',
-                     'NRM':'PASS',   # RECOVERY_PROTOCOL_V3, exact R 4.6.1/mirt 1.48 box-constrained refits, all 12 rows (run 50538772033)
+                     'NRM':'PASS','RSM':'PASS',   # RECOVERY_PROTOCOL_V3 (RSM: dedicated block, run 50544617971), exact R 4.6.1/mirt 1.48 box-constrained refits, all 12 rows (run 50538772033)
                      '3PL':'FAIL: v3 row 56 R boundary approach (c=4.4e-6, KKT 3.0e-5/person); 31/32 rows pass',
                      '4PL':'FAIL: v3 R cold starts non-stationary in rows 77, 80, 93, 102 (KKT up to 5.0e-3/person); 28/32 rows pass'}
 
 
 def joint_families(model):
-    """Applicable joint DIF families; RSM is withheld (no public multigroup factory)."""
-    if model=='RSM':return ()
+    """Applicable joint DIF families; RSM uses the dedicated multigroup block (location DIF only)."""
+    if model=='RSM':return ('Location',)
     if model in ('Rasch','1PL','PCM'):return ('Uniform',)
     if model=='NRM':return ('Omnibus',)
     return JOINT_FAMILIES
@@ -340,6 +340,10 @@ def analyze_joint(data,*,items,group,levels,model,anchors,studied,families=None,
     import mirt
     from scipy.stats import chi2
     from mirt.multigroup.invariance import InvarianceSpec
+    if model=='RSM':
+        if families is not None and tuple(families)!=('Location',):raise ValueError("RSM joint DIF has only the 'Location' family")
+        from core.python_mirt_dif_rsm import analyze_joint_rsm
+        return analyze_joint_rsm(data,items=items,group=group,levels=levels,anchors=anchors,studied=studied,n_quadpts=n_quadpts,withhold_unverified=withhold_unverified)
     items=list(items);anchors=list(anchors);studied=list(studied);levels=list(levels)
     settings=normalize_solver_settings(max_iter=max_iter,tol=tol,n_quadpts=n_quadpts)
     allowed=joint_families(model)
@@ -398,8 +402,8 @@ def analyze_joint(data,*,items,group,levels,model,anchors,studied,families=None,
         Unverified_numerical_p_withheld=bool(withhold_unverified),
         Pairwise_metric='First group of each pair fixed at N(0,1); pair-specific estimand',
         Data_SHA256=fingerprint(data[items+[group]],()),
-        Limitations='NOT CERTIFIED. 3PL/4PL/NRM numerical p/Holm withheld by default; a validation override never enables inference. '
+        Limitations='NOT CERTIFIED. 3PL/4PL numerical p/Holm withheld by default; any contrast with an active physical bound is withheld; a validation override never enables inference. '
         'No inference, size/power/anchor-robustness calibration, multigroup SE or global-optimum guarantee. '
-        'Anchors assumed invariant. Python optimizer bounds apply; legacy R 4PL/NRM bounds differ. NRM codes have no success order.')
+        'Anchors assumed invariant. Python optimizer bounds apply. NRM codes have no success order.')
     return dict(metadata=metadata,tables={'DIF':table,'Fits':pd.DataFrame(fitrows),'Categories':freq,
         'Support':pd.DataFrame([dict(Model=m,Families=', '.join(joint_families(m)) or 'WITHHELD') for m in MODELS+('RSM',)])},fits=cache)

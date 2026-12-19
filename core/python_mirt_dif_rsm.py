@@ -153,8 +153,14 @@ def analyze_joint_rsm(data, *, items, group, levels, anchors, studied, n_quadpts
     fits = pd.DataFrame([dict(Groups=" | ".join(s), Free_locations=",".join(fr), LogLik=f.log_likelihood, Parameters=f.n_parameters,
                               KKT_per_person=f.kkt_per_person, Active_bounds=f.active, Converged=f.converged, Iterations=f.n_iterations)
                          for (s, fr), f in cache.items()])
+    from core.python_mirt_dif import MODELS, joint_families
+    support = pd.DataFrame([dict(Model=m, Families=", ".join(joint_families(m)) or "WITHHELD") for m in MODELS + ("RSM",)])
     meta = dict(Model="RSM", Engine="Dedicated multigroup RSM block (L-BFGS-B, GH61 normalised masses)", Status=JOINT_STATUS, Groups=names,
                 Items=items, Anchors=anchors, Studied=studied, Category_labels=lab, Inference=False, n_quadpts=n_quadpts,
                 Identification="Unit slopes; one global step vector across items and groups with tau_1=0; anchors shared; reference N(0,1)",
-                Data_SHA256=fingerprint(data[items + [group]], ()))
-    return dict(metadata=meta, tables={"DIF": table, "Fits": fits, "Categories": freq}, fits=cache)
+                Data_SHA256=fingerprint(data[items + [group]], ()), R_evidence_scope="Archived protocol fixture only (RECOVERY_PROTOCOL_V3); current fit not independently R-validated",
+                Holm="Omnibus: over studied items; Pairwise: over items x pairs; unavailable p values omitted as in R p.adjust default",
+                Limitations="NOT CERTIFIED. Dedicated RSM block: location DIF only; any contrast with an active bound is withheld. No inference, "
+                            "size/power/anchor-robustness calibration, multigroup SE or global-optimum guarantee. Anchors assumed invariant; the first item must be an anchor.")
+    table["R_evidence_scope"] = meta["R_evidence_scope"]
+    return dict(metadata=meta, tables={"DIF": table, "Fits": fits, "Categories": freq, "Support": support}, fits=cache)

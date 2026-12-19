@@ -677,7 +677,7 @@
     "core/python_mirt_dif.py": [
       {
         "from_sha256": "e5a6634fe6353e0221b19b429463ba75b256b012",
-        "to_sha256": "67f9c2182ff55da81ead42c3b94895d1e87eeb87",
+        "to_sha256": "eb088576600a51f533a14bd986cbce88e6b1177a",
         "digest": "git blob (sha1)",
         "branch": "research/dif-joint-multigroup",
         "changes": [

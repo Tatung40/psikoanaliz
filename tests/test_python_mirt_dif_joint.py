@@ -11,7 +11,7 @@ def test_holm_matches_r_p_adjust_definition():
 
 
 def test_family_applicability_and_withholding():
-    assert joint_families("RSM") == ()
+    assert joint_families("RSM") == ("Location",)
     assert joint_families("PCM") == joint_families("1PL") == ("Uniform",)
     assert joint_families("NRM") == ("Omnibus",)
     assert joint_families("3PL") == ("Omnibus", "Uniform", "Nonuniform")
@@ -19,7 +19,7 @@ def test_family_applicability_and_withholding():
     assert joint_specs("Uniform", freed, "a") == (([], freed), ([], ["b"]))
     assert joint_specs("Nonuniform", freed, "a") == ((freed, freed), (["b"], freed))
     with pytest.raises(ValueError, match="RSM"):
-        analyze_joint(pd.DataFrame(), items=[], group="g", levels=[], model="RSM", anchors=[], studied=[])
+        analyze_joint(pd.DataFrame(), items=[], group="g", levels=[], model="RSM", anchors=[], studied=[], families=["Uniform"])
 
 
 def test_joint_three_group_2pl_contrasts():
@@ -37,10 +37,25 @@ def test_joint_three_group_2pl_contrasts():
 
 def test_unverified_models_withhold_p_and_holm():
     from core.python_mirt_dif import JOINT_R_EQUIVALENCE
-    assert {m for m, v in JOINT_R_EQUIVALENCE.items() if v == "PASS"} == {"1PL", "Rasch", "2PL", "GRM", "GPCM", "PCM", "NRM"}
+    assert {m for m, v in JOINT_R_EQUIVALENCE.items() if v == "PASS"} == {"1PL", "Rasch", "2PL", "GRM", "GPCM", "PCM", "NRM", "RSM"}
     f = pd.read_csv("tests/fixtures/irt_b10/data_dif2pl_mixed.csv")
     i = np.arange(len(f)); f["G3"] = np.where(f.Grup == "R", "R", np.where(i % 2 == 0, "F0", "F1"))
     items = [f"M{k}" for k in range(1, 7)]
     t = analyze_joint(f, items=items, group="G3", levels=["R", "F0", "F1"], model="3PL", anchors=items[:2] + items[3:],
                       studied=["M3"], families=["Uniform"], max_iter=5000, tol=1e-7)["tables"]["DIF"]
     assert t.p_uncertified.isna().all() and t.Holm_uncertified.isna().all() and t.LR.notna().all()
+
+
+def test_rsm_block_identification_and_location_df():
+    from validation.python_mirt_dif_joint.rsm_identification import main
+    import tempfile, os
+    data = "validation/evidence/python_mirt_dif_joint_305/baseline/data_ordinal.csv"
+    with tempfile.TemporaryDirectory() as d:
+        res = main(data, os.path.join(d, "id.json"))
+    assert res["identified"] and res["rank_with_origin"] == res["free_parameters"] == 18 and res["rank_with_tau1_free"] == 18
+    o = pd.read_csv(data); it = [c for c in o.columns if c != "G3"]
+    t = analyze_joint(o, items=it, group="G3", levels=["R", "F0", "F1"], model="RSM", anchors=it[:6], studied=it[6:])["tables"]["DIF"]
+    assert set(t.loc[t.Contrast == "Omnibus", "df"]) == {2} and set(t.loc[t.Contrast == "Pairwise", "df"]) == {1}
+    assert t.Converged.all() and (t.Decision == "WITHHELD").all() and t.p_uncertified.notna().all()
+    with pytest.raises(ValueError, match="first item"):
+        analyze_joint(o, items=it, group="G3", levels=["R", "F0", "F1"], model="RSM", anchors=it[1:6], studied=it[6:])
