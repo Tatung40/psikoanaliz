@@ -1,0 +1,32 @@
+name: Joint DIF recovery v3 (exact archive environment)
+on:
+  pull_request:
+    paths:
+      - 'validation/python_mirt_dif_joint/RECOVERY_PROTOCOL_V3.json'
+      - 'validation/python_mirt_dif_joint/v3_*'
+      - '.github/workflows/joint-dif-recovery-v3.yml'
+permissions: {contents: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', B: validation/evidence/python_mirt_dif_joint_305/baseline}
+jobs:
+  recovery:
+    strategy: {fail-fast: false, matrix: {part: [3PL, NRM, 4PL]}}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12.14'}
+      - run: pip install -q numpy==2.5.5 scipy==1.18.1 mirt==1.2.0 pandas==3.1.2
+      - run: python -c "import sys,numpy,scipy,mirt,pandas;v=(sys.version.split()[0],numpy.__version__,scipy.__version__,mirt.__version__,pandas.__version__);print(v);assert v==('3.12.14','2.5.5','1.18.1','1.2.0','3.1.2')"
+      - run: python validation/python_mirt_dif_joint/audit_archive.py $B
+      - uses: r-lib/actions/setup-r@v2
+        with: {r-version: '4.6.1', use-public-rspm: true}
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with: {packages: "cran::mirt@1.48\nany::jsonlite\nany::nloptr", dependencies: '"hard"', cache-version: 4}
+      - run: mkdir -p out && Rscript validation/python_mirt_dif_joint/v3_refit.R $B out ${{ matrix.part }}
+      - if: matrix.part == '4PL'
+        run: python validation/python_mirt_dif_joint/v3_python_4pl.py $B out
+      - if: always()
+        run: python -m validation.python_mirt_dif_joint.v3_run $B out ${{ matrix.part }}
+      - if: always()
+        run: tar czf - out | base64 -w0 | sed 's/^/V3ARCHIVE:/' ; echo
