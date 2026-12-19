@@ -11,9 +11,19 @@ for (s in specs) {
   inv <- c(setdiff(items, free), "free_means", "free_var")
   sv <- multipleGroup(y, 1, group = grp, itemtype = "rsm", invariance = inv, pars = "values")
   r1 <- sv$group == scope[1] & sv$name == "COV_11"; sv$value[r1] <- 1; sv$est[r1] <- FALSE   # identical estimand: reference N(0,1)
+  # mirt applies the rsm common-step links within the first group only; tie the studied items' steps in the other
+  # groups to the same primary parameter (first item, first group), which is also the primary of mirt's own links.
+  cons <- list()
+  for (v in 1:3) {
+    prim <- sv$parnum[sv$group == scope[1] & sv$item == items[1] & sv$name == paste0("b", v)]
+    for (gname in scope[-1]) for (it in free) {
+      pn <- sv$parnum[sv$group == gname & sv$item == it & sv$name == paste0("b", v) & sv$est]
+      if (length(pn)) cons[[length(cons) + 1]] <- c(prim, pn)
+    }
+  }
   t0 <- proc.time()[["elapsed"]]
   rec <- tryCatch({
-    m <- multipleGroup(y, 1, group = grp, itemtype = "rsm", invariance = inv, pars = sv, quadpts = 61, TOL = 1e-11,
+    m <- multipleGroup(y, 1, group = grp, itemtype = "rsm", invariance = inv, pars = sv, constrain = cons, quadpts = 61, TOL = 1e-11,
                        technical = list(NCYCLES = 100000), verbose = FALSE)
     cf <- coef(m, simplify = TRUE)
     list(row = s$row, loglik = extract.mirt(m, "logLik"), parameters = extract.mirt(m, "nest"), converged = extract.mirt(m, "converged"),
