@@ -20,6 +20,15 @@ expand <- function(p, optim_args) {
   }
   list(v=v, M=M)
 }
+# mirt 1.48 passes nloptr lb/ub only from nloptr_args, not from pars$lbound.
+# Finite table bounds (the physical a/g/u box and COV_11 >= 1e-4) must be inequalities.
+box_ineq <- function(p, optim_args) {
+  ix <- which(optim_args$est)
+  lo <- optim_args$LBOUND[ix]; hi <- optim_args$UBOUND[ix]
+  il <- which(is.finite(lo)); iu <- which(is.finite(hi)); E <- diag(length(p))
+  list(c=c(lo[il] - p[il], p[iu] - hi[iu]),
+       j=rbind(-E[il, , drop=FALSE], E[iu, , drop=FALSE]))
+}
 out <- list()
 for (k in seq_len(nrow(spec))) {
   s <- spec[k, ]; row <- s$py
@@ -57,7 +66,8 @@ for (k in seq_len(nrow(spec))) {
       ds <- sv$parnum[sv$item %in% names(y) & grepl("^d[1-9]", sv$name)]
       rows <- c(rows, e$v[ds] - 6, -6 - e$v[ds])
       jac <- rbind(jac, e$M[ds, , drop=FALSE], -e$M[ds, , drop=FALSE])
-      list(constraints=rows, jacobian=jac)
+      b <- box_ineq(p, optim_args)
+      list(constraints=c(rows, b$c), jacobian=rbind(jac, b$j))
     }
   } else {
     sv$lbound[sv$name == "a1"] <- 0.1; sv$ubound[sv$name == "a1"] <- 5
@@ -69,9 +79,13 @@ for (k in seq_len(nrow(spec))) {
     ad <- do.call(rbind, unlist(ad, FALSE))
     callback <- function(p, optim_args) {
       e <- expand(p, optim_args)
-      gap <- e$v[ad[, 2]] - 6 * e$v[ad[, 1]]
-      grad <- e$M[ad[, 2], , drop=FALSE] - 6 * e$M[ad[, 1], , drop=FALSE]
-      list(constraints=c(gap, -gap), jacobian=rbind(grad, -grad))
+      # Protocol: d - 6a <= 0 and -d - 6a <= 0. Not (d-6a) and its negation.
+      hi <- e$v[ad[, 2]] - 6 * e$v[ad[, 1]]
+      lo <- -e$v[ad[, 2]] - 6 * e$v[ad[, 1]]
+      gh <- e$M[ad[, 2], , drop=FALSE] - 6 * e$M[ad[, 1], , drop=FALSE]
+      gl <- -e$M[ad[, 2], , drop=FALSE] - 6 * e$M[ad[, 1], , drop=FALSE]
+      b <- box_ineq(p, optim_args)
+      list(constraints=c(hi, lo, b$c), jacobian=rbind(gh, gl, b$j))
     }
   }
   started <- proc.time()[["elapsed"]]
