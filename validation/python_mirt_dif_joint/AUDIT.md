@@ -1,5 +1,26 @@
 # Independent audit of PR #305 at 945fc2a
 
+## Phase A verification at 6c91e3c
+
+Confirmed in source: joint numerical-PASS models exposed uncertified chi-square
+p/Holm; the helper shrank Holm m after missing values; item-only bound detection
+omitted latent state. Public joint p/Holm are now unconditionally withheld pending
+model x family x design certification, including when the legacy override is used.
+Planned Holm is separate from the historical default-NA-omitting helper.
+
+Source correction to broad audit claims: mirt 1.2.0 MultigroupLatentDensity.update
+uses posterior moments with REGULARIZATION_EPSILON=1e-6; the default joint route
+does not use the ordered-mean optimizer's log-covariance box. Dedicated RSM really
+does use an exp([-7,7]) sd box and checks its full parameter vector. Native latent
+floor/nonfinite diagnostics are added without changing either estimator.
+
+Complete-data-only refusal and reference N(0,1) were already present and are
+preserved. Fixed-slope reference variance is not an arbitrary label convention.
+RSM configural group-specific steps alone do not prove an upstream defect; an
+intended cross-group equality contract must be established independently. No new
+R defect is asserted. The prospective pilot is not inferential certification;
+no stochastic execution precedes a committed protocol and generator manifest.
+
 ## Current V3 reconciliation (base 590e856)
 
 Historical sections below remain unchanged. RSM's corrected dedicated global-step

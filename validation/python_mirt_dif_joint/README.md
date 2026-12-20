@@ -1,5 +1,29 @@
 # Joint multigroup LR DIF (G ≥ 3): numerical validation, not certified
 
+## Inferential framework (prospective pilot)
+
+Joint public p, Holm and automatic decisions are WITHHELD for every model until
+model x family x design certification exists. Numerical R equivalence does not
+provide that certification. The legacy validation override cannot release them.
+LR, df, convergence and numerical diagnostics remain descriptive.
+
+Joint planned Holm uses the prespecified family size (two studied items: m=2
+omnibus and m=6 pairwise per family), including failed, bound-active and unavailable
+members. The old default-NA-omitting helper remains only for historical compatibility.
+Native mirt 1.2.0 latent updates use moments plus a covariance ridge, not RSM's sd
+box. Item bounds, latent covariance-floor activity/nonfinite state, and RSM's full
+physical box must be considered. Missing information is not evidence of regularity.
+
+Complete-data refusal and reference N(0,1) remain unchanged. Fixed-slope reference
+variance is a substantive constraint; only equal-variance truth permits reference
+label-invariance tests. Pairwise fits are separate estimands.
+
+INFERENCE_PILOT_PROTOCOL.json preregisters a 100-replication, independent-three-group
+pilot for 1PL/Rasch, 2PL, GRM, PCM, GPCM and dedicated RSM only. It does not certify
+inference. No stochastic draw may occur until its commit and the required generator
+manifest/source checks. Historical p/Holm comparison records below are not public
+inferential output and are retained unchanged.
+
 `core.python_mirt_dif.analyze_joint` reuses the public Python mirt multigroup estimator, `check_fit` and `gate` from the two-group route.
 
 ## Model and identification

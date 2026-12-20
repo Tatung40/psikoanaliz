@@ -56,6 +56,6 @@ def test_rsm_block_identification_and_location_df():
     o = pd.read_csv(data); it = [c for c in o.columns if c != "G3"]
     t = analyze_joint(o, items=it, group="G3", levels=["R", "F0", "F1"], model="RSM", anchors=it[:6], studied=it[6:])["tables"]["DIF"]
     assert set(t.loc[t.Contrast == "Omnibus", "df"]) == {2} and set(t.loc[t.Contrast == "Pairwise", "df"]) == {1}
-    assert t.Converged.all() and (t.Decision == "WITHHELD").all() and t.p_uncertified.notna().all()
+    assert t.Converged.all() and (t.Decision == "WITHHELD").all() and t.p_uncertified.isna().all() and t.Holm_uncertified.isna().all()
     with pytest.raises(ValueError, match="first item"):
         analyze_joint(o, items=it, group="G3", levels=["R", "F0", "F1"], model="RSM", anchors=it[1:6], studied=it[6:])

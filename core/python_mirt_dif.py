@@ -227,8 +227,8 @@ def curve_tables(fit,items,labels,model):
 
 
 # Joint G>=2 (intended G>=3) multigroup DIF. Same public library, anchors and gates as analyze().
-JOINT_STATUS=('NUMERICAL ONLY / NOT CERTIFIED: p and Holm values are reported for independent numerical '
-              'comparison; no inferential calibration (size, power, anchor robustness) exists, so decisions are withheld.')
+JOINT_STATUS=('NUMERICAL ONLY / NOT CERTIFIED: joint p, Holm and decisions are WITHHELD until '
+              'model x family x design certification exists; numerical equivalence alone is insufficient.')
 JOINT_FAMILIES=('Omnibus','Uniform','Nonuniform')
 # Independent R gate, exact mirt 1.48 (CI run 50332391353, PROTOCOL limits unchanged): v1 reported-value limits and
 # v2 exact common-likelihood limits. Failing models keep fits and descriptive LR; p/Holm are withheld.
@@ -330,7 +330,8 @@ def _active_bounds(fit,tol=1e-6):
             for name,v in m.get_item_parameters(j).items():
                 lo,hi=_parameter_bounds(m,name);v=np.atleast_1d(np.asarray(v,float))
                 if np.any((np.abs(v-lo)<=tol)|(np.abs(hi-v)<=tol)):hits.append(f'{fit.model.item_names[j]}/{name}')
-    return hits
+    from core.joint_dif_inference import native_latent_bounds
+    return hits + native_latent_bounds(fit, tol)
 
 
 def analyze_joint(data,*,items,group,levels,model,anchors,studied,families=None,labels=None,
@@ -372,20 +373,22 @@ def analyze_joint(data,*,items,group,levels,model,anchors,studied,families=None,
         lr,df,reason=gate(con,free,model)
         boundary=_active_bounds(con)+_active_bounds(free)
         if boundary:reason=reason+'; Active physical bound ('+', '.join(sorted(set(boundary)))+'): chi-square reference not established, p/Holm withheld'
-        if np.isfinite(lr) and lr>=0 and df>0 and con.converged and free.converged and not boundary:
-            from mirt.multigroup.invariance import invariance_lrt
-            ref_lr=invariance_lrt(con,free)
-            if ref_lr['chi2']!=lr or ref_lr['df']!=df:raise ValueError('Library LR inconsistency')
-            p=float(chi2.sf(lr,df))
-        else:p=np.nan
+        # No model x family x design has inferential certification. A numerical
+        # override cannot release chi-square p, including apparently interior fits.
+        p=np.nan
+        reason+='; Inference WITHHELD: model x family x design not certified'
         rows.append(dict(Contrast='Omnibus' if len(d['scope'])==len(names) and len(names)>2 else 'Pairwise',
             Groups=' | '.join(d['scope']),Family=d['family'],Item=d['item'],LR=lr,df=df,p_uncertified=p,
             LogLik_H1=free.log_likelihood,LogLik_H0=con.log_likelihood,Params_H1=free.n_parameters,Params_H0=con.n_parameters,
             Converged=bool(free.converged and con.converged),Decision='WITHHELD',Reason=reason))
     table=pd.DataFrame(rows)
     table['Holm_uncertified']=np.nan
-    for _,idx in table.groupby(['Contrast','Family']).groups.items():
-        table.loc[idx,'Holm_uncertified']=holm(table.loc[idx,'p_uncertified'])
+    from core.joint_dif_inference import planned_holm
+    table['Planned_family_size']=0
+    for (contrast,_),idx in table.groupby(['Contrast','Family']).groups.items():
+        planned=len(studied)*(len(names)*(len(names)-1)//2 if contrast=='Pairwise' and len(names)>2 else 1)
+        table.loc[idx,'Planned_family_size']=planned
+        table.loc[idx,'Holm_uncertified']=planned_holm(table.loc[idx,'p_uncertified'],planned)
     table['R_equivalence']=JOINT_R_EQUIVALENCE.get(model,'NOT VALIDATED')
     table['R_evidence_scope']='Archived protocol fixtures only; current fit not independently R-validated'
     if withhold_unverified and table.R_equivalence.iloc[0]!='PASS':table[['p_uncertified','Holm_uncertified']]=np.nan
@@ -398,9 +401,10 @@ def analyze_joint(data,*,items,group,levels,model,anchors,studied,families=None,
         Groups=names,Original_levels=[repr(v) for v in levels],N=dict(map(lambda kv:(kv[0],int(kv[1])),counts.items())),
         Excluded_other_groups=excluded,Items=items,Anchors=anchors,Studied=studied,Families=families,Category_labels=lab,
         Identification='Reference N(0,1); other group means/variances free; anchors fully equal; 3PL/4PL c/u equal in all groups',
-        Holm='Omnibus: over studied items per family; Pairwise: over items x pairs per family; unavailable p values omitted as in R p.adjust default',Inference=False,**settings,
+        Holm='Prespecified family: studied items per omnibus family; items x pairs per pairwise family; unavailable members do not shrink planned m',Inference=False,**settings,
         R_evidence_scope='Archived protocol fixtures only; no general equivalence or current-fit stationarity/curvature guarantee',
-        Unverified_numerical_p_withheld=bool(withhold_unverified),
+        Unverified_numerical_p_withheld=True,
+        Inferential_certification='NONE: model x family x design not certified; validation override cannot release p/Holm',
         Pairwise_metric='First group of each pair fixed at N(0,1); pair-specific estimand',
         Data_SHA256=fingerprint(data[items+[group]],()),
         Limitations='NOT CERTIFIED. 3PL/4PL/NRM numerical p/Holm withheld by default; NRM common GH201 KKT fails the fixed gate in archived rows 185/192. Any contrast with an active physical bound is withheld; a validation override never enables inference. '

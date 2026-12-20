@@ -1,0 +1,28 @@
+{
+  "base_head": "6c91e3ca1721d175517ab719eb85650c38dd7838",
+  "phase_A": "Implemented and targeted-tested; uncommitted",
+  "changes": ["All public joint p/Holm and decisions withheld even with validation override", "Planned Holm keeps unavailable members in m", "Native latent covariance-floor and invalid-state diagnostics; dedicated RSM full-vector bound checks preserved", "Complete-data refusal, fixed reference semantics and numerical estimates unchanged"],
+  "verification": {
+    "new_deterministic_tests_passed": 20,
+    "combined_tests_passed": 56,
+    "deselected_UI_export_tests": 3,
+    "seconds": 22.59,
+    "combined_test_view": "tools/pr305-phaseA-lf; LF HEAD archive plus only intended Phase-A modifications, preserving unrelated dirty user work",
+    "exact_R": "R 4.6.1 / mirt 1.48 asserted; planned Holm n=5/n=6 checked independently; no fits or draws",
+    "two_group_source_blob": "e5a6634fe6353e0221b19b429463ba75b256b012",
+    "raw_V3_hashes_equal": "22/22",
+    "historical_699_status_changes": 0
+  },
+  "protocol": "INFERENCE_PILOT_PROTOCOL.json",
+  "protocol_committed": false,
+  "commit_blocker": "git add of protocol failed: .git/index.lock Permission denied; no Windows ACL changes",
+  "stochastic_draws": 0,
+  "pilot_attempts": 0,
+  "pilot_CPU_hours": 0,
+  "inferential_certification": "NONE for every model x family x design",
+  "numerical_equivalence": "Existing 1PL/Rasch,2PL,GRM,PCM,GPCM,RSM archived equivalence preserved; not rerun and not a certification of new inputs",
+  "excluded_from_pilot": ["3PL", "4PL", "NRM"],
+  "remaining": ["Commit tested Phase A and prospective protocol before any draw", "Freeze generator coefficient maps/rows/hashes in a committed manifest", "Implement and verify pilot-only analytic information/eligibility/reporting and process CPU watchdog", "Run fixed pilot with 60 CPU-hour aggregate and 900-second replication hard caps; archive all attempts", "Run registered exact R subsample; preserve every failure", "Complete R-only RSM convention/source reproducer, independent second calculation and separate current-release test without contacting maintainers", "Propose confirmation design only from measured pilot results; do not execute confirmation"],
+  "CI": "Existing 6c91e3c checks only; no CI for these uncommitted changes",
+  "merge": false
+}

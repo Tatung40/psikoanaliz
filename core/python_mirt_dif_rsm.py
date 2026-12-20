@@ -141,13 +141,19 @@ def analyze_joint_rsm(data, *, items, group, levels, anchors, studied, n_quadpts
         if not (h0.converged and h1.converged): reasons.append("NOT CONVERGED (KKT)")
         if h0.active or h1.active: reasons.append("Active bound: chi-square reference not established")
         if not np.isfinite(lr) or lr < 0 or df <= 0: reasons.append("Invalid LR/df")
-        p = float(chi2.sf(lr, df)) if not reasons else np.nan
+        p = np.nan  # Numerical R equivalence is not model x family x design certification.
+        reasons.append('Inference WITHHELD: model x family x design not certified')
         rows.append(dict(Contrast="Omnibus" if len(d["scope"]) == len(names) and len(names) > 2 else "Pairwise", Groups=" | ".join(d["scope"]),
                          Family="Location", Item=d["item"], LR=lr, df=df, p_uncertified=p, LogLik_H1=h1.log_likelihood, LogLik_H0=h0.log_likelihood,
                          Params_H1=h1.n_parameters, Params_H0=h0.n_parameters, KKT_H1=h1.kkt_per_person, KKT_H0=h0.kkt_per_person,
                          Converged=bool(h0.converged and h1.converged), Decision="WITHHELD", Reason="; ".join(reasons) or "Hessian/SE regularity not independently validated"))
     table = pd.DataFrame(rows); table["Holm_uncertified"] = np.nan
-    for _, idx in table.groupby(["Contrast", "Family"]).groups.items(): table.loc[idx, "Holm_uncertified"] = holm(table.loc[idx, "p_uncertified"])
+    from core.joint_dif_inference import planned_holm
+    table['Planned_family_size'] = 0
+    for (contrast, _), idx in table.groupby(["Contrast", "Family"]).groups.items():
+        planned = len(studied) * (len(names)*(len(names)-1)//2 if contrast == 'Pairwise' and len(names)>2 else 1)
+        table.loc[idx, 'Planned_family_size'] = planned
+        table.loc[idx, 'Holm_uncertified'] = planned_holm(table.loc[idx, 'p_uncertified'], planned)
     table["R_equivalence"] = status
     if withhold_unverified and status != "PASS": table[["p_uncertified", "Holm_uncertified"]] = np.nan
     fits = pd.DataFrame([dict(Groups=" | ".join(s), Free_locations=",".join(fr), LogLik=f.log_likelihood, Parameters=f.n_parameters,
@@ -159,7 +165,7 @@ def analyze_joint_rsm(data, *, items, group, levels, anchors, studied, n_quadpts
                 Items=items, Anchors=anchors, Studied=studied, Category_labels=lab, Inference=False, n_quadpts=n_quadpts,
                 Identification="Unit slopes; one global step vector across items and groups with tau_1=0; anchors shared; reference N(0,1)",
                 Data_SHA256=fingerprint(data[items + [group]], ()), R_evidence_scope="Archived protocol fixture only (RECOVERY_PROTOCOL_V3); current fit not independently R-validated",
-                Holm="Omnibus: over studied items; Pairwise: over items x pairs; unavailable p values omitted as in R p.adjust default",
+                Holm="Prespecified omnibus items / pairwise items x pairs; unavailable members do not shrink planned m",
                 Limitations="NOT CERTIFIED. Dedicated RSM block: location DIF only; any contrast with an active bound is withheld. No inference, "
                             "size/power/anchor-robustness calibration, multigroup SE or global-optimum guarantee. Anchors assumed invariant; the first item must be an anchor.")
     table["R_evidence_scope"] = meta["R_evidence_scope"]
