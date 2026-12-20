@@ -1,0 +1,9 @@
+{
+ "rows_pass": 32,
+ "max_d_loglik": 7.138487490010448e-06,
+ "max_d_LR": 1.114946098823566e-05,
+ "boundary_contrasts": 24,
+ "contrasts": 24,
+ "inference": "WITHHELD",
+ "model": "NUMERICALLY RECOVERED"
+}
