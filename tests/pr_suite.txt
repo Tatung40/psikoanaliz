@@ -174,3 +174,7 @@ tests/test_global_output_batch8.py
 tests/test_mega_scientific_closure.py
 tests/test_mega_scientific_closure_ii.py
 tests/test_mega_scientific_closure_iii.py
+tests/test_joint_generator_manifest.py
+tests/test_joint_inference_fail_closed.py
+tests/test_joint_nrm_reconciliation.py
+tests/test_joint_ci_selection.py
