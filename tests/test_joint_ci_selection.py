@@ -1,5 +1,6 @@
 """CI selection contract only; no estimator or scientific fixture mutation."""
 from pathlib import Path
+import json
 import shlex
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -42,3 +43,26 @@ def test_both_standard_pr_shards_fetch_committed_generator_history():
         job = workflow.split('  '+name+':',1)[1]
         checkout = job.split('uses: actions/checkout@v4',1)[1].split('uses: actions/setup-python@v5',1)[0]
         assert 'fetch-depth: 0' in checkout, name
+
+WINDOWS_WATCHDOGS = {
+    'tests/test_joint_pilot_infrastructure.py::test_real_windows_job_stops_tiny_non_scientific_cpu_loop',
+    'tests/test_joint_pilot_infrastructure.py::test_real_windows_job_accounts_and_kills_descendants',
+}
+
+
+def test_linux_watchdog_skips_require_native_windows_execution():
+    workflow = (ROOT/'.github/workflows/python-mirt-dif-joint-reference.yml').read_text(encoding='utf-8')
+    job = workflow.split('  windows-watchdog:',1)[1].split('  paired:',1)[0]
+    assert 'runs-on: windows-2022' in job
+    for nodeid in WINDOWS_WATCHDOGS:
+        assert job.count(nodeid) == 1, nodeid
+
+    policy = json.loads((ROOT/'scripts/ci_skip_policy.json').read_text(encoding='utf-8'))
+    records = {row['nodeid']: row for row in policy['additional_skips']}
+    assert WINDOWS_WATCHDOGS <= records.keys()
+    for nodeid in WINDOWS_WATCHDOGS:
+        row = records[nodeid]
+        assert row['required_workflow'] == '.github/workflows/python-mirt-dif-joint-reference.yml'
+        assert row['required_job'] == 'windows-watchdog'
+        assert row['linux_skip_is_not_pass'] is True
+
