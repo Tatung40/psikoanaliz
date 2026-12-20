@@ -1,0 +1,10 @@
+{
+ "parent": "RECOVERY_PROTOCOL.json at abeeaea",
+ "purpose": "Implementation details for the already registered two targeted R cross-starts; no extra rows or starts.",
+ "R": "R 4.6.1 / mirt exactly 1.48; version assertions before fitting",
+ "rows": [47,107],
+ "selection": "Largest absolute archived common-likelihood discrepancy within 3PL/4PL, as preregistered. Start from each selected row's highest feasible GH61 completion, not from a new search.",
+ "constraints": "R a1 in [.1,5], g in [0,.5], u in [.5,1]. R d=-a*b requires BOTH linear inequalities d-6a<=0 and -d-6a<=0. Preserve all shared-item, partial-family, asymptote and latent identification constraints. No prior.",
+ "optimizer": "mirt multipleGroup EM with nloptr SLSQP M-step; analytic linear-constraint Jacobian after shared-coordinate expansion; maxeval=1000, xtol_rel=1e-10. NCYCLES=20000, TOL=1e-9, quadpts=61 as registered. Assert initial and final feasibility and parameter counts.",
+ "failure": "Archive errors without adaptive retries, alternative optimizers or extra starts. Compare engine-own mapping, GH201 likelihood, physical KKT, inactive curvature, condition and latent differences. Entire models remain withheld."
+}

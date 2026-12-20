@@ -1,0 +1,1 @@
+{"src": "validation/evidence/python_mirt_dif_joint_305/baseline", "out": "v4_out/A/A_pass1.json", "row": 56, "mode": "fit", "quadpts": 61, "fixed_g": ["M1", "M11", "M12", "M2", "M3", "M4", "M5", "M7", "M8", "M9"]}

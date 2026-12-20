@@ -1,0 +1,145 @@
+"Model","Contrast","Groups","Family","Item","Holm_R_of_python_p"
+"1PL","Omnibus","reference | F0 | F1","Uniform","M3",3.95971626609719e-13
+"1PL","Omnibus","reference | F0 | F1","Uniform","M7",1.7104169587501e-05
+"1PL","Pairwise","reference | F0","Uniform","M3",1.03965018106105e-07
+"1PL","Pairwise","reference | F0","Uniform","M7",2.25830923248408e-05
+"1PL","Pairwise","reference | F1","Uniform","M3",2.71341049497352e-10
+"1PL","Pairwise","reference | F1","Uniform","M7",0.0667400778903725
+"1PL","Pairwise","F0 | F1","Uniform","M3",0.492769702555718
+"1PL","Pairwise","F0 | F1","Uniform","M7",0.154506624876615
+"2PL","Omnibus","reference | F0 | F1","Omnibus","M3",8.50463629337208e-12
+"2PL","Omnibus","reference | F0 | F1","Omnibus","M7",4.7936699972337e-11
+"2PL","Omnibus","reference | F0 | F1","Uniform","M3",3.53583697913512e-12
+"2PL","Omnibus","reference | F0 | F1","Uniform","M7",0.00278886610797648
+"2PL","Omnibus","reference | F0 | F1","Nonuniform","M3",0.00707973526278848
+"2PL","Omnibus","reference | F0 | F1","Nonuniform","M7",1.20999845011356e-09
+"2PL","Pairwise","reference | F0","Omnibus","M3",4.4759347903012e-06
+"2PL","Pairwise","reference | F0","Omnibus","M7",8.74565345019159e-10
+"2PL","Pairwise","reference | F0","Uniform","M3",4.39076470746962e-07
+"2PL","Pairwise","reference | F0","Uniform","M7",0.00114648426766944
+"2PL","Pairwise","reference | F0","Nonuniform","M3",0.223212663811306
+"2PL","Pairwise","reference | F0","Nonuniform","M7",8.84277957480051e-08
+"2PL","Pairwise","reference | F1","Omnibus","M3",2.5538824555086e-09
+"2PL","Pairwise","reference | F1","Omnibus","M7",1.10467299189964e-05
+"2PL","Pairwise","reference | F1","Uniform","M3",8.03388535568713e-10
+"2PL","Pairwise","reference | F1","Uniform","M7",0.184520202899086
+"2PL","Pairwise","reference | F1","Nonuniform","M3",0.0912417248172903
+"2PL","Pairwise","reference | F1","Nonuniform","M7",1.74631824924874e-05
+"2PL","Pairwise","F0 | F1","Omnibus","M3",0.00961067716231185
+"2PL","Pairwise","F0 | F1","Omnibus","M7",0.244207009504328
+"2PL","Pairwise","F0 | F1","Uniform","M3",0.48099933495015
+"2PL","Pairwise","F0 | F1","Uniform","M7",0.28110147888012
+"2PL","Pairwise","F0 | F1","Nonuniform","M3",0.00573541016715865
+"2PL","Pairwise","F0 | F1","Nonuniform","M7",0.403573826890349
+"3PL","Omnibus","reference | F0 | F1","Omnibus","M3",1.63021486777798e-11
+"3PL","Omnibus","reference | F0 | F1","Omnibus","M7",4.56150233598388e-10
+"3PL","Omnibus","reference | F0 | F1","Uniform","M3",5.83725482116101e-12
+"3PL","Omnibus","reference | F0 | F1","Uniform","M7",0.046679275340152
+"3PL","Omnibus","reference | F0 | F1","Nonuniform","M3",0.00553189104823295
+"3PL","Omnibus","reference | F0 | F1","Nonuniform","M7",7.72282903586567e-10
+"3PL","Pairwise","reference | F0","Omnibus","M3",6.99313198128694e-06
+"3PL","Pairwise","reference | F0","Omnibus","M7",1.50922032412655e-09
+"3PL","Pairwise","reference | F0","Uniform","M3",5.28465627190278e-07
+"3PL","Pairwise","reference | F0","Uniform","M7",0.00316721611901541
+"3PL","Pairwise","reference | F0","Nonuniform","M3",0.216615955512676
+"3PL","Pairwise","reference | F0","Nonuniform","M7",7.84545802375221e-08
+"3PL","Pairwise","reference | F1","Omnibus","M3",4.98965055045653e-09
+"3PL","Pairwise","reference | F1","Omnibus","M7",0.000169398385237932
+"3PL","Pairwise","reference | F1","Uniform","M3",1.91477015014136e-09
+"3PL","Pairwise","reference | F1","Uniform","M7",0.962872681703757
+"3PL","Pairwise","reference | F1","Nonuniform","M3",0.0790489178821628
+"3PL","Pairwise","reference | F1","Nonuniform","M7",5.62524925977691e-05
+"3PL","Pairwise","F0 | F1","Omnibus","M3",0.00764765772353611
+"3PL","Pairwise","F0 | F1","Omnibus","M7",0.133613061196954
+"3PL","Pairwise","F0 | F1","Uniform","M3",0.962872681703757
+"3PL","Pairwise","F0 | F1","Uniform","M7",0.433014523355218
+"3PL","Pairwise","F0 | F1","Nonuniform","M3",0.00439704877654431
+"3PL","Pairwise","F0 | F1","Nonuniform","M7",0.216615955512676
+"4PL","Omnibus","reference | F0 | F1","Omnibus","M3",2.44825769769315e-11
+"4PL","Omnibus","reference | F0 | F1","Omnibus","M7",3.18685350770704e-10
+"4PL","Omnibus","reference | F0 | F1","Uniform","M3",3.83633536806697e-11
+"4PL","Omnibus","reference | F0 | F1","Uniform","M7",0.0405805545804667
+"4PL","Omnibus","reference | F0 | F1","Nonuniform","M3",0.00202865209860011
+"4PL","Omnibus","reference | F0 | F1","Nonuniform","M7",5.14018587706055e-10
+"4PL","Pairwise","reference | F0","Omnibus","M3",7.02991828065082e-06
+"4PL","Pairwise","reference | F0","Omnibus","M7",1.4260180215257e-09
+"4PL","Pairwise","reference | F0","Uniform","M3",1.54350446243167e-06
+"4PL","Pairwise","reference | F0","Uniform","M7",0.00106936458455384
+"4PL","Pairwise","reference | F0","Nonuniform","M3",0.659165045336954
+"4PL","Pairwise","reference | F0","Nonuniform","M7",1.52121402415734e-07
+"4PL","Pairwise","reference | F1","Omnibus","M3",7.66160150122969e-09
+"4PL","Pairwise","reference | F1","Omnibus","M7",0.000152316625063499
+"4PL","Pairwise","reference | F1","Uniform","M3",1.74527638325573e-08
+"4PL","Pairwise","reference | F1","Uniform","M7",0.981760770315979
+"4PL","Pairwise","reference | F1","Nonuniform","M3",0.00689711794928274
+"4PL","Pairwise","reference | F1","Nonuniform","M7",4.77600746084489e-05
+"4PL","Pairwise","F0 | F1","Omnibus","M3",0.0144110514154629
+"4PL","Pairwise","F0 | F1","Omnibus","M7",0.0619350224412357
+"4PL","Pairwise","F0 | F1","Uniform","M3",0.981760770315979
+"4PL","Pairwise","F0 | F1","Uniform","M7",0.0869903827217357
+"4PL","Pairwise","F0 | F1","Nonuniform","M3",0.00689711794928274
+"4PL","Pairwise","F0 | F1","Nonuniform","M7",0.659165045336954
+"GRM","Omnibus","reference | F0 | F1","Omnibus","M07",0.301235491495308
+"GRM","Omnibus","reference | F0 | F1","Omnibus","M08",0.072844128367341
+"GRM","Omnibus","reference | F0 | F1","Uniform","M07",0.184390126358834
+"GRM","Omnibus","reference | F0 | F1","Uniform","M08",0.0478972112910432
+"GRM","Omnibus","reference | F0 | F1","Nonuniform","M07",0.667742174595055
+"GRM","Omnibus","reference | F0 | F1","Nonuniform","M08",0.649456729396124
+"GRM","Pairwise","reference | F0","Omnibus","M07",1
+"GRM","Pairwise","reference | F0","Omnibus","M08",0.466602150645739
+"GRM","Pairwise","reference | F0","Uniform","M07",0.786014521695295
+"GRM","Pairwise","reference | F0","Uniform","M08",0.292228624179005
+"GRM","Pairwise","reference | F0","Nonuniform","M07",1
+"GRM","Pairwise","reference | F0","Nonuniform","M08",1
+"GRM","Pairwise","reference | F1","Omnibus","M07",0.516461567841032
+"GRM","Pairwise","reference | F1","Omnibus","M08",0.681620001051529
+"GRM","Pairwise","reference | F1","Uniform","M07",0.292228624179005
+"GRM","Pairwise","reference | F1","Uniform","M08",0.554410398670756
+"GRM","Pairwise","reference | F1","Nonuniform","M07",1
+"GRM","Pairwise","reference | F1","Nonuniform","M08",1
+"GRM","Pairwise","F0 | F1","Omnibus","M07",1
+"GRM","Pairwise","F0 | F1","Omnibus","M08",0.0879476909773866
+"GRM","Pairwise","F0 | F1","Uniform","M07",0.786014521695295
+"GRM","Pairwise","F0 | F1","Uniform","M08",0.0888629332302026
+"GRM","Pairwise","F0 | F1","Nonuniform","M07",1
+"GRM","Pairwise","F0 | F1","Nonuniform","M08",0.778525666684939
+"PCM","Omnibus","reference | F0 | F1","Uniform","M07",0.164974034506961
+"PCM","Omnibus","reference | F0 | F1","Uniform","M08",0.164974034506961
+"PCM","Pairwise","reference | F0","Uniform","M07",1
+"PCM","Pairwise","reference | F0","Uniform","M08",0.156089920272886
+"PCM","Pairwise","reference | F1","Uniform","M07",0.114090576781406
+"PCM","Pairwise","reference | F1","Uniform","M08",1
+"PCM","Pairwise","F0 | F1","Uniform","M07",1
+"PCM","Pairwise","F0 | F1","Uniform","M08",1
+"GPCM","Omnibus","reference | F0 | F1","Omnibus","M07",0.253132454743708
+"GPCM","Omnibus","reference | F0 | F1","Omnibus","M08",0.0585251580593034
+"GPCM","Omnibus","reference | F0 | F1","Uniform","M07",0.172621049320256
+"GPCM","Omnibus","reference | F0 | F1","Uniform","M08",0.0323651704965633
+"GPCM","Omnibus","reference | F0 | F1","Nonuniform","M07",0.580300103533414
+"GPCM","Omnibus","reference | F0 | F1","Nonuniform","M08",0.580300103533414
+"GPCM","Pairwise","reference | F0","Omnibus","M07",0.993248748226732
+"GPCM","Pairwise","reference | F0","Omnibus","M08",0.580189340841874
+"GPCM","Pairwise","reference | F0","Uniform","M07",0.827500785189114
+"GPCM","Pairwise","reference | F0","Uniform","M08",0.331263689344324
+"GPCM","Pairwise","reference | F0","Nonuniform","M07",1
+"GPCM","Pairwise","reference | F0","Nonuniform","M08",1
+"GPCM","Pairwise","reference | F1","Omnibus","M07",0.580189340841874
+"GPCM","Pairwise","reference | F1","Omnibus","M08",0.580189340841874
+"GPCM","Pairwise","reference | F1","Uniform","M07",0.331263689344324
+"GPCM","Pairwise","reference | F1","Uniform","M08",0.390184599909959
+"GPCM","Pairwise","reference | F1","Nonuniform","M07",1
+"GPCM","Pairwise","reference | F1","Nonuniform","M08",0.83188328832058
+"GPCM","Pairwise","F0 | F1","Omnibus","M07",0.993248748226732
+"GPCM","Pairwise","F0 | F1","Omnibus","M08",0.0529484984703752
+"GPCM","Pairwise","F0 | F1","Uniform","M07",0.827500785189114
+"GPCM","Pairwise","F0 | F1","Uniform","M08",0.0363743236211241
+"GPCM","Pairwise","F0 | F1","Nonuniform","M07",1
+"GPCM","Pairwise","F0 | F1","Nonuniform","M08",0.83188328832058
+"NRM","Omnibus","reference | F0 | F1","Omnibus","M07",0.377402785505698
+"NRM","Omnibus","reference | F0 | F1","Omnibus","M08",0.0211010331638563
+"NRM","Pairwise","reference | F0","Omnibus","M07",1
+"NRM","Pairwise","reference | F0","Omnibus","M08",0.478015583535229
+"NRM","Pairwise","reference | F1","Omnibus","M07",0.894465714557584
+"NRM","Pairwise","reference | F1","Omnibus","M08",0.894465714557584
+"NRM","Pairwise","F0 | F1","Omnibus","M07",1
+"NRM","Pairwise","F0 | F1","Omnibus","M08",0.0090063602653247

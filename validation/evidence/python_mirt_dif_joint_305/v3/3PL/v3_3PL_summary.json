@@ -1,0 +1,22 @@
+{
+ "model": "3PL",
+ "rows": 32,
+ "rows_pass": 31,
+ "errors": 0,
+ "max_d_loglik": 2.6260404411004856e-06,
+ "max_d_LR": 5.123416485730559e-06,
+ "max_kkt_native_r": 3.0483609416767087e-05,
+ "max_kkt_native_python": 1.4923541861366907e-06,
+ "max_kkt_common_r": 3.0483339494331572e-05,
+ "max_kkt_common_python": 1.3593677019795024e-06,
+ "min_lambda_r": 0.01909997371488897,
+ "max_condition_r": 233802.84744414155,
+ "max_stability_r": 7.346173047907268e-06,
+ "max_latent": 4.541677143743428e-05,
+ "boundary_contrasts": 24,
+ "contrasts": 24,
+ "r_seconds": 894.204,
+ "r_unconverged": 0,
+ "numerically_recovered": false,
+ "inference": "WITHHELD (boundary-active contrasts)"
+}

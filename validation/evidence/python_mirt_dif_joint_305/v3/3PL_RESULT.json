@@ -1,0 +1,31 @@
+{
+  "status": "UNRECOVERED / INFERENCE WITHHELD",
+  "inference": false,
+  "script": "967658699d0568cca75c873de3f530ca613d8c92",
+  "rows": 32,
+  "errors": 0,
+  "max_abs_loglik": 2.6260604499839246e-06,
+  "max_abs_lr": 5.123456503497437e-06,
+  "max_abs_latent": 4.541677143743428e-05,
+  "max_kkt_gh201": 3.0483339494331572e-05,
+  "max_kkt_native": 3.0483609416767087e-05,
+  "cpu_seconds": 1237.555,
+  "boundary_rows": 32,
+  "failed": [
+    {
+      "row": 56,
+      "dominant": "kkt_gh201",
+      "value": 3.0483339494331572e-05,
+      "native": 3.0483609416767087e-05,
+      "parameter": "('c', 7, '*', 0)",
+      "estimate": 4.37548732673888e-06,
+      "physical_score": -0.0487733,
+      "note": "Outside the 1e-6 active-bound tolerance, so the negative guessing score is not a bound multiplier. Curvature: LinAlgError. Not retried."
+    }
+  ],
+  "other_rows_min_information": 0.01910051415857655,
+  "other_rows_max_condition": 233796.1695646958,
+  "other_rows_max_curvature_stability": 7.346173494033344e-06,
+  "cold_sha256": "c641af4917d79ed91977289cc010cec3dfe8fa4ee3512c4681f4172e54fc479a",
+  "scored_sha256": "38325c445a49784003d067a57b38689765a08e9b3c9e855aafe301922b604f51"
+}

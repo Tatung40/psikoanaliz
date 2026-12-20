@@ -1,0 +1,10 @@
+{
+ "free_parameters": 18,
+ "expected": 18,
+ "rank_with_origin": 18,
+ "rank_with_tau1_free": 18,
+ "columns_with_tau1_free": 19,
+ "shift_invariance_max_abs": 1.7763568394002505e-15,
+ "smallest_singular_with_origin": 0.055487881827912526,
+ "identified": true
+}

@@ -1,0 +1,20 @@
+{
+ "model": "RSM",
+ "rows": 12,
+ "rows_pass": 12,
+ "max_d_loglik": 4.501725925365463e-08,
+ "max_d_LR": 7.969265425344929e-08,
+ "df_match": true,
+ "max_kkt_native_r": 1.2082132077721278e-06,
+ "max_kkt_native_python": 4.041547017645068e-08,
+ "max_kkt_common_r": 1.2081756087529212e-06,
+ "max_kkt_common_python": 5.6224177154362564e-06,
+ "min_lambda_r": 8.190690047461976,
+ "max_condition_r": 46.79439056762572,
+ "max_stability_r": 2.194671361308286e-08,
+ "max_latent": 1.8856912056719466e-05,
+ "max_r_mapping": 4.547473508864641e-12,
+ "max_constraint_spread": 0.0,
+ "active_bounds": 0,
+ "numerically_recovered": true
+}

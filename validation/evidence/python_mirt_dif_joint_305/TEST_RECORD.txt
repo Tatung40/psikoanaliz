@@ -1,0 +1,12 @@
+83 distinct test cases passed across the main run and targeted post-correction runs (overlapping reruns are not added to that count).
+Main: 60 passed; includes actual library fits, existing UI/export flows, bilingual contracts and independent derivatives.
+Audit after restoring R-compatible Holm: 20 passed, 2 fit tests deliberately deselected (already passed; no redundant fit rerun).
+Final probability-tail regression: 1 passed.
+Narrow-prior normalized-GH derivative, boundary and infeasibility checks: 11 passed (overlapping cases, no optimizer).
+Source and 699-status inventory guards: 18 passed.
+Final source reversal, original Holm policy and stable-probability checks: 4 passed.
+New TR/EN invalid-reference tests are included in the audit run.
+No full scientific design refit; all 196 baseline fits retained byte-for-byte.
+The existing app.py invalid-escape SyntaxWarnings were not changed.
+Current tests do not constitute model-wide R equivalence or inferential certification.
+The original R-compatible Holm implementation was restored after direct R verification; final affected paths were retested. Complete-family fit computations were unchanged.

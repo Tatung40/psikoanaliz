@@ -1,0 +1,119 @@
+{
+ "purpose": "Independent R mirt numerical equivalence for joint 3-group LR DIF (core.python_mirt_dif.analyze_joint). Committed before any R comparison. Numerical validation only; no inferential certification.",
+ "fixtures": {
+  "binary": {
+   "path": "tests/fixtures/irt_b10/data_dif2pl_mixed.csv",
+   "sha256": "ce1e577b79fc77a17f34eb467af71c64d11fc1d37579d096f1c3a1bc4d79f4dd",
+   "group": "Grup",
+   "reference": "R",
+   "items": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "M8",
+    "M9",
+    "M10",
+    "M11",
+    "M12"
+   ],
+   "studied": [
+    "M3",
+    "M7"
+   ]
+  },
+  "ordinal": {
+   "path": "validation/dif_classical_r/ordinal_dif078.csv",
+   "sha256": "f20af1d222602c119b95b18afcfe385d90220ad075a867bf092817e7dca414bd",
+   "group": "grup",
+   "reference": "Referans",
+   "items": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08"
+   ],
+   "studied": [
+    "M07",
+    "M08"
+   ],
+   "labels": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ]
+  }
+ },
+ "groups": "G3 = R (reference level) else F0/F1 by zero-based row index parity; reference R",
+ "cases": [
+  {
+   "model": "1PL",
+   "fixture": "binary"
+  },
+  {
+   "model": "2PL",
+   "fixture": "binary"
+  },
+  {
+   "model": "3PL",
+   "fixture": "binary"
+  },
+  {
+   "model": "4PL",
+   "fixture": "binary"
+  },
+  {
+   "model": "GRM",
+   "fixture": "ordinal"
+  },
+  {
+   "model": "PCM",
+   "fixture": "ordinal"
+  },
+  {
+   "model": "GPCM",
+   "fixture": "ordinal"
+  },
+  {
+   "model": "NRM",
+   "fixture": "ordinal"
+  }
+ ],
+ "withheld": {
+  "RSM": "public multigroup factory lacks RSM"
+ },
+ "solver": {
+  "max_iter": 20000,
+  "tol": 1e-09,
+  "n_quadpts": 61
+ },
+ "r_reference": "R 4.6.1, mirt 1.48 multipleGroup, itemtype map 1PL/PCM->Rasch, 2PL, 3PL, 4PL, GRM->graded, GPCM->gpcm, NRM->nominal; invariance free_means+free_var with reference first; equality constraints rebuilt from the archived free-slope/free-intercept lists via parnum; g/u always equal; quadpts 61, TOL 1e-9, NCYCLES 20000.",
+ "estimand_note": "Both libraries maximise the same marginal likelihood but integrate differently (Python: 61-point Gauss-Hermite with Gaussian reweighting; R: 61 equispaced nodes on [-6,6]). Agreement is therefore within prespecified absolute limits, not bitwise.",
+ "limits": {
+  "df_and_parameters": 0,
+  "loglik_abs": 0.001,
+  "lr_abs": 0.001,
+  "latent_abs": 0.005,
+  "p_abs": 0.0005,
+  "holm_algorithm_abs": 1e-12
+ },
+ "gate": "Every fit converged in both engines; every limit met; no limit changed after execution. Failures are diagnosed and reported, never relaxed.",
+ "v2": {
+  "committed": "2026-12-18, before any v2 execution; v1 results above stay archived unchanged",
+  "reason": "v1 R run installed mirt 1.49 despite the 1.48 pin; v2 pins cran::mirt@1.48 exactly and asserts it",
+  "evaluator": "validation/python_mirt_dif_joint/common.py: both engines' archived coefficients evaluated by one independent likelihood",
+  "mapping_abs": 1e-05,
+  "mapping": "evaluator under each engine's own quadrature must reproduce that engine's reported log-likelihood within mapping_abs, else the model is MAPPING FAIL",
+  "common_likelihood": "exact common quadrature: 201-point Gauss-Hermite in each group's N(mu, sigma^2) metric; PASS iff every fit |l_exact(Python)-l_exact(R)| <= loglik_abs and every |LR_exact(Python)-LR_exact(R)| <= lr_abs (v1 limits, unchanged)",
+  "release": "p/Holm are released for a v1-failing model only if v2 PASS and the reported Python LR is within lr_abs of its exact LR for every contrast",
+  "diagnostics": "analytic exact-likelihood score on the constrained space (softmax families); 3PL/4PL constraint equality and g/u bounds per engine; diagnostic only, no limit"
+ }
+}

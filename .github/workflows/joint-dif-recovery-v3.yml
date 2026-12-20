@@ -1,0 +1,49 @@
+name: Joint DIF recovery v3 (exact archive environment)
+on:
+  pull_request:
+    paths:
+      - 'validation/python_mirt_dif_joint/RECOVERY_PROTOCOL_V3.json'
+      - 'validation/python_mirt_dif_joint/v3_*'
+      - 'validation/python_mirt_dif_joint/rsm_identification.py'
+      - 'core/python_mirt_dif_rsm.py'
+      - '.github/workflows/joint-dif-recovery-v3.yml'
+permissions: {contents: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', B: validation/evidence/python_mirt_dif_joint_305/baseline}
+jobs:
+  recovery:
+    strategy: {fail-fast: false, matrix: {part: [3PL, NRM, 4PL, RSM]}}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - id: sel
+        run: grep -qx '${{ matrix.part }}' validation/python_mirt_dif_joint/v3_parts.txt && echo run=1 >> $GITHUB_OUTPUT || echo "skip ${{ matrix.part }} (not listed in v3_parts.txt)"
+      - if: steps.sel.outputs.run == '1'
+        uses: actions/setup-python@v5
+        with: {python-version: '3.12.14'}
+      - if: steps.sel.outputs.run == '1'
+        run: pip install -q numpy==2.5.5 scipy==1.18.1 mirt==1.2.0 pandas==3.1.2
+      - if: steps.sel.outputs.run == '1'
+        run: python -c "import sys,numpy,scipy,mirt,pandas;v=(sys.version.split()[0],numpy.__version__,scipy.__version__,mirt.__version__,pandas.__version__);print(v);assert v==('3.12.14','2.5.5','1.18.1','1.2.0','3.1.2')"
+      - if: steps.sel.outputs.run == '1'
+        run: python validation/python_mirt_dif_joint/audit_archive.py $B
+      - if: steps.sel.outputs.run == '1'
+        uses: r-lib/actions/setup-r@v2
+        with: {r-version: '4.6.1', use-public-rspm: true}
+      - if: steps.sel.outputs.run == '1'
+        uses: r-lib/actions/setup-r-dependencies@v2
+        with: {packages: "cran::mirt@1.48\nany::jsonlite\nany::nloptr", dependencies: '"hard"', cache-version: 4}
+      - if: steps.sel.outputs.run == '1'
+        run: mkdir -p out
+      - if: steps.sel.outputs.run == '1' && (matrix.part != 'RSM')
+        run: Rscript validation/python_mirt_dif_joint/v3_refit.R $B out ${{ matrix.part }}
+      - if: steps.sel.outputs.run == '1' && (matrix.part == 'RSM')
+        run: python -m validation.python_mirt_dif_joint.v3_rsm design $B out && python -m validation.python_mirt_dif_joint.rsm_identification $B/data_ordinal.csv out/rsm_identification.json && Rscript validation/python_mirt_dif_joint/v3_rsm.R $B out
+      - if: steps.sel.outputs.run == '1' && (matrix.part == '4PL')
+        run: python validation/python_mirt_dif_joint/v3_python_4pl.py $B out
+      - if: steps.sel.outputs.run == '1' && (always() && matrix.part != 'RSM')
+        run: python -m validation.python_mirt_dif_joint.v3_run $B out ${{ matrix.part }}
+      - if: steps.sel.outputs.run == '1' && (always() && matrix.part == 'RSM')
+        run: python -m validation.python_mirt_dif_joint.v3_rsm compare $B out
+      - if: steps.sel.outputs.run == '1' && (always())
+        run: tar czf - out | base64 -w 20000 | sed 's/^/V3ARCHIVE:/'

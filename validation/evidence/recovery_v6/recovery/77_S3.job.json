@@ -1,0 +1,1 @@
+{"src": "validation/evidence/python_mirt_dif_joint_305/baseline", "out": "v6_out/recovery/77_S3.json", "row": 77, "mode": "fit", "quadpts": 201, "start": {"id": "S3", "a1": 1.0, "g": 0.01, "u": 0.99}}

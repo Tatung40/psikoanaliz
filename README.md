@@ -1,5 +1,7 @@
 # PsikoAnaliz — Klasik Test Kuramı Analiz Platformu
 
+PR #305 joint DIF: 3PL/4PL numerically recovered on 32/32 archived specifications; RSM numerically recovered. NRM remains numerical FAIL/WITHHELD under common KKT. All joint p/Holm and automatic decisions remain WITHHELD. See [numerical audit](validation/python_mirt_dif_joint/AUDIT.md).
+
 **Geliştirici:** Doç. Dr. Mehmet Taha Eser  
 **Lisans / License:** Bu commit'ten itibaren projenin özgün katkıları GPL-3.0-or-later kapsamındadır; GPL-3.0-only bileşenler (Pingouin, equate'ten uyarlanan kod) nedeniyle birleşik dağıtım bir bütün olarak GPL-3.0-only koşullarına tabidir; bkz. [LICENSE](LICENSE) ve [licenses/DISTRIBUTION_NOTICE.md](licenses/DISTRIBUTION_NOTICE.md). Daha önce MIT beyanıyla yayımlanmış sürümler ve kopyalar için verilmiş MIT izinleri geçerliliğini korur. Üçüncü taraf bileşenler kendi lisanslarına tabidir. [Lisans ve atıf envanteri](THIRD_PARTY_LICENSES.md) · [Telif bildirimi](COPYRIGHT_NOTICE.md) · [Bilimsel atıflar](REFERENCES.md)  
 **Maliyet:** 0 TL (Tamamen Açık Kaynak ve Ücretsiz Barındırma Uyumlu)
