@@ -38,7 +38,7 @@ def test_joint_inference_tests_selected_by_workflow_and_pr_suite():
 
 def test_both_standard_pr_shards_fetch_committed_generator_history():
     workflow = (ROOT/'.github/workflows/pytest.yml').read_text(encoding='utf-8')
-    for name in ('pytest', 'pytest-pr-shard-b'):
+    for name in ('pytest', 'pytest-pr-shard-b', 'full-suite-shards'):
         job = workflow.split('  '+name+':',1)[1]
         checkout = job.split('uses: actions/checkout@v4',1)[1].split('uses: actions/setup-python@v5',1)[0]
         assert 'fetch-depth: 0' in checkout, name
