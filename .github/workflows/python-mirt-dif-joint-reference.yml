@@ -55,6 +55,21 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: joint-dif-archived-audit, path: joint_out, if-no-files-found: error}
+  windows-watchdog:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - run: python -m pip install -q -r requirements.txt
+      - name: Exercise native Windows Job Object enforcement
+        run: >-
+          python -m pytest -q
+          tests/test_joint_pilot_infrastructure.py::test_real_windows_job_stops_tiny_non_scientific_cpu_loop
+          tests/test_joint_pilot_infrastructure.py::test_real_windows_job_accounts_and_kills_descendants
   paired:
     if: github.event_name == 'workflow_dispatch' && inputs.full_refit
     runs-on: ubuntu-24.04

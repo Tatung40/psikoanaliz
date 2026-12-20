@@ -35,7 +35,7 @@ def expected_skips(ref,ids):
  policy=read(ROOT/"scripts/ci_skip_policy.json")
  additions={r["nodeid"]for r in policy["additional_skips"]}
  assert policy["baseline_expected_skips_unchanged"]==39
- assert additions=={"tests/test_4pl_batch_production.py::test_archived_D4_artifact_and_one_production_fit"}
+ assert additions=={"tests/test_4pl_batch_production.py::test_archived_D4_artifact_and_one_production_fit","tests/test_joint_pilot_infrastructure.py::test_real_windows_job_stops_tiny_non_scientific_cpu_loop","tests/test_joint_pilot_infrastructure.py::test_real_windows_job_accounts_and_kills_descendants"}
  assert not known&additions
  return sorted(known|(additions&set(ids)))
 def bootstrap(args):

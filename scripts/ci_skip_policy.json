@@ -22,6 +22,20 @@
         "dispatch": "SkylakeX",
         "all_six_historical_hashes_required": true
       }
+    },
+    {
+      "nodeid": "tests/test_joint_pilot_infrastructure.py::test_real_windows_job_stops_tiny_non_scientific_cpu_loop",
+      "reason": "Real Windows Job Object enforcement is unavailable on Linux; native execution is mandatory in the windows-watchdog job. This SKIP is not PASS.",
+      "required_workflow": ".github/workflows/python-mirt-dif-joint-reference.yml",
+      "required_job": "windows-watchdog",
+      "linux_skip_is_not_pass": true
+    },
+    {
+      "nodeid": "tests/test_joint_pilot_infrastructure.py::test_real_windows_job_accounts_and_kills_descendants",
+      "reason": "Windows process-subtree accounting is unavailable on Linux; native execution is mandatory in the windows-watchdog job. This SKIP is not PASS.",
+      "required_workflow": ".github/workflows/python-mirt-dif-joint-reference.yml",
+      "required_job": "windows-watchdog",
+      "linux_skip_is_not_pass": true
     }
   ]
 }
