@@ -1,0 +1,35 @@
+name: Recovery v4 (3PL/4PL active set, exact environment)
+on:
+  push:
+    branches: [research/3pl-4pl-active-set-v4]
+    paths:
+      - 'validation/python_mirt_dif_joint/v4*'
+      - 'tests/test_recovery_v4.py'
+      - '.github/workflows/recovery-v4.yml'
+permissions: {contents: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1'}
+jobs:
+  v4:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12.14'}
+      - run: pip install -q numpy==2.5.5 scipy==1.18.1 mirt==1.2.0 pandas==3.1.2 pytest
+      - uses: r-lib/actions/setup-r@v2
+        with: {r-version: '4.6.1', use-public-rspm: true}
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with: {packages: "cran::mirt@1.48\ncran::nloptr@2.2.1\nany::jsonlite", dependencies: '"hard"', cache-version: 5}
+      - name: Preregistration, environment and source-hash gate (stops all fits on failure)
+        run: python -m validation.python_mirt_dif_joint.v4 gate
+      - run: python -m pytest -q tests/test_recovery_v4.py
+      - name: Phase A (3PL row 56)
+        if: contains(github.event.head_commit.message, '[phaseA]')
+        run: python -m validation.python_mirt_dif_joint.v4 A v4_out/A
+      - name: Phase B (4PL rows 77/80/93/102)
+        if: contains(github.event.head_commit.message, '[phaseB]')
+        run: python -m validation.python_mirt_dif_joint.v4_phase_b v4_out/B
+      - if: always()
+        run: mkdir -p v4_out && tar czf - v4_out | base64 -w 20000 | sed 's/^/V4ARCHIVE:/'
