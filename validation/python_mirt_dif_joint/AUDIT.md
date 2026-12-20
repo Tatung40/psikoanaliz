@@ -1,5 +1,33 @@
 # Independent audit of PR #305 at 945fc2a
 
+## Current numerical reconciliation: V4 / V5 / V6
+
+3PL is **NUMERICALLY RECOVERED, 32/32 / INFERENCE WITHHELD**: immutable
+31 passing V3 rows plus the independently cold-started V4 row 56; maximum
+|Delta logLik| 2.6260404411e-6, |Delta LR| 5.1234164857e-6.
+4PL is **NUMERICALLY RECOVERED, 32/32 / INFERENCE WITHHELD**: immutable
+28 passing V3 rows plus V5's frozen Python references and the four V6 recoveries;
+maximum |Delta logLik| 7.1384874900e-6, |Delta LR| 1.1149460988e-5. The R candidates
+are R EM plus independent-evaluator active-set polish of the R native objective.
+RSM remains **NUMERICALLY RECOVERED / INFERENCE WITHHELD**. NRM remains
+**numerical FAIL/WITHHELD** under common GH201 KKT (1.2977003349e-5 > 1e-5).
+All joint p/Holm/automatic decisions remain **WITHHELD**. Both 3PL and 4PL have
+24/24 boundary-active contrasts; numerical recovery is fixture-specific.
+
+The V5 mapping discrepancy is **OUR_BUG** in validation-only evaluate mode,
+not an mirt defect: free_means changed supplied means before TOL=NaN evaluation.
+The V6 correction fixes group parameters and checks constructed values; it is not
+a production R path. Protocols, estimands, thresholds, historical failures, prior
+evidence hashes, licences and all 699 statuses remain unchanged.
+
+The broad pilot was stopped for cost/scope: **INCOMPLETE_EXPLORATORY /
+INFERENCE_WITHHELD / OPERATOR_SCOPE_REDUCTION**. Its local output and stop
+report remain untouched; no resume, replacement, new fit or simulation is part
+of this integration. Historical sections below describe the earlier evidence.
+See `RECOVERY_INTEGRATION_MANIFEST.json` and the immutable V4/V6 reconciliation
+reports under `validation/evidence/`.
+
+
 ## Phase A verification at 6c91e3c
 
 Confirmed in source: joint numerical-PASS models exposed uncertified chi-square
@@ -21,7 +49,7 @@ intended cross-group equality contract must be established independently. No new
 R defect is asserted. The prospective pilot is not inferential certification;
 no stochastic execution precedes a committed protocol and generator manifest.
 
-## Current V3 reconciliation (base 590e856)
+## Historical V3 reconciliation (base 590e856)
 
 Historical sections below remain unchanged. RSM's corrected dedicated global-step
 block is NUMERICALLY RECOVERED / INFERENCE WITHHELD (12/12). 3PL remains 31/32

@@ -37,8 +37,8 @@ def test_nrm_fixed_common_kkt_rejects_archived_native_pass():
     assert record["NRM_numerical_status"] == "FAIL / WITHHELD"
     assert dif.JOINT_R_EQUIVALENCE["NRM"].startswith("FAIL:")
     assert dif.JOINT_R_EQUIVALENCE["RSM"] == "PASS"
-    assert "31/32" in dif.JOINT_R_EQUIVALENCE["3PL"]
-    assert "28/32" in dif.JOINT_R_EQUIVALENCE["4PL"]
+    assert dif.JOINT_R_EQUIVALENCE["3PL"] == "PASS"
+    assert dif.JOINT_R_EQUIVALENCE["4PL"] == "PASS"
 
 
 def prepared():
@@ -47,7 +47,8 @@ def prepared():
     return items, data
 
 
-def test_nrm_public_output_hides_p_and_holm_without_fitting(monkeypatch):
+@pytest.mark.parametrize("model", ["NRM", "3PL", "4PL"])
+def test_nrm_public_output_hides_p_and_holm_without_fitting(monkeypatch, model):
     import mirt
     import mirt.multigroup.invariance as inv
     items, data = prepared()
@@ -62,7 +63,7 @@ def test_nrm_public_output_hides_p_and_holm_without_fitting(monkeypatch):
     monkeypatch.setattr(dif, "gate", lambda *a: (2., 2, "mocked diagnostics"))
     monkeypatch.setattr(inv, "invariance_lrt", lambda *a: {"chi2": 2., "df": 2})
     result = dif.analyze_joint(data, items=items, group="g", levels=["R", "F0", "F1"],
-                               model="NRM", anchors=["A", "B"], studied=["C"])
+                               model=model, families=["Omnibus"], anchors=["A", "B"], studied=["C"])
     table = result["tables"]["DIF"]
     assert len(table) == 4 and table.LR.notna().all()
     assert table.p_uncertified.isna().all() and table.Holm_uncertified.isna().all()

@@ -1,0 +1,128 @@
+{
+ "version": 5,
+ "id": "RECOVERY_PROTOCOL_V5",
+ "branch": "research/4pl-active-set-v5",
+ "base_sha": "b641c5264e702d28af883d596f9f6a57c57e1e4f",
+ "committed_before_any_fit": true,
+ "scope": "Only the four failed V3 4PL rows. 3PL and every passing row untouched; immutable V3 evidence for the 28 passing 4PL rows. No PR, merge, production change, inference, p or Holm.",
+ "environment": {
+  "python": "3.12.14",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "python_mirt": "1.2.0",
+  "pandas": "3.1.2",
+  "R": "4.6.1",
+  "R_mirt": "1.48",
+  "R_nloptr": "2.2.1"
+ },
+ "limits": {
+  "loglik_abs": 0.001,
+  "lr_abs": 0.001,
+  "latent_abs": 0.005,
+  "kkt_per_person": 1e-05,
+  "information": "lambda_min > 0 on the inactive tangent",
+  "condition_max": 100000000.0,
+  "curvature_stability_max": 0.001,
+  "active_tolerance": 1e-06,
+  "note": "identical to V3; unchanged after execution"
+ },
+ "box": {
+  "a": [
+   0.1,
+   5
+  ],
+  "b": [
+   -6,
+   6
+  ],
+  "c": [
+   0,
+   0.5
+  ],
+  "u": [
+   0.5,
+   1
+  ],
+  "R": "a1, g, u boxes via lbound/ubound; b box as coupled d-6*a1<=0 and -d-6*a1<=0 nloptr SLSQP inequalities with analytic Jacobian (V3 v3_refit.R)"
+ },
+ "rows": [
+  80,
+  77,
+  93,
+  102
+ ],
+ "decisive_row": 80,
+ "early_stop": "Rows run in order 80, 77, 93, 102. If row 80 fails any unchanged gate after all preregistered starts, its failure is archived and recovery STOPS.",
+ "reference_policy": "Replaces V4's cross-run 1e-9 reproduction gate (no acceptance gate changes): after this protocol commit and a passing exact-SHA preflight, one cold deterministic Python reference (v3_python_4pl.fit_row, n_quadpts 201, default starts) is generated for all four rows in the exact environment; every coefficient, reported and evaluator native (python201) and common moving-GH201 likelihood, KKT, curvature, versions, source hashes and CPU are archived without selection and committed as a separate immutable commit (REFERENCE_MANIFEST.json with sha256 and the protocol sha256). R recovery runs only on a descendant exact SHA whose gate verifies the frozen protocol, frozen manifest and reference hashes. No second runner must reproduce the optimizer path; archived coefficients are re-evaluated directly by the verified evaluators.",
+ "r_start_grid": [
+  {
+   "id": "S0",
+   "rule": "mirt default start values"
+  },
+  {
+   "id": "S1",
+   "a1": 0.8,
+   "g": 0.05,
+   "u": 0.95
+  },
+  {
+   "id": "S2",
+   "a1": 1.5,
+   "g": 0.15,
+   "u": 0.9
+  },
+  {
+   "id": "S3",
+   "a1": 1.0,
+   "g": 0.01,
+   "u": 0.99
+  },
+  {
+   "id": "S4",
+   "a1": 2.0,
+   "g": 0.1,
+   "u": 0.85
+  },
+  {
+   "id": "S5",
+   "a1": 0.5,
+   "g": 0.2,
+   "u": 0.97
+  }
+ ],
+ "start_rule": "S1-S5 overwrite every estimated a1/g/u start value in all groups; d keeps the mirt default start, then is clipped to |d| <= 6*a1 - 1e-6; latent starts at mirt defaults. No start depends on any fit result.",
+ "r_fit": "per start: mirt EM with V3 settings at quadpts 201 (nloptr SLSQP coupled constraints, TOL 1e-11, NCYCLES 100000)",
+ "polish": "per start: constrained active-set polish of the R native objective (r201) from the R EM point with scipy L-BFGS-B on the physical coordinates (a, b, c, u, mu, sd) under the identical box (b box == coupled d/a), analytic gradient, ftol 1e-15, gtol 1e-12, maxiter 10000; the polished point replaces the EM point only if its native log-likelihood is >= EM - 1e-9; the polished coefficients are re-evaluated by R mirt (fixed parameters, no estimation) and must agree with the evaluator within 1e-5; EM and polished results are both archived",
+ "selection": "R candidate = highest native r201 log-likelihood over S0-S5 after polish (ties within 1e-9: lowest start index). All starts are archived and reported.",
+ "gates": "Per row: R native r201 KKT and Python native python201 KKT <= kkt_per_person; common moving-GH201 KKT for both engines <= kkt_per_person; feasibility; lambda_min > 0 and condition <= condition_max on native (R) and common (both engines) objectives; R native curvature stability <= curvature_stability_max; |dlogLik| (common GH201) <= loglik_abs; latent <= latent_abs; EM mapping and R fixed-point mapping <= 1e-5. Flat/singular likelihood => FAIL, never PASS.",
+ "model_wide": "Only if all four rows pass: rebuild the 32-row 4PL summary and every affected LR from immutable V3 rows plus V5 rows (common GH201); |dLR| <= lr_abs for every contrast; boundary-active contrasts WITHHELD.",
+ "labels": "r201 and python201 are native objectives, never 'GH201 fits'; the R candidate is 'R EM + independent-evaluator active-set polish (R native objective)'.",
+ "workflow_timeout_minutes": 90,
+ "prohibited": [
+  "threshold relaxation",
+  "Python/archived coefficients as R starts",
+  "starts or optimizers added after results",
+  "estimand or box changes",
+  "priors/MAP",
+  "cross-start as independent evidence",
+  "changes to historical evidence or 699 statuses",
+  "inference/p/Holm release",
+  "PR creation or merge",
+  "post-result starts or optimizers",
+  "second-runner optimizer-path reproduction as a gate"
+ ],
+ "source_sha256": {
+  "validation/python_mirt_dif_joint/v5.py": "4d56b202ab02d6014aa9e4d502295899b2183ebed59325327a8002b235d39114",
+  "validation/python_mirt_dif_joint/v4.py": "6096da2b0e8af32f7d3c6c3818fca53c897cac79d4a90cb4872c17e5dd8c80b2",
+  "validation/python_mirt_dif_joint/v4_fit.R": "23d2f54892e59d0f1915fbdb789be017a5b62f9037110986a133b3214ba28aee",
+  "validation/python_mirt_dif_joint/v3_evaluate.py": "8154baffa1e2be8999d6eaef2b8d6cfe635231cf23842da3278a434d619f0e5d",
+  "validation/python_mirt_dif_joint/recovery.py": "4e60d2238e018fd657d4b0fe8cbb7e05276c63b6128276280de62f204b9ec900",
+  "validation/python_mirt_dif_joint/common.py": "6a7227ddf1c795cabfbd85fdc37962acc9a42514bb4f9e3a833fe10d488eb4c0",
+  "validation/python_mirt_dif_joint/v3_python_4pl.py": "0717418548525355225d347e488f47f3f2692e334e22137912b3de3da401828f",
+  "validation/python_mirt_dif_joint/PROTOCOL.json": "efdd07c514d0bae22a80fd53a3967039ba40c0c8a9929a46ecbb1c7a8c976a76",
+  "validation/python_mirt_dif_joint/BASELINE_MANIFEST.json": "e87d0817ac28e3d5c358b18e4663036613b86778791cca9371292f950a6e1cae",
+  "validation/python_mirt_dif_joint/RECOVERY_PROTOCOL_V4.json": "492e8c6edbfdbf928f5643297bb6e8bb767e885714f947f8cf39749125a504a2",
+  "validation/evidence/python_mirt_dif_joint_305/v3/4PL/v3_4PL_rows.csv": "84510a852fa5e07916a46adf9bd63799851d8c7e59cb40de4caefb295a833c0b",
+  ".github/workflows/recovery-v5.yml": "b61232e578ee32f616579de382ddf03e831ed53f746559b82cc8eb2d459db740"
+ }
+}

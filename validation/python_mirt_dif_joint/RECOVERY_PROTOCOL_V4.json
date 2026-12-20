@@ -1,0 +1,139 @@
+{
+ "version": 4,
+ "id": "RECOVERY_PROTOCOL_V4",
+ "branch": "research/3pl-4pl-active-set-v4",
+ "base_sha": "cb04981ba9e72c49b3a318fa9ea5dcc07a75177b",
+ "committed_before_any_fit": true,
+ "scope": "Only the failed V3 rows: 3PL row 56 (Phase A); 4PL rows 77, 80, 93, 102 (Phase B). The 31 passing 3PL and 28 passing 4PL rows are immutable archived V3 results. Production code, PR #305, the running pilot, validation-output/joint-dif-pilot and all historical evidence are untouched; no inference, p or Holm release.",
+ "environment": {
+  "python": "3.12.14",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "python_mirt": "1.2.0",
+  "pandas": "3.1.2",
+  "R": "4.6.1",
+  "R_mirt": "1.48",
+  "R_nloptr": "2.2.1"
+ },
+ "preregistration_gate": "A CI gate job on the exact pushed SHA must pass before any fit job starts: exact versions; sha256 of every file in source_sha256; this file byte-identical to its preregistration commit, which must be an ancestor of the SHA; baseline manifest hashes. Any failure stops all fits.",
+ "source_sha256": {
+  "validation/python_mirt_dif_joint/v3_evaluate.py": "8154baffa1e2be8999d6eaef2b8d6cfe635231cf23842da3278a434d619f0e5d",
+  "validation/python_mirt_dif_joint/recovery.py": "4e60d2238e018fd657d4b0fe8cbb7e05276c63b6128276280de62f204b9ec900",
+  "validation/python_mirt_dif_joint/common.py": "6a7227ddf1c795cabfbd85fdc37962acc9a42514bb4f9e3a833fe10d488eb4c0",
+  "validation/python_mirt_dif_joint/v3_refit.R": "0133e65ab42c6fd8710fd69bc25b248cb9cda4dff1be3ca9cdfc238f9848bc98",
+  "validation/python_mirt_dif_joint/v3_python_4pl.py": "0717418548525355225d347e488f47f3f2692e334e22137912b3de3da401828f",
+  "validation/python_mirt_dif_joint/PROTOCOL.json": "efdd07c514d0bae22a80fd53a3967039ba40c0c8a9929a46ecbb1c7a8c976a76",
+  "validation/python_mirt_dif_joint/RECOVERY_PROTOCOL_V3.json": "364413af6c6ea57dd1337fe83a8db05e26857256fe7059b452ed13896f1871ab",
+  "validation/python_mirt_dif_joint/BASELINE_MANIFEST.json": "e87d0817ac28e3d5c358b18e4663036613b86778791cca9371292f950a6e1cae",
+  "validation/evidence/python_mirt_dif_joint_305/v3/3PL/r_v3_3PL.json": "972b5922dd5963c713128b4491bfb8eceb03cd4c0ce8b2786d383e4ff58495dd",
+  "validation/evidence/python_mirt_dif_joint_305/v3/3PL/v3_3PL_rows.csv": "79e0d7916fa80f6e3ded1b3cb848948cb44ac0e68aeac6b1e0971de275dcf3bf",
+  "validation/evidence/python_mirt_dif_joint_305/v3/3PL/v3_3PL_lr.csv": "fb211f2ec01bc84cebc34d1e5861e0041319da5485767bbe947d10a4477f2169",
+  "validation/evidence/python_mirt_dif_joint_305/v3/4PL/v3_4PL_rows.csv": "84510a852fa5e07916a46adf9bd63799851d8c7e59cb40de4caefb295a833c0b",
+  "validation/evidence/python_mirt_dif_joint_305/v3/4PL/v3_4PL_summary.json": "aac57ea08130a176fe2b019269094a3563d778b7dcb9be1693f82792fe411d83"
+ },
+ "limits": {
+  "loglik_abs": 0.001,
+  "lr_abs": 0.001,
+  "latent_abs": 0.005,
+  "kkt_per_person": 1e-05,
+  "information": "lambda_min > 0 on the inactive tangent",
+  "condition_max": 100000000.0,
+  "curvature_stability_max": 0.001,
+  "active_tolerance": 1e-06,
+  "note": "identical to V3; unchanged after execution"
+ },
+ "box": {
+  "a": [
+   0.1,
+   5
+  ],
+  "b": [
+   -6,
+   6
+  ],
+  "c": [
+   0,
+   0.5
+  ],
+  "u": [
+   0.5,
+   1
+  ],
+  "R": "a1, g, u boxes via lbound/ubound; b box as coupled d-6*a1<=0 and -d-6*a1<=0 nloptr SLSQP inequalities with analytic Jacobian (V3 v3_refit.R)"
+ },
+ "evaluation": "v3_evaluate.py physical projected KKT (recovery.diagnostics), feasible-step central-difference curvature at relative steps 1e-4 and 5e-5 on the inactive tangent, exact moving GH201 common evaluator; mapping check |l_eval(native) - l_reported| <= 1e-5 for every reported fit",
+ "phaseA": {
+  "row": 56,
+  "model": "3PL",
+  "native_objective": "R 61 equispaced nodes on [-6,6] (V3)",
+  "fit": "independent R default cold start, exactly V3 settings (quadpts 61, TOL 1e-11, NCYCLES 100000, nloptr SLSQP xtol_rel 1e-12 maxeval 2000); no Python or archived coefficients as starts",
+  "active_set_rule": "After a fit, every guessing parameter g with 0 < g <= 1e-4 whose physical native-objective score dl/dg (evaluator, at the fitted point) is < 0 is fixed exactly at 0 (est FALSE); all remaining free parameters are re-estimated from a NEW independent R default cold start under the same box and coupled constraints. Repeat while the rule adds parameters, at most 5 passes. A fixed g=0 is treated as an active lower bound in KKT (requires dl/dg <= 0 there).",
+  "gates": "R native KKT, Python archived native GH61 KKT, both common GH201 KKT reported; feasibility; |dlogLik| (common GH201) and |dLR| for every contrast using row 56, latent, lambda_min, condition, curvature stability: all V3 limits",
+  "model_wide": "if row 56 passes, the 3PL model-wide numerical result is rebuilt from the 31 immutable V3 rows plus the new row 56 (all LR contrasts recomputed from common GH201 log-likelihoods); boundary-active contrasts remain WITHHELD in every case"
+ },
+ "phaseB": {
+  "rows": [
+   77,
+   80,
+   93,
+   102
+  ],
+  "model": "4PL",
+  "native_objective": "201-node objectives as V3: Python mirt n_quadpts=201 (GH reweighted masses), R quadpts=201 (equispaced [-6,6]); the exact moving GH201 likelihood is only an evaluator and is never called a fit objective",
+  "python": "V3 v3_python_4pl.fit_row cold default start (deterministic); must reproduce the archived V3 exact_python per row within 1e-9, else STOP",
+  "r_start_grid": [
+   {
+    "id": "S0",
+    "rule": "mirt default start values"
+   },
+   {
+    "id": "S1",
+    "a1": 0.8,
+    "g": 0.05,
+    "u": 0.95
+   },
+   {
+    "id": "S2",
+    "a1": 1.5,
+    "g": 0.15,
+    "u": 0.9
+   },
+   {
+    "id": "S3",
+    "a1": 1.0,
+    "g": 0.01,
+    "u": 0.99
+   },
+   {
+    "id": "S4",
+    "a1": 2.0,
+    "g": 0.1,
+    "u": 0.85
+   },
+   {
+    "id": "S5",
+    "a1": 0.5,
+    "g": 0.2,
+    "u": 0.97
+   }
+  ],
+  "start_rule": "S1-S5 overwrite every estimated a1/g/u start value in all groups; d keeps the mirt default start, then is clipped to |d| <= 6*a1 - 1e-6; latent starts at mirt defaults. No start depends on any fit result.",
+  "r_fit": "per start: mirt EM with V3 settings at quadpts 201 (nloptr SLSQP coupled constraints, TOL 1e-11, NCYCLES 100000)",
+  "polish": "per start: constrained active-set polish of the R native objective (r201) from the R EM point with scipy L-BFGS-B on the physical coordinates (a, b, c, u, mu, sd) under the identical box (b box == coupled d/a), analytic gradient, ftol 1e-15, gtol 1e-12, maxiter 10000; the polished point replaces the EM point only if its native log-likelihood is >= EM - 1e-9; the polished coefficients are re-evaluated by R mirt (fixed parameters, no estimation) and must agree with the evaluator within 1e-5",
+  "selection": "R candidate = highest native r201 log-likelihood over S0-S5 after polish (ties within 1e-9: lowest start index). All starts are archived and reported.",
+  "gates": "native KKT (python201 / r201) and common GH201 KKT for both engines <= kkt_per_person; feasibility; lambda_min > 0, condition <= 1e8, curvature stability <= 1e-3 (flat or singular likelihood => FAIL, never PASS); |dlogLik|, |dLR| for every contrast using these rows, latent: V3 limits",
+  "label": "the R candidate is 'R EM + independent-evaluator active-set polish (R native objective)', not an R-only fit and not a GH201 fit"
+ },
+ "reporting": "Every row, every start, every pass, every failure and CPU time archived without selection. A row PASSES only if every gate passes; the model stays UNRECOVERED otherwise.",
+ "prohibited": [
+  "threshold relaxation",
+  "Python/archived coefficients as R starts",
+  "starts or optimizers added after results",
+  "estimand or box changes",
+  "priors/MAP",
+  "cross-start as independent evidence",
+  "changes to historical evidence or 699 statuses",
+  "inference/p/Holm release",
+  "PR creation or merge"
+ ]
+}

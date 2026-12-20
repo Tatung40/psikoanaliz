@@ -21,6 +21,9 @@ on:
       - 'tests/test_joint_nrm_reconciliation.py'
       - 'tests/test_joint_ci_selection.py'
       - 'tests/test_joint_pilot_infrastructure.py'
+      - 'tests/test_recovery_v4.py'
+      - 'tests/test_joint_recovery_integration.py'
+      - 'validation/evidence/recovery_v*/**'
       - 'tests/pr_suite.txt'
       - 'reports/python_mirt_dif_joint_report.py'
       - 'reports/irt_b14_report.py'
@@ -43,7 +46,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.11', cache: pip}
       - run: python -m pip install -q -r requirements.txt
-      - run: python -m pytest -q tests/test_python_mirt_dif_joint_audit.py tests/test_python_mirt_dif_joint.py tests/test_joint_generator_manifest.py tests/test_joint_inference_fail_closed.py tests/test_joint_nrm_reconciliation.py tests/test_joint_ci_selection.py tests/test_joint_pilot_infrastructure.py -k 'not three_group and not unverified_models'
+      - run: python -m pytest -q tests/test_python_mirt_dif_joint_audit.py tests/test_python_mirt_dif_joint.py tests/test_joint_generator_manifest.py tests/test_joint_inference_fail_closed.py tests/test_joint_nrm_reconciliation.py tests/test_joint_ci_selection.py tests/test_joint_pilot_infrastructure.py tests/test_recovery_v4.py tests/test_joint_recovery_integration.py -k 'not three_group and not unverified_models'
       - name: Reuse the pinned historical evidence; do not refit passing models
         run: |
           mkdir -p joint_out

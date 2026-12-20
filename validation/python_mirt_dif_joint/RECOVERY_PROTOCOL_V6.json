@@ -1,0 +1,56 @@
+{
+ "version": 6,
+ "id": "RECOVERY_PROTOCOL_V6",
+ "branch": "research/4pl-active-set-v5",
+ "parent_sha": "8a439946",
+ "committed_before_any_diagnostic_or_fit": true,
+ "scope": "Fix and unit-test only the R fixed-point evaluate-only path (v4_fit.R mode=eval), then rerun the unchanged V5 recovery. No new starts, optimizer, threshold, estimand or scientific gate. Immutable V5 protocol and V5 Python reference are reused, not regenerated.",
+ "frozen_inputs": {
+  "validation/python_mirt_dif_joint/RECOVERY_PROTOCOL_V5.json": "687fdd2a33f63215b58955b87b099153478956e94e197f7fc9c0e61cfa1cf847",
+  "validation/python_mirt_dif_joint/v5.py": "4d56b202ab02d6014aa9e4d502295899b2183ebed59325327a8002b235d39114",
+  "validation/python_mirt_dif_joint/v4.py": "6096da2b0e8af32f7d3c6c3818fca53c897cac79d4a90cb4872c17e5dd8c80b2",
+  "validation/python_mirt_dif_joint/v4_fit.R": "23d2f54892e59d0f1915fbdb789be017a5b62f9037110986a133b3214ba28aee",
+  "validation/python_mirt_dif_joint/v3_evaluate.py": "8154baffa1e2be8999d6eaef2b8d6cfe635231cf23842da3278a434d619f0e5d",
+  "validation/python_mirt_dif_joint/recovery.py": "4e60d2238e018fd657d4b0fe8cbb7e05276c63b6128276280de62f204b9ec900",
+  "validation/python_mirt_dif_joint/common.py": "6a7227ddf1c795cabfbd85fdc37962acc9a42514bb4f9e3a833fe10d488eb4c0",
+  "validation/evidence/recovery_v5/reference/reference.json": "b1cc031791c3f41c54dabcdb4305e10cfa426c19e24882e6dc911816732c9dd8",
+  "validation/evidence/recovery_v5/reference/REFERENCE_MANIFEST.json": "d5c256bd5300aa7679ca16de1f2c46a1141c2eb2bfdb9fca99f1f5d74589a390",
+  "validation/evidence/recovery_v5/recovery/rows.json": "dc6e1c69e8322e56d8944856c023569b5f6e560c7c7edcd8c2f6165b9abd0923"
+ },
+ "diagnostics": [
+  "Feed archived R EM coefficients of row 80 (start S3, R-reported logLik -12701.3053604531) back into R",
+  "Feed archived polished S3 and S5 coefficients back into R",
+  "Compare intended a1, d, g, u, group means and variances with mod2values() after object construction",
+  "Verify equality constraints and parameter ordering explicitly",
+  "Variants: (V1) old path; (V2) every parameter est=FALSE with constrain/invariance omitted; (V3) every parameter est=FALSE with constrain/invariance kept; (V4) old path without bound changes",
+  "Compare item probabilities (probtrace) on a fixed theta grid with the closed form g+(u-g)/(1+exp(-(a1*theta+d))) before comparing marginal log-likelihoods",
+  "Independent marginal log-likelihood in R on R's 201-node grid as an additional cross-check",
+  "TOL=NaN is not assumed correct because it returns an object; the exact source of the 5.3003 offset is documented"
+ ],
+ "unit_tests": {
+  "broken_path": "commit 2: an R test reproducing the old path offset (> 1e-5) on archived row-80 coefficients",
+  "regression": "commit 3: the corrected path must match the verified independent r201 evaluator within 1e-5 for the R EM S3 coefficients and polished S3/S5 coefficients; the old-path test documents the defect"
+ },
+ "correction_constraint": "v6_fit.R must be byte-identical to v4_fit.R outside the mode=eval block (checked by the V6 gate)",
+ "recovery": "Unchanged V5 procedure (rows 80, 77, 93, 102 in order; S0-S5 grid; EM + polish; selection; all V5 gates and the decisive-row early stop) with the corrected evaluate-only path; gate verifies frozen V5 and V6 protocols, the V5 reference manifest and hashes",
+ "acceptance": "unchanged: every V5 gate including R fixed-point mapping <= 1e-5; 32-row summary and dLR rebuilt only if all four rows pass; inference WITHHELD",
+ "limits": {
+  "loglik_abs": 0.001,
+  "lr_abs": 0.001,
+  "latent_abs": 0.005,
+  "kkt_per_person": 1e-05,
+  "information": "lambda_min > 0 on the inactive tangent",
+  "condition_max": 100000000.0,
+  "curvature_stability_max": 0.001,
+  "active_tolerance": 1e-06,
+  "note": "identical to V3; unchanged after execution"
+ },
+ "workflow_timeout_minutes": 60,
+ "prohibited": [
+  "new starts or optimizers",
+  "threshold, estimand or gate changes",
+  "regenerating the Python reference",
+  "production integration, PR or merge",
+  "inference release"
+ ]
+}

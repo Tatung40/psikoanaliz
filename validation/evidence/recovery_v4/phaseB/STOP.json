@@ -1,0 +1,17 @@
+{
+ "run": 50651608154,
+ "sha": "779eae77",
+ "gate": "passed (exact versions, source hashes, preregistration ancestry, baseline hashes)",
+ "stop_rule": "phaseB.python: V3 cold default fit_row must reproduce archived V3 exact_python per row within 1e-9, else STOP",
+ "row": 77,
+ "archived_exact_python": -12677.151005642654,
+ "abs_difference": 2.0449624571483582e-07,
+ "tolerance": 1e-09,
+ "fits_started": {
+  "python": 1,
+  "R": 0
+ },
+ "r_starts_run": [],
+ "outcome": "STOP before any R fit; no start, polish or selection executed; Phase B UNRECOVERED (not attempted). Tolerance not changed.",
+ "cause": "not verified: same pinned Python packages; the archived V3 fit ran on another hosted runner, so a CPU/BLAS-path difference in the tol=1e-9 EM stopping point is plausible but unproven"
+}

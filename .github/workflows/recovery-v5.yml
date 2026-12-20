@@ -1,0 +1,30 @@
+name: Recovery v5 (4PL rows 80/77/93/102)
+on:
+  push:
+    branches: [research/4pl-active-set-v5]
+permissions: {contents: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1'}
+jobs:
+  v5:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12.14'}
+      - run: pip install -q numpy==2.5.5 scipy==1.18.1 mirt==1.2.0 pandas==3.1.2
+      - uses: r-lib/actions/setup-r@v2
+        with: {r-version: '4.6.1', use-public-rspm: true}
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with: {packages: "cran::mirt@1.48\ncran::nloptr@2.2.1\nany::jsonlite", dependencies: '"hard"', cache-version: 5}
+      - name: Exact-SHA preflight (environment, frozen protocol, source and baseline hashes)
+        run: python -m validation.python_mirt_dif_joint.v5 gate
+      - name: Cold Python reference
+        if: contains(github.event.head_commit.message, '[v5-reference]')
+        run: python -m validation.python_mirt_dif_joint.v5 reference v5_out/reference
+      - name: R recovery
+        if: contains(github.event.head_commit.message, '[v5-recovery]')
+        run: python -m validation.python_mirt_dif_joint.v5 recovery v5_out/recovery
+      - if: always()
+        run: mkdir -p v5_out && tar czf - v5_out | base64 -w 20000 | sed 's/^/V5ARCHIVE:/'

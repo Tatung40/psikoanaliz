@@ -685,6 +685,16 @@
           "PR #305 independent audit: exact additive reversal refreshed; duplicate-family rejection (original R-compatible Holm preserved), fixture-scoped disclosures and export/reference-selection corrections, as applicable. Original two-group bytes preserved."
         ],
         "evidence_impact": "Exact registered additions reverse to the original two-group blob. No new scientific source equivalence claimed; historical 699 statuses unchanged. Current added code requires its own audit and recovery evidence."
+      },
+      {
+        "from_sha256": "30c401e828cc2bee91ecaec02267ee1598eee5b8",
+        "to_sha256": "f2baeae605e7d699c2b03db240b2df160fefe29b",
+        "digest": "git blob (sha1)",
+        "branch": "research/dif-joint-multigroup",
+        "changes": [
+          "Fixture-scoped 3PL V4 and 4PL V5/V6 numerical status only; 32/32 recovered; all joint inference remains WITHHELD. Estimators and two-group source unchanged."
+        ],
+        "evidence_impact": "Additive reversal reconstructs original two-group bytes; immutable recovery evidence imported with original Git blob and SHA-256 hashes. No inference certification or 699 inventory changes."
       }
     ],
     "ui/python_mirt_dif_view.py": [

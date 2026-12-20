@@ -1,0 +1,28 @@
+{
+ "protocol_sha256": "687fdd2a33f63215b58955b87b099153478956e94e197f7fc9c0e61cfa1cf847",
+ "head": "8164fcd335c19338a91cc707ca6b8c84ec05bd79",
+ "versions": {
+  "python": "3.12.14",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "python_mirt": "1.2.0",
+  "pandas": "3.1.2"
+ },
+ "source_sha256": {
+  "validation/python_mirt_dif_joint/v5.py": "4d56b202ab02d6014aa9e4d502295899b2183ebed59325327a8002b235d39114",
+  "validation/python_mirt_dif_joint/v4.py": "6096da2b0e8af32f7d3c6c3818fca53c897cac79d4a90cb4872c17e5dd8c80b2",
+  "validation/python_mirt_dif_joint/v4_fit.R": "23d2f54892e59d0f1915fbdb789be017a5b62f9037110986a133b3214ba28aee",
+  "validation/python_mirt_dif_joint/v3_evaluate.py": "8154baffa1e2be8999d6eaef2b8d6cfe635231cf23842da3278a434d619f0e5d",
+  "validation/python_mirt_dif_joint/recovery.py": "4e60d2238e018fd657d4b0fe8cbb7e05276c63b6128276280de62f204b9ec900",
+  "validation/python_mirt_dif_joint/common.py": "6a7227ddf1c795cabfbd85fdc37962acc9a42514bb4f9e3a833fe10d488eb4c0",
+  "validation/python_mirt_dif_joint/v3_python_4pl.py": "0717418548525355225d347e488f47f3f2692e334e22137912b3de3da401828f",
+  "validation/python_mirt_dif_joint/PROTOCOL.json": "efdd07c514d0bae22a80fd53a3967039ba40c0c8a9929a46ecbb1c7a8c976a76",
+  "validation/python_mirt_dif_joint/BASELINE_MANIFEST.json": "e87d0817ac28e3d5c358b18e4663036613b86778791cca9371292f950a6e1cae",
+  "validation/python_mirt_dif_joint/RECOVERY_PROTOCOL_V4.json": "492e8c6edbfdbf928f5643297bb6e8bb767e885714f947f8cf39749125a504a2",
+  "validation/evidence/python_mirt_dif_joint_305/v3/4PL/v3_4PL_rows.csv": "84510a852fa5e07916a46adf9bd63799851d8c7e59cb40de4caefb295a833c0b",
+  ".github/workflows/recovery-v5.yml": "b61232e578ee32f616579de382ddf03e831ed53f746559b82cc8eb2d459db740"
+ },
+ "files": {
+  "reference.json": "b1cc031791c3f41c54dabcdb4305e10cfa426c19e24882e6dc911816732c9dd8"
+ }
+}

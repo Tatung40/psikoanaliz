@@ -235,8 +235,8 @@ JOINT_FAMILIES=('Omnibus','Uniform','Nonuniform')
 JOINT_R_EQUIVALENCE={'1PL':'PASS','Rasch':'PASS','2PL':'PASS','GRM':'PASS','GPCM':'PASS','PCM':'PASS',
                      'NRM':'FAIL: v3 common GH201 KKT exceeds 1e-5/person in rows 185 and 192 (max 1.297700334908737e-5); native KKT passes; inference withheld',
                      'RSM':'PASS',   # Dedicated block, exact R 1.48, corrected run 50544617971; inference withheld
-                     '3PL':'FAIL: v3 row 56 R boundary approach (c=4.4e-6, KKT 3.0e-5/person); 31/32 rows pass',
-                     '4PL':'FAIL: v3 R cold starts non-stationary in rows 77, 80, 93, 102 (KKT up to 5.0e-3/person); 28/32 rows pass'}
+                     '3PL':'PASS',
+                     '4PL':'PASS'}
 
 
 def joint_families(model):
