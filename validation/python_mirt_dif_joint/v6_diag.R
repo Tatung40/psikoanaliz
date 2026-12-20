@@ -41,7 +41,7 @@ variants <- list(
   V3_allfixed_constraints = function(sv) { sv$est <- FALSE
     multipleGroup(y, 1, group = grp, itemtype = "4PL", invariance = inv, constrain = cons, pars = sv, quadpts = q, TOL = NaN, verbose = FALSE) },
   V4_old_bounds_kept = function(sv) multipleGroup(y, 1, group = grp, itemtype = "4PL", invariance = inv, constrain = cons, pars = sv, quadpts = q, TOL = NaN, verbose = FALSE))
-rows <- fromJSON(file.path(ev, "rows.json"), simplifyVector = FALSE)[[1]]
+rows <- fromJSON(gsub("\\bNaN\\b", "null", paste(readLines(file.path(ev, "rows.json"), warn = FALSE), collapse = "")), simplifyVector = FALSE)[[1]]   # Python JSON NaN -> null
 st <- function(id) Filter(function(z) z$start == id, rows$starts)[[1]]
 sets <- list(EM_S3 = list(v = fromJSON(file.path(ev, "80_S3.json"), simplifyVector = FALSE)$coefficients, target = -12701.3053604531),
              POL_S3 = list(v = st("S3")$coefficients, target = st("S3")$native_loglik),
