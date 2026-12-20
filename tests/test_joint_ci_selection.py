@@ -7,6 +7,7 @@ TARGETS = {
     'tests/test_joint_generator_manifest.py',
     'tests/test_joint_inference_fail_closed.py',
     'tests/test_joint_nrm_reconciliation.py',
+    'tests/test_joint_pilot_infrastructure.py',
 }
 
 
