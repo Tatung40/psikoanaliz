@@ -21,7 +21,7 @@
 - 2PL/3PL/4PL/GRM/GPCM: all three families.
 - 1PL/Rasch/PCM: Uniform only (a = 1).
 - NRM: Omnibus only, because a uniform/nonuniform split has no meaning for nominal categories.
-- RSM: withheld, because the public multigroup factory has no RSM.
+- RSM: Location DIF through the dedicated global shared-step block; numerically recovered on V3 fixtures, inference withheld. The public library factory still excludes RSM.
 
 ## Contrasts and Holm
 
@@ -134,12 +134,13 @@ identify the final replay implementation; the two preregistration commits preced
 
 | Model | Result | Rows | max ΔlogLik | max ΔLR | max R KKT /person | min λ (R) | max cond (R) | R CPU s |
 |---|---|---|---|---|---|---|---|---|
-| NRM | NUMERICALLY RECOVERED; 2/8 boundary contrasts withheld | 12/12 | 5.7e-7 | 5.6e-7 | 7.9e-6 | 0.221 | 887 | 1644 |
-| RSM (dedicated block) | NUMERICALLY RECOVERED | 12/12 | 4.5e-8 | 8.0e-8 | 1.2e-6 | 8.19 | 46.8 | — |
+| NRM | WITHHELD/FAIL under fixed common-KKT gate; inference withheld | 10/12 common KKT; archived native gate 12/12 | 5.7e-7 | 5.6e-7 | native 7.9e-6; common 1.2977e-5 | 0.221 | 887 | 1644 |
+| RSM (dedicated block) | NUMERICALLY RECOVERED / INFERENCE WITHHELD | 12/12 | 4.5e-8 | 8.0e-8 | 1.2e-6 | 8.19 | 46.8 | — |
 | 3PL | UNRECOVERED | 31/32 | 2.6e-6 | 5.1e-6 | 3.0e-5 (row 56) | 0.019 | 2.3e5 | 894 |
 | 4PL | UNRECOVERED | 28/32 | 0.057 | 0.114 | 5.0e-3 | 0.0096 | 1.4e6 | 1391 |
 
 **Blockers for the unrecovered models:**
+- **NRM:** archived evaluator row acceptance used native KKT, not common GH201 KKT. Rows 185 and 192 have common R KKT 1.0664116387430663e-5 and 1.297700334908737e-5 per person, above the unchanged 1e-5 gate. Native-KKT results, likelihood/LR agreement and two boundary-active contrasts are preserved. Raw V3 summaries remain historical records, not unconditional PASS authority; see NRM_KKT_RECONCILIATION.json. No new fits were run.
 - **3PL row 56:** R's guessing parameter for item 8 stops at 4.4e-6 instead of 0, with score −0.049. It is neither on the bound nor stationary.
 - **4PL:** R cold starts are non-stationary in rows 77, 80, 93 and 102, and R's likelihood is lower there. Python is stationary on every row (KKT ≤ 1.2e-6). The Python 201-node CPU ratio was 1.19, but GH201 is not integrated into production because not every gate passed.
 - **3PL and 4PL inference:** every 3PL/4PL contrast has an active c or u bound, so their p and Holm values stay withheld.

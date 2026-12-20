@@ -1,5 +1,19 @@
 # Independent audit of PR #305 at 945fc2a
 
+## Current V3 reconciliation (base 590e856)
+
+Historical sections below remain unchanged. RSM's corrected dedicated global-step
+block is NUMERICALLY RECOVERED / INFERENCE WITHHELD (12/12). 3PL remains 31/32
+and 4PL 28/32, both model-wide WITHHELD.
+
+NRM's archived summary accepted rows using native KKT; common GH201 KKT was
+reported but omitted from row acceptance. Rows 185 and 192 fail the unchanged
+1e-5/person common gate (maximum 1.297700334908737e-5). Production equivalence
+therefore returns FAIL/WITHHELD. Native KKT, likelihood/LR agreement and the two
+boundary-active contrasts remain valid archived observations. The raw V3 files
+are preserved byte-for-byte; the additive NRM_KKT_RECONCILIATION.json records the
+correction. No fit or adaptive retry was run and no threshold was changed.
+
 This audit preserves architecture, public APIs, licences, provenance, historical failures,
 mandatory disclosures and the original 699 statuses. Recovery code is validation-only;
 it does not silently replace the public Python mirt estimator. No inference is certified.

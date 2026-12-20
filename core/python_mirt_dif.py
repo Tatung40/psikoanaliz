@@ -233,7 +233,8 @@ JOINT_FAMILIES=('Omnibus','Uniform','Nonuniform')
 # Independent R gate, exact mirt 1.48 (CI run 50332391353, PROTOCOL limits unchanged): v1 reported-value limits and
 # v2 exact common-likelihood limits. Failing models keep fits and descriptive LR; p/Holm are withheld.
 JOINT_R_EQUIVALENCE={'1PL':'PASS','Rasch':'PASS','2PL':'PASS','GRM':'PASS','GPCM':'PASS','PCM':'PASS',
-                     'NRM':'PASS','RSM':'PASS',   # RECOVERY_PROTOCOL_V3 (RSM: dedicated block, run 50544617971), exact R 4.6.1/mirt 1.48 box-constrained refits, all 12 rows (run 50538772033)
+                     'NRM':'FAIL: v3 common GH201 KKT exceeds 1e-5/person in rows 185 and 192 (max 1.297700334908737e-5); native KKT passes; inference withheld',
+                     'RSM':'PASS',   # Dedicated block, exact R 1.48, corrected run 50544617971; inference withheld
                      '3PL':'FAIL: v3 row 56 R boundary approach (c=4.4e-6, KKT 3.0e-5/person); 31/32 rows pass',
                      '4PL':'FAIL: v3 R cold starts non-stationary in rows 77, 80, 93, 102 (KKT up to 5.0e-3/person); 28/32 rows pass'}
 
@@ -402,7 +403,7 @@ def analyze_joint(data,*,items,group,levels,model,anchors,studied,families=None,
         Unverified_numerical_p_withheld=bool(withhold_unverified),
         Pairwise_metric='First group of each pair fixed at N(0,1); pair-specific estimand',
         Data_SHA256=fingerprint(data[items+[group]],()),
-        Limitations='NOT CERTIFIED. 3PL/4PL numerical p/Holm withheld by default; any contrast with an active physical bound is withheld; a validation override never enables inference. '
+        Limitations='NOT CERTIFIED. 3PL/4PL/NRM numerical p/Holm withheld by default; NRM common GH201 KKT fails the fixed gate in archived rows 185/192. Any contrast with an active physical bound is withheld; a validation override never enables inference. '
         'No inference, size/power/anchor-robustness calibration, multigroup SE or global-optimum guarantee. '
         'Anchors assumed invariant. Python optimizer bounds apply. NRM codes have no success order.')
     return dict(metadata=metadata,tables={'DIF':table,'Fits':pd.DataFrame(fitrows),'Categories':freq,

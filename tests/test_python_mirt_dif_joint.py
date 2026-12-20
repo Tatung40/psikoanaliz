@@ -37,7 +37,7 @@ def test_joint_three_group_2pl_contrasts():
 
 def test_unverified_models_withhold_p_and_holm():
     from core.python_mirt_dif import JOINT_R_EQUIVALENCE
-    assert {m for m, v in JOINT_R_EQUIVALENCE.items() if v == "PASS"} == {"1PL", "Rasch", "2PL", "GRM", "GPCM", "PCM", "NRM", "RSM"}
+    assert {m for m, v in JOINT_R_EQUIVALENCE.items() if v == "PASS"} == {"1PL", "Rasch", "2PL", "GRM", "GPCM", "PCM", "RSM"}
     f = pd.read_csv("tests/fixtures/irt_b10/data_dif2pl_mixed.csv")
     i = np.arange(len(f)); f["G3"] = np.where(f.Grup == "R", "R", np.where(i % 2 == 0, "F0", "F1"))
     items = [f"M{k}" for k in range(1, 7)]
