@@ -4,7 +4,7 @@
 
 mirt 1.48 `R/03-estimation.R:469-483`: when `invariance` contains `free_means` and every item is ordinal/dichotomous, mirt overwrites every estimated `MEAN_` value with a total-score heuristic. It does this after the user-supplied `pars` are loaded. A fit then continues with M-steps, so only the start changes. With `TOL=NaN` there is no M-step, so the supplied latent means were silently replaced.
 
-Diagnostic run 50657732546, row 80:
+Diagnostic run 50657893444, row 80:
 
 | Check | Result |
 |---|---|
