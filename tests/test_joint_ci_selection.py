@@ -10,13 +10,17 @@ TARGETS = {
     'tests/test_joint_nrm_reconciliation.py',
     'tests/test_joint_pilot_infrastructure.py',
     'tests/test_joint_recovery_integration.py',
+    'tests/test_joint_boundary_pointwise.py',
+    'tests/test_joint_boundary_archive.py',
+    'tests/test_joint_boundary_public.py',
 }
 
 
 def test_joint_inference_tests_selected_by_workflow_and_pr_suite():
     workflow = (ROOT / '.github/workflows/python-mirt-dif-joint-reference.yml').read_text(encoding='utf-8')
     triggers = workflow.split('  pull_request:',1)[1].split('permissions:',1)[0]
-    for name in TARGETS | {'core/joint_dif_inference.py','core/python_mirt_dif_rsm.py','tests/pr_suite.txt'}:
+    for name in TARGETS | {'core/joint_dif_inference.py','core/python_mirt_dif_rsm.py','core/joint_dif_boundary.py','tests/pr_suite.txt',
+                           'validation/boundary_cone/**','validation/evidence/joint_dif_pointwise/**','docs/JOINT_DIF_POINTWISE_GUIDE.md'}:
         assert "- '"+name+"'" in triggers, name
     job = workflow.split('  archived-audit:',1)[1].split('  paired:',1)[0]
     commands = [line.split('run:',1)[1].strip() for line in job.splitlines() if 'run: python -m pytest ' in line]
@@ -65,4 +69,14 @@ def test_linux_watchdog_skips_require_native_windows_execution():
         assert row['required_workflow'] == '.github/workflows/python-mirt-dif-joint-reference.yml'
         assert row['required_job'] == 'windows-watchdog'
         assert row['linux_skip_is_not_pass'] is True
+
+
+def test_pointwise_reference_job_is_arithmetic_only_and_pinned():
+    workflow = (ROOT/'.github/workflows/python-mirt-dif-joint-reference.yml').read_text(encoding='utf-8')
+    job = workflow.split('  pointwise-arithmetic:',1)[1].split('  windows-watchdog:',1)[0]
+    assert "r-version: '4.6.1'" in job and 'cran::mirt@1.48' in job
+    assert 'validation.boundary_cone.archive_arithmetic' in job
+    assert 'validation/boundary_cone/crosscheck.R' in job
+    assert 'validation/boundary_cone/verify_crosscheck.py' in job
+    assert 'full_refit' not in job and 'reference.R' not in job
 

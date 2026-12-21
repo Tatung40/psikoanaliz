@@ -24,6 +24,13 @@ on:
       - 'tests/test_recovery_v4.py'
       - 'tests/test_joint_recovery_integration.py'
       - 'validation/evidence/recovery_v*/**'
+      - 'core/joint_dif_boundary.py'
+      - 'validation/boundary_cone/**'
+      - 'validation/evidence/joint_dif_pointwise/**'
+      - 'docs/JOINT_DIF_POINTWISE_GUIDE.md'
+      - 'tests/test_joint_boundary_pointwise.py'
+      - 'tests/test_joint_boundary_archive.py'
+      - 'tests/test_joint_boundary_public.py'
       - 'tests/pr_suite.txt'
       - 'reports/python_mirt_dif_joint_report.py'
       - 'reports/irt_b14_report.py'
@@ -46,7 +53,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.11', cache: pip}
       - run: python -m pip install -q -r requirements.txt
-      - run: python -m pytest -q tests/test_python_mirt_dif_joint_audit.py tests/test_python_mirt_dif_joint.py tests/test_joint_generator_manifest.py tests/test_joint_inference_fail_closed.py tests/test_joint_nrm_reconciliation.py tests/test_joint_ci_selection.py tests/test_joint_pilot_infrastructure.py tests/test_recovery_v4.py tests/test_joint_recovery_integration.py -k 'not three_group and not unverified_models'
+      - run: python -m pytest -q tests/test_python_mirt_dif_joint_audit.py tests/test_python_mirt_dif_joint.py tests/test_joint_generator_manifest.py tests/test_joint_inference_fail_closed.py tests/test_joint_nrm_reconciliation.py tests/test_joint_ci_selection.py tests/test_joint_pilot_infrastructure.py tests/test_recovery_v4.py tests/test_joint_recovery_integration.py tests/test_joint_boundary_pointwise.py tests/test_joint_boundary_archive.py tests/test_joint_boundary_public.py -k 'not three_group and not unverified_models'
       - name: Reuse the pinned historical evidence; do not refit passing models
         run: |
           mkdir -p joint_out
@@ -55,6 +62,26 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: joint-dif-archived-audit, path: joint_out, if-no-files-found: error}
+  pointwise-arithmetic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11', cache: pip}
+      - uses: r-lib/actions/setup-r@v2
+        with: {r-version: '4.6.1', use-public-rspm: true}
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with: {packages: 'cran::mirt@1.48', dependencies: '"hard"', cache-version: 3}
+      - run: python -m pip install -q -r requirements.txt
+      - run: python -m validation.boundary_cone.archive_arithmetic pointwise_arithmetic
+      - run: Rscript validation/boundary_cone/crosscheck.R pointwise_arithmetic
+      - run: python validation/boundary_cone/verify_crosscheck.py pointwise_arithmetic
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: joint-dif-pointwise-arithmetic, path: pointwise_arithmetic, if-no-files-found: error}
   windows-watchdog:
     runs-on: windows-2022
     timeout-minutes: 10
