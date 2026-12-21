@@ -1,0 +1,9 @@
+{
+ "id": "JOINT_DIF_BOOTSTRAP_PILOT_V1_AMENDMENT_2",
+ "defect": "Run 50719148022 (SHA 67c95800) crashed in every shard inside params() (scalar parameter indexed) while building the bootstrap generator for replication 0, after the scheduled observed data and observed fits of replication 0 but before any bootstrap draw and before any replication record or p-value was written (reps/ledger files empty; no outcome information obtained).",
+ "change": "params() reads scalar or array parameters (np.asarray(...).ravel()[0]); a deterministic full-code-path test on the archived fixture (test seed 1, outside the schedule, not evidence) added. Seed schedule, B, estimand, generator, gates unchanged; the identical scheduled seeds are reused, so replication 0 data are regenerated identically (no selection).",
+ "source_sha256": {
+  "validation/joint_dif_bootstrap/bootstrap.py": "e9d32954364e651cefb1e2dd1f5f78a80775370e5a34ed946abc407d2bda8ac4",
+  "validation/joint_dif_bootstrap/aggregate.py": "fdb3d9b46f01f5e8675e0dabdd171f2d3e3fc47126b0cf09fc33e202732a48c0"
+ }
+}

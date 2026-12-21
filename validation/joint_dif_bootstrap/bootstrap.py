@@ -30,9 +30,9 @@ def fit(x, g, free):
 
 def params(f):
     return {lab: dict(mean=float(f.latent_distributions[i].mean[0]), sd=float(np.sqrt(f.latent_distributions[i].cov[0, 0])),
-                      a=np.array([f.model.get_group_model(i).get_item_parameters(j)["discrimination"][0] for j in range(12)]),
-                      b=np.array([f.model.get_group_model(i).get_item_parameters(j)["difficulty"][0] for j in range(12)]),
-                      c=np.array([f.model.get_group_model(i).get_item_parameters(j)["guessing"][0] for j in range(12)]))
+                      a=np.array([np.asarray(f.model.get_group_model(i).get_item_parameters(j)["discrimination"]).ravel()[0] for j in range(12)]),
+                      b=np.array([np.asarray(f.model.get_group_model(i).get_item_parameters(j)["difficulty"]).ravel()[0] for j in range(12)]),
+                      c=np.array([np.asarray(f.model.get_group_model(i).get_item_parameters(j)["guessing"]).ravel()[0] for j in range(12)]))
             for i, lab in enumerate(f.group_labels)}
 
 

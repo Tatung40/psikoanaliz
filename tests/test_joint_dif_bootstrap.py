@@ -39,3 +39,15 @@ def test_h0_violation_stops():
 
 def test_clopper_pearson():
     lo, hi = cp(5, 100); assert abs(lo - 0.01643) < 1e-4 and abs(hi - 0.11283) < 1e-4
+
+
+def test_full_code_path_on_archived_data_without_schedule_draws():
+    """Deterministic smoke test on the archived fixture (not a scheduled draw): observed fits, H0 generator, one bootstrap draw (test seed 1)."""
+    import pandas as pd
+    b = pd.read_csv("validation/evidence/python_mirt_dif_joint_305/baseline/data_binary.csv")
+    x = b[B.ITEMS].to_numpy(int); g = b.G3.map({"R": "reference", "F0": "F0", "F1": "F1"}).to_numpy()
+    h1 = B.fit(x, g, B.STUDIED); h0 = B.fit(x, g, ["M7"]); L, df, _ = B.lr(h1, h0)
+    p0 = B.params(h0); B.verify_h0(p0, "M3"); xb, gb = B.generate(p0, np.random.default_rng(1))
+    assert df == 4 and L > 0 and B.valid(xb, gb) and B.actives(h0) >= 0
+    f1 = B.fit(xb, gb, B.STUDIED); f0 = B.fit(xb, gb, ["M7"]); Lb, dfb, _ = B.lr(f1, f0)
+    assert dfb == 4 and np.isfinite(Lb)
