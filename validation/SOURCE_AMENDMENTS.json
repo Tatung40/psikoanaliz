@@ -718,6 +718,16 @@
           "PR #305 independent audit: exact additive reversal refreshed; original R-compatible Holm preserved, fixture-scoped disclosures and export/reference-selection corrections, as applicable. Original two-group bytes preserved."
         ],
         "evidence_impact": "Exact registered additions reverse to the original two-group blob. No new scientific source equivalence claimed; historical 699 statuses unchanged. Current added code requires its own audit and recovery evidence."
+      },
+      {
+        "from_sha256": "e0b13c590dd2f40d84461bd9f1ad2683987ad0c1",
+        "to_sha256": "7faa7f0ff066ae61cf72321a10ac1c6d6a8de688",
+        "digest": "git blob (sha1)",
+        "branch": "codex/joint-dif-pointwise-conservative-lr",
+        "changes": [
+          "Joint public projection uses ordinary report fields and natural refusal wording; legacy two-group path unchanged."
+        ],
+        "evidence_impact": "Exact reversal preserves baseline two-group bytes; no estimator, historical evidence or 699 status change."
       }
     ]
   }

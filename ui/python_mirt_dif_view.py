@@ -12,7 +12,7 @@ KEY='python_mirt_dif_result'
 
 def render(data=None,item_cols=(),id_col=None,group_col=None):
     st.subheader('⚖️ Python mirt — DIF Analizleri')
-    st.warning(LIMITATION)
+    st.warning('Çıkarımın kullanılabilirliği modele ve sayısal tanılara bağlıdır; ayrıntılar yöntem raporundadır.' if st.session_state.get('pmd_joint') else LIMITATION)
     with st.expander('Doğrulanmış API destek matrisi'):
         st.dataframe(support_matrix(),hide_index=True)
         st.caption('RSM, Wald, c/u DIF, otomatik çapa seçimi ve ortak-serbest-a 1PL desteklenmiyor. RSM seçeneği kapalıdır.')
@@ -123,7 +123,7 @@ JOINT_KEY='python_mirt_dif_joint_result'
 
 
 def _render_joint(data,group,levels,candidates,item_cols):
-    st.warning('Yalnız sayısal doğrulama: p ve Holm değerleri bağımsız R karşılaştırması için raporlanır; çıkarım kalibrasyonu olmadığından kararlar kapalıdır.')
+    st.info('3PL/4PL için uygun tanılarda noktasal asimptotik konservatif sınır düzeltmesi kullanılır. Diğer durumlarda çıkarım sağlanmaz.')
     reference=st.selectbox('Referans grup',levels,key='pmdj_reference')
     chosen=st.multiselect('Ortak analizdeki gruplar (referans dahil, en az üç)',levels,default=levels,key='pmdj_groups')
     choices=[c for c in candidates if c!=group]
@@ -151,12 +151,13 @@ def _render_joint(data,group,levels,candidates,item_cols):
             saved=dict(key=key,result=result);st.session_state[JOINT_KEY]=saved
         except Exception as exc:st.session_state.pop(JOINT_KEY,None);st.error(f'Kestirim başarısız: {exc}');return
     if not saved:return
-    result=saved['result'];tables=result['tables'];displayed(result)
-    if not tables['Fits'].Converged.all():st.error('NOT CONVERGED — çıktılar geçici, çıkarım kapalı.')
+    from reports.python_mirt_dif_joint_report import public_result
+    result=public_result(saved['result']);tables=result['tables'];displayed(result)
+    if not tables['Fits'].Converged.all():st.error('Kestirim yakınsamadı; güvenilir çıkarım hesaplanamadı.')
     for title,name in [('Omnibus ve ikili LR karşılaştırmaları','DIF'),('Model uyumu / yakınsama','Fits'),('Grup/kategori ön kontrolü','Categories'),('Doğrulanmış API destek matrisi','Support')]:
         st.markdown('#### '+title);st.dataframe(tables[name].drop(columns=['Latent'],errors='ignore'),hide_index=True,use_container_width=True)
-    st.caption('R kanıtı yalnız kayıtlı örnek veri kapsamındadır; bu verinin R eşdeğerliği ve çıkarımı doğrulanmadı.')
+    st.caption('Arşivdeki R karşılaştırması yeni veri için kanıt değildir. Eksik tanılarda p ve Holm boş bırakılır.')
     from reports.python_mirt_dif_joint_report import downloads as joint_downloads
-    bundle=joint_downloads(result)
+    bundle=joint_downloads(saved['result'])
     for label,ext,mime in [('DIF — CSV','csv','text/csv'),('Tam rapor — XLSX','xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'),('Tüm sonuçlar — ZIP','zip','application/zip'),('Yöntem ve sınırlılıklar — Markdown','report','text/markdown')]:
         st.download_button(label,bundle[ext],'python_mirt_dif_joint.'+('md' if ext=='report' else ext),mime,key='pmdj_download_'+ext)
