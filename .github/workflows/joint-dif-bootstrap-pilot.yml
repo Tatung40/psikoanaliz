@@ -1,0 +1,38 @@
+name: Joint DIF bootstrap pilot (falsification)
+on:
+  push:
+    branches: [research/joint-dif-bootstrap-v1]
+permissions: {contents: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1'}
+jobs:
+  shard:
+    if: contains(github.event.head_commit.message, '[bootstrap-run]')
+    strategy: {fail-fast: false, matrix: {shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12.14'}
+      - run: pip install -q numpy==2.5.5 scipy==1.18.1 mirt==1.2.0 pandas==3.1.2 pytest
+      - run: python validation/joint_dif_bootstrap/gate.py
+      - run: python -m pytest -q tests/test_joint_dif_bootstrap.py
+      - run: python -m validation.joint_dif_bootstrap.bootstrap ${{ matrix.shard }} out
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: 'shard-${{ matrix.shard }}', path: out, if-no-files-found: warn}
+  aggregate:
+    needs: shard
+    if: always() && contains(github.event.head_commit.message, '[bootstrap-run]')
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12.14'}
+      - run: pip install -q numpy==2.5.5 scipy==1.18.1 mirt==1.2.0 pandas==3.1.2
+      - uses: actions/download-artifact@v4
+        with: {path: shards}
+      - run: mkdir -p out && cp shards/*/* out/ 2>/dev/null; python -m validation.joint_dif_bootstrap.aggregate out
+      - if: always()
+        run: tar czf - out | base64 -w 20000 | sed 's/^/BOOTARCHIVE:/'

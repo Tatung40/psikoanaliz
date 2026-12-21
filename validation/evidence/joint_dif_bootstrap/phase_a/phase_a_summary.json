@@ -1,0 +1,37 @@
+{
+ "by_model": {
+  "3PL": {
+   "contrasts": 24,
+   "boundary": 24,
+   "tested_parameter_active": 0
+  },
+  "4PL": {
+   "contrasts": 24,
+   "boundary": 24,
+   "tested_parameter_active": 3
+  }
+ },
+ "coordinate_classes": {
+  "3PL": {
+   "genuine model boundary": 245
+  },
+  "4PL": {
+   "genuine model boundary": 383,
+   "computational boundary": 6
+  }
+ },
+ "coordinate_bounds": {
+  "3PL": {
+   "c=0": 245
+  },
+  "4PL": {
+   "c=0": 199,
+   "u=1": 184,
+   "a=5": 6
+  }
+ },
+ "max_kkt": {
+  "3PL": 1.4923541861611155e-06,
+  "4PL": 1.0854052641595669e-06
+ }
+}

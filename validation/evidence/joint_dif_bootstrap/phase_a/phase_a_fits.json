@@ -1,0 +1,6156 @@
+{
+ "44": {
+  "model": "3PL",
+  "kkt": 4.993514980744518e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.0010425575924030434,
+    "curvature_per_person": 0.1728746053932628,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.01267565820760537,
+    "curvature_per_person": 0.6632546832711661,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.0019315622575258003,
+    "curvature_per_person": 0.6828866439597546,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/4/*",
+    "param": "c",
+    "item": "M5",
+    "bound": 0.0,
+    "score_per_person": -0.005639066835380713,
+    "curvature_per_person": 1.2517505603935852,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.01634099739107219,
+    "curvature_per_person": 5.040695419911678,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.05592266860542077,
+    "curvature_per_person": 6.783271915968143,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.005655205968100666,
+    "curvature_per_person": 5.0705739879146705,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "45": {
+  "model": "3PL",
+  "kkt": 4.794603791737367e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.0007253968538219926,
+    "curvature_per_person": 0.17462495291684196,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.016625627094826945,
+    "curvature_per_person": 0.5908668698082308,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.001988091274236037,
+    "curvature_per_person": 0.6842755477790785,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/4/*",
+    "param": "c",
+    "item": "M5",
+    "bound": 0.0,
+    "score_per_person": -0.00203584453366447,
+    "curvature_per_person": 1.2746989434918274,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.012002489681792426,
+    "curvature_per_person": 5.118797535563999,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.05019897787778223,
+    "curvature_per_person": 7.056428928906157,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.0048212082284517874,
+    "curvature_per_person": 5.070583417240755,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "46": {
+  "model": "3PL",
+  "kkt": 1.0848117081891927e-06,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.0006779898059549083,
+    "curvature_per_person": 0.1724925760792928,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.012170425631409406,
+    "curvature_per_person": 0.6708607245977483,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.0018051132194603881,
+    "curvature_per_person": 0.6820268808534012,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/4/*",
+    "param": "c",
+    "item": "M5",
+    "bound": 0.0,
+    "score_per_person": -0.006897853270553405,
+    "curvature_per_person": 1.2266500612213438,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.018348924171822864,
+    "curvature_per_person": 4.946869027235294,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.058826712782991224,
+    "curvature_per_person": 6.555942740530369,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.007365569798341675,
+    "curvature_per_person": 5.05863083313038,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "47": {
+  "model": "3PL",
+  "kkt": 3.8415085926502004e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.0004994350986237546,
+    "curvature_per_person": 0.1727900098387991,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.012277306505951586,
+    "curvature_per_person": 0.6558671639929514,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.001786845136503479,
+    "curvature_per_person": 0.6822832085329278,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/4/*",
+    "param": "c",
+    "item": "M5",
+    "bound": 0.0,
+    "score_per_person": -0.007225372739447898,
+    "curvature_per_person": 1.1996079086894529,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/6/*",
+    "param": "c",
+    "item": "M7",
+    "bound": 0.0,
+    "score_per_person": -0.0007160313607270101,
+    "curvature_per_person": 1.2200924556324821,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.015033947623922397,
+    "curvature_per_person": 5.017280112679892,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.05806926392355451,
+    "curvature_per_person": 6.513653227683065,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.007963086225790278,
+    "curvature_per_person": 5.036421882529254,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "48": {
+  "model": "3PL",
+  "kkt": 6.557825628898117e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.0008661917323575991,
+    "curvature_per_person": 0.17330737215942804,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.01510118857415889,
+    "curvature_per_person": 0.5911387566414561,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.0019836914581241325,
+    "curvature_per_person": 0.6828062325355932,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/4/*",
+    "param": "c",
+    "item": "M5",
+    "bound": 0.0,
+    "score_per_person": -0.00369886328509363,
+    "curvature_per_person": 1.247079260657813,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/6/*",
+    "param": "c",
+    "item": "M7",
+    "bound": 0.0,
+    "score_per_person": -0.0005512896459278096,
+    "curvature_per_person": 1.2142624050250814,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.013099276822343924,
+    "curvature_per_person": 5.049813036118866,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.05562430848602233,
+    "curvature_per_person": 6.68863859595234,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.006224996917764883,
+    "curvature_per_person": 5.0565305890962975,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "49": {
+  "model": "3PL",
+  "kkt": 8.839498688111291e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.0003778868112528375,
+    "curvature_per_person": 0.17291601651164612,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.011828076535666438,
+    "curvature_per_person": 0.6597270058851201,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.0019226952415736848,
+    "curvature_per_person": 0.6819253175756489,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/4/*",
+    "param": "c",
+    "item": "M5",
+    "bound": 0.0,
+    "score_per_person": -0.007941292450361303,
+    "curvature_per_person": 1.1959191782719,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.016720684221681114,
+    "curvature_per_person": 4.953402945407248,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.056963736344769006,
+    "curvature_per_person": 6.560898395653395,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.008809379635060715,
+    "curvature_per_person": 5.023397358857266,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "50": {
+  "model": "3PL",
+  "kkt": 4.402810516581657e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.000705534236652868,
+    "curvature_per_person": 0.17336459262184079,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.011253709999932977,
+    "curvature_per_person": 0.6670975974296489,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.00202670986120631,
+    "curvature_per_person": 0.6826887305186701,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/4/*",
+    "param": "c",
+    "item": "M5",
+    "bound": 0.0,
+    "score_per_person": -0.006728127866445257,
+    "curvature_per_person": 1.217333954797439,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.01488712291925982,
+    "curvature_per_person": 5.050994216680208,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.05386466544922944,
+    "curvature_per_person": 6.794590907441176,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.007150210044685622,
+    "curvature_per_person": 5.031764950907842,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "51": {
+  "model": "3PL",
+  "kkt": 5.349557769684932e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.0007449732808928786,
+    "curvature_per_person": 0.1724116812320986,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.012121255739122073,
+    "curvature_per_person": 0.6775154753696099,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.0017076866561276612,
+    "curvature_per_person": 0.6821958885323641,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/4/*",
+    "param": "c",
+    "item": "M5",
+    "bound": 0.0,
+    "score_per_person": -0.006469985899205932,
+    "curvature_per_person": 1.224852078892411,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/6/*",
+    "param": "c",
+    "item": "M7",
+    "bound": 0.0,
+    "score_per_person": -0.0002601696663251616,
+    "curvature_per_person": 1.226457827084495,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.016406834647438272,
+    "curvature_per_person": 5.025229102138162,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.05995140885720504,
+    "curvature_per_person": 6.503849399389239,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.0066814574350032244,
+    "curvature_per_person": 5.065705346708782,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "52": {
+  "model": "3PL",
+  "kkt": 3.710999215456766e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.0002788723249735187,
+    "curvature_per_person": 0.14697588482776025,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.010747246385826808,
+    "curvature_per_person": 0.5861366843964655,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.0013775312936709083,
+    "curvature_per_person": 0.6469949774617123,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/4/*",
+    "param": "c",
+    "item": "M5",
+    "bound": 0.0,
+    "score_per_person": -0.013508213471102856,
+    "curvature_per_person": 1.0152613184043702,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.007311860052640678,
+    "curvature_per_person": 4.8349802196756215,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.0506886950994087,
+    "curvature_per_person": 5.973697379146614,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.005261523570787274,
+    "curvature_per_person": 5.204166906708351,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "53": {
+  "model": "3PL",
+  "kkt": 4.4087495356670556e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -2.072601391711615e-05,
+    "curvature_per_person": 0.14803964860871655,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.0157952932108619,
+    "curvature_per_person": 0.4938258442837906,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.0015034118425627779,
+    "curvature_per_person": 0.6479232070847912,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/4/*",
+    "param": "c",
+    "item": "M5",
+    "bound": 0.0,
+    "score_per_person": -0.009977234612938266,
+    "curvature_per_person": 1.046732457189603,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.000858725649867611,
+    "curvature_per_person": 5.023363139024761,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.04550757847994388,
+    "curvature_per_person": 6.204974554986276,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.0030552140344444934,
+    "curvature_per_person": 5.257439851118195,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "54": {
+  "model": "3PL",
+  "kkt": 2.98633843424581e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/1/*",
+    "param": "c",
+    "item": "M2",
+    "bound": 0.0,
+    "score_per_person": -2.531651116210454e-05,
+    "curvature_per_person": 0.38552893879058026,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.010038615073665718,
+    "curvature_per_person": 0.6029639554433475,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.0011248330645694793,
+    "curvature_per_person": 0.6469158452316658,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/4/*",
+    "param": "c",
+    "item": "M5",
+    "bound": 0.0,
+    "score_per_person": -0.014286849402644486,
+    "curvature_per_person": 1.0008490305389195,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/7/*",
+    "param": "c",
+    "item": "M8",
+    "bound": 0.0,
+    "score_per_person": -0.0012037675812833347,
+    "curvature_per_person": 3.951563025034807,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.009329353020377741,
+    "curvature_per_person": 4.761260189524674,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.05443165085738691,
+    "curvature_per_person": 5.7429871947777045,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.006719862866148019,
+    "curvature_per_person": 5.193657083324776,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "55": {
+  "model": "3PL",
+  "kkt": 1.3594792762046392e-06,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.00016488906001539737,
+    "curvature_per_person": 0.14667757126920478,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/1/*",
+    "param": "c",
+    "item": "M2",
+    "bound": 0.0,
+    "score_per_person": -0.0001873150649729932,
+    "curvature_per_person": 0.3866473713837415,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.01632262900332038,
+    "curvature_per_person": 0.5197017789168035,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.0010274534244825106,
+    "curvature_per_person": 0.6476231893915663,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/4/*",
+    "param": "c",
+    "item": "M5",
+    "bound": 0.0,
+    "score_per_person": -0.013528494382313027,
+    "curvature_per_person": 1.01173941777557,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/6/*",
+    "param": "c",
+    "item": "M7",
+    "bound": 0.0,
+    "score_per_person": -0.005004567919581615,
+    "curvature_per_person": 1.2290170439804182,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/7/*",
+    "param": "c",
+    "item": "M8",
+    "bound": 0.0,
+    "score_per_person": -0.0012238531698696331,
+    "curvature_per_person": 3.9557106939760716,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.007493469696840018,
+    "curvature_per_person": 4.78714519892105,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.054148009823531,
+    "curvature_per_person": 5.735933596344012,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.0053568806911010285,
+    "curvature_per_person": 5.226885032037309,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "56": {
+  "model": "3PL",
+  "kkt": 8.285268910507292e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.00018380677514031856,
+    "curvature_per_person": 0.1471751951975589,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/1/*",
+    "param": "c",
+    "item": "M2",
+    "bound": 0.0,
+    "score_per_person": -2.5284024330218257e-05,
+    "curvature_per_person": 0.38834793395143286,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.013704928205809383,
+    "curvature_per_person": 0.5021162273948665,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.0012741384103848623,
+    "curvature_per_person": 0.6478885867600037,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/4/*",
+    "param": "c",
+    "item": "M5",
+    "bound": 0.0,
+    "score_per_person": -0.01114490438327877,
+    "curvature_per_person": 1.0256817809766616,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/6/*",
+    "param": "c",
+    "item": "M7",
+    "bound": 0.0,
+    "score_per_person": -0.005175234755940914,
+    "curvature_per_person": 1.2201975430511602,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/7/*",
+    "param": "c",
+    "item": "M8",
+    "bound": 0.0,
+    "score_per_person": -2.849192730587369e-05,
+    "curvature_per_person": 3.929401152359535,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.0034744110154525344,
+    "curvature_per_person": 4.9080955107587245,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.05088685953140981,
+    "curvature_per_person": 5.87275079156333,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.004738176327638049,
+    "curvature_per_person": 5.233347529273046,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "57": {
+  "model": "3PL",
+  "kkt": 3.236384192284447e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/1/*",
+    "param": "c",
+    "item": "M2",
+    "bound": 0.0,
+    "score_per_person": -2.75916187887415e-05,
+    "curvature_per_person": 0.38684158267404123,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.01605424369720014,
+    "curvature_per_person": 0.5197914982167262,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.001290493979068481,
+    "curvature_per_person": 0.6468919395590023,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/4/*",
+    "param": "c",
+    "item": "M5",
+    "bound": 0.0,
+    "score_per_person": -0.015058794747979266,
+    "curvature_per_person": 0.9984536915255137,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/7/*",
+    "param": "c",
+    "item": "M8",
+    "bound": 0.0,
+    "score_per_person": -0.00117997731616793,
+    "curvature_per_person": 3.950289712609839,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.00778352335482181,
+    "curvature_per_person": 4.767260514343474,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.05393354828401917,
+    "curvature_per_person": 5.7342209681343626,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.005791603451631277,
+    "curvature_per_person": 5.214692813345289,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "58": {
+  "model": "3PL",
+  "kkt": 3.403246796929014e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.00023208247821025847,
+    "curvature_per_person": 0.14702939034414164,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.015403145419730651,
+    "curvature_per_person": 0.5258876047383954,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.0014684668773855636,
+    "curvature_per_person": 0.6469760476220943,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/4/*",
+    "param": "c",
+    "item": "M5",
+    "bound": 0.0,
+    "score_per_person": -0.013905516973038037,
+    "curvature_per_person": 1.015765280482217,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.006031357414464364,
+    "curvature_per_person": 4.8510951119988155,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.050135156828497535,
+    "curvature_per_person": 5.970089840360604,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.0044166724861862475,
+    "curvature_per_person": 5.2213265094748715,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "59": {
+  "model": "3PL",
+  "kkt": 1.4923541861611155e-06,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -9.582078757272905e-05,
+    "curvature_per_person": 0.14684978083188138,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/1/*",
+    "param": "c",
+    "item": "M2",
+    "bound": 0.0,
+    "score_per_person": -0.00012975375114217925,
+    "curvature_per_person": 0.38560168450140764,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.010043257944907498,
+    "curvature_per_person": 0.6099486798407883,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.0008917447148501645,
+    "curvature_per_person": 0.6476907842627443,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/4/*",
+    "param": "c",
+    "item": "M5",
+    "bound": 0.0,
+    "score_per_person": -0.012982940477274066,
+    "curvature_per_person": 1.012455130106682,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/6/*",
+    "param": "c",
+    "item": "M7",
+    "bound": 0.0,
+    "score_per_person": -0.0051271507740158736,
+    "curvature_per_person": 1.233485614605101,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/7/*",
+    "param": "c",
+    "item": "M8",
+    "bound": 0.0,
+    "score_per_person": -0.0011225871712863779,
+    "curvature_per_person": 3.957841608295043,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.009198887298109241,
+    "curvature_per_person": 4.778714060708089,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.05469878716255365,
+    "curvature_per_person": 5.743274767893513,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.00639697595534563,
+    "curvature_per_person": 5.200337568123036,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "60": {
+  "model": "3PL",
+  "kkt": 4.1924791855441066e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.0008387909488034296,
+    "curvature_per_person": 0.1599365225751992,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.010547405871613326,
+    "curvature_per_person": 0.4937468375870946,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.0004455409852630732,
+    "curvature_per_person": 0.643109365214678,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.02080719103018223,
+    "curvature_per_person": 4.7133114985685065,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.061519000721680664,
+    "curvature_per_person": 6.470692901587949,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.004564676751765964,
+    "curvature_per_person": 4.764851905307488,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "61": {
+  "model": "3PL",
+  "kkt": 4.423698492295181e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.0011115339663056306,
+    "curvature_per_person": 0.1608229413827933,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.012301200140754736,
+    "curvature_per_person": 0.47037037326509434,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.00033286199171603524,
+    "curvature_per_person": 0.6443718719983393,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.021429276535118662,
+    "curvature_per_person": 4.6205660768866785,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.059229094761535525,
+    "curvature_per_person": 6.670080622638075,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.004195981067203327,
+    "curvature_per_person": 4.7485506341660155,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "62": {
+  "model": "3PL",
+  "kkt": 4.800232698665142e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.0004419982933721478,
+    "curvature_per_person": 0.15943196983894126,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.01067832315647292,
+    "curvature_per_person": 0.490802447219707,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.0005300004837176075,
+    "curvature_per_person": 0.6413157566120375,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/4/*",
+    "param": "c",
+    "item": "M5",
+    "bound": 0.0,
+    "score_per_person": -0.0013302566924739945,
+    "curvature_per_person": 1.2595428766086656,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.020424267306821245,
+    "curvature_per_person": 4.684130348513804,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.06198425107061457,
+    "curvature_per_person": 6.375739261609681,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.006180480283486105,
+    "curvature_per_person": 4.754566831803686,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "63": {
+  "model": "3PL",
+  "kkt": 5.644264395182619e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.00019391947402457531,
+    "curvature_per_person": 0.15965236456754184,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.0060240944703190795,
+    "curvature_per_person": 0.5366377613635898,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.000498580387991504,
+    "curvature_per_person": 0.6411833703337644,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/4/*",
+    "param": "c",
+    "item": "M5",
+    "bound": 0.0,
+    "score_per_person": -0.0017377654279599408,
+    "curvature_per_person": 1.2243071767261804,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.02080787764662719,
+    "curvature_per_person": 4.662073726616045,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.06100353476096393,
+    "curvature_per_person": 6.378114567777703,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.007894745064284869,
+    "curvature_per_person": 4.712479803808378,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "64": {
+  "model": "3PL",
+  "kkt": 5.191447217423039e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.0008292049418803338,
+    "curvature_per_person": 0.15993918389499706,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.012002326150585461,
+    "curvature_per_person": 0.46480333789475914,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.0005427912847502475,
+    "curvature_per_person": 0.6419959278909759,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.022023307528179492,
+    "curvature_per_person": 4.568866405040284,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.06072954945594725,
+    "curvature_per_person": 6.515646677356378,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.0060592770173999,
+    "curvature_per_person": 4.731329826940289,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "65": {
+  "model": "3PL",
+  "kkt": 5.164493677778382e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.00019859892875873753,
+    "curvature_per_person": 0.15972265447659062,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.005811947398397177,
+    "curvature_per_person": 0.5388407857967015,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.00047921040019877623,
+    "curvature_per_person": 0.6412643555683828,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/4/*",
+    "param": "c",
+    "item": "M5",
+    "bound": 0.0,
+    "score_per_person": -0.0015551217874361688,
+    "curvature_per_person": 1.228135187301038,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.021049974653423682,
+    "curvature_per_person": 4.656614649343149,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.06056539195250693,
+    "curvature_per_person": 6.402827397184118,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.008092399344952721,
+    "curvature_per_person": 4.71288229026392,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "66": {
+  "model": "3PL",
+  "kkt": 4.586266331857436e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.0006281242419372357,
+    "curvature_per_person": 0.1601681833021784,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.005031735434157898,
+    "curvature_per_person": 0.5486813353091646,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.0004076408092953354,
+    "curvature_per_person": 0.642994833667454,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.021319958426617554,
+    "curvature_per_person": 4.686373021106904,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.06001335258744093,
+    "curvature_per_person": 6.501389943711988,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.00669685535955141,
+    "curvature_per_person": 4.718013881327021,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "67": {
+  "model": "3PL",
+  "kkt": 2.997300644569378e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.000439421098851247,
+    "curvature_per_person": 0.15935895170793302,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.01068865865684013,
+    "curvature_per_person": 0.4908005218183797,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.0005474508586795846,
+    "curvature_per_person": 0.6412202655864951,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/4/*",
+    "param": "c",
+    "item": "M5",
+    "bound": 0.0,
+    "score_per_person": -0.0015094432471065467,
+    "curvature_per_person": 1.254891163409588,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.02019691630154202,
+    "curvature_per_person": 4.689045326606989,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.06225947652382814,
+    "curvature_per_person": 6.357673374945172,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.006093552162509064,
+    "curvature_per_person": 4.753184882615358,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "68": {
+  "model": "3PL",
+  "kkt": 5.023134784591183e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.002492170393072073,
+    "curvature_per_person": 0.2542824691717849,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.02124037422874861,
+    "curvature_per_person": 1.161735344925896,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.005913250883217215,
+    "curvature_per_person": 0.8372107025011232,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/4/*",
+    "param": "c",
+    "item": "M5",
+    "bound": 0.0,
+    "score_per_person": -0.006592683254032633,
+    "curvature_per_person": 1.543547900966391,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.02605715444554015,
+    "curvature_per_person": 6.117518547386157,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/9/*",
+    "param": "c",
+    "item": "M10",
+    "bound": 0.0,
+    "score_per_person": -0.015743279094504237,
+    "curvature_per_person": 9.324568681064681,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.0564612521364459,
+    "curvature_per_person": 9.193255818262358,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.00493597589976023,
+    "curvature_per_person": 5.635082536074609,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "69": {
+  "model": "3PL",
+  "kkt": 7.456274292585996e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.0018360964318540351,
+    "curvature_per_person": 0.25514905400962906,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.022743312673552864,
+    "curvature_per_person": 1.121776996017143,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.0061932248242560165,
+    "curvature_per_person": 0.8365348651038551,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/4/*",
+    "param": "c",
+    "item": "M5",
+    "bound": 0.0,
+    "score_per_person": -0.008309009239477479,
+    "curvature_per_person": 1.5091413266702045,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.02276991199696875,
+    "curvature_per_person": 6.124486716388987,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/9/*",
+    "param": "c",
+    "item": "M10",
+    "bound": 0.0,
+    "score_per_person": -0.01637294473418722,
+    "curvature_per_person": 9.282427582389907,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.05253070838771594,
+    "curvature_per_person": 9.146336989494408,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.007956397042006964,
+    "curvature_per_person": 5.550385401849399,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "70": {
+  "model": "3PL",
+  "kkt": 1.1027828068410628e-06,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.0026344503046473967,
+    "curvature_per_person": 0.2540625209390135,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.02135662607980997,
+    "curvature_per_person": 1.166528627072383,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.005918318397471364,
+    "curvature_per_person": 0.8381537318355448,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/4/*",
+    "param": "c",
+    "item": "M5",
+    "bound": 0.0,
+    "score_per_person": -0.006436805609775508,
+    "curvature_per_person": 1.5479974836213217,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.02373055298984307,
+    "curvature_per_person": 6.19659492643243,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/9/*",
+    "param": "c",
+    "item": "M10",
+    "bound": 0.0,
+    "score_per_person": -0.013473864203735869,
+    "curvature_per_person": 9.44858560695474,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.05994348960464837,
+    "curvature_per_person": 9.0205392686169,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.004149081317011518,
+    "curvature_per_person": 5.6466932624938515,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "71": {
+  "model": "3PL",
+  "kkt": 1.247659158163661e-06,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.0019340015577044634,
+    "curvature_per_person": 0.2549921769125607,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.020222845757287805,
+    "curvature_per_person": 1.1498463114220314,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.006236612620333782,
+    "curvature_per_person": 0.8375389753410566,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/4/*",
+    "param": "c",
+    "item": "M5",
+    "bound": 0.0,
+    "score_per_person": -0.008419212930777513,
+    "curvature_per_person": 1.5020888557941703,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/6/*",
+    "param": "c",
+    "item": "M7",
+    "bound": 0.0,
+    "score_per_person": -0.0003392844046403876,
+    "curvature_per_person": 1.0291948175456644,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.01886173359541508,
+    "curvature_per_person": 6.256491471417024,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/9/*",
+    "param": "c",
+    "item": "M10",
+    "bound": 0.0,
+    "score_per_person": -0.014417815748116904,
+    "curvature_per_person": 9.362017242797993,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.05454885333915131,
+    "curvature_per_person": 9.02288595050198,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.0077566435883151645,
+    "curvature_per_person": 5.558023413343971,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "72": {
+  "model": "3PL",
+  "kkt": 8.67214741738509e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.002034048803516746,
+    "curvature_per_person": 0.2548960562374081,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.02244854044261996,
+    "curvature_per_person": 1.1293001739433262,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.006221994023438512,
+    "curvature_per_person": 0.8376177470010515,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/4/*",
+    "param": "c",
+    "item": "M5",
+    "bound": 0.0,
+    "score_per_person": -0.008206804440398043,
+    "curvature_per_person": 1.509341940305009,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/6/*",
+    "param": "c",
+    "item": "M7",
+    "bound": 0.0,
+    "score_per_person": -0.00032945955774415505,
+    "curvature_per_person": 1.0293434361740128,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.01998379508701783,
+    "curvature_per_person": 6.209588282360911,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/9/*",
+    "param": "c",
+    "item": "M10",
+    "bound": 0.0,
+    "score_per_person": -0.014306611088690042,
+    "curvature_per_person": 9.372208459032283,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.0555911643238556,
+    "curvature_per_person": 8.991371037039464,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.007536618177714569,
+    "curvature_per_person": 5.557163541663001,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "73": {
+  "model": "3PL",
+  "kkt": 7.095679157761991e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.0019640750707340658,
+    "curvature_per_person": 0.2549731881114736,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.020165876506145698,
+    "curvature_per_person": 1.1504533963165642,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.006221715284437616,
+    "curvature_per_person": 0.8375287926158714,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/4/*",
+    "param": "c",
+    "item": "M5",
+    "bound": 0.0,
+    "score_per_person": -0.008347849640479724,
+    "curvature_per_person": 1.5046586743431178,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.01961030110238279,
+    "curvature_per_person": 6.228278009345222,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/9/*",
+    "param": "c",
+    "item": "M10",
+    "bound": 0.0,
+    "score_per_person": -0.014392031713268617,
+    "curvature_per_person": 9.36395965364425,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.054974903382181056,
+    "curvature_per_person": 9.008216498928068,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.007738229157875826,
+    "curvature_per_person": 5.555335631873426,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "74": {
+  "model": "3PL",
+  "kkt": 8.9306003954015e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.001726335803794652,
+    "curvature_per_person": 0.2552526363696961,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.02055718730109592,
+    "curvature_per_person": 1.1418106572626208,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.006206720718757958,
+    "curvature_per_person": 0.8364363711036882,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/4/*",
+    "param": "c",
+    "item": "M5",
+    "bound": 0.0,
+    "score_per_person": -0.008539026098306212,
+    "curvature_per_person": 1.5014167355905772,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.021608678947332333,
+    "curvature_per_person": 6.17234460646725,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/9/*",
+    "param": "c",
+    "item": "M10",
+    "bound": 0.0,
+    "score_per_person": -0.016457663942418262,
+    "curvature_per_person": 9.277263879972274,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.05140056713443835,
+    "curvature_per_person": 9.181875053546484,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.00814150860329204,
+    "curvature_per_person": 5.552582539527773,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "75": {
+  "model": "3PL",
+  "kkt": 8.795830594476861e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.002643049342075422,
+    "curvature_per_person": 0.25400792993759413,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.021360888205759262,
+    "curvature_per_person": 1.1668183161172685,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.00596475468965191,
+    "curvature_per_person": 0.838038943515118,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/4/*",
+    "param": "c",
+    "item": "M5",
+    "bound": 0.0,
+    "score_per_person": -0.006591723738436737,
+    "curvature_per_person": 1.5446239292369321,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/6/*",
+    "param": "c",
+    "item": "M7",
+    "bound": 0.0,
+    "score_per_person": -0.00014818545918402037,
+    "curvature_per_person": 1.0326317899628235,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.02306421986093932,
+    "curvature_per_person": 6.222680198246078,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/9/*",
+    "param": "c",
+    "item": "M10",
+    "bound": 0.0,
+    "score_per_person": -0.013604480453848804,
+    "curvature_per_person": 9.440121965533166,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.059534612473351484,
+    "curvature_per_person": 9.032762273734463,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.004267994536433069,
+    "curvature_per_person": 5.645363879459886,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "76": {
+  "model": "4PL",
+  "kkt": 6.119102890771444e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.001511334367402565,
+    "curvature_per_person": 0.17213059848637077,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/0/*",
+    "param": "u",
+    "item": "M1",
+    "bound": 1.0,
+    "score_per_person": 0.022878331646460696,
+    "curvature_per_person": 20.201874476391875,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/1/*",
+    "param": "u",
+    "item": "M2",
+    "bound": 1.0,
+    "score_per_person": 0.007298456790388847,
+    "curvature_per_person": 5.321310307214162,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.008693211763317355,
+    "curvature_per_person": 0.6436370052018602,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.0011301888266559458,
+    "curvature_per_person": 0.5830257666290217,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/6/*",
+    "param": "u",
+    "item": "M7",
+    "bound": 1.0,
+    "score_per_person": 0.0053029704466149765,
+    "curvature_per_person": 1.147540015465589,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/7/*",
+    "param": "u",
+    "item": "M8",
+    "bound": 1.0,
+    "score_per_person": 0.003967769348914961,
+    "curvature_per_person": 0.7360176054448342,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.008513718328423365,
+    "curvature_per_person": 5.306187305329003,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/8/*",
+    "param": "u",
+    "item": "M9",
+    "bound": 1.0,
+    "score_per_person": 0.0031003640552104985,
+    "curvature_per_person": 0.5624768314472162,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.04227836297727123,
+    "curvature_per_person": 7.110730009187875,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.004655200922719672,
+    "curvature_per_person": 5.102856477533634,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/11/*",
+    "param": "u",
+    "item": "M12",
+    "bound": 1.0,
+    "score_per_person": 0.0004595805317998689,
+    "curvature_per_person": 0.3095058218827695,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "77": {
+  "model": "4PL",
+  "kkt": 7.841455929422647e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.0010325506212108433,
+    "curvature_per_person": 0.17391658368286045,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/0/*",
+    "param": "u",
+    "item": "M1",
+    "bound": 1.0,
+    "score_per_person": 0.02480414063214735,
+    "curvature_per_person": 20.127644763930164,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/1/*",
+    "param": "u",
+    "item": "M2",
+    "bound": 1.0,
+    "score_per_person": 0.007062960259803312,
+    "curvature_per_person": 5.176565303546922,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.01169769294613888,
+    "curvature_per_person": 0.5785756791674856,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.0010466138908737715,
+    "curvature_per_person": 0.6021013860690293,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/6/*",
+    "param": "u",
+    "item": "M7",
+    "bound": 1.0,
+    "score_per_person": 0.005336618321345147,
+    "curvature_per_person": 1.1653048829245982,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/7/*",
+    "param": "u",
+    "item": "M8",
+    "bound": 1.0,
+    "score_per_person": 0.004545282826768656,
+    "curvature_per_person": 0.7088169053902859,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/8/*",
+    "param": "u",
+    "item": "M9",
+    "bound": 1.0,
+    "score_per_person": 0.0035944947359290674,
+    "curvature_per_person": 0.5552396663394399,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.0309192441364745,
+    "curvature_per_person": 7.8084393942283725,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.003235985761443658,
+    "curvature_per_person": 5.128125495386157,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/11/*",
+    "param": "u",
+    "item": "M12",
+    "bound": 1.0,
+    "score_per_person": 0.0006859458342213287,
+    "curvature_per_person": 0.308729766760365,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "78": {
+  "model": "4PL",
+  "kkt": 6.140382228236874e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.0011122940535003316,
+    "curvature_per_person": 0.1719618791374522,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/0/*",
+    "param": "u",
+    "item": "M1",
+    "bound": 1.0,
+    "score_per_person": 0.025628112026024226,
+    "curvature_per_person": 20.25645243322799,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/1/*",
+    "param": "u",
+    "item": "M2",
+    "bound": 1.0,
+    "score_per_person": 0.007605572972876049,
+    "curvature_per_person": 5.348983089603321,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.008207498016579017,
+    "curvature_per_person": 0.6511268630771737,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.0012338523887059632,
+    "curvature_per_person": 0.6118304828963606,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/6/*",
+    "param": "u",
+    "item": "M7",
+    "bound": 1.0,
+    "score_per_person": 0.0032072531939543606,
+    "curvature_per_person": 0.6640327890850005,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/7/*",
+    "param": "u",
+    "item": "M8",
+    "bound": 1.0,
+    "score_per_person": 0.0033048157281589823,
+    "curvature_per_person": 0.7502056770260257,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.011263593034798163,
+    "curvature_per_person": 5.194311032161688,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/8/*",
+    "param": "u",
+    "item": "M9",
+    "bound": 1.0,
+    "score_per_person": 0.0019656385379966694,
+    "curvature_per_person": 0.5653275648174859,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.04451655041535551,
+    "curvature_per_person": 6.843282939021548,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.006274540985324684,
+    "curvature_per_person": 5.094996698312215,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/11/*",
+    "param": "u",
+    "item": "M12",
+    "bound": 1.0,
+    "score_per_person": 0.0002573463651291252,
+    "curvature_per_person": 0.31067638143184695,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "79": {
+  "model": "4PL",
+  "kkt": 8.116313682577924e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.000746611020818996,
+    "curvature_per_person": 0.17250993229815492,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/0/*",
+    "param": "u",
+    "item": "M1",
+    "bound": 1.0,
+    "score_per_person": 0.03854831573904359,
+    "curvature_per_person": 18.75279876425814,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/1/*",
+    "param": "u",
+    "item": "M2",
+    "bound": 1.0,
+    "score_per_person": 0.01047155885027348,
+    "curvature_per_person": 5.373430487276547,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.006005579398127636,
+    "curvature_per_person": 0.6732249113210464,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.0010188055368353845,
+    "curvature_per_person": 0.5841068720759601,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/6/*",
+    "param": "c",
+    "item": "M7",
+    "bound": 0.0,
+    "score_per_person": -0.0005231942862038536,
+    "curvature_per_person": 1.0166708360865506,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/7/*",
+    "param": "u",
+    "item": "M8",
+    "bound": 1.0,
+    "score_per_person": 0.002720501633216368,
+    "curvature_per_person": 0.7415031767213653,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.007505388376562847,
+    "curvature_per_person": 5.295150653959535,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/8/*",
+    "param": "u",
+    "item": "M9",
+    "bound": 1.0,
+    "score_per_person": 0.0017171798269122276,
+    "curvature_per_person": 0.5655997002370737,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.04481987501053321,
+    "curvature_per_person": 6.724757694546497,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.00782941228314364,
+    "curvature_per_person": 5.044147532930622,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/11/*",
+    "param": "u",
+    "item": "M12",
+    "bound": 1.0,
+    "score_per_person": 1.2150373161139427e-05,
+    "curvature_per_person": 0.3103395401403652,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "80": {
+  "model": "4PL",
+  "kkt": 7.012201713834098e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.0008139136079101324,
+    "curvature_per_person": 0.17316166263191765,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/0/*",
+    "param": "u",
+    "item": "M1",
+    "bound": 1.0,
+    "score_per_person": 0.03837126473906657,
+    "curvature_per_person": 18.357483523118177,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/1/*",
+    "param": "u",
+    "item": "M2",
+    "bound": 1.0,
+    "score_per_person": 0.009775608254182565,
+    "curvature_per_person": 5.1159943021929335,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.011463295364437577,
+    "curvature_per_person": 0.5734407424880317,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.0009367821482513053,
+    "curvature_per_person": 0.5624377188292595,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/7/*",
+    "param": "u",
+    "item": "M8",
+    "bound": 1.0,
+    "score_per_person": 0.0030980072111286656,
+    "curvature_per_person": 0.7189211729205303,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/8/*",
+    "param": "u",
+    "item": "M9",
+    "bound": 1.0,
+    "score_per_person": 0.001925927245811386,
+    "curvature_per_person": 0.5435784000818789,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.03788410254627932,
+    "curvature_per_person": 7.524975513907676,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.0053635381375663795,
+    "curvature_per_person": 5.08002522931541,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/11/*",
+    "param": "u",
+    "item": "M12",
+    "bound": 1.0,
+    "score_per_person": 0.00038006344939411283,
+    "curvature_per_person": 0.30850840692934867,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "81": {
+  "model": "4PL",
+  "kkt": 7.48118605764736e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.0006935973054709645,
+    "curvature_per_person": 0.1725156022182439,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/0/*",
+    "param": "u",
+    "item": "M1",
+    "bound": 1.0,
+    "score_per_person": 0.030709316931207084,
+    "curvature_per_person": 19.982392737831134,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/1/*",
+    "param": "u",
+    "item": "M2",
+    "bound": 1.0,
+    "score_per_person": 0.009569205681723768,
+    "curvature_per_person": 5.391180145655383,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.0055279466760920805,
+    "curvature_per_person": 0.6777925912814631,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.001327169582294875,
+    "curvature_per_person": 0.6089494202070256,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/6/*",
+    "param": "u",
+    "item": "M7",
+    "bound": 1.0,
+    "score_per_person": 0.003642655898729315,
+    "curvature_per_person": 0.658922187477815,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/7/*",
+    "param": "u",
+    "item": "M8",
+    "bound": 1.0,
+    "score_per_person": 0.003469613837836466,
+    "curvature_per_person": 0.7443997686095827,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.010888425750071885,
+    "curvature_per_person": 5.168016168612333,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/8/*",
+    "param": "u",
+    "item": "M9",
+    "bound": 1.0,
+    "score_per_person": 0.0018612732920204812,
+    "curvature_per_person": 0.5656886590769415,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.041212494533545266,
+    "curvature_per_person": 6.852632929464093,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.008752160655214525,
+    "curvature_per_person": 5.037714550518117,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/11/*",
+    "param": "u",
+    "item": "M12",
+    "bound": 1.0,
+    "score_per_person": 0.0001193251956816237,
+    "curvature_per_person": 0.3109747201414237,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "82": {
+  "model": "4PL",
+  "kkt": 7.250806195671089e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.0010966788641550006,
+    "curvature_per_person": 0.17270554079258815,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/0/*",
+    "param": "u",
+    "item": "M1",
+    "bound": 1.0,
+    "score_per_person": 0.0270853739815514,
+    "curvature_per_person": 20.0254472960583,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/1/*",
+    "param": "u",
+    "item": "M2",
+    "bound": 1.0,
+    "score_per_person": 0.009251408331622532,
+    "curvature_per_person": 5.35913855309321,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.005568137428952334,
+    "curvature_per_person": 0.6806986853758445,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.0012125492073639537,
+    "curvature_per_person": 0.5801456158304319,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/6/*",
+    "param": "u",
+    "item": "M7",
+    "bound": 1.0,
+    "score_per_person": 0.005470323720580795,
+    "curvature_per_person": 1.1522253528038284,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/7/*",
+    "param": "u",
+    "item": "M8",
+    "bound": 1.0,
+    "score_per_person": 0.004201230730710942,
+    "curvature_per_person": 0.7278028111799805,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.008169446649994153,
+    "curvature_per_person": 5.285685126766281,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/8/*",
+    "param": "u",
+    "item": "M9",
+    "bound": 1.0,
+    "score_per_person": 0.002984822021115522,
+    "curvature_per_person": 0.5628522580880002,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.03909815678187391,
+    "curvature_per_person": 7.114935431753935,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.007212156968560755,
+    "curvature_per_person": 5.041014109751316,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/11/*",
+    "param": "u",
+    "item": "M12",
+    "bound": 1.0,
+    "score_per_person": 0.0003070006079365797,
+    "curvature_per_person": 0.30979840850591245,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "83": {
+  "model": "4PL",
+  "kkt": 3.945880982882954e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.0011000238460459482,
+    "curvature_per_person": 0.17194949644375512,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/0/*",
+    "param": "u",
+    "item": "M1",
+    "bound": 1.0,
+    "score_per_person": 0.03304150918034257,
+    "curvature_per_person": 19.14359952416774,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/1/*",
+    "param": "u",
+    "item": "M2",
+    "bound": 1.0,
+    "score_per_person": 0.00834226971556752,
+    "curvature_per_person": 5.341469670603995,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.008119352191351105,
+    "curvature_per_person": 0.6606932515299845,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.001027875491322062,
+    "curvature_per_person": 0.5921135882493367,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/6/*",
+    "param": "c",
+    "item": "M7",
+    "bound": 0.0,
+    "score_per_person": -0.00021681380195486355,
+    "curvature_per_person": 1.1375115201112251,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/7/*",
+    "param": "u",
+    "item": "M8",
+    "bound": 1.0,
+    "score_per_person": 0.002636672062262445,
+    "curvature_per_person": 0.7483157011278818,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.008606168641440917,
+    "curvature_per_person": 5.296439903070808,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/8/*",
+    "param": "u",
+    "item": "M9",
+    "bound": 1.0,
+    "score_per_person": 0.0017922223932917566,
+    "curvature_per_person": 0.5657045529278569,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.04781786931404924,
+    "curvature_per_person": 6.699956334400667,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.005668823161301781,
+    "curvature_per_person": 5.095726446582987,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/11/*",
+    "param": "u",
+    "item": "M12",
+    "bound": 1.0,
+    "score_per_person": 0.00014293589479442658,
+    "curvature_per_person": 0.31025464532282493,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "84": {
+  "model": "4PL",
+  "kkt": 7.259956865993123e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.00031354980799046614,
+    "curvature_per_person": 0.1471509407462407,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/0/*",
+    "param": "u",
+    "item": "M1",
+    "bound": 1.0,
+    "score_per_person": 0.05382140705341227,
+    "curvature_per_person": 19.29968240319262,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/1/*",
+    "param": "u",
+    "item": "M2",
+    "bound": 1.0,
+    "score_per_person": 0.017108790062157483,
+    "curvature_per_person": 5.556468924227342,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.004936664356390997,
+    "curvature_per_person": 0.5875535439410884,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.001346206254797393,
+    "curvature_per_person": 0.5825567815802679,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/4/*",
+    "param": "c",
+    "item": "M5",
+    "bound": 0.0,
+    "score_per_person": -0.0022804841014237975,
+    "curvature_per_person": 1.0796024045035213,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/6/*",
+    "param": "u",
+    "item": "M7",
+    "bound": 1.0,
+    "score_per_person": 0.006488284094321534,
+    "curvature_per_person": 1.2133128279812722,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/7/*",
+    "param": "u",
+    "item": "M8",
+    "bound": 1.0,
+    "score_per_person": 0.004194383629735381,
+    "curvature_per_person": 0.792898422234306,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.0009598282890044141,
+    "curvature_per_person": 5.069127149465135,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/8/*",
+    "param": "u",
+    "item": "M9",
+    "bound": 1.0,
+    "score_per_person": 0.0022709197705466093,
+    "curvature_per_person": 0.593940603221349,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.040924708500134584,
+    "curvature_per_person": 5.849946651713278,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.004784958694114989,
+    "curvature_per_person": 5.23418151149999,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/11/*",
+    "param": "u",
+    "item": "M12",
+    "bound": 1.0,
+    "score_per_person": 0.00047116051912409027,
+    "curvature_per_person": 0.30610500501890847,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "85": {
+  "model": "4PL",
+  "kkt": 6.033634702073964e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "u/0/*",
+    "param": "u",
+    "item": "M1",
+    "bound": 1.0,
+    "score_per_person": 0.05154779482352231,
+    "curvature_per_person": 19.45125833938226,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/1/*",
+    "param": "u",
+    "item": "M2",
+    "bound": 1.0,
+    "score_per_person": 0.014365466247049064,
+    "curvature_per_person": 5.401312666701984,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.009718170053860211,
+    "curvature_per_person": 0.49993815342626036,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.0013345561959982046,
+    "curvature_per_person": 0.5898011303752809,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/6/*",
+    "param": "u",
+    "item": "M7",
+    "bound": 1.0,
+    "score_per_person": 0.006636549274814943,
+    "curvature_per_person": 1.2311383206177862,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/7/*",
+    "param": "u",
+    "item": "M8",
+    "bound": 1.0,
+    "score_per_person": 0.004225927258027706,
+    "curvature_per_person": 0.76658331295551,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/8/*",
+    "param": "u",
+    "item": "M9",
+    "bound": 1.0,
+    "score_per_person": 0.0015737086934296757,
+    "curvature_per_person": 0.5611367226550894,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.025429515758674155,
+    "curvature_per_person": 6.805797872813101,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.0012368244771174598,
+    "curvature_per_person": 5.3070724862331,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/11/*",
+    "param": "u",
+    "item": "M12",
+    "bound": 1.0,
+    "score_per_person": 0.0006910301291866223,
+    "curvature_per_person": 0.30518625250183784,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "86": {
+  "model": "4PL",
+  "kkt": 6.434661202371389e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -4.33347072804946e-05,
+    "curvature_per_person": 0.14682044791602955,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/0/*",
+    "param": "u",
+    "item": "M1",
+    "bound": 1.0,
+    "score_per_person": 0.06059822374336008,
+    "curvature_per_person": 18.87583015221148,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/1/*",
+    "param": "u",
+    "item": "M2",
+    "bound": 1.0,
+    "score_per_person": 0.017158738906350973,
+    "curvature_per_person": 5.568369800854156,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.005154430630816882,
+    "curvature_per_person": 0.5959019079927352,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.0012484702988140239,
+    "curvature_per_person": 0.6306068196074044,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/4/*",
+    "param": "c",
+    "item": "M5",
+    "bound": 0.0,
+    "score_per_person": -0.003744328017877368,
+    "curvature_per_person": 1.0569089812994314,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/6/*",
+    "param": "u",
+    "item": "M7",
+    "bound": 1.0,
+    "score_per_person": 0.005765703825811187,
+    "curvature_per_person": 0.8755082412878035,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/7/*",
+    "param": "c",
+    "item": "M8",
+    "bound": 0.0,
+    "score_per_person": -0.0003056541403705906,
+    "curvature_per_person": 4.034681390719125,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/7/*",
+    "param": "u",
+    "item": "M8",
+    "bound": 1.0,
+    "score_per_person": 0.0032058535394167897,
+    "curvature_per_person": 0.8137198485280716,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.0020771410476676595,
+    "curvature_per_person": 5.031028726264536,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/8/*",
+    "param": "u",
+    "item": "M9",
+    "bound": 1.0,
+    "score_per_person": 0.0014435816978653226,
+    "curvature_per_person": 0.5964080459759713,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.045747839157925935,
+    "curvature_per_person": 5.486874864880508,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.006000788219091661,
+    "curvature_per_person": 5.231865923729073,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/11/*",
+    "param": "u",
+    "item": "M12",
+    "bound": 1.0,
+    "score_per_person": 0.0003349616006725059,
+    "curvature_per_person": 0.30691467468508815,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "87": {
+  "model": "4PL",
+  "kkt": 6.174490565196908e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.00020908624667198005,
+    "curvature_per_person": 0.14747630931890576,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/0/*",
+    "param": "u",
+    "item": "M1",
+    "bound": 1.0,
+    "score_per_person": 0.06426016854672448,
+    "curvature_per_person": 18.135798720563034,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/1/*",
+    "param": "u",
+    "item": "M2",
+    "bound": 1.0,
+    "score_per_person": 0.018908341033861565,
+    "curvature_per_person": 5.577108990481494,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.005587782360659441,
+    "curvature_per_person": 0.5861747561181185,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.0009102346085002155,
+    "curvature_per_person": 0.5813900253001325,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/4/*",
+    "param": "c",
+    "item": "M5",
+    "bound": 0.0,
+    "score_per_person": -0.0007202731926695216,
+    "curvature_per_person": 1.0949858169825966,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/7/*",
+    "param": "c",
+    "item": "M8",
+    "bound": 0.0,
+    "score_per_person": -0.00048531857696078095,
+    "curvature_per_person": 4.022497391576763,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/7/*",
+    "param": "u",
+    "item": "M8",
+    "bound": 1.0,
+    "score_per_person": 0.0021527741703489633,
+    "curvature_per_person": 0.81071117132262,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/8/*",
+    "param": "u",
+    "item": "M9",
+    "bound": 1.0,
+    "score_per_person": 0.0007790949175064116,
+    "curvature_per_person": 0.5886855988366912,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.0455241286675823,
+    "curvature_per_person": 5.670852681696558,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.005210441118623903,
+    "curvature_per_person": 5.2242866871984095,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/11/*",
+    "param": "u",
+    "item": "M12",
+    "bound": 1.0,
+    "score_per_person": 0.00018691956630219998,
+    "curvature_per_person": 0.30570567045538066,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "88": {
+  "model": "4PL",
+  "kkt": 6.349256755383558e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "u/0/*",
+    "param": "u",
+    "item": "M1",
+    "bound": 1.0,
+    "score_per_person": 0.05677771984638949,
+    "curvature_per_person": 18.738785063165686,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/1/*",
+    "param": "u",
+    "item": "M2",
+    "bound": 1.0,
+    "score_per_person": 0.01664944183903156,
+    "curvature_per_person": 5.2806662349110125,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.009455419685906796,
+    "curvature_per_person": 0.5035246594980336,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.0007476240675143883,
+    "curvature_per_person": 0.5762714993244447,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/7/*",
+    "param": "u",
+    "item": "M8",
+    "bound": 1.0,
+    "score_per_person": 0.002781101045306471,
+    "curvature_per_person": 0.7790883593666864,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.0310587273414259,
+    "curvature_per_person": 6.6717092123503186,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.0015559219678150148,
+    "curvature_per_person": 5.277879365179294,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/11/*",
+    "param": "u",
+    "item": "M12",
+    "bound": 1.0,
+    "score_per_person": 0.00041559890163599735,
+    "curvature_per_person": 0.30403140319958943,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "89": {
+  "model": "4PL",
+  "kkt": 7.795894873979152e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -5.06290177700186e-05,
+    "curvature_per_person": 0.14679725257351617,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/0/*",
+    "param": "u",
+    "item": "M1",
+    "bound": 1.0,
+    "score_per_person": 0.06107290919806002,
+    "curvature_per_person": 18.788819181669947,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/1/*",
+    "param": "u",
+    "item": "M2",
+    "bound": 1.0,
+    "score_per_person": 0.017566000815109614,
+    "curvature_per_person": 5.545361145164329,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.006384653571779951,
+    "curvature_per_person": 0.5650529241956637,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.0012972527359398334,
+    "curvature_per_person": 0.62437676060485,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/4/*",
+    "param": "c",
+    "item": "M5",
+    "bound": 0.0,
+    "score_per_person": -0.003624851434221471,
+    "curvature_per_person": 1.0635639925524132,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/6/*",
+    "param": "u",
+    "item": "M7",
+    "bound": 1.0,
+    "score_per_person": 0.0055907435308849155,
+    "curvature_per_person": 0.860487173125335,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/7/*",
+    "param": "c",
+    "item": "M8",
+    "bound": 0.0,
+    "score_per_person": -0.000362069025636787,
+    "curvature_per_person": 4.039565468697901,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/7/*",
+    "param": "u",
+    "item": "M8",
+    "bound": 1.0,
+    "score_per_person": 0.0032145082221541367,
+    "curvature_per_person": 0.8140610108053281,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.0010819229665276835,
+    "curvature_per_person": 5.047649372159751,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/8/*",
+    "param": "u",
+    "item": "M9",
+    "bound": 1.0,
+    "score_per_person": 0.0015637877896525953,
+    "curvature_per_person": 0.5953373399206652,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.04532569793573399,
+    "curvature_per_person": 5.500606502960093,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.0054748766607523565,
+    "curvature_per_person": 5.242009442776419,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/11/*",
+    "param": "u",
+    "item": "M12",
+    "bound": 1.0,
+    "score_per_person": 0.0003611039558268153,
+    "curvature_per_person": 0.30680235662881583,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "90": {
+  "model": "4PL",
+  "kkt": 7.504130959419541e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.00029817778287944465,
+    "curvature_per_person": 0.14716198072626252,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/0/*",
+    "param": "u",
+    "item": "M1",
+    "bound": 1.0,
+    "score_per_person": 0.054329346104557814,
+    "curvature_per_person": 19.221823329501397,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/1/*",
+    "param": "u",
+    "item": "M2",
+    "bound": 1.0,
+    "score_per_person": 0.0172983997928946,
+    "curvature_per_person": 5.544314325533594,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.005754212950815648,
+    "curvature_per_person": 0.5703308627195591,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.0013623628765560313,
+    "curvature_per_person": 0.5791219789423319,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/4/*",
+    "param": "c",
+    "item": "M5",
+    "bound": 0.0,
+    "score_per_person": -0.0021628370886222527,
+    "curvature_per_person": 1.083818440830897,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/6/*",
+    "param": "u",
+    "item": "M7",
+    "bound": 1.0,
+    "score_per_person": 0.006461152011334939,
+    "curvature_per_person": 1.210254241684816,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/7/*",
+    "param": "u",
+    "item": "M8",
+    "bound": 1.0,
+    "score_per_person": 0.004190537023376007,
+    "curvature_per_person": 0.7929099252534598,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.00039201787227847285,
+    "curvature_per_person": 5.080259482759897,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/8/*",
+    "param": "u",
+    "item": "M9",
+    "bound": 1.0,
+    "score_per_person": 0.002329005711982205,
+    "curvature_per_person": 0.5934255175253839,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.040718635073157164,
+    "curvature_per_person": 5.851921120398185,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.004503044363830467,
+    "curvature_per_person": 5.238526671721288,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/11/*",
+    "param": "u",
+    "item": "M12",
+    "bound": 1.0,
+    "score_per_person": 0.00048462292440648396,
+    "curvature_per_person": 0.30602682366708545,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "91": {
+  "model": "4PL",
+  "kkt": 7.209048113554842e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.00023980714850900477,
+    "curvature_per_person": 0.14749320867212257,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/0/*",
+    "param": "u",
+    "item": "M1",
+    "bound": 1.0,
+    "score_per_person": 0.06307366919668671,
+    "curvature_per_person": 18.302115054929047,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/1/*",
+    "param": "c",
+    "item": "M2",
+    "bound": 0.0,
+    "score_per_person": -2.6747487207723353e-06,
+    "curvature_per_person": 0.38844963104365804,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/1/*",
+    "param": "u",
+    "item": "M2",
+    "bound": 1.0,
+    "score_per_person": 0.018212691743412595,
+    "curvature_per_person": 5.594314577484316,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.004165256055176985,
+    "curvature_per_person": 0.6216953932409673,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.0008681342191266084,
+    "curvature_per_person": 0.592959790948866,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/4/*",
+    "param": "c",
+    "item": "M5",
+    "bound": 0.0,
+    "score_per_person": -0.0010993911653152655,
+    "curvature_per_person": 1.0868520074499566,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/6/*",
+    "param": "c",
+    "item": "M7",
+    "bound": 0.0,
+    "score_per_person": -0.0001044026394768871,
+    "curvature_per_person": 0.8668227448962784,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/7/*",
+    "param": "c",
+    "item": "M8",
+    "bound": 0.0,
+    "score_per_person": -0.00012331362949395187,
+    "curvature_per_person": 4.030986250477542,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/7/*",
+    "param": "u",
+    "item": "M8",
+    "bound": 1.0,
+    "score_per_person": 0.002248090308979459,
+    "curvature_per_person": 0.8108077398438107,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/8/*",
+    "param": "u",
+    "item": "M9",
+    "bound": 1.0,
+    "score_per_person": 0.0008618416491620195,
+    "curvature_per_person": 0.5937854803095665,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.046116387991494555,
+    "curvature_per_person": 5.637303243621261,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.005568834292137131,
+    "curvature_per_person": 5.221868773152482,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/11/*",
+    "param": "u",
+    "item": "M12",
+    "bound": 1.0,
+    "score_per_person": 0.0001727696022963282,
+    "curvature_per_person": 0.305914790217221,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "92": {
+  "model": "4PL",
+  "kkt": 7.55791787292702e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.0017247792339564717,
+    "curvature_per_person": 0.15892876407082035,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/0/*",
+    "param": "u",
+    "item": "M1",
+    "bound": 1.0,
+    "score_per_person": 0.0362581807610165,
+    "curvature_per_person": 19.06077722298356,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/1/*",
+    "param": "u",
+    "item": "M2",
+    "bound": 1.0,
+    "score_per_person": 0.004757729416751462,
+    "curvature_per_person": 5.424160909732434,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.006634894072690614,
+    "curvature_per_person": 0.46270396326458796,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.0002792639050762291,
+    "curvature_per_person": 0.6418631774819827,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/3/*",
+    "param": "u",
+    "item": "M4",
+    "bound": 1.0,
+    "score_per_person": 0.0009091630848721332,
+    "curvature_per_person": 2.3220254727652767,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/6/*",
+    "param": "u",
+    "item": "M7",
+    "bound": 1.0,
+    "score_per_person": 0.006791796189918367,
+    "curvature_per_person": 1.1752871105467522,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/7/*",
+    "param": "u",
+    "item": "M8",
+    "bound": 1.0,
+    "score_per_person": 0.0033244221557363774,
+    "curvature_per_person": 0.7724128362334493,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.009944078144531028,
+    "curvature_per_person": 5.0759480580321314,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/8/*",
+    "param": "u",
+    "item": "M9",
+    "bound": 1.0,
+    "score_per_person": 0.004462729651343784,
+    "curvature_per_person": 0.5857639300844819,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.05165372618254225,
+    "curvature_per_person": 6.735946687686845,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.002256224004960865,
+    "curvature_per_person": 4.837231279437315,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/11/*",
+    "param": "u",
+    "item": "M12",
+    "bound": 1.0,
+    "score_per_person": 0.0004902877250582804,
+    "curvature_per_person": 0.32216053920632864,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "93": {
+  "model": "4PL",
+  "kkt": 9.263431833457514e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.001646188892797356,
+    "curvature_per_person": 0.16044700042156523,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/0/*",
+    "param": "u",
+    "item": "M1",
+    "bound": 1.0,
+    "score_per_person": 0.03301679472113646,
+    "curvature_per_person": 19.663414228306486,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/1/*",
+    "param": "u",
+    "item": "M2",
+    "bound": 1.0,
+    "score_per_person": 0.004477897214500279,
+    "curvature_per_person": 5.209586525456,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.007610388026851358,
+    "curvature_per_person": 0.43877213301426465,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/3/*",
+    "param": "u",
+    "item": "M4",
+    "bound": 1.0,
+    "score_per_person": 0.0012800129120930025,
+    "curvature_per_person": 2.262256367225679,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/6/*",
+    "param": "u",
+    "item": "M7",
+    "bound": 1.0,
+    "score_per_person": 0.006899343831093467,
+    "curvature_per_person": 1.198600063666444,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/7/*",
+    "param": "u",
+    "item": "M8",
+    "bound": 1.0,
+    "score_per_person": 0.003691933617421016,
+    "curvature_per_person": 0.7529186352885519,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.007002642710724849,
+    "curvature_per_person": 5.091032169841858,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/8/*",
+    "param": "u",
+    "item": "M9",
+    "bound": 1.0,
+    "score_per_person": 0.004907511239872379,
+    "curvature_per_person": 0.5839145949775526,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.04609251307125037,
+    "curvature_per_person": 7.1795614251664475,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.0011462921830468619,
+    "curvature_per_person": 4.852805448455477,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/11/*",
+    "param": "u",
+    "item": "M12",
+    "bound": 1.0,
+    "score_per_person": 0.0006649693437537608,
+    "curvature_per_person": 0.32159134087634816,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "94": {
+  "model": "4PL",
+  "kkt": 6.79768086239707e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.0012852979555211007,
+    "curvature_per_person": 0.15857508882615168,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/0/*",
+    "param": "u",
+    "item": "M1",
+    "bound": 1.0,
+    "score_per_person": 0.03752584383309859,
+    "curvature_per_person": 18.841863684677392,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/1/*",
+    "param": "u",
+    "item": "M2",
+    "bound": 1.0,
+    "score_per_person": 0.0053753672927119335,
+    "curvature_per_person": 5.547303819547377,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.006330115369897074,
+    "curvature_per_person": 0.460298420174543,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.0003964603975737058,
+    "curvature_per_person": 0.6400926788446837,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/3/*",
+    "param": "u",
+    "item": "M4",
+    "bound": 1.0,
+    "score_per_person": 0.001106271650056012,
+    "curvature_per_person": 2.3131700707606613,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/6/*",
+    "param": "u",
+    "item": "M7",
+    "bound": 1.0,
+    "score_per_person": 0.0033088197123908327,
+    "curvature_per_person": 0.8466277878838468,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/7/*",
+    "param": "u",
+    "item": "M8",
+    "bound": 1.0,
+    "score_per_person": 0.0035157363646785285,
+    "curvature_per_person": 0.7779024685713841,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.01016150024176265,
+    "curvature_per_person": 5.03556625312751,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/8/*",
+    "param": "u",
+    "item": "M9",
+    "bound": 1.0,
+    "score_per_person": 0.0036558428774608933,
+    "curvature_per_person": 0.5870969333484188,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.05129298833725161,
+    "curvature_per_person": 6.648862474700135,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.003692271798569431,
+    "curvature_per_person": 4.830190517272248,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/11/*",
+    "param": "u",
+    "item": "M12",
+    "bound": 1.0,
+    "score_per_person": 0.00029268753522746047,
+    "curvature_per_person": 0.3231971587255522,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "95": {
+  "model": "4PL",
+  "kkt": 9.170448069673043e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.0009377998602116788,
+    "curvature_per_person": 0.15873092159270907,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/0/*",
+    "param": "u",
+    "item": "M1",
+    "bound": 1.0,
+    "score_per_person": 0.04200231882788854,
+    "curvature_per_person": 18.645639406228476,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/1/*",
+    "param": "c",
+    "item": "M2",
+    "bound": 0.0,
+    "score_per_person": -0.00013445351699853725,
+    "curvature_per_person": 0.34758497122764354,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/1/*",
+    "param": "u",
+    "item": "M2",
+    "bound": 1.0,
+    "score_per_person": 0.005868368238501362,
+    "curvature_per_person": 5.699565617617242,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.002739741435038895,
+    "curvature_per_person": 0.5240287546809885,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.00035674297390914545,
+    "curvature_per_person": 0.6404258559215336,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/3/*",
+    "param": "u",
+    "item": "M4",
+    "bound": 1.0,
+    "score_per_person": 0.0011890766886549376,
+    "curvature_per_person": 2.3219221036180127,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/6/*",
+    "param": "u",
+    "item": "M7",
+    "bound": 1.0,
+    "score_per_person": 0.004405951201471594,
+    "curvature_per_person": 0.8952634422130455,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/7/*",
+    "param": "u",
+    "item": "M8",
+    "bound": 1.0,
+    "score_per_person": 0.0033706041963743306,
+    "curvature_per_person": 0.7697567700967854,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.013405198009455548,
+    "curvature_per_person": 4.9100378993094385,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/8/*",
+    "param": "u",
+    "item": "M9",
+    "bound": 1.0,
+    "score_per_person": 0.0030919677806286656,
+    "curvature_per_person": 0.5898569705623413,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.049223948275306614,
+    "curvature_per_person": 6.613218307562452,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.006345484440710631,
+    "curvature_per_person": 4.772357155389884,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/11/*",
+    "param": "u",
+    "item": "M12",
+    "bound": 1.0,
+    "score_per_person": 6.679432239879768e-05,
+    "curvature_per_person": 0.32361714913038403,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "96": {
+  "model": "4PL",
+  "kkt": 7.538876324092447e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.001527304034500686,
+    "curvature_per_person": 0.15948849905463858,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/0/*",
+    "param": "u",
+    "item": "M1",
+    "bound": 1.0,
+    "score_per_person": 0.03056042755513891,
+    "curvature_per_person": 19.84472216446269,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/1/*",
+    "param": "u",
+    "item": "M2",
+    "bound": 1.0,
+    "score_per_person": 0.00460241581687934,
+    "curvature_per_person": 5.344865331719051,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.007512688208461293,
+    "curvature_per_person": 0.4299701595750882,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.00010555920688562065,
+    "curvature_per_person": 0.6418897667699958,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/3/*",
+    "param": "u",
+    "item": "M4",
+    "bound": 1.0,
+    "score_per_person": 0.001689620041545814,
+    "curvature_per_person": 2.3052405558590228,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/6/*",
+    "param": "u",
+    "item": "M7",
+    "bound": 1.0,
+    "score_per_person": 0.002245348877566946,
+    "curvature_per_person": 0.84037313158003,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/7/*",
+    "param": "u",
+    "item": "M8",
+    "bound": 1.0,
+    "score_per_person": 0.0038459457568236844,
+    "curvature_per_person": 0.7622452123927813,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.010118176642450492,
+    "curvature_per_person": 4.9564640448103825,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/8/*",
+    "param": "u",
+    "item": "M9",
+    "bound": 1.0,
+    "score_per_person": 0.003933492516815736,
+    "curvature_per_person": 0.5859396550688789,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.04661167125484304,
+    "curvature_per_person": 7.053254463180281,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.003249831856327514,
+    "curvature_per_person": 4.833951306825401,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/11/*",
+    "param": "u",
+    "item": "M12",
+    "bound": 1.0,
+    "score_per_person": 0.0004326294214757098,
+    "curvature_per_person": 0.3228363530207279,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "97": {
+  "model": "4PL",
+  "kkt": 7.456906615759678e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.000991432862517152,
+    "curvature_per_person": 0.15875658067980858,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/0/*",
+    "param": "u",
+    "item": "M1",
+    "bound": 1.0,
+    "score_per_person": 0.03956965156510856,
+    "curvature_per_person": 18.96162801322756,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/1/*",
+    "param": "c",
+    "item": "M2",
+    "bound": 0.0,
+    "score_per_person": -0.00012799626247220975,
+    "curvature_per_person": 0.3476377868968594,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/1/*",
+    "param": "u",
+    "item": "M2",
+    "bound": 1.0,
+    "score_per_person": 0.005624128219942062,
+    "curvature_per_person": 5.706874667266293,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.00249245590680259,
+    "curvature_per_person": 0.5269120656672399,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.0003141462940031492,
+    "curvature_per_person": 0.6405117666383741,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/3/*",
+    "param": "u",
+    "item": "M4",
+    "bound": 1.0,
+    "score_per_person": 0.0013086946955162481,
+    "curvature_per_person": 2.3199017400795663,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/6/*",
+    "param": "u",
+    "item": "M7",
+    "bound": 1.0,
+    "score_per_person": 0.00466447653497776,
+    "curvature_per_person": 0.846369496533894,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/7/*",
+    "param": "u",
+    "item": "M8",
+    "bound": 1.0,
+    "score_per_person": 0.0035258667606012767,
+    "curvature_per_person": 0.7704378039791459,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.013640329524789028,
+    "curvature_per_person": 4.90401824060509,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/8/*",
+    "param": "u",
+    "item": "M9",
+    "bound": 1.0,
+    "score_per_person": 0.0032088187513961306,
+    "curvature_per_person": 0.5895224028501289,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.04889846491406265,
+    "curvature_per_person": 6.636491864928651,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.006486377742091194,
+    "curvature_per_person": 4.774726916265192,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/11/*",
+    "param": "u",
+    "item": "M12",
+    "bound": 1.0,
+    "score_per_person": 9.178735349052669e-05,
+    "curvature_per_person": 0.3237274353873332,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "98": {
+  "model": "4PL",
+  "kkt": 8.246002129139174e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.001491619166481788,
+    "curvature_per_person": 0.159073239569274,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/0/*",
+    "param": "u",
+    "item": "M1",
+    "bound": 1.0,
+    "score_per_person": 0.0367142019913282,
+    "curvature_per_person": 19.366840687151488,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/1/*",
+    "param": "u",
+    "item": "M2",
+    "bound": 1.0,
+    "score_per_person": 0.005958588572871899,
+    "curvature_per_person": 5.59216606275491,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.0022646341108444766,
+    "curvature_per_person": 0.5353754376575148,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.00020800379472856178,
+    "curvature_per_person": 0.6423675892958225,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/3/*",
+    "param": "u",
+    "item": "M4",
+    "bound": 1.0,
+    "score_per_person": 0.0011631376309142328,
+    "curvature_per_person": 2.3281122807632615,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/6/*",
+    "param": "u",
+    "item": "M7",
+    "bound": 1.0,
+    "score_per_person": 0.007121177315611443,
+    "curvature_per_person": 1.1852936715697204,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/7/*",
+    "param": "u",
+    "item": "M8",
+    "bound": 1.0,
+    "score_per_person": 0.0034726666013457476,
+    "curvature_per_person": 0.7632333169772965,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.013376370484964498,
+    "curvature_per_person": 4.945457644128193,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/8/*",
+    "param": "u",
+    "item": "M9",
+    "bound": 1.0,
+    "score_per_person": 0.0039287512484030085,
+    "curvature_per_person": 0.5881732540513496,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.04910029456792257,
+    "curvature_per_person": 6.743307856099534,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.005191689239798669,
+    "curvature_per_person": 4.77895093182421,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/11/*",
+    "param": "u",
+    "item": "M12",
+    "bound": 1.0,
+    "score_per_person": 0.00027563679047248435,
+    "curvature_per_person": 0.32274166432773027,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "99": {
+  "model": "4PL",
+  "kkt": 7.012427598396264e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.0012557132840174568,
+    "curvature_per_person": 0.15853931361673457,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/0/*",
+    "param": "u",
+    "item": "M1",
+    "bound": 1.0,
+    "score_per_person": 0.03894820348177268,
+    "curvature_per_person": 18.658699730739855,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/1/*",
+    "param": "u",
+    "item": "M2",
+    "bound": 1.0,
+    "score_per_person": 0.005612807106828885,
+    "curvature_per_person": 5.547318124780953,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.006384478859229673,
+    "curvature_per_person": 0.46025586588641637,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.0004294524195147642,
+    "curvature_per_person": 0.6400021671757128,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/3/*",
+    "param": "u",
+    "item": "M4",
+    "bound": 1.0,
+    "score_per_person": 0.001032701727516574,
+    "curvature_per_person": 2.3146389190809913,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/6/*",
+    "param": "u",
+    "item": "M7",
+    "bound": 1.0,
+    "score_per_person": 0.0031004209279719454,
+    "curvature_per_person": 0.8745486327998764,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/7/*",
+    "param": "u",
+    "item": "M8",
+    "bound": 1.0,
+    "score_per_person": 0.0034492229351382325,
+    "curvature_per_person": 0.7771847804178889,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.009984090670457508,
+    "curvature_per_person": 5.039741932530029,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/8/*",
+    "param": "u",
+    "item": "M9",
+    "bound": 1.0,
+    "score_per_person": 0.0036051901738546645,
+    "curvature_per_person": 0.5872489838728567,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.05144265467736133,
+    "curvature_per_person": 6.634346772002342,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.0036787664736417634,
+    "curvature_per_person": 4.827318837355232,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/11/*",
+    "param": "u",
+    "item": "M12",
+    "bound": 1.0,
+    "score_per_person": 0.00027230762807942013,
+    "curvature_per_person": 0.3231463594491224,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "100": {
+  "model": "4PL",
+  "kkt": 6.73771352589364e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.0012633922195200164,
+    "curvature_per_person": 0.23667146738894917,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.018340489306784023,
+    "curvature_per_person": 1.1788804587085977,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.0009592307783211063,
+    "curvature_per_person": 0.5116019377789605,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/5/*",
+    "param": "u",
+    "item": "M6",
+    "bound": 1.0,
+    "score_per_person": 0.00433571054705987,
+    "curvature_per_person": 0.9473041612569676,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/7/*",
+    "param": "u",
+    "item": "M8",
+    "bound": 1.0,
+    "score_per_person": 0.0067695233134689,
+    "curvature_per_person": 0.5404038819431634,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.026871834636969388,
+    "curvature_per_person": 6.107064214706792,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/8/*",
+    "param": "u",
+    "item": "M9",
+    "bound": 1.0,
+    "score_per_person": 0.0032328557056600115,
+    "curvature_per_person": 0.4461777883163542,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.03261524520299712,
+    "curvature_per_person": 10.113532657231161,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.0030539605764619716,
+    "curvature_per_person": 5.750097384640895,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/11/*",
+    "param": "u",
+    "item": "M12",
+    "bound": 1.0,
+    "score_per_person": 0.0010791264440288217,
+    "curvature_per_person": 0.29262791285444845,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "a/6/F1",
+    "param": "a",
+    "item": "M7",
+    "bound": 5.0,
+    "score_per_person": 3.448080620301476e-05,
+    "curvature_per_person": 3.542172579443399e-05,
+    "cls": "computational boundary"
+   }
+  ]
+ },
+ "101": {
+  "model": "4PL",
+  "kkt": 1.0854052641595669e-06,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.0007889455797735012,
+    "curvature_per_person": 0.24658909516581673,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/1/*",
+    "param": "u",
+    "item": "M2",
+    "bound": 1.0,
+    "score_per_person": 0.0020166288147883903,
+    "curvature_per_person": 5.166646545810848,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.01506007107046915,
+    "curvature_per_person": 1.1356999179225058,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.0014232836767238883,
+    "curvature_per_person": 0.5059706944419151,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/5/*",
+    "param": "u",
+    "item": "M6",
+    "bound": 1.0,
+    "score_per_person": 0.003974238733483851,
+    "curvature_per_person": 0.9878564774838504,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/7/*",
+    "param": "u",
+    "item": "M8",
+    "bound": 1.0,
+    "score_per_person": 0.007596268600933777,
+    "curvature_per_person": 0.5242573671265571,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.024129261399462382,
+    "curvature_per_person": 6.087942296842641,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/8/*",
+    "param": "u",
+    "item": "M9",
+    "bound": 1.0,
+    "score_per_person": 0.002462829864711749,
+    "curvature_per_person": 0.4456484213913508,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.023747059274493738,
+    "curvature_per_person": 10.386338316990518,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.00617266379680979,
+    "curvature_per_person": 5.676560042634815,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/11/*",
+    "param": "u",
+    "item": "M12",
+    "bound": 1.0,
+    "score_per_person": 0.001226037024278821,
+    "curvature_per_person": 0.2926816761103401,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "a/6/F1",
+    "param": "a",
+    "item": "M7",
+    "bound": 5.0,
+    "score_per_person": 3.537142101293077e-05,
+    "curvature_per_person": 3.6971310858977674e-05,
+    "cls": "computational boundary"
+   }
+  ]
+ },
+ "102": {
+  "model": "4PL",
+  "kkt": 7.301928578596489e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.0015988523770616148,
+    "curvature_per_person": 0.23693077333333257,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.018932855994642707,
+    "curvature_per_person": 1.1783146270183176,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.0014155674480389457,
+    "curvature_per_person": 0.5333436597854235,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/5/*",
+    "param": "u",
+    "item": "M6",
+    "bound": 1.0,
+    "score_per_person": 0.004346752553203963,
+    "curvature_per_person": 0.9475740963072354,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/6/*",
+    "param": "u",
+    "item": "M7",
+    "bound": 1.0,
+    "score_per_person": 3.6392980637076635e-05,
+    "curvature_per_person": 1.015342032609734,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/7/*",
+    "param": "u",
+    "item": "M8",
+    "bound": 1.0,
+    "score_per_person": 0.0063456682379042385,
+    "curvature_per_person": 0.5430613014625552,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.02234401906407112,
+    "curvature_per_person": 6.270474581610229,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/8/*",
+    "param": "u",
+    "item": "M9",
+    "bound": 1.0,
+    "score_per_person": 0.003575342616276382,
+    "curvature_per_person": 0.44689626379247893,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.03588816173052198,
+    "curvature_per_person": 9.835806014794546,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.0030017292098636792,
+    "curvature_per_person": 5.701959144794255,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/11/*",
+    "param": "u",
+    "item": "M12",
+    "bound": 1.0,
+    "score_per_person": 0.0009456879332994794,
+    "curvature_per_person": 0.29166998874736727,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "103": {
+  "model": "4PL",
+  "kkt": 1.056799400062647e-06,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.0010996735819291015,
+    "curvature_per_person": 0.24865422064968,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/1/*",
+    "param": "u",
+    "item": "M2",
+    "bound": 1.0,
+    "score_per_person": 0.004766838247486538,
+    "curvature_per_person": 4.938925926261195,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.01528964064634837,
+    "curvature_per_person": 1.1412720417983913,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.001532233891077066,
+    "curvature_per_person": 0.5195316220400064,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/5/*",
+    "param": "u",
+    "item": "M6",
+    "bound": 1.0,
+    "score_per_person": 0.004050567603791797,
+    "curvature_per_person": 0.9924611186075348,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "a/6/*",
+    "param": "a",
+    "item": "M7",
+    "bound": 5.0,
+    "score_per_person": 4.4115438467144524e-05,
+    "curvature_per_person": 4.559645217987879e-05,
+    "cls": "computational boundary"
+   },
+   {
+    "key": "u/7/*",
+    "param": "u",
+    "item": "M8",
+    "bound": 1.0,
+    "score_per_person": 0.0073873235462873586,
+    "curvature_per_person": 0.5306105019345253,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.017101616693241936,
+    "curvature_per_person": 6.353766071989675,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/8/*",
+    "param": "u",
+    "item": "M9",
+    "bound": 1.0,
+    "score_per_person": 0.0029266013841938478,
+    "curvature_per_person": 0.4445432002213367,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.02978212963178323,
+    "curvature_per_person": 10.170074748780245,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.009114781466017456,
+    "curvature_per_person": 5.564333804275723,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/11/*",
+    "param": "u",
+    "item": "M12",
+    "bound": 1.0,
+    "score_per_person": 0.001039938344064737,
+    "curvature_per_person": 0.29173466801364345,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "104": {
+  "model": "4PL",
+  "kkt": 8.734173459924721e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.0011368794800530769,
+    "curvature_per_person": 0.24840356566582233,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/1/*",
+    "param": "u",
+    "item": "M2",
+    "bound": 1.0,
+    "score_per_person": 0.004666225778392437,
+    "curvature_per_person": 4.932762031305948,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.015705685678635183,
+    "curvature_per_person": 1.134424290559033,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.0015049876820346145,
+    "curvature_per_person": 0.5196565705083173,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/5/*",
+    "param": "u",
+    "item": "M6",
+    "bound": 1.0,
+    "score_per_person": 0.004106543692899729,
+    "curvature_per_person": 0.9893576238448887,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "a/6/*",
+    "param": "a",
+    "item": "M7",
+    "bound": 5.0,
+    "score_per_person": 4.3651710038886125e-05,
+    "curvature_per_person": 4.5296507877011505e-05,
+    "cls": "computational boundary"
+   },
+   {
+    "key": "u/7/*",
+    "param": "u",
+    "item": "M8",
+    "bound": 1.0,
+    "score_per_person": 0.007410058935088646,
+    "curvature_per_person": 0.5303393687776548,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.01733147770711999,
+    "curvature_per_person": 6.34371170906327,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/8/*",
+    "param": "u",
+    "item": "M9",
+    "bound": 1.0,
+    "score_per_person": 0.002915028977935537,
+    "curvature_per_person": 0.44461242984032423,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.02999073527308122,
+    "curvature_per_person": 10.174990967434372,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.009035690752343041,
+    "curvature_per_person": 5.566989288351908,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/11/*",
+    "param": "u",
+    "item": "M12",
+    "bound": 1.0,
+    "score_per_person": 0.0010546978847523801,
+    "curvature_per_person": 0.2917306411997167,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "105": {
+  "model": "4PL",
+  "kkt": 9.278672303259308e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.001235422008140621,
+    "curvature_per_person": 0.247173617236629,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/1/*",
+    "param": "u",
+    "item": "M2",
+    "bound": 1.0,
+    "score_per_person": 0.0016948480896604235,
+    "curvature_per_person": 5.051657298091827,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.014698928902257873,
+    "curvature_per_person": 1.1452502888789295,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.0018543018325535426,
+    "curvature_per_person": 0.5268476096364799,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/5/*",
+    "param": "u",
+    "item": "M6",
+    "bound": 1.0,
+    "score_per_person": 0.003953838265248981,
+    "curvature_per_person": 0.9898204504077855,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/6/*",
+    "param": "u",
+    "item": "M7",
+    "bound": 1.0,
+    "score_per_person": 3.218246823405213e-05,
+    "curvature_per_person": 0.989932344009592,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/7/*",
+    "param": "u",
+    "item": "M8",
+    "bound": 1.0,
+    "score_per_person": 0.007176251475639247,
+    "curvature_per_person": 0.5278572814515714,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.0197502347619257,
+    "curvature_per_person": 6.248108402798769,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/8/*",
+    "param": "u",
+    "item": "M9",
+    "bound": 1.0,
+    "score_per_person": 0.0028136961796124725,
+    "curvature_per_person": 0.4458392274436895,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.02629858372850596,
+    "curvature_per_person": 10.159059796892933,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.006649462721756807,
+    "curvature_per_person": 5.615764904986786,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/11/*",
+    "param": "u",
+    "item": "M12",
+    "bound": 1.0,
+    "score_per_person": 0.0011156800340848027,
+    "curvature_per_person": 0.29172386182168,
+    "cls": "genuine model boundary"
+   }
+  ]
+ },
+ "106": {
+  "model": "4PL",
+  "kkt": 9.038564716185027e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.0007480021718325202,
+    "curvature_per_person": 0.2468515309974606,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/1/*",
+    "param": "u",
+    "item": "M2",
+    "bound": 1.0,
+    "score_per_person": 0.0021166455923984804,
+    "curvature_per_person": 5.174046429196454,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.01463636229647885,
+    "curvature_per_person": 1.1429364140121079,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.0014530651347800152,
+    "curvature_per_person": 0.5058700759366652,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/5/*",
+    "param": "u",
+    "item": "M6",
+    "bound": 1.0,
+    "score_per_person": 0.003913722301321049,
+    "curvature_per_person": 0.9911684613873817,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/7/*",
+    "param": "u",
+    "item": "M8",
+    "bound": 1.0,
+    "score_per_person": 0.007569660988315645,
+    "curvature_per_person": 0.5244207202352302,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.023881073484334676,
+    "curvature_per_person": 6.099543500554282,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/8/*",
+    "param": "u",
+    "item": "M9",
+    "bound": 1.0,
+    "score_per_person": 0.002470174440697452,
+    "curvature_per_person": 0.44563997212786755,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.02350048249038732,
+    "curvature_per_person": 10.38395582606819,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.006252729750464088,
+    "curvature_per_person": 5.67374159020888,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/11/*",
+    "param": "u",
+    "item": "M12",
+    "bound": 1.0,
+    "score_per_person": 0.0012098513049400217,
+    "curvature_per_person": 0.2926862936710295,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "a/6/F1",
+    "param": "a",
+    "item": "M7",
+    "bound": 5.0,
+    "score_per_person": 3.604879802799571e-05,
+    "curvature_per_person": 3.750251563215852e-05,
+    "cls": "computational boundary"
+   }
+  ]
+ },
+ "107": {
+  "model": "4PL",
+  "kkt": 7.842151751569215e-07,
+  "feasible": true,
+  "active": [
+   {
+    "key": "c/0/*",
+    "param": "c",
+    "item": "M1",
+    "bound": 0.0,
+    "score_per_person": -0.0015872316243759931,
+    "curvature_per_person": 0.23906663877696352,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/2/*",
+    "param": "c",
+    "item": "M3",
+    "bound": 0.0,
+    "score_per_person": -0.018666568335173588,
+    "curvature_per_person": 1.1862509749448025,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/3/*",
+    "param": "c",
+    "item": "M4",
+    "bound": 0.0,
+    "score_per_person": -0.0011043679373234905,
+    "curvature_per_person": 0.5258267049469301,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/5/*",
+    "param": "u",
+    "item": "M6",
+    "bound": 1.0,
+    "score_per_person": 0.004446631491176621,
+    "curvature_per_person": 0.9466629817307836,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "a/6/*",
+    "param": "a",
+    "item": "M7",
+    "bound": 5.0,
+    "score_per_person": 4.493615480973765e-05,
+    "curvature_per_person": 4.445811308411568e-05,
+    "cls": "computational boundary"
+   },
+   {
+    "key": "u/7/*",
+    "param": "u",
+    "item": "M8",
+    "bound": 1.0,
+    "score_per_person": 0.006461115137929023,
+    "curvature_per_person": 0.5464243612513187,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/8/*",
+    "param": "c",
+    "item": "M9",
+    "bound": 0.0,
+    "score_per_person": -0.02076446802512348,
+    "curvature_per_person": 6.363918157958714,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/8/*",
+    "param": "u",
+    "item": "M9",
+    "bound": 1.0,
+    "score_per_person": 0.0034520555079235304,
+    "curvature_per_person": 0.4451010380212783,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/10/*",
+    "param": "c",
+    "item": "M11",
+    "bound": 0.0,
+    "score_per_person": -0.03859411856937973,
+    "curvature_per_person": 9.960161075132845,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "c/11/*",
+    "param": "c",
+    "item": "M12",
+    "bound": 0.0,
+    "score_per_person": -0.0058417238258923285,
+    "curvature_per_person": 5.641481050869945,
+    "cls": "genuine model boundary"
+   },
+   {
+    "key": "u/11/*",
+    "param": "u",
+    "item": "M12",
+    "bound": 1.0,
+    "score_per_person": 0.0010029315031325114,
+    "curvature_per_person": 0.2916725919157592,
+    "cls": "genuine model boundary"
+   }
+  ]
+ }
+}

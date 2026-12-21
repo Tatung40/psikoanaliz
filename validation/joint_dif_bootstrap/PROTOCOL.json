@@ -1,0 +1,72 @@
+{
+ "id": "JOINT_DIF_BOOTSTRAP_PILOT_V1",
+ "base_sha": "59b4cd0b6021a439cd2cb4b9c409dc89b0308d16",
+ "branch": "research/joint-dif-bootstrap-v1",
+ "committed_before_any_stochastic_draw": true,
+ "phase_a": "validation/evidence/joint_dif_bootstrap/phase_a: every archived 3PL/4PL contrast is boundary-active; 3PL: 245 active coordinates, all c=0 (genuine model boundary); 4PL: 199 c=0 and 184 u=1 (genuine) plus 6 a=5 (computational, on the tested item in 3 contrasts); no unidentified or numerical-failure coordinates (max KKT 1.5e-6 / 1.1e-6 per person).",
+ "estimand": "Joint 3-group Omnibus DIF LR for one studied item of the 3PL (production analyze_joint): H1 slopes+intercepts of nonanchors (M3, M7) free across groups; H0 the studied item equal in all groups; anchors M1,M2,M4-M6,M8-M12 equal; c shared in all groups; reference N(0,1), F0/F1 mean/variance free; Python mirt 1.2.0 box and GH61 quadrature unchanged; df=4.",
+ "chi_bar_square": "NOT JUSTIFIED: the tested parameters (a_j, b_j group differences) are interior; only nuisance guessing parameters lie on the genuine boundary c=0. Chi-bar-square limits arise when the TESTED parameter lies on the boundary of a convex cone; with boundary nuisance parameters the LR limit is a difference of two cone projections whose distribution depends on unknown local parameters (Andrews 1999/2001), so no chi-bar-square weights are identified. Only ordinary chi-square and the bootstrap are compared.",
+ "h0_generator": "Observed data: truth = archived 3PL full-scope Omnibus H1 fit (python_coefficients row 44) with M3 and M7 parameters in F0 and F1 set to the reference-group values (DIF-free); latent means/variances and every guessing value kept exactly as estimated (many exactly 0, i.e. true values ON the boundary). Bootstrap: for each studied item, data are generated from the fitted observed-data H0 fit exactly as estimated (no movement of estimates into the interior; c=0 kept); the generator must satisfy every H0 equality exactly or the run STOPS.",
+ "group_sizes": {
+  "reference": 1200,
+  "F0": 400,
+  "F1": 400
+ },
+ "truth_row": 44,
+ "studied": [
+  "M3",
+  "M7"
+ ],
+ "solver": {
+  "max_iter": 20000,
+  "tol": 1e-09,
+  "n_quadpts": 61
+ },
+ "fitting": "Every observed and bootstrap fit uses mirt.fit_multigroup(model='3PL', InvarianceSpec('strict', free lists), reference 'reference') with production settings, followed by production check_fit (anchors) and _check_equal (all shared families); any constraint violation STOPS the run. LR via production gate().",
+ "diagnostics": "convergence flag, production gate reasons, number of parameters on a physical bound (production _active_bounds) per fit, CPU per fit/draw.",
+ "seed": "numpy SeedSequence([20261221, rep]); child 0 = observed data; child 1+k = studied item k, spawned into B children (one per draw). Fixed before any draw; no seed is ever selected, retried or redrawn.",
+ "B": 39,
+ "p_boot": "(1 + #{LR* >= LR}) / (B + 1); a failed bootstrap draw (refusal, unobserved category, nonconvergence, nonfinite LR) counts as LR* = +inf (exceeds); no retry/redraw",
+ "p_chi2": "chi2.sf(LR, df=4)",
+ "observed_failures": "refusal, unobserved category or nonconvergence of any observed fit: replication kept, all its tests count as non-rejections",
+ "alpha": 0.05,
+ "holm_family": "per method: the 2 Omnibus tests (M3, M7) of one replication; FWER = any Holm-adjusted p <= alpha",
+ "shards": 12,
+ "reps_per_shard": 10,
+ "gates": {
+  "type1": "per item and method: exact 95% Clopper-Pearson interval contains alpha AND point rate <= point_max",
+  "fwer": "CP95 lower <= alpha AND point rate <= point_max",
+  "point_max": 0.075,
+  "note": "Falsification pilot only (n=120): PASS cannot certify; FAIL falsifies the method in this cell."
+ },
+ "failure_rate_max": 0.02,
+ "cpu_budget_hours": 14,
+ "watchdog_minutes_per_shard": 100,
+ "workflow_timeout_minutes": 110,
+ "stop_rules": [
+  "preregistration commit missing or modified",
+  "H0 generator violates H0 equalities",
+  "bootstrap fit violates constraints",
+  "observed or bootstrap failure rate > failure_rate_max",
+  "CPU budget reached / watchdog"
+ ],
+ "evidence": "append-only JSONL per shard: reps_<shard>.jsonl (one record per replication) and ledger_<shard>.jsonl (one record per bootstrap draw: rep, item, draw, status, LR*, CPU); aggregate.py writes summary.json; nothing is deleted or rewritten",
+ "cells": {
+  "C1": "3PL, Omnibus, G=3 (1200/400/400), archived latent impact, true c on boundary; the smallest decisive cell. 4PL excluded from the pilot: its tested-parameter computational bounds (a=5) are WITHHELD permanently and its fits are about 5x costlier."
+ },
+ "inference": "WITHHELD throughout; no production change, no release",
+ "prohibited": [
+  "changing estimands, bounds, anchors or tolerances",
+  "moving estimates into the interior",
+  "seed selection",
+  "rerunning failed gates",
+  "touching PR #305 evidence, the stopped pilot, production code or 699 statuses",
+  "merge or release"
+ ],
+ "source_sha256": {
+  "validation/joint_dif_bootstrap/bootstrap.py": "d7928d9421b48ba0f20e5d1ac4a1f28d60ca4fcb20a7df0d8cc3dee1779cfafd",
+  "validation/joint_dif_bootstrap/aggregate.py": "fdb3d9b46f01f5e8675e0dabdd171f2d3e3fc47126b0cf09fc33e202732a48c0",
+  "core/python_mirt_dif.py": "30a4c9de4e36a081860712e100bc4b43fd7762e7789347b2845ea9df75ca42ce",
+  "validation/evidence/python_mirt_dif_joint_305/baseline/python_coefficients.json": "c72a2beeff27b62f8018eabdc492be9407f4e75810eb7a96e8c7bba038c5bb2b"
+ }
+}
