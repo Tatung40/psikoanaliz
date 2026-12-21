@@ -1,0 +1,38 @@
+name: Joint DIF bootstrap V2
+on:
+  push:
+    branches: [research/joint-dif-bootstrap-v2]
+permissions: {contents: read}
+env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1'}
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12.14'}
+      - run: pip install -q numpy==2.5.5 scipy==1.18.1 mirt==1.2.0 pandas==3.1.2 pytest
+      - run: python validation/joint_dif_bootstrap/gate_v2.py
+      - run: python -m pytest -q tests/test_joint_dif_bootstrap_v2.py
+      - run: nproc
+  execute:
+    needs: preflight
+    if: contains(github.event.head_commit.message, '[v2-execute-authorized]')
+    strategy: {fail-fast: false, matrix: {job: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]}}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 48
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12.14'}
+      - run: pip install -q numpy==2.5.5 scipy==1.18.1 mirt==1.2.0 pandas==3.1.2
+      - run: python validation/joint_dif_bootstrap/gate_v2.py
+      - run: python -m validation.joint_dif_bootstrap.v2 ${{ matrix.job }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: 'v2-job-${{ matrix.job }}', path: validation-output/joint-dif-bootstrap-v2, if-no-files-found: warn}
+      - if: always()
+        run: tar czf - validation-output/joint-dif-bootstrap-v2 | base64 -w 20000 | sed 's/^/V2ARCHIVE:/'

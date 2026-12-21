@@ -1,0 +1,342 @@
+{
+ "classification": "INCOMPLETE_EXPLORATORY / INFERENCE_WITHHELD / NO_CERTIFICATION_CLAIM",
+ "note": "Partial scientific outcomes deliberately not inspected. Logs stored gzip-compressed unread; artifacts recorded by GitHub digest (zip download not reachable from this environment).",
+ "commits": {
+  "protocol": "e78c3388",
+  "amendment_1": "ec85efb4",
+  "amendment_2": "e48c39f4",
+  "run1": "cddf2539",
+  "run2": "67c95800",
+  "run3": "b51b12f8"
+ },
+ "runs": {
+  "50718613710": {
+   "head_sha": "cddf253991a646bbf71b4b426f3c784816c483a0",
+   "conclusion": "failure",
+   "job_hours": 0.1208,
+   "jobs": 13,
+   "artifacts": [
+    {
+     "name": "shard-11",
+     "id": 17404045302,
+     "size": 266,
+     "digest": "sha256:f32cb5045a3210b1cc2ea1582ac0228f92d2e5915176b935c1e8baf5474b34f1",
+     "expires": "2027-03-21T03:04:58Z"
+    },
+    {
+     "name": "shard-2",
+     "id": 17403891275,
+     "size": 262,
+     "digest": "sha256:b66a40c860f091f8525bbaf66ea2daff1d8868998af2bc9be8b2ff2eda103e6a",
+     "expires": "2027-03-21T03:04:58Z"
+    },
+    {
+     "name": "shard-6",
+     "id": 17403841355,
+     "size": 262,
+     "digest": "sha256:3c672588a8831a6bd5d659bb94c0d014aa2d6de17b7d58401a04c8f0942540d4",
+     "expires": "2027-03-21T03:04:58Z"
+    },
+    {
+     "name": "shard-10",
+     "id": 17403811051,
+     "size": 266,
+     "digest": "sha256:b8148070120739a93b22222de95e0b5b1ce917e4253e62baf5ce26b434925083",
+     "expires": "2027-03-21T03:04:58Z"
+    },
+    {
+     "name": "shard-9",
+     "id": 17403721762,
+     "size": 262,
+     "digest": "sha256:2fdf101830b57c41190a6ff21f6c8d66cece54e513c7eaebe324f9521d84d09f",
+     "expires": "2027-03-21T03:04:58Z"
+    },
+    {
+     "name": "shard-8",
+     "id": 17403652146,
+     "size": 262,
+     "digest": "sha256:b45c1e8d4ae658967930066ae5b39e4c9a804f517fa99f4669860b1eaee6b597",
+     "expires": "2027-03-21T03:04:58Z"
+    },
+    {
+     "name": "shard-3",
+     "id": 17403586700,
+     "size": 262,
+     "digest": "sha256:6112f8807fd0ad4f1280b84d7af2e90cfad76345ea9efa3808c2706b2c55665f",
+     "expires": "2027-03-21T03:04:58Z"
+    },
+    {
+     "name": "shard-0",
+     "id": 17403293366,
+     "size": 262,
+     "digest": "sha256:be97be29201bfea8c8c87d7d9855e621c63d5fa0b99416fdc80dfa7b2d7c0762",
+     "expires": "2027-03-21T03:04:58Z"
+    },
+    {
+     "name": "shard-7",
+     "id": 17403202820,
+     "size": 262,
+     "digest": "sha256:b8f0981a94628d6936c49cf0cddccde4c9507b5a61da9859048c24d92a007285",
+     "expires": "2027-03-21T03:04:58Z"
+    },
+    {
+     "name": "shard-4",
+     "id": 17403097203,
+     "size": 262,
+     "digest": "sha256:73184f5b5eb0b0a95fa6a230c77c93089b7351689df9be88d5c14e72ba6f8140",
+     "expires": "2027-03-21T03:04:58Z"
+    },
+    {
+     "name": "shard-1",
+     "id": 17403057304,
+     "size": 262,
+     "digest": "sha256:237e3806523e66640ae6df4b94414e4de4af7ae95fc33937bc20131dc756cd17",
+     "expires": "2027-03-21T03:04:58Z"
+    },
+    {
+     "name": "shard-5",
+     "id": 17402873728,
+     "size": 262,
+     "digest": "sha256:86366550f56a6570959573a88cf85f4ec3c0223d4f5f59f68f4a74a6b9b04f91",
+     "expires": "2027-03-21T03:04:58Z"
+    }
+   ]
+  },
+  "50719148022": {
+   "head_sha": "67c958004a0dca1440b7afec04071723546bc8f6",
+   "conclusion": "failure",
+   "job_hours": 0.1408,
+   "jobs": 13,
+   "artifacts": [
+    {
+     "name": "shard-9",
+     "id": 17404160009,
+     "size": 262,
+     "digest": "sha256:8ea9a6f1642c07cf78b09248b1574c329a4c4ae30071d545b4e38fcfd21fdf3c",
+     "expires": "2027-03-21T03:09:27Z"
+    },
+    {
+     "name": "shard-4",
+     "id": 17404130345,
+     "size": 262,
+     "digest": "sha256:70f38b44e2a3f3e4d0c5c7948c87c914fceb05b8acecd3c873886d358cd1038b",
+     "expires": "2027-03-21T03:09:27Z"
+    },
+    {
+     "name": "shard-5",
+     "id": 17403747047,
+     "size": 262,
+     "digest": "sha256:232fb3f6d2354f1e4d8a7a7c07c373d2ada10788e62892153df8967d646c8585",
+     "expires": "2027-03-21T03:09:27Z"
+    },
+    {
+     "name": "shard-11",
+     "id": 17403692227,
+     "size": 266,
+     "digest": "sha256:91de0501c55bfba6a0e4e2d47c75d4a8d808d727181e3f4f3537d4b3636ace22",
+     "expires": "2027-03-21T03:09:27Z"
+    },
+    {
+     "name": "shard-7",
+     "id": 17403677265,
+     "size": 262,
+     "digest": "sha256:9321d9d2bcdd2aa27dd47049b96c5d358dd133a694ac961ff2aee1c1d1317d26",
+     "expires": "2027-03-21T03:09:27Z"
+    },
+    {
+     "name": "shard-0",
+     "id": 17403641624,
+     "size": 262,
+     "digest": "sha256:195aa57f925092a17e502521b6c6e6744740a1e906f82f1c451e5edc885c9989",
+     "expires": "2027-03-21T03:09:27Z"
+    },
+    {
+     "name": "shard-10",
+     "id": 17403511882,
+     "size": 266,
+     "digest": "sha256:6f1ef9f28f7284dbe6ad41314e83d17ccfcb54ee939181247577e5e8fb8e0719",
+     "expires": "2027-03-21T03:09:27Z"
+    },
+    {
+     "name": "shard-3",
+     "id": 17403492037,
+     "size": 262,
+     "digest": "sha256:21b0f7c79ccb1296c1977ed4230839b5a50d89cbd23352d90c680e73e67f26ac",
+     "expires": "2027-03-21T03:09:27Z"
+    },
+    {
+     "name": "shard-8",
+     "id": 17403442816,
+     "size": 262,
+     "digest": "sha256:73f06f74279c40c23b5dd69eb0737bef97f087718afd79c76ba3a85c499e1658",
+     "expires": "2027-03-21T03:09:27Z"
+    },
+    {
+     "name": "shard-6",
+     "id": 17403427148,
+     "size": 262,
+     "digest": "sha256:07ba1cf85fc8d49ba099315cce80b6569c56721b4e6a48900d5610f9e45b5497",
+     "expires": "2027-03-21T03:09:27Z"
+    },
+    {
+     "name": "shard-1",
+     "id": 17403007936,
+     "size": 262,
+     "digest": "sha256:ffa8296b17013b6af9019f7e9da3a66166509e0033d0fda9a03a5c37e95f5920",
+     "expires": "2027-03-21T03:09:27Z"
+    },
+    {
+     "name": "shard-2",
+     "id": 17402554634,
+     "size": 262,
+     "digest": "sha256:eec0cea3a8b41923cdba13ddaf6f5e8a1adf7b08df4e9d34e0fba17008ea0656",
+     "expires": "2027-03-21T03:09:27Z"
+    }
+   ]
+  },
+  "50720098926": {
+   "head_sha": "b51b12f83ed286df75d58976ee7de71da328c725",
+   "conclusion": "cancelled",
+   "job_hours": 5.405,
+   "jobs": 13,
+   "artifacts": [
+    {
+     "name": "shard-1",
+     "id": 17405750167,
+     "size": 6057,
+     "digest": "sha256:1b59b35ba2a706eab2f54e4e93c5b3b933abf505fa5f26a0b9d63105f5c32e8d",
+     "expires": "2027-03-21T03:17:17Z"
+    },
+    {
+     "name": "shard-7",
+     "id": 17405735024,
+     "size": 4648,
+     "digest": "sha256:6fe1b2ed3940b4a3b451d6fceb60e56f2fa905fa8c255cc98055f61918bdc595",
+     "expires": "2027-03-21T03:17:17Z"
+    },
+    {
+     "name": "shard-5",
+     "id": 17405487147,
+     "size": 4458,
+     "digest": "sha256:61d18ff463374d7dc12dbb6a1f6244efc99e002479ef76fd3fe1dc73c40a01c0",
+     "expires": "2027-03-21T03:17:17Z"
+    },
+    {
+     "name": "shard-0",
+     "id": 17405472245,
+     "size": 6445,
+     "digest": "sha256:b8b73e47cc81a4b671b0d6de612753430e8a7f1cedb441bf73077209fd68791f",
+     "expires": "2027-03-21T03:17:17Z"
+    },
+    {
+     "name": "shard-9",
+     "id": 17405466139,
+     "size": 7548,
+     "digest": "sha256:643cfc9b44831d1f2b65e52e843e27832b3a85b8df7759290dd57502e2c40ca1",
+     "expires": "2027-03-21T03:17:17Z"
+    },
+    {
+     "name": "shard-4",
+     "id": 17405392457,
+     "size": 6090,
+     "digest": "sha256:8c1cf3f41e923b14210c56784619353d10ed92d0dedefb71216511389b003a51",
+     "expires": "2027-03-21T03:17:17Z"
+    },
+    {
+     "name": "shard-10",
+     "id": 17405267189,
+     "size": 6657,
+     "digest": "sha256:280c436474b6c84542716936b0ac5d54b24abb6c787d48590d69be602799af07",
+     "expires": "2027-03-21T03:17:17Z"
+    },
+    {
+     "name": "shard-3",
+     "id": 17405047348,
+     "size": 7278,
+     "digest": "sha256:734786b736ce2f196cb457eed7243448da9c3ce4ad67505ce5831abfff6cb6cb",
+     "expires": "2027-03-21T03:17:17Z"
+    },
+    {
+     "name": "shard-8",
+     "id": 17404933378,
+     "size": 6098,
+     "digest": "sha256:9c52fed2526e7758d1834dd2509af7c268a3e5e599f23cca4e52022a73620ee1",
+     "expires": "2027-03-21T03:17:17Z"
+    },
+    {
+     "name": "shard-2",
+     "id": 17404929534,
+     "size": 6215,
+     "digest": "sha256:639e6e89e790123ff118817d303290863091729f5046032683a5c25cf4ccc874",
+     "expires": "2027-03-21T03:17:17Z"
+    },
+    {
+     "name": "shard-6",
+     "id": 17404778921,
+     "size": 7098,
+     "digest": "sha256:30a9e0ffd0d878be805fcd68f21143b01842d6f9078aafc549141570f09ad538",
+     "expires": "2027-03-21T03:17:17Z"
+    },
+    {
+     "name": "shard-11",
+     "id": 17404772978,
+     "size": 4342,
+     "digest": "sha256:50e52f7c61d48bdec62d85594992296f8a7890d1fee28e08d76384afaf77c9dd",
+     "expires": "2027-03-21T03:17:17Z"
+    }
+   ]
+  }
+ },
+ "total_job_hours": 5.6666,
+ "cancellation": "run 50720098926 cancelled by request 2026-12-21 (conclusion recorded in run_50720098926.json)",
+ "files_sha256": {
+  "artifacts_50718613710.json": "05668d85b5ded6ebf14b44aeeaaee8d3b4081a8f29a5f7fdd6c8b964417348cc",
+  "artifacts_50719148022.json": "49377bedd0027e483af41db47d18e328b66d0ba85fba51fd48fecfbe6a7068e3",
+  "artifacts_50720098926.json": "db1ebd88a57ef66b433be6b94ee8901450356b79e885885d63d2bf3e4f93b637",
+  "jobs_50718613710.json": "de7357c4fb74c1727ffda76034aed9a804e75b66fd50f69f9ec8a1ecf937399b",
+  "jobs_50719148022.json": "40243274c791581b73fbfcf83a0749524bfd68cf2d7a9324ff365b30d60306da",
+  "jobs_50720098926.json": "18415c12892a0c42594fe871fb05d4de9ea0c79d27e270fa78561255c56929be",
+  "logs/50718613710_156505446954.log.gz": "1fc89a2085cdc888a3d3e9f16bc1b9fdd7a98f31425cc1854ac4d0b0a3aac4ce",
+  "logs/50718613710_156505447145.log.gz": "a7911f363ef04ce57dbcb6d34a3cbcf735d5ac00abedfadcb16e5eee79098ad4",
+  "logs/50718613710_156505447155.log.gz": "9530b45a2a317508a8517492a77033f2a6df4a4ba1fa3f101ac631c4adce988a",
+  "logs/50718613710_156505447162.log.gz": "20051b385be4a22c3bb4780696e45e68212c04d90e9d3584dd7fadfcd9f8d7f2",
+  "logs/50718613710_156505447167.log.gz": "ca189edb8f94788ed33beec6a91b7dd5889c0e23d375dac746779beda14aee32",
+  "logs/50718613710_156505447179.log.gz": "40a5735e1d69e68f30e7644976cd4d0e304a4cbde6eb1c8eaca81981f09ba193",
+  "logs/50718613710_156505447212.log.gz": "adce6b75a3156a522af0269654cab2cdcc5f9f334347d18eeb845d034a5dae9a",
+  "logs/50718613710_156505447244.log.gz": "7054efa537c173dfaed8de87e2e3678668dcbdfafd822c7b20a69cb342e7bf48",
+  "logs/50718613710_156505447275.log.gz": "d5e1cc8f0886b070b6eefbf6a2456d0902551f0e58d92408698aa0bdd2318228",
+  "logs/50718613710_156505447278.log.gz": "58c1dcd56bf69f0cad608eb29e977ab3a68d17c3b0021b7904e38bbce7697c8a",
+  "logs/50718613710_156505447289.log.gz": "1d03a7dc5747b2ef2de662d0572f165436ed897998c53e4007ab4314cd227a01",
+  "logs/50718613710_156505447366.log.gz": "25b80dbdddce230c39a3928af040807e0fb59bfb91984b776d78e270c93349c0",
+  "logs/50718613710_156505710877.log.gz": "7b46eae65076a3e5a14a5fea1ed8cc2474797d82b28a27300675950646765878",
+  "logs/50719148022_156507113765.log.gz": "feb70482bd1af89549de3dd762e2acc100ce4d84c2eedcb935ff73da53daccdc",
+  "logs/50719148022_156507113887.log.gz": "7e0711ce4d0b86c5c566e1a053454ec4be569c4f710b4f652b468f02e648b4e1",
+  "logs/50719148022_156507113948.log.gz": "4cbecc4e6eb3f89643b0ae22e82df18a42c96fd4ba34d35c12c03ca93f6619a9",
+  "logs/50719148022_156507113986.log.gz": "beddfdab03887b05ac605318a15e4d7a00cae147ebfbaaf207766deac1be334f",
+  "logs/50719148022_156507113997.log.gz": "3a030488c18afbd70781cec003b3361780cb4c315ffc43917e503a1add7902f8",
+  "logs/50719148022_156507114027.log.gz": "c24aa5ad4684a2cfe6f2f9b8ddbc786ea379f74992f17548170df0ddf2f17095",
+  "logs/50719148022_156507114084.log.gz": "832db38ba771ea38ba836033a017c4a91a7677f283cfe59496d4597dd1b85890",
+  "logs/50719148022_156507114103.log.gz": "58207d72b16fbd5393a47d530f8a207fec218f9c9cd3ee0b66a0edce68da4e20",
+  "logs/50719148022_156507114138.log.gz": "d60b2ac4136a30b55e1c45988486cc74d9c16671bbbccd41af2d552333146a09",
+  "logs/50719148022_156507114147.log.gz": "477275676ebc78e59f510a2a19af827261f37a1b5c5189d1046cc54149f85f0e",
+  "logs/50719148022_156507114149.log.gz": "757a7ce1d52343c580ce4b049e043358ba48811e3fb93ef06b53881903ca94cf",
+  "logs/50719148022_156507114151.log.gz": "8ea9759cddef614d35e827127c4bd7f57d11545a49b6880039feaa03e4e065f0",
+  "logs/50719148022_156507478143.log.gz": "970350c8ad43cbbfc7b4a5632c4b5fa1483613bdbcd3dbbd7d334ae130befefa",
+  "logs/50720098926_156510092250.log.gz": "2ae729d444dff965d163ac9a867d243b3d2375691a4722906e7182aadd26ff7a",
+  "logs/50720098926_156510092437.log.gz": "3a23e9c9bad78ddf2ae190c7d8e52e007dcdd1334275ec5bf9a4b102664dcbd4",
+  "logs/50720098926_156510092511.log.gz": "a1f49b1efe6a512b57cfa86660d3352f0fb4e1ab22885bc4a306e2d1c620b158",
+  "logs/50720098926_156510092522.log.gz": "07206b155b99d328111410fdd9d8510683467d6058a385085b0b797a28376ecd",
+  "logs/50720098926_156510092566.log.gz": "b26b8ab771ab4b6a480a9d5b1839401cf9457f18eb1c24b606f2f2bf6aa0c9db",
+  "logs/50720098926_156510092573.log.gz": "ad0d4610b0c683399399220010023802b39748190d6bcf36bf29793b39b4a072",
+  "logs/50720098926_156510092587.log.gz": "0841d121cf3e65e758061619bfd149791d855409f3ff215e9e51ae9235c6b01f",
+  "logs/50720098926_156510092601.log.gz": "584645da424bcbd365fd51d7abd37ee02cdbd8abe000f58cce6604aeeceea698",
+  "logs/50720098926_156510092606.log.gz": "6c341c754c271ebc60b9d21d41e1700fbf3dba7876e61178da0e4892ae2ed8b5",
+  "logs/50720098926_156510092630.log.gz": "d55e312353015b1d01f46a2495e791be37795ba73f416f6660d2ba560b348fc0",
+  "logs/50720098926_156510092632.log.gz": "6950110f5ed404a862d8962e8767bb3c2f096725437a44ae1b1d3edb1b26cb31",
+  "logs/50720098926_156510092732.log.gz": "8cf0e7328c77f4ea96949a6a52073cb8278717c078075f4822f1c02cb4095cb8",
+  "logs/50720098926_156520024888.log.gz": "c399e550efff62654abfa07129a9f49db27de9808f5b5f23f1538d2dc7b2d88b",
+  "run_50718613710.json": "15b4ab15f2762ee06baf9b6d4293f6a3e10f216b04f0446b4cb2abc3bb4444c4",
+  "run_50719148022.json": "904284819784ae331fd5906f7e8753b66bdfe58804568d6abae09a31297481fc",
+  "run_50720098926.json": "827e5251f59ca73e5ecb65504599c888cdf023bfc0c85c38c019b09971544e22"
+ }
+}

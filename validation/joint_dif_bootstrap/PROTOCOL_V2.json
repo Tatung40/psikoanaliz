@@ -1,0 +1,90 @@
+{
+ "id": "JOINT_DIF_BOOTSTRAP_PILOT_V2",
+ "branch": "research/joint-dif-bootstrap-v2",
+ "parent_sha": "b51b12f8",
+ "committed_before_any_v2_draw": true,
+ "v1_classification": "Runs 50718613710, 50719148022, 50720098926 (protocol e78c3388, amendments ec85efb4, e48c39f4) are INCOMPLETE_EXPLORATORY / INFERENCE_WITHHELD / NO_CERTIFICATION_CLAIM; every V1 result is excluded from V2 inference and was not inspected; archived unread with hashes in validation-output/joint-dif-bootstrap-v1-archive/V1_ARCHIVE_MANIFEST.json (5.6666 job-hours).",
+ "environment": {
+  "python": "3.12.14",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "python_mirt": "1.2.0",
+  "pandas": "3.1.2"
+ },
+ "estimand": "unchanged from V1 PROTOCOL.json: 3PL joint 3-group Omnibus LR for studied item M3 and M7 separately (df=4), production fitting, box, GH61, anchors, tolerances",
+ "generator": "unchanged: DIF-free truth from archived row-44 3PL fit (guessing values kept, many on c=0); bootstrap from the fitted observed-data H0 exactly as estimated",
+ "chi_bar_square": "not justified (tested parameters interior; only nuisance c on the boundary): see V1 PROTOCOL.json",
+ "seed_namespace": {
+  "base": 20261221,
+  "protocol": 2,
+  "model_id": 3,
+  "cell_id": 1,
+  "family_id": 1
+ },
+ "seed_rule": "replication r: SeedSequence([20261221, 2, 3, 1, 1, r]); spawn(3): child 0 observed data, child 1/2 = M3/M7, each spawn(B) one child per bootstrap draw",
+ "seed_manifest": "validation/joint_dif_bootstrap/SEED_MANIFEST_V2.json",
+ "seed_manifest_sha256": "955cf31a2360d2ac9084b8ccf66bee9003ce4457c277834b74e4cb466fb4b061",
+ "scope": {
+  "model": "3PL",
+  "cell": "C1 (1200/400/400, archived impact, true c on boundary)",
+  "family": "Omnibus",
+  "studied": [
+   "M3",
+   "M7"
+  ],
+  "replications": 100
+ },
+ "replications": 100,
+ "B": 39,
+ "jobs": 10,
+ "reps_per_job": 10,
+ "max_workers": 4,
+ "p_boot": "(1 + #{LR* >= LR}) / (B + 1); failed bootstrap draw (refusal, unobserved category, nonconvergence, nonfinite LR) counts as LR* = +inf; no retry/redraw",
+ "p_chi2": "chi2.sf(LR, 4)",
+ "alpha": 0.05,
+ "holm_family": "per method: the 2 Omnibus tests of one replication; FWER = any Holm-adjusted p <= alpha",
+ "observed_failures": "observed refusal or nonconvergence: replication kept; all its tests are non-rejections",
+ "gates": {
+  "type1": "per item and method: exact CP95 contains alpha AND rate <= point_max",
+  "fwer": "CP95 lower <= alpha AND rate <= point_max",
+  "point_max": 0.075,
+  "note": "Falsification only (n=100; CP95 for 5/100 = [0.016, 0.113]): PASS cannot certify; FAIL falsifies the method in this cell"
+ },
+ "failure_rate_max": 0.02,
+ "termination": "Any CRASH or WATCHDOG after a V2 draw terminates V2 as INCOMPLETE; no rerun, replacement seed or amendment. Constraint violation or H0-generator violation (RuntimeError) is a CRASH.",
+ "budget": {
+  "remaining_job_hours": 8.33,
+  "basis": "14 h registered V1 budget minus 5.6666 job-hours used",
+  "expected": "per replication 3 + 2*39*2 = 159 fits; ~2.2 CPU-s per fit (local measurement on archived fixture, no V1 outcome) => ~350 CPU-s; with nproc workers (2 on private runners, 4 if available): 10 reps/job ~29 min (2 workers) or ~15 min (4) + ~3 min setup => expected 3.0-5.3 job-hours",
+  "worst_case": "10 jobs x 48-minute hard timeout = 8.0 job-hours (+ preflight 0.25 h) <= 8.33"
+ },
+ "watchdog_minutes_per_job": 44,
+ "job_timeout_minutes": 48,
+ "output_path": "validation-output/joint-dif-bootstrap-v2",
+ "evidence": "per job: reps.jsonl (one record per replication; status only printed in logs, outcomes not printed), ledger.jsonl (one record per bootstrap draw), job.json; directories created exclusively (never reused); aggregate_v2.py writes summary.json",
+ "execution_requires": "exact-SHA preflight success on this protocol commit's descendant AND explicit owner authorization; execution commit message must contain [v2-execute-authorized]",
+ "decisions": "p, Holm and Decision WITHHELD throughout",
+ "prohibited": [
+  "retry, redraw, replacement seeds",
+  "result-dependent amendments",
+  "threshold, estimand, bound, anchor, tolerance or failure-rule changes",
+  "use of V1 results",
+  "budget expansion",
+  "merge or release"
+ ],
+ "source_sha256": {
+  "validation/joint_dif_bootstrap/v2.py": "ac56ac41017fd795dfeaa03d0f0fce5ee608eb371e7cd039a77a0ad11020e5ad",
+  "validation/joint_dif_bootstrap/bootstrap.py": "e9d32954364e651cefb1e2dd1f5f78a80775370e5a34ed946abc407d2bda8ac4",
+  "validation/joint_dif_bootstrap/aggregate.py": "fdb3d9b46f01f5e8675e0dabdd171f2d3e3fc47126b0cf09fc33e202732a48c0",
+  "validation/joint_dif_bootstrap/aggregate_v2.py": "98083da629772b543644c985a9b0fae8b27e4a4202fb4ef664cd25cb2320e45d",
+  "validation/joint_dif_bootstrap/gate_v2.py": "3c184a8ca85c4df92c2d1556a26322a58dd7a7df3c263db0a338ff670f07a4cd",
+  "validation/joint_dif_bootstrap/PROTOCOL.json": "84a7597a040f00f098129e9aca5b8441e50397cae97c92b73da05ff8e2839951",
+  "validation/joint_dif_bootstrap/AMENDMENT_1.json": "7270db25033f7536b85050838918bf69f41b173914881585c35423462a4d163a",
+  "core/python_mirt_dif.py": "30a4c9de4e36a081860712e100bc4b43fd7762e7789347b2845ea9df75ca42ce",
+  "tests/test_joint_dif_bootstrap_v2.py": "9594d6dad9fb308fbbfb824fcaa135cfa1fb933e64c6d7913309df33671eea57",
+  "validation/evidence/python_mirt_dif_joint_305/baseline/python_coefficients.json": "c72a2beeff27b62f8018eabdc492be9407f4e75810eb7a96e8c7bba038c5bb2b",
+  "validation/evidence/python_mirt_dif_joint_305/baseline/data_binary.csv": "34e5d2a75906dbe5078af3f7481b60aeba3d3bc912cc4959f0ef70e042fa56cb",
+  ".github/workflows/joint-dif-bootstrap-v2.yml": "b5f60b58cfa673a9d55b68d8e2b02e5bdfdfcc832790014f58a0d29018044dfe",
+  "validation-output/joint-dif-bootstrap-v1-archive/V1_ARCHIVE_MANIFEST.json": "399ff0bb291e42d9a9eeea1e329c96aafb634f06a26a664476a80a39d01ba778"
+ }
+}
