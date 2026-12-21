@@ -1,0 +1,11 @@
+{
+ "id": "JOINT_DIF_BOOTSTRAP_PILOT_V1_AMENDMENT_1",
+ "committed_before_any_stochastic_draw": true,
+ "defect": "Run 50718613710 (SHA cddf2539) failed in every shard before the first random number: bootstrap.py passed the descriptive protocol text P['seed'] to numpy SeedSequence (ValueError: unrecognized seed string). No data set or bootstrap draw was generated; ledgers are empty.",
+ "seed_value": 20261221,
+ "change": "bootstrap.py reads the numeric seed 20261221 stated in PROTOCOL.json 'seed' text; seed schedule, B, estimand, generator, gates and everything else unchanged.",
+ "source_sha256": {
+  "validation/joint_dif_bootstrap/bootstrap.py": "7c06af70a02b5676c716ba857941040f4e574a35d01e9cbceeb68994e21b3f51",
+  "validation/joint_dif_bootstrap/aggregate.py": "fdb3d9b46f01f5e8675e0dabdd171f2d3e3fc47126b0cf09fc33e202732a48c0"
+ }
+}

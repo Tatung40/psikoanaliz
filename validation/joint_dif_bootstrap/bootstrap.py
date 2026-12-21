@@ -13,6 +13,7 @@ from mirt.multigroup.invariance import InvarianceSpec
 from core.python_mirt_dif import check_fit, _check_equal, _active_bounds, gate, holm
 
 HERE = Path(__file__).parent; P = json.loads((HERE / "PROTOCOL.json").read_text())
+SEED = json.loads((HERE / "AMENDMENT_1.json").read_text())["seed_value"]   # numeric form of the preregistered seed text
 SRC = Path("validation/evidence/python_mirt_dif_joint_305/baseline")
 ITEMS = [f"M{k}" for k in range(1, 13)]; STUDIED = P["studied"]; ANCHORS = [i for i in ITEMS if i not in STUDIED]
 GROUPS = ["reference", "F0", "F1"]; SIZES = P["group_sizes"]
@@ -79,7 +80,7 @@ def lr(free_fit, con_fit):
 
 
 def replicate(r, ledger, deadline):
-    ss = np.random.SeedSequence([P["seed"], r]); data_ss, *item_ss = ss.spawn(1 + len(STUDIED))
+    ss = np.random.SeedSequence([SEED, r]); data_ss, *item_ss = ss.spawn(1 + len(STUDIED))
     rec = dict(rep=r, status="ok", t0=time.process_time())
     x, g = generate(truth(), np.random.default_rng(data_ss))
     if not valid(x, g): rec.update(status="refusal: unobserved category"); return rec
