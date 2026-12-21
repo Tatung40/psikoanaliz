@@ -49,3 +49,12 @@ def test_joint_ui_projects_before_render_and_preserves_method_guide():
     assert not any(label in joint for label in ('CERTIFIED','VALIDATED','WITHHELD'))
     guide = (root/'docs/JOINT_DIF_POINTWISE_GUIDE.md').read_text(encoding='utf-8')
     assert 'M=2' in guide and 'M=6' in guide and 'sonlu örneklem' in guide.lower()
+
+
+def test_boundary_presentation_preserves_both_languages():
+    from ui.i18n import translate
+    for text in (b.METHOD,b.UNAVAILABLE,b.LIMITATIONS):
+        assert translate(text,'tr') == text
+        english = translate(text,'en')
+        assert english != text
+        assert not any(label in english for label in ('CERTIFIED','VALIDATED','WITHHELD'))
