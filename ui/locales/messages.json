@@ -16684,8 +16684,8 @@
     "en": "Run joint multigroup DIF"
   },
   "ui.e186b3f2606a": {
-    "tr": "Ortak çok gruplu DIF (3+ grup, araştırma önizlemesi)",
-    "en": "Joint multigroup DIF (3+ groups, research preview)"
+    "tr": "Ortak çok gruplu DIF (3+ grup)",
+    "en": "Joint multigroup DIF (3+ groups)"
   },
   "ui.22e07bae6bb5": {
     "tr": "RSM ortak DIF sonucu verilmez: public çok gruplu fabrika RSM desteklemiyor.",
@@ -16736,8 +16736,8 @@
     "en": "Archived R comparison is not evidence for new data. With missing diagnostics, p and Holm remain empty."
   },
   "ui.joint_pointwise.nonconvergence": {
-    "tr": "Kestirim yakınsamadı; güvenilir çıkarım hesaplanamadı.",
-    "en": "Estimation did not converge; reliable inference could not be calculated."
+    "tr": "Kestirim tamamlanamadığı için çıkarımsal sonuçlar hesaplanamadı.",
+    "en": "Inferential results could not be calculated because estimation was not completed."
   },
   "ui.joint_pointwise.scope": {
     "tr": "Sabit düzenli sıfır noktasında asimptotik konservatif çıkarım.",

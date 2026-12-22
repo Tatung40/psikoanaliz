@@ -39,9 +39,10 @@ edilebilirlik teoremi değildir; kayıtlı GH201 karşılaştırması sayısal t
 Operasyonel kontroller: başarılı yakınsama; sonlu olabilirlikler ve
 negatif olmayan imzalı LR; fiziksel native/common KKT ≤1e-5/kişi;
 pozitif eğrilik ve etkin artık bilgi; koşul sayısı ≤1e8; eğrilik kararlılığı
-≤.001; R/Python olabilirlik ve LR farkı ≤.001; latent fark ≤.005;
-parametre eşlemesi ≤1e-5; aynı veri, model, katsayı, kaynak ve ortam
-hash'leriyle bağlı bağımsız R karşılaştırması.
+≤.001; olabilirlik eşleme farkı ≤1e-5; aynı veri, model, katsayı,
+quadrature, kaynak ve ortam kimliği. Üretim Python çekirdeğinin aynı fiziksel
+noktalardaki olabilirlik, skor ve KKT aritmetiği, kaynak ve sürüme bağlı
+bağımsız R CI sertifikasıyla sınanır; bu sertifika kullanıcı verisini içermez.
 
 Gerçek model sınırları g=0 ve u=1 olabilir. Hesaplama kutusunun a=.1/5,
 |b|=6, g=.5 ve u=.5 duvarlarında sonuç verilmez. Yerel kovaryans ridge'i,
@@ -50,11 +51,12 @@ tekil bilgi, g≥u veya g=u=.5 düzleşmesi de sonucu engeller. Etkinlik için
 Negatif LR sıfıra kırpılmaz. Başarısız kontrollerden sonra başka bir p
 referansına geçilmez.
 
-Yeni kestirimler için aynı kestirime ait KKT, artık bilgi ve bağımsız R
-tanı kaydı gereklidir. Mevcut public mirt API'si bu kaydın tümünü üretmez;
-eksik kayıtta güvenilir p-değeri hesaplanamadığı açıklanır. Eski örneklerin
-R eşdeğerliği yeni veriye aktarılmaz. Üretim yolunda R modeli yeniden
-kestirilmez. Koşulları geçmiş veriye göre onaylayan bir seçilim iddiası yoktur.
+Yeni kestirimler için aynı kestirime ait fiziksel KKT, tam ve etkin artık
+bilgi ile değişmez kimlik kaydı gerekir. Eksik kayıtta güvenilir p-değeri
+hesaplanamadığı açıklanır. Kaynak/sürüm CI sertifikası sayısal çekirdeği
+doğrular; kullanıcının kestirimine ait tanıların yerine geçmez. Üretim yolunda
+R modeli yeniden kestirilmez. Koşulları geçmiş veriye göre onaylayan bir
+seçilim iddiası yoktur.
 
 ## Çoklu karşılaştırmalar ve raporlama
 
@@ -66,7 +68,10 @@ maksimum ve 1 üst sınırı uygulanır. Eksik üyeler kullanıcı tablosunda
 boş kalır. Sabit sonlu ailede bu işlem, keyfi bağımlılık altında noktasal
 asimptotik FWER kontrolünü korur.
 
-Rapor LR, df, p, Holm ve yöntemi gösterir. p değeri madde yanlılığının
+Ana sonuç tablosu LR, df, p ve Holm değerlerini gösterir. Motor, sürüm,
+geliştirme durumu, hash, satır bazında yakınsama veya tekrarlanan kestirim
+yöntemi normal tablo ve dışa aktarımlara taşınmaz; teknik ayrıntılar bu
+kılavuz ve yeniden üretilebilirlik kayıtlarında tutulur. p değeri madde yanlılığının
 kanıtı veya otomatik madde silme önerisi değildir. Arşivdeki 3PL 10/9
 ve 4PL 6/4 ham/Holm sayıları yalnız değişmez LR'lerin aritmetik regresyon
 kontrolüdür; tüm satırların yeni hesaplama-duvarı/aynı-kestirim tanılarından

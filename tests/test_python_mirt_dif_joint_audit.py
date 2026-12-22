@@ -107,17 +107,17 @@ def test_independent_probabilities_preserve_tails_and_reject_invalid_parameters(
     with pytest.raises(ValueError,match='thresholds'):logprob(('cum',1.,[0.,1.]),th,3)
 
 
-def test_joint_export_uses_natural_refusal_and_retains_provenance():
+def test_joint_export_uses_natural_refusal_without_internal_provenance():
     from reports.python_mirt_dif_joint_report import downloads
     meta=dict(Status='NOT CERTIFIED',Inference=False,R_evidence_scope='Fixtures only',Data_SHA256='abc',Limitations='WITHHELD')
     result=dict(metadata=meta,tables={'DIF':pd.DataFrame([dict(Item='=1+1',p_uncertified=np.nan,Holm_uncertified=np.nan,Decision='WITHHELD')])})
     b=downloads(result)
     for table in (pd.read_csv(io.BytesIO(b['csv'])),pd.read_excel(io.BytesIO(b['xlsx']))):
         assert table.p.isna().all() and table.Holm.isna().all() and 'Decision' not in table
-        assert table.Data_SHA256.eq('abc').all()
-        assert table.Explanation.str.contains('güvenilir p-değeri hesaplanamadı').all()
+        assert 'Data_SHA256' not in table and 'Explanation' not in table
     with zipfile.ZipFile(io.BytesIO(b['zip'])) as z:
-        assert json.loads(z.read('settings.json'))['Data_SHA256']=='abc'
+        settings=json.loads(z.read('settings.json'))
+        assert not {'Data_SHA256','Status','Engine','Inference','R_evidence_scope'} & set(settings)
         for name in ('settings.json','report.md','DIF.csv'):
             assert all(label.encode() not in z.read(name) for label in ('CERTIFIED','VALIDATED','WITHHELD'))
     with zipfile.ZipFile(io.BytesIO(b['xlsx'])) as z:

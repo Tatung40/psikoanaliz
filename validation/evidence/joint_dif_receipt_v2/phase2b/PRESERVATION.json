@@ -1,0 +1,74 @@
+{
+  "record_type": "AUTHORIZED_PRESERVATION_NOT_PARITY_CERTIFICATE",
+  "parent_sha": "338ebc5962061dc9daf2e6f70be22963b52395a2",
+  "verified_at_utc": "2026-12-22T05:07:08.355134+00:00",
+  "source_sha256": {
+    "core/joint_dif_cache.py": "82c23e4504e8ad2292fc2997b33e6d5acea50898eb98c11ea16b26945bf8b150",
+    "core/joint_dif_physical.py": "cbaa5415e40c9e3a44ffe8b64c6c533658d1a4fcb2837b890c387c5f117ca2fa",
+    "core/joint_dif_receipt.py": "5658eee785c922d168765a664d4f6846ca8b99c64bcecf82dcd651784c5413c2",
+    "tests/test_joint_receipt_cache.py": "382a9e7f0cbe162bfc841c5af0897d70b5874d376baaa2fcb4c7a410c22e4e70"
+  },
+  "original_FINAL_REPORT_sha256": "801e36bde76b59704b380abd453d8c3065b085a6e9e5ed1751a9c130f86506b2",
+  "tests": {
+    "command": "python -X utf8 -B -m pytest -q tests/test_joint_receipt_binding.py tests/test_joint_receipt_physical.py tests/test_joint_receipt_information.py tests/test_joint_receipt_cache.py tests/test_joint_boundary_pointwise.py tests/test_joint_boundary_archive.py tests/test_joint_boundary_public.py tests/test_joint_inference_fail_closed.py tests/test_joint_nrm_reconciliation.py",
+    "passed": 306,
+    "seconds": 166.31
+  },
+  "verification": "Exact preserved patch and source pins match the executed cold/warm evidence; all 16 cached/uncached payload pairs per model byte-identical; refusal classifications unchanged. No expensive benchmark rerun was needed to preserve unchanged code/evidence.",
+  "reconciliation": {
+    "exitstatus": 0,
+    "points": 64,
+    "max_lambda_difference": 1.60004010041348e-10,
+    "max_condition_relative_difference": 5.271492686525596e-09,
+    "native_loglik": 1.8189894035458565e-11,
+    "common_loglik": 3.637978807091713e-12,
+    "native_KKT_per_person": 1.4210851750586688e-16,
+    "common_KKT_per_person": 1.5987206895921044e-16
+  },
+  "measurements": [
+    {
+      "model": "3PL",
+      "state": "cold",
+      "cpu_seconds": 12.34375,
+      "wall_seconds": 25.193452200000138,
+      "peak_RSS_bytes": 184942592,
+      "incremental_peak_RSS_bytes": 79024128
+    },
+    {
+      "model": "3PL",
+      "state": "warm",
+      "cpu_seconds": 12.46875,
+      "wall_seconds": 28.987742600000274,
+      "peak_RSS_bytes": 194789376,
+      "incremental_peak_RSS_bytes": 0
+    },
+    {
+      "model": "4PL",
+      "state": "cold",
+      "cpu_seconds": 28.671875,
+      "wall_seconds": 57.80736270000034,
+      "peak_RSS_bytes": 181964800,
+      "incremental_peak_RSS_bytes": 75407360
+    },
+    {
+      "model": "4PL",
+      "state": "warm",
+      "cpu_seconds": 35.21875,
+      "wall_seconds": 47.63061750000088,
+      "peak_RSS_bytes": 196657152,
+      "incremental_peak_RSS_bytes": 0
+    }
+  ],
+  "three_PL_5_CPU_second_ceiling_met": false,
+  "render_performance_verified": false,
+  "parity_certificate_exists": false,
+  "production_activation": false,
+  "preserved": {
+    "parent_source_pins": 22,
+    "unrelated_dirty_entries": 37,
+    "historical_inventory_cells": 699,
+    "stopped_ledger_unchanged": true
+  },
+  "no_scientific_coordinate_stencil_quadrature_threshold_or_binding_weakened": true,
+  "numerical_caches_are_fresh_per_call": true
+}

@@ -12,10 +12,11 @@ KEY='python_mirt_dif_result'
 
 def render(data=None,item_cols=(),id_col=None,group_col=None):
     st.subheader('⚖️ Python mirt — DIF Analizleri')
-    st.warning('Çıkarımın kullanılabilirliği modele ve sayısal tanılara bağlıdır; ayrıntılar yöntem raporundadır.' if st.session_state.get('pmd_joint') else LIMITATION)
-    with st.expander('Doğrulanmış API destek matrisi'):
-        st.dataframe(support_matrix(),hide_index=True)
-        st.caption('RSM, Wald, c/u DIF, otomatik çapa seçimi ve ortak-serbest-a 1PL desteklenmiyor. RSM seçeneği kapalıdır.')
+    if not st.session_state.get('pmd_joint'):
+        st.warning(LIMITATION)
+        with st.expander('Doğrulanmış API destek matrisi'):
+            st.dataframe(support_matrix(),hide_index=True)
+            st.caption('RSM, Wald, c/u DIF, otomatik çapa seçimi ve ortak-serbest-a 1PL desteklenmiyor. RSM seçeneği kapalıdır.')
     uploaded=st.file_uploader('DIF verisi (CSV/XLSX); mevcut yükleme de kullanılabilir',type=['csv','xlsx'],key='pmd_file')
     if uploaded:
         try:
@@ -29,7 +30,7 @@ def render(data=None,item_cols=(),id_col=None,group_col=None):
     group=st.selectbox('Grup sütunu',candidates,index=candidates.index(group_col) if group_col in candidates else 0,key='pmd_group')
     levels=data[group].dropna().unique().tolist()
     if len(levels)<2:st.session_state.pop(KEY,None);st.error('En az iki grup düzeyi gerekli');return
-    if len(levels)>=3 and st.checkbox('Ortak çok gruplu DIF (3+ grup, araştırma önizlemesi)',key='pmd_joint'):
+    if len(levels)>=3 and st.checkbox('Ortak çok gruplu DIF (3+ grup)',key='pmd_joint'):
         _render_joint(data,group,levels,candidates,item_cols);return
     reference=st.selectbox('Referans grup',levels,key='pmd_reference')
     focal=st.selectbox('Odak grup',[v for v in levels if v!=reference],key='pmd_focal')
@@ -152,11 +153,11 @@ def _render_joint(data,group,levels,candidates,item_cols):
         except Exception as exc:st.session_state.pop(JOINT_KEY,None);st.error(f'Kestirim başarısız: {exc}');return
     if not saved:return
     from reports.python_mirt_dif_joint_report import public_result
+    converged=saved['result']['tables']['Fits'].Converged.all()
     result=public_result(saved['result']);tables=result['tables'];displayed(result)
-    if not tables['Fits'].Converged.all():st.error('Kestirim yakınsamadı; güvenilir çıkarım hesaplanamadı.')
-    for title,name in [('Omnibus ve ikili LR karşılaştırmaları','DIF'),('Model uyumu / yakınsama','Fits'),('Grup/kategori ön kontrolü','Categories'),('Doğrulanmış API destek matrisi','Support')]:
+    if not converged:st.error('Kestirim tamamlanamadığı için çıkarımsal sonuçlar hesaplanamadı.')
+    for title,name in [('Omnibus ve ikili LR karşılaştırmaları','DIF'),('Grup/kategori ön kontrolü','Categories')]:
         st.markdown('#### '+title);st.dataframe(tables[name].drop(columns=['Latent'],errors='ignore'),hide_index=True,use_container_width=True)
-    st.caption('Arşivdeki R karşılaştırması yeni veri için kanıt değildir. Eksik tanılarda p ve Holm boş bırakılır.')
     from reports.python_mirt_dif_joint_report import downloads as joint_downloads
     bundle=joint_downloads(saved['result'])
     for label,ext,mime in [('DIF — CSV','csv','text/csv'),('Tam rapor — XLSX','xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'),('Tüm sonuçlar — ZIP','zip','application/zip'),('Yöntem ve sınırlılıklar — Markdown','report','text/markdown')]:

@@ -143,7 +143,28 @@ def fit_evidence(fit, context, model):
         return None, 'INCOMPLETE_NUMERICAL_DIAGNOSTICS'
 
 
-def apply_boundary_inference(result, cache, designs):
+def _v2_pair_evidence(entry, design, row, model):
+    """Validate an already-produced V2 pair; never computes or repairs it."""
+    from core.joint_dif_receipt import diagnostic_reasons
+    try:
+        pair=entry.get('receipts') if isinstance(entry,dict) else None
+        if not isinstance(pair,tuple) or len(pair)!=2:return None,entry.get('error','V2_RECEIPT_MISSING') if isinstance(entry,dict) else 'V2_RECEIPT_MISSING'
+        docs=[r.document for r in pair]
+        if [d['hypothesis'] for d in docs]!=['H0','H1'] or docs[0]['pair_binding']!=docs[1]['pair_binding']:
+            return None,'V2_PAIR_BINDING'
+        reasons=[diagnostic_reasons(r) for r in pair]
+        if any(reasons):return None,';'.join(dict.fromkeys(x for group in reasons for x in group))
+        contrast=docs[0]['contrast'];d=int(contrast['d']);LR=float(docs[0]['diagnostics']['LR_signed'])
+        expected=(len(design['scope'])-1)*(2 if design['family']=='Omnibus' else 1)
+        if (contrast!=docs[1]['contrast'] or contrast['model']!=model or contrast['family']!=design['family'] or
+            contrast['item']!=design['item'] or contrast['groups']!=list(design['scope']) or
+            d!=expected or int(row['df'])!=d or float(row['LR'])!=LR or
+            docs[1]['diagnostics']['LR_signed']!=LR):return None,'V2_LR_OR_ROSTER'
+        return dict(LR=LR,d=d),''
+    except (KeyError,TypeError,ValueError,AttributeError):return None,'V2_INCOMPLETE_RECEIPT'
+
+
+def apply_boundary_inference(result, cache, designs, receipt_pairs=None):
     """Annotate existing fits only; absent receipts never trigger a refit/fallback."""
     meta, table = result['metadata'], result['tables']['DIF']
     model = meta['Model']
@@ -152,9 +173,15 @@ def apply_boundary_inference(result, cache, designs):
     registered = (model in NUISANCE_DIMENSIONS and len(meta['Items']) == 12 and
                   len(meta['Groups']) == 3 and len(meta['Studied']) == 2 and
                   set(meta['Anchors']) == set(meta['Items'])-set(meta['Studied']))
-    for idx, design in zip(table.index, designs):
+    for position,(idx, design) in enumerate(zip(table.index, designs)):
         reason = 'UNREGISTERED_DESIGN'; evidence = []
-        if registered:
+        if registered and receipt_pairs is not None:
+            entry=receipt_pairs[position] if position<len(receipt_pairs) else None
+            evidence,reason=_v2_pair_evidence(entry,design,table.loc[idx],model)
+            if evidence is not None:
+                table.loc[idx,'p']=p_boundary_upper_bound(evidence['LR'],evidence['d'],model)
+                table.loc[idx,'Method']=METHOD;table.loc[idx,'Reason']=METHOD;reason=''
+        elif registered:
             for free in (design['H0'], design['H1']):
                 key = (design['scope'], tuple(free[0]), tuple(free[1])); fit = cache[key]
                 context = {name:meta[name] for name in ('Model','Items','Anchors','Studied','Data_SHA256','max_iter','tol','n_quadpts')}

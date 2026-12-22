@@ -340,6 +340,8 @@ def analyze_joint(data,*,items,group,levels,model,anchors,studied,families=None,
     all groups. Omnibus G-group LR (df=(G-1)k) and all pairwise two-group LRs; Holm within each
     family over studied items (omnibus) and over items x pairs (pairwise). Decisions withheld."""
     import mirt
+    import time
+    analysis_start=time.perf_counter()
     from scipy.stats import chi2
     from mirt.multigroup.invariance import InvarianceSpec
     if model=='RSM':
@@ -413,6 +415,15 @@ def analyze_joint(data,*,items,group,levels,model,anchors,studied,families=None,
     result = dict(metadata=metadata,tables={'DIF':table,'Fits':pd.DataFrame(fitrows),'Categories':freq,
         'Support':pd.DataFrame([dict(Model=m,Families=', '.join(joint_families(m)) or 'WITHHELD') for m in MODELS+('RSM',)])},fits=cache)
     if model in ('3PL','4PL'):
+        designs=joint_design(items,anchors,studied,families,names)
+        from core.joint_dif_receipt import production_receipts
+        selected_groups=data.loc[data[group].isin(levels),group].to_numpy()
+        receipts=production_receipts(cache,designs,model=model,responses=x.to_numpy(int),
+            original_groups=selected_groups,item_order=items,original_levels=levels,
+            canonical_levels=names,category_labels=lab,anchors=anchors,settings=settings,
+            total_wall_seconds=time.perf_counter()-analysis_start)
         from core.joint_dif_boundary import apply_boundary_inference
-        result = apply_boundary_inference(result,cache,joint_design(items,anchors,studied,families,names))
+        # An explicit empty V2 roster keeps the new public p/Holm path disabled;
+        # it must never fall through to the legacy #307 diagnostic adapter.
+        result = apply_boundary_inference(result,cache,designs,receipt_pairs=[] if receipts is None else receipts)
     return result

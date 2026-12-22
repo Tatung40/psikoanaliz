@@ -184,3 +184,8 @@ tests/test_joint_recovery_integration.py
 tests/test_joint_boundary_pointwise.py
 tests/test_joint_boundary_archive.py
 tests/test_joint_boundary_public.py
+tests/test_joint_receipt_binding.py
+tests/test_joint_receipt_physical.py
+tests/test_joint_receipt_information.py
+tests/test_joint_receipt_cache.py
+tests/test_joint_parity_manifest.py
