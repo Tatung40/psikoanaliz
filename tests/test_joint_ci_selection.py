@@ -13,6 +13,7 @@ TARGETS = {
     'tests/test_joint_boundary_pointwise.py',
     'tests/test_joint_boundary_archive.py',
     'tests/test_joint_boundary_public.py',
+    'tests/test_joint_parity_manifest.py',
 }
 
 
@@ -22,7 +23,7 @@ def test_joint_inference_tests_selected_by_workflow_and_pr_suite():
     for name in TARGETS | {'core/joint_dif_inference.py','core/python_mirt_dif_rsm.py','core/joint_dif_boundary.py','tests/pr_suite.txt',
                            'validation/boundary_cone/**','validation/evidence/joint_dif_pointwise/**','docs/JOINT_DIF_POINTWISE_GUIDE.md'}:
         assert "- '"+name+"'" in triggers, name
-    job = workflow.split('  archived-audit:',1)[1].split('  paired:',1)[0]
+    job = workflow.split('  archived-audit:',1)[1].split('  pointwise-arithmetic:',1)[0]
     commands = [line.split('run:',1)[1].strip() for line in job.splitlines() if 'run: python -m pytest ' in line]
     assert len(commands)==1
     command = shlex.split(commands[0])

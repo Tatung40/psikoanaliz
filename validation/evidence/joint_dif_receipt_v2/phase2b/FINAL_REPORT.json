@@ -1,0 +1,816 @@
+{
+  "decision": "STOP_CPU_CEILING_NOT_MET",
+  "remote_head_unchanged": "338ebc5962061dc9daf2e6f70be22963b52395a2",
+  "commit_or_push": false,
+  "optimization_rounds": 1,
+  "tests": {
+    "existing_receipt": 222,
+    "existing_regression": 72,
+    "new_cache": 12,
+    "total_passed": 306
+  },
+  "reconciliation": {
+    "exitstatus": 0,
+    "points": 64,
+    "max_lambda_difference": 1.60004010041348e-10,
+    "max_condition_relative_difference": 5.271492686525596e-09,
+    "native_loglik": 1.8189894035458565e-11,
+    "common_loglik": 3.637978807091713e-12,
+    "native_KKT_per_person": 1.4210851750586688e-16,
+    "common_KKT_per_person": 1.5987206895921044e-16
+  },
+  "benchmark": [
+    {
+      "costs": {
+        "receipt_cpu_seconds": 12.34375,
+        "receipt_wall_seconds": 25.193452200000138,
+        "peak_RSS_bytes": 184942592,
+        "incremental_peak_RSS_bytes": 79024128,
+        "engineering_limits_met": false,
+        "total_fit_wall_not_measured": true,
+        "render_half_CPU_not_measured": true
+      },
+      "per_contrast": [
+        {
+          "h0": 48,
+          "h1": 47,
+          "cpu_seconds": 2.46875
+        },
+        {
+          "h0": 49,
+          "h1": 47,
+          "cpu_seconds": 1.46875
+        },
+        {
+          "h0": 56,
+          "h1": 55,
+          "cpu_seconds": 1.921875
+        },
+        {
+          "h0": 57,
+          "h1": 55,
+          "cpu_seconds": 1.28125
+        },
+        {
+          "h0": 64,
+          "h1": 63,
+          "cpu_seconds": 1.953125
+        },
+        {
+          "h0": 65,
+          "h1": 63,
+          "cpu_seconds": 1.03125
+        },
+        {
+          "h0": 72,
+          "h1": 71,
+          "cpu_seconds": 1.5
+        },
+        {
+          "h0": 73,
+          "h1": 71,
+          "cpu_seconds": 0.578125
+        }
+      ],
+      "refusals": {
+        "PARITY_MANIFEST_UNAVAILABLE": 16,
+        "INFORMATION_residual": 2,
+        "RESIDUAL_INFORMATION_OR_STABILITY": 2
+      },
+      "group_blocks": 54,
+      "full_point_matrices": 24,
+      "score_evaluations": 40,
+      "model": "3PL",
+      "state": "cold",
+      "native_quadpts": 61,
+      "common_quadpts": 201,
+      "scope": "12 archived coefficient points; 8 Uniform contrasts; no fits; fresh numeric caches per call",
+      "payload_sha256": [
+        "7e0f27c33d30f826c47490a7ef14629a84d82e724104117d1f7cf95f0d98566c",
+        "cd007e5b37a98db14d3e9801e7751c9152403d5b00a298e76f78807fe62f49e2",
+        "2b1307ac4e1e0ecb548d251866802ada0ae4ca0df4fa00a6209a9db098f63234",
+        "deff794a2a96f57a58873480909e5f98fd0e66a0a380c29ad0f5e1129c9909e2",
+        "8a77cdf05c886d157548f4e27848cd246ddafe5b89cc40396c69c7c09f28aaab",
+        "6ae8b1b5b19aae505457207d99e1fdf7ed819a5f8248e891102944617e9f7a03",
+        "5f208b56766992bc3cf9fb02d8754dd675d78a7313e842947e82a164685087f3",
+        "6b75e30142f813d5ca2d483c075c346eb5cdfb7608acd4155d73d795c545a3b4",
+        "2e1cbcd1bf3231477fd2ad0bd69861bd5bb9276d404c426af3267740a2768798",
+        "3832c1ba156f992535dfec29f493f4262629da5f5553f466555fec06d73967a2",
+        "8ecaf358001a08e9ff14ae28843ace6733e8658fcb7c7e951c0de2c75953df1c",
+        "4a43116c39492304b8e34634426b244bb37bb83541a7aa812d01a46de10ceef0",
+        "dcf870431933d509e864c88d502fe2af7ab46c1ccc3d85e7f38ef6c8255ea498",
+        "6c054e5d6d693dd78723e55d1371bed720ed1d95b68a647284d1e9c22c2baa36",
+        "a697d89bcb57694e2b263d0ceb95b9c9ce0d51ff7787cfa97e12363f70df4c62",
+        "69496c45bd6958493c36e8440217d2ff2ca3f08979470955d45b7d7db8d15d9d"
+      ]
+    },
+    {
+      "costs": {
+        "receipt_cpu_seconds": 12.46875,
+        "receipt_wall_seconds": 28.987742600000274,
+        "peak_RSS_bytes": 194789376,
+        "incremental_peak_RSS_bytes": 0,
+        "engineering_limits_met": false,
+        "total_fit_wall_not_measured": true,
+        "render_half_CPU_not_measured": true
+      },
+      "per_contrast": [
+        {
+          "h0": 48,
+          "h1": 47,
+          "cpu_seconds": 2.34375
+        },
+        {
+          "h0": 49,
+          "h1": 47,
+          "cpu_seconds": 1.46875
+        },
+        {
+          "h0": 56,
+          "h1": 55,
+          "cpu_seconds": 2.015625
+        },
+        {
+          "h0": 57,
+          "h1": 55,
+          "cpu_seconds": 0.78125
+        },
+        {
+          "h0": 64,
+          "h1": 63,
+          "cpu_seconds": 2.171875
+        },
+        {
+          "h0": 65,
+          "h1": 63,
+          "cpu_seconds": 1.453125
+        },
+        {
+          "h0": 72,
+          "h1": 71,
+          "cpu_seconds": 1.609375
+        },
+        {
+          "h0": 73,
+          "h1": 71,
+          "cpu_seconds": 0.5625
+        }
+      ],
+      "refusals": {
+        "PARITY_MANIFEST_UNAVAILABLE": 16,
+        "INFORMATION_residual": 2,
+        "RESIDUAL_INFORMATION_OR_STABILITY": 2
+      },
+      "group_blocks": 54,
+      "full_point_matrices": 24,
+      "score_evaluations": 40,
+      "model": "3PL",
+      "state": "warm",
+      "native_quadpts": 61,
+      "common_quadpts": 201,
+      "scope": "12 archived coefficient points; 8 Uniform contrasts; no fits; fresh numeric caches per call",
+      "payload_sha256": [
+        "7e0f27c33d30f826c47490a7ef14629a84d82e724104117d1f7cf95f0d98566c",
+        "cd007e5b37a98db14d3e9801e7751c9152403d5b00a298e76f78807fe62f49e2",
+        "2b1307ac4e1e0ecb548d251866802ada0ae4ca0df4fa00a6209a9db098f63234",
+        "deff794a2a96f57a58873480909e5f98fd0e66a0a380c29ad0f5e1129c9909e2",
+        "8a77cdf05c886d157548f4e27848cd246ddafe5b89cc40396c69c7c09f28aaab",
+        "6ae8b1b5b19aae505457207d99e1fdf7ed819a5f8248e891102944617e9f7a03",
+        "5f208b56766992bc3cf9fb02d8754dd675d78a7313e842947e82a164685087f3",
+        "6b75e30142f813d5ca2d483c075c346eb5cdfb7608acd4155d73d795c545a3b4",
+        "2e1cbcd1bf3231477fd2ad0bd69861bd5bb9276d404c426af3267740a2768798",
+        "3832c1ba156f992535dfec29f493f4262629da5f5553f466555fec06d73967a2",
+        "8ecaf358001a08e9ff14ae28843ace6733e8658fcb7c7e951c0de2c75953df1c",
+        "4a43116c39492304b8e34634426b244bb37bb83541a7aa812d01a46de10ceef0",
+        "dcf870431933d509e864c88d502fe2af7ab46c1ccc3d85e7f38ef6c8255ea498",
+        "6c054e5d6d693dd78723e55d1371bed720ed1d95b68a647284d1e9c22c2baa36",
+        "a697d89bcb57694e2b263d0ceb95b9c9ce0d51ff7787cfa97e12363f70df4c62",
+        "69496c45bd6958493c36e8440217d2ff2ca3f08979470955d45b7d7db8d15d9d"
+      ],
+      "uncached_costs": {
+        "receipt_cpu_seconds": 36.03125,
+        "receipt_wall_seconds": 79.37492049999946,
+        "peak_RSS_bytes": 194789376,
+        "incremental_peak_RSS_bytes": 88707072,
+        "engineering_limits_met": false,
+        "total_fit_wall_not_measured": true,
+        "render_half_CPU_not_measured": true
+      },
+      "all_payloads_identical": true,
+      "classifications_identical": true
+    },
+    {
+      "costs": {
+        "receipt_cpu_seconds": 28.671875,
+        "receipt_wall_seconds": 57.80736270000034,
+        "peak_RSS_bytes": 181964800,
+        "incremental_peak_RSS_bytes": 75407360,
+        "engineering_limits_met": true,
+        "total_fit_wall_not_measured": true,
+        "render_half_CPU_not_measured": true
+      },
+      "per_contrast": [
+        {
+          "h0": 80,
+          "h1": 79,
+          "cpu_seconds": 5.8125
+        },
+        {
+          "h0": 81,
+          "h1": 79,
+          "cpu_seconds": 3.390625
+        },
+        {
+          "h0": 88,
+          "h1": 87,
+          "cpu_seconds": 4.15625
+        },
+        {
+          "h0": 89,
+          "h1": 87,
+          "cpu_seconds": 2.34375
+        },
+        {
+          "h0": 96,
+          "h1": 95,
+          "cpu_seconds": 4.9375
+        },
+        {
+          "h0": 97,
+          "h1": 95,
+          "cpu_seconds": 2.015625
+        },
+        {
+          "h0": 104,
+          "h1": 103,
+          "cpu_seconds": 3.890625
+        },
+        {
+          "h0": 105,
+          "h1": 103,
+          "cpu_seconds": 1.9375
+        }
+      ],
+      "refusals": {
+        "PARITY_MANIFEST_UNAVAILABLE": 16,
+        "INFORMATION_residual": 6,
+        "RESIDUAL_INFORMATION_OR_STABILITY": 6,
+        "COMPUTATIONAL_WALL": 3,
+        "INFORMATION_native": 4,
+        "INFORMATION_common": 4
+      },
+      "group_blocks": 54,
+      "full_point_matrices": 24,
+      "score_evaluations": 40,
+      "model": "4PL",
+      "state": "cold",
+      "native_quadpts": 201,
+      "common_quadpts": 201,
+      "scope": "12 archived coefficient points; 8 Uniform contrasts; no fits; fresh numeric caches per call",
+      "payload_sha256": [
+        "c0e6ecf1ee6789bdba706103c368077f952a73817de403dd5794f06c8f734176",
+        "a12c4d3a425cc46a67a6e0151705820b332ca1b262c13f0295a57172921e045e",
+        "41e05c93431fd6827202edc1159eb5e21b7bc2ddbd9432a1e20fa1595579763b",
+        "2bd88c0e0e9522fa156503e811e1914bef44c5351c293936051a5a61af299a55",
+        "a99a036665dc6e2bf3a7bc72ec2cdda3cafe80ed1f31fec0a030585e8b4f3c66",
+        "d8ecd2e7e03fc1c4fbe770ac7fc49dcd34720bac6e8a7b843839582e17f5449a",
+        "667420fb67d805ce4d48f3155d2561e8be47b38e1ea1a83a68b7109fc15b4f42",
+        "1e0793dc51f0650231c9e1b37e3bd19f5bfce5af079331b5c15ea0d4df7a21ad",
+        "40e7bca980535c62b8de8fcce01cd73433714e8e7b369b0992cac30bd3f4c74c",
+        "2108dda2287417a8b7493610b1d3d02b88da7b8d2b10bc70ff3c59b039753b18",
+        "18417b43f6131766ca24d84d8957a098b5e8bafb617e9d94d3771474b75259b9",
+        "65181628813834978358a9f6dab1cb99b96caaf35fcca1c501536839da6a122e",
+        "ee10a7aed4708001f3f1cec2e724d4d02d334cd266757d43d880820ffb84ee3c",
+        "e4d848e0be60c46dab8e4563b893a9dc01470400a18f1aa25317d94308bf9d93",
+        "38edd95316b12a32ae34fb55d62180f626650d02a3ba9c4685895fa91295d9ea",
+        "15f9a05a8723390d615cb0ba93d524e6881615d1f17dc401f2ef46ded924e33d"
+      ]
+    },
+    {
+      "costs": {
+        "receipt_cpu_seconds": 35.21875,
+        "receipt_wall_seconds": 47.63061750000088,
+        "peak_RSS_bytes": 196657152,
+        "incremental_peak_RSS_bytes": 0,
+        "engineering_limits_met": true,
+        "total_fit_wall_not_measured": true,
+        "render_half_CPU_not_measured": true
+      },
+      "per_contrast": [
+        {
+          "h0": 80,
+          "h1": 79,
+          "cpu_seconds": 7.953125
+        },
+        {
+          "h0": 81,
+          "h1": 79,
+          "cpu_seconds": 4.0625
+        },
+        {
+          "h0": 88,
+          "h1": 87,
+          "cpu_seconds": 5.90625
+        },
+        {
+          "h0": 89,
+          "h1": 87,
+          "cpu_seconds": 2.875
+        },
+        {
+          "h0": 96,
+          "h1": 95,
+          "cpu_seconds": 5.546875
+        },
+        {
+          "h0": 97,
+          "h1": 95,
+          "cpu_seconds": 2.8125
+        },
+        {
+          "h0": 104,
+          "h1": 103,
+          "cpu_seconds": 3.9375
+        },
+        {
+          "h0": 105,
+          "h1": 103,
+          "cpu_seconds": 1.875
+        }
+      ],
+      "refusals": {
+        "PARITY_MANIFEST_UNAVAILABLE": 16,
+        "INFORMATION_residual": 6,
+        "RESIDUAL_INFORMATION_OR_STABILITY": 6,
+        "COMPUTATIONAL_WALL": 3,
+        "INFORMATION_native": 4,
+        "INFORMATION_common": 4
+      },
+      "group_blocks": 54,
+      "full_point_matrices": 24,
+      "score_evaluations": 40,
+      "model": "4PL",
+      "state": "warm",
+      "native_quadpts": 201,
+      "common_quadpts": 201,
+      "scope": "12 archived coefficient points; 8 Uniform contrasts; no fits; fresh numeric caches per call",
+      "payload_sha256": [
+        "c0e6ecf1ee6789bdba706103c368077f952a73817de403dd5794f06c8f734176",
+        "a12c4d3a425cc46a67a6e0151705820b332ca1b262c13f0295a57172921e045e",
+        "41e05c93431fd6827202edc1159eb5e21b7bc2ddbd9432a1e20fa1595579763b",
+        "2bd88c0e0e9522fa156503e811e1914bef44c5351c293936051a5a61af299a55",
+        "a99a036665dc6e2bf3a7bc72ec2cdda3cafe80ed1f31fec0a030585e8b4f3c66",
+        "d8ecd2e7e03fc1c4fbe770ac7fc49dcd34720bac6e8a7b843839582e17f5449a",
+        "667420fb67d805ce4d48f3155d2561e8be47b38e1ea1a83a68b7109fc15b4f42",
+        "1e0793dc51f0650231c9e1b37e3bd19f5bfce5af079331b5c15ea0d4df7a21ad",
+        "40e7bca980535c62b8de8fcce01cd73433714e8e7b369b0992cac30bd3f4c74c",
+        "2108dda2287417a8b7493610b1d3d02b88da7b8d2b10bc70ff3c59b039753b18",
+        "18417b43f6131766ca24d84d8957a098b5e8bafb617e9d94d3771474b75259b9",
+        "65181628813834978358a9f6dab1cb99b96caaf35fcca1c501536839da6a122e",
+        "ee10a7aed4708001f3f1cec2e724d4d02d334cd266757d43d880820ffb84ee3c",
+        "e4d848e0be60c46dab8e4563b893a9dc01470400a18f1aa25317d94308bf9d93",
+        "38edd95316b12a32ae34fb55d62180f626650d02a3ba9c4685895fa91295d9ea",
+        "15f9a05a8723390d615cb0ba93d524e6881615d1f17dc401f2ef46ded924e33d"
+      ],
+      "uncached_costs": {
+        "receipt_cpu_seconds": 103.46875,
+        "receipt_wall_seconds": 162.27752260000034,
+        "peak_RSS_bytes": 196657152,
+        "incremental_peak_RSS_bytes": 90460160,
+        "engineering_limits_met": false,
+        "total_fit_wall_not_measured": true,
+        "render_half_CPU_not_measured": true
+      },
+      "all_payloads_identical": true,
+      "classifications_identical": true
+    }
+  ],
+  "profile": {
+    "costs": {
+      "receipt_cpu_seconds": 10.484375,
+      "receipt_wall_seconds": 27.746588699999847,
+      "peak_RSS_bytes": 158916608,
+      "incremental_peak_RSS_bytes": 52998144,
+      "engineering_limits_met": false,
+      "total_fit_wall_not_measured": true,
+      "render_half_CPU_not_measured": true
+    },
+    "per_contrast": [
+      {
+        "h0": 48,
+        "h1": 47,
+        "cpu": 2.140625
+      },
+      {
+        "h0": 49,
+        "h1": 47,
+        "cpu": 1.125
+      },
+      {
+        "h0": 56,
+        "h1": 55,
+        "cpu": 1.609375
+      },
+      {
+        "h0": 57,
+        "h1": 55,
+        "cpu": 0.8125
+      },
+      {
+        "h0": 64,
+        "h1": 63,
+        "cpu": 1.453125
+      },
+      {
+        "h0": 65,
+        "h1": 63,
+        "cpu": 0.953125
+      },
+      {
+        "h0": 72,
+        "h1": 71,
+        "cpu": 1.40625
+      },
+      {
+        "h0": 73,
+        "h1": 71,
+        "cpu": 0.703125
+      }
+    ],
+    "refusals": {
+      "PARITY_MANIFEST_UNAVAILABLE": 16,
+      "INFORMATION_residual": 2,
+      "RESIDUAL_INFORMATION_OR_STABILITY": 2
+    },
+    "group_blocks": 54,
+    "profile": [
+      {
+        "file": "C:\\Users\\90505\\psikoanaliz\\tools\\pr305-receipt-v2\\core\\joint_dif_physical.py",
+        "line": 154,
+        "function": "kkt",
+        "primitive_calls": 24,
+        "calls": 24,
+        "self_cpu": 0.0,
+        "cumulative_cpu": 0.046875
+      },
+      {
+        "file": "C:\\Users\\90505\\psikoanaliz\\tools\\pr305-receipt-v2\\core\\joint_dif_physical.py",
+        "line": 298,
+        "function": "information_metrics",
+        "primitive_calls": 40,
+        "calls": 40,
+        "self_cpu": 0.0,
+        "cumulative_cpu": 0.0
+      },
+      {
+        "file": "C:\\Users\\90505\\psikoanaliz\\tools\\pr305-receipt-v2\\core\\joint_dif_physical.py",
+        "line": 388,
+        "function": "efficient_residual",
+        "primitive_calls": 16,
+        "calls": 16,
+        "self_cpu": 0.0,
+        "cumulative_cpu": 0.0
+      },
+      {
+        "file": "C:\\Users\\90505\\psikoanaliz\\tools\\pr305-receipt-v2\\core\\joint_dif_physical.py",
+        "line": 334,
+        "function": "assemble",
+        "primitive_calls": 72,
+        "calls": 72,
+        "self_cpu": 0.0,
+        "cumulative_cpu": 0.015625
+      },
+      {
+        "file": "C:\\Users\\90505\\psikoanaliz\\tools\\pr305-receipt-v2\\core\\joint_dif_physical.py",
+        "line": 122,
+        "function": "value_score",
+        "primitive_calls": 80,
+        "calls": 80,
+        "self_cpu": 0.0,
+        "cumulative_cpu": 0.23437500000000003
+      },
+      {
+        "file": "C:\\Users\\90505\\psikoanaliz\\tools\\pr305-receipt-v2\\core\\joint_dif_receipt.py",
+        "line": 219,
+        "function": "fit_diagnostics",
+        "primitive_calls": 16,
+        "calls": 16,
+        "self_cpu": 0.0,
+        "cumulative_cpu": 3.296875
+      },
+      {
+        "file": "C:\\Users\\90505\\psikoanaliz\\tools\\pr305-receipt-v2\\core\\joint_dif_physical.py",
+        "line": 322,
+        "function": "group_blocks",
+        "primitive_calls": 72,
+        "calls": 72,
+        "self_cpu": 0.0,
+        "cumulative_cpu": 8.96875
+      },
+      {
+        "file": "C:\\Users\\90505\\psikoanaliz\\tools\\pr305-receipt-v2\\core\\joint_dif_physical.py",
+        "line": 40,
+        "function": "group_value_score",
+        "primitive_calls": 180,
+        "calls": 180,
+        "self_cpu": 0.15625,
+        "cumulative_cpu": 0.23437500000000003
+      },
+      {
+        "file": "C:\\Users\\90505\\psikoanaliz\\tools\\pr305-receipt-v2\\core\\joint_dif_physical.py",
+        "line": 209,
+        "function": "many",
+        "primitive_calls": 54,
+        "calls": 54,
+        "self_cpu": 4.75,
+        "cumulative_cpu": 8.921875
+      },
+      {
+        "file": "C:\\Users\\90505\\psikoanaliz\\tools\\pr305-receipt-v2\\core\\joint_dif_physical.py",
+        "line": 257,
+        "function": "finite_information",
+        "primitive_calls": 54,
+        "calls": 54,
+        "self_cpu": 0.03125,
+        "cumulative_cpu": 8.953125
+      },
+      {
+        "file": "C:\\Users\\90505\\psikoanaliz\\tools\\pr305-receipt-v2\\core\\joint_dif_receipt.py",
+        "line": 146,
+        "function": "make_receipt",
+        "primitive_calls": 16,
+        "calls": 16,
+        "self_cpu": 0.0,
+        "cumulative_cpu": 0.046875
+      },
+      {
+        "file": "C:\\Users\\90505\\psikoanaliz\\tools\\pr305-receipt-v2\\core\\joint_dif_receipt.py",
+        "line": 124,
+        "function": "binding_context",
+        "primitive_calls": 32,
+        "calls": 32,
+        "self_cpu": 0.0,
+        "cumulative_cpu": 0.0
+      },
+      {
+        "file": "C:\\Users\\90505\\psikoanaliz\\tools\\pr305-receipt-v2\\core\\joint_dif_receipt.py",
+        "line": 78,
+        "function": "engine_identity",
+        "primitive_calls": 9,
+        "calls": 9,
+        "self_cpu": 0.046875,
+        "cumulative_cpu": 0.875
+      },
+      {
+        "file": "C:\\Users\\90505\\psikoanaliz\\tools\\pr305-receipt-v2\\core\\joint_dif_receipt.py",
+        "line": 23,
+        "function": "canonical",
+        "primitive_calls": 344,
+        "calls": 114213,
+        "self_cpu": 0.15625,
+        "cumulative_cpu": 0.25
+      },
+      {
+        "file": "C:\\Users\\90505\\psikoanaliz\\tools\\pr305-receipt-v2\\core\\joint_dif_physical.py",
+        "line": 351,
+        "function": "embedded_h0_chart",
+        "primitive_calls": 8,
+        "calls": 8,
+        "self_cpu": 0.0,
+        "cumulative_cpu": 0.0
+      },
+      {
+        "file": "C:\\Users\\90505\\psikoanaliz\\tools\\pr305-receipt-v2\\core\\joint_dif_receipt.py",
+        "line": 241,
+        "function": "pair_receipts",
+        "primitive_calls": 8,
+        "calls": 8,
+        "self_cpu": 0.0,
+        "cumulative_cpu": 10.203125
+      },
+      {
+        "file": "C:\\Users\\90505\\psikoanaliz\\tools\\pr305-receipt-v2\\core\\joint_dif_receipt.py",
+        "line": 181,
+        "function": "point_identity",
+        "primitive_calls": 40,
+        "calls": 40,
+        "self_cpu": 0.0,
+        "cumulative_cpu": 0.03125
+      },
+      {
+        "file": "C:\\Users\\90505\\psikoanaliz\\tools\\pr305-receipt-v2\\core\\joint_dif_receipt.py",
+        "line": 48,
+        "function": "packed",
+        "primitive_calls": 328,
+        "calls": 328,
+        "self_cpu": 0.0,
+        "cumulative_cpu": 0.23437500000000003
+      },
+      {
+        "file": "C:\\Users\\90505\\psikoanaliz\\tools\\pr305-receipt-v2\\core\\joint_dif_receipt.py",
+        "line": 52,
+        "function": "digest",
+        "primitive_calls": 312,
+        "calls": 312,
+        "self_cpu": 0.0,
+        "cumulative_cpu": 0.21875
+      }
+    ]
+  },
+  "profile_breakdown": {
+    "costs": {
+      "receipt_cpu_seconds": 11.828125,
+      "receipt_wall_seconds": 24.812010999999984,
+      "peak_RSS_bytes": 159309824,
+      "incremental_peak_RSS_bytes": 53616640,
+      "engineering_limits_met": false,
+      "total_fit_wall_not_measured": true,
+      "render_half_CPU_not_measured": true
+    },
+    "per_contrast": [
+      {
+        "h0": 48,
+        "h1": 47,
+        "cpu": 2.640625
+      },
+      {
+        "h0": 49,
+        "h1": 47,
+        "cpu": 1.34375
+      },
+      {
+        "h0": 56,
+        "h1": 55,
+        "cpu": 1.78125
+      },
+      {
+        "h0": 57,
+        "h1": 55,
+        "cpu": 1.015625
+      },
+      {
+        "h0": 64,
+        "h1": 63,
+        "cpu": 2.015625
+      },
+      {
+        "h0": 65,
+        "h1": 63,
+        "cpu": 0.828125
+      },
+      {
+        "h0": 72,
+        "h1": 71,
+        "cpu": 1.359375
+      },
+      {
+        "h0": 73,
+        "h1": 71,
+        "cpu": 0.640625
+      }
+    ],
+    "refusals": {
+      "PARITY_MANIFEST_UNAVAILABLE": 16,
+      "INFORMATION_residual": 2,
+      "RESIDUAL_INFORMATION_OR_STABILITY": 2
+    },
+    "group_blocks": 54,
+    "nested_cpu_seconds": {
+      "source_engine_hashing": 0.28125,
+      "canonical_serialization_binding": 0.046875,
+      "value_score_native": 0.015625,
+      "group_derivatives_native": 2.5625,
+      "full_information_assembly": 0.03125,
+      "stability_and_eigenchecks": 0.0,
+      "Schur_profiling": 0.0,
+      "value_score_common": 0.1875,
+      "group_derivatives_common": 8.578125,
+      "KKT_native": 0.0,
+      "own_information_native": 0.953125,
+      "KKT_common": 0.0625,
+      "own_information_common": 2.765625
+    },
+    "calls": {
+      "source_engine_hashing": 9,
+      "canonical_serialization_binding": 328,
+      "value_score_native": 40,
+      "group_derivatives_native": 36,
+      "full_information_assembly": 72,
+      "stability_and_eigenchecks": 40,
+      "Schur_profiling": 16,
+      "value_score_common": 40,
+      "group_derivatives_common": 36,
+      "KKT_native": 12,
+      "own_information_native": 28,
+      "KKT_common": 12,
+      "own_information_common": 28
+    }
+  },
+  "profile_call_edges": {
+    "information_metrics": [
+      {
+        "caller": "efficient_residual",
+        "calls": 16,
+        "self_cpu": 0.0,
+        "cumulative_cpu": 0.0
+      },
+      {
+        "caller": "fit_diagnostics",
+        "calls": 24,
+        "self_cpu": 0.0,
+        "cumulative_cpu": 0.0
+      }
+    ],
+    "efficient_residual": [
+      {
+        "caller": "pair_receipts",
+        "calls": 16,
+        "self_cpu": 0.0,
+        "cumulative_cpu": 0.0
+      }
+    ],
+    "value_score": [
+      {
+        "caller": "kkt",
+        "calls": 24,
+        "self_cpu": 0.0,
+        "cumulative_cpu": 0.046875
+      },
+      {
+        "caller": "fit_diagnostics",
+        "calls": 24,
+        "self_cpu": 0.0,
+        "cumulative_cpu": 0.109375
+      },
+      {
+        "caller": "pair_receipts",
+        "calls": 32,
+        "self_cpu": 0.0,
+        "cumulative_cpu": 0.078125
+      }
+    ],
+    "group_blocks": [
+      {
+        "caller": "pair_receipts",
+        "calls": 16,
+        "self_cpu": 0.0,
+        "cumulative_cpu": 5.859375
+      },
+      {
+        "caller": "information",
+        "calls": 56,
+        "self_cpu": 0.0,
+        "cumulative_cpu": 3.109375
+      }
+    ],
+    "many": [
+      {
+        "caller": "finite_information",
+        "calls": 54,
+        "self_cpu": 4.75,
+        "cumulative_cpu": 8.921875
+      }
+    ],
+    "finite_information": [
+      {
+        "caller": "group_blocks",
+        "calls": 54,
+        "self_cpu": 0.03125,
+        "cumulative_cpu": 8.953125
+      }
+    ],
+    "information": [
+      {
+        "caller": "fit_diagnostics",
+        "calls": 24,
+        "self_cpu": 0.0,
+        "cumulative_cpu": 3.125
+      },
+      {
+        "caller": "pair_receipts",
+        "calls": 32,
+        "self_cpu": 0.0,
+        "cumulative_cpu": 0.0
+      }
+    ]
+  },
+  "source_sha256": {
+    "core/joint_dif_cache.py": "82c23e4504e8ad2292fc2997b33e6d5acea50898eb98c11ea16b26945bf8b150",
+    "core/joint_dif_physical.py": "cbaa5415e40c9e3a44ffe8b64c6c533658d1a4fcb2837b890c387c5f117ca2fa",
+    "core/joint_dif_receipt.py": "5658eee785c922d168765a664d4f6846ca8b99c64bcecf82dcd651784c5413c2",
+    "tests/test_joint_receipt_cache.py": "382a9e7f0cbe162bfc841c5af0897d70b5874d376baaa2fcb4c7a410c22e4e70"
+  },
+  "candidate_root": "C:\\Users\\90505\\psikoanaliz\\tools\\pr305-receipt-v2",
+  "bottleneck": "Distinct full two-scale physical-information stencils: posterior normalization and full score aggregation, especially moving GH201. Existing reuse leaves 54 distinct group-point/objective builds; no information direction or cross block was omitted.",
+  "smallest_further_optimization": "A compiled posterior/score stencil kernel retaining both scales, all directions, quadrature and floating-point operation/reduction order. Bitwise equivalence and new timings would be required; not implemented.",
+  "ceiling_assessment": "5 CPU seconds is not achieved or operationally realistic for this measured NumPy finite-difference implementation. This is not a hardware-independent impossibility proof.",
+  "warm_RSS_caveat": "Incremental RSS is the increase of the process peak watermark after an uncached engineering reference call; zero does not mean zero memory allocation. Cold values and total process peaks are separately retained.",
+  "limits_caveat": "Local archived-point engineering measurements, not Render or end-to-end fitting. 4PL historical native quadrature is GH201, not a substitute for measuring GH61 production.",
+  "no_fit_draw_bootstrap_pilot_CI_PR_activation_merge_or_historical_mutation": true,
+  "preserved": {
+    "parent_pins": 22,
+    "historical_inventory_cells": 699,
+    "stopped_ledger_unchanged": true,
+    "root_dirty_entries": 37
+  }
+}

@@ -18,17 +18,24 @@ def test_eligible_public_fields_and_internal_record_unchanged():
     r['tables']['DIF']['p_uncertified'] = np.nan
     original = r['tables']['DIF'].copy(deep=True)
     p = public_result(r)
-    assert {'LR','df','p','Holm','Method'} <= set(p['tables']['DIF'])
+    assert {'LR','df','p','Holm'} <= set(p['tables']['DIF'])
     assert p['tables']['DIF'].p.notna().all()
-    assert p['metadata']['Data_SHA256'] == r['metadata']['Data_SHA256']
-    assert not {'Decision','p_uncertified','Numerical_reason'} & set(p['tables']['DIF'])
+    assert not {'Decision','p_uncertified','Numerical_reason','Converged','Method','Engine','Status','Data_SHA256'} & set(p['tables']['DIF'])
+    assert not {'Engine','Status','Data_SHA256','Python','Boundary_protocol_commit'} & set(p['metadata'])
     pd.testing.assert_frame_equal(original,r['tables']['DIF'])
     out = downloads(r)
+    direct_csv=out['csv'].decode('utf-8-sig')
+    assert not any(label in direct_csv for label in ('CERTIFIED','VALIDATED','WITHHELD','EXPERIMENTAL','Engine','Converged','Method'))
+    book=pd.ExcelFile(io.BytesIO(out['xlsx']))
+    exported=pd.read_excel(book,'DIF')
+    assert not {'Converged','Method','Engine','Status','Data_SHA256'} & set(exported)
+    assert list(exported[['LR','df','p','Holm']].columns)==['LR','df','p','Holm']
     with zipfile.ZipFile(io.BytesIO(out['zip'])) as z:
         for name in ('report.md','settings.json','DIF.csv'):
             text = z.read(name).decode('utf-8-sig')
-            assert not any(label in text for label in ('CERTIFIED','VALIDATED','WITHHELD'))
-        assert json.loads(z.read('settings.json'))['Boundary_m'] == 24
+            assert not any(label in text for label in ('CERTIFIED','VALIDATED','WITHHELD','EXPERIMENTAL'))
+        settings=json.loads(z.read('settings.json'))
+        assert not {'Engine','Status','Data_SHA256','Python','Boundary_m'} & set(settings)
 
 
 def test_failed_diagnostics_do_not_expose_descriptive_p_as_inference():
@@ -37,7 +44,7 @@ def test_failed_diagnostics_do_not_expose_descriptive_p_as_inference():
     r['tables']['DIF']['Holm_uncertified'] = .00002
     p = public_result(r)
     assert p['tables']['DIF'].p.isna().all() and p['tables']['DIF'].Holm.isna().all()
-    assert p['tables']['DIF'].Explanation.eq(b.UNAVAILABLE).all()
+    assert 'Explanation' not in p['tables']['DIF']
 
 
 def test_joint_ui_projects_before_render_and_preserves_method_guide():
@@ -47,6 +54,7 @@ def test_joint_ui_projects_before_render_and_preserves_method_guide():
     joint = source.split("JOINT_KEY=",1)[1]
     assert "result=public_result(saved['result'])" in joint
     assert not any(label in joint for label in ('CERTIFIED','VALIDATED','WITHHELD'))
+    assert 'araştırma önizlemesi' not in joint and "('Model uyumu / yakınsama','Fits')" not in joint
     guide = (root/'docs/JOINT_DIF_POINTWISE_GUIDE.md').read_text(encoding='utf-8')
     assert 'M=2' in guide and 'M=6' in guide and 'sonlu örneklem' in guide.lower()
 

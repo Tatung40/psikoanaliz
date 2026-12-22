@@ -705,6 +705,16 @@
           "Additive pointwise conservative joint 3PL/4PL envelope under frozen proof; same-fit numerical receipts required; no estimator or two-group change."
         ],
         "evidence_impact": "Historical two-group bytes reconstruct exactly; all historical hashes and 699 statuses remain unchanged. No uniform or finite-sample claim."
+      },
+      {
+        "from_sha256": "db3f5c6c03efadf9c08d152e1d89433fb0fc2f12",
+        "to_sha256": "3defab0a4eb535626c31a82db4b126e022d086dd",
+        "digest": "git blob (sha1)",
+        "branch": "codex/joint-dif-production-receipt-v2",
+        "changes": [
+          "Add guarded V2 same-call receipt production to joint 3PL/4PL analysis; activation remains off by default and the two-group route is unchanged."
+        ],
+        "evidence_impact": "Exact registered reversal preserves the original two-group bytes. Historical evidence, thresholds, hashes and the 699-status inventory remain unchanged."
       }
     ],
     "ui/python_mirt_dif_view.py": [
@@ -728,6 +738,16 @@
           "Joint public projection uses ordinary report fields and natural refusal wording; legacy two-group path unchanged."
         ],
         "evidence_impact": "Exact reversal preserves baseline two-group bytes; no estimator, historical evidence or 699 status change."
+      },
+      {
+        "from_sha256": "7faa7f0ff066ae61cf72321a10ac1c6d6a8de688",
+        "to_sha256": "10f996d5c7ba88e28e59a60b904cbcc34d760f44",
+        "digest": "git blob (sha1)",
+        "branch": "codex/joint-dif-production-receipt-v2",
+        "changes": [
+          "Simplify joint DIF public presentation to scientific result tables and natural failure messaging; keep technical details in the guide and preserve the legacy two-group route."
+        ],
+        "evidence_impact": "Presentation-only reversal preserves baseline two-group bytes; no estimator, gate, historical evidence or 699 status change."
       }
     ]
   }

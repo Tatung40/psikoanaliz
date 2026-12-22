@@ -1,0 +1,84 @@
+{
+  "record_type": "PHASE2_LOCAL_ENGINEERING_NOT_PARITY_CERTIFICATE",
+  "protocol_commit": "f2427b8d0a2e239cf31fb101dbec5459ef572c40",
+  "historical_references": 64,
+  "full_dimension_maps_verified": 48,
+  "maxima": {
+    "native_loglik": 1.8189894035458565e-11,
+    "common_loglik": 3.637978807091713e-12,
+    "native_KKT_per_person": 1.2079219223438357e-16,
+    "common_KKT_per_person": 1.5987206895921044e-16,
+    "historical_inactive_face_lambda_difference": 1.60004010041348e-10,
+    "historical_inactive_face_condition_relative_difference": 5.271492686525596e-09
+  },
+  "information_reconciliation_scope": "64 original-point common full information matrices compared in the archived inactive-face chart; never labelled efficient residual information",
+  "profiling_scope": "48 exact H1/embedded-H0 maps; full rank; eta=d+m with all 12/24 genuine asymptotes; full cross-information retained; phi profiled with solve",
+  "tests": {
+    "receipt_binding_physical_information": 222,
+    "preserved_boundary_failclosed_NRM": 72,
+    "local_copy_repair": "Two public-path tests initially lacked an unchanged parent guide; restored exact pinned guide, both passed. No source fix."
+  },
+  "timing_scope": "One session per model, 12 archived points / 8 Uniform contrasts; includes point creation, engine/source hashing, native/common own and embedded-H0 information and immutable pair receipts. No fit. Models measured sequentially in one process; 4PL incremental RSS has a warmed baseline.",
+  "timing": [
+    {
+      "model": "3PL",
+      "native_quadpts": 61,
+      "common_quadpts": 201,
+      "cpu_seconds": 18.375,
+      "wall_seconds": 22.94518960000005,
+      "peak_RSS_bytes": 167792640,
+      "incremental_peak_RSS_bytes": 52731904,
+      "cpu_limit_seconds": 5,
+      "hard_local_limits_met": false,
+      "reasons": {
+        "PARITY_MANIFEST_UNAVAILABLE": 16,
+        "INFORMATION_residual": 2,
+        "RESIDUAL_INFORMATION_OR_STABILITY": 2
+      }
+    },
+    {
+      "model": "4PL",
+      "native_quadpts": 201,
+      "common_quadpts": 201,
+      "cpu_seconds": 36.0,
+      "wall_seconds": 45.769109100000605,
+      "peak_RSS_bytes": 169496576,
+      "incremental_peak_RSS_bytes": 1703936,
+      "cpu_limit_seconds": 45,
+      "hard_local_limits_met": true,
+      "reasons": {
+        "PARITY_MANIFEST_UNAVAILABLE": 16,
+        "INFORMATION_residual": 6,
+        "RESIDUAL_INFORMATION_OR_STABILITY": 6,
+        "COMPUTATIONAL_WALL": 3,
+        "INFORMATION_native": 4,
+        "INFORMATION_common": 4
+      }
+    }
+  ],
+  "limits": {
+    "incremental_RSS_bytes": 100663296,
+    "total_RSS_bytes": 419430400
+  },
+  "platform": "Windows-11-10.0.22631-SP0",
+  "source_sha256": {
+    "core/joint_dif_physical.py": "0a47e09c1f19cccd7fb9a2638c0108c6f5f69b81845be91f5cea796496d15b96",
+    "core/joint_dif_receipt.py": "48e3f11d701bb568f56011895650278fcab0e6e2b5393f09ce084a37427681af",
+    "tests/test_joint_receipt_information.py": "518c8e47d0f2273fe90bd20ec1837f52682f9534184c70d84f482a93785b636e"
+  },
+  "blockers": [
+    "3PL receipt CPU exceeds 5 seconds; no scientific calculation or gate was weakened",
+    "No CI parity workflow, parity manifest or end-to-end activation is authorized or implemented",
+    "No Render half-CPU, total fit wall/CPU or receipt-to-fit overhead measurement; no end-to-end fit performed",
+    "Archived inactive-face information agreement does not imply full or efficient-residual positivity; actual refusals retained",
+    "4PL historical native GH201 timings do not establish default GH61 production cost"
+  ],
+  "public_inference": "p and Holm remain empty; production API/UI/report path unchanged",
+  "preserved": {
+    "protocol_sha256": "6b0de9c81a819125904b9b010467acb18746120d37f8c1d2396acb6f4a88f7ee",
+    "inventory_699_sha256": "4aab5dc2e680a0e20895d921f2bb7b25fb8e61d574860749c18e16f310dcf913",
+    "stopped_pilot_ledger_sha256": "363987fb6ea40b5e61fd364208df01547af710967ad820313c1d3c87b8c7c246",
+    "unrelated_root_dirty_entries": 37
+  },
+  "no_fit_draw_bootstrap_pilot_PR_merge": true
+}

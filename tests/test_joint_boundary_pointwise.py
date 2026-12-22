@@ -130,6 +130,29 @@ def test_pipeline_uses_stored_lr_df_and_no_alternative_after_gate_failure():
         assert out.p.isna().all() and out.Holm.isna().all()
 
 
+def test_v2_receipt_pairs_drive_fixed_family_holm_without_legacy_fields(monkeypatch):
+    from types import SimpleNamespace
+    from core import joint_dif_receipt as receipt
+    r,cache,designs=result_and_cache()
+    entries=[]
+    for design,row in zip(designs,r['tables']['DIF'].to_dict('records')):
+        contrast=dict(model='4PL',family=design['family'],item=design['item'],
+                      groups=list(design['scope']),d=4,m=24,scope=list(design['scope']))
+        diagnostics={'LR_signed':float(row['LR'])}
+        pair=tuple(SimpleNamespace(document=dict(hypothesis=h,pair_binding='pair-'+design['item'],
+                    contrast=contrast,diagnostics=diagnostics)) for h in ('H0','H1'))
+        entries.append(dict(receipts=pair,error=''))
+    monkeypatch.setattr(receipt,'diagnostic_reasons',lambda value:[])
+    out=b.apply_boundary_inference(r,cache,designs,receipt_pairs=entries)['tables']['DIF']
+    expected=np.array([b.p_boundary_upper_bound(60.,4,'4PL')]*2)
+    assert np.allclose(out.p,expected) and np.allclose(out.Holm,expected*2)
+    entries[1]=dict(receipts=None,error='ENGINEERING_LIMIT')
+    r,cache,designs=result_and_cache()
+    out=b.apply_boundary_inference(r,cache,designs,receipt_pairs=entries)['tables']['DIF']
+    assert np.isfinite(out.p.iloc[0]) and np.isnan(out.p.iloc[1])
+    assert out.Holm.iloc[0]==min(1,2*out.p.iloc[0]) and np.isnan(out.Holm.iloc[1])
+
+
 def test_missing_member_keeps_a_planned_one_slot():
     assert np.allclose(planned_holm([.03,1.],2),[.06,1.])
     assert np.allclose(planned_holm([.01,.04,1.,1.,1.,1.],6)[:2],[.06,.2])
