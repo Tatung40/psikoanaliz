@@ -69,7 +69,10 @@ def test_3pl_4pl_page_renders_curves_with_policy_columns(model):
     assert not any("eşleştirme hatası" in e.value for e in at.error)
     assert len(at.get("plotly_chart")) >= 3
     table = next(d.value for d in at.dataframe if "Sınırdaki parametre" in d.value.columns)
-    assert set(table["Kestirim"]) == {"MAP"} and set(table["Kullanım durumu"]) == {"not_supported"}  # N = 600 < 1000
+    # The engine still applies MAP and the N=600 usage gate internally; repeated method and
+    # developer-status fields are deliberately absent from the ordinary result table.
+    assert "Kestirim" not in table.columns and "Kullanım durumu" not in table.columns
+    assert len(table) == k and {"Madde", "Sınırdaki parametre"} <= set(table.columns)
 
 
 def test_evidence_note_is_model_specific_and_matches_stored_coverage():
