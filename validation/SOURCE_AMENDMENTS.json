@@ -695,6 +695,16 @@
           "Fixture-scoped 3PL V4 and 4PL V5/V6 numerical status only; 32/32 recovered; all joint inference remains WITHHELD. Estimators and two-group source unchanged."
         ],
         "evidence_impact": "Additive reversal reconstructs original two-group bytes; immutable recovery evidence imported with original Git blob and SHA-256 hashes. No inference certification or 699 inventory changes."
+      },
+      {
+        "from_sha256": "f2baeae605e7d699c2b03db240b2df160fefe29b",
+        "to_sha256": "db3f5c6c03efadf9c08d152e1d89433fb0fc2f12",
+        "digest": "git blob (sha1)",
+        "branch": "codex/joint-dif-pointwise-conservative-lr",
+        "changes": [
+          "Additive pointwise conservative joint 3PL/4PL envelope under frozen proof; same-fit numerical receipts required; no estimator or two-group change."
+        ],
+        "evidence_impact": "Historical two-group bytes reconstruct exactly; all historical hashes and 699 statuses remain unchanged. No uniform or finite-sample claim."
       }
     ],
     "ui/python_mirt_dif_view.py": [
@@ -708,6 +718,16 @@
           "PR #305 independent audit: exact additive reversal refreshed; original R-compatible Holm preserved, fixture-scoped disclosures and export/reference-selection corrections, as applicable. Original two-group bytes preserved."
         ],
         "evidence_impact": "Exact registered additions reverse to the original two-group blob. No new scientific source equivalence claimed; historical 699 statuses unchanged. Current added code requires its own audit and recovery evidence."
+      },
+      {
+        "from_sha256": "e0b13c590dd2f40d84461bd9f1ad2683987ad0c1",
+        "to_sha256": "7faa7f0ff066ae61cf72321a10ac1c6d6a8de688",
+        "digest": "git blob (sha1)",
+        "branch": "codex/joint-dif-pointwise-conservative-lr",
+        "changes": [
+          "Joint public projection uses ordinary report fields and natural refusal wording; legacy two-group path unchanged."
+        ],
+        "evidence_impact": "Exact reversal preserves baseline two-group bytes; no estimator, historical evidence or 699 status change."
       }
     ]
   }

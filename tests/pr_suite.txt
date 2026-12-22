@@ -181,3 +181,6 @@ tests/test_joint_ci_selection.py
 tests/test_joint_pilot_infrastructure.py
 tests/test_recovery_v4.py
 tests/test_joint_recovery_integration.py
+tests/test_joint_boundary_pointwise.py
+tests/test_joint_boundary_archive.py
+tests/test_joint_boundary_public.py

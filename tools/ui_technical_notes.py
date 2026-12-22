@@ -64,7 +64,7 @@ def build():
                 if t:
                     notes += [(node.lineno, s) for s in removed(t, node.func.attr)]
         if notes:
-            parts.append(f"\n## {f.relative_to(ROOT)}\n")
+            parts.append(f"\n## {f.relative_to(ROOT).as_posix()}\n")
             seen = set()
             for _, s in sorted(notes):
                 if s not in seen:
@@ -77,5 +77,5 @@ if __name__ == "__main__":
     text = build()
     if "--check" in sys.argv:
         sys.exit(0 if OUT.read_text(encoding="utf-8") == text else "docs/UI_TECHNICAL_NOTES.md is stale")
-    OUT.write_text(text, encoding="utf-8")
+    OUT.write_text(text, encoding="utf-8", newline="\n")
     print(OUT, text.count("\n- "))

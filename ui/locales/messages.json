@@ -16710,5 +16710,45 @@
   "ui.d23a4d6f2e7c": {
     "tr": "DIF aileleri",
     "en": "DIF families"
+  },
+  "ui.joint_pointwise.method": {
+    "tr": "Asimptotik konservatif sınır düzeltmeli LR",
+    "en": "Pointwise asymptotically conservative boundary-adjusted LR"
+  },
+  "ui.joint_pointwise.unavailable": {
+    "tr": "Bu veri ve model koşullarında güvenilir p-değeri hesaplanamadı.",
+    "en": "A reliable p-value could not be calculated under these data and model conditions."
+  },
+  "ui.joint_pointwise.limitations": {
+    "tr": "Yöntem, sabit ve düzenli bir sıfır hipotezi noktasında asimptotik ve konservatiftir. Karışım gerçek sıfır dağılımı olarak ileri sürülmez. Sonlu örneklemde kesinlik, zayıf tanımlanabilirliğe karşı tekdüze geçerlik veya global optimum güvencesi sağlamaz. Genuine g=0/u=1 yüzleri ile hesaplama kutusunun duvarları ayrı tutulur. Koşullar ve sayısal tanılar ayrıntılı yöntem kılavuzunda açıklanır.",
+    "en": "The method is asymptotic and conservative at a fixed regular null parameter. The mixture is not asserted to be the true null distribution. It provides no finite-sample exactness, uniform validity under weak identification, or global-optimum guarantee. Genuine g=0/u=1 faces are distinguished from computational-box walls. Assumptions and numerical diagnostics are explained in the detailed method guide."
+  },
+  "ui.joint_pointwise.availability": {
+    "tr": "Çıkarımın kullanılabilirliği modele ve sayısal tanılara bağlıdır; ayrıntılar yöntem raporundadır.",
+    "en": "Availability of inference depends on the model and numerical diagnostics; details are in the method report."
+  },
+  "ui.joint_pointwise.description": {
+    "tr": "3PL/4PL için uygun tanılarda noktasal asimptotik konservatif sınır düzeltmesi kullanılır. Diğer durumlarda çıkarım sağlanmaz.",
+    "en": "For 3PL/4PL, a pointwise asymptotically conservative boundary adjustment is used when diagnostics permit. Inference is unavailable otherwise."
+  },
+  "ui.joint_pointwise.archive": {
+    "tr": "Arşivdeki R karşılaştırması yeni veri için kanıt değildir. Eksik tanılarda p ve Holm boş bırakılır.",
+    "en": "Archived R comparison is not evidence for new data. With missing diagnostics, p and Holm remain empty."
+  },
+  "ui.joint_pointwise.nonconvergence": {
+    "tr": "Kestirim yakınsamadı; güvenilir çıkarım hesaplanamadı.",
+    "en": "Estimation did not converge; reliable inference could not be calculated."
+  },
+  "ui.joint_pointwise.scope": {
+    "tr": "Sabit düzenli sıfır noktasında asimptotik konservatif çıkarım.",
+    "en": "Asymptotically conservative inference at a fixed regular null parameter."
+  },
+  "ui.joint_pointwise.reference_scope": {
+    "tr": "Kayıtlı örneklerdeki R karşılaştırması yeni veri için kanıt değildir.",
+    "en": "R comparisons on registered fixtures are not evidence for new data."
+  },
+  "ui.joint_pointwise.report_title": {
+    "tr": "# Ortak çok gruplu DIF\n\n",
+    "en": "# Joint multigroup DIF\n\n"
   }
 }

@@ -410,5 +410,9 @@ def analyze_joint(data,*,items,group,levels,model,anchors,studied,families=None,
         Limitations='NOT CERTIFIED. 3PL/4PL/NRM numerical p/Holm withheld by default; NRM common GH201 KKT fails the fixed gate in archived rows 185/192. Any contrast with an active physical bound is withheld; a validation override never enables inference. '
         'No inference, size/power/anchor-robustness calibration, multigroup SE or global-optimum guarantee. '
         'Anchors assumed invariant. Python optimizer bounds apply. NRM codes have no success order.')
-    return dict(metadata=metadata,tables={'DIF':table,'Fits':pd.DataFrame(fitrows),'Categories':freq,
+    result = dict(metadata=metadata,tables={'DIF':table,'Fits':pd.DataFrame(fitrows),'Categories':freq,
         'Support':pd.DataFrame([dict(Model=m,Families=', '.join(joint_families(m)) or 'WITHHELD') for m in MODELS+('RSM',)])},fits=cache)
+    if model in ('3PL','4PL'):
+        from core.joint_dif_boundary import apply_boundary_inference
+        result = apply_boundary_inference(result,cache,joint_design(items,anchors,studied,families,names))
+    return result
