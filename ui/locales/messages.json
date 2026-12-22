@@ -1,4 +1,12 @@
 {
+  "presentation.engine_version": {
+    "tr": "Motor sürümü",
+    "en": "Engine version"
+  },
+  "presentation.runtime": {
+    "tr": "Çalışma zamanı",
+    "en": "Runtime"
+  },
   "dif.group.reference": {
     "tr": "Referans",
     "en": "Reference"
