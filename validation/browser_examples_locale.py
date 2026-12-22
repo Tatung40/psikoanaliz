@@ -179,7 +179,7 @@ def run(out):
             assert panel.evaluate("el => el.open"),(locale,label)
         warning=("Bu sonuç betimsel olarak yorumlanmalıdır; çıkarımsal karar için kullanılmamalıdır."
                  if locale=="tr" else "This result should be interpreted descriptively; it should not be used for inferential decisions.")
-        page.get_by_text(warning,exact=True).filter(visible=True).first.wait_for(state="visible",timeout=30000)
+        assert page.get_by_text(warning,exact=True).count()==0
     def check_docx(page,locale,out):
         import docx
         label="2PL Akademik Rapor" if locale=="tr" else "2PL Academic Report"
