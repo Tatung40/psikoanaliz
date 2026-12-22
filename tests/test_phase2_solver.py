@@ -79,7 +79,7 @@ def test_legacy_ui_applies_real_cap_and_invalidates_settings():
     out=at.session_state['python_mirt_experimental_results']['1PL']['fit']
     assert out.solver_settings==dict(max_iter=1,tol=1e-12,n_quadpts=31)
     assert out.fit.n_iterations==1 and not out.fit.converged
-    assert any('Yineleme' in d.value.columns for d in at.dataframe)  # result panel (diagnostics table) rendered
+    assert any('yakınsa' in str(e.value).lower() for e in at.error)  # natural failure notice remains
     at.number_input(key=prefix+'_n_quadpts').set_value(41).run()
     assert not at.exception
-    assert not any('Yineleme' in d.value.columns for d in at.dataframe)  # old result panel not rendered.
+    assert not any('yakınsa' in str(e.value).lower() for e in at.error)  # stale failure notice not rendered.
