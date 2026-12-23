@@ -60,7 +60,7 @@ def generate(folder):
     probability=float(max(crosscheck['maximum_p_difference'],crosscheck['maximum_holm_difference'],crosscheck['maximum_critical_difference']))
     engine=engine_identity(reuse=False);engine.pop('parity_manifest_id',None)
     payload={'schema':SCHEMA,'status':'PASS',
-      'runtime':{k:engine[k] for k in ('python','numpy','scipy','mirt','pandas','platform')},
+      'runtime':{k:engine[k] for k in ('python','python_build','numpy','scipy','mirt','pandas','platform')},
       'package_records':engine['package_records'],'source_sha256':engine['source_sha256'],
       'limits':dict(maximum_probability_difference=1e-12,maximum_loglik_difference=1e-8,maximum_LR_difference=1e-7,maximum_kkt_per_person_difference=1e-5),
       'evidence':dict(references=64,arithmetic_rows=48,critical_roots=18,r_runtime={'R':'4.6.1','mirt':'1.48'},
