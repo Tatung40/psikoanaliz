@@ -105,8 +105,9 @@ def test_actual_ui_gpcm_bifactor_flow():
     at.selectbox(key='md_model').set_value(list(advr.BIFACTOR_MODELS)[1]).run(); assert not at.exception
     at.text_input(key='md_groups_4').set_value(','.join(map(str, g))).run(); assert not at.exception
     at.button(key='md_run').click().run(); assert not at.exception
-    assert any('betimsel olarak yorumlanmalıdır' in i.value for i in notes(at))   # uncertified result keeps a short label
-    assert at.get('download_button')
+    public_notes = [i.value for i in notes(at)]
+    assert not any('betimsel olarak yorumlanmalıdır' in value for value in public_notes)
+    assert at.get('download_button')  # successful current result remains downloadable
 
 
 def test_grm_bifactor_default_profile_never_claims_agreement_and_actual_docx(monkeypatch):
