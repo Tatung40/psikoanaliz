@@ -164,7 +164,6 @@ def test_v2_receipt_pairs_drive_fixed_family_holm_without_legacy_fields(monkeypa
     expected=np.array([b.p_boundary_upper_bound(60.,4,'4PL')]*2)
     assert np.allclose(out.p,expected) and np.allclose(out.Holm,expected*2)
     entries[1]=dict(receipts=None,error='ENGINEERING_LIMIT')
-    r,cache,designs=result_and_cache()
     out=b.apply_boundary_inference(r,cache,designs,receipt_pairs=entries)['tables']['DIF']
     assert np.isfinite(out.p.iloc[0]) and np.isnan(out.p.iloc[1])
     assert out.Holm.iloc[0]==min(1,2*out.p.iloc[0]) and np.isnan(out.Holm.iloc[1])
