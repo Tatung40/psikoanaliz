@@ -17,10 +17,10 @@ jobs:
       matrix:
         include:
           - label: CRAN-4.3-25
-            source: https://cran.r-project.org/src/contrib/Archive/TAM/TAM_4.3-25.tar.gz
+            repo: https://cloud.r-project.org
             expected: 4.3.25
           - label: runiverse-4.4-2
-            source: https://alexanderrobitzsch.r-universe.dev/src/contrib/TAM_4.4-2.tar.gz
+            repo: https://alexanderrobitzsch.r-universe.dev
             expected: 4.4.2
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -37,7 +37,7 @@ jobs:
       - name: Install pinned TAM
         shell: Rscript {0}
         run: |
-          install.packages(\n            c("Rcpp","RcppArmadillo","CDM"),\n            repos=c("https://alexanderrobitzsch.r-universe.dev","https://cloud.r-project.org")\n          )\n          install.packages("${{ matrix.source }}",repos=NULL,type="source")
+          install.packages(\n            c("Rcpp","RcppArmadillo","CDM"),\n            repos=c("https://alexanderrobitzsch.r-universe.dev","https://cloud.r-project.org")\n          )\n          install.packages("TAM",repos=c("${{ matrix.repo }}","https://cloud.r-project.org"))
           stopifnot(as.character(packageVersion("TAM"))=="${{ matrix.expected }}")
       - name: Run minimal fixed-beta check
         run: |
