@@ -12,7 +12,9 @@ def context():
     y=np.array([[0,1],[1,0]],dtype=np.int64);g=np.array(['R','F'],dtype=object)
     return dict(call_id='engineering-call-1',hypothesis='H0',contrast=dict(model='3PL',family='Uniform',scope=['R','F'],item='M3',groups=['R','F'],d=1,m=12),
         inputs=dict(data_sha256=digest(y),group_vector_sha256=digest(g),original_levels=['R','F'],category_labels=[0,1],reference_group='R',anchor_map={'M1':'all'},equality_map={'M3':['R','F']},bounds_spec={'a':[.1,5]},quadrature=dict(scheme='native',n_quadpts=61,nodes_hash='nodes',weights_hash='weights',theta_limits=None)),
-        engine=dict(python='engineering',numpy='engineering',scipy='engineering',mirt='engineering',source_sha256={'kernel':'source'},parity_manifest_id=None),
+        engine=dict(python='engineering',python_build='engineering',numpy='engineering',scipy='engineering',
+                    mirt='engineering',pandas='engineering',platform='engineering',
+                    source_sha256={'kernel':'source'},parity_manifest_id=None),
         fit=dict(coefficient_hash_physical=digest(np.array([1.,0.,0.])),latent_hash=digest(np.array([0.,1.])),loglik=-3.,n_parameters=3,converged=False,iterations=0,feasible=True,computational_walls=[],genuine_faces=['g=0'],optimizer_termination='no optimizer used in this identity fixture',start_policy='not a fitted point'),pair_binding='pair1')
 
 
