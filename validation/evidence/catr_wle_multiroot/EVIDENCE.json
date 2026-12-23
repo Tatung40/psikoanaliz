@@ -1,0 +1,49 @@
+{
+  "schema": "catr_wle_multiroot_evidence/1",
+  "status": "PASS",
+  "source_commit": "dc5f1c60e7dd587b5e1c2e6ef69c8fbc5d55c8ba",
+  "workflow_run": {
+    "id": 51352565464,
+    "url": "https://github.com/Tatung40/psikoanaliz/actions/runs/51352565464",
+    "conclusion": "success"
+  },
+  "artifact": {
+    "id": 17670843270,
+    "name": "catr-wle-multiroot-r433-catr317",
+    "output_sha256": "f639752e3da570c5292197134dd461a6c076f1b0c7cacce771f9d452a9943cfb"
+  },
+  "environment": {
+    "R": "4.3.3",
+    "catR": "3.17",
+    "platform": "x86_64-pc-linux-gnu",
+    "os": "Ubuntu 26.04.1 LTS"
+  },
+  "response": [
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0
+  ],
+  "independent_roots": [
+    -0.8727589347364,
+    0.377195150045959,
+    0.684835015953275
+  ],
+  "thetaEst": {
+    "full_interval": -0.872759282084693,
+    "left_interval": -0.8727620184932993,
+    "middle_interval": 0.3771884928884359,
+    "right_interval": 0.684833348651355
+  },
+  "maximum_absolute_root_discrepancy": 0.0000066571575227,
+  "tolerance": 0.0001,
+  "classification": "Verified silent selection of one scalar among multiple sign-changing Warm-WLE roots; numerical root accuracy itself is not defective."
+}
