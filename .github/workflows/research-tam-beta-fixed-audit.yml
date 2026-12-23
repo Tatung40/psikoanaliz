@@ -1,0 +1,53 @@
+name: Research TAM fixed-beta initialization audit
+
+on:
+  push:
+    branches: [audit/upstream-docs-outreach]
+    paths:
+      - '.github/workflows/research-tam-beta-fixed-audit.yml'
+      - 'validation/upstream_audit/tam_beta_fixed_initialization_reproducer.R'
+
+permissions:
+  contents: read
+
+jobs:
+  tam-beta-fixed:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: CRAN-4.3-25
+            source: https://cran.r-project.org/src/contrib/Archive/TAM/TAM_4.3-25.tar.gz
+            expected: 4.3.25
+          - label: runiverse-4.4-2
+            source: https://alexanderrobitzsch.r-universe.dev/src/contrib/TAM_4.4-2.tar.gz
+            expected: 4.4.2
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.6.1'
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: 'any::jsonlite'
+          cache-version: 1
+      - name: Install pinned TAM
+        shell: Rscript {0}
+        run: |
+          install.packages("${{ matrix.source }}",repos=NULL,type="source")
+          stopifnot(as.character(packageVersion("TAM"))=="${{ matrix.expected }}")
+      - name: Run minimal fixed-beta check
+        run: |
+          mkdir -p validation-output/tam-beta-fixed
+          Rscript validation/upstream_audit/tam_beta_fixed_initialization_reproducer.R \
+            validation-output/tam-beta-fixed/${{ matrix.label }}.json 2>&1 |
+            tee validation-output/tam-beta-fixed/${{ matrix.label }}.log
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tam-beta-fixed-${{ matrix.label }}
+          path: validation-output/tam-beta-fixed
+          if-no-files-found: error
