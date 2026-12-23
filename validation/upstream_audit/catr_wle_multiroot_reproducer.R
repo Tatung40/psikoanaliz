@@ -1,4 +1,5 @@
 # Frozen catR 3.17 reproducer: multiple roots of the 4PL Warm-WLE equation.
+options(digits=16)
 suppressPackageStartupMessages(library(catR))
 stopifnot(as.character(packageVersion("catR")) == "3.17")
 
