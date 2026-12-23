@@ -16758,5 +16758,25 @@
   "ui.joint_pointwise.report_title": {
     "tr": "# Ortak çok gruplu DIF\n\n",
     "en": "# Joint multigroup DIF\n\n"
+  },
+  "ui.joint_pointwise.public_nonconvergence": {
+    "tr": "Kestirim tamamlanamadığı için sonuçlar hesaplanamadı.",
+    "en": "Results could not be calculated because estimation was not completed."
+  },
+  "ui.joint_pointwise.public_unavailable": {
+    "tr": "Bu analizde güvenilir p değerleri hesaplanamadı. LR sonuçları karşılaştırma amacıyla sunulmuştur; anlamlılık yorumu yapılmamalıdır.",
+    "en": "Reliable p-values could not be calculated for this analysis. LR results are shown for comparison only and should not be interpreted for significance."
+  },
+  "report.joint_dif.title": {
+    "tr": "Ortak çok gruplu DIF",
+    "en": "Joint multigroup DIF"
+  },
+  "report.joint_dif.numeric": {
+    "tr": "Sayısal sonuçlar",
+    "en": "Numerical results"
+  },
+  "report.joint_dif.method": {
+    "tr": "Yöntem ve açıklamalar",
+    "en": "Method and explanations"
   }
 }
