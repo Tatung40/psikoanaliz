@@ -55,8 +55,8 @@ conditional uniformity for fixed known geometry.
 
 Protocol and algebra check:
 
-- https://github.com/Tatung40/psikoanaliz/blob/main/validation/boundary_cone/CONDITIONAL_CALIBRATION_RESEARCH_PROTOCOL.md
-- https://github.com/Tatung40/psikoanaliz/blob/main/validation/evidence/conditional_cone/FIXED_GEOMETRY_ALGEBRA.md
+- https://github.com/Tatung40/psikoanaliz/blob/572f386f3bef02349003086616a1f70ab3728290/validation/boundary_cone/CONDITIONAL_CALIBRATION_RESEARCH_PROTOCOL.md
+- https://github.com/Tatung40/psikoanaliz/blob/572f386f3bef02349003086616a1f70ab3728290/validation/evidence/conditional_cone/FIXED_GEOMETRY_ALGEBRA.md
 
 The scope restriction is essential: this does not justify replacing \(R,K\)
 with information geometry estimated from the same responses, nor does it
