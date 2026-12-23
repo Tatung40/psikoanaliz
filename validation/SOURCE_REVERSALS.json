@@ -179,6 +179,10 @@
     [
       "    st.warning('Çıkarımın kullanılabilirliği modele ve sayısal tanılara bağlıdır; ayrıntılar yöntem raporundadır.' if st.session_state.get('pmd_joint') else LIMITATION)",
       "    st.warning(LIMITATION)"
+    ],
+    [
+      "    if not converged:\n        st.error('Kestirim tamamlanamadığı için sonuçlar hesaplanamadı.')\n    elif saved['result']['metadata'].get('Model') in ('3PL','4PL') and tables['DIF']['p'].isna().all():\n        st.warning('Bu analizde güvenilir p değerleri hesaplanamadı. LR sonuçları karşılaştırma amacıyla sunulmuştur; anlamlılık yorumu yapılmamalıdır.')\n    for title,name in [('Omnibus ve ikili LR karşılaştırmaları','DIF'),('Grup/kategori ön kontrolü','Categories')]:",
+      "    if not converged:st.error('Kestirim tamamlanamadığı için çıkarımsal sonuçlar hesaplanamadı.')\n    for title,name in [('Omnibus ve ikili LR karşılaştırmaları','DIF'),('Grup/kategori ön kontrolü','Categories')]:"
     ]
   ]
 }
