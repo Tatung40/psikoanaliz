@@ -27,7 +27,7 @@ def test_eligible_public_fields_and_internal_record_unchanged():
     direct_csv=out['csv'].decode('utf-8-sig')
     markdown=out['report'].decode('utf-8')
     assert '## Sayısal sonuçlar' in markdown
-    assert '| Contrast | Groups | Family | Item | LR | df | p | Holm |' in markdown
+    assert '| Contrast | Family | Item | LR | df | p | Holm |' in markdown
     for value in public_result(r)['tables']['DIF'].LR.astype(str):
         assert value in markdown
     assert not any(label in direct_csv for label in ('CERTIFIED','VALIDATED','WITHHELD','EXPERIMENTAL','Engine','Converged','Method'))
