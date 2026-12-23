@@ -666,7 +666,7 @@ def _clean_docx(data):
         if re.match(r"^\s*(?:Bilimsel durum|Sertifika durumu|Durum|Kapsam|DIF|DRF)\s*:", par.text):
             selected.append(par)
     for table in doc.tables:
-        if not table.rows:
+        if not table.rows or table._tbl.xpath(".//w:gridSpan | .//w:vMerge"):
             continue
         headers = [c.text for c in table.rows[0].cells]
         for row in table.rows[1:]:
