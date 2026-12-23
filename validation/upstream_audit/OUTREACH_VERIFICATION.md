@@ -49,7 +49,7 @@ optimizer claim.
 **Status:** Ready for independent mathematical review, not production use.
 
 The corrected protocol and algebra establish the claim only in the Gaussian
-experiment with fixed, known finite geometry ((R,K)). The requested review
+experiment with fixed, known finite geometry `(R, K)`. The requested review
 is specifically for the conjugacy/strong-convexity and atomlessness steps.
 
 The material does **not** justify same-response plug-in geometry, finite-sample
