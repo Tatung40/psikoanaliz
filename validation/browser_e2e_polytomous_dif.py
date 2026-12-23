@@ -163,12 +163,20 @@ def click_ready(page, name, timeout=60_000):
 
 
 def wait_converged(page, outdir, timeout=180_000):
-    """Fresh result of the current run: the summary export appears only after estimation finishes; convergence is read
-    from that exported summary (not from a success banner, which the clean UI no longer shows)."""
+    """Fresh result of the current run: the summary export appears only after estimation finishes.
+    Public exports deliberately omit repeated convergence diagnostics."""
     import pandas as pd
     page.get_by_role("button", name="Model özeti — CSV", exact=True).first.wait_for(timeout=timeout)
+    page_text = page.locator("body").inner_text()
+    blocking = (
+        "Kestirim yakınsamadı",
+        "Yakınsama durumu doğrulanamadı",
+        "Estimation did not converge",
+        "Convergence status could not be verified",
+    )
+    assert not any(message in page_text for message in blocking)
     summary = pd.read_csv(download(page, "Model özeti — CSV", outdir))
-    assert str(summary["Yakınsama"].iloc[0]).strip().lower() == "true", f"not converged: {summary['Yakınsama'].iloc[0]}"
+    assert not summary.empty and "Yakınsama" not in summary.columns
     return summary
 
 

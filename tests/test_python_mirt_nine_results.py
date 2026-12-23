@@ -161,8 +161,8 @@ def test_actual_streamlit_tables_plots_downloads_and_invalidation(calibrated,mon
     assert {'repro_py','repro_zip'} <= {d.key for d in at.get('download_button')}
     # Clean UI: no success banner; convergence is verified from the fresh result's own summary/parameter records.
     assert not any('Kestirim yakınsadı' in e.value for e in notes(at))
-    conv=[d.value for d in at.dataframe if 'Yakınsama' in getattr(d.value,'columns',[])]
-    assert conv and all(bool(c['Yakınsama'].all())==bool(outcome.fit.converged) for c in conv)
+    assert outcome.fit.converged
+    assert all('Yakınsama' not in getattr(d.value,'columns',[]) for d in at.dataframe)
     parameter_index=1 if model=='NRM' else 2
     pd.testing.assert_frame_equal(at.dataframe[parameter_index].value,clean_frame(report.parameters))
     if model in ('1PL','2PL'):
@@ -171,7 +171,9 @@ def test_actual_streamlit_tables_plots_downloads_and_invalidation(calibrated,mon
         assert ('NOT VERIFIED' in label) == (model=='1PL')  # shared-free-a UI
         assert report.parameters['Kullanım durumu'].eq(label).all()
         assert outcome.scientific_status=='EXPERIMENTAL_NOT_INDEPENDENTLY_VALIDATED'
-    assert {'Birey','Ham puan','Yetenek (θ)','SH (θ)','Yöntem','Model'} <= set(at.dataframe[parameter_index+1].value.columns)
+    person_columns = set(at.dataframe[parameter_index+1].value.columns)
+    assert {'Birey','Ham puan','Yetenek (θ)','SH (θ)','Model'} <= person_columns
+    assert 'Yöntem' not in person_columns  # constant method belongs in the guide, not every result row
     assert len(at.dataframe[parameter_index+1].value)==len(frame)
     at.run();assert len(calls)==1 and len(at.dataframe)==tables and len(rendered_figures)==8
     assert {d.key for d in scientific_downloads(at)} == download_keys
@@ -182,7 +184,7 @@ def test_actual_streamlit_tables_plots_downloads_and_invalidation(calibrated,mon
     at.run()
     assert any('Kestirim yakınsamadı' in e.value for e in at.error)
     assert not any('Kestirim yakınsadı' in e.value for e in notes(at))
-    assert len(at.dataframe)==2 and not at.dataframe[1].value.Yakınsama.any()
+    assert len(at.dataframe)==2 and all('Yakınsama' not in getattr(d.value,'columns',[]) for d in at.dataframe)
     at.session_state[f'python_mirt_fit_{model}']['outcome']=outcome
     changed=data.copy();changed.iloc[0,0]=labels[(frame.iloc[0,0]+1)%4] if model=='NRM' else (frame.iloc[0,0]+1)%(2 if model in BINARY else 4)
     at.session_state['raw_df']=changed;at.session_state['scored_df']=changed

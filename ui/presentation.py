@@ -1,4 +1,4 @@
-"""Global presentation layer: clean user-facing screens, technical content kept in documentation and exports.
+"""Global presentation layer: clean user-facing screens and ordinary result exports.
 
 Installed once per script run (app.py). Wraps st.info / st.success / st.warning / st.caption / st.markdown,
 st.expander and st.dataframe / st.table at the presentation boundary only:
@@ -6,11 +6,12 @@ st.expander and st.dataframe / st.table at the presentation boundary only:
   explanations or provenance are not rendered (the full text is listed in docs/UI_TECHNICAL_NOTES.md, generated
   from the sources by tools/ui_technical_notes.py);
 - actual errors, nonconvergence and indispensable result-specific limitations are kept; generic success narratives are hidden; st.error is never touched;
-- a result that is not certified keeps one short label (UNCERTIFIED_LABEL), so uncertified inference is never shown
-  as validated;
+- certification and developer-state labels are not public result content; scientific gates still determine whether
+  a result exists, while actual failures keep one natural actionable notice;
 - headings are shortened (engine names, θ suffixes);
-- status/certification columns are dropped; an uncertified row adds one substantive note below the table.
-Statistical engines, gates, withholding and exports are unchanged; a withheld output is still never produced.
+- status, engine, convergence and other developer columns are dropped; a repeated method column is dropped only
+  when it is constant and therefore carries no row-level result information.
+Statistical engines, gates, raw data and reproducibility records are unchanged; a refused output is still never produced.
 """
 import re
 import sys
@@ -64,7 +65,37 @@ HEADINGS = [(re.compile(p), r) for p, r in (
     (r"\s*[—-]\s*Python mirt\b[^#\n]*$", ""), (r"\bPython mirt( Kütüphanesi)?\s*[—-]?\s*", ""), (r"\bB1[0-9]\s+", ""),
 (r":\s*Çift Motor ve ", ": "), (r"\s+Motoru\b", ""))]
 STATUS_COLS = ("Bilimsel durum", "Kanıt durumu", "Kanıt", "Sertifika", "Sertifika durumu", "Doğrulama", "Doğrulama durumu",
-               "Bilimsel sertifika (kapsamlı)")
+               "Bilimsel sertifika (kapsamlı)", "Kullanım durumu", "Usage status")
+TECHNICAL_RESULT_COLS = ("Motor", "Engine", "Engine version", "Motor sürümü", "Runtime", "Çalışma zamanı",
+                         "Yakınsama", "Converged", "Iterasyon", "İterasyon", "Iterations", "Yineleme",
+                         "Source SHA", "Source SHA256", "source_sha256", "Hash", "Sürüm")
+REPEATED_METHOD_COLS = ("Yöntem", "Method", "Kestirim", "Estimation", "Kestirim yöntemi", "Estimation method")
+
+
+def _base_field(value):
+    """Canonical presentation label only; never inspect or rewrite cell values."""
+    return re.sub(r"\s*\([^)]*\)\s*$", "", str(value or "")).strip().casefold()
+
+
+_ALWAYS_DROP = frozenset(_base_field(x) for x in STATUS_COLS + TECHNICAL_RESULT_COLS)
+_METHOD_FIELDS = frozenset(_base_field(x) for x in REPEATED_METHOD_COLS)
+
+
+def _constant_public_column(values):
+    seen = {str(v).strip() for v in values if v is not None and str(v).strip() and str(v).strip().casefold() != "nan"}
+    return len(seen) <= 1
+
+
+def _drop_indices(header, rows=()):
+    """Columns hidden in ordinary results. Varying scientific methods remain visible."""
+    drop = []
+    for i, field in enumerate(header):
+        key = _base_field(field)
+        if key in _ALWAYS_DROP:
+            drop.append(i)
+        elif key in _METHOD_FIELDS and _constant_public_column(row[i] for row in rows if i < len(row)):
+            drop.append(i)
+    return drop
 TECH_EXPANDERS = re.compile(r"(?i)(bilimsel kapsam|doğrulama kapsamı|kanıt durumu|destek matrisi|teknik ayrıntı|kestirim özeti|quadrature|"
                             r"gerçek destek|nasıl hazırlamalı|ne demek|gerekçesi|"
                             r"üretici parametreler|veri sözlüğü)")
@@ -324,18 +355,10 @@ def _wrap_message(fn, kind):
                 return None
             shown.add((target, body))
             return fn(self, body, *args, **kwargs) if target == kind else _ORIG[target](self, body)
-        out, label = clean(body, kind)
+        out, _label = clean(body, kind)
         if out is None:
-            if not label or ("caption", UNCERTIFIED_LABEL) in shown:
-                return None
-            shown.add(("caption", UNCERTIFIED_LABEL))
-            return _ORIG["caption"](self, UNCERTIFIED_LABEL)
+            return None
         target = route(kind, out)
-        if label and UNCERTIFIED_LABEL not in out:
-            if target is None:            # generic sentence dropped; the validity label alone remains (once)
-                out, target = UNCERTIFIED_LABEL, "caption"
-            else:
-                out = f"{out} {UNCERTIFIED_LABEL}"
         if target is None or (target, out) in shown:
             return None              # zero-theory drop, or the same notice already shown in this run
         shown.add((target, out))
@@ -355,7 +378,7 @@ def _wrap_heading(fn):
 
 
 def frame_note(data):
-    """True when a status column marks any displayed row as not certified (note rendered below the table)."""
+    """Internal status detector retained for tests/audits; it never creates a public badge."""
     if not isinstance(data, pd.DataFrame):
         return False
     cols = [c for c in data.columns if str(c) in STATUS_COLS]
@@ -366,14 +389,13 @@ def frame_note(data):
 
 
 def clean_frame(data):
-    """Internal status/certification columns (and key/value status rows) are not displayed; nothing replaces them."""
+    """Return a presentation copy; canonical results are never mutated."""
     if not isinstance(data, pd.DataFrame):
         return data
     from reports.itemfit_presentation import itemfit_frame
     data = itemfit_frame(data)
-    df = data.drop(columns=[c for c in data.columns if str(c) in STATUS_COLS or str(c).split(" (")[0] in STATUS_COLS])
-    if df.shape[1] == 2 and df.iloc[:, 0].astype(str).isin(STATUS_COLS).any():
-        df = df.loc[~df.iloc[:, 0].astype(str).isin(STATUS_COLS)]
+    drop = _drop_indices(list(data.columns), list(data.itertuples(index=False, name=None)))
+    df = data.drop(columns=[data.columns[i] for i in drop])
     for c in df.columns:
         if str(c) in ("Yöntem", "Method") and (pd.api.types.is_object_dtype(df[c]) or pd.api.types.is_string_dtype(df[c])):
             df = df.assign(**{c: df[c].map(_method_text)})
@@ -402,8 +424,6 @@ def _wrap_frame(fn):
         out = fn(self, shown, *args, **kwargs)
         if isinstance(shown, pd.DataFrame) and shown.attrs.get("itemfit_presentation_note"):
             _ORIG["caption"](self, shown.attrs["itemfit_presentation_note"])
-        if frame_note(data):
-            _ORIG["caption"](self, UNCERTIFIED_LABEL)
         return out
     setattr(call, _FLAG, True)
     return call
@@ -479,68 +499,82 @@ def _clean_csv(data):
     text = data.decode("utf-8") if binary else data
     bom = text.startswith("\ufeff")
     raw = text[1:] if bom else text
-    stream = io.StringIO(raw, newline="")
-    reader = csv.reader(stream, strict=True)
-    header, chunks, changed = None, [], False
-    while True:
-        start = stream.tell()
-        try:
-            row = next(reader)
-        except StopIteration:
-            break
-        original = raw[start:stream.tell()]
-        if header is None:
-            header = row
-            chunks.append(original)
-            continue
-        replacement = _export_record(row, header)
-        if replacement == row:
-            chunks.append(original)
-            continue
-        changed = True
-        ending = "\r\n" if original.endswith("\r\n") else "\n" if original.endswith("\n") else "\r" if original.endswith("\r") else ""
-        buf = io.StringIO(newline="")
-        # CRLF ensures both CR and LF inside fields remain properly quoted.
-        csv.writer(buf, lineterminator="\r\n").writerow(replacement)
-        chunks.append(buf.getvalue()[:-2] + ending)
-    if not changed:
+    rows = list(csv.reader(io.StringIO(raw, newline=""), strict=True))
+    if not rows:
         return data
-    result = ("\ufeff" if bom else "") + "".join(chunks)
+    header, body = rows[0], rows[1:]
+    drop = _drop_indices(header, body)
+    cleaned = [_export_record(row, header) for row in body]
+    if not drop and cleaned == body:
+        return data
+    keep = [i for i in range(len(header)) if i not in drop]
+    rendered = [[row[i] if i < len(row) else "" for i in keep] for row in [header] + cleaned]
+    ending = "\r\n" if "\r\n" in raw else "\n"
+    out = io.StringIO(newline="")
+    csv.writer(out, lineterminator=ending).writerows(rendered)
+    result = ("\ufeff" if bom else "") + out.getvalue()
+    if raw and not raw.endswith(("\n", "\r")):
+        result = result.rstrip("\r\n")
     return result.encode("utf-8") if binary else result
 
 
 def clean_export(data, mime):
-    """Human-readable status fields only; raw ZIP/scripts/manifests and user data stay intact."""
+    """Ordinary human-readable results only; raw data and reproducibility records stay intact."""
     try:
         if mime == "text/csv" and isinstance(data, (bytes, str)):
             return _clean_csv(data)
+        if mime in ("text/markdown", "text/plain") and isinstance(data, (bytes, str)):
+            return _clean_text_export(data)
         if mime and "wordprocessingml" in mime and isinstance(data, bytes):
             return _clean_docx(data)
         if mime and "zip" in mime and isinstance(data, bytes):
-            return _clean_zip_docx(data)
+            return _clean_zip_results(data)
         if mime and "spreadsheetml" in mime and isinstance(data, bytes):
             import io
             from openpyxl import load_workbook
             wb = load_workbook(io.BytesIO(data))
-            if any(getattr(ws, "_images", None) or getattr(ws, "_charts", None) for ws in wb.worksheets):
-                return data
             changed = False
             for ws in wb.worksheets:
-                header = [c.value for c in next(ws.iter_rows(), ())]
-                for row in ws.iter_rows(min_row=2):
-                    for i, cell in enumerate(row):
-                        if cell.data_type == "f" or not isinstance(cell.value, str):
-                            continue
-                        field = header[i] if i < len(header) else None
-                        metadata = len(row) == 2 and row[0].value in EXPORT_STATUS_FIELDS and i == 1
-                        value = cell.value
-                        if field in EXPORT_STATUS_FIELDS or metadata:
-                            value = _export_text(value)
-                        elif field in EXPORT_METHOD_FIELDS:
-                            value = _method_text(_export_text(value))
-                        if value != cell.value:
-                            cell.value = value
-                            changed = True
+                # Only plain result matrices are projected. Formula/chart/table/merged-cell
+                # workbooks are preserved because shifting their cells can corrupt references.
+                complex_sheet = bool(ws.merged_cells.ranges or ws._charts or ws._images or ws.tables)
+                if not complex_sheet:
+                    # Loaded cells are sufficient; iter_rows() can materialize a large sparse rectangle.
+                    complex_sheet = any(cell.data_type == "f" for cell in ws._cells.values())
+                if complex_sheet or ws.max_row < 1:
+                    continue
+                header = [ws.cell(1, ci).value for ci in range(1, ws.max_column + 1)]
+                drop = []
+                for i, field in enumerate(header):
+                    key = _base_field(field)
+                    if key in _ALWAYS_DROP:
+                        drop.append(i)
+                    elif key in _METHOD_FIELDS:
+                        values = (ws.cell(ri, i + 1).value for ri in range(2, ws.max_row + 1))
+                        if _constant_public_column(values):
+                            drop.append(i)
+                # Delete adjacent columns as one block, right-to-left, to avoid repeatedly
+                # shifting every populated cell in large result workbooks.
+                groups = []
+                for i in sorted(drop, reverse=True):
+                    if groups and i == groups[-1][0] - 1:
+                        groups[-1][0] = i
+                    else:
+                        groups.append([i, i])
+                for start, end in groups:
+                    ws.delete_cols(start + 1, end - start + 1)
+                    changed = True
+                current_header = [ws.cell(1, ci).value for ci in range(1, ws.max_column + 1)]
+                for i, field in enumerate(current_header, start=1):
+                    if _base_field(field) not in _METHOD_FIELDS:
+                        continue
+                    for ri in range(2, ws.max_row + 1):
+                        cell = ws.cell(ri, i)
+                        if isinstance(cell.value, str):
+                            value = _method_text(_export_text(cell.value))
+                            if value != cell.value:
+                                cell.value = value
+                                changed = True
             if not changed:
                 return data
             out = io.BytesIO(); wb.save(out); return out.getvalue()
@@ -609,17 +643,45 @@ def docx_zero_theory(doc):
 
 
 def _clean_docx(data):
-    """Status metadata shortening plus the zero-theory body rule; values, tables and figures are untouched."""
+    """Ordinary Word result: remove developer metadata while preserving values, figures and layout."""
     import io
     from docx import Document
+    from docx.oxml.ns import qn
     doc = Document(io.BytesIO(data))
     theory_removed = docx_zero_theory(doc)
+    changed = bool(theory_removed)
+    body = doc._element.body
+    for par in list(doc.paragraphs):
+        label = par.text.split(":", 1)[0] if ":" in par.text else ""
+        if par._p.getparent() is body and _base_field(label) in _ALWAYS_DROP:
+            body.remove(par._p); changed = True
+    for table in doc.tables:
+        if not table.rows:
+            continue
+        header = [c.text.strip() for c in table.rows[0].cells]
+        rows = [[c.text for c in row.cells] for row in table.rows[1:]]
+        drop = _drop_indices(header, rows)
+        # Physical cell removal is safe only for a rectangular, unmerged result table.
+        merged = bool(table._tbl.xpath(".//w:gridSpan | .//w:vMerge"))
+        if drop and not merged:
+            for row in table.rows:
+                cells = row._tr.findall(qn("w:tc"))
+                for i in sorted(drop, reverse=True):
+                    if i < len(cells):
+                        row._tr.remove(cells[i])
+            grid = table._tbl.tblGrid
+            if grid is not None:
+                cols = grid.findall(qn("w:gridCol"))
+                for i in sorted(drop, reverse=True):
+                    if i < len(cols):
+                        grid.remove(cols[i])
+            changed = True
     selected = []
     for par in doc.paragraphs:
         if re.match(r"^\s*(?:Bilimsel durum|Sertifika durumu|Durum|Kapsam|DIF|DRF)\s*:", par.text):
             selected.append(par)
     for table in doc.tables:
-        if not table.rows:
+        if not table.rows or table._tbl.xpath(".//w:gridSpan | .//w:vMerge"):
             continue
         headers = [c.text for c in table.rows[0].cells]
         for row in table.rows[1:]:
@@ -628,7 +690,6 @@ def _clean_docx(data):
                     selected.extend(cell.paragraphs)
             if len(row.cells) == 2 and row.cells[0].text in EXPORT_STATUS_FIELDS:
                 selected.extend(row.cells[1].paragraphs)
-    changed = False
     for par in selected:
         text = par.text
         matches = list(STATUS_INLINE.finditer(text))
@@ -636,7 +697,7 @@ def _clean_docx(data):
             continue
         # Replace spans across runs without changing unrelated values or formatting.
         for match in reversed(matches):
-            replacement = _short(match.group(0).strip("🟢🟡🔴⚪ ").replace(" / SCOPED", ""))
+            replacement = ""
             offset, inserted = 0, False
             for run in par.runs:
                 end = offset + len(run.text)
@@ -645,27 +706,66 @@ def _clean_docx(data):
                     run.text = run.text[:lo] + (replacement if not inserted else "") + run.text[hi:]
                     inserted = True
                 offset = end
+        prefix = re.match(r"^\s*(?:Bilimsel durum|Sertifika durumu|Durum|Kapsam|DIF|DRF)\s*:\s*[.;—-]*\s*", par.text)
+        if prefix:
+            end, offset = prefix.end(), 0
+            for run in par.runs:
+                run_end = offset + len(run.text)
+                if offset < end:
+                    run.text = run.text[max(0, end - offset):]
+                offset = run_end
         changed = True
-        if par._p.getparent() is doc._element.body and re.fullmatch(r"[\W\s]*(?:Bilimsel durum|Sertifika durumu|Durum|Kapsam)?[\s:;.—-]*", par.text):
+        if par._p.getparent() is doc._element.body and not par.text.strip(" .;:—-"):
             par._p.getparent().remove(par._p)
     if not changed and not theory_removed:
         return data
     out = io.BytesIO(); doc.save(out); return out.getvalue()
 
 
-def _clean_zip_docx(data):
-    """Report packages: the Word members follow the same rule; every other member is copied byte-for-byte."""
+def _clean_text_export(data):
+    """Markdown/plain reports: drop explicit developer metadata lines; keep result prose and numbers."""
+    binary = isinstance(data, bytes)
+    text = data.decode("utf-8") if binary else data
+    lines = text.splitlines(keepends=True)
+    out = []
+    for line in lines:
+        bare = line.strip()
+        label = bare.lstrip("#*- ").split(":", 1)[0] if ":" in bare else ""
+        if _base_field(label) in _ALWAYS_DROP:
+            continue
+        cleaned = STATUS_INLINE.sub("", line)
+        cleaned = re.sub(r"(?i)^([#*\s-]*)(?:Bilimsel durum|Sertifika durumu|Kullanım durumu|Usage status)\s*:\s*[.;—/-]*\s*", r"\1", cleaned)
+        if cleaned.strip(" #*|:.;—-/\r\n"):
+            out.append(cleaned)
+    result = "".join(out)
+    return result.encode("utf-8") if binary else result
+
+
+_OPAQUE_ZIP_MEMBER = re.compile(r"(?i)(?:^|/)(?:reproducible|reproduction|scripts?|source|raw|data|input|responses?|manifest|protocol|evidence|settings?)(?:/|\.|_|$)")
+
+
+def _clean_zip_results(data):
+    """Clean ordinary report members; preserve explicitly separated reproducibility records byte-for-byte."""
     import io, zipfile
     with zipfile.ZipFile(io.BytesIO(data)) as src:
         names = src.namelist()
-        if not any(n.lower().endswith(".docx") for n in names):
+        if not any(n.lower().endswith((".docx", ".xlsx", ".csv", ".md", ".txt")) and not _OPAQUE_ZIP_MEMBER.search(n) for n in names):
             return data
         out = io.BytesIO()
         with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as dst:
             for info in src.infolist():
                 body = src.read(info.filename)
-                if info.filename.lower().endswith(".docx"):
+                low = info.filename.lower()
+                if _OPAQUE_ZIP_MEMBER.search(info.filename):
+                    pass
+                elif low.endswith(".docx"):
                     body = _clean_docx(body)
+                elif low.endswith(".xlsx"):
+                    body = clean_export(body, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+                elif low.endswith(".csv"):
+                    body = _clean_csv(body)
+                elif low.endswith((".md", ".txt")):
+                    body = _clean_text_export(body)
                 dst.writestr(info, body)
     return out.getvalue()
 
@@ -681,7 +781,10 @@ def _wrap_download(fn):
             mime = ("text/csv" if name.endswith(".csv") else "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
                     if name.endswith(".xlsx") else "application/zip" if name.endswith(".zip") else None)
         key = str(kwargs.get("key") or "")
-        raw = name == "psikoanaliz_kayip_veri_islenmis.csv" or key.startswith(("repro_", "raw_", "examples_"))
+        base = name.rsplit("/", 1)[-1]
+        raw = (name == "psikoanaliz_kayip_veri_islenmis.csv" or
+               re.match(r"^(?:data|input|responses?)(?:[._-]|$)", base) or
+               key.startswith(("repro_", "raw_", "examples_")))
         return fn(self, label, data if raw else clean_export(data, mime), *args, **kwargs)
     setattr(call, _FLAG, True)
     return call

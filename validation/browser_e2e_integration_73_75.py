@@ -39,7 +39,6 @@ def run(output,app_python=None,browser_path=None):
                     page.get_by_role('button',name='Hesapla',exact=True).click()
                     summary=wait_converged(page,out)
                     assert summary['n_quadpts'].iloc[0]==61 and summary['max_iter'].iloc[0]==500 and summary['tol'].iloc[0]==1e-4
-                    assert str(summary['Yakınsama'].iloc[0]).lower()=='true'
                     params=pd.read_csv(download(page,'Madde parametreleri — CSV',out))
                     people=pd.read_csv(download(page,'Birey yetenekleri — CSV',out))
                     person_xlsx=pd.read_excel(download(page,'Birey yetenekleri — Excel',out))
