@@ -74,7 +74,9 @@ def test_csv_xlsx_exports_keep_values_and_remove_internal_fields():
     wb = Workbook(); ws = wb.active; ws.append(["Madde", "b", "Bilimsel durum"]); ws.append(["M1", 0.5, "WITHHELD"])
     buf = io.BytesIO(); wb.save(buf)
     ws2 = load_workbook(io.BytesIO(clean_export(buf.getvalue(), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"))).active
-    assert [c.value for c in ws2[2]] == ["M1", 0.5] and ws2.column_dimensions["C"].hidden
+    assert ws2.max_column == 2
+    assert [c.value for c in ws2[1]] == ["Madde", "b"]
+    assert [c.value for c in ws2[2]] == ["M1", 0.5]
     assert clean_export(b"PK\x03\x04zip", "application/zip") == b"PK\x03\x04zip"              # packages untouched
 
 
@@ -99,12 +101,16 @@ def test_xlsx_cleaning_preserves_sheets_types_formulas_and_formats():
     ws.append(["Madde", "p", "Toplam", "Bilimsel durum"]); ws.append(["M1", 0.0123, "=B2*2", "NOT CERTIFIED"])
     ws["B2"].number_format = "0.000"; wb.create_sheet("İkinci")["A1"] = 7
     chart = BarChart(); chart.add_data(Reference(ws, min_col=2, min_row=1, max_row=2), titles_from_data=True); ws.add_chart(chart, "F2")
-    buf = io.BytesIO(); wb.save(buf)
-    out = load_workbook(io.BytesIO(clean_export(buf.getvalue(), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")))
+    buf = io.BytesIO(); wb.save(buf); original = buf.getvalue()
+    cleaned = clean_export(original, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+    assert cleaned == original
+    out = load_workbook(io.BytesIO(cleaned))
     a = out["Madde_Uyumu"]
     assert out.sheetnames == ["Madde_Uyumu", "İkinci"] and a["B2"].value == 0.0123 and a["B2"].number_format == "0.000"
-    assert a["C2"].value == "=B2*2" and a["D2"].value is None and a.column_dimensions["D"].hidden
+    assert a["C2"].value == "=B2*2" and a["D2"].value == "NOT CERTIFIED"
     assert out["İkinci"]["A1"].value == 7 and len(a._charts) == 1
+    series = a._charts[0].ser[0]
+    assert "Madde_Uyumu!$B$2" in series.val.numRef.f
 
 
 def test_docx_downloads_remove_internal_fields_only():
@@ -121,6 +127,28 @@ def test_docx_downloads_remove_internal_fields_only():
     assert [c.text for c in o.tables[0].rows[1].cells] == ["0.5", "ranking of certified facet measures"]
 
 
+def test_metadata_like_observations_are_never_deleted():
+    import pandas as pd
+    from ui.presentation import clean_export, clean_frame
+    raw = b"Item,Score\nEngine,12\nRuntime,18\nA,7\n"
+    assert clean_export(raw, "text/csv") == raw
+    frame = pd.DataFrame({"Item": ["Engine", "Runtime", "A"], "Score": [12, 18, 7]})
+    pd.testing.assert_frame_equal(clean_frame(frame).reset_index(drop=True), frame)
+
+
+def test_merged_docx_table_is_preserved_when_projection_is_not_structurally_safe():
+    import io
+    from docx import Document
+    from ui.presentation import clean_export
+    d = Document()
+    t = d.add_table(2, 3)
+    t.cell(0, 0).merge(t.cell(0, 1)).text = "Bilimsel durum"
+    t.cell(0, 2).text = "Değer"
+    t.cell(1, 0).text = "M1"; t.cell(1, 1).text = "PARTIAL"; t.cell(1, 2).text = "0.5"
+    b = io.BytesIO(); d.save(b); original = b.getvalue()
+    assert clean_export(original, "application/vnd.openxmlformats-officedocument.wordprocessingml.document") == original
+
+
 def test_report_text_and_zip_are_clean_but_reproducibility_record_is_opaque():
     import io, zipfile
     from ui.presentation import clean_export
@@ -130,9 +158,15 @@ def test_report_text_and_zip_are_clean_but_reproducibility_record_is_opaque():
     with zipfile.ZipFile(book, "w") as z:
         z.writestr("results/report.md", report)
         z.writestr("reproducible/manifest.txt", report)
+        z.writestr("data.csv", report)
+        z.writestr("nested/input.csv", report)
+        z.writestr("nested/responses.csv", report)
     with zipfile.ZipFile(io.BytesIO(clean_export(book.getvalue(), "application/zip"))) as z:
         assert z.read("results/report.md") == b"# Results\nLR: 12.5\n"
         assert z.read("reproducible/manifest.txt") == report
+        assert z.read("data.csv") == report
+        assert z.read("nested/input.csv") == report
+        assert z.read("nested/responses.csv") == report
 
 def test_install_preserves_download_interception_and_rerun_composition(monkeypatch):
     import streamlit as st
