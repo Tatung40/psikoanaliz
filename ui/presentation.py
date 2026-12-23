@@ -539,15 +539,30 @@ def clean_export(data, mime):
                 # workbooks are preserved because shifting their cells can corrupt references.
                 complex_sheet = bool(ws.merged_cells.ranges or ws._charts or ws._images or ws.tables)
                 if not complex_sheet:
-                    complex_sheet = any(cell.data_type == "f" for row in ws.iter_rows() for cell in row)
+                    # Loaded cells are sufficient; iter_rows() can materialize a large sparse rectangle.
+                    complex_sheet = any(cell.data_type == "f" for cell in ws._cells.values())
                 if complex_sheet or ws.max_row < 1:
                     continue
                 header = [ws.cell(1, ci).value for ci in range(1, ws.max_column + 1)]
-                body = [[ws.cell(ri, ci).value for ci in range(1, ws.max_column + 1)]
-                        for ri in range(2, ws.max_row + 1)]
-                drop = _drop_indices(header, body)
+                drop = []
+                for i, field in enumerate(header):
+                    key = _base_field(field)
+                    if key in _ALWAYS_DROP:
+                        drop.append(i)
+                    elif key in _METHOD_FIELDS:
+                        values = (ws.cell(ri, i + 1).value for ri in range(2, ws.max_row + 1))
+                        if _constant_public_column(values):
+                            drop.append(i)
+                # Delete adjacent columns as one block, right-to-left, to avoid repeatedly
+                # shifting every populated cell in large result workbooks.
+                groups = []
                 for i in sorted(drop, reverse=True):
-                    ws.delete_cols(i + 1, 1)
+                    if groups and i == groups[-1][0] - 1:
+                        groups[-1][0] = i
+                    else:
+                        groups.append([i, i])
+                for start, end in groups:
+                    ws.delete_cols(start + 1, end - start + 1)
                     changed = True
                 current_header = [ws.cell(1, ci).value for ci in range(1, ws.max_column + 1)]
                 for i, field in enumerate(current_header, start=1):
