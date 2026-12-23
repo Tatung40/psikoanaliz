@@ -77,6 +77,30 @@ def test_multigroup_score_matches_finite_differences(model, types, quadrature):
     assert np.abs(grad - fd).max() <= 1e-6 * np.abs(grad).max()
 
 
+@pytest.mark.parametrize("theta,correct,incorrect,index", [
+    (np.log((1 - M.P_EPS / 2) / (M.P_EPS / 2)), 0., 1., 3),
+    (-np.log((1 - M.P_EPS / 2) / (M.P_EPS / 2)), 1., 0., 2),
+])
+def test_4pl_probability_clip_and_score_use_the_same_derivative(theta, correct, incorrect, index):
+    class FixedQuadrature:
+        kind = "gauss-hermite"
+        z = np.array([0.])
+        def nodes(self, mu, sd):
+            return np.array([theta]), np.array([0.])
+
+    design = M.Design34("4PL", ["anchor"], 1)
+    params = np.array([1., 0., 0., 1.])
+    parts = [(np.array([[correct]]), np.array([[incorrect]]))]
+    value, gradient = M.negloglik(params, design, parts, FixedQuadrature(), 1)
+    step = 1e-14
+    delta = np.zeros_like(params); delta[index] = step
+    above = M.negloglik(params + delta, design, parts, FixedQuadrature(), 1)[0]
+    below = M.negloglik(params - delta, design, parts, FixedQuadrature(), 1)[0]
+    assert above == value == below
+    assert gradient[index] == 0.
+    assert (above - below) / (2 * step) == 0.
+
+
 def test_bounded_fit_kkt_boundary_and_conditional_information():
     f = M.fit_single(_data("irt3pl_easy"), "3PL", points=31)
     assert f["converged"] and f["kkt_per_person"] <= 1e-6
