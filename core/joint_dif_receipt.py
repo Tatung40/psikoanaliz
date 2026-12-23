@@ -415,15 +415,21 @@ def production_receipts(cache, designs, *, model, responses, original_groups,
     for design in designs:
         try:
             scope=tuple(design['scope']);data={g:y[raw_groups==level_map[g]] for g in scope}
-            points=[];facts=[]
-            for free in (design['H0'],design['H1']):
+            points=[];facts=[];current_bindings=[]
+            from core.joint_dif_boundary import fit_binding
+            for hypothesis,free in zip(('H0','H1'),(design['H0'],design['H1'])):
                 fit=cache[(scope,tuple(free[0]),tuple(free[1]))]
                 points.append(PhysicalLikelihood(model,data,coefficients_from_fit(fit),scope,item_order,
                                                  free[0],free[1],settings['n_quadpts']))
                 facts.append(_fit_facts(fit,settings))
+                binding_context=dict(model=model,scope=list(scope),family=design['family'],
+                    item=design['item'],hypothesis=hypothesis,
+                    free_discrimination=list(free[0]),free_intercepts=list(free[1]))
+                current_bindings.append(fit_binding(fit,binding_context))
             pair=pair_receipts(points[0],points[1],family=design['family'],item=design['item'],
                                facts0=facts[0],facts1=facts[1],context=context,session=session)
-            out.append(dict(receipts=pair,error=''))
+            out.append(dict(receipts=pair,error='',call_id=session.call_id,
+                            current_fit_bindings=tuple(current_bindings)))
         except (ValueError,TypeError,KeyError,IndexError,np.linalg.LinAlgError,OSError) as exc:
             out.append(dict(receipts=None,error=type(exc).__name__))
     costs=session.costs(model);costs['total_call_wall_seconds']=float(total_wall_seconds)+costs['receipt_wall_seconds']
