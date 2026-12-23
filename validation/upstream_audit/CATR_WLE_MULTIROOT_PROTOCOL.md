@@ -1,6 +1,6 @@
 # catR 4PL Warm-WLE multiple-root audit
 
-Status: **PROSPECTIVE UPSTREAM AUDIT — NOT A PRODUCTION CHANGE**
+Status: **VERIFIED IN PINNED R — NOT A PRODUCTION CHANGE**
 
 Base commit: `0762ea1f5d2893df24acaa86645eaafa5c9a6aea`.
 
@@ -81,3 +81,25 @@ If current catR differs from 3.17, rerun the unchanged case separately and
 report versions independently. Do not alter production estimates, historical
 fixtures or certification statuses. A maintainer report must be concise,
 neutral, reproducible and limited to the verified behavior.
+
+## 6. Executed result
+
+The frozen reproducer passed without modification:
+
+- workflow run: https://github.com/Tatung40/psikoanaliz/actions/runs/51352565464
+- source commit: `dc5f1c60e7dd587b5e1c2e6ef69c8fbc5d55c8ba`
+- R 4.3.3; catR 3.17
+- independent roots:
+  (-0.872758934736400, 0.377195150045959, 0.684835015953275)
+- full-range `thetaEst`: (-0.8727592820846930)
+- isolating-range results:
+  (-0.8727620184932993, 0.3771884928884359, 0.6848333486513550)
+- maximum absolute difference from the corresponding independent root:
+  (6.66\times10^{-6}<10^{-4})
+- output SHA-256:
+  `f639752e3da570c5292197134dd461a6c076f1b0c7cacce771f9d452a9943cfb`
+
+Verdict: **SUPPORTED as a silent nonuniqueness/API limitation.** The numerical
+root returned by catR is accurate; the verified problem is that one scalar is
+returned without exposing that the Warm equation has multiple admissible roots.
+No maintainer contact has yet been made.
