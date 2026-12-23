@@ -429,6 +429,8 @@ def production_receipts(cache, designs, *, model, responses, original_groups,
             pair=pair_receipts(points[0],points[1],family=design['family'],item=design['item'],
                                facts0=facts[0],facts1=facts[1],context=context,session=session)
             out.append(dict(receipts=pair,error='',call_id=session.call_id,
+                            receipt_ids=tuple(r.receipt_id for r in pair),
+                            current_engine=session.engine,
                             current_fit_bindings=tuple(current_bindings)))
         except (ValueError,TypeError,KeyError,IndexError,np.linalg.LinAlgError,OSError) as exc:
             out.append(dict(receipts=None,error=type(exc).__name__))
