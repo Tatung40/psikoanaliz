@@ -1,5 +1,6 @@
 # catR report draft: weighted-likelihood estimation can have multiple roots
 
+**To:** Cheng Hua <chuabest@gmail.com>  
 **Subject:** `thetaEst(method="WL")`: multiple 4PL roots are returned as one scalar without a diagnostic
 
 Dear catR maintainer,
