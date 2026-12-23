@@ -100,12 +100,14 @@ def negloglik(params, design, parts, quad, n_total):
         mu, sd = design.latent_of(params, g)
         theta, lw = quad.nodes(mu, sd)
         a, b, c, d = design.unpack(params, g)
-        P, L = irf(theta, a, b, c, d)
-        P = np.clip(P, P_EPS, 1 - P_EPS)
+        raw_P, L = irf(theta, a, b, c, d)
+        active = (raw_P > P_EPS) & (raw_P < 1 - P_EPS)
+        P = np.clip(raw_P, P_EPS, 1 - P_EPS)
         lp = x1 @ np.log(P).T + x0 @ np.log1p(-P).T + lw
         normc = logsumexp(lp, axis=1); value -= normc.sum()
         post = np.exp(lp - normc[:, None])
-        G = (post.T @ x1 - (post.T @ (x1 + x0)) * P) / (P * (1 - P))        # Q x k: d logL / d P
+        G = (post.T @ x1 - (post.T @ (x1 + x0)) * P) / (P * (1 - P))        # Q x k: d logL / d clipped P
+        G *= active                                                            # derivative of the clipping map
         dL = (d - c)[None, :] * L * (1 - L)                                   # dP / d eta
         GE = G * dL
         parts_grad = {"a": (GE * (theta[:, None] - b[None, :])).sum(0), "b": -(GE * a[None, :]).sum(0),
