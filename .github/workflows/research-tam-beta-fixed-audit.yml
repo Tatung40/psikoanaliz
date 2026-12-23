@@ -37,7 +37,7 @@ jobs:
       - name: Install pinned TAM
         shell: Rscript {0}
         run: |
-          install.packages("${{ matrix.source }}",repos=NULL,type="source")
+          install.packages(\n            c("Rcpp","RcppArmadillo","CDM"),\n            repos=c("https://alexanderrobitzsch.r-universe.dev","https://cloud.r-project.org")\n          )\n          install.packages("${{ matrix.source }}",repos=NULL,type="source")
           stopifnot(as.character(packageVersion("TAM"))=="${{ matrix.expected }}")
       - name: Run minimal fixed-beta check
         run: |
