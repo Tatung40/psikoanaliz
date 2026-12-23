@@ -139,7 +139,7 @@ def test_v2_receipt_pairs_drive_fixed_family_holm_without_legacy_fields(monkeypa
     for design,row in zip(designs,r['tables']['DIF'].to_dict('records')):
         contrast=dict(model='4PL',family=design['family'],item=design['item'],
                       groups=list(design['scope']),d=4,m=24,scope=list(design['scope']))
-        diagnostics={'LR_signed':float(row['LR'])};call_id='call-'+design['item']
+        call_id='call-'+design['item']
         current_fits=[];current_bindings=[]
         for hypothesis,free in zip(('H0','H1'),(design['H0'],design['H1'])):
             fit=cache[(design['scope'],tuple(free[0]),tuple(free[1]))]
@@ -154,7 +154,8 @@ def test_v2_receipt_pairs_drive_fixed_family_holm_without_legacy_fields(monkeypa
                         call_id=call_id,engine=engine,fit=dict(loglik=float(fit.log_likelihood),
                             n_parameters=int(fit.n_parameters),converged=bool(fit.converged),
                             iterations=int(fit.n_iterations)),
-                        contrast=contrast,diagnostics=diagnostics))
+                        contrast=contrast,diagnostics=dict(LR_signed=float(row['LR']),
+                            common_loglik_python=float(fit.log_likelihood))))
                    for h,fit in zip(('H0','H1'),current_fits))
         entries.append(dict(receipts=pair,error='',call_id=call_id,
             receipt_ids=tuple(value.receipt_id for value in pair),
