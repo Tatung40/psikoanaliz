@@ -313,12 +313,20 @@ def information_metrics(matrices):
     A,B=matrices
     if A.shape!=B.shape or B.ndim!=2 or B.shape[0]!=B.shape[1] or not np.isfinite([A,B]).all():
         raise ValueError('Invalid information matrices')
-    ev=np.linalg.eigvalsh(B);low=float(ev[0]);cond=float(ev[-1]/low) if low>0 else None
+    coarse=np.linalg.eigvalsh(A);fine=np.linalg.eigvalsh(B)
+    coarse_low=float(coarse[0]);fine_low=float(fine[0])
+    coarse_condition=float(coarse[-1]/coarse_low) if coarse_low>0 else None
+    fine_condition=float(fine[-1]/fine_low) if fine_low>0 else None
     diag=np.diag(B)
-    # No numerical floor. Nonpositive diagonals cannot provide the registered normalization.
+    # Keep the registered fine-stencil summaries; independently require both
+    # complete physical stencils to be positive definite and conditioned.
     stability=float(np.max(np.abs(A-B)/np.sqrt(np.outer(diag,diag)))) if np.all(diag>0) else None
-    return dict(lambda_min=low,condition=cond,stability=stability,
-                regular=bool(low>0 and cond is not None and cond<=CONDITION_LIMIT and stability is not None and stability<=STABILITY_LIMIT))
+    return dict(lambda_min=fine_low,condition=fine_condition,
+                lambda_min_coarse=coarse_low,condition_coarse=coarse_condition,
+                stability=stability,
+                regular=bool(coarse_low>0 and coarse_condition is not None and coarse_condition<=CONDITION_LIMIT and
+                             fine_low>0 and fine_condition is not None and fine_condition<=CONDITION_LIMIT and
+                             stability is not None and stability<=STABILITY_LIMIT))
 
 
 class InformationSession:
