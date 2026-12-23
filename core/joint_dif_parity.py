@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / 'validation/evidence/joint_dif_receipt_v2/PARITY_MANIFEST.json'
 SCHEMA = 'joint_dif_parity/1'
-RUNTIME_KEYS = ('python', 'numpy', 'scipy', 'mirt', 'pandas')
+RUNTIME_KEYS = ('python', 'python_build', 'numpy', 'scipy', 'mirt', 'pandas', 'platform')
 
 
 def canonical_bytes(value):

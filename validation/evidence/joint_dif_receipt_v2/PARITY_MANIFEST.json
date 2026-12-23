@@ -1,9 +1,9 @@
 {
   "ci_provenance": {
-    "artifact_digest": "ec930651d77d81cdeb5e97f6a8cb3c2bb32de9cb6bf6b1a926dd471e6ba5058f",
+    "artifact_digest": "147593bef6eb8527862c302fa49d6ffab546d06a195f5f6072a12bd42cd58f5d",
     "run_attempt": "1",
-    "run_id": "51237456986",
-    "source_sha": "4f6303d3ef508b9b06f8cac5df714eee86d7f099",
+    "run_id": "51294426039",
+    "source_sha": "6aeb14bbf186e75f5e214a3ae2c171494b02e1b4",
     "workflow": "Joint multigroup DIF independent R mirt gate"
   },
   "evidence": {
@@ -31,7 +31,7 @@
     "maximum_loglik_difference": 1e-08,
     "maximum_probability_difference": 1e-12
   },
-  "manifest_id": "840939a4a2a63dd9eb72833de95f733b67b4a3b4abdb1fe34c50791e2963291c",
+  "manifest_id": "ee2529f22810f2f91de0b6a0cf29d73c4d375e8381bfbafca7b9d00874ecbd8e",
   "package_records": {
     "mirt": "799d37a3a27c6065b676c2b3f5e12c48c14f0a178444d15fb06170f2971f98c3",
     "numpy": "778834ed49d00b8af43fea8fa0c439db129217d27b0876b841bdbaa61643a000",
@@ -44,17 +44,18 @@
     "pandas": "3.1.2",
     "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
     "python": "3.11.18",
+    "python_build": "main Oct 26 2026 02:48:34",
     "scipy": "1.17.1"
   },
   "schema": "joint_dif_parity/1",
   "source_sha256": {
     ".github/workflows/python-mirt-dif-joint-reference.yml": "7d86481ed6498fe6f6726d993f0842d6861c046897aa8a69df771433005c3c4c",
-    "core/joint_dif_boundary.py": "a8d7e3b3ad2f71069ad3b875066aff0325401e2e3af9a6673d30a38a989009f3",
+    "core/joint_dif_boundary.py": "92ddfbee06b85ce6dbc0a2aab55dd06e09ad2f318189f324d883c18412b26189",
     "core/joint_dif_cache.py": "82c23e4504e8ad2292fc2997b33e6d5acea50898eb98c11ea16b26945bf8b150",
     "core/joint_dif_inference.py": "9fab8986fd93ebe2f655c74c06a21f1339fde6358818bc397e693ea1e1ec8c2d",
-    "core/joint_dif_parity.py": "1e3bce79dced01c5ffaf5ce6c5eb2df05089e773ece407daf88eeaa71079627a",
-    "core/joint_dif_physical.py": "cbaa5415e40c9e3a44ffe8b64c6c533658d1a4fcb2837b890c387c5f117ca2fa",
-    "core/joint_dif_receipt.py": "abcd2bcbf79a9887625dbc4a87a8c406cead2b2897afb275f3a6a2150a796f23",
+    "core/joint_dif_parity.py": "de4b05e86af8caf1fd682195874c421ff5844a59d939e5de710c25e2e30a70f3",
+    "core/joint_dif_physical.py": "0b702f1745ab8bea6cf141c27a154fb3ac07345cafb7c87cbe5cda1283ebbb48",
+    "core/joint_dif_receipt.py": "7e0274027f977869d83698c4df80fad8c161763de4a65d0fb28758b21e10aba7",
     "core/python_mirt_dif.py": "cdfed3242b2eab6cd216d6eba814437144733128857ca2dd146bd4a62091a8d2",
     "mirt/__init__.py": "0a0cbfda5d0c55b582506c3345fa496819e8a64f059ff79a07bb9d52422ab863",
     "mirt/_api_registry.py": "bf7a458950beaeef19e500ad1b19a8a7da5f6ebf204c21e7a0bb28551a236c70",
@@ -290,7 +291,7 @@
     "validation/boundary_cone/POINTWISE_BOUND_PROTOCOL_V2.md": "6b0de9c81a819125904b9b010467acb18746120d37f8c1d2396acb6f4a88f7ee",
     "validation/boundary_cone/POINTWISE_BOUND_PROTOCOL_V2_AMENDMENT_1.md": "5ae6c0b1de268b55e073b12609006fb76d120ee2bae3ea9312b3fb9a5722bb0a",
     "validation/boundary_cone/v2_parity.R": "83166b6a6b7ab041bb0c03840afab4ed02631758eaabaf12ae920ab466418c69",
-    "validation/boundary_cone/v2_parity.py": "404ed07f658d77cc74ac9370ec0d96abfa7fbe90903eda76d1b1e420165a5505"
+    "validation/boundary_cone/v2_parity.py": "f3b78d8c6bf54e0b245f0088037008f61d7f20e3ab972aa04cd1d6d881439fb8"
   },
   "status": "PASS"
 }

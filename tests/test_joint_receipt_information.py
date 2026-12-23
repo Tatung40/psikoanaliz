@@ -48,6 +48,15 @@ def test_schur_uses_cross_information_and_linear_null_chart(monkeypatch):
     with pytest.raises(ValueError):efficient_residual((A,A),wrong)
 
 
+def test_coarse_information_must_be_regular_independently_of_fine_stencil():
+    coarse=np.array([[1.,1.0002],[1.0002,1.]])
+    fine=np.array([[1.,.9998],[.9998,1.]])
+    r=information_metrics((coarse,fine))
+    assert r['lambda_min']>0 and r['condition']<1e8 and r['stability']<=.001
+    assert r['lambda_min_coarse']<0 and r['condition_coarse'] is None
+    assert not r['regular']
+
+
 @pytest.mark.parametrize('k',[44,76])
 def test_group_factorization_matches_independent_full_objective_stencil(k):
     f=point(k,CASES,small=True);s=InformationSession('factorization-test')

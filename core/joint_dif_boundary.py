@@ -181,6 +181,10 @@ def _v2_pair_evidence(entry, design, row, model, cache):
         reasons=[diagnostic_reasons(r) for r in pair]
         if any(reasons):return None,';'.join(dict.fromkeys(x for group in reasons for x in group))
         contrast=docs[0]['contrast'];d=int(contrast['d']);LR=float(docs[0]['diagnostics']['LR_signed'])
+        common=2*(float(docs[1]['diagnostics']['common_loglik_python'])-
+                  float(docs[0]['diagnostics']['common_loglik_python']))
+        if not np.isfinite(common) or common<0 or abs(LR-common)>.001:
+            return None,'V2_COMMON_LR'
         expected=(len(design['scope'])-1)*(2 if design['family']=='Omnibus' else 1)
         if (contrast!=docs[1]['contrast'] or contrast['model']!=model or contrast['family']!=design['family'] or
             contrast['item']!=design['item'] or contrast['groups']!=list(design['scope']) or
