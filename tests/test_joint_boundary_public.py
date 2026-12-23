@@ -25,6 +25,11 @@ def test_eligible_public_fields_and_internal_record_unchanged():
     pd.testing.assert_frame_equal(original,r['tables']['DIF'])
     out = downloads(r)
     direct_csv=out['csv'].decode('utf-8-sig')
+    markdown=out['report'].decode('utf-8')
+    assert '## Sayısal sonuçlar' in markdown
+    assert '| Contrast | Family | Item | LR | df | p | Holm |' in markdown
+    for value in public_result(r)['tables']['DIF'].LR.astype(str):
+        assert value in markdown
     assert not any(label in direct_csv for label in ('CERTIFIED','VALIDATED','WITHHELD','EXPERIMENTAL','Engine','Converged','Method'))
     book=pd.ExcelFile(io.BytesIO(out['xlsx']))
     exported=pd.read_excel(book,'DIF')
@@ -55,6 +60,7 @@ def test_joint_ui_projects_before_render_and_preserves_method_guide():
     assert "result=public_result(saved['result'])" in joint
     assert not any(label in joint for label in ('CERTIFIED','VALIDATED','WITHHELD'))
     assert 'araştırma önizlemesi' not in joint and "('Model uyumu / yakınsama','Fits')" not in joint
+    assert 'Bu analizde güvenilir p değerleri hesaplanamadı.' in joint
     guide = (root/'docs/JOINT_DIF_POINTWISE_GUIDE.md').read_text(encoding='utf-8')
     assert 'M=2' in guide and 'M=6' in guide and 'sonlu örneklem' in guide.lower()
 

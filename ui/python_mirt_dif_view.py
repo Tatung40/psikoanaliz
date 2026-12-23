@@ -155,7 +155,10 @@ def _render_joint(data,group,levels,candidates,item_cols):
     from reports.python_mirt_dif_joint_report import public_result
     converged=saved['result']['tables']['Fits'].Converged.all()
     result=public_result(saved['result']);tables=result['tables'];displayed(result)
-    if not converged:st.error('Kestirim tamamlanamadığı için çıkarımsal sonuçlar hesaplanamadı.')
+    if not converged:
+        st.error('Kestirim tamamlanamadığı için sonuçlar hesaplanamadı.')
+    elif saved['result']['metadata'].get('Model') in ('3PL','4PL') and tables['DIF']['p'].isna().all():
+        st.warning('Bu analizde güvenilir p değerleri hesaplanamadı. LR sonuçları karşılaştırma amacıyla sunulmuştur; anlamlılık yorumu yapılmamalıdır.')
     for title,name in [('Omnibus ve ikili LR karşılaştırmaları','DIF'),('Grup/kategori ön kontrolü','Categories')]:
         st.markdown('#### '+title);st.dataframe(tables[name].drop(columns=['Latent'],errors='ignore'),hide_index=True,use_container_width=True)
     from reports.python_mirt_dif_joint_report import downloads as joint_downloads

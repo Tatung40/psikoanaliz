@@ -143,15 +143,41 @@ def fit_evidence(fit, context, model):
         return None, 'INCOMPLETE_NUMERICAL_DIAGNOSTICS'
 
 
-def _v2_pair_evidence(entry, design, row, model):
-    """Validate an already-produced V2 pair; never computes or repairs it."""
-    from core.joint_dif_receipt import diagnostic_reasons
+def _v2_pair_evidence(entry, design, row, model, cache):
+    """Rebind a produced V2 pair to the current call, fits and engine."""
+    from core.joint_dif_receipt import diagnostic_reasons, engine_identity
     try:
         pair=entry.get('receipts') if isinstance(entry,dict) else None
-        if not isinstance(pair,tuple) or len(pair)!=2:return None,entry.get('error','V2_RECEIPT_MISSING') if isinstance(entry,dict) else 'V2_RECEIPT_MISSING'
+        if not isinstance(pair,tuple) or len(pair)!=2:
+            return None,entry.get('error','V2_RECEIPT_MISSING') if isinstance(entry,dict) else 'V2_RECEIPT_MISSING'
         docs=[r.document for r in pair]
-        if [d['hypothesis'] for d in docs]!=['H0','H1'] or docs[0]['pair_binding']!=docs[1]['pair_binding']:
+        if ([d['hypothesis'] for d in docs]!=['H0','H1'] or
+                docs[0]['pair_binding']!=docs[1]['pair_binding']):
             return None,'V2_PAIR_BINDING'
+        current_engine=engine_identity()
+        if (entry.get('call_id') is None or
+                any(d.get('call_id')!=entry['call_id'] for d in docs) or
+                tuple(entry.get('receipt_ids',()))!=tuple(r.receipt_id for r in pair) or
+                entry.get('current_engine')!=current_engine or
+                any(d.get('engine')!=current_engine for d in docs)):
+            return None,'V2_CURRENT_CALL_BINDING'
+        current_bindings=[];current_fits=[]
+        for hypothesis,free in zip(('H0','H1'),(design['H0'],design['H1'])):
+            key=(design['scope'],tuple(free[0]),tuple(free[1]))
+            fit=cache[key];current_fits.append(fit)
+            context=dict(model=model,scope=list(design['scope']),family=design['family'],
+                item=design['item'],hypothesis=hypothesis,
+                free_discrimination=list(free[0]),free_intercepts=list(free[1]))
+            current_bindings.append(fit_binding(fit,context))
+        if tuple(entry.get('current_fit_bindings',()))!=tuple(current_bindings):
+            return None,'V2_CURRENT_FIT_BINDING'
+        for doc,fit in zip(docs,current_fits):
+            facts=doc['fit']
+            if (facts.get('loglik')!=float(fit.log_likelihood) or
+                    facts.get('n_parameters')!=int(fit.n_parameters) or
+                    facts.get('converged')!=bool(fit.converged) or
+                    facts.get('iterations')!=int(fit.n_iterations)):
+                return None,'V2_CURRENT_FIT_BINDING'
         reasons=[diagnostic_reasons(r) for r in pair]
         if any(reasons):return None,';'.join(dict.fromkeys(x for group in reasons for x in group))
         contrast=docs[0]['contrast'];d=int(contrast['d']);LR=float(docs[0]['diagnostics']['LR_signed'])
@@ -161,7 +187,8 @@ def _v2_pair_evidence(entry, design, row, model):
             d!=expected or int(row['df'])!=d or float(row['LR'])!=LR or
             docs[1]['diagnostics']['LR_signed']!=LR):return None,'V2_LR_OR_ROSTER'
         return dict(LR=LR,d=d),''
-    except (KeyError,TypeError,ValueError,AttributeError):return None,'V2_INCOMPLETE_RECEIPT'
+    except (KeyError,TypeError,ValueError,AttributeError,IndexError):
+        return None,'V2_INCOMPLETE_RECEIPT'
 
 
 def apply_boundary_inference(result, cache, designs, receipt_pairs=None):
@@ -177,7 +204,7 @@ def apply_boundary_inference(result, cache, designs, receipt_pairs=None):
         reason = 'UNREGISTERED_DESIGN'; evidence = []
         if registered and receipt_pairs is not None:
             entry=receipt_pairs[position] if position<len(receipt_pairs) else None
-            evidence,reason=_v2_pair_evidence(entry,design,table.loc[idx],model)
+            evidence,reason=_v2_pair_evidence(entry,design,table.loc[idx],model,cache)
             if evidence is not None:
                 table.loc[idx,'p']=p_boundary_upper_bound(evidence['LR'],evidence['d'],model)
                 table.loc[idx,'Method']=METHOD;table.loc[idx,'Reason']=METHOD;reason=''

@@ -748,6 +748,16 @@
           "Simplify joint DIF public presentation to scientific result tables and natural failure messaging; keep technical details in the guide and preserve the legacy two-group route."
         ],
         "evidence_impact": "Presentation-only reversal preserves baseline two-group bytes; no estimator, gate, historical evidence or 699 status change."
+      },
+      {
+        "from_sha256": "10f996d5c7ba88e28e59a60b904cbcc34d760f44",
+        "to_sha256": "3ff27ec75b91aef6bfb26a3c202d6b5be95e38d0",
+        "digest": "git blob (sha1)",
+        "branch": "fix/joint-dif-publication-integrity",
+        "changes": [
+          "Add current-call/current-fit publication warning for unavailable joint 3PL/4PL p-values; retain the existing estimation, scientific gates and legacy two-group route."
+        ],
+        "evidence_impact": "SOURCE_REVERSALS.json restores the previously registered bytes exactly. Presentation-only warning and convergence wording; no estimator, LR, bound, Holm, tolerance, historical evidence or 699-status change. Existing Phase-2, source-reversal, bilingual and joint DIF CI gates remain mandatory."
       }
     ]
   }

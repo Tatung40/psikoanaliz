@@ -134,20 +134,36 @@ def test_v2_receipt_pairs_drive_fixed_family_holm_without_legacy_fields(monkeypa
     from types import SimpleNamespace
     from core import joint_dif_receipt as receipt
     r,cache,designs=result_and_cache()
-    entries=[]
+    entries=[];engine={'current':'test-engine'}
+    monkeypatch.setattr(receipt,'engine_identity',lambda:engine)
     for design,row in zip(designs,r['tables']['DIF'].to_dict('records')):
         contrast=dict(model='4PL',family=design['family'],item=design['item'],
                       groups=list(design['scope']),d=4,m=24,scope=list(design['scope']))
-        diagnostics={'LR_signed':float(row['LR'])}
-        pair=tuple(SimpleNamespace(document=dict(hypothesis=h,pair_binding='pair-'+design['item'],
-                    contrast=contrast,diagnostics=diagnostics)) for h in ('H0','H1'))
-        entries.append(dict(receipts=pair,error=''))
+        diagnostics={'LR_signed':float(row['LR'])};call_id='call-'+design['item']
+        current_fits=[];current_bindings=[]
+        for hypothesis,free in zip(('H0','H1'),(design['H0'],design['H1'])):
+            fit=cache[(design['scope'],tuple(free[0]),tuple(free[1]))]
+            if not hasattr(fit,'n_iterations'):fit.n_iterations=0
+            current_fits.append(fit)
+            context=dict(model='4PL',scope=list(design['scope']),family=design['family'],
+                item=design['item'],hypothesis=hypothesis,
+                free_discrimination=list(free[0]),free_intercepts=list(free[1]))
+            current_bindings.append(b.fit_binding(fit,context))
+        pair=tuple(SimpleNamespace(receipt_id=call_id+'-'+h,
+                    document=dict(hypothesis=h,pair_binding='pair-'+design['item'],
+                        call_id=call_id,engine=engine,fit=dict(loglik=float(fit.log_likelihood),
+                            n_parameters=int(fit.n_parameters),converged=bool(fit.converged),
+                            iterations=int(fit.n_iterations)),
+                        contrast=contrast,diagnostics=diagnostics))
+                   for h,fit in zip(('H0','H1'),current_fits))
+        entries.append(dict(receipts=pair,error='',call_id=call_id,
+            receipt_ids=tuple(value.receipt_id for value in pair),
+            current_engine=engine,current_fit_bindings=tuple(current_bindings)))
     monkeypatch.setattr(receipt,'diagnostic_reasons',lambda value:[])
     out=b.apply_boundary_inference(r,cache,designs,receipt_pairs=entries)['tables']['DIF']
     expected=np.array([b.p_boundary_upper_bound(60.,4,'4PL')]*2)
     assert np.allclose(out.p,expected) and np.allclose(out.Holm,expected*2)
     entries[1]=dict(receipts=None,error='ENGINEERING_LIMIT')
-    r,cache,designs=result_and_cache()
     out=b.apply_boundary_inference(r,cache,designs,receipt_pairs=entries)['tables']['DIF']
     assert np.isfinite(out.p.iloc[0]) and np.isnan(out.p.iloc[1])
     assert out.Holm.iloc[0]==min(1,2*out.p.iloc[0]) and np.isnan(out.Holm.iloc[1])
