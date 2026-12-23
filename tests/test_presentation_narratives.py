@@ -110,7 +110,7 @@ def test_xlsx_cleaning_preserves_sheets_types_formulas_and_formats():
     assert a["C2"].value == "=B2*2" and a["D2"].value == "NOT CERTIFIED"
     assert out["İkinci"]["A1"].value == 7 and len(a._charts) == 1
     series = a._charts[0].ser[0]
-    assert "Madde_Uyumu!$B$2" in series.val.numRef.f
+    assert series.val.numRef.f.replace("'", "") == "Madde_Uyumu!$B$2"
 
 
 def test_docx_downloads_remove_internal_fields_only():
