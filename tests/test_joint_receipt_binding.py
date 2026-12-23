@@ -110,3 +110,20 @@ def test_actual_array_binding_covers_order_and_effective_quadrature():
 def test_incomplete_schema_is_rejected(section,key):
     c=context();del c[section][key]
     with pytest.raises(ValueError):make_receipt(c,{})
+
+
+def test_dispatcher_rejects_stale_pair_before_using_numerical_values(monkeypatch):
+    from core import joint_dif_boundary as boundary
+    from core import joint_dif_receipt as receipt
+    c0=context();c1=deepcopy(c0);c1['hypothesis']='H1'
+    c1['fit']['loglik']=-2.;c1['fit']['n_parameters']=4
+    r0=make_receipt(c0,{});r1=make_receipt(c1,{})
+    monkeypatch.setattr(receipt,'engine_identity',lambda:deepcopy(c0['engine']))
+    entry=dict(receipts=(r0,r1),error='',call_id=c0['call_id'],
+               receipt_ids=('stale-h0','stale-h1'),current_engine=deepcopy(c0['engine']),
+               current_fit_bindings=('stale-h0','stale-h1'))
+    design=dict(scope=('R','F'),family='Uniform',item='M3',
+                H0=([],[]),H1=([],['M3']))
+    evidence,reason=boundary._v2_pair_evidence(
+        entry,design,{'df':1,'LR':2.},'3PL',{})
+    assert evidence is None and reason=='V2_CURRENT_CALL_BINDING'
