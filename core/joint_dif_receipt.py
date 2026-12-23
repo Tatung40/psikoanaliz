@@ -97,7 +97,9 @@ def engine_identity(*,reuse=True):
     library = Path(mirt.__file__).parent
     raw.extend(('mirt/'+p.relative_to(library).as_posix(),p.read_bytes()) for p in sorted(library.rglob('*.py')))
     records={p:importlib.metadata.distribution(p).read_text('RECORD') or '' for p in ('mirt','numpy','scipy','pandas')}
-    runtime=dict(python=platform.python_version(),numpy=np.__version__,scipy=scipy.__version__,mirt=mirt.__version__,pandas=pandas.__version__,platform=platform.platform())
+    runtime=dict(python=platform.python_version(),python_build=' '.join(platform.python_build()),
+                 numpy=np.__version__,scipy=scipy.__version__,mirt=mirt.__version__,
+                 pandas=pandas.__version__,platform=platform.platform())
     # Re-read exact bytes and the complete source roster even on a warm hit.
     # File mtimes, sizes and digest equality alone are never cache authority.
     from core.joint_dif_parity import MANIFEST, verify_manifest
@@ -134,10 +136,13 @@ REQUIRED_INPUTS = {'data_sha256','group_vector_sha256','original_levels','catego
                    'reference_group','anchor_map','equality_map','bounds_spec','quadrature'}
 REQUIRED_FIT = {'coefficient_hash_physical','latent_hash','loglik','n_parameters','converged',
                 'iterations','feasible','computational_walls','genuine_faces','optimizer_termination','start_policy'}
-REQUIRED_ENGINE = {'python','numpy','scipy','mirt','source_sha256','parity_manifest_id'}
+REQUIRED_ENGINE = {'python','python_build','numpy','scipy','mirt','pandas','platform','source_sha256','parity_manifest_id'}
 DIAGNOSTIC_FIELDS = ('native_loglik_recalculated','common_loglik_python','native_mapping_error',
-                     'kkt_physical_per_person','lambda_min_native','condition_native','stability_native',
-                     'lambda_min_common','condition_common','lambda_min_residual','condition_residual','residual_dimension')
+                     'kkt_physical_per_person','lambda_min_native','condition_native',
+                     'lambda_min_native_coarse','condition_native_coarse','stability_native',
+                     'lambda_min_common','condition_common','lambda_min_common_coarse','condition_common_coarse',
+                     'lambda_min_residual','condition_residual','lambda_min_residual_coarse',
+                     'condition_residual_coarse','residual_dimension')
 
 
 def binding_context(*,call_id,hypothesis,contrast,inputs,engine,fit,pair_binding,information_binding=None):
@@ -327,10 +332,16 @@ def pair_receipts(h0,h1,*,family,item,facts0,facts1,context,session):
         if fit['n_parameters']!=p.n_parameters:raise ValueError('Stored fit dimension differs')
         diagnostics=dict(native_loglik_recalculated=n['loglik'],common_loglik_python=c['loglik'],native_mapping_error=abs(n['loglik']-fit['loglik']),
             kkt_physical_per_person=n['kkt'],kkt_common_per_person=c['kkt'],score_scale='physical',
-            lambda_min_native=n['metrics']['lambda_min'],condition_native=n['metrics']['condition'],stability_native=n['metrics']['stability'],
-            lambda_min_common=c['metrics']['lambda_min'],condition_common=c['metrics']['condition'],stability_common=c['metrics']['stability'],
+            lambda_min_native=n['metrics']['lambda_min'],condition_native=n['metrics']['condition'],
+            lambda_min_native_coarse=n['metrics']['lambda_min_coarse'],condition_native_coarse=n['metrics']['condition_coarse'],
+            stability_native=n['metrics']['stability'],
+            lambda_min_common=c['metrics']['lambda_min'],condition_common=c['metrics']['condition'],
+            lambda_min_common_coarse=c['metrics']['lambda_min_coarse'],condition_common_coarse=c['metrics']['condition_coarse'],
+            stability_common=c['metrics']['stability'],
             lambda_min_residual=min(v['metrics']['lambda_min'] for v in residual.values()) if all_residual else None,
             condition_residual=max(v['metrics']['condition'] for v in residual.values()) if all_residual and all(v['metrics']['condition'] is not None for v in residual.values()) else None,
+            lambda_min_residual_coarse=min(v['metrics']['lambda_min_coarse'] for v in residual.values()) if all_residual else None,
+            condition_residual_coarse=max(v['metrics']['condition_coarse'] for v in residual.values()) if all_residual and all(v['metrics']['condition_coarse'] is not None for v in residual.values()) else None,
             residual_dimension=d+m,information_point='H1_PHYSICAL_AT_EMBEDDED_H0',information_binding=embedded_id,
             profiling_map_hash=digest(chart['transform']),full_physical_information_hash={s:digest(session.info.information(p,s)) for s in ('native','common')},
             residual={s:dict(metrics=v['metrics'],matrix_hash=digest(v['matrices']),dimension=v['dimension'],scope=v['scope']) for s,v in residual.items()},
@@ -363,8 +374,10 @@ def diagnostic_reasons(receipt):
             if not finite(d.get(name)):reasons.append(name)
         if not finite(d.get('native_mapping_error')) or not 0<=d['native_mapping_error']<=1e-5:reasons.append('NATIVE_MAPPING')
         for suffix in ('native','common','residual'):
-            lo,cond=d.get('lambda_min_'+suffix),d.get('condition_'+suffix)
-            if not finite(lo) or lo<=0 or not finite(cond) or not 1<=cond<=CONDITION_LIMIT:reasons.append('INFORMATION_'+suffix)
+            for tag in ('','_coarse'):
+                lo,cond=d.get('lambda_min_'+suffix+tag),d.get('condition_'+suffix+tag)
+                if not finite(lo) or lo<=0 or not finite(cond) or not 1<=cond<=CONDITION_LIMIT:
+                    reasons.append('INFORMATION_'+suffix+tag.upper())
         for suffix in ('native','common'):
             v=d.get('stability_'+suffix)
             if not finite(v) or not 0<=v<=STABILITY_LIMIT:reasons.append('STABILITY_'+suffix)
