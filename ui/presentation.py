@@ -396,8 +396,6 @@ def clean_frame(data):
     data = itemfit_frame(data)
     drop = _drop_indices(list(data.columns), list(data.itertuples(index=False, name=None)))
     df = data.drop(columns=[data.columns[i] for i in drop])
-    if df.shape[1] == 2:
-        df = df.loc[~df.iloc[:, 0].map(lambda x: _base_field(x) in _ALWAYS_DROP)]
     for c in df.columns:
         if str(c) in ("Yöntem", "Method") and (pd.api.types.is_object_dtype(df[c]) or pd.api.types.is_string_dtype(df[c])):
             df = df.assign(**{c: df[c].map(_method_text)})
@@ -506,17 +504,11 @@ def _clean_csv(data):
         return data
     header, body = rows[0], rows[1:]
     drop = _drop_indices(header, body)
-    # Key/value metadata tables: remove developer rows even when the header is generic.
-    kept_body = [row for row in body if not (len(row) == 2 and _base_field(row[0]) in _ALWAYS_DROP)]
-    changed = bool(drop or len(kept_body) != len(body))
-    if not changed:
-        cleaned = [_export_record(row, header) for row in body]
-        changed = cleaned != body
-        kept_body = cleaned
-    if not changed:
+    cleaned = [_export_record(row, header) for row in body]
+    if not drop and cleaned == body:
         return data
     keep = [i for i in range(len(header)) if i not in drop]
-    rendered = [[row[i] if i < len(row) else "" for i in keep] for row in [header] + kept_body]
+    rendered = [[row[i] if i < len(row) else "" for i in keep] for row in [header] + cleaned]
     ending = "\r\n" if "\r\n" in raw else "\n"
     out = io.StringIO(newline="")
     csv.writer(out, lineterminator=ending).writerows(rendered)
@@ -540,42 +532,34 @@ def clean_export(data, mime):
         if mime and "spreadsheetml" in mime and isinstance(data, bytes):
             import io
             from openpyxl import load_workbook
-            from openpyxl.utils import get_column_letter
             wb = load_workbook(io.BytesIO(data))
             changed = False
             for ws in wb.worksheets:
-                header_row, header = None, []
-                for ri in range(1, min(ws.max_row, 20) + 1):
-                    candidate = [ws.cell(ri, ci).value for ci in range(1, ws.max_column + 1)]
-                    if any(_base_field(x) in (_ALWAYS_DROP | _METHOD_FIELDS) for x in candidate):
-                        header_row, header = ri, candidate
-                        break
-                if header_row is not None:
-                    body = [[ws.cell(ri, ci).value for ci in range(1, ws.max_column + 1)]
-                            for ri in range(header_row + 1, ws.max_row + 1)]
-                    for i in _drop_indices(header, body):
-                        # Blank and hide rather than shifting cells: formulas, charts, named ranges and formatting remain valid.
-                        for ri in range(1, ws.max_row + 1):
-                            ws.cell(ri, i + 1).value = None
-                        ws.column_dimensions[get_column_letter(i + 1)].hidden = True
-                        changed = True
-                for row in ws.iter_rows():
-                    if len(row) >= 2 and _base_field(row[0].value) in _ALWAYS_DROP:
-                        for cell in row:
-                            cell.value = None
-                        ws.row_dimensions[row[0].row].hidden = True
-                        changed = True
+                # Only plain result matrices are projected. Formula/chart/table/merged-cell
+                # workbooks are preserved because shifting their cells can corrupt references.
+                complex_sheet = bool(ws.merged_cells.ranges or ws._charts or ws._images or ws.tables)
+                if not complex_sheet:
+                    complex_sheet = any(cell.data_type == "f" for row in ws.iter_rows() for cell in row)
+                if complex_sheet or ws.max_row < 1:
+                    continue
+                header = [ws.cell(1, ci).value for ci in range(1, ws.max_column + 1)]
+                body = [[ws.cell(ri, ci).value for ci in range(1, ws.max_column + 1)]
+                        for ri in range(2, ws.max_row + 1)]
+                drop = _drop_indices(header, body)
+                for i in sorted(drop, reverse=True):
+                    ws.delete_cols(i + 1, 1)
+                    changed = True
+                current_header = [ws.cell(1, ci).value for ci in range(1, ws.max_column + 1)]
+                for i, field in enumerate(current_header, start=1):
+                    if _base_field(field) not in _METHOD_FIELDS:
                         continue
-                    for i, cell in enumerate(row):
-                        if cell.data_type == "f" or not isinstance(cell.value, str):
-                            continue
-                        field = header[i] if i < len(header) else None
-                        value = cell.value
-                        if _base_field(field) in _METHOD_FIELDS:
-                            value = _method_text(_export_text(value))
-                        if value != cell.value:
-                            cell.value = value
-                            changed = True
+                    for ri in range(2, ws.max_row + 1):
+                        cell = ws.cell(ri, i)
+                        if isinstance(cell.value, str):
+                            value = _method_text(_export_text(cell.value))
+                            if value != cell.value:
+                                cell.value = value
+                                changed = True
             if not changed:
                 return data
             out = io.BytesIO(); wb.save(out); return out.getvalue()
@@ -662,10 +646,9 @@ def _clean_docx(data):
         header = [c.text.strip() for c in table.rows[0].cells]
         rows = [[c.text for c in row.cells] for row in table.rows[1:]]
         drop = _drop_indices(header, rows)
-        for row in list(table.rows)[1:]:
-            if len(row.cells) >= 2 and _base_field(row.cells[0].text) in _ALWAYS_DROP:
-                row._tr.getparent().remove(row._tr); changed = True
-        if drop:
+        # Physical cell removal is safe only for a rectangular, unmerged result table.
+        merged = bool(table._tbl.xpath(".//w:gridSpan | .//w:vMerge"))
+        if drop and not merged:
             for row in table.rows:
                 cells = row._tr.findall(qn("w:tc"))
                 for i in sorted(drop, reverse=True):
@@ -708,10 +691,14 @@ def _clean_docx(data):
                     run.text = run.text[:lo] + (replacement if not inserted else "") + run.text[hi:]
                     inserted = True
                 offset = end
-        cleaned = re.sub(r"^\s*(?:Bilimsel durum|Sertifika durumu|Durum|Kapsam|DIF|DRF)\s*:\s*[.;—-]*\s*", "", par.text).strip()
-        cleaned = re.sub(r"\s{2,}", " ", cleaned)
-        if cleaned != par.text:
-            par.text = cleaned
+        prefix = re.match(r"^\s*(?:Bilimsel durum|Sertifika durumu|Durum|Kapsam|DIF|DRF)\s*:\s*[.;—-]*\s*", par.text)
+        if prefix:
+            end, offset = prefix.end(), 0
+            for run in par.runs:
+                run_end = offset + len(run.text)
+                if offset < end:
+                    run.text = run.text[max(0, end - offset):]
+                offset = run_end
         changed = True
         if par._p.getparent() is doc._element.body and not par.text.strip(" .;:—-"):
             par._p.getparent().remove(par._p)
@@ -739,7 +726,7 @@ def _clean_text_export(data):
     return result.encode("utf-8") if binary else result
 
 
-_OPAQUE_ZIP_MEMBER = re.compile(r"(?i)(?:^|/)(?:reproducible|reproduction|scripts?|source|raw|manifest|protocol|evidence|settings?)(?:/|\.|_|$)")
+_OPAQUE_ZIP_MEMBER = re.compile(r"(?i)(?:^|/)(?:reproducible|reproduction|scripts?|source|raw|data|input|responses?|manifest|protocol|evidence|settings?)(?:/|\.|_|$)")
 
 
 def _clean_zip_results(data):
@@ -779,7 +766,10 @@ def _wrap_download(fn):
             mime = ("text/csv" if name.endswith(".csv") else "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
                     if name.endswith(".xlsx") else "application/zip" if name.endswith(".zip") else None)
         key = str(kwargs.get("key") or "")
-        raw = name == "psikoanaliz_kayip_veri_islenmis.csv" or key.startswith(("repro_", "raw_", "examples_"))
+        base = name.rsplit("/", 1)[-1]
+        raw = (name == "psikoanaliz_kayip_veri_islenmis.csv" or
+               re.match(r"^(?:data|input|responses?)(?:[._-]|$)", base) or
+               key.startswith(("repro_", "raw_", "examples_")))
         return fn(self, label, data if raw else clean_export(data, mime), *args, **kwargs)
     setattr(call, _FLAG, True)
     return call
