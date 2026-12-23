@@ -167,6 +167,14 @@ def wait_converged(page, outdir, timeout=180_000):
     Public exports deliberately omit repeated convergence diagnostics."""
     import pandas as pd
     page.get_by_role("button", name="Model özeti — CSV", exact=True).first.wait_for(timeout=timeout)
+    page_text = page.locator("body").inner_text()
+    blocking = (
+        "Kestirim yakınsamadı",
+        "Yakınsama durumu doğrulanamadı",
+        "Estimation did not converge",
+        "Convergence status could not be verified",
+    )
+    assert not any(message in page_text for message in blocking)
     summary = pd.read_csv(download(page, "Model özeti — CSV", outdir))
     assert not summary.empty and "Yakınsama" not in summary.columns
     return summary
