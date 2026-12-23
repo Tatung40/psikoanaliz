@@ -143,6 +143,7 @@ def test_v2_receipt_pairs_drive_fixed_family_holm_without_legacy_fields(monkeypa
         current_fits=[];current_bindings=[]
         for hypothesis,free in zip(('H0','H1'),(design['H0'],design['H1'])):
             fit=cache[(design['scope'],tuple(free[0]),tuple(free[1]))]
+            if not hasattr(fit,'n_iterations'):fit.n_iterations=0
             current_fits.append(fit)
             context=dict(model='4PL',scope=list(design['scope']),family=design['family'],
                 item=design['item'],hypothesis=hypothesis,
