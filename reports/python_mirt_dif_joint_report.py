@@ -6,6 +6,26 @@ from pathlib import Path
 from reports.irt_b14_report import safe_frame
 
 
+def _markdown_table(frame):
+    """Render the same safe public projection used by CSV/XLSX."""
+    clean = safe_frame(frame)
+    def cell(value):
+        if value is None:
+            return ''
+        try:
+            if value != value:
+                return ''
+        except (TypeError, ValueError):
+            pass
+        return str(value).replace('\\', '\\\\').replace('|', '\\|').replace('\n', ' ')
+    headers = [cell(name) for name in clean.columns]
+    rows = ['| ' + ' | '.join(headers) + ' |',
+            '| ' + ' | '.join(['---'] * len(headers)) + ' |']
+    rows.extend('| ' + ' | '.join(cell(value) for value in row) + ' |'
+                for row in clean.itertuples(index=False, name=None))
+    return '\n'.join(rows)
+
+
 def public_result(result):
     """Copy ordinary analysis fields, never promote archived descriptive p fields."""
     raw = result['tables']['DIF']
@@ -34,7 +54,9 @@ def downloads(result):
     csv = safe_frame(tables['DIF']).to_csv(index=False).encode('utf-8-sig')
     settings = json.dumps(metadata, ensure_ascii=False, indent=2, default=str)
     guide = (Path(__file__).resolve().parents[1]/metadata['Guide']).read_text(encoding='utf-8')
-    report = ('# Ortak çok gruplu DIF\n\n' + guide + '\n\n```json\n' + settings + '\n```\n')
+    report = ('# Ortak çok gruplu DIF\n\n## Sayısal sonuçlar\n\n' +
+              _markdown_table(tables['DIF']) + '\n\n## Yöntem ve açıklamalar\n\n' +
+              guide + '\n\n```json\n' + settings + '\n```\n')
     workbook = io.BytesIO()
     import pandas as pd
     with pd.ExcelWriter(workbook, engine='xlsxwriter', engine_kwargs={'options': {'strings_to_formulas': False, 'strings_to_urls': False}}) as writer:
