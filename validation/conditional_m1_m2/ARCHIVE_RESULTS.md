@@ -137,7 +137,7 @@ g+(u-g)L for success and (1-u)+(u-g)(1-L) for failure with opposite
 theta monotonicities. Enclose the standard-normal weight and charge the
 unit strip error before log. Both precision settings use both grids,
 separating arithmetic precision from grid choice. For example continuing
-k=24+ceil((q-11)/14) and A=ceil(sqrt(120+2q)) from q=ceil(log2 n)=11
+k=24+ceil(8(q-11)/41) and A=ceil(sqrt(120+2q)) from q=ceil(log2 n)=11
 gives k=32, A=15 at q=52. These are numerical workloads on the same data,
 not samples of size 2^52. Summing group intervals after outward binary64
 export limits the displayed likelihood widths to about 1.1e-11.
