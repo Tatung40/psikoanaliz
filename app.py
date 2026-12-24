@@ -324,6 +324,44 @@ def stop_page():
     st.stop()
 
 
+def ctt_identity():
+    from ui.answer_key_view import fingerprint
+    state = st.session_state
+    return (tuple(fingerprint(d, state.item_cols) if d is not None else None
+                  for d in (state.raw_df, state.scored_df)),
+            state.get("_ctt_format"), state.get("_ctt_scale"),
+            tuple(sorted((state.get("answer_key") or {}).items())))
+
+
+def ctt_context(frame, items):
+    from ui.answer_key_view import current_scale
+    try:
+        binary, low, high, limits = current_scale(st.session_state, frame, items)
+    except (ValueError, TypeError, KeyError):
+        st.error("Madde puanlarını, ondalık ayırıcıyı ve kuramsal sınırları kontrol edin.")
+        stop_page()
+    st.session_state.is_dichotomous = binary
+    if low is None:
+        st.info("Normalize güçlük, D ve sınır etkileri için Veri Yükleme sayfasında kuramsal sınırları belirtin.")
+    return dict(is_dichotomous=binary, theoretical_min_item=low, theoretical_max_item=high), limits
+
+
+def ctt_reliability(frame, items, options):
+    result = compute_reliability_indices(frame, items, is_dichotomous=options["is_dichotomous"])
+    st.session_state.reliability_data = result
+    return result
+
+
+def ctt_summary(frame, items, totals, limits):
+    if totals.notna().sum() == 0:
+        st.warning("Geçerli toplam puan bulunamadı.")
+        stop_page()
+    if (frame[items].isna().any(axis=1) & totals.notna()).any():
+        # Partial totals have no common full-test denominator.
+        limits = (None, None)
+    return compute_test_summary(totals, len(items), *limits)
+
+
 if not _missing_rule_ok:
     stop_page()
 
@@ -379,8 +417,8 @@ elif selected_page == "2. Veri Yükleme":
 
     with tab_upload:
         uploaded_file = st.file_uploader(
-            "Veri dosyanızı seçin (CSV, Excel .xlsx/.xls veya SPSS .sav)",
-            type=["csv", "xlsx", "xls", "sav", "txt", "tsv"],
+            "Veri dosyanızı seçin (CSV, Excel .xlsx, TXT, TSV)",
+            type=["csv", "xlsx", "txt", "tsv"],
             key=f"private_file_upload_{st.session_state.get('privacy_upload_nonce', 0)}",
             on_change=own_file_changed, args=(f"private_file_upload_{st.session_state.get('privacy_upload_nonce', 0)}",)
         )
@@ -391,16 +429,25 @@ elif selected_page == "2. Veri Yükleme":
         with col_sep:
             sep_opt = st.selectbox("CSV Ayırıcı (Delimiter)", ["Otomatik Algıla", ",", ";", "\\t"])
 
+        decimal_mark = st.selectbox("CSV ondalık ayırıcı", [".", ","])
         if uploaded_file is not None:
             enc_param = None if enc_opt == "Otomatik Algıla" else enc_opt
             sep_param = None if sep_opt == "Otomatik Algıla" else sep_opt
             file_ext = uploaded_file.name.split(".")[-1].lower()
 
             try:
-                df_loaded, meta = load_dataset(uploaded_file, file_type="csv" if file_ext in ("txt","tsv") else file_ext, encoding=enc_param, delimiter=sep_param)
+                df_loaded, meta = load_dataset(uploaded_file, file_type="csv" if file_ext in ("txt","tsv") else file_ext, encoding=enc_param, delimiter=sep_param, decimal=decimal_mark)
+                if st.session_state.raw_df is not None and not df_loaded.equals(st.session_state.raw_df):
+                    from ui.example_datasets_view import discard_results
+                    discard_results(st.session_state)
+                if decimal_mark == "." and any(
+                        df_loaded[c].astype(str).str.fullmatch(r"[+-]?\d+,\d+").any()
+                        for c in df_loaded.select_dtypes(exclude="number")):
+                    st.warning("Ondalık virgüllü değerler bulundu. Sayısal puanlar için CSV ondalık ayırıcı olarak virgül seçin.")
                 st.session_state.raw_df = df_loaded
                 st.success(f"✅ '{uploaded_file.name}' başarıyla yüklendi! ({len(df_loaded)} satır, {len(df_loaded.columns)} sütun)")
             except Exception as e:
+                st.session_state.raw_df = st.session_state.scored_df = None
                 st.error(f"Dosya okunurken hata oluştu: {str(e)}")
 
     with tab_sample:
@@ -436,12 +483,18 @@ elif selected_page == "2. Veri Yükleme":
             options=cols_all,
             default=[c for c in st.session_state.item_cols if c in cols_all] or suggested_items
         )
+        if sel_items != st.session_state.item_cols and st.session_state.get("answer_key"):
+            st.session_state.scored_df = None
         st.session_state.item_cols = sel_items
 
         from ui.answer_key_view import FORMATS, MC, render_answer_key, sync_state
         sync_state(df, sel_items)   # format follows detection only when data/items change; user choice persists
         with col_type:
             st.radio("Veri Formatı ve Puanlama Durumu", FORMATS, key="data_format")
+        from ui.answer_key_view import declare_scale
+        declare_scale(df, sel_items)
+        st.session_state.is_dichotomous = bool(sel_items and
+            (df[sel_items].isin([0, 1]) | df[sel_items].isna()).all().all())
         if st.session_state.data_format == MC:
             st.markdown("#### Cevap Anahtarı")
             render_answer_key(df, sel_items, prefix="ak2")
@@ -496,7 +549,11 @@ elif selected_page == "3. Puanlama & Veri Hazırlama":
 
             if st.button("🔄 Seçili Maddeleri Ters Kodla") and rev_items:
                 base_df = st.session_state.scored_df if st.session_state.scored_df is not None else df
-                rev_res, rev_report = reverse_score_items(base_df, rev_items, t_min, t_max)
+                try:
+                    rev_res, rev_report = reverse_score_items(base_df, rev_items, t_min, t_max)
+                except (TypeError, ValueError):
+                    st.error("Ters kodlama için geçerli sayısal puanlar ve sınırlar gerekir.")
+                    stop_page()
                 st.session_state.scored_df = rev_res
                 st.session_state.is_dichotomous = False
                 st.success(f"Seçilen {len(rev_items)} madde kuramsal sınırlara dayalı olarak ters kodlandı!")
@@ -647,7 +704,8 @@ elif selected_page == "4. Test İstatistikleri":
             st.warning(f"{_partial} katılımcının toplamı yalnız yanıtladığı maddelerin gözlenen toplamıdır (en az %80 yanıt; "
                        "%80'in altı hesaplanmadı). Bu kısmi toplamlar tam test puanlarıyla doğrudan karşılaştırılabilir değildir; "
                        "kayıp yanıtlar yanlış (0) sayılmaz.")
-        summary = compute_test_summary(total_scores, k_items)
+        _, limits = ctt_context(target_df, item_cols)
+        summary = ctt_summary(target_df, item_cols, total_scores, limits)
         st.session_state.test_summary = summary
 
         # Metrik Kartları
@@ -657,7 +715,7 @@ elif selected_page == "4. Test İstatistikleri":
         c3.metric("Puan Ortalaması", f"{summary['mean']:.2f}")
         c4.metric("Standart Sapma", f"{summary['std_dev']:.2f}")
         c5.metric("Medyan", f"{summary['median']:.2f}")
-        c6.metric("Ortalama Güçlük", f"{summary['mean_difficulty']:.2f}")
+        c6.metric("Ortalama Güçlük", f"{summary['mean_difficulty']:.2f}" if pd.notna(summary["mean_difficulty"]) else "—")
 
         st.markdown("---")
         render_apa_table_header(1, "Test Toplam Puanlarına İlişkin Kapsamlı Betimsel İstatistikler")
@@ -684,8 +742,8 @@ elif selected_page == "4. Test İstatistikleri":
                 {"İstatistik": "Çarpıklık (Skewness)", "Değer": summary["skewness"]},
                 {"İstatistik": "Basıklık (Kurtosis)", "Değer": summary["kurtosis"]},
                 {"İstatistik": "Çeyrekler Arası Ranj (IQR)", "Değer": summary["iqr"]},
-                {"İstatistik": "Taban Etkisi (Floor %)", "Değer": f"%{summary['floor_pct']:.2f}"},
-                {"İstatistik": "Tavan Etkisi (Ceiling %)", "Değer": f"%{summary['ceiling_pct']:.2f}"}
+                {"İstatistik": "Taban Etkisi (Floor %)", "Değer": f"%{summary['floor_pct']:.2f}" if pd.notna(summary.get("floor_pct")) else "—"},
+                {"İstatistik": "Tavan Etkisi (Ceiling %)", "Değer": f"%{summary['ceiling_pct']:.2f}" if pd.notna(summary.get("ceiling_pct")) else "—"}
             ])
             st.dataframe(t2_df, hide_index=True, use_container_width=True)
 
@@ -717,11 +775,13 @@ elif selected_page == "5. Madde Analizi":
             st.warning(f"{n_partial} katılımcıda kayıp yanıt var: r_it, r_ir, %27 grupları ve 'silindiğinde' istatistikleri yalnız "
                        f"{int(total_scores.notna().sum())} tam yanıtlı katılımcıda hesaplandı; madde ortalaması/güçlüğü her maddenin "
                        "gözlenen yanıtlarından (N sütunu) hesaplanır. Kayıp yanıtlar yanlış (0) sayılmaz.")
+        options, _ = ctt_context(target_df, item_cols)
+        rel = ctt_reliability(target_df, item_cols, options)
         summary_df, meta = compute_item_statistics(
             target_df,
             item_columns=item_cols,
             total_scores=total_scores,
-            is_dichotomous=st.session_state.is_dichotomous
+            overall_alpha=rel.get("cronbach_alpha"), **options
         )
         st.session_state.item_summary = summary_df
 
@@ -788,6 +848,7 @@ elif selected_page == "6. Çeldirici Analizi":
             threshold_pct=thresh
         )
         st.session_state.distractor_data = all_distractors
+        st.session_state["_distractors_for"] = ctt_identity()
 
         item_dist = all_distractors.get(selected_item, {})
         if item_dist and "options_table" in item_dist:
@@ -825,21 +886,19 @@ elif selected_page == "7. Güvenirlik & Ölçme Hatası":
     if target_df is None or not item_cols:
         st.warning("Lütfen önce veri yükleyin ve puanlama işlemini tamamlayın.")
     else:
-        rel = compute_reliability_indices(
-            target_df,
-            item_columns=item_cols,
-            is_dichotomous=st.session_state.is_dichotomous
-        )
-        st.session_state.reliability_data = rel
-
+        options, _ = ctt_context(target_df, item_cols)
+        rel = ctt_reliability(target_df, item_cols, options)
+        if "error" in rel:
+            st.warning(rel["error"])
+            stop_page()
         c1, c2, c3, c4 = st.columns(4)
         c1.metric("Cronbach Alfa (α)", f"{rel.get('cronbach_alpha', 0.0):.4f}")
         if rel.get("kr20") is not None:
             c2.metric("KR-20 Katsayısı", f"{rel.get('kr20', 0.0):.4f}")
         else:
             c2.metric("McDonald Omega (ω_t)", f"{rel.get('mcdonald_omega', 0.0):.4f}" if rel.get('mcdonald_omega') else "-")
-        c3.metric("Ölçmenin Standart Hatası (SEM)", f"{rel.get('sem', 0.0):.2f}")
-        c4.metric("1,96 × SEM", f"± {rel.get('ci_95_margin', 0.0):.2f}")
+        c3.metric("Ölçmenin Standart Hatası (SEM)", f"{rel['sem']:.2f}" if pd.notna(rel["sem"]) else "—")
+        c4.metric("1,96 × SEM", f"± {rel['ci_95_margin']:.2f}" if pd.notna(rel["sem"]) else "—")
         st.warning(rel.get("sem_margin_warning", "SEM hata marjı tek başına kapsama doğrulaması değildir."))
 
         # KR-20 ve Alfa Eşdeğerlik Kanıtı Bannerı
@@ -893,7 +952,11 @@ elif selected_page == "8. Grup Bazlı Analizler":
         if total_scores.isna().any():
             st.warning(f"{int(total_scores.isna().sum())} katılımcıda kayıp yanıt var; grup karşılaştırmaları yalnız tam yanıtlı katılımcılarla yapıldı. "
                        "Tam-durum analizi, kayıp yanıtlar tamamen rastgele değilse yanlı olabilir.")
+        options, _ = ctt_context(target_df, item_cols)
         grp_res = compare_test_scores_by_group(target_df, grp_col, total_scores)
+        if "error" in grp_res:
+            st.warning(grp_res["error"])
+            stop_page()
 
         st.markdown(f"#### 📊 Grup Puan Karşılaştırması ({grp_col})")
         st.dataframe(grp_res["group_summary_table"], hide_index=True, use_container_width=True)
@@ -902,7 +965,10 @@ elif selected_page == "8. Grup Bazlı Analizler":
             col_tt1, col_tt2, col_tt3 = st.columns(3)
             col_tt1.metric("Student t Değeri", f"{grp_res['student_t']:.3f} (p = {grp_res['student_p']:.4f})")
             col_tt2.metric("Welch t Değeri", f"{grp_res['welch_t']:.3f} (p = {grp_res['welch_p']:.4f})")
-            col_tt3.metric("Cohen's d Etki Büyüklüğü", f"{grp_res['cohens_d']:.3f}", delta=grp_res["effect_size_interpretation"])
+            if "effect_size_reason" in grp_res:
+                col_tt3.info(grp_res["effect_size_reason"])
+            else:
+                col_tt3.metric("Cohen's d Etki Büyüklüğü", f"{grp_res['cohens_d']:.3f}", delta=grp_res["effect_size_interpretation"])
         else:
             col_an1, col_an2 = st.columns(2)
             col_an1.metric("ANOVA F Değeri", f"{grp_res.get('f_statistic', 0.0):.3f} (p = {grp_res.get('anova_p', 0.0):.4f})")
@@ -916,6 +982,9 @@ elif selected_page == "8. Grup Bazlı Analizler":
         > Bu analiz Klasik Test Kuramı çerçevesinde tanımlayıcı bir ön taramadır ($\Delta p = p_{ref} - p_{focal}$). 
         > Yetenek düzeyini kontrol eden formel Değişen Madde Fonksiyonlaşması (DIF) analizlerinin yerine geçmez.
         """)
+        if not options["is_dichotomous"]:
+            st.info("İki oran karşılaştırması yalnızca 0/1 maddelerde kullanılabilir.")
+            stop_page()
         fairness_df, f_meta = compute_group_item_fairness(target_df, grp_col, item_cols)
         if not fairness_df.empty:
             st.dataframe(fairness_df, hide_index=True, use_container_width=True)
@@ -935,10 +1004,12 @@ elif selected_page == "9. Bilimsel Grafikler":
         st.warning("Lütfen önce veri yükleyiniz.")
     else:
         total_scores = calculate_total_scores(target_df, item_cols)
-        if st.session_state.item_summary is None:
-            st.session_state.item_summary, _ = compute_item_statistics(
-                target_df, item_cols, calculate_total_scores(target_df, item_cols, missing_rule="strict"),
-                is_dichotomous=st.session_state.is_dichotomous)
+        options, limits = ctt_context(target_df, item_cols)
+        rel = ctt_reliability(target_df, item_cols, options)
+        st.session_state.item_summary, _ = compute_item_statistics(
+            target_df, item_cols, calculate_total_scores(target_df, item_cols, missing_rule="strict"),
+            overall_alpha=rel.get("cronbach_alpha"), **options)
+
 
         tab_g1, tab_g2, tab_g3, tab_g4 = st.tabs([
             "📊 Test Puan Dağılımı", 
@@ -961,8 +1032,9 @@ elif selected_page == "9. Bilimsel Grafikler":
             st.plotly_chart(plot_difficulty_discrimination_scatter(st.session_state.item_summary), use_container_width=True)
 
         with tab_g3:
-            overall_alpha = st.session_state.reliability_data.get("cronbach_alpha", 0.70)
-            st.plotly_chart(plot_alpha_if_deleted(st.session_state.item_summary, overall_alpha), use_container_width=True)
+            overall_alpha = rel.get("cronbach_alpha")
+            if overall_alpha is not None and pd.notna(overall_alpha):
+                st.plotly_chart(plot_alpha_if_deleted(st.session_state.item_summary, overall_alpha), use_container_width=True)
 
         with tab_g4:
             corr_mat = record_public_call("pandas", "DataFrame.corr",
@@ -985,18 +1057,18 @@ elif selected_page == "10. Raporlama":
         st.warning("Lütfen önce veri yükleyin ve analizleri tamamlayın.")
     else:
 
-        # Gerekli verileri hazırla
+        if st.session_state.get("_distractors_for") != ctt_identity():
+            st.session_state.distractor_data = {}
         total_scores = calculate_total_scores(target_df, item_cols)
-        if not st.session_state.test_summary:
-            st.session_state.test_summary = compute_test_summary(total_scores, len(item_cols))
-        if st.session_state.item_summary is None:
-            st.session_state.item_summary, _ = compute_item_statistics(
-                target_df, item_cols, calculate_total_scores(target_df, item_cols, missing_rule="strict"),
-                is_dichotomous=st.session_state.is_dichotomous)
-        if not st.session_state.reliability_data:
-            st.session_state.reliability_data = compute_reliability_indices(
-                target_df, item_cols, is_dichotomous=st.session_state.is_dichotomous)
-
+        options, limits = ctt_context(target_df, item_cols)
+        rel = ctt_reliability(target_df, item_cols, options)
+        st.session_state.item_summary, _ = compute_item_statistics(
+            target_df, item_cols, calculate_total_scores(target_df, item_cols, missing_rule="strict"),
+            overall_alpha=rel.get("cronbach_alpha"), **options)
+        if "error" in rel:
+            st.warning(rel["error"])
+            stop_page()
+        st.session_state.test_summary = ctt_summary(target_df, item_cols, total_scores, limits)
         freq_df = compute_frequency_distribution(total_scores)
 
         col_r1, col_r2 = st.columns(2)
@@ -1012,6 +1084,7 @@ elif selected_page == "10. Raporlama":
             )
             st.download_button(
                 "📥 Excel Raporunu İndir (.xlsx)",
+                on_click="ignore",
                 data=excel_bytes.getvalue(),
                 file_name="PsikoAnaliz_Raporu.xlsx",
                 mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
@@ -1028,6 +1101,7 @@ elif selected_page == "10. Raporlama":
             )
             st.download_button(
                 "📥 Word Raporunu İndir (.docx)",
+                on_click="ignore",
                 data=word_bytes.getvalue(),
                 file_name="PsikoAnaliz_Akademik_Rapor.docx",
                 mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
@@ -1123,11 +1197,11 @@ elif selected_page == "12. Kullanım Kılavuzu":
     ---
     ### 💻 Teknik Altyapı, Hesaplama Yöntemleri ve Yazılım Kaynakçası
 
-    **PsikoAnaliz'in hesaplama altyapısı Python tabanlıdır.**
-    Uygulamanın mevcut sürümünde arka planda R yorumlayıcısı, R oturumu
-    veya `mirt`, `ltm`, `ShinyItemAnalysis` gibi R paketleri
-    çalıştırılmamaktadır. Bu paketler yöntemsel karşılaştırma için
-    incelenebilir; fakat mevcut uygulamanın yürütme bağımlılıkları değildir.
+    **Hesaplama altyapısı:** Python, NumPy, SciPy, pandas, statsmodels,
+    scikit-learn, Pingouin, Krippendorff, GeneralizIT, RaschPy ve Python mirt.
+    Seçilen modüle ve kurulu bileşenlere göre R (TAM, R mirt, lme4)
+    çalıştırılabilir. Python mirt ile R mirt ayrı paketlerdir.
+    Bağımsız karşılaştırma paketleri her analizde çalıştırılmaz.
 
     #### Kullanılan Python bileşenleri
 
@@ -1149,18 +1223,10 @@ elif selected_page == "12. Kullanım Kılavuzu":
     diğer güvenirlik göstergeleri ve çeldirici analizleri proje içindeki
     Python modülleriyle hesaplanır.
 
-    **MTK hesaplamaları:** İki kategorili 1PL, 2PL, 3PL ve 4PL modelleri için
-    Python'daki özel `core/irt.py` modülü kullanılır. Madde parametreleri
-    standart normal örtük özellik varsayımı altında marjinal maksimum
-    olabilirlik (MML), EM yinelemesi, Gauss–Hermite quadrature ve
-    SciPy optimizasyonu ile kestirilir. Kişi yeteneği için EAP, MAP
-    ve ML kestirimleri sunulur. ICC, IIF, TIF, koşullu standart hata,
-    test karakteristik eğrisi ve kişi–madde görselleri bu çıktılardan üretilir.
-
-    **Bilimsel sınırlar:** 1PL uygulamasında ortak ayırt edicilik
-    `a = 1` olarak sabittir. Çok kategorili MTK modelleri henüz
-    kullanıma sunulmamıştır. MTK parametrelerinin standart hataları ve
-    S-X² madde uyum testi mevcut uygulamada henüz hesaplanmaz.
+    **MTK hesaplamaları:** İkili ve çok kategorili modeller (GRM, PCM,
+    GPCM, NRM ve RSM) ayrı analiz yollarında sunulur. Parametre standart
+    hataları ve uyum çıktıları modele, yönteme ve hesaplanabilirliğe bağlıdır.
+    Python mirt PCM yolunda a=1 ve θ ~ N(0,1) sabittir.
     Otomatik yazılım testleri, bağımsız psikometrik doğrulamanın yerini tutmaz.
 
     #### Kaynakça (APA 7)

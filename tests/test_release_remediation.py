@@ -1,0 +1,116 @@
+"""Small deterministic regression cases for the e1e4fbf release audit."""
+import io
+import zipfile
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+from docx import Document
+from openpyxl import load_workbook
+
+from core.data_processing import load_dataset
+from core.equating_ctt import circle_arc
+from core.group_analysis import compare_test_scores_by_group, compute_group_item_fairness
+from core.item_analysis import compute_item_statistics
+from core.reliability import compute_reliability_indices
+from core.test_statistics import compute_frequency_distribution, compute_standard_scores, compute_test_summary
+from reports.excel_export import create_excel_report
+from reports.word_export import create_word_report
+
+
+def scores():
+    return pd.DataFrame([[i]*5+[6-i] for i in [1,2,3,4,5]*4], columns=list("abcdef"))
+
+
+@pytest.mark.parametrize("start", [0, 1])
+def test_scale_and_real_exports(start):
+    x = scores() + start - 1
+    rel = compute_reliability_indices(x, list(x))
+    assert rel["kr20"] is rel["kr21"] is None
+    assert rel["cronbach_alpha"] == .75
+    items, _ = compute_item_statistics(x, list(x), theoretical_min_item=start,
+        theoretical_max_item=start+4, overall_alpha=rel["cronbach_alpha"])
+    assert (items["Güçlük (p)"] == .5).all()
+    assert items["D (%27)"].abs().max() <= 1
+    assert "Alfa Artıyor" in items.iloc[-1]["Tanısal Bayrak"]
+    summary = compute_test_summary(x.sum(axis=1), 6, 6*start, 6*(start+4))
+    assert summary["mean_difficulty"] == .5
+    assert summary["floor_pct"] == summary["ceiling_pct"] == 0
+    book = load_workbook(create_excel_report(summary, items, rel))
+    doc = Document(create_word_report(summary, items, rel))
+    for rows in ([[str(v) for v in row] for sheet in book for row in sheet.values],
+                 [[c.text for c in row.cells] for t in doc.tables for row in t.rows]):
+        kr = [r[i+1] for r in rows for i, v in enumerate(r[:-1]) if "KR-20" in v]
+        assert kr and all("Çok Kategorili" in value for value in kr)
+
+
+def test_mixed_binary_and_invalid_scores():
+    x = scores()
+    x["a"] = x.a % 2
+    lo = dict.fromkeys(x, 1)
+    hi = dict.fromkeys(x, 5)
+    lo["a"], hi["a"] = 0, 1
+    tab, _ = compute_item_statistics(x, list(x), theoretical_min_item=lo, theoretical_max_item=hi)
+    assert tab["Güçlük (p)"].between(0,1).all()
+    assert compute_reliability_indices(x, list(x))["kr20"] is None
+    assert compute_item_statistics(x, list(x))[0]["Güçlük (p)"].isna().all()
+    y = scores().iloc[:,:5] % 2
+    assert compute_reliability_indices(y,list(y))["kr20"] == 1
+    x["a"] = "3,5"
+    with pytest.raises(ValueError):
+        compute_item_statistics(x,list(x))
+
+
+def test_undefined_sem_and_d():
+    x = scores()[list("abf")]
+    rel = compute_reliability_indices(x, list(x))
+    assert rel["cronbach_alpha"] < 0 and np.isnan(rel["sem"]) and np.isnan(rel["ci_95_margin"])
+    for groups in ([1,1,2,2],[1,2,2,2]):
+        y = pd.Series(groups)
+        g = compare_test_scores_by_group(y.to_frame("g"), "g", y)
+        assert np.isnan(g["cohens_d"]) and g["effect_size_interpretation"] is None
+
+
+def test_valid_denominators_and_midrank():
+    df = pd.DataFrame(dict(g=["A"]*6+["B"]*6, x=[1,1,1,0,None,None,0,0,0,1,0,0]))
+    table,_ = compute_group_item_fairness(df,"g",["x"])
+    assert table.iloc[0]["z Değeri"] == round((.75-1/6)/np.sqrt(.4*.6*(1/4+1/6)),4)
+    s = pd.Series([1,1,2,3])
+    assert compute_standard_scores(s)["percentile_rank"].tolist() == [25,25,62.5,87.5]
+    assert compute_frequency_distribution(s)["Yüzdelik Sıra (PR)"].tolist() == [25,62.5,87.5]
+    np.testing.assert_equal(circle_arc([0,2.5,5], [0,2.5,5], [0,5,10]), [0,5,10])
+
+
+@pytest.mark.parametrize("encoding,n", [("cp1254",8300),("utf8",8191),("utf8",8192)])
+def test_decode(encoding,n):
+    head = "g;x\n" + "a;1\n"*((n-4)//4)
+    head += " "*(n-len(head))
+    df,_ = load_dataset((head+"Ş;3,5\nİ;4,5\n").encode(encoding), decimal=",",delimiter=";")
+    assert df.g.iloc[-2:].str.strip().tolist() == ["Ş","İ"]
+    assert df.x.iloc[-2:].tolist() == [3.5,4.5]
+
+
+def test_sparse_workbook_refusal():
+    stream = io.BytesIO()
+    with zipfile.ZipFile(stream,"w") as z:
+        z.writestr("xl/worksheets/sheet1.xml", '<worksheet><dimension ref="A1:Z100000"/></worksheet>')
+    with pytest.raises(ValueError,match="XLSX"):
+        load_dataset(stream.getvalue(),file_type="xlsx")
+
+
+def test_real_report_ignores_stale_summary():
+    from streamlit.testing.v1 import AppTest
+    x = scores()
+    app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"), default_timeout=120)
+    for k,v in dict(raw_df=x, item_cols=list(x), nav_page="7. Güvenirlik & Ölçme Hatası").items():
+        app.session_state[k] = v
+    app.run()
+    assert not app.exception
+    assert app.session_state["reliability_data"]["cronbach_alpha"] == .75
+    app.session_state["item_cols"] = list("abf")
+    app.session_state["nav_page"] = "10. Raporlama"
+    app.run()
+    assert not app.exception
+    assert app.session_state["reliability_data"]["cronbach_alpha"] == -3
+    assert len(app.session_state["item_summary"]) == 3

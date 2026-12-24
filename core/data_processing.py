@@ -22,7 +22,7 @@ def detect_csv_properties(file_bytes: bytes) -> Tuple[str, str]:
 
     for enc in encodings:
         try:
-            sample_text = file_bytes[:8192].decode(enc)
+            sample_text = file_bytes.decode(enc)
             detected_encoding = enc
             break
         except (UnicodeDecodeError, UnicodeError):
@@ -32,7 +32,7 @@ def detect_csv_properties(file_bytes: bytes) -> Tuple[str, str]:
     delimiter = ","
     try:
         sniffer = csv.Sniffer()
-        dialect = sniffer.sniff(sample_text)
+        dialect = sniffer.sniff(sample_text[:8192], delimiters=",;\t|")
         delimiter = dialect.delimiter
     except Exception:
         # Sniffer başarısız olursa frekans analizi yap
@@ -53,7 +53,8 @@ def load_dataset(
     file_source: Union[str, io.BytesIO, bytes],
     file_type: str = "csv",
     encoding: Optional[str] = None,
-    delimiter: Optional[str] = None
+    delimiter: Optional[str] = None,
+    decimal: str = "."
 ) -> Tuple[pd.DataFrame, Dict[str, Any]]:
     """
     CSV, Excel veya SPSS (.sav) formatındaki veri setini yükler.
@@ -90,10 +91,12 @@ def load_dataset(
             delimiter = delimiter or auto_delim
         meta["encoding"] = encoding
         meta["delimiter"] = delimiter
-        df = pd.read_csv(io.StringIO(file_bytes.decode(encoding, errors="replace")), sep=delimiter)
+        df = pd.read_csv(io.StringIO(file_bytes.decode(encoding)), sep=delimiter, decimal=decimal, keep_default_na=False, na_values=[""])
 
     elif fmt in ["xlsx", "xls"]:
-        df = pd.read_excel(buffer)
+        if fmt == "xlsx":
+            _check_workbook(file_bytes)
+        df = pd.read_excel(buffer, keep_default_na=False, na_values=[""])
         meta["sheets"] = "Default"
 
     elif fmt == "sav":
@@ -217,3 +220,48 @@ def check_duplicate_participants(df: pd.DataFrame, id_col: str) -> List[Any]:
         return []
     duplicates = df[df.duplicated(subset=[id_col], keep=False)][id_col].unique().tolist()
     return duplicates
+
+
+def _check_workbook(payload):
+    """Bound both actual cells and sparse rectangular expansion before pandas."""
+    import zipfile
+    from xml.parsers import expat
+    from openpyxl.utils.cell import coordinate_to_tuple
+
+    def refuse(*_):
+        raise ValueError("XLSX sınırı aşıldı veya desteklenmeyen XML. CSV kullanın.")
+
+    with zipfile.ZipFile(io.BytesIO(payload)) as book:
+        members = book.infolist()
+        if len(members) > 2048 or sum(m.file_size for m in members) > 32 * 1024**2:
+            refuse()
+        cells = 0
+        for member in members:
+            if not member.filename.endswith(".xml"):
+                continue
+            row = col = height = width = 0
+            def visit(name, attrs):
+                nonlocal cells, height, width, row, col
+                name = name.split("}")[-1]
+                if name == "row":
+                    row = int(attrs.get("r", row + 1))
+                    col = 0
+                    height = max(row, height)
+                elif name == "dimension" and "ref" in attrs:
+                    h, w = coordinate_to_tuple(attrs["ref"].split(":")[-1])
+                    height, width = max(height, h), max(width, w)
+                elif name == "c":
+                    cells += 1
+                    h, col = coordinate_to_tuple(attrs["r"]) if "r" in attrs else (row, col + 1)
+                    height, width = max(height, h), max(width, col)
+                elif name == "si":
+                    cells += 1
+                else:
+                    return
+                if height > 100001 or width > 2048 or height * width > 500000 or cells > 500000:
+                    refuse()
+            parser = expat.ParserCreate(namespace_separator="}")
+            parser.StartDoctypeDeclHandler = refuse
+            parser.StartElementHandler = visit
+            with book.open(member) as stream:
+                parser.ParseFile(stream)

@@ -10,6 +10,7 @@ on:
       - 'tests/test_python_mirt_nine_results.py'
       - 'validation/binary_certification/AMENDMENT_E.json'
       - '.github/workflows/binary34-uncertainty.yml'
+permissions: {contents: read}
 jobs:
   conditional-moments:
     runs-on: ubuntu-latest
@@ -19,8 +20,8 @@ jobs:
       OMP_NUM_THREADS: '1'
       RAYON_NUM_THREADS: '1'
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.11'
           cache: pip
@@ -30,7 +31,7 @@ jobs:
         run: |
           python -m compileall -q core/irt_binary_persons.py core/irt_python_mirt_report.py ui/irt_python_library_view.py reports/irt_binary_report.py app.py
           python -m pytest -q -s 'tests/test_python_mirt_nine_results.py::test_actual_streamlit_tables_plots_downloads_and_invalidation[3PL]' 'tests/test_python_mirt_nine_results.py::test_actual_streamlit_tables_plots_downloads_and_invalidation[4PL]' --basetemp=/tmp/binary34-uncertainty
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: binary34-conditional-moments

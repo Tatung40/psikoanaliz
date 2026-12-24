@@ -25,7 +25,7 @@ INVALID_POLICY = {"missing": "Eksik yanıt say", "wrong": "Yanlış (0) say"}
 def fingerprint(df, items):
     h = hashlib.sha256(pd.util.hash_pandas_object(df[items] if items else df, index=True).values.tobytes())
     h.update(repr(list(items)).encode())
-    return h.hexdigest()[:16]
+    return h.hexdigest()
 
 
 def detect(df, items):
@@ -130,7 +130,10 @@ def render_answer_key(df, items, prefix="ak"):
     bad = invalid_codes(df, items)
     policy = None
     if bad:
-        st.caption("A–E dışındaki yanıt kodları: " + ", ".join(f"{k} ({v} hücre)" for k, v in bad.items()))
+        if st.session_state.get("_presentation_locale") == "en":
+            st.caption("Response codes outside A–E: " + ", ".join(f"{k} ({v} cells)" for k, v in bad.items()))
+        else:
+            st.caption("A–E dışındaki yanıt kodları: " + ", ".join(f"{k} ({v} hücre)" for k, v in bad.items()))
         policy = st.radio("Bu kodlar nasıl işlensin?", list(INVALID_POLICY), format_func=INVALID_POLICY.get, index=None,
                           key=f"{prefix}_invalid", horizontal=True)
     missing_zero = st.checkbox("Boş bırakılan maddeleri 0 olarak puanla", value=True, key=f"{prefix}_missing_zero")
@@ -168,3 +171,65 @@ def _item_changed(fp):
     from ui.example_datasets_view import discard_results
     discard_results(st.session_state)
     st.session_state["_answer_key_for"] = fp
+
+
+def declare_scale(df, items):
+    """Persist explicit bounds separately from ephemeral widget state."""
+    state = st.session_state
+    fp = fingerprint(df, items)
+    fmt = state.data_format
+    if state.get("_ctt_format") is not None and state["_ctt_format"] != fmt:
+        state.scored_df = None
+    state["_ctt_format"] = fmt
+    state["_ctt_scale"] = None
+    if fmt != POLY or not items:
+        return
+    st.caption("Kuramsal sınırları tüm maddeler için tek değer veya madde sırasıyla "
+               "noktalı virgülle ayrılmış değerler olarak girin. Boşsa p, D ve sınır etkileri hesaplanmaz.")
+    st.caption(" · ".join(map(str, items)))
+    a, b = st.columns(2)
+    previous = state.get("_scale_text", ())
+    lo, hi = previous[1:] if previous and previous[0] == fp else ("", "")
+    low = a.text_input("Madde alt sınırı", lo, key="low_"+fp)
+    high = b.text_input("Madde üst sınırı", hi, key="high_"+fp)
+    state["_scale_text"] = (fp, low, high)
+    if not low and not high:
+        return
+    def values(text):
+        v = [float(x.replace(",", ".")) for x in text.split(";")]
+        if len(v) == 1:
+            v *= len(items)
+        return dict(zip(items, v, strict=True))
+    try:
+        lower, upper = values(low), values(high)
+        validate_scale(df, items, lower, upper)
+    except (ValueError, TypeError):
+        st.error("Sınırlar her madde için sonlu ve sıralı olmalı, gözlenen puanları kapsamalıdır.")
+        return
+    state["_ctt_scale"] = (fp, lower, upper)
+
+
+def validate_scale(df, items, lower, upper):
+    import math
+    for c in items:
+        a, b = lower[c], upper[c]
+        if not (math.isfinite(a) and math.isfinite(b) and a < b
+                and pd.to_numeric(df[c].dropna(), errors="raise").between(a, b).all()):
+            raise ValueError(f"Kuramsal sınır dışında madde: {c}")
+
+
+def current_scale(state, frame, items):
+    import numpy as np
+    data = frame[items].apply(pd.to_numeric, errors="raise")
+    if not np.isfinite(data.fillna(0).to_numpy(dtype=float)).all():
+        raise ValueError("Geçersiz puan")
+    binary = (state.get("_ctt_format") != POLY and data.notna().any().any()
+              and (data.isna() | data.isin([0, 1])).all().all())
+    if binary:
+        return True, 0, 1, (0, len(items))
+    stored = state.get("_ctt_scale")
+    if stored and stored[0] == fingerprint(state.raw_df, items):
+        _, lower, upper = stored
+        validate_scale(frame, items, lower, upper)
+        return False, lower, upper, (sum(lower.values()), sum(upper.values()))
+    return False, None, None, (None, None)

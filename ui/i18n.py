@@ -17,7 +17,6 @@ import inspect
 import io
 import json
 import re
-from functools import lru_cache
 from pathlib import Path
 from string import Formatter
 
@@ -140,7 +139,6 @@ def protected():
         return frozenset()
 
 
-@lru_cache(maxsize=65536)
 def _en(text, depth=0):
     if not text.strip() or depth > 4: return text
     hit = STATIC.get(text)

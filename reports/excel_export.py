@@ -83,8 +83,8 @@ def create_excel_report(
         ("Çarpıklık (Skewness)", test_summary.get("skewness", "-")),
         ("Basıklık (Kurtosis)", test_summary.get("kurtosis", "-")),
         ("Çeyrekler Arası Ranj (IQR)", test_summary.get("iqr", "-")),
-        ("Taban Etkisi (Floor %)", f"%{test_summary.get('floor_pct', 0.0):.2f}"),
-        ("Tavan Etkisi (Ceiling %)", f"%{test_summary.get('ceiling_pct', 0.0):.2f}")
+        ("Taban Etkisi (Floor %)", f"%{test_summary.get('floor_pct', 0.0):.2f}" if pd.notna(test_summary.get("floor_pct")) else "—"),
+        ("Tavan Etkisi (Ceiling %)", f"%{test_summary.get('ceiling_pct', 0.0):.2f}" if pd.notna(test_summary.get("ceiling_pct")) else "—")
     ]
 
     r = 6
@@ -118,7 +118,7 @@ def create_excel_report(
         ("McDonald Omega (ω_t)", reliability_data.get("mcdonald_omega", "-")),
         ("Maddeler Arası Ort. Korelasyon", reliability_data.get("mean_inter_item_r", "-")),
         ("Ölçmenin Standart Hatası (SEM)", reliability_data.get("sem", "-")),
-        ("Gerçek Puan %95 GA Marjı", f"± {reliability_data.get('ci_95_margin', '-')}"),
+        ("Gerçek Puan %95 GA Marjı", f"± {reliability_data.get('ci_95_margin', '-')}" if pd.notna(reliability_data.get("ci_95_margin")) else "—"),
         ("Alfa %95 Güven Aralığı (Feldt)", f"[{reliability_data.get('alpha_ci_lower', '-')}, {reliability_data.get('alpha_ci_upper', '-')}]"),
         ("Genel Güvenirlik Yorumu", reliability_data.get("reliability_evaluation", "-"))
     ]

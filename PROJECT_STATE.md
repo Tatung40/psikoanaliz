@@ -1,3 +1,5 @@
+> Tarihsel durum kaydı (2026-10-16). Güncel yayın kararı değildir. README ve RELEASE_LICENSE_CHECKLIST.md dosyalarına bakın.
+
 # PROJECT_STATE.md — PsikoAnaliz Proje Durumu
 
 **Son Güncelleme:** 2026-10-16  

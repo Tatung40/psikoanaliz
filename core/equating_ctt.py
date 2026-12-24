@@ -301,7 +301,6 @@ def circle_arc(x, xp, yp):
     out = slope * x + intercept
     inside = (x >= xp[0]) & (x <= xp[2])
     if yps[1] == 0:
-        out[inside] = x[inside]
         return out
     cx = (xp[2] ** 2 - xp[0] ** 2) / (2 * (xp[2] - xp[0]))
     cy = ((xp[0] ** 2) * (xp[2] - xp[1]) - (xp[1] ** 2 + yps[1] ** 2) * (xp[2] - xp[0]) + (xp[2] ** 2) * (xp[1] - xp[0])) / (2 * (yps[1] * (xp[0] - xp[2])))

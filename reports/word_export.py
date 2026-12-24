@@ -187,7 +187,7 @@ def create_word_report(
         ("İki-Yarı (Tek-Çift) Spearman-Brown", _value(reliability_data.get("spearman_brown_odd_even")), "Test yarısı eşdeğerlik kestirimi"),
         ("Guttman Split-Half (λ4)", _value(reliability_data.get("guttman_lambda4")), "Yarı-test varyans temelli güvenirlik"),
         ("McDonald Omega (ω_t)", _value(reliability_data.get("mcdonald_omega")), "Tek faktörlü model faktör yüklerine dayalı"),
-        ("Ölçmenin Standart Hatası (SEM)", _value(reliability_data.get("sem")), f"Bireysel puan hata marjı: ±{reliability_data.get('ci_95_margin', '-')} (%95 GA)"),
+        ("Ölçmenin Standart Hatası (SEM)", _value(reliability_data.get("sem")), f"Bireysel puan hata marjı: ±{reliability_data.get('ci_95_margin', '-')} (%95 GA)" if pd.notna(reliability_data.get("ci_95_margin")) else "—"),
         ("Feldt (1969) %95 Alfa GA", f"[{reliability_data.get('alpha_ci_lower', '-')}, {reliability_data.get('alpha_ci_upper', '-')}]", "Kuramsal güven aralığı")
     ]
 

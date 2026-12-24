@@ -426,7 +426,7 @@ def present(result):
 
 
 # ---------------------------------------------------------------- opt-in engine installation (free hosting trial)
-INSTALL_LOCK = Path("/tmp/psikoanaliz_mfrm_install.lock")
+INSTALL_LOCK = Path.home() / ".psikoanaliz_mfrm_install.lock"
 INSTALL_R = ('lib <- path.expand(Sys.getenv("R_LIBS_USER")); dir.create(lib, recursive=TRUE, showWarnings=FALSE); '
              '.libPaths(c(lib, .libPaths())); options(repos=c(CRAN="https://cloud.r-project.org")); '
              'if (!requireNamespace("remotes",quietly=TRUE)) install.packages("remotes", lib=lib); '

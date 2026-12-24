@@ -27,7 +27,9 @@ def compute_reliability_indices(
     virgülden sonra en az 12 basamak hassasiyetle birebir özdeştir:
     |Alpha - KR20| < 1e-12
     """
-    item_df = df[item_columns].apply(pd.to_numeric, errors="coerce").dropna()
+    scores = df[item_columns].apply(pd.to_numeric, errors="raise")
+    is_dichotomous = bool(is_dichotomous and (scores.isna() | scores.isin([0, 1])).all().all())
+    item_df = scores.dropna()
     n_examinees, k_items = item_df.shape
 
     if k_items < 2:
@@ -208,7 +210,7 @@ def compute_reliability_indices(
         sem = float(total_sd * np.sqrt(1.0 - primary_rel))
     else:
         # Negatif güvenirlik durumunda SEM tanımsız / teorik olarak geçersizdir
-        sem = total_sd
+        sem = np.nan
 
     results["sem"] = round(sem, 4)
 

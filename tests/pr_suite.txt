@@ -189,3 +189,4 @@ tests/test_joint_receipt_physical.py
 tests/test_joint_receipt_information.py
 tests/test_joint_receipt_cache.py
 tests/test_joint_parity_manifest.py
+tests/test_release_remediation.py
