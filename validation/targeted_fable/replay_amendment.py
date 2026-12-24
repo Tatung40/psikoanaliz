@@ -6,7 +6,7 @@ NOTICE_OLD="        archive.writestr('README.txt', 'Exact prepared inputs are em
 def restore(data):
     # F7 transport only. Verify both complete files before applying the earlier amendments.
     import hashlib
-    if hashlib.sha256(data).hexdigest() == "5e7161bced235d1c3d745f378d61ccd48b160a6edbfddb35314b662a3ef452ae":
+    if hashlib.sha256(data).hexdigest() == "206635b753557694ceed1e209b66e29644fb062918701c5ed2ab79b3d200ee0b":
         current = b"""\
     RUNTIME = Path(tempfile.mkdtemp(prefix="psikoanaliz-runtime-"))
     # Stream to disk. Materialize only manifest members verified below.
@@ -48,6 +48,11 @@ def restore(data):
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(archive.read(item))
 """
+        # F7 in-process scripts now restore the caller's import path on exit.
+        begin = data.index(b"_saved_path = sys.path[:]")
+        end = data.index(b'print("Execution complete;', begin)
+        lines = data[begin:end].splitlines(keepends=True)
+        data = data[:begin] + b"".join(line[4:] for line in lines[2:-2]) + data[end:]
         data = data.replace(current, prior, 1)
         for variable in (b'p', b'path'):
             data = data.replace(variable + b'.relative_to(ROOT).as_posix()', b'str(' + variable + b'.relative_to(ROOT))')

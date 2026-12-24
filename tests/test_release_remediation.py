@@ -182,3 +182,28 @@ def test_missing_tam_blocks_installer_without_stopping_navigation(monkeypatch):
     assert not a.exception and a.session_state["finished"]
     assert any("Rscript" in error.value for error in a.error)
     assert not any(button.key in {"mfrm_install_tam", "mfrm_run"} for button in a.button)
+
+
+@pytest.mark.parametrize("broken", [False, True])
+def test_standalone_recipe_restores_import_path(tmp_path, monkeypatch, broken):
+    import sys
+    from tests.test_reproducible import captured, sample
+    from core.reproducible import bundle, python_code
+    rec, _ = captured(sample())
+    manifest = rec.manifest()
+    if broken:
+        manifest["calls"][0]["module"] = "_missing_replay_import"
+    script = python_code(manifest)
+    with zipfile.ZipFile(io.BytesIO(bundle(manifest, script))) as archive:
+        archive.extractall(tmp_path)
+    path = tmp_path / "analysis.py"
+    monkeypatch.setattr(sys, "argv", [str(path)])
+    prior = sys.path[:]
+    def replay():
+        exec(compile(script, str(path), "exec"), {"__name__": "__main__", "__file__": str(path)})
+    if broken:
+        with pytest.raises(ModuleNotFoundError):
+            replay()
+    else:
+        replay()
+    assert sys.path == prior
