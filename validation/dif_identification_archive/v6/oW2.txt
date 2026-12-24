@@ -1,0 +1,1 @@
+W2 n 40 d 1.0 h 1/10 quad 2.1e-26 minP 4.26e-10 PD certified True lam_min>=1.2507e-08 cond<=2.88e+10 maxrad 6.1e-19 cpu 0.9
