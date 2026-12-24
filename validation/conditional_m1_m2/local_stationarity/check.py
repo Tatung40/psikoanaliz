@@ -27,13 +27,22 @@ def prod(A,B,mul=lambda x,y:x*y):
     return mul(p,a),mul(q,a)+mul(p,b),mul(s,a)+2*mul(q,b)+mul(p,c)
 
 def exp(x):
+    if np.max(ab(x))>64:
+        t=exp(x/2)
+        return t*t
     return I(I(x.l).exp().l,I(x.h).exp().h)
 
-def ray(X,V,Y,r,g):
+def ray(X,V,Y,r,g,common=None):
     k=32
     z=I(np.arange(-14*k,14*k+1))/k
     h=(-z*z/4).exp()
     w=h*h*I(.3989422804014326,.3989422804014328)/k
+    err=2.**-84
+    if common is not None:
+        z,lw=map(I,common)
+        w=exp(lw/8)
+        for _ in range(3):w=w*w
+        err=0
     B=I(X)+sym(r)
     mu,sd=(at(B,-2),at(B,-1)) if g else (I(0),I(1))
     assert ab(mu)<=1 and 0<sd.l<=sd.h<=1.5
@@ -59,10 +68,10 @@ def ray(X,V,Y,r,g):
                       ((1-c)*D2-2*vc*D)*sign))
         halves.append(A)
     ix=tuple(Y[:,i:i+6]@(1<<np.arange(6)) for i in (0,6))
-    p,d,f=[at(t,ix)+sym(2.**-84) for t in prod(*halves,lambda x,y:dot(x*w,tr(y)))]
+    p,d,f=[at(t,ix)+sym(err) for t in prod(*halves,lambda x,y:dot(x*w,tr(y)))]
     return red((d/p)*(d/p)-f/p)
 
-def check(tag):
+def check(tag,common=None):
     data=np.stack([np.fromfile(root/(tag+'.replay'+str(j)),'<i4') for j in (1,2,3)])
     Y=(data[:,:,None]>>np.arange(11,-1,-1))&1
     assert hashlib.sha256(Y.astype('u1').tobytes()).hexdigest()==next(b['sha256'] for b in rows if b['id']==tag and b['event']=='replay')
@@ -81,8 +90,9 @@ def check(tag):
         X=p.x[idx]; V=v[idx]
         if not g:X=np.r_[X,0,1];V=np.r_[V,0,0]
         y=Y[g,:300]
-        np.r_[X,V,r,y.ravel()].astype('<f8').tofile(here/(tag+str(g)+'.bin'))
-        total+=ray(X,V,y,r,g)
+        if common is None:np.r_[X,V,r,y.ravel()].astype('<f8').tofile(here/(tag+str(g)+'.bin'))
+        else:assert np.array_equal(np.r_[X,V,r,y.ravel()],np.fromfile(here/(tag+str(g)+'.bin'),'<f8'))
+        total+=ray(X,V,y,r,g,common)
     return dict(id=tag,radius=r,box=total.pair())
 
 if __name__=='__main__':

@@ -14,7 +14,7 @@ jet=function(A,B,op){
   q=B[[1]]; e=B[[2]]; f=B[[3]]
   list(op(p,q),add(op(d,q),op(p,e)),add(add(op(h,q),op(p,f)),scaleI(op(d,e),2)))
 }
-ray=function(tag,g){
+ray=function(tag,g,common=NULL){
   inp=readBin(paste0("local_stationarity/",tag,g,".bin"),double(),3677,endian="little")
   stopifnot(length(inp)==3677,all(is.finite(inp)))
   X=inp[1:38]; V=inp[39:76]; r=inp[77]
@@ -27,6 +27,10 @@ ray=function(tag,g){
   stopifnot(mx(mu)<=1,sd[[1]]>0,sd[[2]]<=1.5)
   n=34L; z=rat((-14*n):(14*n),n)
   wt=divI(trans(scaleI(mul(z,z),-.5),1),scaleI(trans(scaleI(trans(box(0),5),2),3),n))
+  err=2^-84
+  if(!is.null(common)){
+    z=box(common[1:201]);wt=trans(box(common[202:402]),1);err=0
+  }
   theta=add(mu,mul(sd,z)); dt=add(box(V[37]),scaleI(z,V[38]))
   half=function(offset){
     Z=box(matrix(0,length(z[[1]]),1))
@@ -55,11 +59,11 @@ ray=function(tag,g){
   }
   idx=cbind(1+Y[,1:6]%*%2^(0:5),1+Y[,7:12]%*%2^(0:5))
   mix=function(x,y)mm(Tbox(times(x,wt)),y)
-  J=lapply(jet(half(0),half(6),mix),function(z)add(lapply(z,function(t)t[idx]),box(-2^-84,2^-84)))
+  J=lapply(jet(half(0),half(6),mix),function(z)add(lapply(z,function(t)t[idx]),box(-err,err)))
   D=divI(J[[2]],J[[1]])
   total(subt(mul(D,D),divI(J[[3]],J[[1]])))
 }
-for(tag in c("3-2","3-3")){
+if(sys.nframe()==0)for(tag in c("3-2","3-3")){
   val=Reduce(add,lapply(0:2,function(g)ray(tag,g)))
   cat(tag,unlist(val),"\n")
   stopifnot(val[[2]]<0)
