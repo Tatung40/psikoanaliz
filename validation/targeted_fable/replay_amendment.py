@@ -6,7 +6,7 @@ NOTICE_OLD="        archive.writestr('README.txt', 'Exact prepared inputs are em
 def restore(data):
     # F7 transport only. Verify both complete files before applying the earlier amendments.
     import hashlib
-    if hashlib.sha256(data).hexdigest() == "206635b753557694ceed1e209b66e29644fb062918701c5ed2ab79b3d200ee0b":
+    if hashlib.sha256(data).hexdigest() == "addef424146fb09e1ea0ad39e712104e9b1ec6c0747716f3ee4b860ba262ff9a":
         current = b"""\
     RUNTIME = Path(tempfile.mkdtemp(prefix="psikoanaliz-runtime-"))
     # Stream to disk. Materialize only manifest members verified below.
@@ -49,10 +49,11 @@ def restore(data):
             target.write_bytes(archive.read(item))
 """
         # F7 in-process scripts now restore the caller's import path on exit.
-        begin = data.index(b"_saved_path = sys.path[:]")
+        begin = data.index(b"results = []\n\ndef _replay_call(call):")
         end = data.index(b'print("Execution complete;', begin)
-        lines = data[begin:end].splitlines(keepends=True)
-        data = data[:begin] + b"".join(line[4:] for line in lines[2:-2]) + data[end:]
+        body = data[begin:data.index(b"\n_saved_path = sys.path[:]")].split(b"def _replay_call(call):\n", 1)[1]
+        original_loop = b'sys.path.insert(0, str(RUNTIME))\nresults = []\nfor call in MANIFEST["calls"]:\n'
+        data = data[:begin] + original_loop + body + data[end:]
         data = data.replace(current, prior, 1)
         for variable in (b'p', b'path'):
             data = data.replace(variable + b'.relative_to(ROOT).as_posix()', b'str(' + variable + b'.relative_to(ROOT))')

@@ -675,20 +675,24 @@ if not (RUNTIME / "core").is_dir():
 for relative, expected in MANIFEST["runtime_sha256"].items():
     if hashlib.sha256((RUNTIME / relative).read_bytes()).hexdigest() != expected:
         raise SystemExit("Calculation source hash mismatch: " + relative)
+results = []
+
+def _replay_call(call):
+    function = importlib.import_module(call["module"])
+    for part in call["function"].split("."):
+        function = getattr(function, part)
+    bound = inspect.signature(function).bind_partial()
+    bound.arguments.update(decode(call["arguments"], results))
+    result = function(*bound.args, **bound.kwargs)
+    results.append(result)
+    print("\\n", call["module"] + "." + call["function"])
+    print(result)
+
 _saved_path = sys.path[:]
 try:
     sys.path.insert(0, str(RUNTIME))
-    results = []
     for call in MANIFEST["calls"]:
-        function = importlib.import_module(call["module"])
-        for part in call["function"].split("."):
-            function = getattr(function, part)
-        bound = inspect.signature(function).bind_partial()
-        bound.arguments.update(decode(call["arguments"], results))
-        result = function(*bound.args, **bound.kwargs)
-        results.append(result)
-        print("\\n", call["module"] + "." + call["function"])
-        print(result)
+        _replay_call(call)
 finally:
     sys.path[:] = _saved_path
 print("Execution complete; numerical verification requires comparison to original outputs.")
