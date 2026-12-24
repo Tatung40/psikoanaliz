@@ -1,0 +1,30 @@
+{
+  "44": {
+    "previous_Jensen": 3.5358851963492002e-12,
+    "own_entries": 2304,
+    "noncontained_exact_zeros": 168
+  },
+  "45": {
+    "previous_Jensen": 9.271625194246264e-14,
+    "own_entries": 1936,
+    "noncontained_exact_zeros": 64,
+    "local_LR_minus_archived_continuous": [
+      -4.46532794977359e-07,
+      -1.829794197876095e-07
+    ]
+  },
+  "76": {
+    "previous_Jensen": 1.9409743935504163e-12,
+    "own_entries": 3600,
+    "noncontained_exact_zeros": 168
+  },
+  "77": {
+    "previous_Jensen": 1.5132851228101053e-12,
+    "own_entries": 3136,
+    "noncontained_exact_zeros": 64,
+    "local_LR_minus_archived_continuous": [
+      -6.228292488621507e-07,
+      -3.597378950864012e-07
+    ]
+  }
+}
