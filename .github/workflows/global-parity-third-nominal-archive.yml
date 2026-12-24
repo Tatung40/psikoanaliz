@@ -9,8 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: global-parity-third-nominal-native-raw
           run-id: 47790177515
@@ -33,7 +33,7 @@ jobs:
           (target/"BOUNDARY.json").write_text(json.dumps(out,indent=2)+"\n")
           print("THIRD_NOMINAL_BOUNDARY="+json.dumps(out),flush=True)
           PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: global-parity-third-nominal-safe-boundary
           path: validation-output/master/third_nominal_cached

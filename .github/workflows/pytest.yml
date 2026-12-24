@@ -15,15 +15,15 @@ jobs:
       OMP_NUM_THREADS: '1'
       RAYON_NUM_THREADS: '1'
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with: {python-version: '3.11', cache: pip}
       - run: python -m pip install -r requirements.txt
       - run: python scripts/ci_full_suite.py selftest
       - run: python scripts/ci_full_suite.py plan --shards 6
         env:
           CI_REQUIRE_BASELINE_EQUIVALENCE: ${{ github.head_ref == 'development/ci-balanced-regression' && '1' || '0' }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with: {name: full-suite-plan, path: ci-output/PLAN.json, if-no-files-found: error}
   full-suite-shards:
     needs: full-suite-plan
@@ -39,12 +39,12 @@ jobs:
       OMP_NUM_THREADS: '1'
       RAYON_NUM_THREADS: '1'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with: {fetch-depth: 0}
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with: {python-version: '3.11', cache: pip}
       - run: python -m pip install -r requirements.txt
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with: {name: full-suite-plan, path: ci-output}
       - name: Restore the same base Git reference available in the original main runner
         env: {CI_BASE_SHA: "${{ github.event.pull_request.base.sha || github.sha }}"}
@@ -53,14 +53,14 @@ jobs:
           git update-ref refs/remotes/origin/main "$CI_BASE_SHA"
           # Exact immutable checkpoint required by the original-inventory audit.
           git fetch --no-tags --depth=1 origin aaf326e3f6f53f4cbfcde6665f08c78685231292
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         if: github.event_name == 'pull_request' && github.event.pull_request.number == 270
         with:
           name: full-suite-plan
           run-id: 47987922583
           github-token: ${{ github.token }}
           path: ci-reuse
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         if: github.event_name == 'pull_request' && github.event.pull_request.number == 270
         with:
           name: full-suite-shard-${{ matrix.shard }}
@@ -76,7 +76,7 @@ jobs:
           else
             python scripts/ci_full_suite.py run --index ${{ matrix.shard }} --output ci-output/shard-${{ matrix.shard }}.json
           fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: full-suite-shard-${{ matrix.shard }}
@@ -90,10 +90,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.11'
       - name: Install project dependencies
@@ -116,10 +116,10 @@ jobs:
           mapfile -t SUITE < <(grep -vE "^\s*(#|$)" tests/pr_suite.txt); SEL=()
           for k in "${!SUITE[@]}"; do [ $((k % 2)) -eq 0 ] && SEL+=("${SUITE[$k]}"); done
           python -m pytest -q "${SEL[@]}"
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         if: needs.full-suite-plan.result == 'success'
         with: {name: full-suite-plan, path: ci-output}
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         if: always() && needs.full-suite-plan.result == 'success'
         with: {pattern: full-suite-shard-*, path: ci-results}
       - name: Exact full inventory, execution and unchanged skip audit
@@ -137,7 +137,7 @@ jobs:
             test "$PLAN_RESULT" = skipped
             test "$SHARDS_RESULT" = skipped
           fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always() && needs.full-suite-plan.result == 'success'
         with: {name: full-suite-equivalence, path: ci-output/FULL_SUITE_EQUIVALENCE.json, if-no-files-found: error}
       - name: Golden-master equivalence vs pre-removal main (same runner, exact)
@@ -213,10 +213,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.11'
       - name: Install project dependencies
@@ -238,8 +238,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.11'
           cache: pip
@@ -249,7 +249,7 @@ jobs:
             printf '%s\n' 'https://archive.ubuntu.com/ubuntu/' | sudo tee /etc/apt/apt-mirrors.txt > /dev/null
           fi
           sudo apt-get update
-      - uses: r-lib/actions/setup-r@v2
+      - uses: r-lib/actions/setup-r@1e03434f9fdf4224c0fdecbfa86c12cc9505979a
         with:
           r-version: '4.6.1'
           use-public-rspm: true
@@ -267,7 +267,7 @@ jobs:
           GTHEORYR_SRC=/tmp/gtheoryr python -m pytest -q tests/test_generalizability.py::test_independent_r_anova_and_g_d tests/test_generalizability.py::test_independent_gtheoryr_crossed --basetemp=gtheory-r-diagnostics
       - name: Cached frequentist R library
         if: hashFiles('validation/gtheory_advanced/evidence.json') == ''
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: ${{ env.R_LIBS_USER }}
           key: gtheory-${{ runner.os }}-R4.6.1-lme4-2.1-0-v1
@@ -304,7 +304,7 @@ jobs:
           git clone -q https://github.com/cran/irr /tmp/irr && git -C /tmp/irr checkout -q 98e4535cece091e099e7ad7ad96fb132a53fc2d8
           git clone -q https://github.com/cran/irrCAC /tmp/irrCAC && git -C /tmp/irrCAC checkout -q 720ab226e407e238bf85f86e9458b93e7793e8a3
           IRR_SRC=/tmp/irr IRRCAC_SRC=/tmp/irrCAC python -m pytest -q tests/test_rater_reliability.py::test_independent_r_references --basetemp=rater-r-diagnostics
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: reproducible-native-r-${{ github.sha }}

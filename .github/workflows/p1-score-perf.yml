@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs: {phase: '${{ steps.p.outputs.phase }}', root: '${{ steps.p.outputs.root }}', compare: '${{ steps.p.outputs.compare }}'}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - id: p
         run: |
           python3 - >> "$GITHUB_OUTPUT" <<'PY'
@@ -23,28 +23,28 @@ jobs:
     strategy: {fail-fast: false, matrix: {shard: [0,1,2,3,4,5,6,7]}}
     env: {PYTHONPATH: ., OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', ROOT: '${{ needs.plan.outputs.root }}'}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with: {python-version: '3.11', cache: pip}
       - run: pip install -r requirements.txt
       - run: python -u validation/p1_4pl_score/confirm.py --root ${{ env.ROOT }} --R 1000 --start ${{ matrix.shard }} --step 8 --out out/k_${{ matrix.shard }}.jsonl
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with: {name: 'kopt-${{ matrix.shard }}', path: out/}
   aggregate:
     needs: [plan, confirm]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with: {python-version: '3.11'}
       - run: pip install numpy
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with: {pattern: 'kopt-*', path: /tmp/new, merge-multiple: true}
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with: {pattern: 'k-[0-9]*', path: /tmp/old, merge-multiple: true, run-id: '45777107775', github-token: '${{ github.token }}'}
       - run: |
           python validation/p1_4pl_score/aggregate.py /tmp/new /tmp/new/REPORT_K_OPT.json
           if [ "${{ needs.plan.outputs.compare }}" = "true" ]; then python validation/p1_4pl_score_perf/compare_sets.py /tmp/old /tmp/new /tmp/new/COMPARE.json; fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with: {name: kopt-report, path: '/tmp/new/*.json'}

@@ -23,16 +23,16 @@ jobs:
       OMP_NUM_THREADS: '1'
       PYTHONPATH: .
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.11'
           cache: pip
-      - uses: r-lib/actions/setup-r@v2
+      - uses: r-lib/actions/setup-r@1e03434f9fdf4224c0fdecbfa86c12cc9505979a
         with:
           r-version: release
           use-public-rspm: true
-      - uses: r-lib/actions/setup-r-dependencies@v2
+      - uses: r-lib/actions/setup-r-dependencies@1e03434f9fdf4224c0fdecbfa86c12cc9505979a
         with:
           packages: any::mirt@1.48
           cache-version: 2
@@ -48,7 +48,7 @@ jobs:
           python validation/r_mirt_phase1/harness.py --output validation-output --models "${{ inputs.model }}" 2>&1 | tee validation-output/execution.log
       - name: Preserve raw audit evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: r-mirt-phase2-${{ inputs.model }}-${{ github.sha }}-${{ github.run_id }}
           path: validation-output/

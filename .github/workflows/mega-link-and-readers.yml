@@ -10,40 +10,40 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with: {python-version: '3.11', cache: pip}
-      - uses: r-lib/actions/setup-r@v2
+      - uses: r-lib/actions/setup-r@1e03434f9fdf4224c0fdecbfa86c12cc9505979a
         with: {r-version: '4.6.1', use-public-rspm: true}
-      - uses: r-lib/actions/setup-r-dependencies@v2
+      - uses: r-lib/actions/setup-r-dependencies@1e03434f9fdf4224c0fdecbfa86c12cc9505979a
         with: {packages: "any::equateIRT@2.5.2\nany::jsonlite", cache-version: 2}
       - run: python -m pip install -r requirements.txt
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with: {name: mega-univariate-R-raw, run-id: 47541868939, github-token: "${{ github.token }}", path: validation-output/mega/univariate}
       - run: |
           python -m py_compile validation/mega_scientific_closure/link_kernel.py
           python validation/mega_scientific_closure/prepare_link.py
           Rscript validation/mega_scientific_closure/link_reference.R validation-output/mega/link
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with: {name: mega-link-raw, path: validation-output/mega/link, if-no-files-found: error}
       - run: python validation/mega_scientific_closure/compare_link.py
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with: {name: mega-link-comparison, path: validation-output/mega/link/COMPARISON.json, if-no-files-found: error}
   scalar-readers:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with: {python-version: '3.11', cache: pip}
-      - uses: r-lib/actions/setup-r@v2
+      - uses: r-lib/actions/setup-r@1e03434f9fdf4224c0fdecbfa86c12cc9505979a
         with: {r-version: '4.6.1', use-public-rspm: true}
-      - uses: r-lib/actions/setup-r-dependencies@v2
+      - uses: r-lib/actions/setup-r-dependencies@1e03434f9fdf4224c0fdecbfa86c12cc9505979a
         with: {packages: "any::mirt@1.48\nany::numDeriv\nany::jsonlite", cache-version: 2}
       - run: python -m pip install -r requirements.txt
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with: {name: mega-univariate-R-raw, run-id: 47541868939, github-token: "${{ github.token }}", path: validation-output/mega/univariate}
       - name: Only previously blocked PCM setter and NRM explicit category fixture
         run: |
@@ -58,23 +58,23 @@ jobs:
           PY
           python validation/mega_scientific_closure/prepare_univariate_information.py partial_PCM_ML partial_NRM_ML
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with: {name: mega-two-scalar-native-raw, path: validation-output/mega, if-no-files-found: error}
       - run: python validation/mega_scientific_closure/run_univariate_reference.py partial_PCM_ML partial_NRM_ML
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with: {name: mega-two-scalar-R-raw, path: validation-output/mega, if-no-files-found: error}
       - run: python validation/mega_scientific_closure/compare_univariate.py
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with: {name: mega-two-scalar-comparison, path: validation-output/mega/univariate/**/COMPARISON.json, if-no-files-found: error}
   cached-scalar-archive:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with: {name: mega-univariate-R-raw, run-id: 47541868939, github-token: "${{ github.token }}", path: validation-output/mega/univariate}
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with: {name: mega-univariate-comparisons, run-id: 47541868939, github-token: "${{ github.token }}", path: validation-output/mega/univariate}
       - run: python validation/mega_scientific_closure/archive_univariate.py
