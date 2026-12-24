@@ -170,3 +170,15 @@ def test_pcm_constraint_is_visible():
     a.run()
     assert not a.exception
     assert any("N(0, 1)" in e.value and "a = 1" in e.value for e in a.text)
+
+
+def test_missing_tam_blocks_installer_without_stopping_navigation(monkeypatch):
+    from streamlit.testing.v1 import AppTest
+    monkeypatch.setenv("PATH", "")
+    script = Path(__file__).resolve().parents[1] / "app.py"
+    a = AppTest.from_string(script.read_text(encoding="utf8") + '\nst.session_state["finished"] = True', default_timeout=120)
+    a.session_state["nav_page"] = "MTK: Çok Yüzeyli Rasch (MFRM)"
+    a.run()
+    assert not a.exception and a.session_state["finished"]
+    assert any("Rscript" in error.value for error in a.error)
+    assert not any(button.key in {"mfrm_install_tam", "mfrm_run"} for button in a.button)

@@ -1631,10 +1631,10 @@ elif selected_page == "MTK: Çok Yüzeyli Rasch (MFRM)":
     ready, reason = tam_available()
     if not ready:
         st.error("MFRM motoru kullanılamıyor: " + reason)
-        stop_page()
-    from ui.mfrm_view import render as render_mfrm
-    instrument_code_capture(globals())
-    render_mfrm()                   # own long-format upload/examples; R TAM required, no substitute estimator
+    else:
+        from ui.mfrm_view import render as render_mfrm
+        instrument_code_capture(globals())
+        render_mfrm()               # R TAM required, no substitute estimator
 elif selected_page == "MTK: RaschPy MFRM (Deneysel)":
     render_academic_header()
     from ui.raschpy_mfrm_view import render as render_raschpy_mfrm
