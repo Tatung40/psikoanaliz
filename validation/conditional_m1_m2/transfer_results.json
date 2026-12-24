@@ -1,0 +1,51 @@
+{
+  "py": {
+    "3": {
+      "dim": 38,
+      "p_width": 1.947836965505989e-17,
+      "score_radius": 1.232910568764857e-10,
+      "information_radius": 4.840837746499857e-8
+    },
+    "4": {
+      "dim": 50,
+      "p_width": 1.947836965505989e-17,
+      "score_radius": 1.4195955130193522e-10,
+      "information_radius": 6.396109172154805e-8
+    },
+    "sha256": "b41387f1c20cf68dc7cdc60c8b4871d3dbca10bf38222372c4e977b1ce6433f0"
+  },
+  "r": {
+    "3": {
+      "dim": 38,
+      "p_width": 1.2085466091424357e-17,
+      "score_radius": 1.215793980446353e-10,
+      "information_radius": 4.838374580806809e-8
+    },
+    "4": {
+      "dim": 50,
+      "p_width": 1.2085466091424357e-17,
+      "score_radius": 1.3982928727395124e-10,
+      "information_radius": 6.392157942901588e-8
+    },
+    "sha256": "e467322bc9337f7683200142b9223d457d55e9d844c9a8a7098269bea43e144c"
+  },
+  "entries": 2106,
+  "process": {
+    "python": {
+      "cpu_s": 0.53125,
+      "peak_bytes": 61280256
+    },
+    "R": {
+      "cpu_s": 0.43,
+      "peak_bytes": 94605312,
+      "warning": "C.UTF-8 locale initialization warnings"
+    },
+    "basis": "Archived process timers after imports, peak working set. Deterministic checks and full jets only. Excludes postprocessing."
+  },
+  "base": "809b8167f884459cf39e4f337a0fd040d552d190",
+  "registration": "6a3f159c454f495afcf4eec613ea3835f1d6e003",
+  "archive_sha256": {
+    "python_m1": "205fda810841b9848cb907848a9879af4efded7734f3fbb43cce517e9df61ebe",
+    "r_m1": "e324934fd6c27e0b5629cba416e9828f1a9fe42a16d8b274bd97f7e5e484af31"
+  }
+}
