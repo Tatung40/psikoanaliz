@@ -362,6 +362,12 @@ def ctt_summary(frame, items, totals, limits):
     return compute_test_summary(totals, len(items), *limits)
 
 
+# A blocked input must never leave an older report in session state.
+if selected_page.startswith(("4. ", "5. ", "7. ", "8. ", "9. ", "10. ")):
+    st.session_state.test_summary = {}
+    st.session_state.item_summary = None
+    st.session_state.reliability_data = {}
+
 if not _missing_rule_ok:
     stop_page()
 
@@ -977,7 +983,7 @@ elif selected_page == "8. Grup Bazlı Analizler":
         # KTK Madde Adillik Taraması
         st.markdown("---")
         st.markdown("#### ⚖️ KTK Düzeyinde Madde Güçlük Farkı (Δp) Taraması")
-        st.markdown("""
+        st.markdown(r"""
         > [!NOTE]
         > Bu analiz Klasik Test Kuramı çerçevesinde tanımlayıcı bir ön taramadır ($\Delta p = p_{ref} - p_{focal}$). 
         > Yetenek düzeyini kontrol eden formel Değişen Madde Fonksiyonlaşması (DIF) analizlerinin yerine geçmez.

@@ -114,3 +114,26 @@ def test_real_report_ignores_stale_summary():
     assert not app.exception
     assert app.session_state["reliability_data"]["cronbach_alpha"] == -3
     assert len(app.session_state["item_summary"]) == 3
+
+
+def test_exported_person_method_and_label_lifetime():
+    from ui.presentation import _clean_csv
+    from ui.i18n import _en
+    header = "Birey,Yetenek (θ),Yöntem"
+    assert _clean_csv(header+"\n1,0.1,EAP\n").splitlines()[0] == header
+    assert not hasattr(_en, "cache_info")
+
+
+def test_exclusive_frequency_source_change(tmp_path):
+    import hashlib
+    from validation.source_reversal import original_bytes
+    root = Path(__file__).resolve().parents[1]
+    filename = "core/equating_ctt.py"
+    original = original_bytes(root, filename)
+    def blob(data):
+        return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+    assert blob(original) == "cb7df16a81e4fd8e621d076eb1c3600fb4dc5e17"
+    altered = tmp_path / filename
+    altered.parent.mkdir()
+    altered.write_bytes((root / filename).read_bytes() + b"# mutation\n")
+    assert blob(original_bytes(tmp_path, filename)) != blob(original)

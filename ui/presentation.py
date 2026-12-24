@@ -86,6 +86,13 @@ def _constant_public_column(values):
     return len(seen) <= 1
 
 
+def _person_method(header, field):
+    # The selected scoring rule belongs to each exported ability estimate.
+    return (field in ("Yöntem", "Method") and
+            ({"Birey", "Yetenek (θ)"} <= set(header) or
+             {"Person", "Ability (θ)"} <= set(header)))
+
+
 def _drop_indices(header, rows=()):
     """Columns hidden in ordinary results. Varying scientific methods remain visible."""
     drop = []
@@ -93,7 +100,7 @@ def _drop_indices(header, rows=()):
         key = _base_field(field)
         if key in _ALWAYS_DROP:
             drop.append(i)
-        elif key in _METHOD_FIELDS and _constant_public_column(row[i] for row in rows if i < len(row)):
+        elif key in _METHOD_FIELDS and not _person_method(header, field) and _constant_public_column(row[i] for row in rows if i < len(row)):
             drop.append(i)
     return drop
 TECH_EXPANDERS = re.compile(r"(?i)(bilimsel kapsam|doğrulama kapsamı|kanıt durumu|destek matrisi|teknik ayrıntı|kestirim özeti|quadrature|"
@@ -549,7 +556,7 @@ def clean_export(data, mime):
                     key = _base_field(field)
                     if key in _ALWAYS_DROP:
                         drop.append(i)
-                    elif key in _METHOD_FIELDS:
+                    elif key in _METHOD_FIELDS and not _person_method(header, field):
                         values = (ws.cell(ri, i + 1).value for ri in range(2, ws.max_row + 1))
                         if _constant_public_column(values):
                             drop.append(i)

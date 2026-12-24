@@ -99,7 +99,10 @@ Platform, klasik test kuramına dayalı analiz, tanısal bayraklandırma, çeldi
 ### Gereksinimler
 - Python 3.11 veya 3.12 (Linux x86-64 Python 3.11 için kilitli kurulum: `python -m pip install --require-hashes -r requirements-linux-py311.lock`)
 
-### 1. Projeyi Klonlayın veya İndirin
+### 1. Projeyi Klonlayın
+
+Geçmiş kaynak dosyalarının bütünlüğünü doğrulayan testler tam Git geçmişini gerektirir. ZIP arşivi veya sığ klon bu kontroller için yeterli değildir.
+
 ```bash
 git clone https://github.com/Tatung40/psikoanaliz.git
 cd psikoanaliz

@@ -21,6 +21,7 @@ from pathlib import Path
 from string import Formatter
 
 CATALOG = json.loads((Path(__file__).parent / "locales/messages.json").read_text(encoding="utf-8"))
+CATALOG.update(json.loads((Path(__file__).parent / "locales/release.json").read_text(encoding="utf-8")))
 LANGUAGE_KEY = "_presentation_locale"
 _LANGUAGE_WIDGET_KEY = "_presentation_locale_control"
 LANGUAGES = ("tr", "en")
@@ -112,7 +113,7 @@ _EDGE = re.compile(r"^([\W_]*)(.*?)([\W_]*)$", re.S)
 _SPLIT = re.compile(r"(\s+[|›·—]\s+|(?<=[.!?:;])\s+)")
 
 
-_PROTECTED = {}
+
 
 
 def protected():
@@ -122,7 +123,9 @@ def protected():
         state = st.session_state
         names = ("raw_df", "scored_df", *sorted(str(k) for k in list(state.keys()) if str(k).endswith("_source")))
         token = tuple((n, id(state.get(n))) for n in names) + tuple(repr(state.get(n)) for n in ("item_cols", "group_col", "id_col"))
-        if token in _PROTECTED: return _PROTECTED[token]
+        cached = state.get("_translation_labels")
+        if cached is not None and cached[0] == token:
+            return cached[1]
         out = set()
         for name in names:
             frame = state.get(name)
@@ -133,8 +136,9 @@ def protected():
         for name in ("item_cols", "group_col", "id_col"):
             value = state.get(name)
             out.update(map(str, value if isinstance(value, (list, tuple)) else [value] if value else []))
-        _PROTECTED.clear(); _PROTECTED[token] = frozenset(out)
-        return _PROTECTED[token]
+        labels = frozenset(out)
+        state["_translation_labels"] = (token, labels)
+        return labels
     except Exception:
         return frozenset()
 

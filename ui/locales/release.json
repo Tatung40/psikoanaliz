@@ -1,0 +1,94 @@
+{
+  "ui.release.0": {
+    "tr": "Normalize güçlük, D ve sınır etkileri için Veri Yükleme sayfasında kuramsal sınırları belirtin.",
+    "en": "Enter theoretical bounds on Data Upload to calculate normalized difficulty, D and floor and ceiling effects."
+  },
+  "ui.release.1": {
+    "tr": "Geçerli toplam puan bulunamadı.",
+    "en": "No valid total score was found."
+  },
+  "ui.release.2": {
+    "tr": "Madde puanlarını, ondalık ayırıcıyı ve kuramsal sınırları kontrol edin.",
+    "en": "Check the item scores, decimal separator and theoretical bounds."
+  },
+  "ui.release.3": {
+    "tr": "Veri dosyanızı seçin (CSV, Excel .xlsx, TXT, TSV)",
+    "en": "Select a data file (CSV, Excel .xlsx, TXT, TSV)"
+  },
+  "ui.release.4": {
+    "tr": "CSV ondalık ayırıcı",
+    "en": "CSV decimal separator"
+  },
+  "ui.release.5": {
+    "tr": "Ondalık virgüllü değerler bulundu. Sayısal puanlar için CSV ondalık ayırıcı olarak virgül seçin.",
+    "en": "Decimal commas detected. Choose comma as the CSV decimal separator for numeric scores."
+  },
+  "ui.release.6": {
+    "tr": "Ters kodlama için geçerli sayısal puanlar ve sınırlar gerekir.",
+    "en": "Reverse scoring requires valid numeric scores and bounds."
+  },
+  "ui.release.7": {
+    "tr": "İki oran karşılaştırması yalnızca 0/1 maddelerde kullanılabilir.",
+    "en": "The two-proportion comparison requires binary 0/1 items."
+  },
+  "ui.release.8": {
+    "tr": "\n    ---\n    ### 💻 Teknik Altyapı, Hesaplama Yöntemleri ve Yazılım Kaynakçası\n\n    **Hesaplama altyapısı:** Python, NumPy, SciPy, pandas, statsmodels,\n    scikit-learn, Pingouin, Krippendorff, GeneralizIT, RaschPy ve Python mirt.\n    Seçilen modüle ve kurulu bileşenlere göre R (TAM, R mirt, lme4)\n    çalıştırılabilir. Python mirt ile R mirt ayrı paketlerdir.\n    Bağımsız karşılaştırma paketleri her analizde çalıştırılmaz.\n\n    #### Kullanılan Python bileşenleri\n\n    | Bileşen | Uygulamadaki temel görevi |\n    |---|---|\n    | **Python** | Uygulama ve istatistiksel hesaplama dili |\n    | **Streamlit** | Web arayüzü, seçimler ve etkileşimli analiz sayfaları |\n    | **pandas** | CSV/Excel veri okuma, veri çerçeveleri, tablo ve dışa aktarma |\n    | **NumPy** | Matris işlemleri, varyans, korelasyon ve sayısal hesaplamalar |\n    | **SciPy** | İstatistiksel işlevler, optimizasyon ve MTK sayısal integrasyonu |\n    | **statsmodels** | Projenin bağımlılık listesinde yer alan istatistik paketi |\n    | **Plotly** | Etkileşimli psikometrik grafikler |\n    | **openpyxl** | Excel (.xlsx) çalışma kitapları ve biçimlendirme |\n    | **python-docx** | Word (.docx) akademik raporlar |\n    | **pytest** | Otomatik birim ve regresyon testleri |\n\n    **KTK hesaplamaları:** Madde güçlüğü ve ayırt ediciliği,\n    test betimsel istatistikleri, Cronbach alfa, KR-20/KR-21,\n    diğer güvenirlik göstergeleri ve çeldirici analizleri proje içindeki\n    Python modülleriyle hesaplanır.\n\n    **MTK hesaplamaları:** İkili ve çok kategorili modeller (GRM, PCM,\n    GPCM, NRM ve RSM) ayrı analiz yollarında sunulur. Parametre standart\n    hataları ve uyum çıktıları modele, yönteme ve hesaplanabilirliğe bağlıdır.\n    Python mirt PCM yolunda a=1 ve θ ~ N(0,1) sabittir.\n    Otomatik yazılım testleri, bağımsız psikometrik doğrulamanın yerini tutmaz.\n\n    #### Kaynakça (APA 7)\n\n    Harris, C. R., Millman, K. J., van der Walt, S. J., Gommers, R.,\n    Virtanen, P., Cournapeau, D., Wieser, E., Taylor, J., Berg, S.,\n    Smith, N. J., Kern, R., Picus, M., Hoyer, S., van Kerkwijk, M. H.,\n    Brett, M., Haldane, A., del Río, J. F., Wiebe, M., Peterson, P.,\n    ... Oliphant, T. E. (2020). Array programming with NumPy.\n    *Nature, 585*, 357–362. https://doi.org/10.1038/s41586-020-2649-2\n\n    McKinney, W. (2010). Data structures for statistical computing in Python.\n    In S. van der Walt & J. Millman (Eds.),\n    *Proceedings of the 9th Python in Science Conference* (pp. 56–61).\n    https://doi.org/10.25080/Majora-92bf1922-00a\n\n    Seabold, S., & Perktold, J. (2010). Statsmodels: Econometric and\n    statistical modeling with Python. In S. van der Walt & J. Millman (Eds.),\n    *Proceedings of the 9th Python in Science Conference* (pp. 92–96).\n    https://doi.org/10.25080/Majora-92bf1922-011\n\n    Sievert, C. (2020). *Interactive web-based data visualization with R,\n    plotly, and shiny*. Chapman & Hall/CRC.\n    https://doi.org/10.1201/9780429447273\n\n    Virtanen, P., Gommers, R., Oliphant, T. E., Haberland, M., Reddy, T.,\n    Cournapeau, D., Burovski, E., Peterson, P., Weckesser, W.,\n    Bright, J., van der Walt, S. J., Brett, M., Wilson, J.,\n    Millman, K. J., Mayorov, N., Nelson, A. R. J., Jones, E.,\n    Kern, R., Larson, E., ... SciPy 1.0 Contributors. (2020).\n    SciPy 1.0: Fundamental algorithms for scientific computing in Python.\n    *Nature Methods, 17*, 261–272.\n    https://doi.org/10.1038/s41592-019-0686-2\n\n    **Çevrim içi teknik belgeler:** [Streamlit](https://docs.streamlit.io/),\n    [pandas](https://pandas.pydata.org/docs/),\n    [Plotly Python](https://plotly.com/python/),\n    [openpyxl](https://openpyxl.readthedocs.io/),\n    [python-docx](https://python-docx.readthedocs.io/) ve\n    [pytest](https://docs.pytest.org/) resmî belgeleridir.\n\n    **Kaynak kodu:** https://github.com/Tatung40/psikoanaliz\n    ",
+    "en": "\n    ---\n    ### 💻 Technical infrastructure, computation and software references\n\n    The analysis modules use Python, NumPy, SciPy, pandas, statsmodels, scikit-learn, Pingouin, Krippendorff, GeneralizIT, RaschPy and Python mirt.\n    Depending on the selected route and installed components, R may run TAM, R mirt or lme4. Python mirt and R mirt are separate packages. Reference packages do not run for every analysis.\n\n    Streamlit provides the interface. Plotly renders interactive charts. openpyxl and python-docx support Excel and Word reports. pytest runs automated checks.\n\n    **Classical test theory** includes descriptive statistics, item difficulty and discrimination, reliability including alpha and KR-20/21, and distractor analysis.\n\n    **Item response theory** includes binary and polytomous models (GRM, PCM, GPCM, NRM and RSM). Standard errors and fit statistics depend on the model, method and estimability. Python mirt PCM fixes a=1 and θ ~ N(0,1). Automated tests do not replace independent psychometric validation.\n\n    #### References (APA 7)\n\n    Harris, C. R., Millman, K. J., van der Walt, S. J., Gommers, R.,\n    Virtanen, P., Cournapeau, D., Wieser, E., Taylor, J., Berg, S.,\n    Smith, N. J., Kern, R., Picus, M., Hoyer, S., van Kerkwijk, M. H.,\n    Brett, M., Haldane, A., del Río, J. F., Wiebe, M., Peterson, P.,\n    ... Oliphant, T. E. (2020). Array programming with NumPy.\n    *Nature, 585*, 357–362. https://doi.org/10.1038/s41586-020-2649-2\n\n    McKinney, W. (2010). Data structures for statistical computing in Python.\n    In S. van der Walt & J. Millman (Eds.),\n    *Proceedings of the 9th Python in Science Conference* (pp. 56–61).\n    https://doi.org/10.25080/Majora-92bf1922-00a\n\n    Seabold, S., & Perktold, J. (2010). Statsmodels: Econometric and\n    statistical modeling with Python. In S. van der Walt & J. Millman (Eds.),\n    *Proceedings of the 9th Python in Science Conference* (pp. 92–96).\n    https://doi.org/10.25080/Majora-92bf1922-011\n\n    Sievert, C. (2020). *Interactive web-based data visualization with R,\n    plotly, and shiny*. Chapman & Hall/CRC.\n    https://doi.org/10.1201/9780429447273\n\n    Virtanen, P., Gommers, R., Oliphant, T. E., Haberland, M., Reddy, T.,\n    Cournapeau, D., Burovski, E., Peterson, P., Weckesser, W.,\n    Bright, J., van der Walt, S. J., Brett, M., Wilson, J.,\n    Millman, K. J., Mayorov, N., Nelson, A. R. J., Jones, E.,\n    Kern, R., Larson, E., ... SciPy 1.0 Contributors. (2020).\n    SciPy 1.0: Fundamental algorithms for scientific computing in Python.\n    *Nature Methods, 17*, 261–272.\n    https://doi.org/10.1038/s41592-019-0686-2\n\n    **Online documentation** [Streamlit](https://docs.streamlit.io/), [pandas](https://pandas.pydata.org/docs/), [Plotly Python](https://plotly.com/python/), [openpyxl](https://openpyxl.readthedocs.io/), [python-docx](https://python-docx.readthedocs.io/) and [pytest](https://docs.pytest.org/).\n\n    **Source code** https://github.com/Tatung40/psikoanaliz\n    "
+  },
+  "ui.release.9": {
+    "tr": "Kuramsal sınırları tüm maddeler için tek değer veya madde sırasıyla noktalı virgülle ayrılmış değerler olarak girin. Boşsa p, D ve sınır etkileri hesaplanmaz.",
+    "en": "Enter one theoretical bound per field for all items or semicolon-separated bounds in item order. Leave blank to omit p, D and floor and ceiling effects."
+  },
+  "ui.release.10": {
+    "tr": "Madde alt sınırı",
+    "en": "Item lower bound"
+  },
+  "ui.release.11": {
+    "tr": "Madde üst sınırı",
+    "en": "Item upper bound"
+  },
+  "ui.release.12": {
+    "tr": "Geçersiz puan",
+    "en": "Invalid score"
+  },
+  "ui.release.13": {
+    "tr": "Sınırlar her madde için sonlu ve sıralı olmalı, gözlenen puanları kapsamalıdır.",
+    "en": "Bounds must be finite, increasing and include the observed scores for each item."
+  },
+  "fmt.release.14": {
+    "tr": "Kuramsal sınır dışında madde: {0}",
+    "en": "Item outside the theoretical range: {0}"
+  },
+  "ui.release.15": {
+    "tr": "PCM: a = 1, θ ~ N(0, 1). Yetenek standart sapması 1 olarak sabittir. Serbest varyanslı PCM ile eşikler ve olabilirlik doğrudan karşılaştırılamaz.",
+    "en": "PCM: a = 1, θ ~ N(0, 1). The latent standard deviation is fixed to one. Thresholds and likelihoods cannot be compared directly with a free-variance PCM."
+  },
+  "ui.release.16": {
+    "tr": "3. Puanlama",
+    "en": "3. Scoring"
+  },
+  "ui.release.17": {
+    "tr": "Ağırlıklı kappa sıralı kategori konumlarını kullanır. 1, 2 ve 5 puanları eşit aralıklı üç kategori sayılır.",
+    "en": "Weighted kappa uses ordered category positions. Scores 1, 2 and 5 are treated as three equally spaced categories."
+  },
+  "ui.release.18": {
+    "tr": "XLSX sınırı aşıldı veya desteklenmeyen XML. CSV kullanın.",
+    "en": "XLSX limit exceeded or unsupported XML. Use CSV."
+  },
+  "ui.release.19": {
+    "tr": "Her grupta en az iki puan ve pozitif havuzlanmış varyans gerekir.",
+    "en": "Each group needs at least two scores and the pooled variance must be positive."
+  },
+  "fmt.release.20": {
+    "tr": "Geçersiz kuramsal puan aralığı: {0}",
+    "en": "Invalid theoretical score range: {0}"
+  },
+  "ui.release.21": {
+    "tr": "Geçersiz kuramsal puan aralığı",
+    "en": "Invalid theoretical score range"
+  },
+  "ui.release.22": {
+    "tr": "Kuramsal aralık dışında toplam puan",
+    "en": "Total outside the theoretical range"
+  }
+}
