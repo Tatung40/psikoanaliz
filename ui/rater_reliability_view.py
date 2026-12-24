@@ -210,7 +210,7 @@ def _exports(results, data, cfg):
 
 
 def render():
-    st.caption("Ağırlıklı kappa sıralı kategori konumlarını kullanır. 1, 2 ve 5 puanları eşit aralıklı üç kategori sayılır.")
+    st.text("Ağırlıklı kappa sıralı kategori konumlarını kullanır. 1, 2 ve 5 puanları eşit aralıklı üç kategori sayılır.")
     st.header("Puanlayıcı Güvenirliği ve Uyum")
     st.caption("30 yöntem. Sayısal doğrulama: Python motorları bağımsız R referanslarıyla örnek verilerde uyumlu (Kanıt durumu). "
                "Bilimsel sertifika: 30/30 yöntem önkayıtlı simülasyon protokolünde (CERT_PROTOCOL.json, R-A1/R-A2) CERTIFIED; "

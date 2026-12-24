@@ -195,6 +195,19 @@ def render():
     if not ok:
         st.error("MFRM motoru kullanılamıyor: " + why)
         st.info(ENGINE_HELP)
+    # Opt-in installation trial: only attempt after Rscript is present; never run on page load.
+    if not ok and M.shutil.which("Rscript"):
+        with st.expander("Ücretsiz Streamlit Cloud: R/TAM kurulum denemesi", expanded=False):
+            st.warning("TAM kaynak koddan derlenecektir. İşlem uzun sürebilir veya ücretsiz sunucunun kaynak sınırına takılabilir. Kurulum yalnız bu sunucu örneği için geçerlidir.")
+            if st.button("TAM 4.3-25 kurulumunu dene", key="mfrm_install_tam"):
+                with st.spinner("R/TAM kuruluyor; bu işlem birkaç dakika sürebilir..."):
+                    state, log = M.install_engine()
+                if state == "ok":
+                    st.success(log + " Motor yeniden kontrol ediliyor."); st.rerun()
+                elif state == "busy":
+                    st.warning(log + " Birkaç dakika sonra sayfayı yenileyin.")
+                else:
+                    st.error("TAM kurulamadı; istatistiksel kestirim başlatılmadı. Kurulum günlüğünün son bölümü:"); st.code(log)
     blocked = data_error or (None if ok else why)
     # The run button is always rendered; it is disabled (never hidden) while data or engine checks fail.
     if st.button("MFRM kestirimini çalıştır", key="mfrm_run", type="primary", disabled=bool(blocked),

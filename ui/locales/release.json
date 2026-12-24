@@ -60,8 +60,8 @@
     "en": "Item outside the theoretical range: {0}"
   },
   "ui.release.15": {
-    "tr": "PCM: a = 1, θ ~ N(0, 1). Yetenek standart sapması 1 olarak sabittir. Serbest varyanslı PCM ile eşikler ve olabilirlik doğrudan karşılaştırılamaz.",
-    "en": "PCM: a = 1, θ ~ N(0, 1). The latent standard deviation is fixed to one. Thresholds and likelihoods cannot be compared directly with a free-variance PCM."
+    "tr": "Bu modelde a = 1, θ ~ N(0, 1). Yetenek standart sapması 1 olarak sabittir. Serbest varyanslı PCM ile eşikler ve olabilirlik doğrudan karşılaştırılamaz.",
+    "en": "This model fixes a = 1 and θ ~ N(0, 1). The latent standard deviation is fixed to one. Thresholds and likelihoods cannot be compared directly with a free-variance PCM."
   },
   "ui.release.16": {
     "tr": "3. Puanlama",

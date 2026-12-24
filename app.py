@@ -342,7 +342,7 @@ def ctt_context(frame, items):
         stop_page()
     st.session_state.is_dichotomous = binary
     if low is None:
-        st.info("Normalize güçlük, D ve sınır etkileri için Veri Yükleme sayfasında kuramsal sınırları belirtin.")
+        st.text("Normalize güçlük, D ve sınır etkileri için Veri Yükleme sayfasında kuramsal sınırları belirtin.")
     return dict(is_dichotomous=binary, theoretical_min_item=low, theoretical_max_item=high), limits
 
 
@@ -449,7 +449,7 @@ elif selected_page == "2. Veri Yükleme":
                 if decimal_mark == "." and any(
                         df_loaded[c].astype(str).str.fullmatch(r"[+-]?\d+,\d+").any()
                         for c in df_loaded.select_dtypes(exclude="number")):
-                    st.warning("Ondalık virgüllü değerler bulundu. Sayısal puanlar için CSV ondalık ayırıcı olarak virgül seçin.")
+                    st.text("Ondalık virgüllü değerler bulundu. Sayısal puanlar için CSV ondalık ayırıcı olarak virgül seçin.")
                 st.session_state.raw_df = df_loaded
                 st.success(f"✅ '{uploaded_file.name}' başarıyla yüklendi! ({len(df_loaded)} satır, {len(df_loaded.columns)} sütun)")
             except Exception as e:
@@ -972,7 +972,7 @@ elif selected_page == "8. Grup Bazlı Analizler":
             col_tt1.metric("Student t Değeri", f"{grp_res['student_t']:.3f} (p = {grp_res['student_p']:.4f})")
             col_tt2.metric("Welch t Değeri", f"{grp_res['welch_t']:.3f} (p = {grp_res['welch_p']:.4f})")
             if "effect_size_reason" in grp_res:
-                col_tt3.info(grp_res["effect_size_reason"])
+                col_tt3.markdown(grp_res["effect_size_reason"])
             else:
                 col_tt3.metric("Cohen's d Etki Büyüklüğü", f"{grp_res['cohens_d']:.3f}", delta=grp_res["effect_size_interpretation"])
         else:
@@ -989,7 +989,7 @@ elif selected_page == "8. Grup Bazlı Analizler":
         > Yetenek düzeyini kontrol eden formel Değişen Madde Fonksiyonlaşması (DIF) analizlerinin yerine geçmez.
         """)
         if not options["is_dichotomous"]:
-            st.info("İki oran karşılaştırması yalnızca 0/1 maddelerde kullanılabilir.")
+            st.text("İki oran karşılaştırması yalnızca 0/1 maddelerde kullanılabilir.")
             stop_page()
         fairness_df, f_meta = compute_group_item_fairness(target_df, grp_col, item_cols)
         if not fairness_df.empty:
@@ -1627,6 +1627,11 @@ elif selected_page == "Genellenebilirlik Kuramı (G ve D Çalışmaları)":
     else: render_generalizability(src, list(st.session_state.item_cols))
 elif selected_page == "MTK: Çok Yüzeyli Rasch (MFRM)":
     render_academic_header()
+    from core.mfrm import engine_available as tam_available
+    ready, reason = tam_available()
+    if not ready:
+        st.error("MFRM motoru kullanılamıyor: " + reason)
+        stop_page()
     from ui.mfrm_view import render as render_mfrm
     instrument_code_capture(globals())
     render_mfrm()                   # own long-format upload/examples; R TAM required, no substitute estimator

@@ -117,10 +117,11 @@ def test_real_report_ignores_stale_summary():
 
 
 def test_exported_person_method_and_label_lifetime():
-    from ui.presentation import _clean_csv
+    from ui.presentation import _clean_csv, clean_frame
     from ui.i18n import _en
     header = "Birey,Yetenek (θ),Yöntem"
     assert _clean_csv(header+"\n1,0.1,EAP\n").splitlines()[0] == header
+    assert "Yöntem" not in clean_frame(pd.DataFrame([[1, .1, "EAP"]], columns=header.split(",")))
     assert not hasattr(_en, "cache_info")
 
 
@@ -137,3 +138,35 @@ def test_exclusive_frequency_source_change(tmp_path):
     altered.parent.mkdir()
     altered.write_bytes((root / filename).read_bytes() + b"# mutation\n")
     assert blob(original_bytes(tmp_path, filename)) != blob(original)
+
+
+def test_online_transport_reversal_is_exact():
+    import hashlib
+    from validation.targeted_fable.replay_amendment import restore
+    raw = (Path(__file__).resolve().parents[1] / "core/reproducible.py").read_bytes()
+    expected = "39e5cd66bd0f07dbf066afa366a23823bb54d782ce469551460f54cb08848e8e"
+    assert hashlib.sha256(restore(raw)).hexdigest() == expected
+    changed = raw.replace(b"timeout=90", b"timeout=91")
+    assert hashlib.sha256(restore(changed)).hexdigest() != expected
+
+
+def test_no_server_install_and_preserve_map_metadata():
+    from ui.presentation import _wrap_button, _clean_csv
+    def button(*args, **kwargs):
+        return True
+    assert not _wrap_button(button)(None, "TAM", key="mfrm_install_tam")
+    assert _wrap_button(button)(None, "Run", key="mfrm_run")
+    summary = "Model,Kestirim,Klasik ML model seçimi\n2PL,MAP,KAPALI (MAP)\n"
+    assert _clean_csv(summary) == summary
+
+
+def test_pcm_constraint_is_visible():
+    from streamlit.testing.v1 import AppTest
+    a = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"), default_timeout=120)
+    df = scores() - 1
+    a.session_state["nav_page"] = "MTK: Python mirt PCM"
+    a.session_state["raw_df"] = df
+    a.session_state["item_cols"] = list(df)
+    a.run()
+    assert not a.exception
+    assert any("N(0, 1)" in e.value and "a = 1" in e.value for e in a.text)

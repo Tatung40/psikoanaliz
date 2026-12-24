@@ -131,9 +131,9 @@ def render_answer_key(df, items, prefix="ak"):
     policy = None
     if bad:
         if st.session_state.get("_presentation_locale") == "en":
-            st.caption("Response codes outside A–E: " + ", ".join(f"{k} ({v} cells)" for k, v in bad.items()))
+            st.text("Response codes outside A–E: " + ", ".join(f"{k} ({v} cells)" for k, v in bad.items()))
         else:
-            st.caption("A–E dışındaki yanıt kodları: " + ", ".join(f"{k} ({v} hücre)" for k, v in bad.items()))
+            st.text("A–E dışındaki yanıt kodları: " + ", ".join(f"{k} ({v} hücre)" for k, v in bad.items()))
         policy = st.radio("Bu kodlar nasıl işlensin?", list(INVALID_POLICY), format_func=INVALID_POLICY.get, index=None,
                           key=f"{prefix}_invalid", horizontal=True)
     missing_zero = st.checkbox("Boş bırakılan maddeleri 0 olarak puanla", value=True, key=f"{prefix}_missing_zero")
@@ -184,7 +184,7 @@ def declare_scale(df, items):
     state["_ctt_scale"] = None
     if fmt != POLY or not items:
         return
-    st.caption("Kuramsal sınırları tüm maddeler için tek değer veya madde sırasıyla "
+    st.text("Kuramsal sınırları tüm maddeler için tek değer veya madde sırasıyla "
                "noktalı virgülle ayrılmış değerler olarak girin. Boşsa p, D ve sınır etkileri hesaplanmaz.")
     st.caption(" · ".join(map(str, items)))
     a, b = st.columns(2)

@@ -120,7 +120,7 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
         from core.irt_polytomous_methods import supported_methods
         person_method=st.radio('Birey Yetenek Kestirimi',supported_methods(model),key=f'python_mirt_person_method_{model}',horizontal=True)
     if model == 'PCM':
-        st.info("PCM: a = 1, θ ~ N(0, 1). Yetenek standart sapması 1 olarak sabittir. "
+        st.text("Bu modelde a = 1, θ ~ N(0, 1). Yetenek standart sapması 1 olarak sabittir. "
                 "Serbest varyanslı PCM ile eşikler ve olabilirlik doğrudan karşılaştırılamaz.")
     if model=='Rasch':st.info('Rasch: a=1; θ~N(0,1). Yerel serbest-σ Rasch ekranından ayrıdır.')
     if model in BINARY:

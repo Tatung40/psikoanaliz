@@ -128,7 +128,6 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 - Varsayılan: tüm mevcut çıktılar.
 - Nominal kategoriler için ordinal Infit/Outfit/S-X² sunulmaz.
 - Varsayılan seçimler mevcut raporun bütün grafiklerini korur. Seçimler hesaplamayı değil yalnızca sunumu etkiler.
-- PCM: a = 1, θ ~ N(0, 1).
 - Rasch: a=1; θ~N(0,1). Yerel serbest-σ Rasch ekranından ayrıdır.
 - MAP: kütüphane varsayılan önselleri; mevcut bilimsel kullanım sınırları geçerlidir.
 - boş değerlerden sıra puanı üretilmez.
@@ -180,6 +179,7 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 
 - FACETS ile tam eşdeğerlik iddia edilmez.
 - Motor: R TAM {…} (MML).
+- TAM kaynak koddan derlenecektir.
 
 ## ui/missing_advisor_view.py
 
