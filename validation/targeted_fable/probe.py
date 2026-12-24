@@ -66,7 +66,15 @@ for k in range(5):
   for _ in range(100):fn('2PL','ML',v,ctx,q,w)
   rec[name]=time.process_time()-t
  times.append(rec)
-assert Path('validation/global_output_closure/MASTER_INVENTORY.csv').read_bytes()==subprocess.check_output(['git','show','47266f893df837993367fb38e4491cb24fc709be:validation/global_output_closure/MASTER_INVENTORY.csv'])
+# The frozen probe predates #301. Verify both endpoints of that one
+# inventory change and require the working file to match #301 byte for byte.
+inventory_path = 'validation/global_output_closure/MASTER_INVENTORY.csv'
+recovery = '00c02bd8ff02ea381b7e26766573218d484d19e0'
+def inventory_bytes(ref):
+    return subprocess.check_output(['git', 'show', ref + ':' + inventory_path])
+assert inventory_bytes(recovery + '^') == inventory_bytes('47266f893df837993367fb38e4491cb24fc709be')
+assert Path(inventory_path).read_bytes() == inventory_bytes(recovery)
+assert hashlib.sha256(Path(inventory_path).read_bytes()).hexdigest() == '9d5763532dfd4d8d8d39ce9b48cbe6cc6a71ef0932dc428323198491204bec82'
 out=dict(finite_guard_cases=count,SEE_before=before.tolist(),SEE_after=after.tolist(),derivatives=records,centered_Gram_gap=float(abs(a[3]-b[3]).max()),timings=times,new_fits=0,original_promotions=0)
 Path('/tmp/evidence.json').write_text(json.dumps(out,indent=2))
 print('AUDIT_EVIDENCE',json.dumps(out))

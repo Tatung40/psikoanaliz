@@ -26,6 +26,7 @@
       "core.irt_python_mirt_adapter.fit_python_mirt",
       "core.irt_python_mirt_parameters.python_mirt_binary_parameters",
       "core.item_analysis.compute_item_statistics",
+      "core.mfrm.engine_available",
       "core.reliability.compute_reliability_indices",
       "core.scoring.calculate_total_scores",
       "core.scoring.reverse_score_items",
