@@ -99,10 +99,21 @@ class Objective:
 
     def delta(self, v, u):
         # Stable increment from posterior expectation of likelihood ratios.
-        x,y = self.terms(v)[7],self.terms(u)[7]
+        a,t,L,_,D0,P,Q,x = self.terms(v)[:8]
+        A,_,L1,B1,_,_,_,y = self.terms(u)[:8]
         r = self.z @ x.T + np.log(self.w)
         post = np.exp(r-logsumexp(r,axis=1)[:,None])
-        change = self.z @ (y-x).T
+        # Avoid subtracting nearly equal log probabilities at the last step.
+        # L1-L0 = L0*(1-L1)*expm1(t1-t0). Compute the predictor
+        # increment from parameter differences, without differencing products.
+        da,db,dc,*du = (u-v).reshape(self.k,-1)
+        dt = da*t - A*db
+        if np.max(abs(dt)) <= .1:
+            dp = dc*B1 + (du[0]*L1 if du else 0.) + D0*L*B1*np.expm1(dt)
+            increments = np.hstack([np.log1p(dp/P),np.log1p(-dp/Q)])
+        else:
+            increments = y-x
+        change = self.z @ increments.T
         val = self.f @ np.log1p((post*np.expm1(change)).sum(1))
         if self.map:
             a,b,c,*d = v.reshape(self.k,-1)

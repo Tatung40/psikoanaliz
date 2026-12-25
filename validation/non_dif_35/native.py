@@ -73,7 +73,11 @@ def run(name, folder, rec):
         if rec['refine']['accepted']:
             raise ArithmeticError("outside original d-box control")
     trace=rec['trace']=[]
-    v=ctx.polish(v,trace)
+    try:
+        v=ctx.polish(v,trace)
+    except ValueError:
+        rec["terminal_iteration"]=len(trace)-1
+        raise
     rec['center']=v
     np.savetxt(folder/'point.txt',v)
     ctx.diagnostics(v,rec)
