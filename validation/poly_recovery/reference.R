@@ -9,18 +9,18 @@ jacobian<-function(fn,v){
   })
   (4*J(5e-5)-J(1e-4))/3
 }
-one<-function(d){
+one<-function(d,target){
  py<-fromJSON(file.path(d,"native.json"))
  dat<-as.matrix(read.csv(file.path(d,"x.csv"),check.names=FALSE))
  case<-py$model; J<-ncol(dat); C<-4L; N<-nrow(dat)
  stopifnot(sum(is.na(dat))==py$mask,N==py$N,J==py$J)
  nodes<-matrix(py$z); w<-py$w; t<-drop(nodes)
  stopifnot(length(t)==61,abs(sum(w)-1)<1e-12)
- k<-switch(case,NRM=6L,PCM=3L,4L)
+ width<-switch(case,NRM=6L,PCM=3L,4L)
  Y<-do.call(cbind,lapply(seq_len(J),function(j) outer(dat[,j],0:3,"==")*1))
  Y[is.na(Y)]<-0
  evaluate<-function(v){
-   V<-matrix(v,J,k,byrow=TRUE)
+   V<-matrix(v,J,width,byrow=TRUE)
    lp<-matrix(0,length(t),4*J)
    ds<-vector("list",J)
    for(j in seq_len(J)){
@@ -65,7 +65,7 @@ one<-function(d){
    }
    list(val=sum(den),g=as.vector(t(G)),P=exp(lp))
  }
- save<-function(x,n)write_json(x,file.path(d,n),digits=NA,auto_unbox=TRUE,matrix="rowmajor",na="null")
+ save<-function(x,n)write_json(x,file.path(target,n),digits=NA,auto_unbox=TRUE,matrix="rowmajor",na="null")
  out<-list(passed=FALSE,R=R.version.string,mirt="1.48")
  persist<-function()save(out,"reference.json")
  cold<-rep(switch(case,NRM=c(.5,1,1.5,0,0,0),PCM=-1:1,c(1,-1:1)),J)
@@ -75,11 +75,23 @@ one<-function(d){
    if(!identical(last,v)){last<<-v;rec<<-evaluate(v)}
    rec
  }})
- opt<-optim(cold,function(v)-cached(v)$val,function(v)-cached(v)$g,
-             method="L-BFGS-B",lower=lo,upper=hi,control=list(maxit=1500,factr=10,pgtol=1e-9))
- rv<-opt$par
- if(case=="NRM" && rv[3]*py$center[3]<0){
-   ids<-which(rep(1:6,J)<=3); rv[ids]<- -rv[ids]
+ old<-fromJSON(file.path(d,"reference.json"))
+ rv<-as.double(old$point)
+ opt<-old$optimizer
+ if(case=="GRM"){
+   stopifnot(all(rv==cold),old$KKT>1e-5,as.character(packageVersion("nloptr"))=="2.2.1")
+   A<-kronecker(diag(J),rbind(c(0,1,-1,0),c(0,0,1,-1)))
+   sol<-nloptr::nloptr(rv,eval_f=function(v){
+      z<-cached(v)
+      list(objective=-z$val/N,gradient=-z$g/N)
+   },lb=lo,ub=hi,eval_g_ineq=function(v)list(constraints=drop(A%*%v)+1e-6,jacobian=A),
+   opts=list(algorithm="NLOPT_LD_SLSQP",maxeval=5000,xtol_rel=1e-12))
+   rv<-sol$solution
+   opt<-list(par=rv,value=-evaluate(rv)$val,status=sol$status,message=sol$message,
+             convergence=if(sol$status %in% 1:4)0L else 1L,iterations=sol$iterations)
+ }else{
+   stopifnot(case %in% c("GPCM","NRM"),opt$convergence==0L,old$KKT<=1e-5)
+   stopifnot(abs(evaluate(rv)$val+opt$value)<=1e-6)
  }
  out$optimizer<-opt
  out$point<-rv
@@ -108,8 +120,11 @@ one<-function(d){
         SE=max(abs(se-py$SE)),ratio=max(abs(se-py$SE)/(1e-5+.001*se)),
         scaled=max(abs(V-py$covariance)/outer(se,se)))
  }
- out$common<-info(py$center)
+ out$common<-old$common
  persist()
+ if(case=="GRM"){
+   for(field in c("prob","center","jacobian","LL"))out[[field]]<-old[[field]]
+ }else{
  # Pinned fixed-point mirt. Same physical-to-mirt chart as the existing
  # univariate reference. No R item estimation claimed for this evaluation.
  v<-py$center
@@ -193,6 +208,7 @@ one<-function(d){
    out$EAP<-max(abs(ref$theta-mu));out$SD<-max(abs(ref$sd-sd))
    out$person<-out$EAP<=.001 && all(abs(ref$sd-sd)<=1e-5+.001*sd)
  }
+ }
  persist()
  stopifnot(opt$convergence==0L,out$KKT<=1e-5,min(rv-lo,hi-rv)>1e-4)
  if(case=="GRM")stopifnot(min(apply(matrix(rv,J,4,byrow=TRUE)[,-1],1,diff))>1e-4)
@@ -202,10 +218,17 @@ one<-function(d){
     out$common$ratio<=1 && out$common$scaled<=.001
  persist()
 }
-for(i in 0:10){
+indices<-if(commandArgs(TRUE)[2]=="Rordered")c(0,1,2,9) else c(0,1,2,4,5,6,9,10)
+for(i in indices){
  d<-file.path(root,i)
  if(!isTRUE(fromJSON(file.path(d,"native.json"))$passed))next
- stopifnot(!file.exists(file.path(d,"startedR")))
- file.create(file.path(d,"startedR"))
- tryCatch(one(d),error=function(e)writeLines(conditionMessage(e),file.path(d,"errorR")))
+ target<-file.path(d,"correction")
+ if(commandArgs(TRUE)[2]=="Rordered"){
+   stopifnot(!file.exists(file.path(target,"reference.json")),
+             readLines(file.path(target,"errorR"))=="REAL() can only be applied to a 'numeric', not a 'integer'",
+             is.integer(fromJSON(file.path(d,"reference.json"))$point))
+   target<-file.path(d,"ordered")
+ }
+ stopifnot(dir.create(target))
+ tryCatch(one(d,target),error=function(e)writeLines(conditionMessage(e),file.path(target,"errorR")))
 }

@@ -166,7 +166,7 @@ def _poly_sampling_packet(outcome,responses,item_names):
 
 def _poly_link(form_x,form_y,method):
  from core.equating_irt import Item,gauss_normal,tcc
- from core.irt_polytomous_link_kernel import solve
+ from core.polytomous_link_newton import solve
  family=form_x.get("model");proof=_poly_proof(family)
  if method not in("haebara","stocking-lord"):raise ValueError("Yalnız doğrulanmış Haebara veya Stocking–Lord kullanılabilir.")
  proofhash=hashlib.sha256((ROOT/POLY_ASSETS[0 if family=="GRM"else 1]).read_bytes()).hexdigest()

@@ -9,7 +9,7 @@ SETTINGS=dict(max_iter=1000,tol=1e-8,n_quadpts=61)
 SETTINGS_4PL=dict(max_iter=50000,tol=1e-10,n_quadpts=61)  # registered D4 4PL solver (MAP4PL_PROTOCOL.json)
 ASSETS=("validation/mega_scientific_closure/U_EVIDENCE.json","validation/mega_scientific_closure/univariate_kernel.py","validation/global_output_batch5/joint_kernel.py","validation/binary_methods/EVIDENCE.json","validation/mega_scientific_closure/PARTIAL_EAP_EVIDENCE.json","validation/mega_scientific_closure_ii/GRM_INFORMATION.json","validation/mega_scientific_closure_ii/GRM_EAP.json","validation/mega_scientific_closure_iii/GPCM_INFORMATION.json","core/irt_gpcm_joint_refinement.py","validation/global_output_closure/RECOVERY3PL_INFORMATION_EVIDENCE.json","validation/global_output_closure/MAP3PL_INFORMATION_EVIDENCE.json","validation/global_output_closure/MAP4PL_INFORMATION_EVIDENCE.json","core/map4pl_observed_information.py")
 def fingerprint():
- return tuple(hashlib.sha256(p.read_bytes()).hexdigest()if p.is_file()else"MISSING"for p in(Path(__file__),*(ROOT/x for x in ASSETS)))
+ return tuple(hashlib.sha256(p.read_bytes()).hexdigest()if p.is_file()else"MISSING"for p in(Path(__file__),ROOT/"validation/poly_recovery/routes.json",*(ROOT/x for x in ASSETS)))
 def _profile(model,common,estimation,shape,settings,n_categories=None):
  case="1PL_common"if model=="1PL"and common else"1PL_fixed"if model=="1PL"else model
  if case=="4PL":
@@ -47,6 +47,20 @@ def curvature(outcome,responses,item_names):
  from validation.mega_scientific_closure.univariate_kernel import vector,information
  x=_data(responses,outcome.n_categories or 2);cfg=_profile(outcome.model,bool(getattr(outcome,"masked_profile",{}).get("common")),outcome.estimation,x.shape,outcome.solver_settings,outcome.n_categories);fit=outcome.fit;names=list(map(str,item_names))
  if len(names)!=x.shape[1]or len(set(names))!=len(names)or not fit.converged:raise ValueError("Yakınsayan kestirim ve değişmeyen madde sırası gerekli.")
+ if cfg["case"] in ("GRM","PCM","GPCM","NRM"):
+  from core.polytomous_observed_uncertainty import review, NOTES
+  result=review(outcome,x,names)
+  info=result.get("diagnostics",{})
+  tables={"Parametre_SH_GA":result["table"]}
+  if result["covariance"] is not None:
+   cov=result["covariance"]
+   tables.update(Ortak_Kovaryans=cov,Madde_Egrilik_SS=pd.DataFrame({
+    "Parametre":cov["Parametre"],"Kestirim":result["table"]["Kestirim"],
+    "Gözlenen bilgi eğrilik SS":result["table"]["SH"],"Belirsizlik türü":NOTES["CI_SCOPE"]}))
+  return dict(tables=tables,metadata=dict(Durum=result["code"],Belirsizlik=result["reason"] or NOTES["CI_SCOPE"],
+    LogLik=info.get("LL"),LogPrior=0.,Amaç=info.get("LL"),KKT_N=info.get("score"),Koşul=info.get("condition"),
+    Kararlılık=info.get("stability"),Eksik_hücre=int(np.isnan(x).sum()),GA_p="WITHHELD",
+    Kestirim_yolu="ML EM + sınırlı ortak iyileştirme" if outcome.model=="GPCM" else "ML EM"))
  if cfg["case"]=="4PL":return _curvature_4pl(outcome,x,names,fit)
  for field,expected in(("latent_mean",[0.]),("latent_covariance",[[1.]])):
   value=getattr(fit,field,None)
@@ -101,12 +115,16 @@ def observed_EAP(outcome,responses,identifiers=None):
  x=np.asarray(responses,float);ids=pd.Series(list(identifiers)if identifiers is not None else list(range(1,len(x)+1)))
  if x.ndim!=2 or x.shape[1]!=outcome.n_items or np.isinf(x).any()or not np.isin(x[np.isfinite(x)],range(outcome.n_categories or 2)).all()or len(ids)!=len(x)or ids.isna().any()or ids.duplicated().any():raise ValueError("Yanıt kodları, kimlikler veya madde sırası uyuşmuyor.")
  observed=np.isfinite(x).sum(1);rows=np.flatnonzero(observed>0);t=np.full(len(x),np.nan);sd=t.copy();delta=0.
- if outcome.model in("GPCM","3PL","4PL"):
+ from core.polytomous_observed_uncertainty import supported
+ if outcome.model in("3PL","4PL") or (outcome.model=="GPCM" and not (
+     supported("GPCM",True,True) and getattr(outcome,"masked_profile",{}).get("case")=="GPCM"
+     and outcome.fit.converged and outcome.estimation=="ML" and outcome.solver_settings==SETTINGS
+     and version("mirt")=="1.2.0" and x.shape==(500,8) and outcome.n_categories==4)):
   return pd.DataFrame({"Birey":ids,"Ham puan":np.where(observed>0,np.nansum(x,1),np.nan),"Gözlenen madde":observed,"Yetenek (θ)":t,"SH (θ)":sd,"Yöntem":"EAP","Model":outcome.model,"Belirsizlik türü":"WITHHELD / bu eksik-yanıt EAP profili için bağımsız R kanıtı yok","Durum":np.where(observed>0,"EAP/SS bastırıldı; yöntem ikame edilmedi","Yanıt yok; puan bastırıldı")})
  if outcome.model in("PCM","NRM","GRM"):
   old=json.loads((ROOT/(ASSETS[6]if outcome.model=="GRM"else ASSETS[4])).read_text())["models"].get(outcome.model,{})
   if not old.get("passed")or not all(old.get("gates",{}).values()):raise ValueError("Bağımsız eksik-yanıt EAP kanıtı yok.")
- else:
+ elif outcome.model!="GPCM":
   old=json.loads((ROOT/ASSETS[3]).read_text())["person_report"]["models"]["1PL"if outcome.model=="1PL"else"2PL"]["methods"]["EAP"]
   if not(old["theta_pass"]and old["uncertainty_pass"]and old["quadrature_pass"]):raise ValueError("Bağımsız EAP kanıtı yok.")
  def score(n):

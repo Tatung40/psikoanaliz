@@ -29,10 +29,10 @@ def run(name,cap,role='native'):
         return json.dumps(dict(charged=charged,cap=cap,**kw))+'\n'
     with cost.open('x') as f:
         f.write(record(cap,status='reserved'))
-    if role in ('R','Rbase'):
-        script=ROOT/'reference.R'
+    if role in ('Rcorrect','Rordered','Rscore'):
+        script=ROOT/('score.R' if role=='Rscore' else 'reference.R')
         cmd=[str(Path(shutil.which('Rscript')).parent/'x64/Rterm.exe'),'--vanilla','--slave',
-             '-f',str(script),'--args',"validation-output/poly-recovery"]
+             '-f',str(script),'--args',"validation-output/poly-recovery",role]
     else:
         # Direct process handle (avoid the Windows venv launcher).
         module='link' if role=='linkcheck' else role
@@ -74,4 +74,9 @@ def run(name,cap,role='native'):
 
 if __name__=='__main__':
     role=sys.argv[1]
-    run(role,1500 if role in ('R','Rbase') else 900 if role=='native' else 300,role)
+    if role in ('Rcorrect','Rordered'):
+        for idx,files in json.loads((ROOT/'retained.json').read_text()).items():
+            d=Path('validation-output/poly-recovery')/idx
+            for key,digest in files.items():
+                assert hashlib.sha256((d/key).read_bytes()).hexdigest()==digest
+    run(role,1500 if role in ('Rcorrect','Rordered') else 900 if role=='native' else 300,role)
