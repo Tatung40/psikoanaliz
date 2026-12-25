@@ -246,5 +246,73 @@
   "ui.polyrecovery.observed": {
     "tr": "Eksik yanıtlarda yalnız doğrulanmış ML profili kullanılabilir. Olabilirlik gözlenen yanıtlardan hesaplanır. Atama yapılmaz. Eksikliğin göz ardı edilebilir olduğu varsayılır.",
     "en": "Only the verified ML profile is available for incomplete responses. The likelihood uses observed responses without imputation and assumes ignorable missingness."
+  },
+  "ui.irtjoint.0": {
+    "tr": "Sayısal hassasiyet seçeneği (EM 500, 1e-4, GH61 ve ortak Newton)",
+    "en": "Precision option (500 EM iterations, 1e-4, GH61 and joint Newton)"
+  },
+  "ui.irtjoint.1": {
+    "tr": "Bu ayrı çözüm yalnız madde parametreleri, eğrilik ve koşullu EAP içindir. Aralık ve model karşılaştırması üretmez.",
+    "en": "This separate solution provides item parameters, curvature and conditional EAP only. Intervals and model comparisons are unavailable."
+  },
+  "ui.irtjoint.2": {
+    "tr": "Eksik yanıtlı bu 4PL profili için gelişmiş ayarlarda 500 iterasyon, 0.0001 tolerans ve 61 düğüm seçin.",
+    "en": "For this incomplete 4PL profile, select 500 iterations, 0.0001 tolerance and 61 nodes in advanced settings."
+  },
+  "ui.irtjoint.3": {
+    "tr": "Eksik yanıtlarda çoklu başlangıç kullanılamaz.",
+    "en": "Multiple starts are unavailable with incomplete responses."
+  },
+  "ui.irtjoint.4": {
+    "tr": "Sayısal doğruluk bu veride denetlendi. Madde eğriliği aralık kapsaması göstermez. EAP belirsizliği madde kestirimlerine koşulludur.",
+    "en": "Numerical accuracy was checked on these data. Item curvature does not establish interval coverage. EAP uncertainty is conditional on the estimated items."
+  },
+  "ui.irtjoint.5": {
+    "tr": "Olabilirlik yalnız gözlenen yanıtları kullanır. Eksikliğin göz ardı edilebilir olduğu varsayılır.",
+    "en": "The likelihood uses observed responses only and assumes ignorable missingness."
+  },
+  "ui.irtjoint.6": {
+    "tr": "Bu sayısal çözümde yalnız EAP kullanılabilir. Seçilen yöntem değiştirilmedi.",
+    "en": "Only EAP is available for this numerical solution. Your selected method was left unchanged."
+  },
+  "ui.irtjoint.7": {
+    "tr": "Hesaplandı; madde kestirimlerine koşullu (Newton ile tamamlandı)",
+    "en": "Computed conditional on item estimates (Newton completion)"
+  },
+  "ui.irtjoint.8": {
+    "tr": "Madde parametreleri — CSV",
+    "en": "Item parameters — CSV"
+  },
+  "ui.irtjoint.9": {
+    "tr": "Gözlenen veri durağanlık/bilgi kapısı geçmedi; sonuç üretilmedi.",
+    "en": "The observed response fit failed stationarity or information checks. No result was produced."
+  },
+  "ui.irtjoint.10": {
+    "tr": "Gözlenen bilgi eğrilik SS",
+    "en": "Observed information curvature SD"
+  },
+  "ui.irtjoint.11": {
+    "tr": "Posterior eğrilik SS",
+    "en": "Posterior curvature SD"
+  },
+  "ui.irtjoint.12": {
+    "tr": "Kestirim_yolu",
+    "en": "Estimation path"
+  },
+  "ui.irtjoint.13": {
+    "tr": "Kararlılık",
+    "en": "Stability"
+  },
+  "ui.irtjoint.14": {
+    "tr": "Koşul",
+    "en": "Condition"
+  },
+  "ui.irtjoint.15": {
+    "tr": "Amaç",
+    "en": "Objective"
+  },
+  "ui.irtjoint.objective": {
+    "tr": "Kütüphane olabilirliği ile hedef uyuşmuyor.",
+    "en": "The likelihood or posterior does not match the fitted objective."
   }
 }

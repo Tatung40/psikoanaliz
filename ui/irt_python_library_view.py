@@ -29,6 +29,9 @@ def _csv(frame):return safe_frame(frame).to_csv(index=False).encode('utf-8-sig')
 def _person_table(saved, responses, model, identifiers=None, method='EAP', *, score_weights=None):
     """Session-local derived scores; person controls never enter the item-fit key."""
     key=(saved['key'],SCORING_VERSION,model,method,id(saved['outcome'].fit))
+    if model in ("1PL","2PL","3PL","4PL"):
+        key+=(repr(list(identifiers) if identifiers is not None else None),
+              hashlib.sha256(np.asarray(responses,float).tobytes()).hexdigest())
     if model in ('GRM','PCM','GPCM','NRM'):
         from core.polytomous_observed_uncertainty import digest
         key+=(digest(),repr(list(identifiers) if identifiers is not None else None),
@@ -66,7 +69,9 @@ def _person_table(saved, responses, model, identifiers=None, method='EAP', *, sc
     else:
         from core.reproducible import public_call
         module='core.irt_polytomous_methods' if model in ('GRM','PCM','GPCM','NRM') else 'core.irt_binary_methods'
-        people=public_call(module,'person_scores',saved['outcome'],responses,
+        if module=='core.irt_binary_methods' and method in ('MAP','MLE'):
+            module='core.irt_modal_completion'
+        people=public_call(module,'scores' if module=='core.irt_modal_completion' else 'person_scores',saved['outcome'],responses,
                           method=method,identifiers=identifiers)
     cache[key]=people
     sources[key]=(current,())
@@ -138,6 +143,14 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
         st.caption('MAP: kütüphane varsayılan önselleri; mevcut bilimsel kullanım sınırları geçerlidir.')
         multi=st.checkbox('Çoklu başlangıç denetimi (8 deterministik kestirim; en yüksek amaç değeri seçilir)',value=False,
                           key=f'python_mirt_multistart_{model}')
+    from ui.presentation import essential
+    precision=False
+    if model in ("2PL","3PL","4PL") and not multi and cols and not data[cols].isna().any().any():
+        from core.irt_observed_binary import COMPLETE,SETTINGS
+        if (model,estimation) in COMPLETE:
+            precision=st.checkbox("Sayısal hassasiyet seçeneği (EM 500, 1e-4, GH61 ve ortak Newton)",key="binary_precision_"+model)
+            if precision:
+                st.caption(essential("Bu ayrı çözüm yalnız madde parametreleri, eğrilik ve koşullu EAP içindir. Aralık ve model karşılaştırması üretmez."))
     if model=='NRM':
         raw_labels=st.text_input('Nominal kategoriler (kod sırası; başarı sırası değil)',value='A,B,C,D',key='python_mirt_nominal_labels')
         labels=tuple(v.strip().upper() for v in raw_labels.split(','));categories=len(labels)
@@ -161,6 +174,8 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
     from ui.missing_advisor_view import panel as missing_panel
     if model in ('GRM','PCM','GPCM','NRM') and cols and data[cols].isna().any().any():
         st.info("Eksik yanıtlarda yalnız doğrulanmış ML profili kullanılabilir. Olabilirlik gözlenen yanıtlardan hesaplanır. Atama yapılmaz. Eksikliğin göz ardı edilebilir olduğu varsayılır.")
+    elif model in ('1PL','2PL','3PL','4PL') and cols and data[cols].isna().any().any():
+        st.info(essential("Olabilirlik yalnız gözlenen yanıtları kullanır. Eksikliğin göz ardı edilebilir olduğu varsayılır."))
     else:
         missing_panel(f'MTK: Python mirt {model}',data,cols,key=f'missing_advisor_python_mirt_{model}')
     try:
@@ -169,8 +184,14 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
             x=data[cols].apply(pd.to_numeric,errors='raise')
             values=x.to_numpy(float)
             if np.isnan(values).any():
-                from core.irt_masked_univariate import _data,_profile
-                _data(values);_profile(model,common_discrimination,estimation,values.shape,solver_options)
+                from core.irt_masked_univariate import _data,resolve
+                from core.irt_observed_binary import REGISTERED,SETTINGS
+                if model=="4PL" and estimation=="MAP" and values.shape!=REGISTERED["4PL"] and solver_options!=SETTINGS:
+                    st.info(essential("Eksik yanıtlı bu 4PL profili için gelişmiş ayarlarda 500 iterasyon, 0.0001 tolerans ve 61 düğüm seçin."))
+                _data(values)
+                cfg=resolve(model,common_discrimination,estimation,values.shape,solver_options)
+                if cfg.get("solver") and multi:
+                    raise ValueError("Eksik yanıtlarda çoklu başlangıç kullanılamaz.")
             elif not np.isfinite(values).all() or not x.isin([0,1]).all().all():raise ValueError('Eksiksiz 0/1 yanıtlar gerekli; otomatik atama yapılmadı.')
         else:
             if data[cols].isna().any().any() and model in('PCM','NRM','GRM','GPCM'):
@@ -201,7 +222,9 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
         declare_binary_population(model,common_discrimination,solver_options,x.to_numpy())
     identity_hash=_data_fingerprint(data[[id_col]]) if id_col in data.columns else None
     key=(identity_hash,tuple(cols),_data_fingerprint(x),categories,tuple(labels),estimation,tuple(sorted(solver_options.items())),'nine-model-report-v2',common_discrimination)+(('multistart',) if multi else ())
-    if partial:
+    if precision:
+        key+=("observed-binary-newton-louis-v1",)
+    if partial or precision:
         from core.irt_masked_univariate import fingerprint as masked_fingerprint
         key+=('observed-response-v1',masked_fingerprint())
     saved=st.session_state.get(f'python_mirt_fit_{model}')
@@ -220,7 +243,10 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
                                 common_discrimination=common_discrimination)
                 fit_kwargs.update(solver_options)
                 multistart_result=None
-                if multi:
+                if precision:
+                    from core.reproducible import public_call
+                    outcome=public_call("core.irt_observed_binary","fit_numeric",x.to_numpy(),model,estimation,list(cols))
+                elif multi:
                     from core.reproducible import public_call
                     # 4PL: 8 multistart fits at the D4 setting (tol 1e-10) are too slow for an opt-in diagnostic; they run at
                     # standard precision and the selected fit is labelled outside the certified 4PL solver setting.
@@ -230,6 +256,8 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
                     multistart_result=(ms_table,ms_notes)
                 elif partial:
                     from core.reproducible import public_call
+                    if model in BINARY and cfg.get("solver"):
+                        fit_kwargs["items"]=list(cols)
                     outcome=public_call('core.irt_masked_univariate','fit_partial',x.to_numpy(),**fit_kwargs)
                 elif model in ('1PL','2PL') and estimation=='MAP':
                     from core.reproducible import public_call
@@ -251,6 +279,9 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
             saved=None;st.error(f'Kestirim yapılamadı: {e}')
     if saved is None:return
     record_displayed(saved['outcome'])
+    if getattr(saved['outcome'],'numeric_binding',None) is not None:
+        ids=data[id_col].tolist() if id_col in data else None
+        return _numeric_outputs(saved,x,cols,ids,outputs,person_method)
     if partial and model=='GPCM':
         trace=getattr(saved['outcome'],'masked_profile',{}).get('joint_refinement',{})
         if trace.get('accepted'):
@@ -804,15 +835,55 @@ def _masked_outputs(saved,report,x,cols,people,method,identifiers):
             st.markdown("### "+name)
         displayed(frame);st.dataframe(frame,hide_index=True)
         st.download_button(name+' — CSV',_csv(frame),report.model+'_'+name+'.csv','text/csv',key='masked_'+name+'_'+report.model,on_click='ignore')
-    st.warning('PCM N500/J8/C4/ML için kayıtlı tam veri ve (satır+2×madde)%17 maskesinde, bağımsız popülasyon beyanı ve tüm kapılar sağlanırsa ayrı PCM kapsam aralıkları kullanılabilir. Diğer eksik desenlerde eğrilik yalnız sınırlı sayısal kanıttır; p veya genel kapsama sertifikası yok.' if saved['outcome'].model=='PCM' else 'Eksik yanıtlı bu profilde eğrilik belirsizliği sınırlı sayısal kanıttır; GA/p veya kapsama sertifikası değildir.')
+    if not getattr(saved["outcome"],"numeric_binding",None):st.warning('PCM N500/J8/C4/ML için kayıtlı tam veri ve (satır+2×madde)%17 maskesinde, bağımsız popülasyon beyanı ve tüm kapılar sağlanırsa ayrı PCM kapsam aralıkları kullanılabilir. Diğer eksik desenlerde eğrilik yalnız sınırlı sayısal kanıttır; p veya genel kapsama sertifikası yok.' if saved['outcome'].model=='PCM' else 'Eksik yanıtlı bu profilde eğrilik belirsizliği sınırlı sayısal kanıttır; GA/p veya kapsama sertifikası değildir.')
     bundle_key=(key,method,_data_fingerprint(people)if people is not None else None,tuple(identifiers)if identifiers is not None else None)
     if saved.get('masked_exports',{}).get('key')!=bundle_key:
         from reports.irt_masked_report import exports
         saved['masked_exports']=dict(key=bundle_key,**exports(report,derived,x,people,identifiers))
-    if report.model in ("GRM","GPCM","NRM","PCM"):
+    if report.model in ("GRM","GPCM","NRM","PCM") or report.model in BINARY:
         cache=saved["masked_exports"]
         if cache.get("locale")!=current():
             cache["localized_zip"]=localized(cache["zip"],current())
             cache["locale"]=current()
     for ext,mime in(('docx','application/vnd.openxmlformats-officedocument.wordprocessingml.document'),('xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'),('zip','application/zip')):
         st.download_button('Gözlenen yanıt raporu — '+ext.upper(),(saved['masked_exports'].get('localized_zip',saved['masked_exports'][ext]) if ext=='zip' else saved['masked_exports'][ext]),report.model+'_gozlenen.'+ext,mime,key='masked_export_'+ext+'_'+report.model,on_click='ignore')
+
+
+def _numeric_outputs(saved,x,cols,ids,outputs,method):
+    """Keep the precision result outside every legacy inference and LRT path."""
+    from ui.presentation import essential
+    from core.irt_observed_binary import verified
+    from core.irt_python_mirt_report import LibraryReport
+    from core.irt_python_mirt_parameters import python_mirt_binary_parameters
+    from core.reproducible import public_call
+    out=saved["outcome"]
+    values=x.to_numpy()
+    verified(out,values,cols)
+    meta=dict(Model=out.model,N=len(x),Madde=len(cols),Kestirim=out.estimation,
+              LogLik=out.fit.log_likelihood,Yakınsama=out.fit.converged,**out.solver_settings)
+    params=python_mirt_binary_parameters(out.fit,model=out.model,item_names=list(cols))
+    report=LibraryReport(out.model,meta,parameters=params)
+    st.info(essential("Sayısal doğruluk bu veride denetlendi. Madde eğriliği aralık kapsaması göstermez. EAP belirsizliği madde kestirimlerine koşulludur."))
+    if outputs["summary"]:
+        st.dataframe(pd.DataFrame([meta]),hide_index=True)
+    if outputs["parameters"]:
+        st.dataframe(params,hide_index=True)
+        st.download_button("Madde parametreleri — CSV",_csv(params),"items.csv","text/csv",key="precision_items_"+out.model,on_click="ignore")
+    people=None
+    if outputs["persons"]:
+        if method=="EAP":
+            try:
+                people=_person_table(saved,values,out.model,ids,method)
+            except (ValueError,TypeError,KeyError) as exc:
+                st.warning(str(exc))
+            if people is not None:
+                st.dataframe(people,hide_index=True)
+        else:
+            st.warning(essential("Bu sayısal çözümde yalnız EAP kullanılabilir. Seçilen yöntem değiştirilmedi."))
+    _masked_outputs(saved,report,x,cols,people,method,ids)
+    if out.model=="2PL" and values.shape in ((700,9),(500,9)) and not out.masked_profile["partial"]:
+        import json
+        packet=public_call("core.equating_link_uncertainty","sampling_packet",out,values,list(cols))
+        record_displayed(packet)
+        st.download_button("ML form kovaryans paketi",json.dumps(packet,ensure_ascii=False).encode(),
+                           "2PL_ML_form.json","application/json",key="sampling_packet_2PL",on_click="ignore")

@@ -172,3 +172,16 @@ This happens even though the projected-gradient test (l.830) has just failed.
 **Our exposure.** The MAP4PL v1 independent-R calibration stall was reported as "convergence". The root of that stall was our 1e100 sentinel combined with a boxed first step (`MAP4PL_DIAGNOSIS.json`). The current reference (v3) uses SLSQP in logit coordinates with no sentinel and is unaffected. Rule: never accept L-BFGS-B `convergence=0` without an independent stationarity (score/N) gate; all our protocols already require one.
 
 **Upstream report.** A submission-ready package is in `u12/submission/` (`BUGZILLA_REPORT.txt`, diff, regression test, evidence). It has **not been sent**. Before submission: Bugzilla is searched manually, and the diff is regenerated with `svn diff` on fresh trunk.
+
+## Integrated IRT U1 — confirmed in mirt 1.48 only
+
+For a dichotomous item let z = logistic(aθ + d). The intercept derivative is
+(u − g)z(1 − z), and the slope derivative is θ times this quantity.
+At θ = −3, a = 1.4, d = −.5, g = .25, u = 1, dP returns .19083429
+versus .006699044 by the chain rule and central differences.
+At the fixed refined GH61 points, reconstruction with the package Jacobian
+gives the package M2 to 2.2e−10. The analytic results are 47.642003
+versus 44.503459 for 3PL, and 24.882544 versus 26.106894 for 4PL.
+The 2PL control agrees at 37.492681. See integrated_irt/diagnostics.R.
+Exclude this pinned package's affected M2 and derived indices as parity
+references. No claim about later versions. No upstream contact.

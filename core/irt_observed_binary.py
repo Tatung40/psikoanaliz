@@ -1,0 +1,270 @@
+"""Common observed-data engine for binary 1PL(fixed/common a), 2PL, 3PL, 4PL; ML/MAP; any N, J and missing pattern."""
+import numpy as np
+from scipy.special import expit,logsumexp
+BOX=np.array([[.1,5.],[-6.,6.],[0.,.5],[.5,1.]])
+def layout(case,J):
+    e=np.arange(J)
+    if case=="1PL_fixed":return np.array([e*0-1,e,e*0-1,e*0-1])
+    if case=="1PL_common":return np.array([e*0,1+e,e*0-1,e*0-1])
+    k={"2PL":2,"3PL":3,"4PL":4}[case];return np.array([e+h*J if h<k else e*0-1 for h in range(4)])
+def expand(v,ix):
+    p=np.stack([np.ones(ix.shape[1]),np.zeros(ix.shape[1]),np.zeros(ix.shape[1]),np.ones(ix.shape[1])])
+    return np.where(ix>=0,np.asarray(v)[np.maximum(ix,0)],p)
+def prior(case,p):
+    """Production priors: fixed a: b~N(0,2); common/2PL: a~LN(0,.5) on every item; 3PL/4PL: all default priors."""
+    a,b,c,d=p;f=np.zeros_like(p);g=np.zeros_like(p);h=np.zeros_like(p);L=np.log
+    if case!="1PL_fixed":f[0]=-L(a)-L(.5*np.sqrt(2*np.pi))-2*L(a)**2;g[0]=-1/a-4*L(a)/a;h[0]=1/a**2-4*(1-L(a))/a**2
+    if case in("1PL_fixed","3PL","4PL"):f[1]=-b*b/8-L(2*np.sqrt(2*np.pi));g[1]=-b/4;h[1]=-.25
+    if case in("3PL","4PL"):f[2]=L(72.)+L(c)+7*L(1-c);g[2]=1/c-7/(1-c);h[2]=-1/c**2-7/(1-c)**2
+    if case=="4PL":f[3]=L(72.)+7*L(d)+L(1-d);g[3]=7/d-1/(1-d);h[3]=-7/d**2-1/(1-d)**2
+    return f,g,h
+class Engine:
+    def __init__(s,x,case,estimation,nodes=61):
+        x=np.asarray(x,float)
+        if (x.ndim!=2 or min(x.shape)<1 or np.isinf(x).any() or not np.isin(x[np.isfinite(x)],[0,1]).all()
+            or np.isnan(x).all(0).any() or estimation not in ("ML","MAP") or nodes!=61):
+            raise ValueError("Invalid observed response chart")
+        y,s.f=np.unique(np.where(np.isfinite(x),x,-1),axis=0,return_counts=True)
+        s.O=(y>=0).astype(float);s.Y=np.where(y>0,1.,0.);s.N=len(x);s.J=x.shape[1];s.case=case;s.map=estimation=="MAP";s.ix=layout(case,s.J);s.m=int(s.ix.max())+1
+        q,w=np.polynomial.hermite.hermgauss(nodes);s.q=q*2**.5;s.lw=np.log(w/np.pi**.5);s.kind=np.empty(s.m,int)
+        for h in range(4):s.kind[s.ix[h][s.ix[h]>=0]]=h
+    def add(s,g):
+        o=np.zeros(s.m);k=s.ix>=0;np.add.at(o,s.ix[k],g[k]);return o
+    def __call__(s,v,info=False):
+        p=expand(v,s.ix);a,b,c,d=p;t=s.q[:,None]-b;F=expit(a*t);G1=expit(-a*t);D=d-c
+        P=c+D*F;Q=(1-d)+D*G1                                      # both tails directly: no 1-P cancellation
+        if not (np.isfinite(p).all() and (P>0).all() and (Q>0).all() and (D>0).all()):
+            raise ValueError("Invalid binary probability")
+        z=s.Y@np.log(P).T+(s.O-s.Y)@np.log(Q).T+s.lw
+        n=logsumexp(z,axis=1);W=np.exp(z-n[:,None]);wf=s.f[:,None]*W;ll=float(s.f@n);R1=wf.T@s.Y;R0=wf.T@(s.O-s.Y)
+        g=F*G1;dP=np.stack([D*g*t,-D*g*a,G1,F]);u1=1/P;u0=1/Q;r=R1*u1-R0*u0
+        gr=s.add((r*dP).sum(1));o=ll
+        if s.map:f,gp,hp=prior(s.case,p);o+=float(f.sum());gr=gr+s.add(gp)
+        if not info:return ll,o,gr
+        h=g*(G1-F);zz=np.zeros_like(g);H=[[D*h*t*t,-D*(a*h*t+g),-g*t,g*t],[None,D*h*a*a,a*g,-a*g],[None,None,zz,zz],[None,None,None,zz]]
+        cv=R1*u1**2+R0*u0**2;E=np.zeros((s.m,s.m))
+        for i in range(4):
+            for j in range(i,4):
+                e=(cv*dP[i]*dP[j]-r*H[i][j]).sum(0)-(hp[i]if s.map and i==j else 0)
+                for l in range(s.J):
+                    A,B=s.ix[i,l],s.ix[j,l]
+                    if A>=0 and B>=0:
+                        E[A,B]+=e[l]
+                        if i!=j:E[B,A]+=e[l]
+        M=np.zeros((s.m,s.m));T=np.zeros((s.m,2*s.J,len(s.q)))      # score of free parameter = sum over (item, response) columns
+        for i in range(4):
+            for l in range(s.J):
+                if s.ix[i,l]>=0:T[s.ix[i,l],2*l]+=dP[i][:,l]*u1[:,l];T[s.ix[i,l],2*l+1]-=dP[i][:,l]*u0[:,l]
+        X=np.empty((len(s.f),2*s.J));X[:,::2]=s.Y;X[:,1::2]=s.O-s.Y;mean=np.zeros((len(s.f),s.m))
+        for k in range(len(s.q)):
+            S=X@T[:,:,k].T;mean+=W[:,[k]]*S;M+=S.T@(wf[:,[k]]*S)
+        I=E-(M-mean.T@(s.f[:,None]*mean));return ll,o,gr,(I+I.T)/2
+
+VERSION = "observed-binary-newton-louis-v1"
+SETTINGS = dict(max_iter=500,tol=1e-4,n_quadpts=61)
+MASKED = {("1PL_common","ML"),("2PL","ML"),("3PL","MAP"),("4PL","MAP")}
+COMPLETE = {("2PL","ML"),("3PL","MAP"),("4PL","MAP")}
+REFUSAL = "Gözlenen veri durağanlık/bilgi kapısı geçmedi; sonuç üretilmedi."
+
+
+def vector(model,case):
+    params=model.parameters
+    if case=="1PL_common" and not np.all(np.asarray(params["discrimination"])==params["discrimination"][0]):
+        raise ValueError(REFUSAL)
+    fields = ["discrimination","difficulty","guessing","upper"]
+    ix = layout(case,len(params["difficulty"]))
+    v=np.empty(ix.max()+1)
+    for i,name in enumerate(fields):
+        if ix[i,0]>=0:
+            v[ix[i]]=params[name]
+    return v
+
+
+def audit(e, v):
+    """Only the exact returned point. No optimizer, covariance repair or active-set inference."""
+    lo,hi=BOX[e.kind].T
+    if (v.shape!=(e.m,) or not np.isfinite(v).all() or (v<=lo+1e-4).any() or (v>=hi-1e-4).any()):
+        raise ValueError(REFUSAL)
+    if e.case=="4PL" and np.min(v[-e.J:]-v[-2*e.J:-e.J])<=.05:
+        raise ValueError(REFUSAL)
+    ll,obj,g,I=e(v,True)
+    score=float(np.max(abs(g))/e.N)
+    if not np.isfinite([ll,obj,score]).all() or score>1e-9 or not np.isfinite(I).all() or np.min(np.diag(I))<=0:
+        raise ValueError(REFUSAL)
+    scale=np.sqrt(np.diag(I))
+    den=np.outer(scale,scale)
+    ev=np.linalg.eigvalsh(I)
+    scaled=np.linalg.eigvalsh(I/den)
+    if min(ev[0],scaled[0])<=0 or max(ev[-1]/ev[0],scaled[-1]/scaled[0])>1e8:
+        raise ValueError(REFUSAL)
+    mats=[]
+    for step in (1e-4,5e-5):
+        H=np.empty_like(I)
+        for i,h in enumerate(step*np.maximum(1.,abs(v))):
+            delta=np.zeros_like(v)
+            delta[i]=h
+            H[:,i]=(e(v-delta)[2]-e(v+delta)[2])/(2*h)
+        mats.append(H)
+    stability=float(np.max(abs(mats[0]-mats[1])/den))
+    identity=float(np.max(abs(I-(4*mats[1]-mats[0])/3)/den))
+    if not (stability<=.001 and identity<=.001):
+        raise ValueError(REFUSAL)
+    cov=np.linalg.inv(I)
+    if not np.isfinite(cov).all() or np.min(np.diag(cov))<=0:
+        raise ValueError(REFUSAL)
+    return dict(logLik=ll,objective=obj,score=score,condition=float(ev[-1]/ev[0]),
+                stability=stability,identity=identity,covariance=cov)
+
+
+def solve(e,start):
+    """Monotone joint Newton. Reject nonpositive systems and noninterior endpoints."""
+    v=start.copy()
+    lo,hi=BOX[e.kind].T
+    margin=np.where(e.map & (e.kind>1),1e-4,0.)
+    lo,hi=lo+margin,hi-margin
+    if not np.isfinite(v).all() or (v<lo).any() or (v>hi).any():
+        raise ValueError(REFUSAL)
+    for step in range(26):
+        _,obj,g,I=e(v,True)
+        if np.max(abs(g))/e.N<=1e-9:
+            return v,step
+        if step==25:
+            break
+        np.linalg.cholesky(I)
+        direction=np.linalg.solve(I,g)
+        for power in range(27):
+            trial=v+direction*(.5**power)
+            if (trial>=lo).all() and (trial<=hi).all() and e(trial)[1]>=obj:
+                v=trial
+                break
+        else:
+            break
+    raise ValueError(REFUSAL)
+
+def _binding(out,x):
+    import hashlib
+    from importlib.metadata import version
+    from pathlib import Path
+    h=hashlib.sha256(Path(__file__).read_bytes())
+    h.update(out.numeric_review[0])
+    h.update(repr(out.numeric_review[1]).encode())
+    f=out.fit
+    profile=out.masked_profile
+    h.update(repr((version("mirt"),out.model,out.estimation,out.engine,out.n_categories,
+                   out.n_persons,out.n_items,sorted(out.solver_settings.items()),profile,
+                   type(f.model).__name__,f.converged,f.log_likelihood,f.log_posterior,
+                   f.n_observations,f.n_parameters,f.n_iterations,f.model.n_factors)).encode())
+    for a in (np.asarray(x,float),f.latent_mean,f.latent_covariance,
+              *[v for k,v in sorted(f.model.parameters.items())],
+              *[v for k,v in sorted(f.model.free_parameter_masks.items())]):
+        if a is None:
+            h.update(b"None")
+            continue
+        arr=np.asarray(a)
+        h.update(repr((arr.shape,arr.dtype.str)).encode())
+        h.update(arr.tobytes())
+    return h.digest()
+
+
+def finish(fit,x,case,estimation):
+    import dataclasses
+    if not fit.converged or fit.model.n_factors!=1 or fit.n_observations!=len(x):
+        raise ValueError(REFUSAL)
+    for a,target in ((fit.latent_mean,[0.]),(fit.latent_covariance,[[1.]])):
+        if a is not None and not np.array_equal(a,target):
+            raise ValueError(REFUSAL)
+    e=Engine(x,case,estimation)
+    initial=vector(fit.model,case)
+    ll,obj,_=e(initial)
+    for a,b in ((ll,fit.log_likelihood),(obj,fit.log_posterior if e.map else fit.log_likelihood)):
+        if b is None or not np.isfinite([a,b]).all() or abs(a-b)>1e-6*max(1.,abs(b)):
+            raise ValueError("Kütüphane olabilirliği ile hedef uyuşmuyor.")
+    v,steps=solve(e,initial)
+    model=fit.model.copy()
+    p=expand(v,e.ix)
+    model.set_parameters(**{key:p[i].copy() for i,key in enumerate(
+        ("discrimination","difficulty","guessing","upper")) if e.ix[i,0]>=0})
+    if not np.array_equal(vector(model,case),v):
+        raise ValueError(REFUSAL)
+    model._is_fitted=True
+    r=audit(e,v)
+    ll,objective=r['logLik'],r['objective']
+    if not np.isfinite([ll,objective]).all() or objective<obj:
+        raise ValueError(REFUSAL)
+    fresh=dataclasses.replace(fit,model=model,log_likelihood=ll,n_parameters=e.m,
+        log_posterior=objective if e.map else None, aic=2*e.m-2*ll,bic=e.m*np.log(len(x))-2*ll,
+        standard_errors={},vcov=None,vcov_labels=None,se_method=None,refit_recipe=None,
+        n_iterations=fit.n_iterations+steps,converged=True)
+    return fresh,steps,r
+
+
+def fit_numeric(x,case,estimation,items=None):
+    import mirt
+    from importlib.metadata import version
+    from mirt.estimation.priors import default_priors
+    from core.irt_python_mirt_adapter import PythonMirtResult
+    x=np.asarray(x,float)
+    if (version("mirt")!="1.2.0" or x.ndim!=2 or x.shape[1]<3 or np.isinf(x).any()
+        or not np.isin(x[np.isfinite(x)],[0,1]).all() or np.count_nonzero(~np.isnan(x).all(1))<30
+        or not ((x==0).any(0)&(x==1).any(0)).all()):
+        raise ValueError(REFUSAL)
+    partial=bool(np.isnan(x).any())
+    model=case.split("_")[0]
+    if ((case,estimation) not in (MASKED if partial else COMPLETE)
+        or (partial and tuple(x.shape)==REGISTERED[model])):
+        raise ValueError(REFUSAL)
+    names=tuple(map(str,items)) if items is not None else None
+    if names is None or len(names)!=x.shape[1] or len(set(names))!=len(names):
+        raise ValueError(REFUSAL)
+    kwargs=dict(priors=None,compute_standard_errors=False)
+    if case=="1PL_common":
+        kwargs["constraints"]=[dict(parameter="discrimination",items=list(range(x.shape[1])))]
+    if estimation=="MAP":
+        kwargs["priors"]=default_priors(case)
+    fit=mirt.fit_mirt(x,model="2PL" if case=="1PL_common" else model,**SETTINGS,**kwargs)
+    fresh,steps,r=finish(fit,x,case,estimation)
+    out=PythonMirtResult("python_mirt",model,*x.shape,None,fresh,estimation=estimation,
+          solver_settings=dict(SETTINGS,solver=VERSION),scientific_status="Numerical curvature only")
+    out.masked_profile=dict(case=case,common=case=="1PL_common",steps=steps,solver=VERSION,
+                            partial=partial,names=names)
+    out.numeric_review=(r.pop('covariance').tobytes(),tuple(sorted(r.items())))
+    out.numeric_binding=_binding(out,x)
+    return out
+
+
+REGISTERED={"1PL":(1000,10),"2PL":(1200,10),"3PL":(3000,12),"4PL":(3000,12)}
+
+
+def verified(out,x,items=None):
+    cfg=out.masked_profile
+    if (not hasattr(out,"numeric_review") or out.solver_settings!=dict(SETTINGS,solver=VERSION)
+        or getattr(out,"numeric_binding",None)!=_binding(out,x)
+        or (items is not None and cfg["names"] is not None and tuple(map(str,items))!=cfg["names"])):
+        raise ValueError(REFUSAL)
+    return cfg["case"]
+
+
+def tables(out,x,items):
+    import pandas as pd
+    case=verified(out,x,items)
+    ix=layout(case,out.n_items)
+    names=list(map(str,items))
+    if len(names)!=out.n_items or len(set(names))!=out.n_items:
+        raise ValueError(REFUSAL)
+    v=vector(out.fit.model,case)
+    r=dict(out.numeric_review[1])
+    labels=[None]*len(v)
+    for h,q in enumerate("abcd"):
+        for j,i in enumerate(ix[h]):
+            if i>=0:
+                labels[i]="Ortak:a" if case=="1PL_common" and h==0 else f"{names[j]}:{q}"
+    if len(set(labels))!=len(v):
+        raise ValueError(REFUSAL)
+    C=np.frombuffer(out.numeric_review[0],dtype=float).reshape(len(v),len(v))
+    field="Posterior eğrilik SS" if e.map else "Gözlenen bilgi eğrilik SS"
+    t=pd.DataFrame({"Parametre":labels,"Kestirim":v,field:np.sqrt(np.diag(C))})
+    matrix=pd.DataFrame(C,index=labels,columns=labels).rename_axis("Parametre").reset_index()
+    return dict(tables={"Madde_Egrilik_SS":t,"Ortak_Kovaryans":matrix},
+                metadata=dict(LogLik=r["logLik"],Amaç=r["objective"],KKT_N=r["score"],
+                    Koşul=r["condition"],Kararlılık=r["stability"],Louis=r["identity"],
+                    Kestirim_yolu=VERSION,Newton=out.masked_profile["steps"]))
