@@ -6,6 +6,11 @@ from ui.i18n import export_bytes
 
 
 def localized(archive,locale,scope=None):
+    if locale=="en":
+        # Filter the canonical presentation fields before translation,
+        # in the same order as standalone CSV, Excel and Word.
+        from ui.presentation import clean_export
+        archive=clean_export(archive,"application/zip")
     buf=io.BytesIO()
     with zipfile.ZipFile(io.BytesIO(archive)) as source, zipfile.ZipFile(
             buf,"w",zipfile.ZIP_DEFLATED) as target:

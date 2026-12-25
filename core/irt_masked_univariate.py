@@ -53,10 +53,21 @@ def curvature(outcome,responses,item_names):
   info=result.get("diagnostics",{})
   tables={"Parametre_SH_GA":result["table"]}
   if result["covariance"] is not None:
-   cov=result["covariance"]
+   # Keep the pre-existing partial-data item-major labels and order.
+   # The new long table is field-major. Apply the same permutation to both axes.
+   from core.polytomous_information import layout
+   long=result["table"]
+   fields=layout(outcome.model,outcome.n_categories)
+   positions={v:k for k,v in enumerate(long[["Madde","Parametre","İndeks"]].itertuples(index=False,name=None))}
+   order=[positions[n,field,k] for n in names for field,k in fields]
+   labels=[f"{n}:"+("a" if field=="discrimination" else
+       f"threshold{k+1}" if field=="thresholds" else f"step{k+1}" if field=="steps" else
+       f"a{k}" if field=="slopes" else f"d{k}") for n in names for field,k in fields]
+   V=result["covariance"].iloc[:,1:].to_numpy()[np.ix_(order,order)]
+   cov=pd.DataFrame(V,columns=labels,index=labels).rename_axis("Parametre").reset_index()
    tables.update(Ortak_Kovaryans=cov,Madde_Egrilik_SS=pd.DataFrame({
-    "Parametre":cov["Parametre"],"Kestirim":result["table"]["Kestirim"],
-    "Gözlenen bilgi eğrilik SS":result["table"]["SH"],"Belirsizlik türü":NOTES["CI_SCOPE"]}))
+    "Parametre":labels,"Kestirim":long.Kestirim.to_numpy()[order],
+    "Gözlenen bilgi eğrilik SS":long.SH.to_numpy()[order],"Belirsizlik türü":NOTES["CI_SCOPE"]}))
   return dict(tables=tables,metadata=dict(Durum=result["code"],Belirsizlik=result["reason"] or NOTES["CI_SCOPE"],
     LogLik=info.get("LL"),LogPrior=0.,Amaç=info.get("LL"),KKT_N=info.get("score"),Koşul=info.get("condition"),
     Kararlılık=info.get("stability"),Eksik_hücre=int(np.isnan(x).sum()),GA_p="WITHHELD",

@@ -159,7 +159,10 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
         inferred=int(maximum)-origin+1 if pd.notna(maximum) and np.isfinite(maximum) else 3
         categories=int(st.number_input('Kategori sayısı',min_value=3,max_value=20,value=max(3,min(20,inferred)),step=1,key=f'python_mirt_categories_{model}'))
     from ui.missing_advisor_view import panel as missing_panel
-    missing_panel(f'MTK: Python mirt {model}',data,cols,key=f'missing_advisor_python_mirt_{model}')
+    if model in ('GRM','PCM','GPCM','NRM') and cols and data[cols].isna().any().any():
+        st.info("Eksik yanıtlarda yalnız doğrulanmış ML profili kullanılabilir. Olabilirlik gözlenen yanıtlardan hesaplanır. Atama yapılmaz. Eksikliğin göz ardı edilebilir olduğu varsayılır.")
+    else:
+        missing_panel(f'MTK: Python mirt {model}',data,cols,key=f'missing_advisor_python_mirt_{model}')
     try:
         if len(cols)<3:raise ValueError('En az üç madde seçin.')
         if model in BINARY:
@@ -797,6 +800,8 @@ def _masked_outputs(saved,report,x,cols,people,method,identifiers):
     from ui.i18n import current
     from ui.poly_exports import localized
     for name,frame in derived['tables'].items():
+        if report.model in ("GRM","GPCM","NRM","PCM"):
+            st.markdown("### "+name)
         displayed(frame);st.dataframe(frame,hide_index=True)
         st.download_button(name+' — CSV',_csv(frame),report.model+'_'+name+'.csv','text/csv',key='masked_'+name+'_'+report.model,on_click='ignore')
     st.warning('PCM N500/J8/C4/ML için kayıtlı tam veri ve (satır+2×madde)%17 maskesinde, bağımsız popülasyon beyanı ve tüm kapılar sağlanırsa ayrı PCM kapsam aralıkları kullanılabilir. Diğer eksik desenlerde eğrilik yalnız sınırlı sayısal kanıttır; p veya genel kapsama sertifikası yok.' if saved['outcome'].model=='PCM' else 'Eksik yanıtlı bu profilde eğrilik belirsizliği sınırlı sayısal kanıttır; GA/p veya kapsama sertifikası değildir.')
@@ -804,5 +809,10 @@ def _masked_outputs(saved,report,x,cols,people,method,identifiers):
     if saved.get('masked_exports',{}).get('key')!=bundle_key:
         from reports.irt_masked_report import exports
         saved['masked_exports']=dict(key=bundle_key,**exports(report,derived,x,people,identifiers))
+    if report.model in ("GRM","GPCM","NRM","PCM"):
+        cache=saved["masked_exports"]
+        if cache.get("locale")!=current():
+            cache["localized_zip"]=localized(cache["zip"],current())
+            cache["locale"]=current()
     for ext,mime in(('docx','application/vnd.openxmlformats-officedocument.wordprocessingml.document'),('xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'),('zip','application/zip')):
-        st.download_button('Gözlenen yanıt raporu — '+ext.upper(),(localized(saved['masked_exports'][ext],current()) if ext=='zip' else saved['masked_exports'][ext]),report.model+'_gozlenen.'+ext,mime,key='masked_export_'+ext+'_'+report.model,on_click='ignore')
+        st.download_button('Gözlenen yanıt raporu — '+ext.upper(),(saved['masked_exports'].get('localized_zip',saved['masked_exports'][ext]) if ext=='zip' else saved['masked_exports'][ext]),report.model+'_gozlenen.'+ext,mime,key='masked_export_'+ext+'_'+report.model,on_click='ignore')

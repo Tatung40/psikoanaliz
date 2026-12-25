@@ -242,5 +242,9 @@
   "ui.polyrecovery.scope_p4": {
     "tr": "Aralıklar yalnız kayıtlı P4-C1 tasarımında geçerlidir.",
     "en": "Intervals apply only within the registered P4-C1 design."
+  },
+  "ui.polyrecovery.observed": {
+    "tr": "Eksik yanıtlarda yalnız doğrulanmış ML profili kullanılabilir. Olabilirlik gözlenen yanıtlardan hesaplanır. Atama yapılmaz. Eksikliğin göz ardı edilebilir olduğu varsayılır.",
+    "en": "Only the verified ML profile is available for incomplete responses. The likelihood uses observed responses without imputation and assumes ignorable missingness."
   }
 }

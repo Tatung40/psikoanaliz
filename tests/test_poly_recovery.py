@@ -124,3 +124,129 @@ def test_export_localization(language):
         assert tab.columns[1]==("SH" if language=="tr" else "SE")
         pd.testing.assert_frame_equal(tab,book)
         assert z.read("KAPSAM.txt")==b"scope"
+
+
+def test_retained_r_comparisons_and_negative_evidence():
+    doc=json.loads((HERE/"results.json").read_text())
+    records=doc["records"]
+    routes=json.loads(scope.REFERENCE.read_text())
+    for route in routes.values():
+        for i in route['case']:
+            r=records[str(i)]
+            if i==3:
+                assert not route['item'] and "STATIONARITY" in r["native"]["error"]
+                continue
+            native=r["native"]
+            key="ordered" if i in (0,2) else "." if i in (7,8) else "correction"
+            ref=r["stages"][key]
+            assert native["passed"] and native["score"]<=1e-5 and native["condition"]<=1e8
+            assert ref["mirt"]=="1.48" and "4.6.1" in ref["R"]
+            assert ref["passed"] and ref["KKT"]<=1e-5 and ref["optimizer"]["convergence"]==0
+            assert ref["LL"]<=1e-6 and ref["prob"]<=1e-10
+            assert ref["center"]<=1e-12 and ref["jacobian"]<=1e-8
+            assert ref["gap"]<=.001 and ref["objective"]<=.001
+            for k in ("common","independent"):
+                assert ref[k]["ratio"]<=1 and ref[k]["scaled"]<=.001
+            if i==10:
+                assert ref["person"] and ref["SD"]<1e-10 and ref["EAP"]<1e-10
+                assert r["person_replay"]["audit"]<=1e-6
+    for i in ("1","9"):
+        r=records[i]["stages"]["ordered"]
+        assert not r["passed"] and r["optimizer"]["status"]==5
+    a=records["0"]
+    assert a["default"]["SE"]==0 and len(a["native"]["SE"])==40
+    assert np.all(np.array(a["native"]["SE"])>0)
+    assert doc["archived"]["RSM"]["passed"]
+    assert all(doc["archived"][m][method]["passed"] for m in ("GRM","GPCM") for method in ("HB","SL"))
+    assert doc["NRM"]["expectedR"]["maximum"]<=1e-8
+    assert doc["spent"]<=3900
+    assert doc["spots"]["0"]["allowed"] is False
+    assert all(len(doc["spots"][k]["results"])==20 for k in ("2","4"))
+
+
+def test_display_filters_before_translation_and_retains_limited_evidence():
+    from core.polytomous_inference import export_bundle
+    from ui.presentation import clean_export
+    from ui.i18n import export_bytes
+    a=pd.DataFrame({"Madde":["Q1"],"SH":[.01],"Bilimsel durum (GA)":["NOT CERTIFIED"],
+                    "Sınırlılık":[scope.NOTES["CI_SCOPE"]]})
+    book,archive=export_bundle(a)
+    standalone=export_bytes(clean_export(book,"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"),
+                            "summary.xlsx",locale="en")
+    with zipfile.ZipFile(io.BytesIO(localized(archive,"en"))) as z:
+        tab=pd.read_csv(z.open("Parametre_SH_GA.csv"))
+        assert "Limitation" in tab and "Evidence (CI)" not in tab
+        pd.testing.assert_frame_equal(tab,pd.read_excel(io.BytesIO(standalone)))
+        pd.testing.assert_frame_equal(tab,pd.read_excel(z.open("Parametre_SH_GA.xlsx")))
+
+
+@pytest.mark.parametrize("module,fn",[("core.irt_masked_univariate","curvature"),
+                                      ("core.polytomous_observed_uncertainty","review")])
+def test_numerical_proof_in_replay(module,fn):
+    from core.reproducible import Recorder
+    from ui.reproducible_capture import replay_manifest,python_code,bundle
+    rec=Recorder("GRM")
+    rec.calls.append(dict(module=module,function=fn,arguments={}))
+    manifest=replay_manifest(rec)
+    assert manifest["runtime_sha256"]["validation/poly_recovery/routes.json"]==scope.REFERENCE_SHA
+    with zipfile.ZipFile(io.BytesIO(bundle(manifest,python_code(manifest)))) as z:
+        assert z.read("runtime/validation/poly_recovery/routes.json")==scope.REFERENCE.read_bytes()
+
+
+def test_se_delta_and_pairwise_full_covariance_comparisons():
+    import base64
+    import zlib
+    matrices=json.loads((HERE/"covariances.json").read_text())
+    records=json.loads((HERE/"results.json").read_text())["records"]
+    for i,enc in matrices.items():
+        r=records[i]["native"]
+        n=r["free"]
+        data={k:np.frombuffer(zlib.decompress(base64.b64decode(s)),dtype="<f8").reshape(n,n)
+              for k,s in enc.items()}
+        a=data["native"]
+        np.testing.assert_allclose(np.sqrt(a.diagonal()),r["SE"],atol=1e-12,rtol=0)
+        center=np.reshape(r["center"],(r["J"],-1))
+        _,D=info.slope_intercept(r["model"],center)
+        np.testing.assert_allclose(np.sqrt(np.diag(D@a@D.T)),r["delta_SE"],atol=1e-12,rtol=0)
+        assert ("independent" in data)==(i not in ("1","9"))
+        for b in data.values():
+            sd=np.sqrt(b.diagonal())
+            assert np.linalg.eigvalsh(b)[0]>0 and np.linalg.cond(b)<=1e8
+            assert np.max(abs(a-b)/np.outer(sd,sd))<=.001
+            assert np.all(abs(np.array(r["SE"])-sd)<=1e-5+.001*sd)
+
+
+def test_retained_partial_gpcm_and_refusals():
+    from types import SimpleNamespace
+    from mirt.results.fit_result import FitResult
+    from core.irt_masked_univariate import curvature,observed_EAP,SETTINGS
+    case=json.loads((HERE/"results.json").read_text())["records"]["10"]
+    r=case["native"]
+    x=pd.read_csv(ROOT/"validation/evidence/p5_browser/poly_ordinal.csv").to_numpy(float).copy(order="C")
+    mask=np.unpackbits(np.frombuffer(bytes.fromhex(case["mask_bits"]),dtype="u1")).reshape(x.shape)
+    x[mask.astype(bool)]=np.nan
+    assert hashlib.sha256(x.tobytes()).hexdigest()==r["digest"]
+    ll,k=r["ll"],r["free"]
+    names=[f"Q{i}" for i in range(r["J"])]
+    fit=FitResult.from_dict(dict(model=dict(name=r["model"],n_items=r["J"],n_factors=1,
+        item_names=names,n_categories=[4]*r["J"],free_parameter_masks=r["masks"]),
+        parameters=r["parameters"],log_likelihood=ll,aic=-2*ll+2*k,bic=-2*ll+k*np.log(r["N"]),
+        n_parameters=k,n_observations=r["N"],converged=r["converged"],n_iterations=r["iter"]))
+    obj=SimpleNamespace(model=r["model"],fit=fit,n_items=r["J"],n_persons=r["N"],
+                        n_categories=4,estimation="ML",engine="python_mirt",
+                        masked_profile={"case":"GPCM"},solver_settings=SETTINGS)
+    tables=curvature(obj,x,names)["tables"]
+    np.testing.assert_allclose(tables["Madde_Egrilik_SS"]["Gözlenen bilgi eğrilik SS"],r["SE"],atol=1e-10)
+    V=tables["Ortak_Kovaryans"].iloc[:,1:].to_numpy()
+    np.testing.assert_allclose(V.diagonal(),np.square(r["SE"]),rtol=1e-9,atol=1e-12)
+    assert tables["Parametre_SH_GA"]["%95 GA alt"].isna().all()
+    a=observed_EAP(obj,x)
+    assert np.isfinite(a["Yetenek (θ)"]).all() and (a["Posterior SS (θ)"]>0).all()
+    empty=x.copy()
+    empty[0]=np.nan
+    assert observed_EAP(obj,empty)["Yetenek (θ)"].isna()[0]
+    assert scope.review(obj,empty,names)["code"]=="LIKELIHOOD"
+    obj.solver_settings=dict(SETTINGS,n_quadpts=21)
+    bad=scope.review(obj,x,names)
+    assert bad["code"]=="PRECISION" and bad["table"]["SH"].isna().all()
+    assert observed_EAP(obj,x)["Yetenek (θ)"].isna().all()

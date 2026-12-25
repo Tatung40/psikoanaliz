@@ -76,6 +76,19 @@ def replay_manifest(recorder):
     if 'ui.equating_view' in modules:
         for relative in ('ui/__init__.py', 'ui/presentation.py', 'ui/i18n.py', 'ui/locales/messages.json', 'ui/locales/release.json', 'ui/equating_view.py'):
             manifest['runtime_sha256'][relative]=hashlib.sha256((base.ROOT/relative).read_bytes()).hexdigest()
+    if any((c["module"],c["function"]) in {
+        ("core.polytomous_observed_uncertainty","review"),
+        ("core.irt_masked_univariate","curvature"),
+        ("core.irt_masked_univariate","observed_EAP")
+    } for c in manifest["calls"]):
+        for relative in ("validation/poly_recovery/routes.json",
+                         "validation/evidence/p4_confirm/REPORT.json",
+                         "validation/p4_confirm/PROTOCOL.json","validation/p4_confirm/RUN.json",
+                         "validation/global_output_batch3/ITEM_COVARIANCE_EVIDENCE.json",
+                         "validation/global_output_batch3/ITEM_COVARIANCE_PROTOCOL.json"):
+            path=base.ROOT/relative
+            if path.is_file():
+                manifest["runtime_sha256"][relative]=hashlib.sha256(path.read_bytes()).hexdigest()
     # A raw-core replay must carry the very same reference gate as the UI.
     if modules & {'core.dif_center','core.dif_lord_rasch'}:
         for relative in ('validation/lord_rasch_free_scale/results/report.json',

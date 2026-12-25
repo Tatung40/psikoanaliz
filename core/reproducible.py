@@ -551,9 +551,6 @@ def _runtime_assets(calls):
             for relative in files:
                 asset=ROOT/relative
                 if asset.is_file() and asset not in assets:assets.append(asset)
-    if modules.intersection({'core.irt_masked_univariate','core.polytomous_observed_uncertainty'}):
-        proof=ROOT/'validation/poly_recovery/routes.json'
-        if proof.is_file():assets.append(proof)
     if 'core.irt_masked_univariate' in modules:
         for relative in ('validation/global_output_closure/MAP4PL_INFORMATION_EVIDENCE.json','core/map4pl_observed_information.py','validation/global_output_closure/MAP3PL_INFORMATION_EVIDENCE.json','validation/global_output_closure/RECOVERY3PL_INFORMATION_EVIDENCE.json','validation/mega_scientific_closure_iii/GPCM_INFORMATION.json','core/irt_gpcm_joint_refinement.py','validation/mega_scientific_closure_ii/GRM_INFORMATION.json','validation/mega_scientific_closure_ii/GRM_EAP.json','validation/mega_scientific_closure/U_EVIDENCE.json','validation/mega_scientific_closure/PARTIAL_EAP_EVIDENCE.json','validation/mega_scientific_closure/univariate_kernel.py','validation/global_output_batch5/joint_kernel.py','validation/binary_methods/EVIDENCE.json'):
             asset=ROOT/relative
@@ -580,11 +577,11 @@ def _runtime_assets(calls):
                          'validation/p3_sx2_analytic/kernel.py','validation/evidence/binary_global_fit/CERTIFICATION.json'):
             asset=ROOT/relative
             if asset.is_file() and asset not in assets:assets.append(asset)
-    if any(c.get('module') in ('core.polytomous_inference','core.polytomous_certification','core.polytomous_observed_uncertainty','core.irt_masked_univariate') for c in calls):
+    if any(c.get('module') in ('core.polytomous_inference','core.polytomous_certification') for c in calls):
         for relative in ('validation/evidence/p4_confirm/REPORT.json','validation/p4_confirm/PROTOCOL.json','validation/p4_confirm/RUN.json'):
             asset=ROOT/relative
             if asset.is_file() and asset not in assets:assets.append(asset)
-    if any(c.get('module') in ('core.polytomous_observed_uncertainty','core.polytomous_inference','core.irt_masked_univariate') for c in calls):
+    if any(c.get('module') in ('core.polytomous_observed_uncertainty','core.polytomous_inference') for c in calls):
         for relative in ('validation/global_output_batch3/ITEM_COVARIANCE_EVIDENCE.json','validation/global_output_batch3/ITEM_COVARIANCE_PROTOCOL.json'):
             asset=ROOT/relative
             if asset.is_file() and asset not in assets:assets.append(asset)
