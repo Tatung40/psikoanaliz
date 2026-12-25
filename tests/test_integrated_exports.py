@@ -41,3 +41,18 @@ def test_masked_spreadsheets(model, locale):
         doc = Document(io.BytesIO(archive.read("rapor.docx")))
         assert any("80" in p.text and ("satır" if locale == "tr" else "row") in p.text for p in doc.paragraphs)
     assert people.iloc[0,0] == ids[0] == "=1+1" and x.columns[0] == "=A"
+
+
+@pytest.mark.parametrize("filename", ["Ortak_Kovaryans.csv", "2PL_Ortak_Kovaryans.csv"])
+def test_wide_covariance_header_in_zip_and_standalone_csv(filename):
+    from ui.i18n import export_bytes
+    labels = [f"I{i}:a" for i in range(32)]
+    frame = pd.DataFrame({"Parametre": labels, **{
+        label: [1.0 if i == j else -0.001234567890123456 for i in range(32)]
+        for j, label in enumerate(labels)
+    }})
+    raw = frame.to_csv(index=False).encode("utf-8-sig")
+    assert len(raw) > 4096
+    assert export_bytes(raw, filename, locale="tr") == raw
+    english = export_bytes(raw, filename, locale="en")
+    assert english == raw.replace(b"Parametre,", b"Parameter,", 1)
