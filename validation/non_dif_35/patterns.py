@@ -12,7 +12,7 @@ def truth(index, form):
                  ('1.2','0','.20','1') if index<6 else ('1.8','-.3','.15','.87'))
     for i in range(8):
         a = D(a0)+D('.6')*(2*(i%4)+i//4)/7
-        b = D(b0)+(1 if index<6 else D('.6'))*i/7
+        b = D(b0)+(D(1) if index<6 else D('.6'))*i/7
         if form:
             a,b=a/D('1.15'),D('1.15')*b+D('.25')
         yield a,b,D(c),D(d)
