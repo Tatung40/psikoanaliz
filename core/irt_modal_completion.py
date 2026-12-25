@@ -2,7 +2,7 @@
 import numpy as np
 from scipy.special import expit
 
-from core.irt_binary_methods import KKT_TOL, modal_diagnostics, person_scores
+from core.irt_binary_methods import KKT_TOL, modal_diagnostics, person_scores as _native_scores
 
 
 def unique_mode(p, y, t, map_score):
@@ -38,9 +38,9 @@ def unique_mode(p, y, t, map_score):
     return bool(np.all(upper < 0))
 
 
-def scores(outcome, responses, *, method, identifiers=None):
+def person_scores(outcome, responses, *, method, identifiers=None):
     import mirt
-    frame = person_scores(outcome, responses, method=method, identifiers=identifiers)
+    frame = _native_scores(outcome, responses, method=method, identifiers=identifiers)
     bad = np.flatnonzero(frame["Durum"].str.startswith("Durağanlık"))
     if method not in ("MLE", "MAP") or not len(bad):
         return frame

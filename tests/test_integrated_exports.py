@@ -15,13 +15,16 @@ from reports.irt_masked_report import exports
 @pytest.mark.parametrize("locale", ["tr", "en"])
 def test_masked_spreadsheets(model, locale):
     from ui.poly_exports import localized
+    from ui.presentation import clean_export
     ids = ["=1+1", " +1", "-1", "\t@sum", "\ufeff=2"] + list(range(76))
     x = pd.DataFrame({"=A": [1] * 81, "Infit": [0] * 81, "p": [None] * 81})
     people = pd.DataFrame({"ID": ids})
     report = SimpleNamespace(model=model, metadata={"@key": "=cmd"},
                              parameters=pd.DataFrame({"item": ["=cmd"], "b": [-1.23]}))
     files = exports(report, dict(metadata={}, tables={}), x, people, ids)
-    with zipfile.ZipFile(io.BytesIO(localized(files["zip"], locale))) as archive:
+    # The actual download hook filters the already localized ZIP a second time.
+    delivered = clean_export(localized(files["zip"], locale), "application/zip")
+    with zipfile.ZipFile(io.BytesIO(delivered)) as archive:
         wb = openpyxl.load_workbook(io.BytesIO(archive.read("sonuclar.xlsx")))
         assert all(c.data_type != "f" for sheet in wb for row in sheet for c in row)
         assert wb.worksheets[0]["B2"].value == -1.23

@@ -71,7 +71,7 @@ def _person_table(saved, responses, model, identifiers=None, method='EAP', *, sc
         module='core.irt_polytomous_methods' if model in ('GRM','PCM','GPCM','NRM') else 'core.irt_binary_methods'
         if module=='core.irt_binary_methods' and method in ('MAP','MLE'):
             module='core.irt_modal_completion'
-        people=public_call(module,'scores' if module=='core.irt_modal_completion' else 'person_scores',saved['outcome'],responses,
+        people=public_call(module,'person_scores',saved['outcome'],responses,
                           method=method,identifiers=identifiers)
     cache[key]=people
     sources[key]=(current,())

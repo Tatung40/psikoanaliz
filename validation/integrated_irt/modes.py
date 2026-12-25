@@ -6,7 +6,7 @@ import pandas as pd
 from mirt.models.dichotomous import ThreeParameterLogistic
 from mirt.results.fit_result import FitResult
 from core.irt_binary_methods import person_scores
-from core.irt_modal_completion import scores
+from core.irt_modal_completion import person_scores as scores
 
 D = Path(__file__).resolve().parents[2]/"tests/fixtures/irt_b11"
 x = pd.read_csv(D/"data_irt3pl_ok.csv").to_numpy(float)

@@ -261,7 +261,7 @@ def tables(out,x,items):
     if len(set(labels))!=len(v):
         raise ValueError(REFUSAL)
     C=np.frombuffer(out.numeric_review[0],dtype=float).reshape(len(v),len(v))
-    field="Posterior eğrilik SS" if e.map else "Gözlenen bilgi eğrilik SS"
+    field="Posterior eğrilik SS" if out.estimation=="MAP" else "Gözlenen bilgi eğrilik SS"
     t=pd.DataFrame({"Parametre":labels,"Kestirim":v,field:np.sqrt(np.diag(C))})
     matrix=pd.DataFrame(C,index=labels,columns=labels).rename_axis("Parametre").reset_index()
     return dict(tables={"Madde_Egrilik_SS":t,"Ortak_Kovaryans":matrix},

@@ -19,7 +19,7 @@ def exports(report,derived,responses,persons=None,identifiers=None):
  for name,frame in tables.items():
   if name in("Yanıtlar","Eksik_Maskesi"):continue
   doc.add_heading(name,1);shown=frame.head(80);table=doc.add_table(rows=1,cols=len(shown.columns))
-  if len(frame)>len(shown):doc.add_paragraph("İlk 80 satır gösteriliyor. Tüm satırlar CSV ve Excel dosyalarında yer alır.")
+  if len(frame)>len(shown):doc.add_paragraph("İlk 80 satır gösteriliyor. Tüm satırlar CSV ve Excel dosyalarında yer alır.",style="Caption")
   for c,col in zip(table.rows[0].cells,shown.columns):c.text=str(col)
   for row in shown.itertuples(index=False):
    for c,v in zip(table.add_row().cells,row):c.text="" if pd.isna(v) else str(v)
