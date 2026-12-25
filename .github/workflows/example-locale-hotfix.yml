@@ -31,8 +31,6 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Chromium production routes, examples, real upload, analysis and no-refit switching
         run: python validation/browser_examples_locale.py --output locale-browser-output
-      - name: All ribbon routes in both languages on desktop and mobile
-        run: python validation/browser_localization_routes.py --output locale-browser-output/routes
       - name: Canonical inventory remains exact
         run: |
           python -m tools.inventory_reproducible
@@ -41,6 +39,36 @@ jobs:
         if: always()
         with:
           name: live-example-locale-evidence
+          path: locale-browser-output/
+          if-no-files-found: error
+          retention-days: 90
+  browser-routes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      PYTHONPATH: .
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      RAYON_NUM_THREADS: '1'
+      REQUIRE_GT_UI_R: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with: {python-version: '3.11', cache: pip}
+      - run: pip install -r requirements.txt playwright
+      - uses: ./.github/actions/setup-gtheory-runtime
+        with: {mode: runtime}
+      - name: Browser runtime prerequisites
+        run: |
+          sudo apt-get update
+          python -m playwright install --with-deps chromium
+      - name: All ribbon routes in both languages on desktop and mobile
+        run: python validation/browser_localization_routes.py --output locale-browser-output/routes
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: live-route-locale-evidence
           path: locale-browser-output/
           if-no-files-found: error
           retention-days: 90
