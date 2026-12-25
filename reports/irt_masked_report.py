@@ -3,6 +3,7 @@ import io,json,zipfile
 import pandas as pd
 def exports(report,derived,responses,persons=None,identifiers=None):
  from docx import Document
+ from reports.irt_b14_report import spreadsheet_frame
  x=responses.copy();ids=list(identifiers)if identifiers is not None else list(range(1,len(x)+1))
  raw=x.copy();raw.insert(0,"Birey",ids);mask=x.isna().copy();mask.insert(0,"Birey",ids)
  metadata={**report.metadata,**derived["metadata"],"Sertifika durumu":"LIMITED / observed-response numerical profile; no coverage","Kullanım durumu":"LIMITED / no inference"}
@@ -22,6 +23,7 @@ def exports(report,derived,responses,persons=None,identifiers=None):
   for c,col in zip(table.rows[0].cells,shown.columns):c.text=str(col)
   for row in shown.itertuples(index=False):
    for c,v in zip(table.add_row().cells,row):c.text="" if pd.isna(v) else str(v)
+ tables={name:spreadsheet_frame(frame) for name,frame in tables.items()}
  word=io.BytesIO();doc.save(word);book=io.BytesIO()
  with pd.ExcelWriter(book,engine="openpyxl")as w:
   for name,frame in tables.items():frame.to_excel(w,sheet_name=name[:31],index=False)

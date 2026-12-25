@@ -1,0 +1,40 @@
+import csv
+import io
+import zipfile
+from types import SimpleNamespace
+
+import openpyxl
+import pandas as pd
+import pytest
+from docx import Document
+
+from reports.irt_masked_report import exports
+
+
+@pytest.mark.parametrize("model", ["GRM", "2PL"])
+@pytest.mark.parametrize("locale", ["tr", "en"])
+def test_masked_spreadsheets(model, locale):
+    from ui.poly_exports import localized
+    ids = ["=1+1", " +1", "-1", "\t@sum", "\ufeff=2"] + list(range(76))
+    x = pd.DataFrame({"=A": [1] * 81, "Infit": [0] * 81, "p": [None] * 81})
+    people = pd.DataFrame({"ID": ids})
+    report = SimpleNamespace(model=model, metadata={"@key": "=cmd"},
+                             parameters=pd.DataFrame({"item": ["=cmd"], "b": [-1.23]}))
+    files = exports(report, dict(metadata={}, tables={}), x, people, ids)
+    with zipfile.ZipFile(io.BytesIO(localized(files["zip"], locale))) as archive:
+        wb = openpyxl.load_workbook(io.BytesIO(archive.read("sonuclar.xlsx")))
+        assert all(c.data_type != "f" for sheet in wb for row in sheet for c in row)
+        assert wb.worksheets[0]["B2"].value == -1.23
+        assert wb.worksheets[1].max_row == 82
+        for name in archive.namelist():
+            if name.endswith(".csv"):
+                raw = archive.read(name)
+                assert raw.startswith(b"\xef\xbb\xbf")
+                if name == "Yanıtlar.csv":
+                    rows = list(csv.reader(io.StringIO(raw.decode("utf-8-sig"))))
+                    assert len(rows) == 82 and len(rows[0]) == 4
+                    assert rows[0][1].startswith("'")
+                    assert all(row[0].startswith("'") for row in rows[1:6])
+        doc = Document(io.BytesIO(archive.read("rapor.docx")))
+        assert any("80" in p.text and ("satır" if locale == "tr" else "row") in p.text for p in doc.paragraphs)
+    assert people.iloc[0,0] == ids[0] == "=1+1" and x.columns[0] == "=A"
