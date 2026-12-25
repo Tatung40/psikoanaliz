@@ -9,9 +9,12 @@ from validation.mega_scientific_closure.link_kernel import covariance, gradient
 from .native import save
 
 
+def inputs(folder):
+    return [folder.parent.parent/('C3_3PL_ML_'+side)/'native.json' for side in ('X','Y')]
+
+
 def setup(folder):
-    pair=[json.loads((folder.parent/('C3_3PL_ML_'+side)/'native.json').read_text())
-          for side in ('X','Y')]
+    pair=[json.loads(p.read_text()) for p in inputs(folder)]
     cfg=dict(case='3PL',J=8,anchors=[f'M{i:03}' for i in range(1,9)],
              centers=[p['center'] for p in pair],covariances=[p['covariance'] for p in pair],
              full_joint_ML=True,independent_forms=True)
