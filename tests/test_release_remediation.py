@@ -207,3 +207,15 @@ def test_standalone_recipe_restores_import_path(tmp_path, monkeypatch, broken):
     else:
         replay()
     assert sys.path == prior
+
+
+def test_english_guide_translates_before_presentation_filtering():
+    from streamlit.testing.v1 import AppTest
+    a = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"), default_timeout=120)
+    a.session_state["nav_page"] = "12. Kullanım Kılavuzu"
+    a.session_state["_presentation_locale"] = "en"
+    a.run()
+    assert not a.exception
+    guide = "\n".join(e.value for e in a.markdown)
+    assert "Technical infrastructure" in guide and "polytomous models" in guide
+    assert "Teknik Altyapı" not in guide and "Uygulamadaki temel görevi" not in guide

@@ -1199,7 +1199,9 @@ elif selected_page == "12. Kullanım Kılavuzu":
     *PsikoAnaliz — Psikometrik Analiz Platformu*
     """)
 
-    st.markdown(r"""
+    # Translate the complete catalogue key before presentation filters split sentences.
+    from ui.i18n import translate as translate_guide
+    st.markdown(translate_guide(r"""
     ---
     ### 💻 Teknik Altyapı, Hesaplama Yöntemleri ve Yazılım Kaynakçası
 
@@ -1275,7 +1277,7 @@ elif selected_page == "12. Kullanım Kılavuzu":
     [pytest](https://docs.pytest.org/) resmî belgeleridir.
 
     **Kaynak kodu:** https://github.com/Tatung40/psikoanaliz
-    """)
+    """))
 
 
 # =============================================================================
