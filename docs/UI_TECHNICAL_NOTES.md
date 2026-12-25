@@ -133,7 +133,6 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 - boş değerlerden sıra puanı üretilmez.
 - 4PL çoklu başlangıç: standart hassasiyet (tol 1e-4, max_iter 500); seçilen çözüm sertifikalı 4PL çözücü ayarının (tol ≤ 1e-10) dışındadır.
 - GA/p kapalı.
-- Eksik yanıtlı GPCM EAP/SS için eşleşen bağımsız R kanıtı yok: puanlar WITHHELD.
 - 4PL ML: kütüphane EM d ≥ .5 sınırı kaldırıldı; aynı olabilirlik d ∈ [0,1] ile L-BFGS-B yöntemiyle iyileştirildi (ΔLogLik +{…}). EM SH'leri bu noktaya ait olmadığından SH/GA üretilmez. R mirt 1.48 sıkı referansı yakınsamadı; eşik uyumu tam sertifika değildir.
 - Yalnızca bu oturumda aynı madde verisi, kategori kodlaması ve ML yöntemiyle yakınsamış modeller karşılaştırılır. MAP için klasik AIC/BIC karşılaştırması sunulmaz. Düşük AIC/BIC göreli uyumu gösterir, bilimsel geçerlik kanıtı değildir.
 - MAP ve doğrulanmamış 4PL ML analizi klasik ML AIC/BIC karşılaştırmasına dahil edilmez.
@@ -152,9 +151,6 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 - b: güçlük/eşik/adım. c/d: alt/üst asimptot.
 - N(0,1) EAP; SH(θ) posterior SS’dir, bilgi SEM’i değildir.
 - Wright Map: bu model için bağımsız bilimsel doğrulama kapısı henüz açılmadı.
-- Diğer tüm durumlar NOT CERTIFIED;
-- NRM yalnız Oakes SH.
-- SCOPED CERTIFIED yalnız P4-C1 kapsamında: N=2000, 10 madde, 4 kategori, ML, 21 düğüm, max_iter 500, tol 1e-4;
 - 4PL c/d için tek-adım Wald GA NOT CERTIFIED;
 - Teknik ayrıntı: {…}
 - Yalnız referans N3000/J12 MAP/GH61 koşulları. Kalibrasyon verisindeki kişilere bu aralık sertifikası uygulanmaz.

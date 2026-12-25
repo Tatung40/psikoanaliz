@@ -317,7 +317,8 @@
       "core.polytomous_inference._cache_key",
       "core.polytomous_inference.export_bundle",
       "core.polytomous_inference.parameter_table",
-      "core.polytomous_observed_uncertainty.covariance_table"
+      "core.polytomous_observed_uncertainty.covariance_table",
+      "core.polytomous_observed_uncertainty.digest"
     ],
     "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
   },
@@ -405,6 +406,11 @@
       "core.pcm_qualified_intervals.population",
       "core.pcm_qualified_intervals.profile"
     ],
+    "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
+  },
+  {
+    "screen": "ui/poly_exports.py",
+    "core_imports": [],
     "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
   },
   {

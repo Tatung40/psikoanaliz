@@ -50,7 +50,9 @@ def curvature(outcome,responses,item_names):
  if cfg["case"] in ("GRM","PCM","GPCM","NRM"):
   from core.polytomous_observed_uncertainty import review, NOTES
   result=review(outcome,x,names)
-  info=result.get("diagnostics",{})
+  if result["covariance"] is None:
+   raise ValueError(result["code"]+" — "+result["reason"])
+  info=result["diagnostics"]
   tables={"Parametre_SH_GA":result["table"]}
   if result["covariance"] is not None:
    # Keep the pre-existing partial-data item-major labels and order.
@@ -71,7 +73,7 @@ def curvature(outcome,responses,item_names):
   return dict(tables=tables,metadata=dict(Durum=result["code"],Belirsizlik=result["reason"] or NOTES["CI_SCOPE"],
     LogLik=info.get("LL"),LogPrior=0.,Amaç=info.get("LL"),KKT_N=info.get("score"),Koşul=info.get("condition"),
     Kararlılık=info.get("stability"),Eksik_hücre=int(np.isnan(x).sum()),GA_p="WITHHELD",
-    Kestirim_yolu="ML EM + sınırlı ortak iyileştirme" if outcome.model=="GPCM" else "ML EM"))
+    Kestirim_yolu="ML EM + sınırlı ortak iyileştirme; aynı olabilirlik/sınırlar" if outcome.model=="GPCM" else "Önceden kayıtlı kestirim"))
  if cfg["case"]=="4PL":return _curvature_4pl(outcome,x,names,fit)
  for field,expected in(("latent_mean",[0.]),("latent_covariance",[[1.]])):
   value=getattr(fit,field,None)
