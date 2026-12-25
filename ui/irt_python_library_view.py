@@ -175,7 +175,8 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
     if model in ('GRM','PCM','GPCM','NRM') and cols and data[cols].isna().any().any():
         st.info("Eksik yanıtlarda yalnız doğrulanmış ML profili kullanılabilir. Olabilirlik gözlenen yanıtlardan hesaplanır. Atama yapılmaz. Eksikliğin göz ardı edilebilir olduğu varsayılır.")
     elif model in ('1PL','2PL','3PL','4PL') and cols and data[cols].isna().any().any():
-        st.info(essential("Olabilirlik yalnız gözlenen yanıtları kullanır. Eksikliğin göz ardı edilebilir olduğu varsayılır."))
+        missing_panel(f'MTK: Python mirt {model}',data,cols,key=f'missing_advisor_python_mirt_{model}',
+                      observed_note="Desteklenen profillerde yalnız gözlenen yanıtlar kullanılır ve eksikliğin göz ardı edilebilir olduğu varsayılır. Duyarlılık seçenekleri arasında önerilen birincil yöntem yoktur.")
     else:
         missing_panel(f'MTK: Python mirt {model}',data,cols,key=f'missing_advisor_python_mirt_{model}')
     try:

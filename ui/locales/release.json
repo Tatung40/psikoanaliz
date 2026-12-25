@@ -268,8 +268,8 @@
     "en": "Numerical accuracy was checked on these data. Item curvature does not establish interval coverage. EAP uncertainty is conditional on the estimated items."
   },
   "ui.irtjoint.5": {
-    "tr": "Olabilirlik yalnız gözlenen yanıtları kullanır. Eksikliğin göz ardı edilebilir olduğu varsayılır.",
-    "en": "The likelihood uses observed responses only and assumes ignorable missingness."
+    "tr": "Desteklenen profillerde yalnız gözlenen yanıtlar kullanılır ve eksikliğin göz ardı edilebilir olduğu varsayılır. Duyarlılık seçenekleri arasında önerilen birincil yöntem yoktur.",
+    "en": "Supported profiles use observed responses only and assume ignorable missingness. No single sensitivity option is recommended as the primary method."
   },
   "ui.irtjoint.6": {
     "tr": "Bu sayısal çözümde yalnız EAP kullanılabilir. Seçilen yöntem değiştirilmedi.",
