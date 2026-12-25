@@ -16,7 +16,7 @@ def save(path, record):
     path.write_text(json.dumps(record,default=simple,allow_nan=False,indent=1)+"\n")
 
 
-def data(idx, form=0):
+def data(idx, form, folder):
     seed = np.random.SeedSequence([20261225,319,35001,idx,0,0,form])
     rng = np.random.default_rng(seed)
     if idx==0:
@@ -29,7 +29,7 @@ def data(idx, form=0):
         x[np.random.default_rng(2026120502).random(x.shape)<.05]=np.nan
         return x
     from .patterns import generate
-    return generate(idx, form, rng)
+    return generate(idx, form, rng, folder)
 
 
 def run(name, folder, rec):
@@ -40,7 +40,7 @@ def run(name, folder, rec):
         x=np.loadtxt(f'tests/fixtures/irt_b11/data_irt{k}pl_ok.csv',delimiter=',',skiprows=1)
     else:
         idx=int(profile[1:])
-        x=data(idx,int(precision=='Y'))
+        x=data(idx,int(precision=='Y'),folder)
     n,j=x.shape
     ctx=Objective(x,k,mode=='MAP')
     tol,limit=((1e-4,5000) if precision=='loose' else

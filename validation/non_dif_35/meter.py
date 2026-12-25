@@ -38,12 +38,15 @@ def run(name,cap,role='native'):
         return json.dumps(dict(charged=charged,cap=cap,**kw))+'\n'
     with cost.open('x') as f:
         f.write(record(cap,status='reserved'))
-    if role=='R':
+    if role in ('R','integral','linkR'):
+        script={'R':ROOT/'reference.R','integral':ROOT/'integral.R',
+                'linkR':ROOT.parent/'mega_scientific_closure/link_reference.R'}[role]
         cmd=[str(Path(shutil.which('Rscript')).parent/'x64/Rterm.exe'),'--vanilla','--slave',
-             '-f',str(ROOT/'reference.R'),'--args',str(folder)]
+             '-f',str(script),'--args',str(folder)]
     else:
         # Direct process handle (avoid the Windows venv launcher).
-        command=f'import site,runpy;site.addsitedir({str(Path(sys.prefix)/"Lib/site-packages")!r});runpy.run_module("validation.non_dif_35.{role}",run_name="__main__")'
+        module='link' if role=='linkcheck' else role
+        command=f'import site,runpy;site.addsitedir({str(Path(sys.prefix)/"Lib/site-packages")!r});runpy.run_module("validation.non_dif_35.{module}",run_name="__main__")'
         cmd=[sys._base_executable,'-B','-X','utf8','-c',command,str(folder)]
     start=time.monotonic()
     with (folder/(role+'.log')).open('xb') as log:
