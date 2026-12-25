@@ -29,6 +29,10 @@ def _csv(frame):return safe_frame(frame).to_csv(index=False).encode('utf-8-sig')
 def _person_table(saved, responses, model, identifiers=None, method='EAP', *, score_weights=None):
     """Session-local derived scores; person controls never enter the item-fit key."""
     key=(saved['key'],SCORING_VERSION,model,method,id(saved['outcome'].fit))
+    if model in ('GRM','PCM','GPCM','NRM'):
+        from core.polytomous_observed_uncertainty import digest
+        key+=(digest(),repr(list(identifiers) if identifiers is not None else None),
+              hashlib.sha256(np.asarray(responses,float).tobytes()).hexdigest())
     if model in ('GRM','PCM','GPCM','NRM') and method!='EAP':
         from core.irt_polytomous_methods import SCORING_VERSION as poly_version
         key+=(poly_version,)
@@ -248,7 +252,7 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
         trace=getattr(saved['outcome'],'masked_profile',{}).get('joint_refinement',{})
         if trace.get('accepted'):
             st.caption(f"GPCM ML: aynı gözlenen olabilirlik ve sınırlar korundu; EM sonrası ortak iyileştirme {trace['iterations']} adım, ΔLogLik +{trace['logLik_gain']:.6g}. Madde eğrilik belirsizliği sınırlı sayısal kapsamda; GA/p kapalı.")
-        if person_method=='EAP':st.caption("Eksik yanıtlı GPCM EAP/SS için eşleşen bağımsız R kanıtı yok: puanlar WITHHELD. MAP/MLE/WLE kendi doğrulanmış puanlama kapılarıyla kullanılabilir.")
+        if person_method=='EAP':st.caption("GPCM EAP ve posterior SS yalnız gözlenen yanıtlara ve kestirilen maddelere koşulludur.")
     if (saved.get('refinement_4pl_ml') or {}).get('accepted'):
         st.caption('4PL ML: kütüphane EM d ≥ .5 sınırı kaldırıldı; aynı olabilirlik d ∈ [0,1] ile L-BFGS-B yöntemiyle iyileştirildi '
                    f"(ΔLogLik +{saved['refinement_4pl_ml']['logLik_gain']:.3f}). EM SH'leri bu noktaya ait olmadığından SH/GA üretilmez. "
@@ -322,7 +326,7 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
     if model in ('1PL','2PL','3PL','4PL'):
         report.metadata['Birey kestirimi']=person_method
         if model=='1PL':report.metadata['1PL tanımlaması']='Ortak a' if common_discrimination else 'Sabit a = 1'
-    if model in ('GRM','PCM','GPCM','NRM') and person_method!='EAP':
+    if model in ('GRM','PCM','GPCM','NRM'):
         report.metadata['Birey kestirimi']=person_method
     if _additional_map(saved['outcome']):
         report.metadata['Klasik ML model seçimi']='KAPALI (MAP)'
@@ -421,7 +425,7 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
     if not partial and model in BINARY and report.metadata.get('Yakınsama') is True and not report.errors:
         _binary_extras(saved,report,data,x,cols,id_col,model,rasch_tables,people=people,person_method=person_method)
     elif not partial and model in ('GRM','PCM','GPCM','NRM') and report.metadata.get('Yakınsama') is True and not report.errors:
-        _polytomous_inference(saved,report,cols,model)
+        _polytomous_inference(saved,report,cols,model,x)
     if not partial:
         from core.equating_link_uncertainty import eligible_packet,fingerprint as linking_fingerprint
         if eligible_packet(saved['outcome']):
@@ -468,18 +472,32 @@ def _globalfit(saved,x,model):
     return entry['value']
 
 
-def _polytomous_inference(saved,report,cols,model):
+def _polytomous_inference(saved,report,cols,model,x):
     """Shared polytomous SE/CI result: one table feeds screen, CSV and XLSX/ZIP (cached per fit key)."""
     from core.polytomous_inference import parameter_table,export_bundle,_cache_key
+    from core.polytomous_observed_uncertainty import covariance_table,digest
+    from core.reproducible import public_call
+    from ui.i18n import current
+    from ui.poly_exports import localized,scope
     store=st.session_state.setdefault('python_mirt_poly_inference',{})
     entry=store.get(model)
-    key=(saved.get('key'),_cache_key(saved['outcome'],cols),report.metadata.get('Birey kestirimi','EAP'))
+    out=saved['outcome']
+    fit=out.fit
+    key=(saved.get('key'),_cache_key(out,cols),_data_fingerprint(x),digest(),
+         hashlib.sha256(np.asarray(fit.vcov,float).tobytes()).hexdigest(),
+         fit.log_likelihood,fit.n_parameters,repr(fit.model.free_parameter_masks),
+         repr(getattr(fit,'latent_mean',None)),repr(getattr(fit,'latent_covariance',None)),report.metadata.get('Birey kestirimi','EAP'))
     if not entry or entry['key']!=key:
-        table,reason=parameter_table(saved['outcome'],cols)
-        from core.polytomous_observed_uncertainty import covariance_table
-        covariance=covariance_table(saved['outcome'],cols)
-        files=export_bundle(table,report,covariance=covariance) if table is not None else None
-        entry=store[model]={'key':key,'table':table,'reason':reason,'files':files,'covariance':covariance}
+        # Keep the registered Batch3 and P4-C1 producers for their exact scopes.
+        if (len(x),len(cols),out.n_categories)==(300,8,4) and out.solver_settings==dict(max_iter=5000,tol=1e-8,n_quadpts=61):
+            table,reason=parameter_table(out,cols)
+            covariance=covariance_table(out,cols)
+            code="BATCH3"
+        else:
+            value=public_call("core.polytomous_observed_uncertainty","review",out,x.to_numpy(),list(cols))
+            table,reason,covariance,code=(value[k] for k in ("table","reason","covariance","code"))
+        files=export_bundle(safe_frame(table),report,covariance=safe_frame(covariance) if covariance is not None else None) if table is not None else None
+        entry=store[model]={'key':key,'table':table,'reason':reason,'files':files,'covariance':covariance,'code':code}
     with st.expander('Madde parametresi SH ve %95 Wald GA (politomöz)',expanded=False):
         if entry['table'] is None:st.info(entry['reason']);return
         record_displayed(entry['table'])
@@ -488,10 +506,17 @@ def _polytomous_inference(saved,report,cols,model):
             st.caption('Güven aralıkları bu analiz kapsamında raporlanmaz.')
             record_displayed(entry['covariance'])
             st.dataframe(safe_frame(entry['covariance']),hide_index=True,use_container_width=True)
+        elif entry['reason']:
+            st.info(entry['reason'])
         else:
-            st.caption('SCOPED CERTIFIED yalnız P4-C1 kapsamında: N=2000, 10 madde, 4 kategori, ML, 21 düğüm, max_iter 500, tol 1e-4; NRM yalnız Oakes SH. Diğer tüm durumlar NOT CERTIFIED; SH/GA boş bırakılır, nokta kestirimleri korunur.')
+            st.caption('Güven aralıkları yalnız kayıtlı tasarım için geçerlidir.')
         st.download_button('Parametre SH/GA — CSV',_csv(entry['table']),f'{model}_parameter_se_ci.csv','text/csv',key=f'python_mirt_poly_ci_csv_{model}',on_click='ignore')
         excel,archive=entry['files']
+        locale=current()
+        if entry.get('locale')!=locale:
+            entry['zip']=localized(archive,locale,scope(locale,entry['code']))
+            entry['locale']=locale
+        archive=entry['zip']
         st.download_button('Parametre SH/GA — Excel',excel,f'{model}_parameter_se_ci.xlsx',key=f'python_mirt_poly_ci_xlsx_{model}',on_click='ignore')
         st.download_button('Parametre SH/GA — ZIP',archive,f'{model}_parameter_se_ci.zip',key=f'python_mirt_poly_ci_zip_{model}',on_click='ignore')
 
@@ -765,6 +790,12 @@ def _masked_outputs(saved,report,x,cols,people,method,identifiers):
         except (ValueError,TypeError,KeyError,AttributeError,np.linalg.LinAlgError)as exc:
             cached=dict(key=key,result=dict(tables={},metadata={'Belirsizlik':'WITHHELD','Neden':str(exc)}),recorder=None)
     derived=cached['result']
+    if derived['metadata'].get('Neden'):
+        st.warning(derived['metadata']['Neden'])
+    elif 'Parametre_SH_GA' in derived['tables']:
+        st.info(derived['metadata']['Belirsizlik'])
+    from ui.i18n import current
+    from ui.poly_exports import localized
     for name,frame in derived['tables'].items():
         displayed(frame);st.dataframe(frame,hide_index=True)
         st.download_button(name+' — CSV',_csv(frame),report.model+'_'+name+'.csv','text/csv',key='masked_'+name+'_'+report.model,on_click='ignore')
@@ -774,4 +805,4 @@ def _masked_outputs(saved,report,x,cols,people,method,identifiers):
         from reports.irt_masked_report import exports
         saved['masked_exports']=dict(key=bundle_key,**exports(report,derived,x,people,identifiers))
     for ext,mime in(('docx','application/vnd.openxmlformats-officedocument.wordprocessingml.document'),('xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'),('zip','application/zip')):
-        st.download_button('Gözlenen yanıt raporu — '+ext.upper(),saved['masked_exports'][ext],report.model+'_gozlenen.'+ext,mime,key='masked_export_'+ext+'_'+report.model,on_click='ignore')
+        st.download_button('Gözlenen yanıt raporu — '+ext.upper(),(localized(saved['masked_exports'][ext],current()) if ext=='zip' else saved['masked_exports'][ext]),report.model+'_gozlenen.'+ext,mime,key='masked_export_'+ext+'_'+report.model,on_click='ignore')

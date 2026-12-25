@@ -18,15 +18,16 @@ def exports(report,derived,responses,persons=None,identifiers=None):
  for name,frame in tables.items():
   if name in("Yanıtlar","Eksik_Maskesi"):continue
   doc.add_heading(name,1);shown=frame.head(80);table=doc.add_table(rows=1,cols=len(shown.columns))
+  if len(frame)>len(shown):doc.add_paragraph("İlk 80 satır gösteriliyor. Tüm satırlar CSV ve Excel dosyalarında yer alır.")
   for c,col in zip(table.rows[0].cells,shown.columns):c.text=str(col)
   for row in shown.itertuples(index=False):
-   for c,v in zip(table.add_row().cells,row):c.text=str(v)
+   for c,v in zip(table.add_row().cells,row):c.text="" if pd.isna(v) else str(v)
  word=io.BytesIO();doc.save(word);book=io.BytesIO()
  with pd.ExcelWriter(book,engine="openpyxl")as w:
   for name,frame in tables.items():frame.to_excel(w,sheet_name=name[:31],index=False)
  payload=io.BytesIO()
  with zipfile.ZipFile(payload,"w",zipfile.ZIP_DEFLATED)as z:
   z.writestr("rapor.docx",word.getvalue());z.writestr("sonuclar.xlsx",book.getvalue())
-  for name,frame in tables.items():z.writestr(name+".csv",frame.to_csv(index=False))
+  for name,frame in tables.items():z.writestr(name+".csv",frame.to_csv(index=False).encode("utf-8-sig"))
   z.writestr("manifest.json",json.dumps(metadata,ensure_ascii=False,default=str))
  return dict(docx=word.getvalue(),xlsx=book.getvalue(),zip=payload.getvalue())

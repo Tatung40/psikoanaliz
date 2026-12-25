@@ -90,5 +90,157 @@
   "ui.release.22": {
     "tr": "Kuramsal aralık dışında toplam puan",
     "en": "Total outside the theoretical range"
+  },
+  "ui.polyrecovery.0": {
+    "tr": "Bu model veya kestirim yöntemi için sayısal doğrulama yok.",
+    "en": "No numerical verification is available for this model or estimation method."
+  },
+  "ui.polyrecovery.1": {
+    "tr": "Yanıtlar, eksik gözlemler veya madde sırası kestirimle uyuşmuyor.",
+    "en": "The responses, missing entries or item order do not match the fit."
+  },
+  "ui.polyrecovery.2": {
+    "tr": "Madde kestirimi yakınsamadı.",
+    "en": "Item estimation did not converge."
+  },
+  "ui.polyrecovery.3": {
+    "tr": "Madde SH için 61 düğüm, 1e-8 tolerans ve 1000 veya 5000 yineleme sınırı gerekir.",
+    "en": "Item SEs require 61 nodes, a tolerance of 1e-8 and an iteration limit of 1000 or 5000."
+  },
+  "ui.polyrecovery.4": {
+    "tr": "Serbest parametreler veya gizil ölçek doğrulanan modelle uyuşmuyor.",
+    "en": "The free parameters or latent scale do not match the verified model."
+  },
+  "ui.polyrecovery.5": {
+    "tr": "Her maddede tanımlı her kategoriden en az bir geçerli yanıt gerekir.",
+    "en": "Each item requires at least one observed response in every declared category."
+  },
+  "ui.polyrecovery.6": {
+    "tr": "Bir madde parametresi sayısal sınırda veya sınıra çok yakın.",
+    "en": "An item parameter is at or too close to a numerical bound."
+  },
+  "ui.polyrecovery.7": {
+    "tr": "Eşikler sıralı veya yeterince ayrık değil.",
+    "en": "Thresholds are unordered or too close together."
+  },
+  "ui.polyrecovery.8": {
+    "tr": "Gözlenen yanıtlardan hesaplanan olabilirlik kestirimle uyuşmuyor.",
+    "en": "The observed response likelihood does not match the fit."
+  },
+  "ui.polyrecovery.9": {
+    "tr": "Yakınsama bildirilse de madde olabilirliğinin türevi yeterince küçük değil.",
+    "en": "Despite reported convergence, the item likelihood gradient is too large."
+  },
+  "ui.polyrecovery.10": {
+    "tr": "Gözlenen bilgi matrisi sonlu ve pozitif tanımlı değil.",
+    "en": "The observed information is nonfinite or not positive definite."
+  },
+  "ui.polyrecovery.11": {
+    "tr": "Bilgi matrisi güvenilir biçimde terslenemiyor.",
+    "en": "The information matrix cannot be inverted reliably."
+  },
+  "ui.polyrecovery.12": {
+    "tr": "Analitik ve sayısal bilgi matrisleri uyuşmuyor.",
+    "en": "Analytic and numerical information matrices disagree."
+  },
+  "ui.polyrecovery.13": {
+    "tr": "Kategori olasılıkları kestirimle uyuşmuyor.",
+    "en": "Category probabilities do not match the fit."
+  },
+  "ui.polyrecovery.14": {
+    "tr": "Tam Oakes kovaryansı eksik veya analitik bilgiyle uyuşmuyor.",
+    "en": "The full Oakes covariance is missing or differs from the analytic information."
+  },
+  "ui.polyrecovery.15": {
+    "tr": "Bu model ve veri koşulu için bağımsız sayısal doğrulama eksik.",
+    "en": "Independent numerical verification is missing for this model and data condition."
+  },
+  "ui.polyrecovery.16": {
+    "tr": "Madde SH gözlenen bilgiye dayanır. Bu koşulda güven aralığı için kapsama kanıtı yok.",
+    "en": "Item SEs use observed information. Interval coverage has not been established in this setting."
+  },
+  "ui.polyrecovery.17": {
+    "tr": "GPCM EAP ve posterior SS yalnız gözlenen yanıtlara ve kestirilen maddelere koşulludur.",
+    "en": "GPCM EAP and posterior SD are conditional on observed responses and estimated item parameters."
+  },
+  "ui.polyrecovery.18": {
+    "tr": "Tam kovaryans son adımı da içerir. Adımların toplamı sıfırdır.",
+    "en": "The full covariance includes the last step. Steps sum to zero."
+  },
+  "ui.polyrecovery.19": {
+    "tr": "Analitik kovaryans doğrulanamadı. SH değerleri özgün sayısal bilgi matrisine dayanır.",
+    "en": "Analytic covariance could not be verified. SEs use the original numerical information matrix."
+  },
+  "ui.polyrecovery.20": {
+    "tr": "Gözlenen bilgi, ortak adımlar dahil. Kapsama doğrulanmadı.",
+    "en": "Observed information includes the shared steps. Coverage has not been established."
+  },
+  "ui.polyrecovery.21": {
+    "tr": "Sınırlı sayısal kanıt",
+    "en": "Limited numerical evidence"
+  },
+  "ui.polyrecovery.23": {
+    "tr": "Güven aralıkları yalnız kayıtlı tasarım için geçerlidir.",
+    "en": "Confidence intervals apply only to the registered design."
+  },
+  "ui.polyrecovery.24": {
+    "tr": "İlk 80 satır gösteriliyor. Tüm satırlar CSV ve Excel dosyalarında yer alır.",
+    "en": "Only the first 80 rows are displayed. CSV and Excel contain all rows."
+  },
+  "ui.polyrecovery.25": {
+    "tr": "Tanı kodu",
+    "en": "Diagnostic code"
+  },
+  "ui.polyrecovery.27": {
+    "tr": "Madde_Egrilik_SS",
+    "en": "Item_curvature_SD"
+  },
+  "ui.polyrecovery.28": {
+    "tr": "Parametre_SH_GA",
+    "en": "Parameter_SE_CI"
+  },
+  "ui.polyrecovery.29": {
+    "tr": "Ortak_Kovaryans",
+    "en": "Joint_covariance"
+  },
+  "ui.polyrecovery.30": {
+    "tr": "Kisi_Yetenekleri",
+    "en": "Person_abilities"
+  },
+  "ui.polyrecovery.31": {
+    "tr": "Model_Ozeti",
+    "en": "Model_summary"
+  },
+  "ui.polyrecovery.32": {
+    "tr": "Madde_Parametreleri",
+    "en": "Item_parameters"
+  },
+  "ui.polyrecovery.33": {
+    "tr": "Eksik_Maskesi",
+    "en": "Missing_mask"
+  },
+  "ui.polyrecovery.34": {
+    "tr": "ML EM + sınırlı ortak iyileştirme",
+    "en": "ML EM + bounded joint refinement"
+  },
+  "ui.polyrecovery.37": {
+    "tr": "Bilimsel durum (SH)",
+    "en": "Evidence (SE)"
+  },
+  "ui.polyrecovery.38": {
+    "tr": "Bilimsel durum (GA)",
+    "en": "Evidence (CI)"
+  },
+  "ui.polyrecovery.44": {
+    "tr": "SH",
+    "en": "SE"
+  },
+  "ui.polyrecovery.scope": {
+    "tr": "Sayısal denetimleri geçen maddelerin SH değerleri gözlenen ML bilgisine dayanır. Birey belirsizliği madde kestirimlerine koşulludur. Bu analiz için madde güven aralığı kapsaması doğrulanmadı.",
+    "en": "Item SEs use observed ML information where numerical checks pass. Person uncertainty is conditional on item estimates. No item interval coverage has been established for this analysis."
+  },
+  "ui.polyrecovery.scope_p4": {
+    "tr": "Aralıklar yalnız kayıtlı P4-C1 tasarımında geçerlidir.",
+    "en": "Intervals apply only within the registered P4-C1 design."
   }
 }

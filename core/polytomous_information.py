@@ -276,3 +276,27 @@ def slope_intercept(model,v):
             T[0,0]=1.
             T[1:,0]=-D@row[1:]
     return result,J
+
+
+def rsm_covariance(f):
+    """Location, all shared steps (last dependent) and estimated SD, when free."""
+    require(f["cov"] is not None,"INFORMATION")
+    rec=rsm_information(f)
+    old=np.asarray(f["cov"])
+    V=rec["covariance"]
+    s=np.sqrt(old.diagonal())
+    require(old.shape==V.shape and np.all(s>0)
+            and np.max(abs(V-old)/np.outer(s,s))<=.001
+            and np.all(abs(rec["SE"]-s)<=1e-5+.001*s),"STABILITY")
+    # Test definiteness only in free coordinates. The exact sum constraint
+    # necessarily makes the displayed all-steps covariance singular.
+    j=f["k"]
+    last=j+f["C"]-2
+    T=np.insert(np.eye(len(V)),last,0.,axis=0)
+    T[last,j:last]=-1.
+    labels=[f"δ{i+1}" for i in range(j)]+[f"τ{i+1}" for i in range(f["C"]-1)]
+    if f['identification']=='rasch':
+        T[-1,-1]=f['sd']
+        labels.append("σ")
+    import pandas as pd
+    return pd.DataFrame(T@V@T.T,index=labels,columns=labels).rename_axis("Parametre").reset_index()
