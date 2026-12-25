@@ -80,6 +80,20 @@ def baseline():
     return records
 
 
+def outcomes():
+    # Replication ID is the zero-based line index. One character per Wald event.
+    f=OUT/'confirmation.jsonl'
+    expected=read(ROOT/'confirmation.json')
+    assert sha(f)==expected['sha256']
+    with f.open() as source,(ROOT/'outcomes.tsv').open('x',newline='\n') as output:
+        for line in source:
+            row=json.loads(line)
+            if 'rep' in row:
+                status='OK' if row['passed'] else row['code']
+                bits=''.join(str(int(h)) for h in row['hit'])
+                print(status,bits,row['cpu'],sep='\t',file=output)
+
+
 def coverage():
     f=OUT/'confirmation.jsonl'
     hits=[]
@@ -135,6 +149,9 @@ def collect():
 
 if __name__=='__main__':
     import sys
+    if sys.argv[1:]==['--outcomes']:
+        outcomes()
+        raise SystemExit
     if sys.argv[1:]==["--confirmation"]:
         cost=read(COST/'confirm/confirm.cost')
         assert 'exit' in cost

@@ -101,6 +101,12 @@ def replay_manifest(recorder):
 def python_code(manifest):
     code=base.python_code(manifest)
     if code is None:return None
+    # Windows redirected stdout may use a code page that cannot print θ.
+    # Only the standalone script changes its own stream, never the host app.
+    if "validation/poly_recovery/routes.json" in manifest["runtime_sha256"]:
+        code=code.replace("MANIFEST = json.loads(", """if __name__ == "__main__" and hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+MANIFEST = json.loads(""",1)
     # Same existing pinned source fallback, with an exact manifest allowlist.
     old='if not parts or parts[0] not in ("core", "reports") or ".." in parts or not item.filename.endswith(".py"):'
     new='if not parts or ".." in parts or "/".join(parts) not in MANIFEST["runtime_sha256"]:'

@@ -189,7 +189,10 @@ def test_numerical_proof_in_replay(module,fn):
     rec.calls.append(dict(module=module,function=fn,arguments={}))
     manifest=replay_manifest(rec)
     assert manifest["runtime_sha256"]["validation/poly_recovery/routes.json"]==scope.REFERENCE_SHA
-    with zipfile.ZipFile(io.BytesIO(bundle(manifest,python_code(manifest)))) as z:
+    code=python_code(manifest)
+    compile(code,"analysis.py","exec")
+    assert 'sys.stdout.reconfigure(encoding="utf-8")' in code
+    with zipfile.ZipFile(io.BytesIO(bundle(manifest,code))) as z:
         assert z.read("runtime/validation/poly_recovery/routes.json")==scope.REFERENCE.read_bytes()
 
 
@@ -250,3 +253,23 @@ def test_retained_partial_gpcm_and_refusals():
     bad=scope.review(obj,x,names)
     assert bad["code"]=="PRECISION" and bad["table"]["SH"].isna().all()
     assert observed_EAP(obj,x)["Yetenek (θ)"].isna().all()
+
+
+def test_all_attempts_and_cluster_denominators():
+    from collections import Counter
+    summary=json.loads((HERE/"confirmation.json").read_text())
+    rows=[r.split("\t") for r in (HERE/"outcomes.tsv").read_text().splitlines()]
+    assert len(rows)==summary["terminal"]==5000 and summary["orphan"] is None
+    assert Counter(s for s,b,c in rows if s!="OK")==summary["refusals"]
+    assert all(len(b)==32 and set(b)<={"0","1"} and (s=="OK" or "1" not in b) for s,b,c in rows)
+    hits=np.asarray([list(b) for s,b,c in rows],float)
+    refusal=sum(summary["refusals"].values())/5000
+    assert refusal==.0296 and summary["total_CPU"]<=3900
+    for key,sub in (("discrimination",hits[:,:8]),("thresholds",hits[:,8:])):
+        rec=summary[key]
+        p=sub.mean()
+        mcse=sub.mean(1).std(ddof=1)/np.sqrt(5000)
+        assert sub.size==rec["denominator"] and rec["covered"]==sub.sum()
+        np.testing.assert_allclose([rec["estimate"],rec["MCSE"],rec["lower"],rec["upper"]],
+                                   [p,mcse,p-2.69*mcse,p+2.69*mcse],rtol=0,atol=1e-14)
+        assert rec["lower"]<.925 and not rec["passed"]
