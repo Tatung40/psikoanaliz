@@ -82,6 +82,11 @@ def _additional_map(outcome):
     return outcome.model in ('1PL','2PL') and getattr(outcome,'estimation',None)=='MAP'
 
 
+def _display_scores(saved,x,model,ids,person_method,*,score_weights=None):
+    """Use one first-click scoring path for both standard and precision reports."""
+    return _person_table(saved,x.to_numpy(),model,ids,person_method,score_weights=score_weights)
+
+
 def render(data,items=(),id_col=None,group_col=None,model='1PL'):
     if model not in MODELS:st.error('Desteklenmeyen model');return
     st.subheader(f'Python mirt Kütüphanesi — {model}')
@@ -422,7 +427,7 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
                     'Yetenek (θ)':raw_people['θ'],'SH (θ)':raw_people['Posterior SD'],'Yöntem':'EAP','Model':model})
             elif model in ('1PL','2PL','3PL','4PL','GRM','PCM','GPCM','NRM'):
                 # Same fit + same scoring version -> reuse the scored table so a plain rerun keeps the Word cache.
-                people=_person_table(saved,x.to_numpy(),model,ids,person_method,score_weights=score_weights)
+                people=_display_scores(saved,x,model,ids,person_method,score_weights=score_weights)
             else:people=person_abilities(x.to_numpy(),report.curves,model=model,identifiers=ids)
             st.dataframe(safe_frame(people).round(4),hide_index=True,use_container_width=True)
             st.download_button('Birey yetenekleri — CSV',_csv(people),
@@ -874,7 +879,7 @@ def _numeric_outputs(saved,x,cols,ids,outputs,method):
     if outputs["persons"]:
         if method=="EAP":
             try:
-                people=_person_table(saved,values,out.model,ids,method)
+                people=_display_scores(saved,x,out.model,ids,method)
             except (ValueError,TypeError,KeyError) as exc:
                 st.warning(str(exc))
             if people is not None:
