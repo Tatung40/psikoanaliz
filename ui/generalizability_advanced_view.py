@@ -70,7 +70,7 @@ def render(data, result=None, multivariate_only=False):
                 st.dataframe(result['profile_ci'])
         if result['status'] in ('LIBRARY TESTED','NUMERICALLY VALIDATED','BOUNDARY POINT / LIMITED NUMERICAL'):
             st.subheader('D tasarım optimizasyonu / duyarlılık')
-            upper={f:int(st.number_input(f'Arama üst sınırı {f}',2,100,max(10,n),key='gt_search_'+f))
+            upper={f:int(st.number_input(f'Arama üst sınırı {f}',1,100,max(10,n),key='gt_search_'+f))
                    for f,n in result['counts'].items() if f!='p'}
             target=float(st.number_input('Arama hedefi (G ve Phi)',.01,1.,.8,.01,key='gt_search_target'))
             cost=float(st.number_input('Olay başına maliyet',0.,100000.,1.,key='gt_search_cost'))
@@ -81,7 +81,7 @@ def render(data, result=None, multivariate_only=False):
             if st.button('Sınırlı D aramasını çalıştır',key='gt_search_run'):
                 st.session_state.pop('gt_search_result',None)
                 try:
-                    ranges={'p':[result['counts']['p']],**{f:list(range(2,n+1)) for f,n in upper.items()}}
+                    ranges={'p':[result['counts']['p']],**{f:list(range(1,n+1)) for f,n in upper.items()}}
                     st.session_state['gt_search_result']=ga.optimize_design(result,ranges,target,target,cost,budget=maxcost or None)
                 except ValueError as exc:st.error(str(exc))
             search=st.session_state.get('gt_search_result')

@@ -48,8 +48,8 @@ def exports(result, target, tables=None):
 
 def _levels(text):
     values = [int(s.strip()) for s in text.split(',')]
-    if not values or len(values) != len(set(values)) or any(n < 2 or n > 100 for n in values):
-        raise ValueError('D düzeyleri: virgülle ayrılmış, benzersiz 2–100 tamsayılar.')
+    if not values or len(values) != len(set(values)) or any(n < 1 or n > 100 for n in values):
+        raise ValueError('D düzeyleri: virgülle ayrılmış, benzersiz 1–100 tamsayılar.')
     return values
 
 

@@ -162,8 +162,9 @@ def d_study(result, scenarios):
     if set(scenarios) != set(counts) or scenarios.get('p') != [counts['p']]:
         raise ValueError('Yüzeyler aynı, birey sayısı sabit olmalıdır.')
     if any(not isinstance(v, list) or not v or len(v) != len(set(v)) or
-           any(type(x) is not int or not 2 <= x <= 100 for x in v) for v in scenarios.values()):
-        raise ValueError('D düzeyleri benzersiz 2–100 tamsayılar olmalıdır.')
+           any(type(x) is not int or not (2 if f == 'p' or isinstance(spec, dict) else 1) <= x <= 100
+               for x in v) for f, v in scenarios.items()):
+        raise ValueError('D düzeyleri benzersiz olmalıdır. Rastgele yüzeyler için 1–100, yapılandırılmış desen için 2–100 kullanın.')
     if np.prod([len(v) for v in scenarios.values()]) > 10000:
         raise ValueError('Arama sınırı: en çok 10000 senaryo.')
     rows = []
