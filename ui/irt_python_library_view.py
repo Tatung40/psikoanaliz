@@ -69,9 +69,10 @@ def _person_table(saved, responses, model, identifiers=None, method='EAP', *, sc
     else:
         from core.reproducible import public_call
         module='core.irt_polytomous_methods' if model in ('GRM','PCM','GPCM','NRM') else 'core.irt_binary_methods'
-        if module=='core.irt_binary_methods' and method in ('MAP','MLE'):
+        completed=method in ('MAP','MLE') or (method=='WLE' and (getattr(saved['outcome'],'masked_profile',None) or {}).get('outside'))
+        if module=='core.irt_binary_methods' and completed:
             module='core.irt_modal_completion'
-        elif module=='core.irt_polytomous_methods' and method in ('MAP','MLE'):
+        elif module=='core.irt_polytomous_methods' and completed:
             module='core.irt_polytomous_modal_completion'
         people=public_call(module,'person_scores',saved['outcome'],responses,
                           method=method,identifiers=identifiers)
@@ -237,10 +238,17 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
     if model in ('1PL','2PL') and partial:
         from ui.binary_coverage_view import declaration as declare_binary_population
         declare_binary_population(model,common_discrimination,solver_options,x.to_numpy())
+    natural=False
+    if estimation=="ML" and model in ("GRM","GPCM","2PL","3PL") and (precision or (partial and cfg.get("solver"))):
+        natural=st.checkbox("Kütüphanenin arama sınırları dışında da ara",key="natural_space_"+model)
+        if natural:
+            st.caption(essential("Model, veri ve olabilirlik değişmez. Eğim 0'dan büyük, eşik ve güçlük her değerde olabilir; 3PL tahmin parametresi 0 ile 1 arasında aranır. Sonuç, ikinci bir başlangıç ve daha ince düğümlerle doğrulanamazsa gösterilmez."))
     identity_hash=_data_fingerprint(data[[id_col]]) if id_col in data.columns else None
     key=(identity_hash,tuple(cols),_data_fingerprint(x),categories,tuple(labels),estimation,tuple(sorted(solver_options.items())),'nine-model-report-v2',common_discrimination)+(('multistart',) if multi else ())
     if precision:
         key+=("observed-binary-newton-louis-v1",)
+    if natural:
+        key+=("natural-space",)
     if partial or precision:
         from core.irt_masked_univariate import fingerprint as masked_fingerprint
         key+=('observed-response-v1',masked_fingerprint())
@@ -262,10 +270,10 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
                 multistart_result=None
                 if precision and model not in BINARY:
                     from core.reproducible import public_call
-                    outcome=public_call("core.irt_observed_polytomous","fit_numeric",x.to_numpy(),model,categories,list(cols))
+                    outcome=public_call("core.irt_observed_polytomous","fit_numeric",x.to_numpy(),model,categories,list(cols),natural=natural)
                 elif precision:
                     from core.reproducible import public_call
-                    outcome=public_call("core.irt_observed_binary","fit_numeric",x.to_numpy(),model,estimation,list(cols))
+                    outcome=public_call("core.irt_observed_binary","fit_numeric",x.to_numpy(),model,estimation,list(cols),natural=natural)
                 elif multi:
                     from core.reproducible import public_call
                     # 4PL: 8 multistart fits at the D4 setting (tol 1e-10) are too slow for an opt-in diagnostic; they run at
@@ -277,7 +285,7 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
                 elif partial:
                     from core.reproducible import public_call
                     if cfg.get("solver"):
-                        fit_kwargs["items"]=list(cols)
+                        fit_kwargs.update(items=list(cols),natural=natural)
                     outcome=public_call('core.irt_masked_univariate','fit_partial',x.to_numpy(),**fit_kwargs)
                 elif model in ('1PL','2PL') and estimation=='MAP':
                     from core.reproducible import public_call
@@ -889,6 +897,8 @@ def _numeric_outputs(saved,x,cols,ids,outputs,method):
             else parameter_table(out.fit,out.model,list(map(str,cols)),saved["key"][4]))
     report=LibraryReport(out.model,meta,parameters=params)
     st.info(essential("Sayısal doğruluk bu veride denetlendi. Madde eğriliği aralık kapsaması göstermez. Kişi puanı belirsizliği madde kestirimlerine koşulludur."))
+    if out.masked_profile.get("outside"):
+        st.warning(essential("En az bir parametre, kütüphanenin arama sınırları dışında kestirildi. Model ve olabilirlik aynıdır. Bu bölgede veri az bilgi taşır; standart hataları inceleyin."))
     if outputs["summary"]:
         st.dataframe(pd.DataFrame([meta]),hide_index=True)
     if outputs["parameters"]:
@@ -906,7 +916,7 @@ def _numeric_outputs(saved,x,cols,ids,outputs,method):
         else:
             st.warning(essential("Nominal toplam puan bu sayısal çözümde kullanılamaz. Seçilen yöntem değiştirilmedi."))
     _masked_outputs(saved,report,x,cols,people,method,ids)
-    if out.model=="2PL" and values.shape in ((700,9),(500,9)) and not out.masked_profile["partial"]:
+    if out.model=="2PL" and values.shape in ((700,9),(500,9)) and not out.masked_profile["partial"] and not out.masked_profile.get("natural"):
         import json
         packet=public_call("core.equating_link_uncertainty","sampling_packet",out,values,list(cols))
         record_displayed(packet)

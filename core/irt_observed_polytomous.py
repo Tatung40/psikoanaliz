@@ -12,9 +12,12 @@ from core.irt_joint_newton import NotSolved, ascend
 from core.polytomous_information import Marginal, Refusal, audit, coordinates, layout, require, terms
 
 VERSION = "observed-polytomous-newton-louis-v1"
+NATURAL_VERSION = VERSION + "+natural-space-1"     # separate label: outside the limits there is no coverage evidence
 SETTINGS = dict(max_iter=500, tol=1e-4, n_quadpts=61)
 MODELS = ("GRM", "PCM", "GPCM", "NRM")
 REGISTERED = (500, 8, 4)                  # masked historical profile keeps its own settings, evidence and code path
+NATURAL = ("GRM", "GPCM")                 # models with the optional search over a > 0 and every real threshold or step
+AGREE = 1e-3                              # frozen parameter and relative SE tolerance of the reference protocol
 MARGIN = 1e-4                             # unchanged wall margin of core.polytomous_information.physical
 REASONS = {
     "PROFILE": "Bu sayısal çözüm yalnız GRM, PCM, GPCM ve NRM için ML ile, 500 iterasyon, 0.0001 tolerans ve 61 düğümle kullanılabilir.",
@@ -22,6 +25,9 @@ REASONS = {
     "CATEGORY": "Her maddede tanımlı her kategoriden en az bir yanıt gerekir. Eksik kategori: ",
     "LIKELIHOOD": "Kütüphane olabilirliği ile gözlenen yanıtlardan hesaplanan olabilirlik uyuşmuyor.",
     "BOUNDARY": "İç nokta çözümü yok: bir parametre sınırda ya da eşikler çakışıyor. Madde: ",
+    "NATURAL": "Kütüphanenin arama sınırları dışında da doğrulanabilir bir ML çözümü bulunamadı; sonuç üretilmedi.",
+    "NODES": "Çözüm daha ince integral düğümleriyle doğrulanmadı; sonuç üretilmedi.",
+    "NATURAL_MODEL": "Sınır dışı arama yalnız GRM, GPCM, 2PL ve 3PL için ML ile kullanılabilir.",
     "STALL": "Ortak Newton çözümü durağan noktaya ulaşamadı; sonuç üretilmedi.",
     "AUDIT": "Gözlenen bilgi denetimi geçmedi; sonuç üretilmedi. Kod: ",
 }
@@ -31,8 +37,10 @@ def refuse(code, detail=""):
     raise ValueError(REASONS[code] + detail)
 
 
-def box(model, J, C):
+def box(model, J, C, natural=False):
     m = C - 1
+    if natural:
+        return np.tile(np.array([(0., np.inf)] + [(-np.inf, np.inf)] * m), (J, 1)).T
     row = ([(-5., 5.)] * m + [(-6., 6.)] * m if model == "NRM" else
            ([] if model == "PCM" else [(.1, 5.)]) + [(-6., 6.)] * m)
     return np.tile(np.array(row), (J, 1)).T
@@ -40,8 +48,8 @@ def box(model, J, C):
 
 class Engine(Marginal):
     """Adds the objective value to the existing score and Louis information."""
-    def __init__(self, x, model, C):
-        z, w = np.polynomial.hermite.hermgauss(61)
+    def __init__(self, x, model, C, nodes=61):
+        z, w = np.polynomial.hermite.hermgauss(nodes)
         super().__init__(x, model, C, z * np.sqrt(2), w / np.sqrt(np.pi))
         self.shape = (self.j, len(layout(model, C)))
 
@@ -80,13 +88,32 @@ def _parameters(model, v):
     return {field: v.copy()} if model == "PCM" else {"discrimination": v[:, 0].copy(), field: v[:, 1:].copy()}
 
 
-def fit_numeric(x, model, n_categories, items):
+def _confirm(e, x, v, lower, upper):
+    """Outside the library's limits: same maximum from a neutral start, and a GH61 solution that finer nodes repeat."""
+    neutral = np.tile(np.r_[1., np.linspace(-1., 1., e.c - 1)], e.j)
+    fine = Engine(x, e.model, e.c, 241)
+    try:
+        again = ascend(e, neutral, e.n, lower, upper, e.feasible)[0]
+        close = ascend(fine, v, e.n, lower, upper, e.feasible)[0]
+    except NotSolved:
+        refuse("NATURAL")
+    if np.max(abs(again - v)) > AGREE:
+        refuse("NATURAL")
+    se = [np.sqrt(np.diag(np.linalg.inv(engine(point, True)[2]))) for engine, point in ((e, v), (fine, close))]
+    if not (np.max(abs(close - v)) <= AGREE and np.max(abs(se[1] / se[0] - 1)) <= AGREE):
+        refuse("NODES")
+
+
+def fit_numeric(x, model, n_categories, items, natural=False):
+    """natural=True searches the model's own parameter space instead of the library's limits. Same likelihood and gates."""
     import dataclasses
     import mirt
     from core.irt_python_mirt_adapter import PythonMirtResult
     names = tuple(map(str, items)) if items is not None else None
     if version("mirt") != "1.2.0" or model not in MODELS:
         refuse("PROFILE")
+    if natural and model not in NATURAL:
+        refuse("NATURAL_MODEL")
     x = _check(x, model, n_categories, names)
     C = int(n_categories)
     fit = mirt.fit_mirt(x, model=model, n_categories=C, priors=None, compute_standard_errors=False, **SETTINGS)
@@ -97,7 +124,7 @@ def fit_numeric(x, model, n_categories, items):
     start = coordinates(model, fit.model.parameters)
     if fit.model.n_factors != 1 or fit.n_observations != len(x) or start.shape != e.shape or not np.isfinite(start).all():
         refuse("LIKELIHOOD")
-    lower, upper = box(model, x.shape[1], C)
+    lower, upper = box(model, x.shape[1], C, natural)
     owner = lambda index: ", ".join(dict.fromkeys(names[i // e.shape[1]] for i in index))
     if not e.feasible(start):
         refuse("BOUNDARY", owner(np.flatnonzero(np.diff(start[:, 1:]).min(1) <= MARGIN) * e.shape[1]))
@@ -107,7 +134,10 @@ def fit_numeric(x, model, n_categories, items):
     try:                                   # EM is only a start: the audit below, not EM's flag, decides convergence
         v, steps, _ = ascend(e, start.ravel(), len(x), lower + MARGIN, upper - MARGIN, e.feasible)
     except NotSolved as error:
-        refuse(error.code, owner(error.index) if error.code == "BOUNDARY" else "")
+        refuse("NATURAL" if natural and error.code == "STALL" else error.code,
+               owner(error.index) if error.code == "BOUNDARY" else "")
+    if natural:
+        _confirm(e, x, v, lower + MARGIN, upper - MARGIN)
     v = v.reshape(e.shape)
     ll = float(e(v.ravel())[0])
     try:
@@ -127,11 +157,17 @@ def fit_numeric(x, model, n_categories, items):
                                 aic=2 * v.size - 2 * ll, bic=v.size * np.log(len(x)) - 2 * ll, standard_errors={}, vcov=None,
                                 vcov_labels=None, se_method=None, refit_recipe=None, n_iterations=fit.n_iterations + steps,
                                 converged=True)
+    route = NATURAL_VERSION if natural else VERSION
     out = PythonMirtResult("python_mirt", model, *x.shape, C, fresh, estimation="ML",
-                           solver_settings=dict(SETTINGS, solver=VERSION), scientific_status="Numerical curvature only")
-    out.masked_profile = dict(case=model, common=False, steps=steps, solver=VERSION, partial=bool(np.isnan(x).any()),
+                           solver_settings=dict(SETTINGS, solver=route), scientific_status="Numerical curvature only")
+    out.masked_profile = dict(case=model, common=False, steps=steps, solver=route, partial=bool(np.isnan(x).any()),
                               names=names, em_converged=bool(fit.converged), gain=ll - float(before),
                               move=float(np.max(abs(v - start))))
+    if natural:
+        low, high = box(model, x.shape[1], C)
+        flat = v.ravel()
+        out.masked_profile.update(natural=True, outside=tuple(
+            names[i // e.shape[1]] for i in np.flatnonzero((flat <= low + MARGIN) | (flat >= high - MARGIN))))
     out.numeric_review = (rec["covariance"].tobytes(),
                           tuple((k, float(rec[k])) for k in ("LL", "score", "condition", "stability")))
     out.numeric_binding = _binding(out, x)
@@ -148,8 +184,9 @@ def _binding(out, x):
 
 def verified(out, x, items=None):
     profile = getattr(out, "masked_profile", None) or {}
-    if (profile.get("solver") != VERSION or not hasattr(out, "numeric_review")
-            or out.solver_settings != dict(SETTINGS, solver=VERSION) or out.numeric_binding != _binding(out, x)
+    route = NATURAL_VERSION if profile.get("natural") else VERSION
+    if (profile.get("solver") != route or not hasattr(out, "numeric_review")
+            or out.solver_settings != dict(SETTINGS, solver=route) or out.numeric_binding != _binding(out, x)
             or (items is not None and tuple(map(str, items)) != profile["names"])):
         raise ValueError("Sonuç, yanıtlar veya madde sırası bu sayısal çözümle eşleşmiyor.")
     return out.model
@@ -171,5 +208,6 @@ def tables(out, x, items):
     cov = pd.DataFrame(V, index=labels, columns=labels).rename_axis("Parametre").reset_index()
     return dict(tables={"Madde_Egrilik_SS": table, "Ortak_Kovaryans": cov},
                 metadata=dict(LogLik=r["LL"], LogPrior=0., Amaç=r["LL"], KKT_N=r["score"], Koşul=r["condition"],
-                              Kararlılık=r["stability"], Kestirim_yolu=VERSION, Newton=p["steps"],
-                              EM_yakınsadı=p["em_converged"], LogLik_artışı=p["gain"], GA_p="WITHHELD"))
+                              Kararlılık=r["stability"], Kestirim_yolu=p["solver"], Newton=p["steps"],
+                              EM_yakınsadı=p["em_converged"], LogLik_artışı=p["gain"], GA_p="WITHHELD",
+                              **({"Kütüphane_sınırı_dışı": ", ".join(dict.fromkeys(p["outside"]))} if p.get("outside") else {})))

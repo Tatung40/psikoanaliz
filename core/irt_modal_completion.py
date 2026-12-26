@@ -2,7 +2,7 @@
 import numpy as np
 from scipy.special import expit
 
-from core.irt_binary_methods import KKT_TOL, modal_diagnostics, person_scores as _native_scores
+from core.irt_binary_methods import KKT_TOL, _objective, modal_diagnostics, person_scores as _native_scores
 
 
 def unique_mode(p, y, t, map_score):
@@ -38,9 +38,23 @@ def unique_mode(p, y, t, map_score):
     return bool(np.all(upper < 0))
 
 
+def _global_wle(outcome, frame, x):
+    """Outside the library's limits a steep 3PL item can give the WLE objective several maxima. Keep only the highest."""
+    rows = np.flatnonzero(frame["Yetenek (θ)"].notna())
+    if len(rows):
+        use, own = x[rows], frame["Yetenek (θ)"].to_numpy(float)[rows]
+        value = _objective(outcome.fit.model, use, own, "WLE")
+        best = np.max([_objective(outcome.fit.model, use, np.full(len(rows), t), "WLE") for t in np.linspace(-6., 6., 513)], axis=0)
+        for k in rows[best > value + 1e-6]:
+            frame.loc[k, ["Yetenek (θ)", "SH (θ)", "KKT artık", "Durum"]] = [np.nan, np.nan, np.nan, "Birden çok yerel maksimum; WLE puanı gösterilmedi"]
+    return frame
+
+
 def person_scores(outcome, responses, *, method, identifiers=None):
     import mirt
     frame = _native_scores(outcome, responses, method=method, identifiers=identifiers)
+    if method == "WLE" and (getattr(outcome, "masked_profile", None) or {}).get("outside"):
+        return _global_wle(outcome, frame, np.asarray(responses, float))
     bad = np.flatnonzero(frame["Durum"].str.startswith("Durağanlık"))
     if method not in ("MLE", "MAP") or not len(bad):
         return frame

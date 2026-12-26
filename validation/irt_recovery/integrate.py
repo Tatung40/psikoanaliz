@@ -33,6 +33,21 @@ TEXT = {
         "The observed information check failed. No result was produced. Code: {0}"),
     "ui.irtrecovery.11": ("Sınır noktası: en az bir maddede c = 0. Kısıtlı ML nokta kestirimi doğrulandı. Sınırda olağan bilgi kuramı geçerli değildir; standart hata ve kovaryans verilmez.",
         "Boundary point: c = 0 for at least one item. The constrained ML point estimate was verified. Ordinary information theory does not hold at the boundary, so no standard errors or covariance are given."),
+    "ui.irtnatural.0": ("Kütüphanenin arama sınırları dışında da ara",
+        "Also search outside the library's limits"),
+    "ui.irtnatural.1": ("Model, veri ve olabilirlik değişmez. Eğim 0'dan büyük, eşik ve güçlük her değerde olabilir; 3PL tahmin parametresi 0 ile 1 arasında aranır. Sonuç, ikinci bir başlangıç ve daha ince düğümlerle doğrulanamazsa gösterilmez.",
+        "The model, data and likelihood do not change. Slopes can be any value above 0, thresholds and difficulties any value, and the 3PL guessing parameter is searched between 0 and 1. A result is shown only if a second start and finer nodes confirm it."),
+    "ui.irtnatural.2": ("En az bir parametre, kütüphanenin arama sınırları dışında kestirildi. Model ve olabilirlik aynıdır. Bu bölgede veri az bilgi taşır; standart hataları inceleyin.",
+        "At least one parameter was estimated outside the library's search limits. The model and likelihood are the same. The data carry little information in this region, so check the standard errors."),
+    "ui.irtnatural.3": ("Kütüphanenin arama sınırları dışında da doğrulanabilir bir ML çözümü bulunamadı; sonuç üretilmedi.",
+        "No verifiable ML solution was found outside the library's search limits either. No result was produced."),
+    "ui.irtnatural.4": ("Çözüm daha ince integral düğümleriyle doğrulanmadı; sonuç üretilmedi.",
+        "Finer integration nodes did not confirm the solution. No result was produced."),
+    "ui.irtnatural.5": ("Sınır dışı arama yalnız GRM, GPCM, 2PL ve 3PL için ML ile kullanılabilir.",
+        "The search outside the limits is available only for GRM, GPCM, 2PL and 3PL with ML."),
+    "ui.irtnatural.7": ("Kütüphane_sınırı_dışı", "Outside_library_limits"),
+    "ui.irtnatural.6": ("Birden çok yerel maksimum; WLE puanı gösterilmedi",
+        "Several local maxima; WLE score not shown"),
 }
 path = Path("ui/locales/release.json")
 catalog = json.loads(path.read_text(encoding="utf-8"))
@@ -41,6 +56,7 @@ for key, (tr, en) in TEXT.items():
     catalog[key] = {"tr": tr, "en": en}
 path.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 suite = Path("tests/pr_suite.txt")
-if "tests/test_irt_recovery.py" not in suite.read_text().split():
-    suite.write_text(suite.read_text().rstrip("\n") + "\ntests/test_irt_recovery.py\n")
+for test in ("tests/test_irt_recovery.py", "tests/test_irt_natural.py"):
+    if test not in suite.read_text().split():
+        suite.write_text(suite.read_text().rstrip("\n") + f"\n{test}\n")
 subprocess.run([sys.executable, "tools/inventory_reproducible.py"], check=True)

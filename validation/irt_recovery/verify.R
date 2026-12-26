@@ -35,6 +35,8 @@ jac=function(g,v,s=1e-4,lo=v*0-Inf){H=sapply(seq_along(v),function(i){e=v*0;e[i]
 for(n in if(length(arg)>1)arg[-1] else list.files(arg[1])){d=file.path(arg[1],n);if(!file.exists(file.path(d,"meta.json")))next
  M=jsonlite::fromJSON(file.path(d,"meta.json"));x=as.matrix(read.csv(file.path(d,"x"),header=FALSE));x[x<0]=NA;N=nrow(x);J=ncol(x);C=M$C;po=C>2
  m=if(po)polymodel(x,M$model,C)else binmodel(x,M$model,M$estimation=="MAP")
+ if(nzchar(Sys.getenv("NATURAL"))){if(po){m$lo=rep(c(1e-3,rep(-60,C-1)),J);m$hi=rep(c(60,rep(60,C-1)),J);if(!is.null(m$to)){m$ulo=rep(c(1e-3,-60,rep(-12,C-2)),J);m$uhi=rep(c(60,60,rep(4,C-2)),J)}}   # the model's own space, not the library's limits
+  else{k3=m$hi==.5;m$lo[m$lo==.1]=1e-3;m$lo[m$lo==-6]=-60;m$hi=ifelse(k3,.999,60)}}
  if(is.null(m$to)){m$to=identity;m$back=function(u,g)g;m$ust=m$st;m$ulo=m$lo;m$uhi=m$hi}
  gr=function(u)m$back(u,m$f(m$to(u))$g)
  if(n%in%c("1pl_fixed_map_350x6","grm_masked_120x5x3_blank"))cat("   earlier settings (no Hessian, rel.tol 1e-12):",nlminb(m$ust,function(u)-m$f(m$to(u))$o,function(u)-gr(u),lower=m$ulo,upper=m$uhi,control=list(eval.max=2000,iter.max=1000,rel.tol=1e-12))$message,"\n")
@@ -48,6 +50,7 @@ for(n in if(length(arg)>1)arg[-1] else list.files(arg[1])){d=file.path(arg[1],n)
  est=scan(file.path(d,"est"),quiet=TRUE);cat(sprintf("%-26s R code 0 (%s), score/N %.0e\n",n,o$message,max(abs(z$g[fr]))/N))
  cat(sprintf("   parameters %.1e  objective %.1e  logLik %.1e",max(abs(v-est)),abs(z$o-M$objective),abs(z$ll-M$LL)))
  cv=file.path(d,"cov");if(file.exists(cv)){V=as.matrix(read.csv(cv,header=FALSE));R=solve(I);s=sqrt(diag(R));cat(sprintf("  relative SE %.1e  covariance %.1e",max(abs(sqrt(diag(V))/s-1)),max(abs(V-R)/outer(s,s))))}else cat("  c = 0 for the same items:",identical(which(v==0),which(est==0)))
+ if(nzchar(Sys.getenv("POINTS_ONLY"))){cat("\n");next}
  # persons: pinned mirt at the Python point (EAP, WLE), exact base-R roots (MAP, MLE)
  X=as.matrix(read.csv(file.path(d,"people"),header=FALSE,na.strings="nan"));dd=as.data.frame(x);names(dd)=paste0("I",1:J)
  ty=if(po)switch(M$model,GRM="graded",NRM="nominal","gpcm")else if(M$model%in%c("3PL","4PL"))M$model else "2PL"

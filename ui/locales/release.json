@@ -498,5 +498,37 @@
   "ui.irtrecovery.11": {
     "tr": "Sınır noktası: en az bir maddede c = 0. Kısıtlı ML nokta kestirimi doğrulandı. Sınırda olağan bilgi kuramı geçerli değildir; standart hata ve kovaryans verilmez.",
     "en": "Boundary point: c = 0 for at least one item. The constrained ML point estimate was verified. Ordinary information theory does not hold at the boundary, so no standard errors or covariance are given."
+  },
+  "ui.irtnatural.0": {
+    "tr": "Kütüphanenin arama sınırları dışında da ara",
+    "en": "Also search outside the library's limits"
+  },
+  "ui.irtnatural.1": {
+    "tr": "Model, veri ve olabilirlik değişmez. Eğim 0'dan büyük, eşik ve güçlük her değerde olabilir; 3PL tahmin parametresi 0 ile 1 arasında aranır. Sonuç, ikinci bir başlangıç ve daha ince düğümlerle doğrulanamazsa gösterilmez.",
+    "en": "The model, data and likelihood do not change. Slopes can be any value above 0, thresholds and difficulties any value, and the 3PL guessing parameter is searched between 0 and 1. A result is shown only if a second start and finer nodes confirm it."
+  },
+  "ui.irtnatural.2": {
+    "tr": "En az bir parametre, kütüphanenin arama sınırları dışında kestirildi. Model ve olabilirlik aynıdır. Bu bölgede veri az bilgi taşır; standart hataları inceleyin.",
+    "en": "At least one parameter was estimated outside the library's search limits. The model and likelihood are the same. The data carry little information in this region, so check the standard errors."
+  },
+  "ui.irtnatural.3": {
+    "tr": "Kütüphanenin arama sınırları dışında da doğrulanabilir bir ML çözümü bulunamadı; sonuç üretilmedi.",
+    "en": "No verifiable ML solution was found outside the library's search limits either. No result was produced."
+  },
+  "ui.irtnatural.4": {
+    "tr": "Çözüm daha ince integral düğümleriyle doğrulanmadı; sonuç üretilmedi.",
+    "en": "Finer integration nodes did not confirm the solution. No result was produced."
+  },
+  "ui.irtnatural.5": {
+    "tr": "Sınır dışı arama yalnız GRM, GPCM, 2PL ve 3PL için ML ile kullanılabilir.",
+    "en": "The search outside the limits is available only for GRM, GPCM, 2PL and 3PL with ML."
+  },
+  "ui.irtnatural.7": {
+    "tr": "Kütüphane_sınırı_dışı",
+    "en": "Outside_library_limits"
+  },
+  "ui.irtnatural.6": {
+    "tr": "Birden çok yerel maksimum; WLE puanı gösterilmedi",
+    "en": "Several local maxima; WLE score not shown"
   }
 }

@@ -15,6 +15,9 @@ KKT_TOL = 1e-5                                       # the existing limit of cor
 def person_scores(outcome, responses, *, method, identifiers=None):
     import mirt
     frame = _native_scores(outcome, responses, method=method, identifiers=identifiers)
+    if method == "WLE" and (getattr(outcome, "masked_profile", None) or {}).get("outside"):
+        from core.irt_modal_completion import _global_wle
+        return _global_wle(outcome, frame, np.asarray(responses, float))
     if method not in ("MAP", "MLE"):
         return frame
     bad = np.flatnonzero(frame["Durum"].str.startswith("Durağanlık"))
