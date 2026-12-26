@@ -111,7 +111,7 @@ def render(data, result=None, multivariate_only=False):
 
 
 def _multivariate(data):
-    st.subheader('Çok değişkenli G — doğrulanmış MV-REML')
+    st.subheader('Çok değişkenli G — deneysel MV-REML')
     st.warning('Deneysel çapraz birey × yüzey REML. En fazla 256 gözlenen puan, 2–5 boyut. Yalnız kovaryans; G/Phi ve GA yok.')
     selected={}
     cols=list(data.columns)

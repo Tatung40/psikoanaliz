@@ -56,7 +56,7 @@ def _levels(text):
 @capture_view
 def render(data, item_cols=()):
     st.header(PAGE)
-    st.caption('Tek değişkenli: R lme4 REML · Çok değişkenli: doğrulanmış MV-REML · Genel sertifika değildir')
+    st.caption('Tek değişkenli: R lme4 REML · Çok değişkenli: deneysel MV-REML · Genel sertifika değildir')
     tabs = st.tabs(['Veri ve Desen', 'G Çalışması', 'Varyans Bileşenleri',
                     'D Çalışması', 'Grafikler', 'Akademik Rapor', 'Gelişmiş Çalışmalar'])
     with tabs[0]:
