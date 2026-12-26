@@ -63,3 +63,12 @@ def test_single_facet():
     for bad in (0, False, 1.5, 101):
         with pytest.raises(ValueError):
             d_study(a, {"p": [25], "r": [bad]})
+
+
+def test_cut_adjusts_distance_only():
+    from core.generalizability_advanced import phi_cut
+    assert phi_cut(1, .25, 3, 3) == .8
+    assert phi_cut(1, .25, 3, 3, .25) == .75
+    for x in (1, 2, -1, float("nan")):
+        with pytest.raises(ValueError):
+            phi_cut(1, .25, 3, 3, x)

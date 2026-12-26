@@ -98,6 +98,14 @@ def render(data, result=None, multivariate_only=False):
                 mean=result['settings'].get('model_mean',result['settings'].get('library_input',{}).get('center'))
                 row=result['errors'].iloc[0]
                 st.metric('Phi-cut (kare kayıp)',f"{ga.phi_cut(row.universe,row.absolute_error,mean,cut):.6f}")
+                spread = result["settings"].get("model_mean_variance")
+                if spread is not None:
+                    try:
+                        adjusted = ga.phi_cut(row.universe, row.absolute_error, mean, cut, spread)
+                        st.metric("Phi-cut (ortalama varyansı düzeltmesi)", f"{adjusted:.6f}")
+                    except ValueError as exc:
+                        st.caption(str(exc))
+                    st.caption("İlk değer doğrudan kestirimdir. Düzeltme yalnız kareli uzaklığa uygulanır. Oranın yansızlığı garanti edilmez.")
                 st.caption('Standart Phi veya sınıflama doğruluğu değildir; beklenen kareli kesim uzaklığı oranıdır. Parametre GA üretmez.')
     return
 

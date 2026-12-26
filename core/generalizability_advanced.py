@@ -260,6 +260,8 @@ def analyze(data, design, columns, score, scenarios=None, engine='auto', fixed_f
                 'model_mean': diagnostics['intercept']*scale+center,
                 'seed': 'Not applicable: deterministic REML', 'convergence': diagnostics,
                 'r_script_sha256': hashlib.sha256((ROOT/'scripts/gtheory_reml.R').read_bytes()).hexdigest()}
+    if not isinstance(design, dict) and (valid or boundary["passed"]):
+        settings["model_mean_variance"] = diagnostics["intercept_variance"]*scale**2
     settings['boundary_variance_audit'] = boundary
     if isinstance(design,dict):
         settings.update(design_plan=validation['plan'],fixed_facets=validation['plan']['fixed'],
@@ -321,11 +323,14 @@ def optimize_design(result, scenarios, target_g=.8, target_phi=.8, event_cost=1.
                          'facet_costs':costs,'budget':budget,'scope':'Only enumerated balanced D targets; no fit rerun'}}
 
 
-def phi_cut(universe, absolute_error, mean, cut):
-    values = np.array([universe, absolute_error, mean, cut], float)
-    if not np.isfinite(values).all() or universe <= 0 or absolute_error < 0:
+def phi_cut(universe, absolute_error, mean, cut, mean_variance=0.):
+    """Optional estimated-mean adjustment to the squared distance only."""
+    values = np.array([universe, absolute_error, mean, cut, mean_variance], float)
+    if not np.isfinite(values).all() or universe <= 0 or absolute_error < 0 or mean_variance < 0:
         raise ValueError('Phi-cut için geçerli varyans, ortalama ve kesim gerekir.')
-    numerator = universe+(mean-cut)**2
+    numerator = universe+(mean-cut)**2-mean_variance
+    if numerator <= 0:
+        raise ValueError("Düzeltilmiş pay pozitif olmadığı için Phi-cut hesaplanamadı.")
     return numerator/(numerator+absolute_error)
 
 
