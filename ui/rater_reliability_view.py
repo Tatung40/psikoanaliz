@@ -26,7 +26,8 @@ def eligible(ids, status):
 
 
 def _csv(df):
-    return df.to_csv(index=False).encode("utf-8-sig")
+    from reports.irt_b14_report import spreadsheet_frame
+    return spreadsheet_frame(df).to_csv(index=False).encode("utf-8-sig")
 
 
 def _read(upload):
@@ -195,9 +196,10 @@ def _exports(results, data, cfg):
                                             for a, b in o["shown"].items() if a not in ("mean", "difference")}}
                             for k, o in results.items()])
     xbuf = io.BytesIO()
-    with pd.ExcelWriter(xbuf) as w:
-        t.to_excel(w, sheet_name="Bulgular", index=False); details.to_excel(w, sheet_name="Ayrinti", index=False)
-        pd.DataFrame([R.summary(data)]).to_excel(w, sheet_name="Veri_Yapisi", index=False)
+    from reports.irt_b14_report import spreadsheet_frame
+    with pd.ExcelWriter(xbuf, engine="openpyxl") as w:
+        for name, table in (("Bulgular", t), ("Ayrinti", details), ("Veri_Yapisi", pd.DataFrame([R.summary(data)]))):
+            spreadsheet_frame(table).to_excel(w, sheet_name=name, index=False)
     config = {"config": cfg, "methods": list(results), "source": st.session_state.get("rr_source"), "versions": R.versions(),
               "evidence": "validation/rater_reliability/evidence.json"}
     files = {"bulgular.csv": _csv(t), "ayrinti.csv": _csv(details), "bulgular.xlsx": xbuf.getvalue(),
