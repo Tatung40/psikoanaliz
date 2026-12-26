@@ -546,5 +546,125 @@
   "ui.irtnatural.11": {
     "tr": "Madde_Kestirimleri — CSV",
     "en": "Item estimates — CSV"
+  },
+  "ui.personmodes.0": {
+    "tr": "Eksik yanıt deseninin yeteneğe bağlı olmadığını beyan ediyorum",
+    "en": "I declare that which responses are missing does not depend on ability"
+  },
+  "ui.personmodes.1": {
+    "tr": "Aynı gözlenen toplam puanda, hangi maddelerin eksik olduğu yeteneğe bağlı olmamalıdır. Bu koşul veriden sınanamaz. SH sütunu sonsal standart sapmadır, örnekleme standart hatası değildir.",
+    "en": "At the same observed total score, which items are missing must not depend on ability. The data cannot test this condition. The SE column is a posterior standard deviation, not a sampling standard error."
+  },
+  "ui.personmodes.2": {
+    "tr": "Kişi çözümünün varlığını ve tekliğini denetle",
+    "en": "Check that the person solution exists and is unique"
+  },
+  "ui.personmodes.3": {
+    "tr": "Puanlar değişmez. Denetim sütunları tabloya ve dosyalara eklenir. Madde parametreleri bilinen kabul edilir. Güven aralığı üretilmez.",
+    "en": "Scores do not change. The check columns are added to the table and the files. Item parameters are treated as known. No confidence interval is produced."
+  },
+  "ui.personmodes.4": {
+    "tr": "Eksiklik beyanı",
+    "en": "Missingness declaration"
+  },
+  "ui.personmodes.5": {
+    "tr": "Eksik yanıt deseni yeteneğe bağlı değil (kullanıcı beyanı)",
+    "en": "Missing-response pattern does not depend on ability (declared by the user)"
+  },
+  "ui.personmodes.6": {
+    "tr": "MLE sınıfı",
+    "en": "MLE class"
+  },
+  "ui.personmodes.7": {
+    "tr": "MLE θ (sınırsız)",
+    "en": "MLE θ (unbounded)"
+  },
+  "ui.personmodes.8": {
+    "tr": "MLE SH (sınırsız)",
+    "en": "MLE SE (unbounded)"
+  },
+  "ui.personmodes.9": {
+    "tr": "WLE mod denetimi",
+    "en": "WLE mode check"
+  },
+  "ui.personmodes.10": {
+    "tr": "WLE θ (doğrulanmış)",
+    "en": "WLE θ (certified)"
+  },
+  "ui.personmodes.11": {
+    "tr": "WLE SH (doğrulanmış)",
+    "en": "WLE SE (certified)"
+  },
+  "ui.personmodes.12": {
+    "tr": "WLE konum hatası sınırı",
+    "en": "WLE location error bound"
+  },
+  "ui.personmodes.13": {
+    "tr": "Sonlu ve tek",
+    "en": "Finite and unique"
+  },
+  "ui.personmodes.14": {
+    "tr": "Sonlu; arama sınırı dışında",
+    "en": "Finite; outside the search bounds"
+  },
+  "ui.personmodes.15": {
+    "tr": "Sonlu MLE yok (−∞)",
+    "en": "No finite MLE (−∞)"
+  },
+  "ui.personmodes.16": {
+    "tr": "Sonlu MLE yok (+∞)",
+    "en": "No finite MLE (+∞)"
+  },
+  "ui.personmodes.17": {
+    "tr": "Tanımlanamaz",
+    "en": "Not identifiable"
+  },
+  "ui.personmodes.18": {
+    "tr": "Yanıt yok",
+    "en": "No response"
+  },
+  "ui.personmodes.19": {
+    "tr": "Çözülemedi",
+    "en": "Unresolved"
+  },
+  "ui.personmodes.20": {
+    "tr": "Tek en büyük değer doğrulandı",
+    "en": "Unique maximum verified"
+  },
+  "ui.personmodes.21": {
+    "tr": "Daha yüksek bir değer var",
+    "en": "A higher value exists"
+  },
+  "ui.personmodes.22": {
+    "tr": "Arama sınırında",
+    "en": "At the search bound"
+  },
+  "ui.personmodes.23": {
+    "tr": "Eşit veya ayırt edilemeyen değerler",
+    "en": "Tied or indistinguishable values"
+  },
+  "ui.personmodes.24": {
+    "tr": "Durağan nokta değil",
+    "en": "Not a stationary point"
+  },
+  "ui.personmodes.25": {
+    "tr": "En büyük değer değil",
+    "en": "Not a maximum"
+  },
+  "ui.personmodes.26": {
+    "tr": "Bilgi yok",
+    "en": "No information"
+  },
+  "ui.personmodes.27": {
+    "tr": "Puan yok",
+    "en": "No score"
+  },
+  "ui.personmodes.28": {
+    "tr": "Bu model ve yöntem için kişi çözümü tanılaması yok.",
+    "en": "This model and method have no person-solution check."
+  },
+  "ui.personmodes.differs": {
+    "tr": "Raporlanan puan gerçek MLE değildir",
+    "en": "The reported score is not the true MLE"
   }
 }

@@ -119,7 +119,7 @@ def certify_wle(slopes, intercepts, responses, theta, bounds=BOUNDS, max_cells=2
     else:
         return fail("tied_or_unresolved")
     loss = (D ** 2).sum() / 4 + (D ** 2).max() / 4         # f'' >= -loss everywhere
-    fuzz = 1e-10 * (1 + abs(top) + np.abs(b).sum() + 6 * np.abs(a).sum())
+    fuzz = 1e-10 * (1 + abs(top) + np.abs(b).sum() + max(map(abs, bounds)) * np.abs(a).sum())
     if fuzz >= GAP / 4:
         return fail("tied_or_unresolved")
     limit = top - GAP
