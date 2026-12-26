@@ -690,5 +690,41 @@
   "ui.exactpersons.5": {
     "tr": "Kesin olabilirlikte arama sınırları içinde doğrulanmış çözüm yok; puan bastırıldı",
     "en": "No verified solution inside the search bounds under the exact likelihood; score withheld"
+  },
+  "ui.binarymodes.0": {
+    "tr": "Hesaplandı; madde kestirimlerine koşullu (kesin olabilirlikle)",
+    "en": "Computed; conditional on item estimates (exact likelihood)"
+  },
+  "ui.binarymodes.1": {
+    "tr": "En yüksek değer arama sınırında; puan bastırıldı",
+    "en": "Highest value is at the search bound; score withheld"
+  },
+  "ui.binarymodes.2": {
+    "tr": "Birden çok en yüksek değer; puan bastırıldı",
+    "en": "Several equally high maxima; score withheld"
+  },
+  "ui.binarymodes.3": {
+    "tr": "Tek en yüksek değer kanıtlanamadı; puan bastırıldı",
+    "en": "A single highest value could not be proved; score withheld"
+  },
+  "ui.binarymodes.4": {
+    "tr": "Yanıtlar yetenek hakkında bilgi taşımıyor; puan bastırıldı",
+    "en": "The responses carry no information about ability; score withheld"
+  },
+  "ui.binarymodes.5": {
+    "tr": "EAP (yamuk kuralı; GH241/GH481 uyuşmadı, kanıtlanmış hata sınırı)",
+    "en": "EAP (trapezoidal rule; GH241/GH481 disagreed, proved error bound)"
+  },
+  "ui.binarymodes.6": {
+    "tr": "Kişi quadrature denetimi geçmedi: kanıtlanmış hata sınırı 1e-6 altında değil; çıktı kapalı.",
+    "en": "Person quadrature check failed: the proved error bound is not below 1e-6; output withheld."
+  },
+  "ui.binarymodes.7": {
+    "tr": "GH241 koşullu posterior (GH121/GH481 denetimli; ikili modellerde uyuşmazsa hata sınırı kanıtlanmış yamuk kuralı); kişi kapsaması NOT CERTIFIED.",
+    "en": "GH241 conditional posterior (checked with GH121/GH481; for binary models a trapezoidal rule with a proved error bound if they disagree); person coverage is NOT CERTIFIED."
+  },
+  "ui.binarymodes.8": {
+    "tr": "Eksiksiz yanıt gerekir.",
+    "en": "Complete responses are required."
   }
 }

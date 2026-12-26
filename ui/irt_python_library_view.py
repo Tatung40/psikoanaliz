@@ -70,7 +70,12 @@ def _person_table(saved, responses, model, identifiers=None, method='EAP', *, sc
         from core.reproducible import public_call
         people=public_call('core.irt_masked_univariate','observed_EAP',saved['outcome'],responses,identifiers=identifiers)
     elif method=='EAP':
-        people=binary_person_abilities(saved['outcome'],responses,identifiers=identifiers)
+        try:
+            people=binary_person_abilities(saved['outcome'],responses,identifiers=identifiers)
+        except ValueError as error:
+            if model not in ('1PL','2PL','3PL','4PL') or not str(error).startswith('Kişi quadrature denetimi geçmedi'):raise
+            from core.reproducible import public_call
+            people=public_call('core.irt_binary_modes','posterior_scores',saved['outcome'],responses,identifiers=identifiers)
     else:
         from core.reproducible import public_call
         module='core.irt_polytomous_methods' if model in ('GRM','PCM','GPCM','NRM') else 'core.irt_binary_methods'
@@ -83,6 +88,8 @@ def _person_table(saved, responses, model, identifiers=None, method='EAP', *, sc
             module='core.irt_polytomous_modal_completion'
         people=public_call(module,'person_scores',saved['outcome'],responses,
                           method=method,identifiers=identifiers,**(dict(noninformative_mask_declared=True) if options.get('mask_declared') else {}))
+        if model in ('1PL','2PL','3PL','4PL') and method in ('MLE','MAP','WLE'):
+            people=public_call('core.irt_binary_modes','verified',people,saved['outcome'],responses,method)
     if options.get('modes'):
         from core.reproducible import public_call
         people=public_call('core.irt_person_modes','attach',people,saved['outcome'],responses,method)
@@ -450,7 +457,7 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
         st.download_button('Madde parametreleri — CSV',_csv(report.parameters),f'{model}_parameters.csv','text/csv',key=f'python_mirt_parameters_csv_{model}',on_click='ignore')
         st.caption('a: ayırt edicilik; b: güçlük/eşik/adım. c/d: alt/üst asimptot. NRM A/D: kategori eğimi/kesişimi; kategori0 referans. SH/GA bu ortak tabloda üretilmez.')
     if outputs['persons']:st.markdown('### Birey Yetenek Kestirimleri (θ)'+(' — '+person_method if person_method!='EAP' else ''))
-    if outputs['persons'] and person_method=='EAP':st.caption('N(0,1) EAP; SH(θ) posterior SS’dir, bilgi SEM’i değildir. '+('Rasch: desteklenen mirt.fscores GH61 API.' if model=='Rasch' else 'GH241 koşullu posterior (GH121/GH481 denetimli); kişi kapsaması NOT CERTIFIED.' if model in ('1PL','2PL','3PL','4PL','GRM','PCM','GPCM','NRM') else '161 noktalı [-4,4] ızgara.'))
+    if outputs['persons'] and person_method=='EAP':st.caption('N(0,1) EAP; SH(θ) posterior SS’dir, bilgi SEM’i değildir. '+('Rasch: desteklenen mirt.fscores GH61 API.' if model=='Rasch' else 'GH241 koşullu posterior (GH121/GH481 denetimli; ikili modellerde uyuşmazsa hata sınırı kanıtlanmış yamuk kuralı); kişi kapsaması NOT CERTIFIED.' if model in ('1PL','2PL','3PL','4PL','GRM','PCM','GPCM','NRM') else '161 noktalı [-4,4] ızgara.'))
     if outputs['persons'] and (report.metadata.get('Yakınsama') is not True or report.errors):
         st.warning('Yakınsama veya rapor hatası nedeniyle kişi kestirimleri kesin sonuç olarak sunulmaz.')
     elif outputs['persons'] and not report.curves.empty:
