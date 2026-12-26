@@ -1,0 +1,187 @@
+{"case": "archive_9", "sha256": "e7722c0c9309d2b70d92d8c112c1424dd6d79f131a3bd330789e2712eac7b9f8", "retained": "grm_masked_refused_seed9", "result": "interior"}
+{"case": "archive_14", "sha256": "a780074362bc62c53ccb66e7c8f7d46e2922f7432be2e107de41624abd8447c8", "result": "interior", "cpu": 0.25, "peak_bytes": 143151104}
+{"case": "archive_21", "sha256": "c09c6cae35673ceaf9da32088339986713550e57711613c5cd18cd17f3e1dfae", "result": "interior", "cpu": 0.09375, "peak_bytes": 143499264}
+{"case": "archive_48", "sha256": "fe8b556e2326da4f89522a7f5b45db27afb31b4ae6566ea396795e41dca355ec", "result": "interior", "cpu": 0.140625, "peak_bytes": 143781888}
+{"case": "archive_52", "sha256": "193e095acbbb886affba988650a3e966620a67f477d01fd19092cb4973e483b8", "result": "interior", "cpu": 0.21875, "peak_bytes": 143835136}
+{"case": "archive_82", "sha256": "f5d94b30161795587c829759dcf3011b2ce3a8a375743e1045732439e8cc67ae", "result": "refused", "reason": "İç nokta çözümü yok: bir parametre sınırda ya da eşikler çakışıyor. Madde: I0", "cpu": 0.078125, "peak_bytes": 143839232}
+{"case": "archive_94", "sha256": "c36ce03aff54a417f264d61ca13b25a6a65f5b2df1fde684a8f23e50cba325a9", "result": "interior", "cpu": 0.203125, "peak_bytes": 143888384}
+{"case": "archive_141", "sha256": "f7c242509f48780090143609a7c15755e91e6b754df359af8c1ad8edee056009", "result": "refused", "reason": "İç nokta çözümü yok: bir parametre sınırda ya da eşikler çakışıyor. Madde: I0", "cpu": 0.09375, "peak_bytes": 143888384}
+{"case": "archive_187", "sha256": "0d18b197c003286081f42d58d03f768f1395eaaa641320780fd91633e52dc375", "result": "interior", "cpu": 0.15625, "peak_bytes": 143900672}
+{"case": "archive_243", "sha256": "5e221dc3595b6d50c47fa5819421eee84cc40de8c2b4c275862ecd1a57b87f5f", "result": "refused", "reason": "İç nokta çözümü yok: bir parametre sınırda ya da eşikler çakışıyor. Madde: I0", "cpu": 0.078125, "peak_bytes": 143921152}
+{"case": "archive_245", "sha256": "93d992e29ddc46e0d9196d8c8f16bb45352fad059fcb5a077993155399c9fbdd", "result": "interior", "cpu": 0.25, "peak_bytes": 143933440}
+{"case": "archive_262", "sha256": "1989d0e52e3cd4b95233cd03c2690f2472e18c5d00f6cb858c380b8779966696", "result": "interior", "cpu": 0.1875, "peak_bytes": 143933440}
+{"case": "archive_322", "sha256": "83b9696868962c4e66bb9cc9af346ae8540a1eb9a08f6030ba9a3857f392795b", "result": "refused", "reason": "İç nokta çözümü yok: bir parametre sınırda ya da eşikler çakışıyor. Madde: I0", "cpu": 0.03125, "peak_bytes": 143933440}
+{"case": "archive_333", "sha256": "f0491e84c67c880ea21d1b2b4afcf891700cfe6a6a703f75deccc3339ef06f6b", "result": "interior", "cpu": 0.15625, "peak_bytes": 143945728}
+{"case": "archive_345", "sha256": "97abed0d9a686fca46c949388d4b37c0989f5696179e89a2c35e2f0dec803e80", "result": "interior", "cpu": 0.1875, "peak_bytes": 143958016}
+{"case": "archive_355", "sha256": "3e42c32385bd9afb5e4e0bf2bfd4cad688d9148af913178bca74f6f0f3efd6ca", "result": "interior", "cpu": 0.203125, "peak_bytes": 143958016}
+{"case": "archive_382", "sha256": "c91a39adfc5ddf206daf9e417fea2364b6f2177401f78c915bfcabb434d17650", "result": "interior", "cpu": 0.1875, "peak_bytes": 143958016}
+{"case": "archive_428", "sha256": "922227a3e44fa75398c624150886c170b375a24f5a7c5f1c4f153a9ab1c32263", "result": "interior", "cpu": 0.140625, "peak_bytes": 143958016}
+{"case": "archive_467", "sha256": "a37e3051ed21bb4f6615a86eb9562eb2ea3073adc207c23d6b4fafacd3fc04a7", "result": "interior", "cpu": 0.203125, "peak_bytes": 143958016}
+{"case": "archive_503", "sha256": "51d6fe50c02a2cc5ace88f073e1fe9cecce772435bcaa86c2e8d2c01985fdf4f", "result": "interior", "cpu": 0.203125, "peak_bytes": 143962112}
+{"case": "archive_560", "sha256": "5199e1730273812375e97e61fa237ad8707a5061d5533b549a685675385845f2", "result": "interior", "cpu": 0.171875, "peak_bytes": 143962112}
+{"case": "archive_628", "sha256": "7557deead5a7748e385c58ee1c7466250259aa493609a8cef9e928311df9c5b0", "result": "interior", "cpu": 0.203125, "peak_bytes": 143962112}
+{"case": "archive_638", "sha256": "f25abf32a8b258491e41583af3d26ab9f221591b2a31009a4b7a4f833ca8f959", "result": "interior", "cpu": 0.1875, "peak_bytes": 143962112}
+{"case": "archive_713", "sha256": "1f10a3ba709413928e427aefd65cd1bc7990bb6ec1a8ca7d1f18ca3954ed255f", "result": "interior", "cpu": 0.203125, "peak_bytes": 143966208}
+{"case": "archive_724", "sha256": "fd8ccbcffa0f62317c4f14cb77c1f0f72775ee58e8df15a2d98edc56dddbd831", "result": "interior", "cpu": 0.140625, "peak_bytes": 143966208}
+{"case": "archive_773", "sha256": "d8104ac461d0c3bdcbdf109a1260c367cd06aa49d00c0aee840e1b136520e2a0", "result": "interior", "cpu": 0.140625, "peak_bytes": 143978496}
+{"case": "archive_857", "sha256": "5053ba8e1c5e081c5a757ef714aa66ff9b529fb6d56ad0a43b0fb2897a3e2008", "result": "interior", "cpu": 0.1875, "peak_bytes": 143978496}
+{"case": "archive_940", "sha256": "5a319edd374748a99f1eec909fe2ba7ab9de3547f91bd8ae863a787dd6efc8f6", "result": "interior", "cpu": 0.140625, "peak_bytes": 143978496}
+{"case": "archive_954", "sha256": "93d8fd6743ada388f094d7a984ede58cf3a94ded50d49459fe92a90fa2872ab9", "result": "interior", "cpu": 0.234375, "peak_bytes": 143978496}
+{"case": "archive_982", "sha256": "a7dab34046f3eccc280f0e3d86c4f4b382bc30a92397cda824a779d2c1dbd73a", "result": "interior", "cpu": 0.265625, "peak_bytes": 143978496}
+{"case": "archive_1024", "sha256": "54b3d401846863e619cc9904cc9bd18c4abfadc568f3d310f30e510a5eca3fbc", "result": "interior", "cpu": 0.5625, "peak_bytes": 143978496}
+{"case": "archive_1086", "sha256": "1a797484d7a20c02ac4514e0a3b554a11dc9d2a1bcdf95b13cd329c64964a6f9", "result": "interior", "cpu": 0.453125, "peak_bytes": 143978496}
+{"case": "archive_1113", "sha256": "5b9aab145a29c49ce641b7af4bd73e3c2d1b0ec930c6134a4eb9058a52a9c2f4", "result": "interior", "cpu": 0.15625, "peak_bytes": 143978496}
+{"case": "archive_1145", "sha256": "446cb0bf7e9b6aeeee3e2c10b032ecaf4eaa66b1a1bd8a5ef39b7c2b67c66c04", "result": "refused", "reason": "İç nokta çözümü yok: bir parametre sınırda ya da eşikler çakışıyor. Madde: I0", "cpu": 0.15625, "peak_bytes": 143978496}
+{"case": "archive_1183", "sha256": "71c0d62082fc4c74a9590bd0e4823319329366e091eec2ce8e9e0e525ddeb63b", "result": "refused", "reason": "İç nokta çözümü yok: bir parametre sınırda ya da eşikler çakışıyor. Madde: I0", "cpu": 0.0625, "peak_bytes": 143978496}
+{"case": "archive_1196", "sha256": "0d42c61fc548f4316205845f39e17c4b4246d8dd3b8ce35244cde6571260421f", "result": "interior", "cpu": 0.171875, "peak_bytes": 143978496}
+{"case": "archive_1208", "sha256": "911c4e45c98295e9ff9495a64f320a7f15c6662e641fb8fae44ba950c0e8a557", "result": "interior", "cpu": 0.15625, "peak_bytes": 143978496}
+{"case": "archive_1256", "sha256": "7373fd4b700faef261b001e34b8258553831dd08fdd6fc438fd2dd3781b92218", "result": "interior", "cpu": 0.09375, "peak_bytes": 143978496}
+{"case": "archive_1279", "sha256": "c76eb062df58fa27a9f8a1f1ec0a8f446f524877da004b454316c9323995ed8d", "result": "interior", "cpu": 0.203125, "peak_bytes": 143978496}
+{"case": "archive_1321", "sha256": "3ab9a2646c3edf66e70b8523c0113872771ac6412bbe4038fb7b84206efb34e7", "result": "interior", "cpu": 0.15625, "peak_bytes": 143978496}
+{"case": "archive_1366", "sha256": "3f2d9925bb5ffb8faf784354bcd5424a422207864c44875f1e56e9576d8fa29a", "result": "interior", "cpu": 0.21875, "peak_bytes": 143978496}
+{"case": "archive_1398", "sha256": "330d4090effbf0112c3a7477aa1e7b9fb29f0ec312a9074562874d1f5f776bf9", "result": "interior", "cpu": 0.203125, "peak_bytes": 143978496}
+{"case": "archive_1441", "sha256": "0205f6d239688510ed83401d864c4b703b4d02721b5d7237fce564b7cc8dc862", "result": "interior", "cpu": 0.203125, "peak_bytes": 143978496}
+{"case": "archive_1465", "sha256": "37e19c0cfa209ca90088ec4455a79617bfbccd9441d0e136cb2071a5f34327b6", "result": "interior", "cpu": 0.171875, "peak_bytes": 143978496}
+{"case": "archive_1510", "sha256": "07ca52116eb604a6f87ceffd6ce5d7446da21aff6a5967a26ce0f03d15c71885", "result": "interior", "cpu": 0.15625, "peak_bytes": 143978496}
+{"case": "archive_1512", "sha256": "a959cb62fa6c19c26bd9961e90d79f9306afbb18d718c807675934a6c45d8808", "result": "interior", "cpu": 0.171875, "peak_bytes": 143978496}
+{"case": "archive_1609", "sha256": "8a70fa710eb0a24e00b623a0c2a1c0d2a467d50051857b567374bd72fdf41d2a", "result": "interior", "cpu": 0.203125, "peak_bytes": 143978496}
+{"case": "archive_1711", "sha256": "df701efa35aa02b9d0b65b23eaa2305d59d2d45fcc92c4a7500c7637a9cc49b6", "result": "interior", "cpu": 0.203125, "peak_bytes": 143978496}
+{"case": "archive_1737", "sha256": "49df1787511b2c16eb4af84e968f362d206604f4e950779f3c3ac0417b735095", "result": "interior", "cpu": 0.15625, "peak_bytes": 143978496}
+{"case": "archive_1785", "sha256": "769f9da63e4042f6a033be73677005de7035a0d8436a614b26bcb442cdeff6b8", "result": "interior", "cpu": 0.171875, "peak_bytes": 143978496}
+{"case": "archive_1794", "sha256": "b63a4ada474fc9ad460bdc10ac995bb8943f3633f549b0b5710708eec164714e", "result": "interior", "cpu": 0.1875, "peak_bytes": 143978496}
+{"case": "archive_1893", "sha256": "c4946cbe087ae7b0e689db021458ba35650d6af2e69d6c4fdc8a5dd5e483997b", "result": "interior", "cpu": 0.15625, "peak_bytes": 143978496}
+{"case": "archive_1929", "sha256": "36086bf475056d72ab8928d37b030152c8f230c8dc27d360f72b32108d8cebc1", "result": "interior", "cpu": 0.15625, "peak_bytes": 143978496}
+{"case": "archive_1942", "sha256": "1e3f0c5fcb613c6d937dc0dc91219b6c54f8a1c951d5f6f6d5d1798c09ad1c01", "result": "interior", "cpu": 0.171875, "peak_bytes": 143978496}
+{"case": "archive_2032", "sha256": "1845aa8e7c06f6e1655c52cb1464b32c8e99c3ee650f3691f1a330233ae9fbca", "result": "interior", "cpu": 0.109375, "peak_bytes": 143978496}
+{"case": "archive_2033", "sha256": "815e09449593c0939c642e89e7385dfa25bcd5296cc498003008366bf5b939fe", "result": "interior", "cpu": 0.109375, "peak_bytes": 143978496}
+{"case": "archive_2049", "sha256": "07ae52ba125dba49fc5dd93e94d953b6dda02f629a59066b9c0dcbae349488ec", "result": "interior", "cpu": 0.203125, "peak_bytes": 143978496}
+{"case": "archive_2053", "sha256": "1ef23633bf7a5a860990f66966c3e889315c16517356faa20a9640f19ac9b737", "result": "interior", "cpu": 0.125, "peak_bytes": 143978496}
+{"case": "archive_2071", "sha256": "ed4a8a58f7e1ebde83401f108cb581eb0f6a3a86cea3337cf2cdadd0604fa550", "result": "interior", "cpu": 0.171875, "peak_bytes": 143978496}
+{"case": "archive_2125", "sha256": "118ee42be90068cbcc90772df77ac4e4342aa29ae26caf38241692f9fde8f42a", "result": "interior", "cpu": 0.1875, "peak_bytes": 143978496}
+{"case": "archive_2136", "sha256": "2482b6cb371aeb7071a2749e5129c0d7f2d617863ec0cd692fbd1198c6069963", "result": "refused", "reason": "İç nokta çözümü yok: bir parametre sınırda ya da eşikler çakışıyor. Madde: I0", "cpu": 0.09375, "peak_bytes": 143978496}
+{"case": "archive_2183", "sha256": "a7fefbb958c0a83e224be337f4ef094a6568796f4cd8d8001d3c57d1c93345dd", "result": "interior", "cpu": 0.21875, "peak_bytes": 143978496}
+{"case": "archive_2191", "sha256": "b2f5e62ad9c6f7969afdea05982c0cd1a0e7a7780279f00ff4733a5aa2d33298", "result": "refused", "reason": "İç nokta çözümü yok: bir parametre sınırda ya da eşikler çakışıyor. Madde: I0", "cpu": 0.0625, "peak_bytes": 143978496}
+{"case": "archive_2204", "sha256": "57d0aae54d9ae703f1efd6b8c72b07f027834a5dcd08262f8097846792d76d0b", "result": "interior", "cpu": 0.0625, "peak_bytes": 143978496}
+{"case": "archive_2211", "sha256": "8ab138be6c834f22d19125a46e16e43e596e1ccb8c1cfa8cc09da6d259ca04c2", "result": "interior", "cpu": 0.15625, "peak_bytes": 143978496}
+{"case": "archive_2217", "sha256": "8b3c0d499e4bf43192769cebe6d6022eef58d3006627be87546ed3eaaa479442", "result": "interior", "cpu": 0.1875, "peak_bytes": 143978496}
+{"case": "archive_2227", "sha256": "41e98eab6faae2628a94f243aeb5a6432b03baafae412b9274a848f82593423e", "result": "refused", "reason": "İç nokta çözümü yok: bir parametre sınırda ya da eşikler çakışıyor. Madde: I0", "cpu": 0.109375, "peak_bytes": 143978496}
+{"case": "archive_2282", "sha256": "a8350f941cbf911ca45ac1bc1d9b9ca163f33ed5285b8b1dc61dafff93a8d69b", "result": "refused", "reason": "İç nokta çözümü yok: bir parametre sınırda ya da eşikler çakışıyor. Madde: I0", "cpu": 0.09375, "peak_bytes": 143978496}
+{"case": "archive_2296", "sha256": "dd23df9bc91beedeccf6978678fa5cb20aee76e6eef674ee13f121c797754fb0", "result": "interior", "cpu": 0.125, "peak_bytes": 143978496}
+{"case": "archive_2319", "sha256": "cfddb5b6f43588d1ae39e02611f574a6d5160944c3e94ad7e8e3ed7762dc9a13", "result": "interior", "cpu": 0.1875, "peak_bytes": 143978496}
+{"case": "archive_2331", "sha256": "b221e14325127dabb4957cc5a13cbfa4c432c6d076d47524025a20f94cfcc804", "result": "interior", "cpu": 0.21875, "peak_bytes": 143978496}
+{"case": "archive_2367", "sha256": "fa4abaf2ef6e86774b59c86f95ec79024746b00abb5058c5e704bf4dcdd6eeaa", "result": "interior", "cpu": 0.125, "peak_bytes": 143978496}
+{"case": "archive_2391", "sha256": "291cf51659fc74145f78dd04a2a7588c23c45c5dd877889ced6269621bc27609", "result": "interior", "cpu": 0.125, "peak_bytes": 143978496}
+{"case": "archive_2404", "sha256": "821980ef8efc0eff11eb271e43f98adb96e1634a55e62e921a94ab6e650de110", "result": "interior", "cpu": 0.1875, "peak_bytes": 143978496}
+{"case": "archive_2431", "sha256": "44d30f55c63f63d7792aea2e2835a72e9fdf29ae78b25b5800224462f3a762f2", "result": "interior", "cpu": 0.171875, "peak_bytes": 143978496}
+{"case": "archive_2457", "sha256": "34883925c6b7053cde21c5ced79d5f2fc2293c237f6cf9cb0c8141b71a95ad8b", "result": "interior", "cpu": 0.15625, "peak_bytes": 143978496}
+{"case": "archive_2472", "sha256": "f48b5541681a03ceb942e7fcbc08cb503fe4f7de331b6b089ab8575b6099cd53", "result": "interior", "cpu": 0.21875, "peak_bytes": 143978496}
+{"case": "archive_2595", "sha256": "df0721b18e96bb827af9da2360bc7fd9c69cb6f65185c71cc3123d2c40c041fa", "result": "interior", "cpu": 0.203125, "peak_bytes": 143978496}
+{"case": "archive_2613", "sha256": "72b6237f405d88f2cc8df0695ca62753a8c8f9ec7110a8ee41aef6485c09e8c5", "result": "interior", "cpu": 0.171875, "peak_bytes": 143978496}
+{"case": "archive_2624", "sha256": "d1e80ab828f99cf2f55fc25bd195bd633d7c288360409fca834650855c2672cd", "result": "interior", "cpu": 0.21875, "peak_bytes": 143978496}
+{"case": "archive_2698", "sha256": "724e10b0f122adbe12a3d65c9f10e47a6f3790082e64369a951eaf97e8dc13a2", "result": "interior", "cpu": 0.109375, "peak_bytes": 143978496}
+{"case": "archive_2714", "sha256": "59ff8dd66bd3b784ccdc831c5ca74f583794bf37dadefd9a384dcc898f8bb118", "result": "interior", "cpu": 0.15625, "peak_bytes": 143978496}
+{"case": "archive_2760", "sha256": "84be553aa50d49ea56fbafa16ae2a282b51704e29a26bb4f6d58cc3e8c0b7127", "result": "refused", "reason": "İç nokta çözümü yok: bir parametre sınırda ya da eşikler çakışıyor. Madde: I0", "cpu": 0.078125, "peak_bytes": 143978496}
+{"case": "archive_2773", "sha256": "cab6f6e7ce04b5575ca41a80122eea03fdab23ff94bcfc22bbc58a3da5edbfd8", "result": "interior", "cpu": 0.140625, "peak_bytes": 143978496}
+{"case": "archive_2778", "sha256": "87b484e7ade8184fe5e2b013ef7af817c95f0bf9899d32891f8beaa1b1587b54", "result": "interior", "cpu": 0.171875, "peak_bytes": 143978496}
+{"case": "archive_2783", "sha256": "48d5d2219e86b0d6013840fc2ed2e767e5b47803381d9b529b4de8ac9671aba9", "result": "interior", "cpu": 0.15625, "peak_bytes": 143978496}
+{"case": "archive_2788", "sha256": "bf73d2cac36f676639cf2c1617113393e3f84f687989fe46303f520a14ddc8f1", "result": "interior", "cpu": 0.21875, "peak_bytes": 143978496}
+{"case": "archive_2835", "sha256": "6da2061a3a31d8727c0cdf99b5d1372034785be7873672aebf9771ec3a1385d2", "result": "interior", "cpu": 0.1875, "peak_bytes": 143978496}
+{"case": "archive_2844", "sha256": "050ba43768656c50aa7c2bf0924f702da925024a23d8b81338bdb701a056a64e", "result": "interior", "cpu": 0.21875, "peak_bytes": 143978496}
+{"case": "archive_2876", "sha256": "15173c26f21cd401767ec515c16d76a325e2ee3ea4f38317e481b23d65a0130b", "result": "interior", "cpu": 0.203125, "peak_bytes": 143978496}
+{"case": "archive_2908", "sha256": "5585bfe96c373103e1a6a38b6696e5176c852863248fd17ff2c5a2158251147d", "result": "interior", "cpu": 0.140625, "peak_bytes": 143978496}
+{"case": "archive_2919", "sha256": "da872362d53ade3eb793183fd59810b2d378e3c39dca7701ff846366002dffd2", "result": "interior", "cpu": 0.234375, "peak_bytes": 143978496}
+{"case": "archive_2920", "sha256": "2b2732e541a84fa098c2e804d9bc4a5eba171e3d51b2ac93f9bf7dfdb4daa325", "result": "interior", "cpu": 0.125, "peak_bytes": 143978496}
+{"case": "archive_2950", "sha256": "46b9f44812e39960aa78e04a0863a98959bacf3eea67ed85e086b7c25e520e11", "result": "refused", "reason": "İç nokta çözümü yok: bir parametre sınırda ya da eşikler çakışıyor. Madde: I0", "cpu": 0.078125, "peak_bytes": 143978496}
+{"case": "archive_2987", "sha256": "69f9b5e37bc4177dba4cf83513ae07ce876ce38bed93a97dfb38420a29042a00", "result": "interior", "cpu": 0.1875, "peak_bytes": 143978496}
+{"case": "archive_3028", "sha256": "143350bfd23ff56f95772428af20a1592d0494cdaf643cb23e4bcaeedae9e258", "result": "interior", "cpu": 0.1875, "peak_bytes": 143978496}
+{"case": "archive_3035", "sha256": "197246ef04b173e88aa38c15b4e5c119a378e0902b9d7715eafd94672dfe0167", "result": "refused", "reason": "İç nokta çözümü yok: bir parametre sınırda ya da eşikler çakışıyor. Madde: I0", "cpu": 0.125, "peak_bytes": 143978496}
+{"case": "archive_3042", "sha256": "452831febffda796b369c447d37fa32f19a3ae8839a24686ecc3c468d13be1f6", "result": "interior", "cpu": 0.171875, "peak_bytes": 143978496}
+{"case": "archive_3082", "sha256": "8a2f071c53589f1f06cf6329955995b18bffc92d71205aecff3f791f2445523e", "result": "interior", "cpu": 0.125, "peak_bytes": 143978496}
+{"case": "archive_3084", "sha256": "85daee3d4f9d37e1ee3209223cf5627eef1f2bcee5abc201ace66953e7879b5e", "result": "interior", "cpu": 0.140625, "peak_bytes": 143978496}
+{"case": "archive_3157", "sha256": "d0c8101ed443ad78dfa755d77438cca088c3db252cb98581f9fe61615e34da4c", "result": "interior", "cpu": 0.1875, "peak_bytes": 143978496}
+{"case": "archive_3221", "sha256": "22e910075549dce9935cb9e043f253064a5cd7fa926c463bf41447869bb71742", "result": "interior", "cpu": 0.1875, "peak_bytes": 143978496}
+{"case": "archive_3268", "sha256": "7746980df567a96839cad6ae9d50140d9df2fe816ae9925c8a1f3fbe0446b28c", "result": "interior", "cpu": 0.140625, "peak_bytes": 143978496}
+{"case": "archive_3329", "sha256": "28d969eb78a29e8a2e0931c2d4f2bf26fea5e01a69203f384474470387592f64", "result": "interior", "cpu": 0.1875, "peak_bytes": 143978496}
+{"case": "archive_3389", "sha256": "7d803eab0f3bab6cc96bfdb699bdf3ce3a25d70e417076fddd00115e5066a71b", "result": "interior", "cpu": 0.15625, "peak_bytes": 143978496}
+{"case": "archive_3499", "sha256": "a9d23c389e4986362f9667914b93ba42d132247317d5911c387c5daed23da227", "result": "interior", "cpu": 0.21875, "peak_bytes": 143978496}
+{"case": "archive_3539", "sha256": "4afd3884e2a5439f368811e8453387e63d8d78f4a5e23c973f2728198493ea9b", "result": "interior", "cpu": 0.15625, "peak_bytes": 143978496}
+{"case": "archive_3552", "sha256": "dca3347b5c1b80eedaaa87ae44c291297096518d826e6f6a9a3ce87c6d9a490c", "result": "interior", "cpu": 0.171875, "peak_bytes": 143978496}
+{"case": "archive_3561", "sha256": "dbc932137af21d8217861311ce3ff54fcf662643684b275fdb14e5e7a9935d1f", "result": "interior", "cpu": 0.171875, "peak_bytes": 143978496}
+{"case": "archive_3576", "sha256": "007e132fa49a1f378dc5fb17cb1ad7e11e72d1a4f8a1e4b8d3b52591722a3b3e", "result": "interior", "cpu": 0.171875, "peak_bytes": 143978496}
+{"case": "archive_3682", "sha256": "9e42ec9f9b77eba7fb905b08a113fc87a2043e12a37284ad44b940be310e0a94", "result": "interior", "cpu": 0.171875, "peak_bytes": 143978496}
+{"case": "archive_3746", "sha256": "0a187150459709b1d94d69de344f087525c7134e83a615dfd07f5be16663471d", "result": "interior", "cpu": 0.125, "peak_bytes": 143978496}
+{"case": "archive_3755", "sha256": "dfe93825ca4826beaae558b3e0394bc7dbfe2db8b30b326e789dda542407d77a", "result": "interior", "cpu": 0.171875, "peak_bytes": 143978496}
+{"case": "archive_3763", "sha256": "a9afcb1c007edba721b19e971a6a221feb8f49f76212e57e533714e0b9f0ce0c", "result": "interior", "cpu": 0.234375, "peak_bytes": 143978496}
+{"case": "archive_3776", "sha256": "5f1f63e3faf8ecca26930bbe6b1a71f6fd578140b475568fe112a61d87c57fd9", "result": "interior", "cpu": 0.09375, "peak_bytes": 143978496}
+{"case": "archive_3797", "sha256": "369fbd6902f1615d19e8dc280f8b5866d6c6af2f0ca4b25ad4981f11c82620a4", "result": "refused", "reason": "İç nokta çözümü yok: bir parametre sınırda ya da eşikler çakışıyor. Madde: I0", "cpu": 0.046875, "peak_bytes": 143978496}
+{"case": "archive_3799", "sha256": "2838b70d0dec55988397b03118887b38b08af20ffa0cd70ba7fd6bcbf9ecc130", "result": "interior", "cpu": 0.125, "peak_bytes": 143978496}
+{"case": "archive_3806", "sha256": "369397cc37413704699a77fc73ccab107c599999e10fc70836f846460cb8a392", "result": "interior", "cpu": 0.15625, "peak_bytes": 143978496}
+{"case": "archive_3919", "sha256": "86c733c83acd43508b0f162c7d81f34f6ac3e78a73f26ab42ee7071ba520761b", "result": "interior", "cpu": 0.234375, "peak_bytes": 143978496}
+{"case": "archive_3938", "sha256": "9374009609d2010305296822af633c691ed73fbe0f82982d8c9c5bf22b84a822", "result": "interior", "cpu": 0.1875, "peak_bytes": 143978496}
+{"case": "archive_4011", "sha256": "43efb10ec803630db79b8b89a58ca6981fdb28ffe73ff156b886e5948da05dd8", "result": "interior", "cpu": 0.1875, "peak_bytes": 143978496}
+{"case": "archive_4132", "sha256": "fe93192c9d130b7d79a2bae201b0f04e434b9a6e615e57763754d1374e627c2c", "result": "refused", "reason": "İç nokta çözümü yok: bir parametre sınırda ya da eşikler çakışıyor. Madde: I0", "cpu": 0.09375, "peak_bytes": 143978496}
+{"case": "archive_4168", "sha256": "4e969f0cea7913fdef6bdaf97953932610f83ca544f776561e20dc4e5fde8c0b", "result": "interior", "cpu": 0.15625, "peak_bytes": 143978496}
+{"case": "archive_4190", "sha256": "1996502fb52738c8a803779a51f0a34b66a68f47153716f057933b35dbf6e245", "result": "interior", "cpu": 0.109375, "peak_bytes": 143978496}
+{"case": "archive_4200", "sha256": "246a0ab1ed9323f98cdfe1e2702a6118d0b6fe9466734a99649623f639b52f2c", "result": "interior", "cpu": 0.171875, "peak_bytes": 143978496}
+{"case": "archive_4239", "sha256": "49e066cdeb4c996d193fdfe8e2a82ce59dc3f2f07e90c4ad88c98e7eb8f32476", "result": "interior", "cpu": 0.171875, "peak_bytes": 143978496}
+{"case": "archive_4357", "sha256": "36d94c8a3112541167d92b513b0b7ac8ea6916d14ae15576001d8ea0ab51e73d", "result": "interior", "cpu": 0.125, "peak_bytes": 143978496}
+{"case": "archive_4385", "sha256": "2d305c8306e193d24dce8b2a3829ddffc2e455a620a2889a3ca6094ec92cc766", "result": "interior", "cpu": 0.109375, "peak_bytes": 143978496}
+{"case": "archive_4386", "sha256": "a07cfe25382227b8554bd6f3c127dad0dcb3507c089210c18b846fd881f33e28", "result": "interior", "cpu": 0.171875, "peak_bytes": 143978496}
+{"case": "archive_4389", "sha256": "87b1fe42fe6e9c5dde18665a867fdbf13f6e048144b116f391967b0a2d904b26", "result": "interior", "cpu": 0.125, "peak_bytes": 143978496}
+{"case": "archive_4398", "sha256": "9b9cb449764ba835aa70dd233b77b20d8654fbd6be0e72cbce5aebe51e1dc42e", "result": "interior", "cpu": 0.140625, "peak_bytes": 143978496}
+{"case": "archive_4434", "sha256": "aef9bf8ba3a7847f49d7c2833e8a1327f522b6791119c956e1c7861263ab58ca", "result": "interior", "cpu": 0.15625, "peak_bytes": 143978496}
+{"case": "archive_4463", "sha256": "ef1dfdc5f9016a1d49fd782ad8c54db326e8ed6f59e1fc97dc9be65731f6a7c0", "result": "interior", "cpu": 0.171875, "peak_bytes": 143978496}
+{"case": "archive_4467", "sha256": "75ab994912dd5cb1755b39c9b62649784315c3f073276296017607718d55521d", "result": "interior", "cpu": 0.234375, "peak_bytes": 143978496}
+{"case": "archive_4472", "sha256": "f7ff282136a0157fe0a043f2a6bb30e903a3cd0a9490b467b5102e85dd953fea", "result": "interior", "cpu": 0.125, "peak_bytes": 143978496}
+{"case": "archive_4491", "sha256": "0abcef0773097c7162fad55ab48f26a1e7cce9df4fa50dc76c932c5f8ead9a8b", "result": "interior", "cpu": 0.15625, "peak_bytes": 143978496}
+{"case": "archive_4591", "sha256": "9dc0e5139cdccd83b86887b22445097f104a396309d9839b7f78dd0e012f74ab", "result": "interior", "cpu": 0.125, "peak_bytes": 143978496}
+{"case": "archive_4601", "sha256": "9e05c5cc2c422f5891d1978f443d97489f364c051477f5514455786e6894ffec", "result": "interior", "cpu": 0.203125, "peak_bytes": 143978496}
+{"case": "archive_4700", "sha256": "72e5d04c03a68c20a528c79231ca785424f7438c71e67ff98147928c669d26e9", "result": "interior", "cpu": 0.234375, "peak_bytes": 143978496}
+{"case": "archive_4724", "sha256": "e15a9c3deee6f8db82ad2cedd5f02ac096c0fea08a5e445a9fbc262247aa98d8", "result": "interior", "cpu": 0.1875, "peak_bytes": 143978496}
+{"case": "archive_4731", "sha256": "61659b29eb1d1944b0768a2f7bcf1d0d32bac8d7f5a98b8ae846fe21a481414c", "result": "interior", "cpu": 0.171875, "peak_bytes": 143978496}
+{"case": "archive_4749", "sha256": "749d8031a7f5eafc12367b26ed89b8db19cb6472af5070158311355f39c8d70c", "result": "interior", "cpu": 0.171875, "peak_bytes": 143978496}
+{"case": "archive_4750", "sha256": "ed7867ec82129f206685c2715624f5f9692436ebc4a13047f769b1bf5a7b0a94", "result": "interior", "cpu": 0.15625, "peak_bytes": 143978496}
+{"case": "archive_4795", "sha256": "4a63a4886840ec5cfd58fdadd59af724bda9148172e29063d14f93f4c4196294", "result": "interior", "cpu": 0.171875, "peak_bytes": 143978496}
+{"case": "archive_4848", "sha256": "ece9885727c84dd25081703d273493bf367b5ec4b4467d67c61f4d3539e9dc9f", "result": "refused", "reason": "İç nokta çözümü yok: bir parametre sınırda ya da eşikler çakışıyor. Madde: I0", "cpu": 0.0625, "peak_bytes": 143978496}
+{"case": "archive_4909", "sha256": "9e3aa504f85c28dc7ed9bc17369bb1528016d799970cdcebb500044f471f9fc9", "result": "interior", "cpu": 0.15625, "peak_bytes": 143978496}
+{"case": "archive_4939", "sha256": "4087126c04c5789cd79d35fbf6ce75c6fdd43a419a9c3bf0043dde4495957e50", "result": "interior", "cpu": 0.125, "peak_bytes": 143978496}
+{"case": "archive_4943", "sha256": "cdd39cbc23a2935cf10e9c5ab835f6c1a6783dd97c489c6082b1efd3f3279759", "result": "interior", "cpu": 0.25, "peak_bytes": 143978496}
+{"case": "general_GRM", "sha256": "3aecbd797829e8411e70949adfcad802efa1f6cb91e30e506e916901774cf0cd", "result": "interior", "cpu": 0.15625, "peak_bytes": 143978496}
+{"case": "general_GPCM", "sha256": "b3ffe6a2e1865988d31e924b4ff274a5877fed1936f76932b1915a535d0b5691", "result": "interior", "cpu": 0.140625, "peak_bytes": 143978496}
+{"case": "general_NRM", "sha256": "975da9870ac650bf7a8b980b87f5175cf6330337e6a5a8a6bf6d57f1854efed2", "result": "interior", "cpu": 0.4375, "peak_bytes": 143978496}
+{"case": "general_PCM", "sha256": "f456154f7c867b0689a1d334e45709b91e6030dde751f72625fc6b03f50f4883", "result": "interior", "cpu": 0.0625, "peak_bytes": 143978496}
+{"case": "bounded_1000x10_0", "sha256": "0d4e0c5edf2434fbf7c1d2ffea314e25707acf6ff48acd7833372fb7bc2aedb8", "retained": "3pl_ml_interior_1000x10", "result": "interior"}
+{"case": "bounded_1000x10_1", "sha256": "5e776dbed700f1fba2efa1ea17109024a286591a417dc8b380b817beabd0c98d", "result": "boundary", "cpu": 0.3125, "peak_bytes": 143978496}
+{"case": "bounded_1000x10_2", "sha256": "e0dccea072109b872ae2fdaaef1db38d14b5c0327f0fe2b0f2e5fa9b22a5110c", "retained": "3pl_ml_boundary_1000x10", "result": "boundary"}
+{"case": "bounded_1000x10_3", "sha256": "f16249228d3ecdf1d1fdaa66f1d7e4666ee36f769a5ffdf30bc866b0df447f94", "result": "refused", "reason": "Eğim, güçlük veya tahmin parametresi aralığın yapay sınırında; iç nokta çözümü yok, sonuç üretilmedi.", "cpu": 0.171875, "peak_bytes": 143978496}
+{"case": "optional_1000x10_3", "sha256": "f16249228d3ecdf1d1fdaa66f1d7e4666ee36f769a5ffdf30bc866b0df447f94", "result": "refused", "reason": "Kütüphanenin arama sınırları dışında da doğrulanabilir bir ML çözümü bulunamadı; sonuç üretilmedi.", "cpu": 0.34375, "peak_bytes": 143978496}
+{"case": "bounded_1000x10_4", "sha256": "9e88727a9e5e11eb8141c775efb54da87de2d09885e1fa00238be1562e553f1d", "result": "refused", "reason": "Eğim, güçlük veya tahmin parametresi aralığın yapay sınırında; iç nokta çözümü yok, sonuç üretilmedi.", "cpu": 0.234375, "peak_bytes": 143978496}
+{"case": "optional_1000x10_4", "sha256": "9e88727a9e5e11eb8141c775efb54da87de2d09885e1fa00238be1562e553f1d", "retained": "3pl_1000x10_4", "result": "boundary"}
+{"case": "bounded_1000x10_5", "sha256": "9a923d9d284bc0598672b2d953595316146abdd6797146ebee354378e60c9fbc", "result": "refused", "reason": "Eğim, güçlük veya tahmin parametresi aralığın yapay sınırında; iç nokta çözümü yok, sonuç üretilmedi.", "cpu": 0.34375, "peak_bytes": 143978496}
+{"case": "optional_1000x10_5", "sha256": "9a923d9d284bc0598672b2d953595316146abdd6797146ebee354378e60c9fbc", "result": "refused", "reason": "Çözüm daha ince integral düğümleriyle doğrulanmadı; sonuç üretilmedi.", "cpu": 0.8125, "peak_bytes": 143978496}
+{"case": "bounded_1000x10_6", "sha256": "39a326a6e7e4c4ff3fe3999fa707e95359a3a9ae5dffc112bfee10b6d7cbd267", "result": "boundary", "cpu": 0.359375, "peak_bytes": 143978496}
+{"case": "bounded_1000x10_7", "sha256": "1485562eb7ba49efc7a950af24ee44f282520f8bea1f7287f888dfaf91493af0", "result": "boundary", "cpu": 0.28125, "peak_bytes": 143978496}
+{"case": "bounded_1000x10_8", "sha256": "63cecba1f82fb79b3e018d7876cf22d1301f724ed544f259cc9f9ba8539fa17f", "result": "refused", "reason": "Eğim, güçlük veya tahmin parametresi aralığın yapay sınırında; iç nokta çözümü yok, sonuç üretilmedi.", "cpu": 0.3125, "peak_bytes": 143978496}
+{"case": "optional_1000x10_8", "sha256": "63cecba1f82fb79b3e018d7876cf22d1301f724ed544f259cc9f9ba8539fa17f", "retained": "3pl_1000x10_8", "result": "boundary"}
+{"case": "bounded_1000x10_9", "sha256": "7381ea7bf73db6ad185d40b20db54a6f94c2da99f3ffaa7e931cf41dd8abda33", "result": "refused", "reason": "Eğim, güçlük veya tahmin parametresi aralığın yapay sınırında; iç nokta çözümü yok, sonuç üretilmedi.", "cpu": 0.265625, "peak_bytes": 143978496}
+{"case": "optional_1000x10_9", "sha256": "7381ea7bf73db6ad185d40b20db54a6f94c2da99f3ffaa7e931cf41dd8abda33", "retained": "3pl_1000x10_9", "result": "boundary"}
+{"case": "bounded_6000x10_0", "sha256": "1efdb50c76cbebc3a4569178febf036823dd2caff405152fed881c8cc42be654", "result": "boundary", "cpu": 2.390625, "peak_bytes": 143978496}
+{"case": "bounded_6000x10_1", "sha256": "ef95180005214fc3ee8a28cb7814450e2063eaabd4a2c03f424745106dc7019f", "result": "boundary", "cpu": 2.125, "peak_bytes": 143978496}
+{"case": "bounded_6000x10_2", "sha256": "1247d5c52c99ef87f178621b0eb941f94a2fb96a08bd54006751cdf2318add88", "result": "boundary", "cpu": 1.5, "peak_bytes": 143978496}
+{"case": "bounded_6000x10_3", "sha256": "6346d6d9ce9d37dd77ee953e8744d66a8ac1d217deeb8e6dc31e4c03084e21ad", "retained": "3pl_ml_interior_6000x10", "result": "interior"}
+{"case": "bounded_500x15_0", "sha256": "f2eacc5f792cfae57fdfef50e09df71d01b1f6d7c835a1faf53d8a03ef4b4100", "result": "refused", "reason": "Eğim, güçlük veya tahmin parametresi aralığın yapay sınırında; iç nokta çözümü yok, sonuç üretilmedi.", "cpu": 0.09375, "peak_bytes": 143978496}
+{"case": "optional_500x15_0", "sha256": "f2eacc5f792cfae57fdfef50e09df71d01b1f6d7c835a1faf53d8a03ef4b4100", "result": "refused", "reason": "Kütüphanenin arama sınırları dışında da doğrulanabilir bir ML çözümü bulunamadı; sonuç üretilmedi.", "cpu": 0.421875, "peak_bytes": 143978496}
+{"case": "bounded_500x15_1", "sha256": "ad99c98ae962bd6987fac6477d767b1fbce20d14b5117386673504be0595677b", "result": "refused", "reason": "Eğim, güçlük veya tahmin parametresi aralığın yapay sınırında; iç nokta çözümü yok, sonuç üretilmedi.", "cpu": 0.078125, "peak_bytes": 143978496}
+{"case": "optional_500x15_1", "sha256": "ad99c98ae962bd6987fac6477d767b1fbce20d14b5117386673504be0595677b", "result": "refused", "reason": "Kütüphanenin arama sınırları dışında da doğrulanabilir bir ML çözümü bulunamadı; sonuç üretilmedi.", "cpu": 0.234375, "peak_bytes": 143978496}
+{"case": "bounded_500x15_2", "sha256": "f4714b6bd1e996d3d22712920acbf2b088d9994bb25f5094bf19f7b7e4101972", "result": "boundary", "cpu": 0.234375, "peak_bytes": 143978496}
+{"case": "bounded_500x15_3", "sha256": "8088995ddb8c1a8d47d270a8f5b892994e6608643ddf8db6612edb10ddd8184b", "result": "boundary", "cpu": 0.21875, "peak_bytes": 143978496}
+{"case": "bounded_500x15_4", "sha256": "751bd4c8e84e0ae8f6f5bdb0873650d2f4b02b347904bc50e485b2b3da6a8161", "result": "refused", "reason": "Eğim, güçlük veya tahmin parametresi aralığın yapay sınırında; iç nokta çözümü yok, sonuç üretilmedi.", "cpu": 0.203125, "peak_bytes": 143978496}
+{"case": "optional_500x15_4", "sha256": "751bd4c8e84e0ae8f6f5bdb0873650d2f4b02b347904bc50e485b2b3da6a8161", "result": "refused", "reason": "Çözüm daha ince integral düğümleriyle doğrulanmadı; sonuç üretilmedi.", "cpu": 0.5, "peak_bytes": 143978496}
+{"case": "bounded_500x15_5", "sha256": "02d2a2c41ea2399ff7895889c40fe7788ac9a00d96d4505ef6a81ab32d203953", "result": "refused", "reason": "Eğim, güçlük veya tahmin parametresi aralığın yapay sınırında; iç nokta çözümü yok, sonuç üretilmedi.", "cpu": 0.09375, "peak_bytes": 143978496}
+{"case": "optional_500x15_5", "sha256": "02d2a2c41ea2399ff7895889c40fe7788ac9a00d96d4505ef6a81ab32d203953", "result": "refused", "reason": "Çözüm daha ince integral düğümleriyle doğrulanmadı; sonuç üretilmedi.", "cpu": 0.640625, "peak_bytes": 143978496}
+{"case": "bounded_500x15_6", "sha256": "fd84adfe97e15bc62bda1febbcb183ad180ad89ef73da38197b81556f00f0d99", "result": "boundary", "cpu": 0.171875, "peak_bytes": 143978496}
+{"case": "bounded_500x15_7", "sha256": "ca406e35ebd561a6cbc70da1953d598d174dc138ba210f43bf92a4ebf2bf07a7", "result": "refused", "reason": "Eğim, güçlük veya tahmin parametresi aralığın yapay sınırında; iç nokta çözümü yok, sonuç üretilmedi.", "cpu": 0.09375, "peak_bytes": 143978496}
+{"case": "optional_500x15_7", "sha256": "ca406e35ebd561a6cbc70da1953d598d174dc138ba210f43bf92a4ebf2bf07a7", "result": "refused", "reason": "Çözüm daha ince integral düğümleriyle doğrulanmadı; sonuç üretilmedi.", "cpu": 0.484375, "peak_bytes": 143978496}
+{"case": "bounded_500x15_8", "sha256": "e5a4d21a2997fd86a9198ae98b0a48947c7f954319c36499de946e29912a773c", "result": "refused", "reason": "Eğim, güçlük veya tahmin parametresi aralığın yapay sınırında; iç nokta çözümü yok, sonuç üretilmedi.", "cpu": 0.1875, "peak_bytes": 143978496}
+{"case": "optional_500x15_8", "sha256": "e5a4d21a2997fd86a9198ae98b0a48947c7f954319c36499de946e29912a773c", "result": "refused", "reason": "Çözüm daha ince integral düğümleriyle doğrulanmadı; sonuç üretilmedi.", "cpu": 0.4375, "peak_bytes": 143978496}
+{"case": "bounded_500x15_9", "sha256": "8efd7967c438e2223a85e90547fc8a5ab8c0246c5f3dbf22d5ac0a153baa476d", "result": "boundary", "cpu": 0.21875, "peak_bytes": 143978496}

@@ -185,3 +185,16 @@ versus 44.503459 for 3PL, and 24.882544 versus 26.106894 for 4PL.
 The 2PL control agrees at 37.492681. See integrated_irt/diagnostics.R.
 Exclude this pinned package's affected M2 and derived indices as parity
 references. No claim about later versions. No upstream contact.
+
+## Rater and G diagnostics on pinned versions
+
+See [independent controls](gt_rater/upstream.R) and [recorded results](gt_rater/RESULTS.json).
+The identified values apply to the named versions only. No upstream submission.
+
+| Reference | Observation | Independent check |
+|---|---|---|
+| irr 0.85 kripp.alpha | Complete four-rater alpha 0.211606 changes on inserting one unpairable unit | Coincidence normalization by raters minus one gives 0.214898, matching the empty-unit path and rounded irrCAC |
+| irr 0.85 kappa2 squared | Translating scores by 10 changes 0.275392 to 0.917219 | Numeric quadratic distances give 0.917219 on both scales. Lexical ordering does not preserve numeric distances |
+| irr 0.85 ICC(A,k) | Lower limit 0.772965 | Transforming the package's single-measure limits by the average-measure identity gives 0.777474, matching psych 2.4.1. The historical disagreement remains recorded |
+| irr 0.85 stuart.maxwell.mh | Equal margins cause removal of a category with nonzero discordance, giving 15.655835 | Solving the full estimable contrast system gives 27.464254 |
+| gtheory 0.1.2 dstudy | Facet i gives 0.958009 and Task gives 0.820237 on identical data | First matches the squared residual divisor 25. One division by 5 gives 0.820237. Object and facet were both renamed in the supplied example |

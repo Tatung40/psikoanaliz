@@ -9,10 +9,18 @@ import streamlit as st
 from core import generalizability as gt
 from core import generalizability_advanced as ga
 from core.python_mirt_dif import fingerprint
-from core.generalizability_boundary import fingerprint as boundary_fingerprint
+from core.generalizability_boundary import fingerprint as _legacy_fingerprint
 from core.reproducible import capture_view
 from ui.presentation import essential
+from ui.i18n import current as locale, export_bytes, translate
 from ui.dimensionality_localfit_view import _safe, _xlsx, _zip, _png_lines
+
+
+def boundary_fingerprint():
+    import hashlib
+    return _legacy_fingerprint() + tuple(hashlib.sha256((ga.ROOT / p).read_bytes()).hexdigest()
+                                         for p in ("core/generalizability_face.py", "scripts/gtheory_reml.R"))
+
 
 PAGE = 'Genellenebilirlik Kuramı (G ve D Çalışmaları)'
 
@@ -20,37 +28,44 @@ PAGE = 'Genellenebilirlik Kuramı (G ve D Çalışmaları)'
 def exports(result, target, tables=None):
     tables = gt.report_tables(result, target) if tables is None else tables
     tables = {**tables, **{name:result[name] for name in ('diagnostics','random_effects','profile_ci') if name in result}}
-    report = (f"{PAGE}\nDurum: {result['status']}\n" + result['method'] +
-              '\n\nBirey katsayıları:\n' + result['g'].to_string() +
-              '\nHata varyansları ve SEM:\n' + result['errors'].to_string() +
-              ('\nHata bütçesi (σ²/n′, sıfıra kırpılmış bileşenler):\n' + result['budget'].to_string() if 'budget' in result else '') +
-              f'\nHedef: {target:.3f}; D senaryoları:\n' + tables['d'].to_string(index=False))
+    method = result["method"]
+    if method.startswith(ga.METHOD):
+        method = translate(ga.METHOD) + translate(method[len(ga.METHOD):])
+    else:
+        method = translate(method)
+    report = (translate(PAGE) + translate("\nDurum: ") + result["status"] + "\n" + method +
+              translate("\n\nBirey katsayıları:\n") + result['g'].to_string(na_rep="—") +
+              translate("\nHata varyansları ve SEM:\n") + result['errors'].to_string(na_rep="—") +
+              (translate("\nHata bütçesi (σ²/n′, sıfıra kırpılmış bileşenler):\n") + result['budget'].to_string() if 'budget' in result else '') +
+              translate(f'\nHedef: {target:.3f}; D senaryoları:\n') + tables['d'].to_string(index=False))
     files = {f'{k}.csv': _safe(v).to_csv(index=True).encode('utf-8-sig') for k, v in tables.items()}
     files['G_D.xlsx'] = _xlsx(tables)
     files['RAPOR.txt'] = report.encode('utf-8')
     files['settings.json'] = json.dumps(result['settings'], ensure_ascii=False, indent=2).encode()
     files['engine.log'] = result['log'].encode()
     files['variance.png'] = _png_lines(list(range(len(result['variance']))),
-        {'Ham varyans': result['variance'].Variance.to_numpy(),
-         'Katsayılarda kullanılan': result['variance'].coefficient_variance.to_numpy()},
-        'Varyans bileşenleri (CSV sırası)', 'Bileşen', 'Varyans')
+        {translate('Ham varyans'): result['variance'].Variance.to_numpy(),
+         translate('Katsayılarda kullanılan'): result['variance'].coefficient_variance.to_numpy()},
+        translate('Varyans bileşenleri (CSV sırası)'), translate('Bileşen'), translate('Varyans'))
     files['D.png'] = _png_lines(list(range(1, len(result['d']) + 1)),
         {'Eρ²': result['d']['rho^2'], 'Φ': result['d']['phi^2']},
-        'D çalışması', 'Senaryo', 'Katsayı')
+        translate('D çalışması'), translate('Senaryo'), translate('Katsayı'))
+    if locale() == "en":
+        files = {k: export_bytes(v, k, locale="en") for k, v in files.items()}
     return tables, files, report
 
 
 def _levels(text):
     values = [int(s.strip()) for s in text.split(',')]
-    if not values or len(values) != len(set(values)) or any(n < 2 or n > 100 for n in values):
-        raise ValueError('D düzeyleri: virgülle ayrılmış, benzersiz 2–100 tamsayılar.')
+    if not values or len(values) != len(set(values)) or any(n < 1 or n > 100 for n in values):
+        raise ValueError('D düzeyleri: virgülle ayrılmış, benzersiz 1–100 tamsayılar.')
     return values
 
 
 @capture_view
 def render(data, item_cols=()):
     st.header(PAGE)
-    st.caption('Tek değişkenli: R lme4 REML · Çok değişkenli: doğrulanmış MV-REML · Genel sertifika değildir')
+    st.caption('Tek değişkenli: R lme4 REML · Çok değişkenli: deneysel MV-REML · Genel sertifika değildir')
     tabs = st.tabs(['Veri ve Desen', 'G Çalışması', 'Varyans Bileşenleri',
                     'D Çalışması', 'Grafikler', 'Akademik Rapor', 'Gelişmiş Çalışmalar'])
     with tabs[0]:
@@ -139,11 +154,13 @@ def render(data, item_cols=()):
         return
     if result['status']=='NOT CERTIFIED':
         st.warning(essential('Modelin yakınsama veya tekillik kontrolü başarısız. G/Phi/D çıkarımları kapalı.'))
+    if result["status"] == "BOUNDARY POINT / LIMITED NUMERICAL":
+        st.info(essential("Sıfır varyans sınırında yalnız yerel REML nokta kestirimleri gösterilir. Bileşen SH ve GA değerleri verilmez."))
     tables = gt.report_tables(result, target)
     with tabs[1]:
         st.subheader('G çalışması — birey evreni')
-        st.metric('Eρ² (göreli)', f"{result['g'].loc['p', 'rho^2']:.4f}")
-        st.metric('Φ (mutlak)', f"{result['g'].loc['p', 'phi^2']:.4f}")
+        st.metric('Eρ² (göreli)', f"{result['g'].loc['p', 'rho^2']:.4f}" if not result["errors"].empty else "—")
+        st.metric('Φ (mutlak)', f"{result['g'].loc['p', 'phi^2']:.4f}" if not result["errors"].empty else "—")
         st.dataframe(result['anova'])
         st.caption(result['method'])
         st.dataframe(result['errors'])

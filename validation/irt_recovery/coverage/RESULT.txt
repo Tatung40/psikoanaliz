@@ -1,0 +1,18 @@
+2026-12-26T08:18:46Z
+fa94c7059b39c954c1e81bcadcfee2b15191b1d96c1bb1676dc10d21eb7abba7  out/2-0.jsonl
+ffd29bd508e3bb31ee8ed1267e92c0f421c7192753e176c8134b6e0f007ce077  out/2-1.jsonl
+ca75d6370eb6c0a70b75a8f2a5ca836835e756d9d4d168657845c1a029ae4e81  out/2-2.jsonl
+d85e1e2d505ceb692202a0bf491f4b81740e6023dd4697aec88d59152e6f3c41  out/2-continuation.jsonl
+6399642716eb1e20559fe056f118abb2d3e6b2c1a1f6a388ea6218fe8b9f612f  analyse.py
+refusals 12 {'ValueError: İç nokta çözümü yok: bir parametre sınırda ya da eşikler çakışıyor. Madde: I0': 12}
+slopes covered 37880 of 40000 coverage 0.947000 MCSE 0.001281 band [0.943554, 0.950446] {'refusals': True, 'MCSE': True, 'point': True, 'band': True} PASSED
+  among solved 0.949278 missed: estimate low 0.0309 high 0.0198
+  itemwise [0.952, 0.942, 0.95, 0.9476, 0.9466, 0.945, 0.9434, 0.9494]
+  bias [0.0075, 0.011, 0.0132, 0.0063, 0.0104, 0.0091, 0.0152, 0.0147]
+  mean SE / empirical SD [1.009, 0.975, 0.989, 0.994, 0.978, 0.982, 0.976, 0.988]
+thresholds covered 113781 of 120000 coverage 0.948175 MCSE 0.001026 band [0.945416, 0.950934] {'refusals': True, 'MCSE': True, 'point': True, 'band': True} PASSED
+  among solved 0.950456 missed: estimate low 0.0219 high 0.0276
+  itemwise [0.9404, 0.9398, 0.9562, 0.9416, 0.9494, 0.952, 0.9458, 0.9528, 0.9502, 0.9494, 0.9482, 0.9534, 0.9512, 0.9482, 0.9482, 0.9506, 0.9504, 0.9484, 0.9474, 0.9442, 0.9468, 0.9482, 0.948, 0.9454]
+  bias [-0.0797, -0.0411, -0.0047, -0.0185, -0.0036, 0.0042, -0.0082, -0.0022, 0.0034, -0.0097, -0.0018, 0.0075, -0.0065, 0.0012, 0.0081, -0.0035, 0.0058, 0.0166, 0.0006, 0.0063, 0.0162, 0.0005, 0.0075, 0.0236]
+  mean SE / empirical SD [1.001, 0.993, 0.998, 0.984, 0.995, 0.988, 0.985, 1.003, 0.996, 0.999, 0.996, 0.999, 1.01, 1.0, 0.984, 0.998, 0.991, 0.977, 0.999, 0.985, 0.975, 0.996, 0.98, 0.983]
+CPU s 1183.6
