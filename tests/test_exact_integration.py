@@ -133,3 +133,10 @@ def test_english_word_figures_keep_the_plotted_numbers():
     line, heat = (figure(f, "en") for f in both)
     assert np.array_equal(line.data[0].x, x) and np.array_equal(line.data[0].y, x ** 2) and np.array_equal(heat.data[0].z, z)
     assert all(_plotly_png("c", figure(f, "en"))[1] == _plotly_png("c", figure(f, "tr"))[1] for f in both[1:])
+
+
+def test_steep_profiles_follow_a_supremum_at_infinite_slope():
+    table = pd.read_csv(HERE / "STEEP_PROFILE.csv")
+    for _, d in table.groupby("case"):
+        assert (np.diff(d.logL) > 0).all() and (d.derivative > 0).all() and d.slope.max() >= 35
+        limit = (d.derivative * d.slope ** 3 / 2)[d.slope >= 20]; assert limit.max() / limit.min() < 1.1
