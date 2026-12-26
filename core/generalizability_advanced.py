@@ -227,6 +227,27 @@ def analyze(data, design, columns, score, scenarios=None, engine='auto', fixed_f
     if not valid and diagnostics.get('singular') and not isinstance(design,dict):
         from core.generalizability_boundary import audit
         boundary = audit(df, variance, design)
+        candidate = diagnostics.pop("face", {})
+        if candidate and boundary.get("reason") == "Outside independently checked boundary profile":
+            from core.generalizability_face import verify
+            try:
+                boundary = verify(df, list(variance.index), diagnostics["standardized_logLik"],
+                                  candidate, validation["kernel_min_eigenvalue"])
+            except (ValueError, RuntimeError, KeyError, TypeError, ArithmeticError, np.linalg.LinAlgError) as exc:
+                boundary = dict(passed=False, reason=str(exc))
+            if boundary["passed"]:
+                diagnostics["original"] = diagnostics.copy()
+                diagnostics["intercept"] = candidate["intercept"]
+                diagnostics["intercept_variance"] = candidate["intercept_variance"]
+                diagnostics["logLik"] += boundary["logLik_gain"]
+                diagnostics["standardized_logLik"] = candidate["logLik"]
+                diagnostics["boundary_components"] = boundary["boundary_components"]
+                diagnostics.pop("AIC")
+                diagnostics.pop("BIC")
+                variance["Variance"] = [candidate["variance"][s]*scale**2 for s in variance.index]
+                variance["coefficient_variance"] = variance.Variance
+                variance["contribution_pct"] = 100*variance.Variance/variance.Variance.sum()
+                effects = effects.iloc[:0].copy()  # no BLUPs from the original fit
     status = 'LIBRARY TESTED' if valid else 'BOUNDARY POINT / LIMITED NUMERICAL' if boundary['passed'] else 'NOT CERTIFIED'
     settings = {'design': design, 'columns': columns, 'score': score, 'engine': 'R lme4 REML',
                 'profile': profile, 'fixed_facets': [], 'level_map': validation['levels'],

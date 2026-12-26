@@ -9,7 +9,13 @@ import streamlit as st
 from core import generalizability as gt
 from core import generalizability_advanced as ga
 from core.python_mirt_dif import fingerprint
-from core.generalizability_boundary import fingerprint as boundary_fingerprint
+from core.generalizability_boundary import fingerprint as _legacy_fingerprint
+
+
+def boundary_fingerprint():
+    import hashlib
+    return _legacy_fingerprint() + tuple(hashlib.sha256((ga.ROOT / p).read_bytes()).hexdigest()
+                                         for p in ("core/generalizability_face.py", "scripts/gtheory_reml.R"))
 from core.reproducible import capture_view
 from ui.presentation import essential
 from ui.dimensionality_localfit_view import _safe, _xlsx, _zip, _png_lines
@@ -139,11 +145,13 @@ def render(data, item_cols=()):
         return
     if result['status']=='NOT CERTIFIED':
         st.warning(essential('Modelin yakınsama veya tekillik kontrolü başarısız. G/Phi/D çıkarımları kapalı.'))
+    if result["status"] == "BOUNDARY POINT / LIMITED NUMERICAL":
+        st.info(essential("Sıfır varyans sınırında yalnız yerel REML nokta kestirimleri gösterilir. Bileşen SH ve GA değerleri verilmez."))
     tables = gt.report_tables(result, target)
     with tabs[1]:
         st.subheader('G çalışması — birey evreni')
-        st.metric('Eρ² (göreli)', f"{result['g'].loc['p', 'rho^2']:.4f}")
-        st.metric('Φ (mutlak)', f"{result['g'].loc['p', 'phi^2']:.4f}")
+        st.metric('Eρ² (göreli)', f"{result['g'].loc['p', 'rho^2']:.4f}" if not result["errors"].empty else "—")
+        st.metric('Φ (mutlak)', f"{result['g'].loc['p', 'phi^2']:.4f}" if not result["errors"].empty else "—")
         st.dataframe(result['anova'])
         st.caption(result['method'])
         st.dataframe(result['errors'])

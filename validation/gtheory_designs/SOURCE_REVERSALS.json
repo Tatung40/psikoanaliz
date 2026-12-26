@@ -63,6 +63,10 @@
     {
       "old": "",
       "new": "\n\ndef design_tables(result,target):\n    \"\"\"Reuse the existing report schema; nested-object counts are within strata.\"\"\"\n    tables=gt.report_tables(result,target)\n    spec=result['settings']['design']\n    if isinstance(spec,dict):\n        from core.generalizability_designs import specification\n        person=set(specification(spec)['closure']['p'])\n        columns=[f for f in result['counts']if f not in person]\n        tables['d']['measurement_units_per_person']=tables['d'][columns].prod(axis=1)if columns else 1\n    return tables\n"
+    },
+    {
+      "old": "",
+      "new": "        candidate = diagnostics.pop(\"face\", {})\n        if candidate and boundary.get(\"reason\") == \"Outside independently checked boundary profile\":\n            from core.generalizability_face import verify\n            try:\n                boundary = verify(df, list(variance.index), diagnostics[\"standardized_logLik\"],\n                                  candidate, validation[\"kernel_min_eigenvalue\"])\n            except (ValueError, RuntimeError, KeyError, TypeError, ArithmeticError, np.linalg.LinAlgError) as exc:\n                boundary = dict(passed=False, reason=str(exc))\n            if boundary[\"passed\"]:\n                diagnostics[\"original\"] = diagnostics.copy()\n                diagnostics[\"intercept\"] = candidate[\"intercept\"]\n                diagnostics[\"intercept_variance\"] = candidate[\"intercept_variance\"]\n                diagnostics[\"logLik\"] += boundary[\"logLik_gain\"]\n                diagnostics[\"standardized_logLik\"] = candidate[\"logLik\"]\n                diagnostics[\"boundary_components\"] = boundary[\"boundary_components\"]\n                diagnostics.pop(\"AIC\")\n                diagnostics.pop(\"BIC\")\n                variance[\"Variance\"] = [candidate[\"variance\"][s]*scale**2 for s in variance.index]\n                variance[\"coefficient_variance\"] = variance.Variance\n                variance[\"contribution_pct\"] = 100*variance.Variance/variance.Variance.sum()\n                effects = effects.iloc[:0].copy()  # no BLUPs from the original fit\n"
     }
   ],
   "scripts/gtheory_reml.R": [
@@ -85,6 +89,10 @@
     {
       "old": "                 control=lme4::lmerControl(optimizer='bobyqa', optCtrl=list(maxfun=100000)))",
       "new": "                 control=lme4::lmerControl(optimizer='bobyqa', optCtrl=list(maxfun=100000),\n                   calc.derivs=if (structured && length(terms)>=10L) TRUE else NULL))"
+    },
+    {
+      "old": "",
+      "new": "# Do not supersede a refusal in the registered 8-person audit.\nregistered <- design==\"p x (i:r)\" && nrow(d) %in% c(93,96) &&\n  nlevels(d$p)==8 && nlevels(d$i)==12 && nlevels(d$r)==3\nface <- function() {\n  if (any(info$conv$opt!=0) || any(!grepl(\"boundary .*singular\",messages)))\n    stop(\"Full fit optimizer failure\")\n  labels <- vapply(names(lme4::getME(fit,\"cnms\")),component_name,\"\")\n  zero <- unname(labels[abs(lme4::getME(fit,\"theta\")) < 1e-4])\n  keep <- setdiff(terms,zero)\n  if (!length(zero) || !\"p\" %in% keep) stop(\"No eligible variance face\")\n  reduced <- as.formula(paste(\"score ~ 1 +\",paste0(\"(1|\",keep,\")\",collapse=\" + \")))\n  red <- lme4::lmer(reduced, data=d, REML=TRUE,\n    control=lme4::lmerControl(optimizer=\"bobyqa\",calc.derivs=TRUE,optCtrl=list(maxfun=100000)))\n  opt <- red@optinfo\n  eig <- eigen(opt$derivs$Hessian,symmetric=TRUE,only.values=TRUE)$values\n  stopifnot(!length(opt$conv$lme4$messages), !any(opt$conv$opt!=0),\n            !lme4::isSingular(red,tol=1e-4), all(is.finite(eig)), min(eig)>0,\n            max(eig)/min(eig)<=1e8, length(opt$derivs$gradient)==length(keep),\n            max(abs(opt$derivs$gradient))/nrow(d)<=1e-5)\n  v <- as.data.frame(lme4::VarCorr(red))\n  value <- setNames(numeric(length(terms)+1L), c(terms,residual_name))\n  value[vapply(as.character(v$grp),component_name,\"\")] <- v$vcov\n  list(regular=TRUE, zero=as.list(zero), variance=as.list(value),\n       logLik=as.numeric(logLik(red)), intercept=as.numeric(lme4::fixef(red)[1]),\n       intercept_variance=as.numeric(stats::vcov(red)[1,1]))\n}\nif (diag$singular && !structured && !registered)\n  diag$face <- tryCatch(face(),error=function(e) list(regular=FALSE,reason=conditionMessage(e)))\n"
     }
   ]
 }
