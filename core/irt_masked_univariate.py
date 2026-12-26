@@ -38,15 +38,17 @@ def resolve(model,common,estimation,shape,settings,n_categories=None):
   raise ValueError(poly.REASONS["PROFILE"])
  return _profile(model,common,estimation,shape,settings,n_categories)
 
-def fit_partial(responses,*,model,items=None,estimation="ML",common_discrimination=False,n_categories=None,max_iter=500,tol=1e-4,n_quadpts=21,natural=False):
+def fit_partial(responses,*,model,items=None,estimation="ML",common_discrimination=False,n_categories=None,max_iter=500,tol=1e-4,n_quadpts=21,natural=False,trapezoid=False):
  x=_data(responses,n_categories or 2);settings=normalize_solver_settings(max_iter=max_iter,tol=tol,n_quadpts=n_quadpts);cfg=resolve(model,common_discrimination,estimation,x.shape,settings,n_categories)
  if type(natural) is not bool or natural and not cfg.get("solver"):raise ValueError("Sınır dışı arama yalnız GRM, GPCM, 2PL ve 3PL için ML ile kullanılabilir.")
  if cfg.get("solver"):
   if model not in("1PL","2PL","3PL","4PL"):
+   if trapezoid:raise ValueError("Hata sınırı kanıtlanmış integral yalnız 2PL ve 3PL ML içindir.")
    from core.irt_observed_polytomous import fit_numeric as fit_polytomous
    return fit_polytomous(x,model,n_categories,items,natural)
   from core.irt_observed_binary import fit_numeric
-  return fit_numeric(x,cfg["case"],estimation,items,natural)
+  return fit_numeric(x,cfg["case"],estimation,items,natural,trapezoid)
+ if trapezoid:raise ValueError("Hata sınırı kanıtlanmış integral yalnız 2PL ve 3PL ML içindir.")
  if model in("1PL","2PL")and n_categories not in(None,2):raise ValueError("İkili modelde iki kategori gerekir.")
  import mirt
  kwargs=dict(model=cfg["model"],**settings,priors=None,compute_standard_errors=False)

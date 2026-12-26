@@ -70,7 +70,12 @@ def _person_table(saved, responses, model, identifiers=None, method='EAP', *, sc
         from core.reproducible import public_call
         people=public_call('core.irt_masked_univariate','observed_EAP',saved['outcome'],responses,identifiers=identifiers)
     elif method=='EAP':
-        people=binary_person_abilities(saved['outcome'],responses,identifiers=identifiers)
+        try:
+            people=binary_person_abilities(saved['outcome'],responses,identifiers=identifiers)
+        except ValueError as error:
+            if model not in ('1PL','2PL','3PL','4PL') or not str(error).startswith('Kişi quadrature denetimi geçmedi'):raise
+            from core.reproducible import public_call
+            people=public_call('core.irt_binary_modes','posterior_scores',saved['outcome'],responses,identifiers=identifiers)
     else:
         from core.reproducible import public_call
         module='core.irt_polytomous_methods' if model in ('GRM','PCM','GPCM','NRM') else 'core.irt_binary_methods'
@@ -83,6 +88,8 @@ def _person_table(saved, responses, model, identifiers=None, method='EAP', *, sc
             module='core.irt_polytomous_modal_completion'
         people=public_call(module,'person_scores',saved['outcome'],responses,
                           method=method,identifiers=identifiers,**(dict(noninformative_mask_declared=True) if options.get('mask_declared') else {}))
+        if model in ('1PL','2PL','3PL','4PL') and method in ('MLE','MAP','WLE'):
+            people=public_call('core.irt_binary_modes','verified',people,saved['outcome'],responses,method)
     if options.get('modes'):
         from core.reproducible import public_call
         people=public_call('core.irt_person_modes','attach',people,saved['outcome'],responses,method)
@@ -255,12 +262,20 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
         natural=st.checkbox("Kütüphanenin arama sınırları dışında da ara",key="natural_space_"+model)
         if natural:
             st.caption(essential("Model, veri ve olabilirlik değişmez. Eğim 0'dan büyük, eşik ve güçlük her değerde olabilir; 3PL tahmin parametresi 0 ile 1 arasında aranır. Sonuç, ikinci bir başlangıç ve daha ince düğümlerle doğrulanamazsa gösterilmez."))
+    trapezoid=False
+    if natural and model in ("2PL","3PL"):
+        trapezoid=st.checkbox("Hata sınırı kanıtlanmış integral kullan",key="trapezoid_"+model)
+        if trapezoid:
+            st.caption(essential("61 düğüm yerine yamuk kuralı kullanılır; model, veri ve olabilirlik değişmez. Log-olabilirliğin integral hatası için kanıtlanmış üst sınır 1e-8'dir. Sonuç, ikinci bir başlangıç ve yarı adımla doğrulanamazsa gösterilmez."))
     identity_hash=_data_fingerprint(data[[id_col]]) if id_col in data.columns else None
     key=(identity_hash,tuple(cols),_data_fingerprint(x),categories,tuple(labels),estimation,tuple(sorted(solver_options.items())),'nine-model-report-v2',common_discrimination)+(('multistart',) if multi else ())
     if precision:
         key+=("observed-binary-newton-louis-v1" if model in BINARY else "observed-polytomous-newton-louis-v1",)
     if natural:
         key+=("natural-space",)
+    if trapezoid:
+        key+=("trapezoid",)
+    rule=dict(trapezoid=True) if trapezoid else {}
     if partial or precision:
         from core.irt_masked_univariate import fingerprint as masked_fingerprint
         key+=('observed-response-v1',masked_fingerprint())
@@ -285,7 +300,7 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
                     outcome=public_call("core.irt_observed_polytomous","fit_numeric",x.to_numpy(),model,categories,list(cols),natural=natural)
                 elif precision:
                     from core.reproducible import public_call
-                    outcome=public_call("core.irt_observed_binary","fit_numeric",x.to_numpy(),model,estimation,list(cols),natural=natural)
+                    outcome=public_call("core.irt_observed_binary","fit_numeric",x.to_numpy(),model,estimation,list(cols),natural=natural,**rule)
                 elif multi:
                     from core.reproducible import public_call
                     # 4PL: 8 multistart fits at the D4 setting (tol 1e-10) are too slow for an opt-in diagnostic; they run at
@@ -297,7 +312,7 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
                 elif partial:
                     from core.reproducible import public_call
                     if cfg.get("solver"):
-                        fit_kwargs.update(items=list(cols),natural=natural)
+                        fit_kwargs.update(items=list(cols),natural=natural,**rule)
                     outcome=public_call('core.irt_masked_univariate','fit_partial',x.to_numpy(),**fit_kwargs)
                 elif model in ('1PL','2PL') and estimation=='MAP':
                     from core.reproducible import public_call
