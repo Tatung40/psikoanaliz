@@ -10,7 +10,8 @@ from docx import Document
 from tests.test_polytomous_person_methods import archive
 
 ROOT = Path(__file__).resolve().parents[1]
-ADDED = {"MLE": ("MLE sınıfı", "MLE θ (sınırsız)", "MLE SH (sınırsız)"),
+ADDED = {"MAP": ("MAP denetimi", "MAP θ (kesin)", "MAP SS (kesin)"),
+         "MLE": ("MLE sınıfı", "MLE θ (sınırsız)", "MLE SH (sınırsız)"),
          "WLE": ("WLE mod denetimi", "WLE θ (doğrulanmış)", "WLE SH (doğrulanmış)", "WLE konum hatası sınırı")}
 
 
@@ -72,11 +73,9 @@ def test_mode_check_adds_columns_without_changing_scores(model, monkeypatch):
         monkeypatch.setattr(view, name, lambda *a, **k: None)
     app = page(model, data); app.button(key="python_mirt_start_" + model).click().run()
     people = lambda: next(d.value for d in app.dataframe if "KKT artık" in d.value)
-    for method in ("MLE", "WLE"):
+    for method in ("MLE", "MAP", "WLE"):
         app.radio(key="python_mirt_person_method_" + model).set_value(method).run()
         boxes = [c for c in app.checkbox if c.key == "person_modes_" + model]
-        if (model, method) == ("GRM", "WLE"):
-            assert not boxes; continue                 # no proof exists for the GRM weighted likelihood
         before = people(); assert intact(app)
         assert not boxes[0].value and not set(ADDED[method]) & set(before)
         app.checkbox(key="person_modes_" + model).check().run(); after = people()

@@ -403,7 +403,7 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
         if model=='1PL':report.metadata['1PL tanımlaması']='Ortak a' if common_discrimination else 'Sabit a = 1'
     if model in ('GRM','PCM','GPCM','NRM'):
         report.metadata['Birey kestirimi']=person_method
-        if person_options.get('mask_declared'):report.metadata['Eksiklik beyanı']='Eksik yanıt deseni yeteneğe bağlı değil (kullanıcı beyanı)'
+        if person_options.get('mask_declared'):report.metadata['Eksiklik beyanı']='Gözlenen toplam puan biliniyorken eksik yanıt deseni yeteneğe bağlı değil (kullanıcı beyanı)'
     if _additional_map(saved['outcome']):
         report.metadata['Klasik ML model seçimi']='KAPALI (MAP)'
         report.metadata['Madde önseli']='b ~ N(0,2)' if model=='1PL' and not common_discrimination else 'a ~ LogNormal(0,.5); b düz kutu önseli'
@@ -907,7 +907,7 @@ def _numeric_outputs(saved,x,cols,ids,outputs,method):
     verified(out,values,cols)
     meta=dict(Model=out.model,N=len(x),Madde=len(cols),Kestirim=out.estimation,
               LogLik=out.fit.log_likelihood,Yakınsama=out.fit.converged,**out.solver_settings)
-    if (saved.get('person_options') or {}).get('mask_declared'):meta['Eksiklik beyanı']='Eksik yanıt deseni yeteneğe bağlı değil (kullanıcı beyanı)'
+    if (saved.get('person_options') or {}).get('mask_declared'):meta['Eksiklik beyanı']='Gözlenen toplam puan biliniyorken eksik yanıt deseni yeteneğe bağlı değil (kullanıcı beyanı)'
     params=(python_mirt_binary_parameters(out.fit,model=out.model,item_names=list(cols)) if out.model in BINARY
             else parameter_table(out.fit,out.model,list(map(str,cols)),saved["key"][4]))
     report=LibraryReport(out.model,meta,parameters=params)

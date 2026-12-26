@@ -86,22 +86,28 @@ def test_diagnosis_adds_columns_and_changes_no_score():
     scored = q["Yetenek (θ)"].notna()
     assert scored.sum() > 20 and (q.loc[scored, "MLE sınıfı"] == "Sonlu ve tek").all() and abs(q["Yetenek (θ)"] - q["MLE θ (sınırsız)"])[scored].max() < 1e-4
     assert q.loc[~scored, "MLE sınıfı"].isin(["Sonlu MLE yok (−∞)", "Sonlu MLE yok (+∞)"]).all()
-    with pytest.raises(ValueError):
-        M.attach(people, SimpleNamespace(model="GRM", fit=SimpleNamespace(model=SimpleNamespace(parameters=dict(discrimination=np.ones(4), thresholds=f["steps"]), _n_categories=[4] * 4))), x, "WLE")
 
 
-def test_false_maximum_from_the_library_probability_floor_is_flagged():
-    from mirt.models import PartialCreditModel
+@pytest.mark.parametrize("model", ["PCM", "GRM"])
+def test_default_scores_have_no_false_maximum_on_all_1024_patterns(model):
+    """The library floors category probabilities at 1e-10: 230 MLE, 251 WLE and 31 MAP rows of the PCM set were once wrong by up to 2.8."""
+    import mirt.models as K
     from mirt.results.fit_result import FitResult
     from core.irt_polytomous_modal_completion import person_scores
     steps = np.array([-4.5] * 3 + [4.5] * 2)[:, None] + [-.5, .25, .75]
-    model = PartialCreditModel(n_items=5, n_categories=4); model.set_parameters(steps=steps); model._is_fitted = True
-    fit = FitResult(model=model, log_likelihood=-1., n_iterations=0, converged=True, standard_errors={}, aic=1., bic=1., n_observations=2, n_parameters=15)
-    source = SimpleNamespace(model="PCM", n_items=5, fit=fit); x = np.array([[0, 0, 2, 3, 3], [3, 3, 2, 0, 0.]])
-    raw = person_scores(source, x, method="MLE"); q = M.attach(raw, source, x, "MLE")
-    pd.testing.assert_frame_equal(q[raw.columns], raw)                # the production score is reported as it was
-    assert list(q["MLE sınıfı"]) == ["Raporlanan puan gerçek MLE değildir", "Sonlu ve tek"]
-    # The raw score is 8 in both rows and is sufficient in the PCM, so both rows have the MLE of the base-R set PCM_clusters.
-    assert abs(q["MLE θ (sınırsız)"] - REF.theta["PCM_clusters"]).max() < 1e-12 and abs(raw["Yetenek (θ)"][0] - REF.theta["PCM_clusters"]) > 2
-    w = M.attach(person_scores(source, x, method="WLE"), source, x, "WLE")
-    assert abs(w["WLE θ (doğrulanmış)"] - REF.wle["PCM_clusters"]).max() < 1e-12
+    obj = (K.PartialCreditModel if model == "PCM" else K.GradedResponseModel)(n_items=5, n_categories=4)
+    obj.set_parameters(**(dict(steps=steps) if model == "PCM" else dict(thresholds=steps, discrimination=np.ones(5)))); obj._is_fitted = True
+    source = SimpleNamespace(model=model, n_items=5, fit=FitResult(model=obj, log_likelihood=-1., n_iterations=0, converged=True, standard_errors={},
+                                                                aic=1., bic=1., n_observations=1024, n_parameters=15))
+    ref = pd.read_csv(HERE / "PATTERNS.csv", dtype=dict(pattern=str)); ref = ref[ref.model == model]
+    x = np.array([[float(c) for c in p] for p in ref.pattern])
+    for method in ("MLE", "MAP", "WLE"):
+        raw = person_scores(source, x, method=method); t, r = raw["Yetenek (θ)"].to_numpy(), ref[method.lower()].to_numpy()
+        inside = np.isfinite(r) & (abs(np.nan_to_num(r)) < 6 - 1e-4)
+        assert np.array_equal(np.isfinite(t), inside), (method, np.flatnonzero(np.isfinite(t) != inside)[:5])
+        assert abs(t - r)[inside].max() < 1e-5 and np.isfinite(raw["SH (θ)"].to_numpy()[inside]).all(), method
+        q = M.attach(raw, source, x, method); exact = q.iloc[:, len(raw.columns) + 1].to_numpy()
+        pd.testing.assert_frame_equal(q[raw.columns], raw)
+        assert np.isfinite(exact[inside]).all() and abs(exact - r)[inside].max() < 1e-6 and not (q.iloc[:, len(raw.columns)] == M.DIFFERS).any(), method
+    wrong = M.attach(raw.assign(**{"Yetenek (θ)": ref["map"].to_numpy() + 1.}), source, x, "MAP")
+    assert (wrong["MAP denetimi"] == M.DIFFERS).all()

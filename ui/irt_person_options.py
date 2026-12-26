@@ -8,11 +8,11 @@ def controls(model, method, partial, key):
     """Keyword options for the scorer: the mask declaration and the mode check, only those the reader switched on."""
     chosen = {}
     if method == "EAPsum" and partial and model in ("GRM", "PCM", "GPCM", "RSM"):
-        if st.checkbox("Eksik yanıt deseninin yeteneğe bağlı olmadığını beyan ediyorum", key="mask_declared_" + key):
+        if st.checkbox("Gözlenen toplam puan biliniyorken eksik yanıt deseninin yeteneğe bağlı olmadığını beyan ediyorum", key="mask_declared_" + key):
             chosen["mask_declared"] = True
-            st.caption(essential("Aynı gözlenen toplam puanda, hangi maddelerin eksik olduğu yeteneğe bağlı olmamalıdır. Bu koşul veriden sınanamaz. "
+            st.caption(essential("Koşul: P(eksik deseni | θ, gözlenen toplam) θ'ya göre sabittir. Bu koşul veriden sınanamaz. "
                                  "SH sütunu sonsal standart sapmadır, örnekleme standart hatası değildir."))
-    if (method == "MLE" and model in ("GRM", "PCM", "GPCM", "NRM", "RSM")) or (method == "WLE" and model in ("PCM", "GPCM", "NRM", "RSM")):
+    if method in ("MLE", "MAP", "WLE") and model in ("GRM", "PCM", "GPCM", "NRM", "RSM"):
         if st.checkbox("Kişi çözümünün varlığını ve tekliğini denetle", key="person_modes_" + key):
             chosen["modes"] = True
             st.caption(essential("Puanlar değişmez. Denetim sütunları tabloya ve dosyalara eklenir. Madde parametreleri bilinen kabul edilir. Güven aralığı üretilmez."))

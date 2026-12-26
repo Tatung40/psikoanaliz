@@ -31,19 +31,20 @@ def _cumulants(a, b, theta):
     return logp, m, (p * d ** 2).sum(2), (p * d ** 3).sum(2), (p * d ** 4).sum(2)
 
 
-def nominal_mle(slopes, intercepts, responses, bounds=BOUNDS):
-    """status: finite | outside_bounds | supremum_at_-inf | supremum_at_+inf | nonidentifiable | no_response."""
+def nominal_mle(slopes, intercepts, responses, bounds=BOUNDS, prior=0.):
+    """prior is the precision of a N(0, 1/prior) density: 0 gives the MLE, otherwise the MAP, which always exists.
+    status: finite | outside_bounds | supremum_at_-inf | supremum_at_+inf | nonidentifiable | no_response."""
     a, b, k, raw = _items(slopes, intercepts, responses)
     out = dict(theta=np.nan, SE=np.nan, status="no_response", score=np.nan)
     if not len(k):
         return out
     own = raw[np.arange(len(k)), k]
-    if (np.ptp(raw, axis=1) == 0).all():
+    if not prior and (np.ptp(raw, axis=1) == 0).all():
         return out | dict(status="nonidentifiable")
     # T equals an end of its range iff every observed slope does, so no floating-point sum is compared.
-    if (own == raw.min(1)).all():
+    if not prior and (own == raw.min(1)).all():
         return out | dict(status="supremum_at_-inf")
-    if (own == raw.max(1)).all():
+    if not prior and (own == raw.max(1)).all():
         return out | dict(status="supremum_at_+inf")
     items = np.arange(len(k))
 
@@ -52,8 +53,8 @@ def nominal_mle(slopes, intercepts, responses, bounds=BOUNDS):
         # The first sum is exact before rounding, the second vanishes with the information, so neither hides it.
         z = a * t + b; r = z.argmax(1); p = np.exp(z - logsumexp(z, axis=1, keepdims=True)); d = raw - raw[items, r][:, None]
         shift = (p * d).sum(1)
-        return (math.fsum(np.r_[own, -raw[items, r]]) - math.fsum((p * d).ravel()),
-                float(((p * d ** 2).sum(1) - shift ** 2).sum()))
+        return (math.fsum(np.r_[own, -raw[items, r]]) - math.fsum((p * d).ravel()) - prior * t,
+                float(((p * d ** 2).sum(1) - shift ** 2).sum()) + prior)
 
     lo, hi = -1., 1.
     while score(lo)[0] <= 0 and lo > -2. ** 60: lo *= 2

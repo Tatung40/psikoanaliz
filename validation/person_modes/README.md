@@ -1,6 +1,7 @@
 # Person modes for GRM, PCM, GPCM and RSM, and RSM observed-form totals
 
-Item parameters are treated as known. Nothing here is a confidence interval or evidence of coverage. All options are off by default.
+Item parameters are treated as known. Nothing here is a confidence interval or evidence of coverage. The checks and the mask option are off by
+default. The repair of false maxima described at the end is always on.
 
 ## Results
 
@@ -19,7 +20,12 @@ parts are equal, and the observed information is sum a^2 s(|v|) s(-|v|) >= (min 
 of the relative rounding error divided by the smallest slope, however small the information is.
 
 **WLE.** `certified_wle` takes the highest interior grid maximum, polishes it, and returns it only if `certify_wle` proves that it is the only
-maximum inside the search domain. GRM is excluded: its Warm correction is not the derivative of log(I)/2, so this proof does not cover it.
+maximum inside the search domain. For GRM the registered objective is also log L + log(I)/2. `graded_wle` polishes the highest grid maximum, and the
+existing curvature bound of `core/irt_wle_guard.py` (f'' >= -sum a^2/2 - 3 max a^2/4) shows that no point of the domain is higher by more than
+1e-6. Uniqueness of the location is not claimed for GRM, and GRM items with unequal category counts stay unresolved.
+
+**MAP.** log L is concave and the log prior is strictly concave, so the MAP exists, is finite and is unique for every row with a response. The same scores
+are used with the term -theta/sigma^2; the SD is the inverse square root of the observed curvature.
 
 **RSM observed-form EAPsum.** With theta = sigma z, z ~ N(0,1), the RSM is a GPCM with slope sigma and steps (delta_j + tau_s)/sigma. The
 bounds and the mask theorem of `validation/masked_eapsum` apply, and the mean and SD are multiplied by sigma. The mask must be declared noninformative;
@@ -39,22 +45,24 @@ separately. RSM totals are enumerated and integrated on the sigma scale.
 
 All 14 lower local maxima of the weighted likelihood in the fixture were rejected.
 
-## Finding: false maxima from the library probability floor (not repaired)
+## Finding: false maxima in the default scores (repaired)
 
-Python mirt 1.2.0 replaces category probabilities below 1e-10 by 1e-10 in its person log-likelihood. A very improbable pattern can then have a false
-maximum. The production audit uses the same floored likelihood, so it does not notice. Stress test: five PCM items at -4.5 and 4.5, all 1024 patterns.
+Python mirt 1.2.0 replaces category probabilities below 1e-10 by 1e-10 in its person log-likelihood. A very improbable pattern could then have a false
+maximum, and the audit used the same floored likelihood. Separately, the GRM WLE search could stop at a genuine but lower local maximum.
+Stress test: five items at -4.5 and 4.5, all 1024 patterns. Counts before the repair, PCM:
 
-| Method | Scored | Wrong by more than | Rows | Largest error |
-|---|---|---|---|---|
-| MLE | 1000 | 0.001 | 230 | 2.7 |
-| WLE | 1016 | 0.001 | 251 | 2.8 |
-| MAP | 1024 | 0.01 | 31 | 2.1 |
-| EAPsum | 1024 | 0.01 | 0 | 9e-9 |
+| Method | Scored | Wrong by more than | Rows | Largest error | After: rows wrong | After: largest error |
+|---|---|---|---|---|---|---|
+| MLE | 1000 | 0.001 | 230 | 2.7 | 0 | 1.1e-6 |
+| WLE | 1016 | 0.001 | 251 | 2.8 | 0 | 1.6e-7 |
+| MAP | 1024 | 0.01 | 31 | 2.1 | 0 | 1.6e-6 |
+| EAPsum | 1024 | 0.01 | 0 | 9e-9 | unchanged | |
 
 EAP is withheld on this set by its own quadrature check.
 
-On the archived GRM, PCM, GPCM and NRM response sets every MLE and WLE agrees within 2e-6 (WLE not checked for GRM). The default scores are unchanged.
-The optional check marks the affected MLE and WLE rows and shows the exact value beside them; MAP has no such check. The RSM page already refuses
-these rows, because it compares the library likelihood with the exact one.
+**Repair.** A row is solved again when the library log-likelihood differs from the exact log-domain value by more than 1e-8 (the limit the RSM page
+already used), or when a grid point has a higher exact WLE objective than the reported score. The model, prior, objective, bounds and gates are
+the same. If no solution is verified inside the bounds, the score is withheld. Infinite MLEs stay refused. `patterns.R` gives the reference for PCM and
+GRM. Binary models use the same library likelihood and were not examined here.
 
-Reproduce: `Rscript reference.R FIXTURE.csv MODES.csv TOTALS.csv`, then `pytest tests/test_person_modes.py tests/test_person_options_ui.py`.
+Reproduce: `Rscript reference.R FIXTURE.csv MODES.csv TOTALS.csv`, `Rscript patterns.R PATTERNS.csv`, then `pytest tests/test_person_modes.py tests/test_person_options_ui.py`.

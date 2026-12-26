@@ -548,12 +548,12 @@
     "en": "Item estimates — CSV"
   },
   "ui.personmodes.0": {
-    "tr": "Eksik yanıt deseninin yeteneğe bağlı olmadığını beyan ediyorum",
-    "en": "I declare that which responses are missing does not depend on ability"
+    "tr": "Gözlenen toplam puan biliniyorken eksik yanıt deseninin yeteneğe bağlı olmadığını beyan ediyorum",
+    "en": "I declare that, given the observed total score, the missing-response pattern does not depend on ability"
   },
   "ui.personmodes.1": {
-    "tr": "Aynı gözlenen toplam puanda, hangi maddelerin eksik olduğu yeteneğe bağlı olmamalıdır. Bu koşul veriden sınanamaz. SH sütunu sonsal standart sapmadır, örnekleme standart hatası değildir.",
-    "en": "At the same observed total score, which items are missing must not depend on ability. The data cannot test this condition. The SE column is a posterior standard deviation, not a sampling standard error."
+    "tr": "Koşul: P(eksik deseni | θ, gözlenen toplam) θ'ya göre sabittir. Bu koşul veriden sınanamaz. SH sütunu sonsal standart sapmadır, örnekleme standart hatası değildir.",
+    "en": "Condition: P(missing pattern | θ, observed total) is constant in θ. The data cannot test this condition. The SE column is a posterior standard deviation, not a sampling standard error."
   },
   "ui.personmodes.2": {
     "tr": "Kişi çözümünün varlığını ve tekliğini denetle",
@@ -568,8 +568,8 @@
     "en": "Missingness declaration"
   },
   "ui.personmodes.5": {
-    "tr": "Eksik yanıt deseni yeteneğe bağlı değil (kullanıcı beyanı)",
-    "en": "Missing-response pattern does not depend on ability (declared by the user)"
+    "tr": "Gözlenen toplam puan biliniyorken eksik yanıt deseni yeteneğe bağlı değil (kullanıcı beyanı)",
+    "en": "Given the observed total score, the missing-response pattern does not depend on ability (declared by the user)"
   },
   "ui.personmodes.6": {
     "tr": "MLE sınıfı",
@@ -664,7 +664,31 @@
     "en": "This model and method have no person-solution check."
   },
   "ui.personmodes.differs": {
-    "tr": "Raporlanan puan gerçek MLE değildir",
-    "en": "The reported score is not the true MLE"
+    "tr": "Raporlanan puan kesin çözümden farklı",
+    "en": "The reported score differs from the exact solution"
+  },
+  "ui.exactpersons.0": {
+    "tr": "MAP denetimi",
+    "en": "MAP check"
+  },
+  "ui.exactpersons.1": {
+    "tr": "MAP θ (kesin)",
+    "en": "MAP θ (exact)"
+  },
+  "ui.exactpersons.2": {
+    "tr": "MAP SS (kesin)",
+    "en": "MAP SD (exact)"
+  },
+  "ui.exactpersons.3": {
+    "tr": "En yüksek değer (1e-6 içinde) doğrulandı",
+    "en": "Highest value verified (within 1e-6)"
+  },
+  "ui.exactpersons.4": {
+    "tr": "Hesaplandı; maddelere koşullu (olasılık tabanı olmadan)",
+    "en": "Computed; conditional on items (without a probability floor)"
+  },
+  "ui.exactpersons.5": {
+    "tr": "Kesin olabilirlikte arama sınırları içinde doğrulanmış çözüm yok; puan bastırıldı",
+    "en": "No verified solution inside the search bounds under the exact likelihood; score withheld"
   }
 }

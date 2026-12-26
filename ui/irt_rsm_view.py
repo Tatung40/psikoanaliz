@@ -56,7 +56,7 @@ def _selected_persons(req, method, identifiers, conditional_intervals=False, mas
                                     conditional_intervals=conditional_intervals, known_items_declared=conditional_intervals,
                                     **({"noninformative_mask_declared": True} if mask_declared else {}))
     if modes:
-        table = capture.public_call("core.irt_person_modes", "attach", table, fit, None, "MLE" if method == "MLE" else "WLE")
+        table = capture.public_call("core.irt_person_modes", "attach", table, fit, None, "WLE" if method == "EAP + WLE" else method)
     cache[key] = dict(table=table, producer=capture._ACTIVE.get())
     return table
 
@@ -264,7 +264,7 @@ def render(data, item_cols=(), id_col=None, group_col=None):
     with tabs[6]:
         if "base_metadata" not in req:
             req["base_metadata"] = metadata(f, req["ident"], req["points"], len(data))
-        meta = pd.concat([req["base_metadata"], pd.DataFrame([("Birey kestirimi", person_method)] + ([("Eksiklik beyanı", "Eksik yanıt deseni yeteneğe bağlı değil (kullanıcı beyanı)")] if person_options.get("mask_declared") else []),
+        meta = pd.concat([req["base_metadata"], pd.DataFrame([("Birey kestirimi", person_method)] + ([("Eksiklik beyanı", "Gözlenen toplam puan biliniyorken eksik yanıt deseni yeteneğe bağlı değil (kullanıcı beyanı)")] if person_options.get("mask_declared") else []),
                          columns=["Alan", "Değer"])], ignore_index=True)
         sheets = {"Meta": meta, "Madde konumları": tables["items"], "Ortak adımlar": tables["steps"],
                   "Örtük dağılım": tables["latent"], "Madde uyumu": ifit, "Kişiler": pers}
