@@ -83,3 +83,66 @@ def test_unreleased_linearizations():
         assert not {"se","ci95"}.intersection(result["shown"])
     assert u.for_data("kripp_interval", wide([[1,2],[None,2],[None,1]])) is None
     assert u.for_data("percent_agreement", wide([[2,2],[1,1]])) is None
+
+
+def test_permutation_source():
+    from ui.rater_reliability_view import _result_row
+    out = rr.run("kendall_w", wide([[1,1],[2,2],[3,2],[4,3],[5,5]]))
+    assert "9999" in out["shown"]["p_method"]
+    assert "permütasyon" in _result_row(out)["Test"]
+
+
+def test_physical_face_and_rejections():
+    from core.generalizability_face import verify
+    x = np.array([[-1., 1.], [2., 2.], [3., 5.], [7., 5.], [9., 7.]])
+    frame = pd.DataFrame({"p": np.repeat(np.arange(5), 2), "i": np.tile([0, 1], 5), "score": x.ravel()})
+    sigma = x.var()
+    e = ((x-x.mean(axis=1, keepdims=True))**2).sum()/5
+    v = {"p": (x.mean(axis=1).var(ddof=1)-e/2)/sigma, "i": 0., "p:i": e/sigma}
+    candidate = dict(regular=True, zero=["i"], logLik=-1., variance=v)
+    def check(c, rank=1.):
+        return verify(frame, list(v), -1., c, rank)
+    assert check(candidate)["passed"]
+    assert not check(candidate, 0.)["passed"]
+    assert not check(dict(candidate, logLik=-2.))["passed"]
+    assert not check(dict(candidate, variance={**v, "p": 0.}))["passed"]
+    assert not check(dict(candidate, variance={**v, "p": .5*v["p"]}))["passed"]
+    assert not check(dict(candidate, regular=False))["passed"]
+
+
+def test_reduced_support_and_permutation():
+    t = np.array([[20,8,0,0],[3,15,0,0],[0,0,18,9],[0,0,2,9]])
+    w = 25/11 + 49/11
+    for key,expected in (("stuart_maxwell",w),("bhapkar",w/(1-w/t.sum()))):
+        for order in ([0,1,2,3],[1,3,0,2]):
+            s = rr.run(key,pairs(t[np.ix_(order,order)]))["shown"]
+            assert s["df"] == s["reduced_support"] == 2
+            assert s["chi2"] == pytest.approx(expected, abs=1e-12)
+
+
+def test_localized_page_and_exports():
+    from zipfile import ZipFile
+    from docx import Document
+    from openpyxl import load_workbook
+    from streamlit.testing.v1 import AppTest
+    a = AppTest.from_string("from ui.rater_reliability_view import render\nrender()", default_timeout=120)
+    a.session_state["raw_df"] = pd.DataFrame({"id":["=1+1","b","c","d"], "A":[1,1,2,2], "B":[1,1,2,2]})
+    a.session_state["rr_source"] = dict(kind="platform")
+    a.session_state["rr_methods"] = ["percent_agreement", "icc_2_1", "mcnemar"]
+    a.run()
+    a.button(key="rr_run").click().run()
+    for language, note in (("tr","ICC hata"), ("en","ICC error")):
+        a.session_state["_presentation_locale"] = language
+        a.run()
+        assert not a.exception
+        saved = a.session_state["rr_results"]
+        assert "mcnemar" in saved["failed"] and "F" not in saved["out"]["icc_2_1"]["shown"]
+        assert "se" not in saved["out"]["percent_agreement"]["shown"]
+        files = saved["exports"]
+        with ZipFile(io.BytesIO(files["puanlayici_guvenirligi.zip"])) as archive:
+            for key in ("bulgular.csv", "bulgular.xlsx", "rapor.docx"):
+                assert archive.read(key) == files[key]
+        book = load_workbook(io.BytesIO(files["bulgular.xlsx"]))
+        assert all(c.data_type != "f" for s in book for row in s.rows for c in row)
+        word = Document(io.BytesIO(files["rapor.docx"]))
+        assert any(note in p.text for p in word.paragraphs), [p.text[:45] for p in word.paragraphs]

@@ -613,7 +613,7 @@ def run(method, data):
     # Evidence is output-specific: an unvalidated statistic must not leak via
     # the generic result display, even when it is a primary coefficient.
     # Metadata and plotting coordinates are not inferential results.
-    metadata = {"n", "pairs", "pairable_units", "mean", "difference", "reduced_support"}
+    metadata = {"n", "pairs", "pairable_units", "mean", "difference", "reduced_support", "p_method"}
     shown = {k: v for k, v in result.items() if k in keep or k in metadata}
     label = status(method)
     if "reduced_support" in result:
