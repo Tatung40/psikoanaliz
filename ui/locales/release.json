@@ -546,5 +546,65 @@
   "ui.irtnatural.11": {
     "tr": "Madde_Kestirimleri — CSV",
     "en": "Item estimates — CSV"
+  },
+  "ui.uat.0": {
+    "tr": "Kategorik Uyum",
+    "en": "Categorical Agreement"
+  },
+  "ui.uat.1": {
+    "tr": "5. Kategorik Uyum",
+    "en": "5. Categorical Agreement"
+  },
+  "ui.uat.2": {
+    "tr": "Desen",
+    "en": "Design"
+  },
+  "ui.uat.3": {
+    "tr": "Uzun",
+    "en": "Long"
+  },
+  "ui.uat.4": {
+    "tr": "Lojistik regresyon",
+    "en": "Logistic regression"
+  },
+  "ui.uat.5": {
+    "tr": "Gözlenen Puan DIF",
+    "en": "Observed-score DIF"
+  },
+  "ui.uat.6": {
+    "tr": "eksik yok (tam çiftler)",
+    "en": "no missing values (complete pairs)"
+  },
+  "ui.uat.7": {
+    "tr": "eksik yok",
+    "en": "no missing values"
+  },
+  "ui.uat.8": {
+    "tr": "wide veya kategori-sıklık",
+    "en": "wide or category-frequency"
+  },
+  "ui.uat.9": {
+    "tr": "eksik yok; her birimde aynı puanlayıcı sayısı",
+    "en": "no missing values; same number of raters per unit"
+  },
+  "ui.uat.10": {
+    "tr": "R lme4 2.1-0 ve jsonlite gereklidir; otomatik paket kurulmaz.",
+    "en": "R lme4 2.1-0 and jsonlite are required; packages are not installed automatically."
+  },
+  "fmt.uat.0": {
+    "tr": "{0} ({1}) = {2}; {3} birim ve {4} puanlayıcı.",
+    "en": "{0} ({1}) = {2}; {3} units and {4} raters."
+  },
+  "fmt.uat.1": {
+    "tr": "%95 GA [{0}, {1}].",
+    "en": "95% CI [{0}, {1}]."
+  },
+  "fmt.uat.2": {
+    "tr": "{0} ({1}) = {2}; {3} birim ve {4} puanlayıcı. %95 GA [{5}, {6}].",
+    "en": "{0} ({1}) = {2}; {3} units and {4} raters. 95% CI [{5}, {6}]."
+  },
+  "ui.uat.11": {
+    "tr": "Gözlenen Puan DIF Academic Report",
+    "en": "Observed-score DIF Academic Report"
   }
 }

@@ -273,3 +273,26 @@ def test_academic_docx_section_headings_localized():
     en = heads(export_bytes(raw, "r.docx", locale="en"))
     for tr, want in (("Notlar", "Notes"), ("Bulgular", "Findings"), ("Kaynaklar", "References")):
         assert en[SECTION_ORDER.index(tr)] == want and tr not in en
+
+
+@pytest.mark.parametrize("source, english", [
+    ("5. Kategorik Uyum", "5. Categorical Agreement"),
+    ("Desen", "Design"),
+    ("Uzun", "Long"),
+    ("Lojistik regresyon", "Logistic regression"),
+    ("GRM Akademik Rapor", "GRM Academic Report"),
+    ("Gözlenen Puan DIF Akademik Rapor", "Observed-score DIF Academic Report"),
+    ("Gözlenen Puan DIF Academic Report", "Observed-score DIF Academic Report"),
+    ("eksik yok (tam çiftler)", "no missing values (complete pairs)"),
+    ("eksik yok", "no missing values"),
+    ("wide veya kategori-sıklık", "wide or category-frequency"),
+    ("eksik yok; her birimde aynı puanlayıcı sayısı", "no missing values; same number of raters per unit"),
+    ("Cohen Kappa (κ)  — Cohen Kappa (κ) = 0.672; 40 birim ve 2 puanlayıcı. %95 GA [0.480, 0.865].",
+     "Cohen Kappa (κ)  — Cohen Kappa (κ) = 0.672; 40 units and 2 raters. 95% CI [0.480, 0.865]."),
+    ("R lme4 2.1-0 ve jsonlite gereklidir; otomatik paket kurulmaz.",
+     "R lme4 2.1-0 and jsonlite are required; packages are not installed automatically."),
+])
+def test_uat_localizes_runtime_labels_without_changing_canonical_values(source, english):
+    assert translate(source, "en") == english
+    assert translate(source, "tr") == source
+    assert translate(source, "en", keep=frozenset({source})) == source

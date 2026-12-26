@@ -24,6 +24,8 @@ USER psych
 ENV HOME=/home/psych
 RUN python -c 'from core.mfrm import engine_available; ok,why=engine_available(); assert ok,why; print("MFRM R/TAM READY")'
 RUN python -c 'from core.mirt_r_backend import engine_available; ok,why=engine_available(); assert ok,why; print("MIRT R BACKEND READY", why)'
+# Exercise the actual G-study REML bridge as the unprivileged server user.
+RUN python -c 'from core.generalizability_advanced import analyze, example; import numpy as np; d=example("balanced").query("r == 0"); r=analyze(d,"p x i",{"p":"p","i":"i"},"score",engine="REML"); assert r["status"]=="LIBRARY TESTED",r["settings"]["convergence"]; assert np.isfinite(r["g"].to_numpy()).all() and not r["d"].empty; print("GTHEORY R REML READY")'
 EXPOSE 8501
 HEALTHCHECK --interval=30s --timeout=10s --start-period=90s CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health',timeout=5)" || exit 1
 CMD ["streamlit","run","container_app.py","--server.address=0.0.0.0","--server.port=8501","--server.headless=true"]
