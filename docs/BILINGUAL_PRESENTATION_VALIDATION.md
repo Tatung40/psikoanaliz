@@ -12,7 +12,7 @@ a language switch.
   Detection includes distinctive Turkish words written with ASCII characters;
   it is not a substitute for exercising runtime-generated screens.
 - `python validation/browser_localization_routes.py --output <dir>`: both
-  locale settings at desktop and phone viewports, with every ribbon destination
+  locale settings at desktop and phone viewports, with every navigation destination
   checked at entry. The route list comes from the application, not a duplicate list.
 - `python validation/browser_examples_locale.py --output <dir>`: real example
   selections, releases and CSV exports, the standalone missing-data route,

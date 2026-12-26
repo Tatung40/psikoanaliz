@@ -10,6 +10,8 @@ import os
 
 from project_modules import purge_stale, record_loaded
 purge_stale()  # before any project import: no stale modules after an in-place redeploy
+from display_headings import install as _install_plain_headings
+_install_plain_headings()  # before the ui package: affects displayed headings only
 
 import numpy as np
 import pandas as pd
@@ -54,7 +56,6 @@ from core.validation import validate_analysis_inputs
 # UI ve Raporlama Modülleri
 from ui.components import (
     inject_custom_css,
-    render_academic_header,
     render_metric_card,
     render_apa_table_header,
     render_apa_table_footer
@@ -92,12 +93,18 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="auto"
 )
+from ui import design as _design
 from ui.i18n import install as _install_i18n
 _install_i18n()  # innermost presentation-only TR/EN layer (before presentation and academic capture)
 from ui.presentation import install as _install_presentation, essential as _essential
 _install_presentation()  # clean user-facing screens; technical notes: docs/UI_TECHNICAL_NOTES.md
 from ui.i18n import render_language_selector
-_ui_locale = render_language_selector(st)
+_topbar = st.container(key="ep_topbar", horizontal=True, horizontal_alignment="distribute", vertical_alignment="center")
+_menu_slot = _topbar.container(key="ep_menu", width="content")
+_crumb_slot = _topbar.container(key="ep_crumb", width="content")
+_tools = _topbar.container(horizontal=True, vertical_alignment="center", width="content")
+with _tools:
+    _ui_locale = render_language_selector(st)
 
 
 def download_table_pair(frame, basename, label, key):
@@ -164,7 +171,7 @@ if "distractor_data" not in st.session_state:
 
 
 # =============================================================================
-# ÜST MENÜ (TOP RIBBON NAVIGATION)
+# ANA MENÜ (SIDEBAR; PHONES: MENU BUTTON)
 # =============================================================================
 # Kategori bazlı gezinme: seçili sayfa oturum boyunca korunur.
 if "nav_page" not in st.session_state:
@@ -174,7 +181,9 @@ if "nav_page" not in st.session_state:
     st.session_state.nav_page = _restored_page or "1. Ana Sayfa"
     st.session_state["_session_restored"] = bool(_restored_page and _restored_page != "1. Ana Sayfa")
 
-RIBBON_MENUS = ("📁 Veri", "🧮 KTK", "📐 MTK", "⚖️ DIF", "🧬 MIRT", "🔄 Test Eşitleme", "📊 G Kuramı", "🤝 Puanlayıcı", "📄 Raporlar", "🔐 Oturum")
+RIBBON_MENUS = ("Ana Sayfa", "Veri Yönetimi", "Klasik Test Kuramı", "Madde Tepki Kuramı", "Değişen Madde Fonksiyonu Analizleri", "Çok Boyutlu Madde Tepki Kuramı", "Test Eşitleme", "Genellenebilirlik Kuramı", "Puanlayıcı Güvenirliği", "Raporlar ve Dışa Aktarma", "Kullanım Kılavuzu", "Menü", "Oturum")
+NAV_ICONS = dict(zip(RIBBON_MENUS, ("home", "database", "functions", "show_chart", "balance", "hub", "swap_horiz", "account_tree",
+                                    "groups", "description", "menu_book", "menu", "lock")))
 
 
 def _ribbon_key(label):
@@ -184,59 +193,49 @@ def _ribbon_key(label):
 
 def navigate_to(page):
     st.session_state.nav_page = page
-    # Close every ribbon dropdown so it never covers the analysis workspace after navigation
-    # (native keyed popovers; no DOM manipulation).
+    # A new generation renders the phone menu closed, so it never covers the analysis workspace
+    # (native keyed widgets; no DOM manipulation).
     st.session_state["_ribbon_generation"] = st.session_state.get("_ribbon_generation", 0) + 1
 
-# Home page: the large hero opens the page, above the ribbon (navigation callbacks have already set nav_page).
-if st.session_state.nav_page == "1. Ana Sayfa":
-    render_academic_header()
-# Native Streamlit widgets keep callbacks, session state and keyboard navigation.
-# Horizontal flex wraps on narrow screens instead of hiding analysis routes.
-import inspect as _nav_inspect
-if "horizontal" in _nav_inspect.signature(st.container).parameters:
-    _ribbon = st.container(horizontal=True, gap="small")
-else:
-    _ribbon = st.container()
 # Researcher-oriented navigation: each entry is one analysis family; related screens share a family
 # selector at the top of the page (existing routes and views are reused unchanged).
 NAV_GROUPS = {
-    "📁 Veri": [("Ana Sayfa", [("Ana Sayfa", "1. Ana Sayfa")]),
-               ("Veri Yükleme", [("Veri Yükleme", "2. Veri Yükleme")]),
+    "Ana Sayfa": [("Ana Sayfa", [("Ana Sayfa", "1. Ana Sayfa")])],
+    "Veri Yönetimi": [("Veri Yükleme", [("Veri Yükleme", "2. Veri Yükleme")]),
                ("Veri Hazırlama ve Betimleme", [("Puanlama ve Kayıp Veri", "3. Puanlama & Veri Hazırlama"),
                                                 ("Betimsel İstatistikler", "3B. Betimsel İstatistikler")]),
                ("Boyutluluk ve Model Varsayımları", [("Boyutluluk ve Faktör Analizi", "Boyutluluk ve Faktör Analizi"),
                                                     ("Yerel Bağımsızlık ve Madde Uyumu", "Yerel Bağımsızlık ve Madde Uyumu"),
                                                     ("MTK Varsayım Denetimi", "MTK: Varsayım Denetimi")])],
-    "🧮 KTK": [("Test ve Madde Analizi", [("Test İstatistikleri", "4. Test İstatistikleri"), ("Madde Analizi", "5. Madde Analizi"),
+    "Klasik Test Kuramı": [("Test ve Madde Analizi", [("Test İstatistikleri", "4. Test İstatistikleri"), ("Madde Analizi", "5. Madde Analizi"),
                                           ("Çeldirici Analizi", "6. Çeldirici Analizi"),
                                           ("Alfa ve Madde Karşılaştırması", "KTK: Çift Motor Rapor")]),
               ("Güvenirlik ve Ölçme Hatası", [("Güvenirlik ve Ölçme Hatası", "7. Güvenirlik & Ölçme Hatası")]),
               ("Grup Karşılaştırmaları ve Grafikler", [("Grup Karşılaştırmaları", "8. Grup Bazlı Analizler"),
                                                        ("Grafikler", "9. Bilimsel Grafikler")])],
-    "📐 MTK": [("İki Kategorili Modeller", [(m, f"MTK: Python mirt {m}") for m in ("Rasch", "1PL", "2PL", "3PL", "4PL")]
+    "Madde Tepki Kuramı": [("İki Kategorili Modeller", [(m, f"MTK: Python mirt {m}") for m in ("Rasch", "1PL", "2PL", "3PL", "4PL")]
                 + [("Model Karşılaştırması", "MTK: Karşılaştırma")]),
               ("Çok Kategorili Modeller", [(m, f"MTK: Python mirt {m}") for m in ("GRM", "PCM", "GPCM", "NRM")]
                 + [("RSM", "MTK: RSM"), ("Model Karşılaştırması", "MTK: Çok Kategorili B14")]),
               ("Çok Yüzeyli Rasch (MFRM)", [("MML kestirimi", "MTK: Çok Yüzeyli Rasch (MFRM)"),
                                             ("Bileşik olabilirlik kestirimi", "MTK: RaschPy MFRM (Deneysel)")])],
-    "⚖️ DIF": [("Klasik DIF Analizleri", [("Mantel–Haenszel ve Lojistik Regresyon", "MTK: Gözlenen Puan DIF")]),
+    "Değişen Madde Fonksiyonu Analizleri": [("Klasik DIF Analizleri", [("Mantel–Haenszel ve Lojistik Regresyon", "MTK: Gözlenen Puan DIF")]),
               ("İki Kategorili MTK DIF", [("DIF Analiz Merkezi", "MTK: DIF Analiz Merkezi"),
                                           ("Olabilirlik Oranı DIF", "MTK: Python mirt DIF"),
                                           ("3PL/4PL Bootstrap LR", "MTK: 3PL/4PL Bootstrap DIF"),
                                           ("Çok Modelli Ön Tarama", "MTK: Çok Modelli DIF Taraması")]),
               ("Çok Kategorili MTK DIF", [("GRM DIF", "MTK: GRM Formel DIF"),
                                           ("PCM/GPCM/RSM/NRM DIF", "MTK: Çok Kategorili Formel DIF")])],
-    "🧬 MIRT": [("Çok Boyutlu MTK", [("Çok Boyutlu MTK", "Çok Boyutlu MTK (MIRT)")])],
-    "🔄 Test Eşitleme": [("KTK Eşitleme", [("KTK Eşitleme", "Test Eşitleme: KTK")]),
+    "Çok Boyutlu Madde Tepki Kuramı": [("Çok Boyutlu MTK", [("Çok Boyutlu MTK", "Çok Boyutlu MTK (MIRT)")])],
+    "Test Eşitleme": [("KTK Eşitleme", [("KTK Eşitleme", "Test Eşitleme: KTK")]),
                         ("MTK Bağlantılama ve Eşitleme", [("Bağlantılama", "Test Eşitleme: MTK Bağlantılama"),
                                                           ("Puan Eşitleme", "Test Eşitleme: MTK Puan Eşitleme")])],
-    "📊 G Kuramı": [("G ve D Çalışmaları", [("G ve D Çalışmaları", "Genellenebilirlik Kuramı (G ve D Çalışmaları)")])],
-    "🤝 Puanlayıcı": [("Puanlayıcı Güvenirliği ve Uyum", [("Puanlayıcı Güvenirliği ve Uyum", "Puanlayıcı Güvenirliği ve Uyum")])],
-    "📄 Raporlar": [("Raporlama", [("Raporlama", "10. Raporlama")]),
-                   ("Formüller ve Yöntemler", [("Formüller ve Yöntemler", "11. Formüller ve Yöntemler")]),
-                   ("Kullanım Kılavuzu", [("Kullanım Kılavuzu", "12. Kullanım Kılavuzu")]),
-                   ("Lisanslar ve Akademik Atıflar", [("Lisanslar ve Akademik Atıflar", "13. Lisanslar ve Akademik Atıflar")])],
+    "Genellenebilirlik Kuramı": [("G ve D Çalışmaları", [("G ve D Çalışmaları", "Genellenebilirlik Kuramı (G ve D Çalışmaları)")])],
+    "Puanlayıcı Güvenirliği": [("Puanlayıcı Güvenirliği ve Uyum", [("Puanlayıcı Güvenirliği ve Uyum", "Puanlayıcı Güvenirliği ve Uyum")])],
+    "Raporlar ve Dışa Aktarma": [("Raporlama", [("Raporlama", "10. Raporlama")])],
+    "Kullanım Kılavuzu": [("Kullanım Kılavuzu", [("Kullanım Kılavuzu", "12. Kullanım Kılavuzu")]),
+                         ("Formüller ve Yöntemler", [("Formüller ve Yöntemler", "11. Formüller ve Yöntemler")]),
+                         ("Lisanslar ve Akademik Atıflar", [("Lisanslar ve Akademik Atıflar", "13. Lisanslar ve Akademik Atıflar")])],
 }
 
 
@@ -248,15 +247,35 @@ def _nav_family(page):
     return None
 
 
-with _ribbon:
-    # Popovers are frontend-only (default on_change="ignore"): opening a menu must not rerun the script, or a route
-    # click can race that rerun and be dropped. Closing after navigation comes from the generation key (fresh widget).
-    for _menu, _entries in NAV_GROUPS.items():
-        with st.popover(_menu, key=_ribbon_key(_menu)):
-            for _label, _members in _entries:
-                st.button(_label, key=f"nav_{_members[0][1]}", use_container_width=True,
-                          on_click=navigate_to, args=(_members[0][1],))
-    with st.popover("🔐 Oturum", key=_ribbon_key("🔐 Oturum")):
+def _render_navigation(prefix):
+    """One section list for the sidebar and the phone menu. Sections with a single screen open it directly."""
+    current = _nav_family(st.session_state.nav_page)
+    for menu, entries in NAV_GROUPS.items():
+        icon, active = f":material/{NAV_ICONS[menu]}:", bool(current) and current[0] == menu
+        if len(entries) == 1:
+            route = entries[0][1][0][1]
+            st.button(_design.tx(menu), key=f"{prefix}{route}", icon=icon, use_container_width=True,
+                      type="primary" if active else "tertiary", on_click=navigate_to, args=(route,))
+            continue
+        # Expanders are frontend-only: opening a section does not rerun the script.
+        with st.expander(_design.tx(menu), key=prefix + _ribbon_key(menu), icon=icon, expanded=active):
+            for label, members in entries:
+                st.button(label, key=f"{prefix}{members[0][1]}", use_container_width=True,
+                          type="primary" if active and current[1] == label else "tertiary",
+                          on_click=navigate_to, args=(members[0][1],))
+
+
+with st.sidebar:
+    _design.brand()
+    with st.container(key="ep_nav"):
+        _render_navigation("nav_")
+# Popovers are frontend-only too; the generation key closes them after navigation.
+with _menu_slot:
+    with st.popover(_design.tx("Menü"), key=_ribbon_key("Menü"), icon=":material/menu:"):
+        with st.container(key="ep_nav_m", gap="xsmall"):
+            _render_navigation("mnav_")
+with _tools:
+    with st.popover(_design.tx("Oturum"), key=_ribbon_key("Oturum"), icon=":material/lock:"):
         st.caption(_essential(PRIVACY_DISCLOSURE))   # privacy notice: functional, not theory
         if st.button("🗑️ Oturum Verilerini Temizle", key="clear_privacy_session", use_container_width=True):
             clear_active_analysis_session()
@@ -271,12 +290,13 @@ with _ribbon:
             st.info(_essential("Henüz analiz için veri yüklenmedi."))
 
 selected_page = st.session_state.nav_page
-# Active-page indication below the ribbon (visible on every width without opening a menu).
+# Location line: section, screen family and screen.
 import re as _nav_re
 _fam = _nav_family(selected_page)
-_active = (_fam[1] if len(_fam[2]) == 1 else f"{_fam[1]} › " + next(m for m, p in _fam[2] if p == selected_page)) if _fam \
-    else _nav_re.sub(r"^\d+[A-Z]?\.\s*", "", selected_page)
-st.caption("📍 Etkin sayfa: **" + _active + "**")
+_trail = [_fam[0], _fam[1], next(m for m, p in _fam[2] if p == selected_page)] if _fam \
+    else [_nav_re.sub(r"^\d+[A-Z]?\.\s*", "", selected_page)]
+with _crumb_slot:
+    _design.breadcrumb([p for n, p in enumerate(_trail) if p not in _trail[:n]])
 if st.query_params.get("sayfa") != selected_page:
     st.query_params["sayfa"] = selected_page
 _family = _nav_family(selected_page)
@@ -293,6 +313,8 @@ if _family and len(_family[2]) > 1:
 # =============================================================================
 # SAYFA 1: ANA SAYFA
 # =============================================================================
+if selected_page == "1. Ana Sayfa":
+    _design.hero()
 # Shared lazy teaching-data library precedes every routed screen.
 render_examples(selected_page)
 if st.session_state.pop("_example_loaded_notice", False):
@@ -377,7 +399,9 @@ if st.session_state.pop("_session_restored", False) and st.session_state.raw_df 
                "saklanmadığı için veriyi yeniden yükleyip analizi tekrar çalıştırın.")
 
 if selected_page == "1. Ana Sayfa":
-    st.markdown("""
+    _design.home(NAV_GROUPS, navigate_to)
+    with st.expander(_design.copy("home.about")):
+        st.markdown("""
     ### 🎯 Platform Hakkında ve Amaç
 
     **PsikoAnaliz**, eğitim ve psikoloji alanlarında kullanılan ölçme araçlarının
@@ -415,7 +439,6 @@ if selected_page == "1. Ana Sayfa":
 # SAYFA 2: VERİ YÜKLEME VE ÖNİZLEME
 # =============================================================================
 elif selected_page == "2. Veri Yükleme":
-    render_academic_header()
     st.subheader("📁 Veri Yükleme ve Örnek Veri Setleri")
     st.info(PRIVACY_DISCLOSURE)
 
@@ -519,7 +542,6 @@ elif selected_page == "2. Veri Yükleme":
 # SAYFA 3: PUANLAMA VE VERİ HAZIRLAMA
 # =============================================================================
 elif selected_page == "3. Puanlama & Veri Hazırlama":
-    render_academic_header()
     st.subheader("⚙️ Puanlama Motoru ve Veri Hazırlama")
 
     if st.session_state.raw_df is None or not st.session_state.item_cols:
@@ -595,7 +617,6 @@ elif selected_page == "3. Puanlama & Veri Hazırlama":
 # BETİMSEL İSTATİSTİKLER — ANALİZDEN ÖNCE VERİ KONTROLÜ
 # =============================================================================
 elif selected_page == "3B. Betimsel İstatistikler":
-    render_academic_header()
     st.subheader("📋 Betimsel İstatistikler")
     st.caption("KTK veya MTK analizi seçmeden önce veriyi inceleyebilirsiniz. "
                "Bu ekran model kestirimi yapmaz.")
@@ -693,7 +714,6 @@ elif selected_page == "3B. Betimsel İstatistikler":
 # SAYFA 4: TEST İSTATİSTİKLERİ
 # =============================================================================
 elif selected_page == "4. Test İstatistikleri":
-    render_academic_header()
     st.subheader("📊 Test Düzeyi Betimsel İstatistikler ve Normlar")
 
     target_df = st.session_state.scored_df if st.session_state.scored_df is not None else st.session_state.raw_df
@@ -765,7 +785,6 @@ elif selected_page == "4. Test İstatistikleri":
 # SAYFA 5: MADDE ANALİZİ
 # =============================================================================
 elif selected_page == "5. Madde Analizi":
-    render_academic_header()
     st.subheader("🔍 Klasik Madde Analizi (Item Analysis)")
 
     target_df = st.session_state.scored_df if st.session_state.scored_df is not None else st.session_state.raw_df
@@ -826,7 +845,6 @@ elif selected_page == "5. Madde Analizi":
 # SAYFA 6: ÇELDİRİCİ ANALİZİ
 # =============================================================================
 elif selected_page == "6. Çeldirici Analizi":
-    render_academic_header()
     st.subheader("🎯 Çoktan Seçmeli Çeldirici ve Seçenek Analizi")
 
     if st.session_state.raw_df is None or not st.session_state.answer_key:
@@ -883,7 +901,6 @@ elif selected_page == "6. Çeldirici Analizi":
 # SAYFA 7: GÜVENİRLİK VE ÖLÇME HATASI
 # =============================================================================
 elif selected_page == "7. Güvenirlik & Ölçme Hatası":
-    render_academic_header()
     st.subheader("📐 Güvenirlik Kestirimi ve Ölçme Hatası")
 
     target_df = st.session_state.scored_df if st.session_state.scored_df is not None else st.session_state.raw_df
@@ -942,7 +959,6 @@ elif selected_page == "7. Güvenirlik & Ölçme Hatası":
 # SAYFA 8: GRUP BAZLI ANALİZLER
 # =============================================================================
 elif selected_page == "8. Grup Bazlı Analizler":
-    render_academic_header()
     st.subheader("👥 Gruplar Arası Karşılaştırmalar ve KTK Adillik Taraması")
 
     target_df = st.session_state.scored_df if st.session_state.scored_df is not None else st.session_state.raw_df
@@ -1000,7 +1016,6 @@ elif selected_page == "8. Grup Bazlı Analizler":
 # SAYFA 9: BİLİMSEL GRAFİKLER
 # =============================================================================
 elif selected_page == "9. Bilimsel Grafikler":
-    render_academic_header()
     st.subheader("📈 İnteraktif Bilimsel Görselleştirme Paneli (Plotly)")
 
     target_df = st.session_state.scored_df if st.session_state.scored_df is not None else st.session_state.raw_df
@@ -1053,7 +1068,6 @@ elif selected_page == "9. Bilimsel Grafikler":
 # SAYFA 10: RAPORLAMA
 # =============================================================================
 elif selected_page == "10. Raporlama":
-    render_academic_header()
     st.subheader("📄 Akademik Raporlama ve Dışa Aktarma")
 
     target_df = st.session_state.scored_df if st.session_state.scored_df is not None else st.session_state.raw_df
@@ -1119,7 +1133,6 @@ elif selected_page == "10. Raporlama":
 # SAYFA 11: FORMÜLLER VE YÖNTEMLER
 # =============================================================================
 elif selected_page == "11. Formüller ve Yöntemler":
-    render_academic_header()
     st.subheader("📐 Matematiksel Formüller, Varsayımlar ve Yöntemler")
 
     st.markdown(r"""
@@ -1164,7 +1177,6 @@ elif selected_page == "13. Lisanslar ve Akademik Atıflar":
     _render_licenses()
 
 elif selected_page == "12. Kullanım Kılavuzu":
-    render_academic_header()
     st.subheader("📖 Kullanım Kılavuzu ve Sıkça Sorulan Sorular")
 
     st.markdown("""
@@ -1317,7 +1329,6 @@ elif selected_page.startswith("MTK: Python mirt "):
                               st.session_state.id_col,st.session_state.group_col,py_model)
 
 elif selected_page == "MTK: Rasch":
-    render_academic_header()
     st.subheader("📏 Rasch Analizi — ikili (dikotom) Rasch modeli")
     st.caption(METHOD_NOTE)
     scored = st.session_state.scored_df
@@ -1607,28 +1618,24 @@ elif selected_page == "MTK: Rasch":
 # SAYFA 13: MADDE TEPKİ KURAMI (MTK / IRT)
 # =============================================================================
 elif selected_page == "MTK: RSM":
-    render_academic_header()
     from ui.irt_rsm_view import render as render_rsm
     instrument_code_capture(globals())
     src = st.session_state.raw_df if st.session_state.raw_df is not None else st.session_state.scored_df
     if src is None: st.warning("Önce 0,1,2,... sıralı puanlı yanıt verisi yükleyin.")
     else: render_rsm(src, list(st.session_state.item_cols), st.session_state.id_col, st.session_state.group_col)
 elif selected_page == "MTK: 3PL/4PL Bootstrap DIF":
-    render_academic_header()
     from ui.dif34_bootstrap_view import render as render_dif34_boot
     instrument_code_capture(globals())
     src = st.session_state.scored_df if st.session_state.scored_df is not None else st.session_state.raw_df
     if src is None: st.warning("Önce 0/1 puanlanmış yanıt verisi yükleyin.")
     else: render_dif34_boot(src, list(st.session_state.item_cols), st.session_state.id_col, st.session_state.group_col)
 elif selected_page == "Genellenebilirlik Kuramı (G ve D Çalışmaları)":
-    render_academic_header()
     from ui.generalizability_view import render as render_generalizability
     instrument_code_capture(globals())
     src = st.session_state.raw_df
     if src is None: st.warning("Önce CSV/XLSX verisini Veri Yükleme ekranından yükleyin.")
     else: render_generalizability(src, list(st.session_state.item_cols))
 elif selected_page == "MTK: Çok Yüzeyli Rasch (MFRM)":
-    render_academic_header()
     from core.mfrm import engine_available as tam_available
     ready, reason = tam_available()
     if not ready:
@@ -1638,22 +1645,18 @@ elif selected_page == "MTK: Çok Yüzeyli Rasch (MFRM)":
         instrument_code_capture(globals())
         render_mfrm()               # R TAM required, no substitute estimator
 elif selected_page == "MTK: RaschPy MFRM (Deneysel)":
-    render_academic_header()
     from ui.raschpy_mfrm_view import render as render_raschpy_mfrm
     instrument_code_capture(globals())
     render_raschpy_mfrm()           # independent RaschPy 1.4.0 engine; does not touch the R/TAM page
 elif selected_page.startswith("Test Eşitleme: "):
-    render_academic_header()
     from ui.equating_view import render as render_equating
     instrument_code_capture(globals())
     render_equating(selected_page)      # own uploads/examples and exports; no prior data load required
 elif selected_page == "Puanlayıcı Güvenirliği ve Uyum":
-    render_academic_header()
     from ui.rater_reliability_view import render as render_rater_reliability
     instrument_code_capture(globals())
     render_rater_reliability()        # own upload/examples; no prior data load required
 elif selected_page in ("Boyutluluk ve Faktör Analizi", "Yerel Bağımsızlık ve Madde Uyumu"):
-    render_academic_header()
     from ui import dimensionality_localfit_view as dlv
     instrument_code_capture(globals())
     src = st.session_state.scored_df if st.session_state.scored_df is not None else st.session_state.raw_df
@@ -1661,7 +1664,6 @@ elif selected_page in ("Boyutluluk ve Faktör Analizi", "Yerel Bağımsızlık v
     elif selected_page == dlv.PAGE_DIM: dlv.render_dimensionality(src, list(st.session_state.item_cols))
     else: dlv.render_local_fit(src, list(st.session_state.item_cols))
 elif selected_page == "MTK: Gözlenen Puan DIF":
-    render_academic_header()
     from ui.dif_classical_view import render as render_classical_dif
     instrument_code_capture(globals())
     src = st.session_state.scored_df if st.session_state.scored_df is not None else st.session_state.raw_df
@@ -1681,7 +1683,6 @@ elif selected_page == "MTK: GRM Formel DIF":
     if src is None: st.warning("Önce sıralı puan verisi yükleyin.")
     else: render_grm_dif(src, list(st.session_state.item_cols), st.session_state.id_col, st.session_state.group_col)
 elif selected_page == "MTK: Çok Kategorili B14":
-    render_academic_header()
     from ui.irt_b14_view import render as render_b14
     instrument_code_capture(globals())
     src = st.session_state.raw_df if st.session_state.raw_df is not None else st.session_state.scored_df
@@ -1696,14 +1697,12 @@ elif selected_page == "MTK: Çok Modelli DIF Taraması":
     if dif_source is None:st.warning("Önce veri yükleyin.")
     else:render_multi_dif(dif_source,list(st.session_state.item_cols),st.session_state.id_col,st.session_state.group_col)
 elif selected_page == "KTK: Çift Motor Rapor":
-    render_academic_header()
     from ui.ctt_dual_report_view import render as render_ctt_dual
     instrument_code_capture(globals())
     src=st.session_state.scored_df if st.session_state.scored_df is not None else st.session_state.raw_df
     if src is None:st.warning("Önce puanlanmış veri yükleyin.")
     else:render_ctt_dual(src,list(st.session_state.item_cols),st.session_state.id_col,st.session_state.group_col)
 elif selected_page == "MTK: Varsayım Denetimi":
-    render_academic_header()
     from ui.irt_assumptions_view import render as render_irt_assumptions
     instrument_code_capture(globals())
     src = st.session_state.raw_df if st.session_state.raw_df is not None else st.session_state.scored_df
@@ -1712,7 +1711,6 @@ elif selected_page == "MTK: Varsayım Denetimi":
     else:
         render_irt_assumptions(src, list(st.session_state.item_cols), st.session_state.id_col, st.session_state.group_col)
 elif selected_page in ("MTK: 1PL", "MTK: 2PL", "MTK: 3PL", "MTK: 4PL", "MTK: Karşılaştırma"):
-    render_academic_header()
     st.subheader("🧪 Madde Tepki Kuramı — 1PL, 2PL, 3PL, 4PL")
     st.caption("Tek boyutlu ikili MTK | Marjinal maksimum olabilirlik (EM) | "
                "N(0,1) örtük özellik dağılımı | EAP yetenek kestirimi")

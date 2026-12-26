@@ -4,6 +4,8 @@ import pandas as pd
 import streamlit as st
 from project_modules import purge_stale, record_loaded
 purge_stale()  # before any project import (in-place redeploy)
+from display_headings import install as _install_plain_headings
+_install_plain_headings()
 from ui.i18n import install as _install_i18n
 _install_i18n()  # presentation-only TR/EN; language follows the session selector
 from core.reproducible import displayed, finish as finish_code_capture
@@ -13,9 +15,11 @@ from ui.reproducible_view import render as render_reproducible_code
 from core.missing_imputation import diagnose, apply, METHODS
 from core.missing_decision import assess_necessity
 from core.python_mirt_dif import fingerprint
+from ui import design
 from ui.example_datasets_view import render as render_examples, own_file_changed
 from ui.missing_advisor_view import accept as accept_missing_result
 
+design.standalone_page()
 render_examples('Eksik Veri ve Atama')
 begin_code_capture("Eksik Veri ve Atama", globals(), st.session_state.get('_repro_pages',{}).get('Eksik Veri ve Atama', st.session_state.get("_repro_history")))
 begin_academic_screen('Eksik Veri ve Atama',st.session_state.get('raw_df'),st.session_state.get('scored_df'),st.session_state.get('item_cols',()))

@@ -59,14 +59,18 @@ def upload(page, port, csv):
 
 
 def ribbon_menus():
-    """Ribbon menu labels, read from app.py (single source of truth; no hand-kept route map)."""
-    import ast, re
-    src = (ROOT / "app.py").read_text(encoding="utf-8")
-    return ast.literal_eval(re.search(r"^RIBBON_MENUS = (\(.*?\))$", src, re.M).group(1))
+    """Primary section labels, read from app.py (single source of truth; no hand-kept route map)."""
+    return list(nav_sections())
+
+
+def nav_sections():
+    """{section: [screen family labels]} in display order. A section with one family opens it directly."""
+    from validation.browser_localization_routes import route_catalog
+    return {section: [label for label, _ in entries] for section, entries in route_catalog()[0].items()}
 
 
 def nav(page, label):
-    """Navigate through the visible ribbon as a real user would: open menus until the route is found.
+    """Navigate through the visible section list as a real user would.
     "Entry › Method" opens the menu entry, then picks the method in the shared family selector."""
     label, _, method = label.partition(" › ")
     menu = _nav(page, label)
@@ -85,47 +89,67 @@ def wait_ready(page, timeout=60_000):
             && !document.querySelector('[data-testid=stStatusWidget]'); }""", timeout=timeout)
 
 
-def open_menu(page, menu, timeout=10_000, render_timeout=60_000):
-    """Shared ribbon contract (used by _nav and the ribbon audit's menu_routes).
+def nav_panel(page, timeout=10_000):
+    """The visible section list: the sidebar, or on phones the body of the Menu popover (opened here)."""
+    from playwright.sync_api import expect
+    if page.viewport_size["width"] > 768:
+        return page.locator(".st-key-ep_nav:visible")
+    panel = page.locator('[data-testid="stPopoverBody"]:visible').filter(has=page.locator(".st-key-ep_nav_m"))
+    if not panel.count():
+        button = page.locator(".st-key-ep_menu button:visible")
+        button.wait_for(state="visible", timeout=timeout)
+        button.click()
+        expect(button).to_have_attribute("aria-expanded", "true", timeout=timeout)
+    expect(panel).to_have_count(1, timeout=timeout)
+    return panel
 
-    Positive readiness of the rendered menu button, one real click, the clicked button reports aria-expanded="true",
-    then exactly one *visible* popover body is resolved (Streamlit sets no aria-controls on the popover button, so the
-    scoped locator is the visible-only body; stale hidden bodies are excluded, never picked by position)."""
+
+def open_menu(page, menu, timeout=10_000, render_timeout=60_000):
+    """Shared navigation contract (used by _nav and the route audit's menu_routes).
+
+    Positive readiness, exactly one visible section list, then one real click that must report the section as open.
+    Hidden copies of the list are excluded, never picked by position. Returns (section control, section body); the body
+    is None for a section that opens its only screen directly, and that control has not been clicked."""
     from playwright.sync_api import expect
     wait_ready(page, render_timeout)
-    button = page.get_by_role("button", name=menu, exact=True)
-    button.wait_for(state="visible", timeout=render_timeout)     # initial render: the ribbon must exist before clicking
-    expect(button).to_be_enabled(timeout=timeout)
-    button.click()
-    expect(button).to_have_attribute("aria-expanded", "true", timeout=timeout)
-    body = page.locator('[data-testid="stPopoverBody"]:visible').filter(has=page.get_by_role("button"))
-    expect(body).to_have_count(1, timeout=timeout)
+    page.locator(".st-key-ep_nav:visible, .st-key-ep_menu button:visible").first.wait_for(state="visible", timeout=render_timeout)
+    panel = nav_panel(page, timeout)
+    expect(panel).to_have_count(1, timeout=timeout)
+    section = panel.locator("details").filter(has=page.locator("summary").get_by_text(menu, exact=True))
+    if not section.count():
+        button = panel.locator("button").filter(has=page.get_by_text(menu, exact=True))
+        expect(button).to_have_count(1, timeout=timeout)
+        expect(button).to_be_enabled(timeout=timeout)
+        return button, None
+    expect(section).to_have_count(1, timeout=timeout)
+    summary = section.locator("summary")
+    if section.get_attribute("open") is None:
+        summary.click()
+    expect(section).to_have_attribute("open", "", timeout=timeout)
+    expect(section.get_by_role("button").first).to_be_visible(timeout=timeout)
     wait_ready(page, render_timeout)
-    return button, body
+    return summary, section
 
 
 def close_menu(page, button, timeout=10_000):
-    """Escape as before. Closure is not asserted here: Streamlit does not always deliver Escape once focus left the
-    popover; the next open_menu requires its own aria-expanded=true and exactly one visible popover body instead."""
+    """Phones: Escape closes the Menu popover. Closure is not asserted here, because Streamlit does not always deliver
+    Escape once focus left the popover; nav_panel reuses a list that is still open. The sidebar stays in place."""
     page.keyboard.press("Escape")
     wait_ready(page)
 
 
 def _nav(page, label):
-    """Open each menu like a user (open_menu) and act on its single visible popover.
-
-    Previously a fixed wait, then a positionally chosen (last) body, could act before the popover rendered or on a stale one."""
-    for menu in ribbon_menus():
-        button, body = open_menu(page, menu)
-        target = body.get_by_role("button", name=label, exact=True)
-        if not target.count():
-            close_menu(page, button)
+    """Open the section that holds the label like a user (open_menu) and click it once."""
+    for menu, labels in nav_sections().items():
+        if label not in labels and label != menu:
             continue
+        button, body = open_menu(page, menu)
+        target = button if body is None else body.get_by_role("button", name=label, exact=True)
         target.click()
         page.wait_for_timeout(800)
         wait_idle(page)
         return menu
-    raise AssertionError(f"Route {label!r} is not reachable from any ribbon menu")
+    raise AssertionError(f"Route {label!r} is not reachable from any section")
 
 
 def wait_idle(page, timeout=180_000):

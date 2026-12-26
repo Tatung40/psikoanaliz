@@ -10,6 +10,7 @@ import ast, json, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from ui.i18n import _en  # noqa: E402
+from ui.design import ENGLISH as DESIGN  # noqa: E402  (navigation and home copy)
 
 TURKISH = re.compile(r"[çğıöşüÇĞİÖŞÜ]")
 WORDS = re.compile(r"\b(ve|ile|için|bir|bu|yok|var|değil|olarak|madde|Madde|puan|Puan|grup|Grup|kişi|Kişi|Kestirim|"
@@ -82,7 +83,7 @@ def resolved(item):
             ("ui/missing_advisor_view.py", "3. Puanlama"),
         }:
         return "exempt"
-    out = _en(text)
+    out = DESIGN.get(text) or _en(text)
     # In descriptive sentences these pairs explicitly name real answer-key columns.
     visible = NAMES.sub("", re.sub(r"\bmadde,\s*dogru_cevap\b", "", out))
     return "translated" if out != text and not has_turkish(visible) else None

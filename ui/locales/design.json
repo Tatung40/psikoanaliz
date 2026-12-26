@@ -1,0 +1,170 @@
+{
+  "nav.data": {
+    "tr": "Veri Yönetimi",
+    "en": "Data Management"
+  },
+  "nav.home": {
+    "tr": "Ana Sayfa",
+    "en": "Home"
+  },
+  "nav.ctt": {
+    "tr": "Klasik Test Kuramı",
+    "en": "Classical Test Theory"
+  },
+  "nav.irt": {
+    "tr": "Madde Tepki Kuramı",
+    "en": "Item Response Theory"
+  },
+  "nav.dif": {
+    "tr": "Değişen Madde Fonksiyonu Analizleri",
+    "en": "Differential Item Functioning Analyses"
+  },
+  "nav.mirt": {
+    "tr": "Çok Boyutlu Madde Tepki Kuramı",
+    "en": "Multidimensional Item Response Theory"
+  },
+  "nav.equating": {
+    "tr": "Test Eşitleme",
+    "en": "Test Equating"
+  },
+  "nav.gt": {
+    "tr": "Genellenebilirlik Kuramı",
+    "en": "Generalizability Theory"
+  },
+  "nav.raters": {
+    "tr": "Puanlayıcı Güvenirliği",
+    "en": "Interrater Reliability"
+  },
+  "nav.reports": {
+    "tr": "Raporlar ve Dışa Aktarma",
+    "en": "Reports and Export"
+  },
+  "nav.guide": {
+    "tr": "Kullanım Kılavuzu",
+    "en": "User Guide"
+  },
+  "nav.menu": {
+    "tr": "Menü",
+    "en": "Menu"
+  },
+  "nav.session": {
+    "tr": "Oturum",
+    "en": "Session"
+  },
+  "nav.active": {
+    "tr": "Etkin sayfa:",
+    "en": "Active page:"
+  },
+  "brand.sub": {
+    "tr": "PsikoAnaliz, psikometrik analiz platformu",
+    "en": "PsikoAnaliz, a psychometric analysis platform"
+  },
+  "home.title": {
+    "tr": "Ölçme araçlarınız için psikometrik analiz",
+    "en": "Psychometric analysis for your measurement instruments"
+  },
+  "home.lead": {
+    "tr": "Klasik Test Kuramı, Madde Tepki Kuramı ve Genellenebilirlik Kuramı analizlerini tek ortamda yürütün, sonuçları yeniden üretilebilir biçimde raporlayın.",
+    "en": "Run Classical Test Theory, Item Response Theory and Generalizability Theory analyses in one place, and report the results reproducibly."
+  },
+  "home.author": {
+    "tr": "Doç. Dr. Mehmet Taha Eser, Aydın Adnan Menderes Üniversitesi",
+    "en": "Assoc. Prof. Dr. Mehmet Taha Eser, Aydın Adnan Menderes University"
+  },
+  "home.upload": {
+    "tr": "Veri yükle",
+    "en": "Upload data"
+  },
+  "home.prepare": {
+    "tr": "Veriyi puanla ve hazırla",
+    "en": "Score and prepare data"
+  },
+  "home.guide": {
+    "tr": "Kılavuzu aç",
+    "en": "Open the guide"
+  },
+  "home.data": {
+    "tr": "Etkin veri",
+    "en": "Active data"
+  },
+  "home.none": {
+    "tr": "Henüz veri yüklenmedi. Kendi dosyanızı yükleyin veya bir analiz sayfasında örnek veri seti seçin.",
+    "en": "No data loaded yet. Upload your own file, or choose an example dataset on an analysis page."
+  },
+  "home.persons": {
+    "tr": "Kişi",
+    "en": "Persons"
+  },
+  "home.items": {
+    "tr": "Madde",
+    "en": "Items"
+  },
+  "home.type": {
+    "tr": "Madde türü",
+    "en": "Item type"
+  },
+  "home.binary": {
+    "tr": "İkili (0/1)",
+    "en": "Dichotomous (0/1)"
+  },
+  "home.poly": {
+    "tr": "Çok kategorili",
+    "en": "Polytomous"
+  },
+  "home.unscored": {
+    "tr": "Puanlanmadı",
+    "en": "Not scored"
+  },
+  "home.analyses": {
+    "tr": "Analizler",
+    "en": "Analyses"
+  },
+  "home.open": {
+    "tr": "Aç",
+    "en": "Open"
+  },
+  "home.ctt": {
+    "tr": "Test ve madde istatistikleri, çeldirici analizi, güvenirlik, ölçme hatası ve grup karşılaştırmaları.",
+    "en": "Test and item statistics, distractor analysis, reliability, measurement error and group comparisons."
+  },
+  "home.irt": {
+    "tr": "Rasch, 1PL–4PL, GRM, PCM, GPCM, RSM, NRM ve çok yüzeyli Rasch modelleri.",
+    "en": "Rasch, 1PL–4PL, GRM, PCM, GPCM, RSM, NRM and many-facet Rasch models."
+  },
+  "home.dif": {
+    "tr": "Mantel–Haenszel, lojistik regresyon ve model temelli DIF yöntemleri.",
+    "en": "Mantel–Haenszel, logistic regression and model-based DIF methods."
+  },
+  "home.mirt": {
+    "tr": "Birden çok gizil boyut için madde ve kişi parametreleri.",
+    "en": "Item and person parameters for more than one latent dimension."
+  },
+  "home.equating": {
+    "tr": "Gözlenen puan eşitleme, MTK bağlantılama ve puan eşitleme.",
+    "en": "Observed-score equating, IRT linking and IRT score equating."
+  },
+  "home.gt": {
+    "tr": "Varyans bileşenleri, G çalışmaları ve alternatif desenler için D çalışmaları.",
+    "en": "Variance components, G studies, and D studies for alternative designs."
+  },
+  "home.raters": {
+    "tr": "Puanlayıcılar arası uyum ve güvenirlik katsayıları.",
+    "en": "Agreement and reliability coefficients across raters."
+  },
+  "home.reports": {
+    "tr": "Tablolar, grafikler ve akademik raporlar için Excel ve Word çıktıları.",
+    "en": "Excel and Word output for tables, charts and academic reports."
+  },
+  "home.scope": {
+    "tr": "Modellerin destek kapsamı, yakınsama durumu ve bilimsel doğrulama düzeyi farklıdır. Bazı DIF yöntemleri deneysel olup 4PL formel DIF çıkarımı güvenilir koşullar sağlanana kadar kapalıdır.",
+    "en": "Models differ in scope of support, convergence status and level of scientific validation. Some DIF methods are experimental, and formal 4PL DIF inference stays closed until reliable conditions are met."
+  },
+  "home.about": {
+    "tr": "Platform hakkında",
+    "en": "About the platform"
+  },
+  "nav.back": {
+    "tr": "Analiz ekranlarına dön",
+    "en": "Back to the analysis screens"
+  }
+}
