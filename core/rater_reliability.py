@@ -249,6 +249,11 @@ def applicable(method, data):
         return False, f"Tam olarak iki kategori gerekir (veride {len(cats)})."
     if method in MIN_CATEGORIES and len(cats) < MIN_CATEGORIES[method]:
         return False, f"En az {MIN_CATEGORIES[method]} kategori gerekir."
+    if method.startswith("icc_"):
+        if data.table.size < 5:
+            return False, "ICC için en az beş puan gerekir."
+        if len(cats) < 2:
+            return False, "Tüm puanlar aynı. ICC tanımsızdır."
     if method == "kripp_ratio" and min(cats) <= 0:
         return False, "Oran düzeyi pozitif puanlar gerektirir."
     if method in {"kripp_nominal", "kripp_ordinal", "kripp_interval", "kripp_ratio"}:
@@ -306,6 +311,30 @@ def _kappa2(data, wt):
 
 
 def _icc(data, kind):
+    # Resolve zero error on the original ANOVA scale, before the engine
+    # subtracts nearly equal sums of squares. Never cap an ICC at one.
+    x = np.asarray(_wide(data), float)
+    n, k = x.shape
+    x = x - x.mean()
+    rows, cols = x.mean(axis=1, keepdims=True), x.mean(axis=0, keepdims=True)
+    one_way = kind.startswith("ICC(1,")
+    residual = x - rows if one_way else x - rows - cols
+    error = float(np.sum(residual**2))
+    if error <= 1e-12 * np.sum(x**2):
+        msb = k * np.sum(rows**2) / (n-1)
+        df2 = (n if one_way else n-1) * (k-1)
+        mse = error / df2
+        if msb <= 1e-12 * np.sum(x**2) / (n-1) and not kind.startswith("ICC(A,"):
+            raise RaterDataError("Birim varyansı ve hata varyansı sıfır. ICC tanımsızdır.")
+        average = kind.endswith(",k)")
+        den = msb if average else msb + (k-1)*mse
+        if kind.startswith("ICC(A,"):
+            msj = n * np.sum(cols**2) / (k-1)
+            den += (msj - mse) * (1 if average else k) / n
+        if not np.isfinite(den) or den <= 0:
+            raise RaterDataError("ICC paydası tanımsızdır.")
+        return {"estimate": float((msb-mse)/den), "df1": n-1, "df2": df2}
+
     import pingouin as pg
     long = to_long(data).astype({"Puan": float})
     t = pg.intraclass_corr(long, targets="Birim_ID", raters="Puanlayici_ID", ratings="Puan").set_index("Type")
