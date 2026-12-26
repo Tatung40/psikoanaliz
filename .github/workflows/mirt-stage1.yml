@@ -68,7 +68,7 @@ jobs:
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           packages: |
-            any::mirt@1.48
+            cran::mirt@1.48
             any::nloptr
             any::jsonlite
           cache-version: 2
@@ -156,7 +156,7 @@ jobs:
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           packages: |
-            any::mirt@1.48
+            cran::mirt@1.48
             any::nloptr
             any::jsonlite
           cache-version: 2
