@@ -46,7 +46,7 @@ def test_both_standard_pr_shards_fetch_committed_generator_history():
     workflow = (ROOT/'.github/workflows/pytest.yml').read_text(encoding='utf-8')
     for name in ('pytest', 'pytest-pr-shard-b', 'full-suite-shards'):
         job = workflow.split('  '+name+':',1)[1]
-        checkout = job.split('uses: actions/checkout@v4',1)[1].split('uses: actions/setup-python@v5',1)[0]
+        checkout = job.split('uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262',1)[1].split('uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065',1)[0]
         assert 'fetch-depth: 0' in checkout, name
 
 WINDOWS_WATCHDOGS = {

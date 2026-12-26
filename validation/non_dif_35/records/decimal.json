@@ -1,0 +1,14 @@
+{
+ "native.cost": {
+  "raw": "H4sIAAAAAAACCqtWSs5ILEpPTVGyUjDTs7QwMTY31VFQSk4sAAqYgJkFpahy5Yk5OUARQ3M9EzNLAxiwNANKFaQmZsf7ZjqBpA2M9MwswBpKMnNT80tLgIJpiTnFqUCR1IpMENeglpcLAPyz7S+BAAAA",
+  "sha256": "fee2b1e3863d2946d3c82293acffeab587b4dd3ef5ac5bcf86ce161b310ae560"
+ },
+ "native.json": {
+  "raw": "H4sIAAAAAAACCj3JsQrDMAyE4d3gdzCZkyKdZcnJq4QOgZqsIU6n0nevSqHb/fe9YkjDsfXeHsOSrvPZxu+zb0f3Xn0n3ChXtVkhQGWz0ibW8UcAiSjJjEKZ81/YhSElw6iaGuBUXO4xvGP4AIMao513AAAA",
+  "sha256": "087bc2c8b350780abd24d17c06d04021f397f3ddb8a569a91ad22fab8596914c"
+ },
+ "native.log": {
+  "raw": "H4sIAAAAAAACCgMAAAAAAAAAAAA=",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ }
+}

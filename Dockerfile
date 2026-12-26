@@ -8,8 +8,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libcurl4-openssl-dev libssl-dev libxml2-dev libicu-dev libnlopt-dev cmake libuv1-dev \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
-COPY requirements.txt ./
-RUN python -m pip install --no-cache-dir -r requirements.txt
+COPY requirements-linux-py311.lock ./
+RUN python -m pip install --no-cache-dir --require-hashes -r requirements-linux-py311.lock
 # Exact validated TAM version; fail the image build if unavailable.
 RUN Rscript -e 'options(repos=c(CRAN="https://cloud.r-project.org")); install.packages("remotes"); remotes::install_version("TAM",version="4.3-25",upgrade="never",dependencies=NA); stopifnot(as.character(packageVersion("TAM"))=="4.3.25")'
 # Optional native R mirt backend (advanced MIRT): exact pinned version at build time only; never installed during analysis.
@@ -19,8 +19,11 @@ RUN Rscript -e 'options(repos=c(CRAN="https://cloud.r-project.org")); install.pa
 COPY scripts/install_gtheory_runtime.R /tmp/install_gtheory_runtime.R
 RUN Rscript /tmp/install_gtheory_runtime.R runtime && rm /tmp/install_gtheory_runtime.R
 COPY . .
+RUN useradd --create-home --uid 10001 --shell /usr/sbin/nologin psych
+USER psych
+ENV HOME=/home/psych
 RUN python -c 'from core.mfrm import engine_available; ok,why=engine_available(); assert ok,why; print("MFRM R/TAM READY")'
 RUN python -c 'from core.mirt_r_backend import engine_available; ok,why=engine_available(); assert ok,why; print("MIRT R BACKEND READY", why)'
 EXPOSE 8501
 HEALTHCHECK --interval=30s --timeout=10s --start-period=90s CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health',timeout=5)" || exit 1
-CMD ["streamlit","run","app.py","--server.address=0.0.0.0","--server.port=8501","--server.headless=true"]
+CMD ["streamlit","run","container_app.py","--server.address=0.0.0.0","--server.port=8501","--server.headless=true"]

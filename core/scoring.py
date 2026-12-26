@@ -104,7 +104,7 @@ def reverse_score_items(
         if item not in result_df.columns:
             continue
 
-        col_vals = pd.to_numeric(result_df[item], errors="coerce")
+        col_vals = pd.to_numeric(result_df[item], errors="raise")
         # Sınır dışı değer kontrolü
         out_of_bounds = col_vals.dropna()[(col_vals.dropna() < theoretical_min) | (col_vals.dropna() > theoretical_max)]
         if len(out_of_bounds) > 0:

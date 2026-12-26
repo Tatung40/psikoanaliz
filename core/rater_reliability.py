@@ -249,11 +249,19 @@ def applicable(method, data):
         return False, f"Tam olarak iki kategori gerekir (veride {len(cats)})."
     if method in MIN_CATEGORIES and len(cats) < MIN_CATEGORIES[method]:
         return False, f"En az {MIN_CATEGORIES[method]} kategori gerekir."
+    if method.startswith("icc_"):
+        if data.table.size < 5:
+            return False, "ICC için en az beş puan gerekir."
+        if len(cats) < 2:
+            return False, "Tüm puanlar aynı. ICC tanımsızdır."
     if method == "kripp_ratio" and min(cats) <= 0:
         return False, "Oran düzeyi pozitif puanlar gerektirir."
     if method in {"kripp_nominal", "kripp_ordinal", "kripp_interval", "kripp_ratio"}:
         if int((data.table.notna().sum(axis=1) >= 2).sum()) < 1:
             return False, "En az iki puanı olan birim gerekir."
+        paired = data.table.loc[data.table.notna().sum(axis=1) >= 2]
+        if len({v for v in paired.to_numpy().ravel() if not _isna(v)}) < 2:
+            return False, "Eşleştirilebilir puanlar aynı. Beklenen uyuşmazlık sıfır olduğu için alfa tanımsızdır."
     return True, ""
 
 
@@ -306,6 +314,30 @@ def _kappa2(data, wt):
 
 
 def _icc(data, kind):
+    # Resolve zero error on the original ANOVA scale, before the engine
+    # subtracts nearly equal sums of squares. Never cap an ICC at one.
+    x = np.asarray(_wide(data), float)
+    n, k = x.shape
+    x = x - x.mean()
+    rows, cols = x.mean(axis=1, keepdims=True), x.mean(axis=0, keepdims=True)
+    one_way = kind.startswith("ICC(1,")
+    residual = x - rows if one_way else x - rows - cols
+    error = float(np.sum(residual**2))
+    if error <= 1e-12 * np.sum(x**2):
+        msb = k * np.sum(rows**2) / (n-1)
+        df2 = (n if one_way else n-1) * (k-1)
+        mse = error / df2
+        if msb <= 1e-12 * np.sum(x**2) / (n-1) and not kind.startswith("ICC(A,"):
+            raise RaterDataError("Birim varyansı ve hata varyansı sıfır. ICC tanımsızdır.")
+        average = kind.endswith(",k)")
+        den = msb if average else msb + (k-1)*mse
+        if kind.startswith("ICC(A,"):
+            msj = n * np.sum(cols**2) / (k-1)
+            den += (msj - mse) * (1 if average else k) / n
+        if not np.isfinite(den) or den <= 0:
+            raise RaterDataError("ICC paydası tanımsızdır.")
+        return {"estimate": float((msb-mse)/den), "df1": n-1, "df2": df2}
+
     import pingouin as pg
     long = to_long(data).astype({"Puan": float})
     t = pg.intraclass_corr(long, targets="Birim_ID", raters="Puanlayici_ID", ratings="Puan").set_index("Type")
@@ -378,6 +410,44 @@ def _bland_altman(data):
             "mean": ((x[:, 0] + x[:, 1]) / 2).tolist(), "difference": d.tolist()}
 
 
+def _homogeneity_reduced_support(t, method):
+    """Remove only the graph nullspace. Preserve all units, including concordant ones."""
+    from scipy.sparse.csgraph import connected_components
+    from statsmodels.stats.contingency_tables import SquareTable
+    n, k = t.sum(), len(t)
+    d = t.sum(1) - t.sum(0)
+    V = np.diag(t.sum(1) + t.sum(0)) - t - t.T
+    components, label = connected_components((t+t.T)>0, directed=False)
+    df = k - components
+    if not df or components == 1 or np.linalg.matrix_rank(V) != df:
+        raise RaterDataError("Uyuşmazlık matrisi tekil. Etkili serbestlik derecesi doğrulanamadı.")
+    groups = [np.flatnonzero(label == i) for i in range(components)]
+    if any(d[g].sum() != 0 for g in groups):
+        raise RaterDataError("Grup içi marjinal farklar tanımlanamıyor.")
+    general = float(d @ np.linalg.pinv(V, hermitian=True) @ d)
+    if method == "bhapkar":
+        if np.linalg.matrix_rank(V - np.outer(d, d)/n) != df or general >= n*(1-1e-10):
+            raise RaterDataError("Bhapkar kovaryans matrisi tekil.")
+        general /= 1 - general/n
+    # Identify one reference vertex from each component, then combine just
+    # those vertices. The remaining principal blocks and margin contrasts persist.
+    rest = np.concatenate([g[1:] for g in groups])
+    M = np.zeros((df+1, k))
+    M[0, [g[0] for g in groups]] = 1
+    M[np.arange(1, df+1), rest] = 1
+    merged = M @ t @ M.T
+    if df == 1:
+        b, c = merged[0, 1], merged[1, 0]
+        w = (b-c)**2 / (b+c)
+        if method == "bhapkar":
+            w /= 1-w/n
+    else:
+        w = SquareTable(merged, shift_zeros=False).homogeneity(method=method).statistic
+    if not np.isfinite([w, general]).all() or w < 0 or abs(w-general) > 1e-8*max(1., abs(general)):
+        raise RaterDataError("İki marjinal homojenlik hesabı uyuşmuyor.")
+    return dict(chi2=float(w), df=int(df), p=float(stats.chi2.sf(w, df)), reduced_support=int(components))
+
+
 def compute(method, data):
     ok, reason = applicable(method, data)
     if not ok:
@@ -439,15 +509,24 @@ def compute(method, data):
         return {"estimate": float(r.statistic), "p": float(r.pvalue), "ci95": [float(ci.low), float(ci.high)]}
     if method == "mcnemar":
         from statsmodels.stats.contingency_tables import mcnemar
-        r = mcnemar(_table2(data, cats), exact=False, correction=True)
+        t = _table2(data, cats)
+        b, c = t[0, 1], t[1, 0]
+        if b + c == 0:
+            raise RaterDataError("Uyuşmayan çift yok. McNemar testi tanımsızdır.")
+        if b == c:  # The continuity correction cannot exceed |b-c|.
+            return {"chi2": 0., "df": 1, "p": 1.}
+        r = mcnemar(t, exact=False, correction=True)
         return {"chi2": float(r.statistic), "df": 1, "p": float(r.pvalue)}
     if method in ("stuart_maxwell", "bhapkar"):
         from statsmodels.stats.contingency_tables import SquareTable
         t = _table2(data, cats); k = len(cats)
         S = -(t + t.T)[:k - 1, :k - 1]; np.fill_diagonal(S, (t.sum(0) + t.sum(1) - 2 * np.diag(t))[:k - 1])
         if np.linalg.matrix_rank(S) < k - 1:
-            raise RaterDataError("Marjinal homojenlik kovaryans matrisi tekil (ör. bir kategoride hiç uyuşmazlık yok); "
-                                 "test bu tabloda tanımsızdır.")
+            return _homogeneity_reduced_support(t, method)
+        if method == "bhapkar":
+            d = (t.sum(1) - t.sum(0))[:-1]
+            if np.linalg.matrix_rank(S - np.outer(d, d)/t.sum()) < k - 1:
+                raise RaterDataError("Bhapkar kovaryans matrisi tekil.")
         r = SquareTable(t, shift_zeros=False).homogeneity(method=method)
         return {"chi2": float(r.statistic), "df": int(r.df), "p": float(r.pvalue)}
     if method == "bland_altman": return _bland_altman(data)
@@ -488,6 +567,9 @@ def interpret(method, result, data):
         return f"{m['name']}: bu çıktı için bağımsız sayısal kanıt bulunmadığından değer raporlanmamıştır."
     f = lambda v: f"{v:.3f}"
     if m["group"] == "sistematik" and method != "bland_altman":
+        if "reduced_support" in result:
+            return (f"{m['name']}: χ²({result['df']}) = {f(result['chi2'])}, p ≈ {result['p']:.4f}. "
+                    "Serbestlik derecesi örneklemdeki uyuşmazlıklara bağlıdır. Büyük örneklem yaklaşımı için Tip I hata doğrulanmadı.")
         sig = "istatistiksel olarak anlamlı" if result["p"] < .05 else "α = .05 düzeyinde anlamlı değil"
         return (f"{m['name']}: χ²({result['df']}) = {f(result['chi2'])}, p = {result['p']:.4f}. Puanlayıcıların marjinal "
                 f"dağılımları arasındaki fark {sig}; bu test uyumun derecesini değil sistematik farklılığı (yanlılığı) sınar.")
@@ -523,11 +605,19 @@ def versions():
 def run(method, data):
     result = compute(method, data)
     keep = validated_outputs(method)
+    from core import rater_uncertainty
+    if method in rater_uncertainty.METHODS and np.isfinite(result["estimate"]):
+        candidate = rater_uncertainty.for_data(method, data)
+        if candidate and abs(candidate["estimate"]-result["estimate"]) <= 1e-12:
+            result.update(se=candidate["se"], ci95=candidate["ci95"])
     # Evidence is output-specific: an unvalidated statistic must not leak via
     # the generic result display, even when it is a primary coefficient.
     # Metadata and plotting coordinates are not inferential results.
-    metadata = {"n", "pairs", "pairable_units", "mean", "difference"}
+    metadata = {"n", "pairs", "pairable_units", "mean", "difference", "reduced_support", "p_method"}
     shown = {k: v for k, v in result.items() if k in keep or k in metadata}
-    return {"method": method, "result": result, "shown": shown, "status": status(method),
+    label = status(method)
+    if "reduced_support" in result:
+        label = "NUMERICALLY CHECKED / REDUCED SUPPORT; NO COVERAGE CERTIFICATION"
+    return {"method": method, "result": result, "shown": shown, "status": label,
             "interpretation": interpret(method, shown, data), "n_units": data.n_units, "n_raters": data.n_raters,
             "categories": [_label(c) for c in data.categories()], "engine": METHODS[method]["engine"], "versions": versions()}

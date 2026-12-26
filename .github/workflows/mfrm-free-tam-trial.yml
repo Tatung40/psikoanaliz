@@ -6,6 +6,7 @@ on:
   push:
     branches: [fix/mfrm-streamlit-free-r-tam-trial, fix/mfrm-cloud-install-lock]
     paths: [packages.txt, ui/mfrm_view.py, tools/mfrm_free_trial.py, .github/workflows/mfrm-free-tam-trial.yml, core/mfrm.py, scripts/mfrm_tam.R]
+permissions: {contents: read}
 jobs:
   trial:
     runs-on: ubuntu-latest
@@ -16,7 +17,7 @@ jobs:
         run: |
           apt-get update
           apt-get install -y --no-install-recommends python3 python3-venv python3-pip git ca-certificates
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: Install packages.txt
         run: apt-get install -y --no-install-recommends $(grep -vE '^\s*(#|$)' packages.txt | tr '\n' ' ') && R --version | head -1
       - name: Non-root app user with Python requirements
@@ -31,7 +32,7 @@ jobs:
       - name: Report
         if: always()
         run: cat /tmp/trial_report.json || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: mfrm-free-trial

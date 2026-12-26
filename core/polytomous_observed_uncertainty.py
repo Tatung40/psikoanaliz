@@ -57,3 +57,98 @@ def covariance_table(outcome,item_names):
  C,labels=result
  table=pd.DataFrame(C,columns=labels);table.insert(0,"Parametre",labels)
  return table
+
+# New response-aware entry point. Keep the original two-argument Batch3
+# adapter and its frozen evidence available for exact historical replays.
+REFERENCE=ROOT/"validation/poly_recovery/routes.json"
+REFERENCE_SHA="507d59ada471cc21a427581ed9533668690114b30ad5f40139a9d1cb5f162467"
+
+NOTES={
+ "MODEL":"Bu model veya kestirim yöntemi için sayısal doğrulama yok.",
+ "DATA":"Yanıtlar, eksik gözlemler veya madde sırası kestirimle uyuşmuyor.",
+ "CONVERGENCE":"Madde kestirimi yakınsamadı.",
+ "PRECISION":"Madde SH için 61 düğüm, 1e-8 tolerans ve 1000 veya 5000 yineleme sınırı gerekir.",
+ "IDENTIFICATION":"Serbest parametreler veya gizil ölçek doğrulanan modelle uyuşmuyor.",
+ "CATEGORY":"Her maddede tanımlı her kategoriden en az bir geçerli yanıt gerekir.",
+ "WALL":"Bir madde parametresi sayısal sınırda veya sınıra çok yakın.",
+ "ORDER":"Eşikler sıralı veya yeterince ayrık değil.",
+ "LIKELIHOOD":"Gözlenen yanıtlardan hesaplanan olabilirlik kestirimle uyuşmuyor.",
+ "STATIONARITY":"Yakınsama bildirilse de madde olabilirliğinin türevi yeterince küçük değil.",
+ "INFORMATION":"Gözlenen bilgi matrisi sonlu ve pozitif tanımlı değil.",
+ "CONDITION":"Bilgi matrisi güvenilir biçimde terslenemiyor.",
+ "STABILITY":"Analitik ve sayısal bilgi matrisleri uyuşmuyor.",
+ "PROBABILITY":"Kategori olasılıkları kestirimle uyuşmuyor.",
+ "OAKES":"Tam Oakes kovaryansı eksik veya analitik bilgiyle uyuşmuyor.",
+ "REFERENCE":"Bu model ve veri koşulu için bağımsız sayısal doğrulama eksik.",
+ "CI_SCOPE":"Madde SH gözlenen bilgiye dayanır. Bu koşulda güven aralığı için kapsama kanıtı yok.",
+}
+
+
+def digest():
+    import hashlib
+    try:
+        return hashlib.sha256(REFERENCE.read_bytes()).hexdigest()
+    except OSError:
+        return "missing"
+
+
+def supported(model,partial,person=False):
+    import hashlib
+    try:
+        raw=REFERENCE.read_bytes()
+        if hashlib.sha256(raw).hexdigest()!=REFERENCE_SHA:
+            return False
+        key=model+("_partial" if partial else "_complete")
+        return json.loads(raw)[key]["EAP" if person else "item"] is True
+    except (KeyError,ValueError,OSError,TypeError):
+        return False
+
+
+def review(outcome,responses,item_names):
+    """Report only the original P4-C1 intervals or audited local item SEs."""
+    from core.polytomous_inference import parameter_table
+    from core.polytomous_information import physical,layout,Refusal,require
+    old,reason=parameter_table(outcome,item_names)
+    if old is None:
+        return dict(table=None,covariance=None,reason=reason,code="CONVERGENCE")
+    partial=np.isnan(responses).any()
+    if not partial and old["%95 GA alt"].notna().any():
+        return dict(table=old,covariance=None,reason=None,code="P4")
+    names=list(map(str,item_names))
+    try:
+        require(len(names)==outcome.n_items==len(set(names)),"DATA")
+        result=physical(outcome,responses)
+        require(supported(outcome.model,partial),"REFERENCE")
+    except (ValueError,TypeError,AttributeError,IndexError,KeyError,ArithmeticError,np.linalg.LinAlgError) as error:
+        code=str(error) if isinstance(error,Refusal) else "DATA"
+        old["SH"]=np.nan
+        old["Bilimsel durum (SH)"]="NOT CERTIFIED"
+        old["Sınırlılık"]=NOTES[code]
+        old["Tanı kodu"]=code
+        return dict(table=old,covariance=None,reason=NOTES[code],code=code)
+    return _present(outcome,names,old,result)
+
+
+def _present(outcome,names,old,result):
+    from core.polytomous_information import layout
+    # The public table groups parameters by field. The derivative kernel
+    # groups coordinates by item. Orient NRM and its full covariance together.
+    fields=layout(outcome.model,outcome.n_categories)
+    order={(name,field,k):i*len(fields)+q for i,name in enumerate(names)
+           for q,(field,k) in enumerate(fields)}
+    keys=list(old[["Madde","Parametre","İndeks"]].itertuples(index=False,name=None))
+    permutation=[order[key] for key in keys]
+    signs=np.ones(len(keys))
+    if outcome.model=="NRM" and outcome.fit.model.parameters["slopes"][0,-1]<0:
+        signs[old.Parametre=="slopes"]=-1
+    C=result["covariance"][np.ix_(permutation,permutation)]*np.outer(signs,signs)
+    labels=[f"{field}[{name},{k}]" for name,field,k in keys]
+    cov=pd.DataFrame(C,columns=labels)
+    cov.insert(0,"Parametre",labels)
+    old["SH"]=np.sqrt(C.diagonal())
+    old["SH yöntemi"]="ML · Louis"
+    old["Bilimsel durum (SH)"]="Sınırlı sayısal kanıt"
+    old["Sınırlılık"]=NOTES["CI_SCOPE"]
+    old["Tanı kodu"]="CI_SCOPE"
+    return dict(table=old,covariance=cov,reason=None,code="CI_SCOPE",
+                diagnostics={k:float(result[k]) for k in ("LL","score","condition","stability")})

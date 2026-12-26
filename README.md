@@ -8,14 +8,14 @@ PR #305 joint DIF: 3PL/4PL numerically recovered on 32/32 archived specification
 
 PsikoAnaliz; eğitimde ve psikolojide ölçme ve değerlendirme uzmanları, psikometristler, öğretmenler, akademisyenler ve lisansüstü araştırmacılar için geliştirilmiş kapsamlı, Türkçe, web tabanlı bir Klasik Test Kuramı (KTK / CTT) analiz platformudur.
 
-Platform, **ShinyItemAnalysis** CTT modülleriyle eşdeğer ve bazı yönleriyle daha gelişmiş analiz, tanısal bayraklandırma, çeldirici analizi, güvenirlik kestirimi, grup karşılaştırmaları, yayın kalitesinde interaktif görselleştirme ve APA 7 uyumlu akademik raporlama imkanı sunar.
+Platform, klasik test kuramına dayalı analiz, tanısal bayraklandırma, çeldirici analizi, güvenirlik kestirimi, grup karşılaştırmaları, yayın kalitesinde interaktif görselleştirme ve APA 7 uyumlu akademik raporlama imkanı sunar.
 
 ---
 
 ## 🌟 Temel Özellikler
 
 ### 1. Veri İçe Aktarma ve Puanlama (Modül A)
-- **Çoklu Format Desteği:** CSV, Excel (.xlsx, .xls) ve SPSS (.sav).
+- **Çoklu Format Desteği:** CSV, TXT, TSV ve Excel (.xlsx).
 - **Otomatik Algılama:** Karakter kodlaması (UTF-8, ISO-8859-9, Windows-1254) ve ayırıcı algılama.
 - **Esnek Puanlama Motoru:**
   - Çoktan seçmeli testler için cevap anahtarı ile otomatik ikili (0/1) puanlama.
@@ -97,11 +97,14 @@ Platform, **ShinyItemAnalysis** CTT modülleriyle eşdeğer ve bazı yönleriyle
 ## 🚀 Kurulum ve Yerel Çalıştırma
 
 ### Gereksinimler
-- Python 3.9, 3.10, 3.11 veya 3.12
+- Python 3.11 veya 3.12 (Linux x86-64 Python 3.11 için kilitli kurulum: `python -m pip install --require-hashes -r requirements-linux-py311.lock`)
 
-### 1. Projeyi Klonlayın veya İndirin
+### 1. Projeyi Klonlayın
+
+Geçmiş kaynak dosyalarının bütünlüğünü doğrulayan testler tam Git geçmişini gerektirir. ZIP arşivi veya sığ klon bu kontroller için yeterli değildir.
+
 ```bash
-git clone https://github.com/mehmettahaeser/psikoanaliz.git
+git clone https://github.com/Tatung40/psikoanaliz.git
 cd psikoanaliz
 ```
 

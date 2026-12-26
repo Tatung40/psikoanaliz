@@ -80,15 +80,18 @@ def compare_test_scores_by_group(
         t_stat_welch, p_val_welch = stats.ttest_ind(g1_scores, g2_scores, equal_var=False)
 
         # Cohen's d (Birleşik standart sapma ile)
-        if n1 + n2 > 2:
+        if min(n1, n2) >= 2:
             s_pooled = np.sqrt(((n1 - 1) * (s1 ** 2) + (n2 - 1) * (s2 ** 2)) / (n1 + n2 - 2))
-            cohens_d = (m1 - m2) / s_pooled if s_pooled > 1e-12 else 0.0
+            cohens_d = (m1 - m2) / s_pooled if s_pooled > 1e-12 else np.nan
         else:
-            cohens_d = 0.0
+            cohens_d = np.nan
 
         # Cohen's d etki büyüklüğü yorumu
         abs_d = abs(cohens_d)
-        if abs_d < 0.20:
+        if not np.isfinite(abs_d):
+            d_interpretation = None
+            results["effect_size_reason"] = "Her grupta en az iki puan ve pozitif havuzlanmış varyans gerekir."
+        elif abs_d < 0.20:
             d_interpretation = "İhmal edilebilir / Çok küçük etki"
         elif abs_d < 0.50:
             d_interpretation = "Küçük etki (Small effect)"
@@ -161,6 +164,7 @@ def compute_group_item_fairness(
     flagged_count = 0
 
     for col in item_columns:
+        nr, nf = ref_df[col].count(), foc_df[col].count()
         p_ref = float(ref_df[col].dropna().mean()) if n_ref > 0 else np.nan
         p_foc = float(foc_df[col].dropna().mean()) if n_foc > 0 else np.nan
 
@@ -169,12 +173,12 @@ def compute_group_item_fairness(
             abs_delta = abs(delta_p)
 
             # İki oran arasındaki fark için z testi
-            p_pooled = (ref_df[col].dropna().sum() + foc_df[col].dropna().sum()) / (n_ref + n_foc)
-            se_diff = np.sqrt(p_pooled * (1.0 - p_pooled) * (1.0 / n_ref + 1.0 / n_foc)) if 0 < p_pooled < 1 else 0.0
+            p_pooled = (ref_df[col].dropna().sum() + foc_df[col].dropna().sum()) / (nr + nf)
+            se_diff = np.sqrt(p_pooled * (1.0 - p_pooled) * (1.0 / nr + 1.0 / nf)) if 0 < p_pooled < 1 else 0.0
 
             if se_diff > 1e-12:
                 z_stat = delta_p / se_diff
-                p_val = 2.0 * (1.0 - stats.norm.cdf(abs(z_stat)))
+                p_val = 2.0 * stats.norm.sf(abs(z_stat))
             else:
                 z_stat = 0.0
                 p_val = 1.0

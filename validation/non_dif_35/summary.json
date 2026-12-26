@@ -1,0 +1,1635 @@
+{
+  "cpu": 987.046875,
+  "peak_MiB": 315.50390625,
+  "remaining": 2612.953125,
+  "start_gap_3ML": 1.4210854715202004e-14,
+  "forecast": {
+    "C1": {
+      "native_charged": 3.46875,
+      "projected_CPU": 26135.625,
+      "affordable": false,
+      "incomplete_native": false
+    },
+    "C2": {
+      "native_charged": 2.8125,
+      "projected_CPU": 21213.75,
+      "affordable": false,
+      "incomplete_native": false
+    },
+    "C3": {
+      "native_charged": 6.875,
+      "projected_CPU": 51682.5,
+      "affordable": false,
+      "incomplete_native": false
+    },
+    "C4": {
+      "native_charged": 9.453125,
+      "projected_CPU": 71018.4375,
+      "affordable": false,
+      "incomplete_native": false
+    },
+    "C5": {
+      "native_charged": 18.703125,
+      "projected_CPU": 140393.4375,
+      "affordable": false,
+      "incomplete_native": false
+    },
+    "C6": {
+      "native_charged": 119.0625,
+      "projected_CPU": 893088.75,
+      "affordable": false,
+      "incomplete_native": true
+    },
+    "C7": {
+      "native_charged": 119.046875,
+      "projected_CPU": 892971.5625,
+      "affordable": false,
+      "incomplete_native": true
+    }
+  },
+  "cases": {
+    "A_3PL_MAP_loose": {
+      "resources": {
+        "native": {
+          "charged": 14.3125,
+          "cap": 180,
+          "cpu": 14.3125,
+          "wall": 29.73399999999674,
+          "peak_MiB": 104.3515625,
+          "timeout": false,
+          "exit": 1
+        }
+      },
+      "input": {
+        "passed": false,
+        "model": "3PL",
+        "estimation": "MAP",
+        "N": 3000,
+        "J": 12,
+        "tol": 0.0001,
+        "max_iter": 5000,
+        "data_sha256": "573c224da46fbd50381c04fb43f48c9b6cad755f14ef5452fd989915c5307aea"
+      },
+      "native": {
+        "passed": false,
+        "model": "3PL",
+        "estimation": "MAP",
+        "N": 3000,
+        "J": 12,
+        "tol": 0.0001,
+        "max_iter": 5000,
+        "data_sha256": "573c224da46fbd50381c04fb43f48c9b6cad755f14ef5452fd989915c5307aea",
+        "cpu_fit": 1.578125,
+        "em_converged": true,
+        "iterations": 29,
+        "em_ll": -22600.003532694936,
+        "em_posterior": -22620.416266206605,
+        "em_aic": 45272.00706538987,
+        "em_bic": 45488.23629782528,
+        "em_identity": 3.637978807091713e-12,
+        "error": "ValueError('step limit')",
+        "last_step": [
+          -22599.979710757874,
+          -20.43616508895236,
+          5.158265389937355e-06
+        ],
+        "steps": 40
+      },
+      "timeouts": [],
+      "errors": {
+        "native": "frozen runpy>\", line 88, in _run_code\r\n  File \"<HOME>\\psikoanaliz\\tools\\non-dif-35\\validation\\non_dif_35\\native.py\", line 95, in <module>\r\n    run(folder.name,folder,rec)\r\n  File \"<HOME>\\psikoanaliz\\tools\\non-dif-35\\validation\\non_dif_35\\native.py\", line 76, in run\r\n    v=ctx.polish(v,trace)\r\n      ^^^^^^^^^^^^^^^^^^^\r\n  File \"<HOME>\\psikoanaliz\\tools\\non-dif-35\\validation\\non_dif_35\\kernel.py\", line 159, in polish\r\n    raise ValueError(\"step limit\")\r\nValueError: step limit\r\n"
+      }
+    },
+    "A_3PL_MAP_tight": {
+      "resources": {
+        "compare": {
+          "charged": 3.671875,
+          "cap": 30,
+          "cpu": 3.671875,
+          "wall": 8.39100000000326,
+          "peak_MiB": 104.6640625,
+          "timeout": false,
+          "exit": 0
+        },
+        "native": {
+          "charged": 17.25,
+          "cap": 180,
+          "cpu": 17.25,
+          "wall": 33.73400000000038,
+          "peak_MiB": 105.40625,
+          "timeout": false,
+          "exit": 0
+        },
+        "R": {
+          "charged": 13.859375,
+          "cap": 240,
+          "cpu": 13.859375,
+          "wall": 24.28099999999904,
+          "peak_MiB": 312.36328125,
+          "timeout": false,
+          "exit": 1
+        }
+      },
+      "input": {
+        "passed": false,
+        "model": "3PL",
+        "estimation": "MAP",
+        "N": 3000,
+        "J": 12,
+        "tol": 1e-10,
+        "max_iter": 50000,
+        "data_sha256": "573c224da46fbd50381c04fb43f48c9b6cad755f14ef5452fd989915c5307aea"
+      },
+      "native": {
+        "passed": true,
+        "model": "3PL",
+        "estimation": "MAP",
+        "N": 3000,
+        "J": 12,
+        "tol": 1e-10,
+        "max_iter": 50000,
+        "data_sha256": "573c224da46fbd50381c04fb43f48c9b6cad755f14ef5452fd989915c5307aea",
+        "cpu_fit": 12.796875,
+        "em_converged": true,
+        "iterations": 483,
+        "em_ll": -22599.97984487909,
+        "em_posterior": -22620.415875862567,
+        "em_aic": 45271.95968975818,
+        "em_bic": 45488.188922193585,
+        "em_identity": 3.637978807091713e-12,
+        "LL": -22599.97971103569,
+        "prior": -20.4361648111395,
+        "KKT": 2.4336088699783433e-16,
+        "active": [],
+        "minimum": 2.8571728683516167,
+        "AIC": 45271.95942207138,
+        "BIC": 45488.18865450678,
+        "condition": 4708.692850777607,
+        "stability": 1.0633121550200885e-07,
+        "identity": 1.967271335566268e-11,
+        "last_step": [
+          -22599.97971103569,
+          -20.4361648111395,
+          7.300826609935029e-13
+        ],
+        "steps": 3
+      },
+      "gaps": {
+        "parameters": 1.7677526109594055e-13,
+        "objective": 2.7831958959723124e-11,
+        "probability": 6.661338147750939e-16,
+        "LL": 1.0913936421275139e-11,
+        "KKT": 2.4336088699783433e-16,
+        "R_KKT": 8.35974252784884e-14,
+        "cov": {
+          "max_SE": 3.667333103862802e-11,
+          "SE_ratio": 7.545726437707615e-08,
+          "scaled": 1.7271891187201545e-10
+        },
+        "GH121_R_minus_native": 0.0,
+        "passed": false
+      },
+      "reference": {
+        "passed": false,
+        "R": "R version 4.6.1 (2026-06-24 ucrt)",
+        "mirt": "1.48",
+        "nloptr": "2.2.1",
+        "R_KKT": 8.35974252784884e-14,
+        "R_LL": -22599.9797110357,
+        "R_objective": -22620.4158758468,
+        "steps": 1,
+        "condition": 4708.69285048858,
+        "stability": 1.06331711911393e-07,
+        "skew": 5.59925428003003e-11,
+        "R_prob_gap": 2.22044604925031e-16,
+        "mirt_LL": -22599.9797110357,
+        "R_ll_gap": 0,
+        "common_objective": -22620.4158758468,
+        "Jacobian": 5.5972559920292e-11,
+        "center": 2.77555756156289e-17,
+        "optimizer_code": 4
+      },
+      "timeouts": [],
+      "errors": {
+        "R": "During startup - Warning messages:\r\n1: Setting LC_COLLATE=C.UTF-8 failed \r\n2: Setting LC_CTYPE=C.UTF-8 failed \r\n3: Setting LC_MONETARY=C.UTF-8 failed \r\n4: Setting LC_TIME=C.UTF-8 failed \r\nWarning message:\nCould not invert information matrix; model may not be (empirically) identified. \nError: !anyNA(pos) is not TRUE\nExecution halted\n"
+      }
+    },
+    "A_3PL_ML_loose": {
+      "resources": {
+        "native": {
+          "charged": 1.8125,
+          "cap": 180,
+          "cpu": 1.8125,
+          "wall": 5.438000000001921,
+          "peak_MiB": 103.53125,
+          "timeout": false,
+          "exit": 0
+        }
+      },
+      "input": {
+        "passed": false,
+        "model": "3PL",
+        "estimation": "ML",
+        "N": 3000,
+        "J": 12,
+        "tol": 0.0001,
+        "max_iter": 5000,
+        "data_sha256": "573c224da46fbd50381c04fb43f48c9b6cad755f14ef5452fd989915c5307aea"
+      },
+      "native": {
+        "passed": true,
+        "model": "3PL",
+        "estimation": "ML",
+        "N": 3000,
+        "J": 12,
+        "tol": 0.0001,
+        "max_iter": 5000,
+        "data_sha256": "573c224da46fbd50381c04fb43f48c9b6cad755f14ef5452fd989915c5307aea",
+        "cpu_fit": 0.15625,
+        "em_converged": true,
+        "iterations": 60,
+        "em_ll": -22596.291643277487,
+        "em_posterior": null,
+        "em_aic": 45264.583286554975,
+        "em_bic": 45480.81251899038,
+        "em_identity": 2.9103830456733704e-11,
+        "LL": -22596.29017963818,
+        "prior": 0.0,
+        "KKT": 3.084546539272671e-16,
+        "active": [],
+        "minimum": 0.3933068074809041,
+        "AIC": 45264.58035927636,
+        "BIC": 45480.80959171177,
+        "condition": 34477.8165024813,
+        "stability": 1.0417807414886813e-07,
+        "identity": 3.708684860108524e-11,
+        "last_step": [
+          -22596.29017963818,
+          0.0,
+          9.253639617818013e-13
+        ],
+        "steps": 4
+      },
+      "timeouts": [],
+      "errors": {}
+    },
+    "A_3PL_ML_tight": {
+      "resources": {
+        "compare": {
+          "charged": 4.765625,
+          "cap": 30,
+          "cpu": 4.765625,
+          "wall": 10.531999999999243,
+          "peak_MiB": 106.0625,
+          "timeout": false,
+          "exit": 0
+        },
+        "native": {
+          "charged": 3.109375,
+          "cap": 180,
+          "cpu": 3.109375,
+          "wall": 7.15599999999904,
+          "peak_MiB": 103.3984375,
+          "timeout": false,
+          "exit": 0
+        },
+        "R": {
+          "charged": 11.84375,
+          "cap": 240,
+          "cpu": 11.84375,
+          "wall": 20.32800000000134,
+          "peak_MiB": 301.8828125,
+          "timeout": false,
+          "exit": 0
+        }
+      },
+      "input": {
+        "passed": false,
+        "model": "3PL",
+        "estimation": "ML",
+        "N": 3000,
+        "J": 12,
+        "tol": 1e-10,
+        "max_iter": 50000,
+        "data_sha256": "573c224da46fbd50381c04fb43f48c9b6cad755f14ef5452fd989915c5307aea"
+      },
+      "native": {
+        "passed": true,
+        "model": "3PL",
+        "estimation": "ML",
+        "N": 3000,
+        "J": 12,
+        "tol": 1e-10,
+        "max_iter": 50000,
+        "data_sha256": "573c224da46fbd50381c04fb43f48c9b6cad755f14ef5452fd989915c5307aea",
+        "cpu_fit": 1.28125,
+        "em_converged": true,
+        "iterations": 278,
+        "em_ll": -22596.290179641015,
+        "em_posterior": null,
+        "em_aic": 45264.58035928203,
+        "em_bic": 45480.809591717436,
+        "em_identity": 6.912159733474255e-11,
+        "LL": -22596.290179638174,
+        "prior": 0.0,
+        "KKT": 2.4465619024689745e-16,
+        "active": [],
+        "minimum": 0.39330680748045,
+        "AIC": 45264.58035927635,
+        "BIC": 45480.80959171175,
+        "condition": 34477.81650252111,
+        "stability": 1.041782447315605e-07,
+        "identity": 5.0400473023137983e-11,
+        "last_step": [
+          -22596.290179638174,
+          0.0,
+          7.339685707406924e-13
+        ],
+        "steps": 3
+      },
+      "gaps": {
+        "parameters": 4.846678614001121e-13,
+        "objective": 2.546585164964199e-11,
+        "probability": 6.661338147750939e-16,
+        "LL": 2.546585164964199e-11,
+        "KKT": 2.4465619024689745e-16,
+        "R_KKT": 2.09678444014987e-14,
+        "cov": {
+          "max_SE": 1.0220047030884416e-10,
+          "SE_ratio": 1.0561922926121096e-07,
+          "scaled": 2.2746265080438008e-10
+        },
+        "Oakes_cov": {
+          "max_SE": 5.3786690656920655e-09,
+          "SE_ratio": 3.357373533114824e-06,
+          "scaled": 6.7569239660175265e-09
+        },
+        "GH121_R_minus_native": 3.637978807091713e-12,
+        "passed": true
+      },
+      "reference": {
+        "passed": true,
+        "R": "R version 4.6.1 (2026-06-24 ucrt)",
+        "mirt": "1.48",
+        "nloptr": "2.2.1",
+        "R_KKT": 2.09678444014987e-14,
+        "R_LL": -22596.2901796382,
+        "R_objective": -22596.2901796382,
+        "steps": 1,
+        "condition": 34477.8164974208,
+        "stability": 1.04178951455744e-07,
+        "skew": 1.09742913781538e-10,
+        "R_prob_gap": 4.44089209850063e-16,
+        "mirt_LL": -22596.2901796382,
+        "R_ll_gap": 0,
+        "common_objective": -22596.2901796382,
+        "Jacobian": 5.83206816173742e-11,
+        "Oakes_center": 0,
+        "postSE_drift": 5.55111512312578e-17,
+        "Oakes_condition": 34477.8167327111,
+        "center": 5.55111512312578e-17,
+        "optimizer_code": 4
+      },
+      "timeouts": [],
+      "errors": {}
+    },
+    "A_4PL_MAP_loose": {
+      "resources": {
+        "native": {
+          "charged": 16.6875,
+          "cap": 180,
+          "cpu": 16.6875,
+          "wall": 30.48400000000038,
+          "peak_MiB": 105.08984375,
+          "timeout": false,
+          "exit": 1
+        }
+      },
+      "input": {
+        "passed": false,
+        "model": "4PL",
+        "estimation": "MAP",
+        "N": 3000,
+        "J": 12,
+        "tol": 0.0001,
+        "max_iter": 5000,
+        "data_sha256": "d437cb67618a49635469f3870928ab22b33cf5c4b2993bb272133be3c34084a1"
+      },
+      "native": {
+        "passed": false,
+        "model": "4PL",
+        "estimation": "MAP",
+        "N": 3000,
+        "J": 12,
+        "tol": 0.0001,
+        "max_iter": 5000,
+        "data_sha256": "d437cb67618a49635469f3870928ab22b33cf5c4b2993bb272133be3c34084a1",
+        "cpu_fit": 3.015625,
+        "em_converged": true,
+        "iterations": 30,
+        "em_ll": -23279.651777783485,
+        "em_posterior": -23281.573408686065,
+        "em_aic": 46655.30355556697,
+        "em_bic": 46943.609198814185,
+        "em_identity": 0.0,
+        "error": "ValueError('step limit')",
+        "last_step": [
+          -23279.62511717844,
+          -1.9479241079441145,
+          1.84929955904245e-07
+        ],
+        "steps": 40
+      },
+      "timeouts": [],
+      "errors": {
+        "native": "frozen runpy>\", line 88, in _run_code\r\n  File \"<HOME>\\psikoanaliz\\tools\\non-dif-35\\validation\\non_dif_35\\native.py\", line 95, in <module>\r\n    run(folder.name,folder,rec)\r\n  File \"<HOME>\\psikoanaliz\\tools\\non-dif-35\\validation\\non_dif_35\\native.py\", line 76, in run\r\n    v=ctx.polish(v,trace)\r\n      ^^^^^^^^^^^^^^^^^^^\r\n  File \"<HOME>\\psikoanaliz\\tools\\non-dif-35\\validation\\non_dif_35\\kernel.py\", line 159, in polish\r\n    raise ValueError(\"step limit\")\r\nValueError: step limit\r\n"
+      }
+    },
+    "A_4PL_MAP_tight": {
+      "resources": {
+        "native": {
+          "charged": 53.640625,
+          "cap": 180,
+          "cpu": 53.640625,
+          "wall": 86.78200000000288,
+          "peak_MiB": 103.17578125,
+          "timeout": false,
+          "exit": 1
+        }
+      },
+      "input": {
+        "passed": false,
+        "model": "4PL",
+        "estimation": "MAP",
+        "N": 3000,
+        "J": 12,
+        "tol": 1e-10,
+        "max_iter": 50000,
+        "data_sha256": "d437cb67618a49635469f3870928ab22b33cf5c4b2993bb272133be3c34084a1"
+      },
+      "native": {
+        "passed": false,
+        "model": "4PL",
+        "estimation": "MAP",
+        "N": 3000,
+        "J": 12,
+        "tol": 1e-10,
+        "max_iter": 50000,
+        "data_sha256": "d437cb67618a49635469f3870928ab22b33cf5c4b2993bb272133be3c34084a1",
+        "cpu_fit": 37.1875,
+        "em_converged": true,
+        "iterations": 795,
+        "em_ll": -23279.62539629734,
+        "em_posterior": -23281.5730413248,
+        "em_aic": 46655.25079259468,
+        "em_bic": 46943.55643584189,
+        "em_identity": 3.637978807091713e-12,
+        "error": "ValueError('step limit')",
+        "last_step": [
+          -23279.625117164018,
+          -1.9479241223626467,
+          3.6226547894813166e-07
+        ],
+        "steps": 40
+      },
+      "timeouts": [],
+      "errors": {
+        "native": "frozen runpy>\", line 88, in _run_code\r\n  File \"<HOME>\\psikoanaliz\\tools\\non-dif-35\\validation\\non_dif_35\\native.py\", line 95, in <module>\r\n    run(folder.name,folder,rec)\r\n  File \"<HOME>\\psikoanaliz\\tools\\non-dif-35\\validation\\non_dif_35\\native.py\", line 76, in run\r\n    v=ctx.polish(v,trace)\r\n      ^^^^^^^^^^^^^^^^^^^\r\n  File \"<HOME>\\psikoanaliz\\tools\\non-dif-35\\validation\\non_dif_35\\kernel.py\", line 159, in polish\r\n    raise ValueError(\"step limit\")\r\nValueError: step limit\r\n"
+      }
+    },
+    "A_4PL_ML_loose": {
+      "resources": {
+        "native": {
+          "charged": 18.15625,
+          "cap": 180,
+          "cpu": 18.15625,
+          "wall": 31.98400000000038,
+          "peak_MiB": 105.328125,
+          "timeout": false,
+          "exit": 1
+        }
+      },
+      "input": {
+        "passed": false,
+        "model": "4PL",
+        "estimation": "ML",
+        "N": 3000,
+        "J": 12,
+        "tol": 0.0001,
+        "max_iter": 5000,
+        "data_sha256": "d437cb67618a49635469f3870928ab22b33cf5c4b2993bb272133be3c34084a1"
+      },
+      "native": {
+        "passed": false,
+        "model": "4PL",
+        "estimation": "ML",
+        "N": 3000,
+        "J": 12,
+        "tol": 0.0001,
+        "max_iter": 5000,
+        "data_sha256": "d437cb67618a49635469f3870928ab22b33cf5c4b2993bb272133be3c34084a1",
+        "cpu_fit": 4.28125,
+        "em_converged": true,
+        "iterations": 86,
+        "em_ll": -23272.57988662384,
+        "em_posterior": null,
+        "em_aic": 46641.15977324768,
+        "em_bic": 46929.465416494895,
+        "em_identity": 3.637978807091713e-12,
+        "refine": {
+          "method": "4pl-ml-dbox01-lbfgsb-v1",
+          "accepted": false,
+          "logLik_em": -23272.57988662384,
+          "reason": "no item at the library d = .5 bound; EM result kept unchanged"
+        },
+        "error": "ValueError('step limit')",
+        "last_step": [
+          -23272.575147251402,
+          0.0,
+          9.352842714391424e-07
+        ],
+        "steps": 40
+      },
+      "timeouts": [],
+      "errors": {
+        "native": "frozen runpy>\", line 88, in _run_code\r\n  File \"<HOME>\\psikoanaliz\\tools\\non-dif-35\\validation\\non_dif_35\\native.py\", line 95, in <module>\r\n    run(folder.name,folder,rec)\r\n  File \"<HOME>\\psikoanaliz\\tools\\non-dif-35\\validation\\non_dif_35\\native.py\", line 76, in run\r\n    v=ctx.polish(v,trace)\r\n      ^^^^^^^^^^^^^^^^^^^\r\n  File \"<HOME>\\psikoanaliz\\tools\\non-dif-35\\validation\\non_dif_35\\kernel.py\", line 159, in polish\r\n    raise ValueError(\"step limit\")\r\nValueError: step limit\r\n"
+      }
+    },
+    "B0_4PL_ML_tight": {
+      "resources": {
+        "native": {
+          "charged": 479.078125,
+          "cap": 480,
+          "cpu": 479.078125,
+          "wall": 999.625,
+          "peak_MiB": 157.82421875,
+          "timeout": true,
+          "exit": 1
+        }
+      },
+      "input": {
+        "passed": false,
+        "model": "4PL",
+        "estimation": "ML",
+        "N": 45000,
+        "J": 12,
+        "tol": 1e-10,
+        "max_iter": 50000,
+        "data_sha256": "a63e25b774bbec7d25dbd813eebf9a2ec8060280bdfe218cd5c3de04e628a277"
+      },
+      "timeouts": [
+        "native"
+      ],
+      "errors": {}
+    },
+    "C1_3PL_ML_tight": {
+      "resources": {
+        "compare": {
+          "charged": 2.0,
+          "cap": 60,
+          "cpu": 2.0,
+          "wall": 7.735000000000582,
+          "peak_MiB": 106.2265625,
+          "timeout": false,
+          "exit": 0
+        },
+        "counts": {
+          "charged": 1.484375,
+          "cap": 45,
+          "cpu": 1.484375,
+          "wall": 5.15599999999904,
+          "peak_MiB": 102.93359375,
+          "timeout": false,
+          "exit": 0
+        },
+        "integral": {
+          "charged": 0.375,
+          "cap": 20,
+          "cpu": 0.375,
+          "wall": 1.5309999999990396,
+          "peak_MiB": 82.359375,
+          "timeout": false,
+          "exit": 0
+        },
+        "native": {
+          "charged": 3.46875,
+          "cap": 120,
+          "cpu": 3.46875,
+          "wall": 11.15599999999904,
+          "peak_MiB": 103.23046875,
+          "timeout": false,
+          "exit": 0
+        },
+        "R": {
+          "charged": 2.015625,
+          "cap": 75,
+          "cpu": 2.015625,
+          "wall": 6.639999999999418,
+          "peak_MiB": 315.4765625,
+          "timeout": false,
+          "exit": 0
+        }
+      },
+      "input": {
+        "passed": false,
+        "model": "3PL",
+        "estimation": "ML",
+        "N": 18000,
+        "J": 8,
+        "tol": 1e-08,
+        "max_iter": 1000,
+        "data_sha256": "5a15b461f294ffbd859aedfc1f4046a5cbd0e03eb94756e8a294daf761d67736"
+      },
+      "native": {
+        "passed": true,
+        "model": "3PL",
+        "estimation": "ML",
+        "N": 18000,
+        "J": 8,
+        "tol": 1e-08,
+        "max_iter": 1000,
+        "data_sha256": "5a15b461f294ffbd859aedfc1f4046a5cbd0e03eb94756e8a294daf761d67736",
+        "cpu_fit": 0.203125,
+        "em_converged": true,
+        "iterations": 125,
+        "em_ll": -92516.48004203707,
+        "em_posterior": null,
+        "em_aic": 185080.96008407415,
+        "em_bic": 185268.11513295924,
+        "em_identity": 4.3655745685100555e-11,
+        "LL": -92516.4800419615,
+        "prior": 0.0,
+        "KKT": 2.7084556267538726e-16,
+        "active": [],
+        "minimum": 5.806535759557821,
+        "AIC": 185080.960083923,
+        "BIC": 185268.1151328081,
+        "condition": 13025.399243859858,
+        "stability": 6.835950077048515e-08,
+        "identity": 2.6721282058910736e-11,
+        "last_step": [
+          -92516.4800419615,
+          0.0,
+          4.875220128156971e-12
+        ],
+        "steps": 2
+      },
+      "counts": {
+        "objective": 0.0,
+        "score": 6.637366112842019e-12,
+        "information": 4.498419302317098e-15,
+        "covariance": 1.0724807379932102e-13,
+        "SE": 9.492406860545088e-15,
+        "endpoints": 1.865174681370263e-14,
+        "native_EM_distance_SE": 0.0003654896052635289,
+        "same_decisions": true,
+        "passed": true
+      },
+      "gaps": {
+        "parameters": 6.544398347685387e-07,
+        "objective": 0.0,
+        "probability": 5.551115123125783e-16,
+        "LL": 0.0,
+        "KKT": 2.7084556267538726e-16,
+        "R_KKT": 8.62929081258062e-10,
+        "cov": {
+          "max_SE": 9.98103629745728e-08,
+          "SE_ratio": 0.0004548814795066977,
+          "scaled": 9.532050918945415e-07
+        },
+        "Oakes_cov": {
+          "max_SE": 5.431330385441413e-11,
+          "SE_ratio": 2.7052684176618524e-07,
+          "scaled": 9.622277351469977e-10
+        },
+        "GH121_R_minus_native": 0.0,
+        "passed": true
+      },
+      "reference": {
+        "passed": true,
+        "R": "R version 4.6.1 (2026-06-24 ucrt)",
+        "mirt": "1.48",
+        "nloptr": "2.2.1",
+        "R_KKT": 8.62929081258062e-10,
+        "R_LL": -92516.4800419615,
+        "R_objective": -92516.4800419615,
+        "steps": 0,
+        "condition": 13025.3973835886,
+        "stability": 6.83597352368945e-08,
+        "skew": 3.89573479746366e-11,
+        "R_prob_gap": 4.44089209850063e-16,
+        "mirt_LL": -92516.4800419615,
+        "R_ll_gap": 0,
+        "common_objective": -92516.4800419615,
+        "Jacobian": 5.2587267873605e-11,
+        "Oakes_center": 0,
+        "postSE_drift": 2.77555756156289e-17,
+        "Oakes_condition": 13025.3992464327,
+        "center": 2.77555756156289e-17,
+        "optimizer_code": 4
+      },
+      "integral": {
+        "maximum": 6.93889390390723e-18,
+        "L1": 1.21484853427001e-16
+      },
+      "timeouts": [],
+      "errors": {}
+    },
+    "C2_3PL_ML_tight": {
+      "resources": {
+        "compare": {
+          "charged": 1.59375,
+          "cap": 60,
+          "cpu": 1.59375,
+          "wall": 5.25,
+          "peak_MiB": 113.67578125,
+          "timeout": false,
+          "exit": 0
+        },
+        "counts": {
+          "charged": 2.125,
+          "cap": 45,
+          "cpu": 2.125,
+          "wall": 6.23399999999674,
+          "peak_MiB": 102.3359375,
+          "timeout": false,
+          "exit": 0
+        },
+        "integral": {
+          "charged": 0.25,
+          "cap": 20,
+          "cpu": 0.25,
+          "wall": 1.0159999999996217,
+          "peak_MiB": 83.72265625,
+          "timeout": false,
+          "exit": 0
+        },
+        "native": {
+          "charged": 2.8125,
+          "cap": 120,
+          "cpu": 2.8125,
+          "wall": 7.84400000000096,
+          "peak_MiB": 106.31640625,
+          "timeout": false,
+          "exit": 0
+        },
+        "R": {
+          "charged": 6.609375,
+          "cap": 75,
+          "cpu": 6.609375,
+          "wall": 16.51599999999962,
+          "peak_MiB": 315.50390625,
+          "timeout": false,
+          "exit": 0
+        }
+      },
+      "input": {
+        "passed": false,
+        "model": "3PL",
+        "estimation": "ML",
+        "N": 18000,
+        "J": 8,
+        "tol": 1e-08,
+        "max_iter": 1000,
+        "data_sha256": "e80d027e20c8cd1fc7480366d14ba2456b2118238c5089d10ea6729062dc2ad3"
+      },
+      "native": {
+        "passed": true,
+        "model": "3PL",
+        "estimation": "ML",
+        "N": 18000,
+        "J": 8,
+        "tol": 1e-08,
+        "max_iter": 1000,
+        "data_sha256": "e80d027e20c8cd1fc7480366d14ba2456b2118238c5089d10ea6729062dc2ad3",
+        "cpu_fit": 0.359375,
+        "em_converged": true,
+        "iterations": 136,
+        "em_ll": -88142.27640731251,
+        "em_posterior": null,
+        "em_aic": 176332.55281462503,
+        "em_bic": 176519.70786351012,
+        "em_identity": 8.731149137020111e-11,
+        "LL": -88142.27640722564,
+        "prior": 0.0,
+        "KKT": 2.9741993537996903e-16,
+        "active": [],
+        "minimum": 9.689346483661044,
+        "AIC": 176332.55281445128,
+        "BIC": 176519.70786333637,
+        "condition": 7186.694019465847,
+        "stability": 6.573461399023167e-08,
+        "identity": 2.1815620657132115e-11,
+        "last_step": [
+          -88142.27640722564,
+          0.0,
+          5.353558836839442e-12
+        ],
+        "steps": 2
+      },
+      "counts": {
+        "objective": 1.4551915228366852e-11,
+        "score": 3.349934137169073e-12,
+        "information": 3.647784456942832e-15,
+        "covariance": 7.827656714013539e-14,
+        "SE": 7.494005416219807e-15,
+        "endpoints": 1.4654943925052066e-14,
+        "native_EM_distance_SE": 0.0003401317850507659,
+        "same_decisions": true,
+        "passed": true
+      },
+      "gaps": {
+        "parameters": 6.976197397534634e-12,
+        "objective": 4.3655745685100555e-11,
+        "probability": 6.661338147750939e-16,
+        "LL": 4.3655745685100555e-11,
+        "KKT": 2.9741993537996903e-16,
+        "R_KKT": 4.48160886469753e-13,
+        "cov": {
+          "max_SE": 3.876077236952824e-11,
+          "SE_ratio": 1.4840884059399204e-07,
+          "scaled": 4.0179212162106147e-10
+        },
+        "Oakes_cov": {
+          "max_SE": 4.907315109825561e-10,
+          "SE_ratio": 1.8754474707173566e-06,
+          "scaled": 3.899940483330671e-09
+        },
+        "GH121_R_minus_native": 0.0,
+        "passed": true
+      },
+      "reference": {
+        "passed": true,
+        "R": "R version 4.6.1 (2026-06-24 ucrt)",
+        "mirt": "1.48",
+        "nloptr": "2.2.1",
+        "R_KKT": 4.48160886469753e-13,
+        "R_LL": -88142.2764072256,
+        "R_objective": -88142.2764072256,
+        "steps": 1,
+        "condition": 7186.69402058593,
+        "stability": 6.57349143809391e-08,
+        "skew": 1.42438825184378e-10,
+        "R_prob_gap": 4.44089209850063e-16,
+        "mirt_LL": -88142.2764072256,
+        "R_ll_gap": 0,
+        "common_objective": -88142.2764072256,
+        "Jacobian": 4.05679934090131e-11,
+        "Oakes_center": 0,
+        "postSE_drift": 2.77555756156289e-17,
+        "Oakes_condition": 7186.69403277693,
+        "center": 2.77555756156289e-17,
+        "optimizer_code": 4
+      },
+      "integral": {
+        "maximum": 6.93889390390723e-18,
+        "L1": 1.21484853427001e-16
+      },
+      "timeouts": [],
+      "errors": {}
+    },
+    "C3_3PL_ML_X": {
+      "resources": {
+        "compare": {
+          "charged": 1.9375,
+          "cap": 60,
+          "cpu": 1.9375,
+          "wall": 6.235000000000582,
+          "peak_MiB": 107.73046875,
+          "timeout": false,
+          "exit": 0
+        },
+        "counts": {
+          "charged": 1.5,
+          "cap": 45,
+          "cpu": 1.5,
+          "wall": 4.235000000000582,
+          "peak_MiB": 102.7734375,
+          "timeout": false,
+          "exit": 0
+        },
+        "integral": {
+          "charged": 0.1875,
+          "cap": 20,
+          "cpu": 0.1875,
+          "wall": 0.8119999999980791,
+          "peak_MiB": 83.6953125,
+          "timeout": false,
+          "exit": 0
+        },
+        "native": {
+          "charged": 2.453125,
+          "cap": 120,
+          "cpu": 2.453125,
+          "wall": 6.125,
+          "peak_MiB": 102.671875,
+          "timeout": false,
+          "exit": 0
+        },
+        "R": {
+          "charged": 1.96875,
+          "cap": 240,
+          "cpu": 1.96875,
+          "wall": 6.327999999997701,
+          "peak_MiB": 315.40234375,
+          "timeout": false,
+          "exit": 0
+        }
+      },
+      "input": {
+        "passed": false,
+        "model": "3PL",
+        "estimation": "ML",
+        "N": 18000,
+        "J": 8,
+        "tol": 1e-08,
+        "max_iter": 1000,
+        "data_sha256": "7b32ce6af56f9750eeba203a32c237ee15cf8f5669a5dd5a6bbd954daca42e6b"
+      },
+      "native": {
+        "passed": true,
+        "model": "3PL",
+        "estimation": "ML",
+        "N": 18000,
+        "J": 8,
+        "tol": 1e-08,
+        "max_iter": 1000,
+        "data_sha256": "7b32ce6af56f9750eeba203a32c237ee15cf8f5669a5dd5a6bbd954daca42e6b",
+        "cpu_fit": 0.1875,
+        "em_converged": true,
+        "iterations": 205,
+        "em_ll": -92457.33770514501,
+        "em_posterior": null,
+        "em_aic": 184962.67541029002,
+        "em_bic": 185149.8304591751,
+        "em_identity": 2.9103830456733704e-11,
+        "LL": -92457.33770501876,
+        "prior": 0.0,
+        "KKT": 4.677709696524588e-16,
+        "active": [],
+        "minimum": 9.343881418862482,
+        "AIC": 184962.6754100375,
+        "BIC": 185149.8304589226,
+        "condition": 8058.211441095925,
+        "stability": 6.731521556806912e-08,
+        "identity": 5.710782067005244e-11,
+        "last_step": [
+          -92457.33770501876,
+          0.0,
+          8.419877453744258e-12
+        ],
+        "steps": 2
+      },
+      "counts": {
+        "objective": 1.4551915228366852e-11,
+        "score": 2.370112745692273e-12,
+        "information": 4.022576545869192e-15,
+        "covariance": 5.665004956643088e-14,
+        "SE": 4.6351811278100286e-15,
+        "endpoints": 9.325873406851315e-15,
+        "native_EM_distance_SE": 0.0004793598217038356,
+        "same_decisions": true,
+        "passed": true
+      },
+      "gaps": {
+        "parameters": 1.9293788788843358e-11,
+        "objective": 4.3655745685100555e-11,
+        "probability": 9.43689570931383e-16,
+        "LL": 4.3655745685100555e-11,
+        "KKT": 4.677709696524588e-16,
+        "R_KKT": 3.64872151951207e-12,
+        "cov": {
+          "max_SE": 6.437261834690844e-11,
+          "SE_ratio": 3.6489258575054905e-07,
+          "scaled": 8.253515328602401e-10
+        },
+        "Oakes_cov": {
+          "max_SE": 2.607955518207916e-10,
+          "SE_ratio": 8.292234626235698e-07,
+          "scaled": 1.7399574390045473e-09
+        },
+        "GH121_R_minus_native": 1.4551915228366852e-11,
+        "passed": true
+      },
+      "reference": {
+        "passed": true,
+        "R": "R version 4.6.1 (2026-06-24 ucrt)",
+        "mirt": "1.48",
+        "nloptr": "2.2.1",
+        "R_KKT": 3.64872151951207e-12,
+        "R_LL": -92457.3377050188,
+        "R_objective": -92457.3377050188,
+        "steps": 1,
+        "condition": 8058.21144131414,
+        "stability": 6.73169668890538e-08,
+        "skew": 4.22331747463786e-11,
+        "R_prob_gap": 4.9960036108132e-16,
+        "mirt_LL": -92457.3377050188,
+        "R_ll_gap": 0,
+        "common_objective": -92457.3377050188,
+        "Jacobian": 5.80500092439706e-11,
+        "Oakes_center": 0,
+        "postSE_drift": 2.77555756156289e-17,
+        "Oakes_condition": 8058.21145439954,
+        "center": 2.77555756156289e-17,
+        "optimizer_code": 4
+      },
+      "integral": {
+        "maximum": 6.93889390390723e-18,
+        "L1": 1.21484853427001e-16
+      },
+      "timeouts": [],
+      "errors": {}
+    },
+    "C3_3PL_ML_Y": {
+      "resources": {
+        "compare": {
+          "charged": 2.15625,
+          "cap": 60,
+          "cpu": 2.15625,
+          "wall": 6.890999999999622,
+          "peak_MiB": 107.48046875,
+          "timeout": false,
+          "exit": 0
+        },
+        "counts": {
+          "charged": 1.984375,
+          "cap": 45,
+          "cpu": 1.984375,
+          "wall": 5.34400000000096,
+          "peak_MiB": 103.0390625,
+          "timeout": false,
+          "exit": 0
+        },
+        "integral": {
+          "charged": 0.390625,
+          "cap": 20,
+          "cpu": 0.390625,
+          "wall": 1.0159999999996217,
+          "peak_MiB": 83.578125,
+          "timeout": false,
+          "exit": 0
+        },
+        "native": {
+          "charged": 4.421875,
+          "cap": 120,
+          "cpu": 4.421875,
+          "wall": 11.171999999998661,
+          "peak_MiB": 103.6171875,
+          "timeout": false,
+          "exit": 0
+        },
+        "R": {
+          "charged": 2.78125,
+          "cap": 240,
+          "cpu": 2.78125,
+          "wall": 8.31199999999808,
+          "peak_MiB": 270.33984375,
+          "timeout": false,
+          "exit": 0
+        }
+      },
+      "input": {
+        "passed": false,
+        "model": "3PL",
+        "estimation": "ML",
+        "N": 18000,
+        "J": 8,
+        "tol": 1e-08,
+        "max_iter": 1000,
+        "data_sha256": "98cbeb4e2ad232f784c86f6586c3661d893af07b31df3a8834c30e16717cc1f3"
+      },
+      "native": {
+        "passed": true,
+        "model": "3PL",
+        "estimation": "ML",
+        "N": 18000,
+        "J": 8,
+        "tol": 1e-08,
+        "max_iter": 1000,
+        "data_sha256": "98cbeb4e2ad232f784c86f6586c3661d893af07b31df3a8834c30e16717cc1f3",
+        "cpu_fit": 0.359375,
+        "em_converged": true,
+        "iterations": 170,
+        "em_ll": -92030.15658096793,
+        "em_posterior": null,
+        "em_aic": 184108.31316193586,
+        "em_bic": 184295.46821082095,
+        "em_identity": 1.4551915228366852e-11,
+        "LL": -92030.15658081142,
+        "prior": 0.0,
+        "KKT": 4.126074731260127e-16,
+        "active": [],
+        "minimum": 6.698275522179536,
+        "AIC": 184108.31316162285,
+        "BIC": 184295.46821050794,
+        "condition": 12018.410904716553,
+        "stability": 7.274959423727259e-08,
+        "identity": 3.1495021841055833e-11,
+        "last_step": [
+          -92030.15658081142,
+          0.0,
+          7.426934516268229e-12
+        ],
+        "steps": 2
+      },
+      "counts": {
+        "objective": 0.0,
+        "score": 4.4506922557216854e-12,
+        "information": 3.1865165540531095e-15,
+        "covariance": 1.68403939998599e-13,
+        "SE": 1.9984014443252818e-14,
+        "endpoints": 3.952393967665557e-14,
+        "native_EM_distance_SE": 0.000547855866546207,
+        "same_decisions": true,
+        "passed": true
+      },
+      "gaps": {
+        "parameters": 2.6576708167524998e-08,
+        "objective": 2.9103830456733704e-11,
+        "probability": 6.661338147750939e-16,
+        "LL": 2.9103830456733704e-11,
+        "KKT": 4.126074731260127e-16,
+        "R_KKT": 5.15884110593083e-11,
+        "cov": {
+          "max_SE": 5.634425703782142e-09,
+          "SE_ratio": 3.56926407917049e-05,
+          "scaled": 8.084781764643716e-08
+        },
+        "Oakes_cov": {
+          "max_SE": 3.651884350475143e-10,
+          "SE_ratio": 1.3275216277846663e-06,
+          "scaled": 2.94899437187349e-09
+        },
+        "GH121_R_minus_native": 2.9103830456733704e-11,
+        "passed": true
+      },
+      "reference": {
+        "passed": true,
+        "R": "R version 4.6.1 (2026-06-24 ucrt)",
+        "mirt": "1.48",
+        "nloptr": "2.2.1",
+        "R_KKT": 5.15884110593083e-11,
+        "R_LL": -92030.1565808114,
+        "R_objective": -92030.1565808114,
+        "steps": 0,
+        "condition": 12018.4112433966,
+        "stability": 7.27496913551685e-08,
+        "skew": 3.97603596024067e-11,
+        "R_prob_gap": 3.88578058618805e-16,
+        "mirt_LL": -92030.1565808114,
+        "R_ll_gap": 0,
+        "common_objective": -92030.1565808114,
+        "Jacobian": 7.78448416838273e-11,
+        "Oakes_center": 0,
+        "postSE_drift": 5.55111512312578e-17,
+        "Oakes_condition": 12018.4108948785,
+        "center": 5.55111512312578e-17,
+        "optimizer_code": 4
+      },
+      "integral": {
+        "maximum": 8.67361737988404e-18,
+        "L1": 1.43060476659462e-16
+      },
+      "timeouts": [],
+      "errors": {}
+    },
+    "C3_link": {
+      "resources": {
+        "link": {
+          "charged": 1.59375,
+          "cap": 30,
+          "cpu": 1.59375,
+          "wall": 4.75,
+          "peak_MiB": 103.0859375,
+          "timeout": false,
+          "exit": 1
+        }
+      },
+      "timeouts": [],
+      "errors": {
+        "link": "coding, errors=errors) as f:\r\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"<HOME>\\psikoanaliz\\tools\\pr305-v3-python\\cpython-3.12.14-windows-x86_64-none\\Lib\\pathlib.py\", line 1013, in open\r\n    return io.open(self, mode, buffering, encoding, errors, newline)\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nFileNotFoundError: [Errno 2] No such file or directory: 'validation-output\\\\non-dif-35\\\\C3_link\\\\C3_3PL_ML_X\\\\native.json'\r\n"
+      }
+    },
+    "C3_retained": {
+      "resources": {
+        "link": {
+          "charged": 4.4375,
+          "cap": 30,
+          "cpu": 4.4375,
+          "wall": 11.75,
+          "peak_MiB": 103.03125,
+          "timeout": false,
+          "exit": 0
+        },
+        "linkcheck": {
+          "charged": 2.4375,
+          "cap": 20,
+          "cpu": 2.4375,
+          "wall": 6.89100000000326,
+          "peak_MiB": 103.41796875,
+          "timeout": false,
+          "exit": 0
+        },
+        "linkR": {
+          "charged": 1.734375,
+          "cap": 75,
+          "cpu": 1.734375,
+          "wall": 6.890999999999622,
+          "peak_MiB": 261.76953125,
+          "timeout": false,
+          "exit": 0
+        }
+      },
+      "pair/gaps": {
+        "haebara": {
+          "point": 3.5882903315354042e-09,
+          "scaled": 1.4949981394640203e-08,
+          "SE": 1.9335357620553495e-10,
+          "score": 9.489770959133126e-10,
+          "passed": true
+        },
+        "stocking-lord": {
+          "point": 2.575300772633682e-08,
+          "scaled": 1.2669556221483412e-08,
+          "SE": 1.7608128149992908e-10,
+          "score": 9.69192529431108e-09,
+          "passed": true
+        }
+      },
+      "timeouts": [],
+      "errors": {}
+    },
+    "C4_3PL_MAP_tight": {
+      "resources": {
+        "compare": {
+          "charged": 2.421875,
+          "cap": 60,
+          "cpu": 2.421875,
+          "wall": 7.59400000000096,
+          "peak_MiB": 112.85546875,
+          "timeout": false,
+          "exit": 0
+        },
+        "counts": {
+          "charged": 2.0,
+          "cap": 45,
+          "cpu": 2.0,
+          "wall": 5.34400000000096,
+          "peak_MiB": 105.609375,
+          "timeout": false,
+          "exit": 0
+        },
+        "integral": {
+          "charged": 0.296875,
+          "cap": 20,
+          "cpu": 0.296875,
+          "wall": 0.9220000000022992,
+          "peak_MiB": 83.47265625,
+          "timeout": false,
+          "exit": 0
+        },
+        "native": {
+          "charged": 9.453125,
+          "cap": 120,
+          "cpu": 9.453125,
+          "wall": 22.60900000000038,
+          "peak_MiB": 103.66015625,
+          "timeout": false,
+          "exit": 0
+        },
+        "R": {
+          "charged": 1.78125,
+          "cap": 75,
+          "cpu": 1.78125,
+          "wall": 5.34400000000096,
+          "peak_MiB": 296.8984375,
+          "timeout": false,
+          "exit": 0
+        }
+      },
+      "input": {
+        "passed": false,
+        "model": "3PL",
+        "estimation": "MAP",
+        "N": 30000,
+        "J": 8,
+        "tol": 1e-08,
+        "max_iter": 1000,
+        "data_sha256": "55d6e9f33962169392b8666f46e5367868f04d10fcea0d6d72541873e9375122"
+      },
+      "native": {
+        "passed": true,
+        "model": "3PL",
+        "estimation": "MAP",
+        "N": 30000,
+        "J": 8,
+        "tol": 1e-08,
+        "max_iter": 1000,
+        "data_sha256": "55d6e9f33962169392b8666f46e5367868f04d10fcea0d6d72541873e9375122",
+        "cpu_fit": 7.34375,
+        "em_converged": true,
+        "iterations": 714,
+        "em_ll": -156817.06968874665,
+        "em_posterior": -156828.26160936878,
+        "em_aic": 313682.1393774933,
+        "em_bic": 313881.55424134876,
+        "em_identity": 2.9103830456733704e-11,
+        "LL": -156817.06999172195,
+        "prior": -11.19161662872401,
+        "KKT": 2.3856472353145364e-16,
+        "active": [],
+        "minimum": 35.26709339451138,
+        "AIC": 313682.1399834439,
+        "BIC": 313881.55484729935,
+        "condition": 2704.307878200797,
+        "stability": 6.610342225494121e-08,
+        "identity": 1.627452878425372e-11,
+        "last_step": [
+          -156817.06999172195,
+          -11.19161662872401,
+          7.156941705943609e-12
+        ],
+        "steps": 2
+      },
+      "counts": {
+        "objective": 2.469136006766348e-12,
+        "score": 6.062705892873055e-12,
+        "information": 3.2521310413757916e-15,
+        "covariance": 1.9061331740729293e-13,
+        "SE": 1.2129186544029835e-14,
+        "endpoints": 2.3814283878209608e-14,
+        "native_EM_distance_SE": 0.0007433614027626388,
+        "same_decisions": true,
+        "passed": true
+      },
+      "gaps": {
+        "parameters": 3.635023361481249e-08,
+        "objective": 3.226112710308371e-10,
+        "probability": 6.661338147750939e-16,
+        "LL": 5.820766091346741e-11,
+        "KKT": 2.3856472353145364e-16,
+        "R_KKT": 2.56375310743924e-10,
+        "cov": {
+          "max_SE": 8.20396806044954e-09,
+          "SE_ratio": 7.771117617013423e-05,
+          "scaled": 1.8483398937397287e-07
+        },
+        "Oakes_cov": {
+          "max_SE": 5.556505255910338e-11,
+          "SE_ratio": 5.113643043075634e-07,
+          "scaled": 1.1263900972793046e-09
+        },
+        "GH121_R_minus_native": 0.0,
+        "passed": true
+      },
+      "reference": {
+        "passed": true,
+        "R": "R version 4.6.1 (2026-06-24 ucrt)",
+        "mirt": "1.48",
+        "nloptr": "2.2.1",
+        "R_KKT": 2.56375310743924e-10,
+        "R_LL": -156817.069991641,
+        "R_objective": -156828.261608351,
+        "steps": 0,
+        "condition": 2704.30760971627,
+        "stability": 6.61031090251806e-08,
+        "skew": 3.07655491894297e-11,
+        "R_prob_gap": 2.22044604925031e-16,
+        "mirt_LL": -156817.069991722,
+        "R_ll_gap": 0,
+        "common_objective": -156828.261608351,
+        "Jacobian": 2.2960078283063e-11,
+        "Oakes_center": 0,
+        "postSE_drift": 2.77555756156289e-17,
+        "Oakes_condition": 2704.30787580641,
+        "center": 2.77555756156289e-17,
+        "optimizer_code": 4
+      },
+      "integral": {
+        "maximum": 2.08166817117217e-17,
+        "L1": 4.87565716966731e-16
+      },
+      "timeouts": [],
+      "errors": {}
+    },
+    "C5_3PL_MAP_tight": {
+      "resources": {
+        "counts": {
+          "charged": 6.109375,
+          "cap": 45,
+          "cpu": 6.109375,
+          "wall": 15.65599999999904,
+          "peak_MiB": 103.94921875,
+          "timeout": false,
+          "exit": 0
+        },
+        "integral": {
+          "charged": 0.234375,
+          "cap": 20,
+          "cpu": 0.234375,
+          "wall": 0.9220000000022992,
+          "peak_MiB": 83.8828125,
+          "timeout": false,
+          "exit": 0
+        },
+        "native": {
+          "charged": 18.703125,
+          "cap": 120,
+          "cpu": 18.703125,
+          "wall": 51.125,
+          "peak_MiB": 105.63671875,
+          "timeout": false,
+          "exit": 0
+        },
+        "R": {
+          "charged": 9.421875,
+          "cap": 75,
+          "cpu": 9.421875,
+          "wall": 29.29699999999866,
+          "peak_MiB": 249.61328125,
+          "timeout": false,
+          "exit": 1
+        }
+      },
+      "input": {
+        "passed": false,
+        "model": "3PL",
+        "estimation": "MAP",
+        "N": 30000,
+        "J": 8,
+        "tol": 1e-08,
+        "max_iter": 1000,
+        "data_sha256": "cce3fea2e07605911b921cabff852a94558ea420844e8a06b23cdc720550a51d"
+      },
+      "native": {
+        "passed": true,
+        "model": "3PL",
+        "estimation": "MAP",
+        "N": 30000,
+        "J": 8,
+        "tol": 1e-08,
+        "max_iter": 1000,
+        "data_sha256": "cce3fea2e07605911b921cabff852a94558ea420844e8a06b23cdc720550a51d",
+        "cpu_fit": 14.78125,
+        "em_converged": true,
+        "iterations": 765,
+        "em_ll": -149221.08566202252,
+        "em_posterior": -149232.55627124573,
+        "em_aic": 298490.17132404505,
+        "em_bic": 298689.5861879005,
+        "em_identity": 5.820766091346741e-11,
+        "LL": -149221.0856225468,
+        "prior": -11.470646775972833,
+        "KKT": 2.3974896142438716e-16,
+        "active": [],
+        "minimum": 25.554354882082897,
+        "AIC": 298490.1712450936,
+        "BIC": 298689.58610894904,
+        "condition": 3422.6596440970634,
+        "stability": 6.62128983502074e-08,
+        "identity": 1.4520165774031916e-11,
+        "last_step": [
+          -149221.0856225468,
+          -11.470646775972833,
+          7.192468842731614e-12
+        ],
+        "steps": 2
+      },
+      "counts": {
+        "objective": 5.328182339781051e-11,
+        "score": 3.469224907348689e-12,
+        "information": 2.28093027218577e-15,
+        "covariance": 1.0001280172201011e-13,
+        "SE": 7.827072323607354e-15,
+        "endpoints": 1.5376588891058418e-14,
+        "native_EM_distance_SE": 0.001361244314724476,
+        "same_decisions": true,
+        "passed": true
+      },
+      "reference": {
+        "passed": false,
+        "R": "R version 4.6.1 (2026-06-24 ucrt)",
+        "mirt": "1.48",
+        "nloptr": "2.2.1",
+        "R_KKT": 1.35309987448669e-09,
+        "R_LL": -149221.08562249,
+        "R_objective": -149232.556269323,
+        "steps": 0,
+        "center": null,
+        "optimizer_code": 4
+      },
+      "integral": {
+        "maximum": 2.08166817117217e-17,
+        "L1": 4.87565716966731e-16
+      },
+      "timeouts": [],
+      "errors": {
+        "R": "During startup - Warning messages:\r\n1: Setting LC_COLLATE=C.UTF-8 failed \r\n2: Setting LC_CTYPE=C.UTF-8 failed \r\n3: Setting LC_MONETARY=C.UTF-8 failed \r\n4: Setting LC_TIME=C.UTF-8 failed \r\nError: objective(trial)$val >= o$val is not TRUE\nExecution halted\n"
+      }
+    },
+    "C6_4PL_MAP_tight": {
+      "resources": {
+        "integral": {
+          "charged": 0.3125,
+          "cap": 20,
+          "cpu": 0.3125,
+          "wall": 1.0309999999990396,
+          "peak_MiB": 83.24609375,
+          "timeout": false,
+          "exit": 0
+        },
+        "native": {
+          "charged": 119.0625,
+          "cap": 120,
+          "cpu": 119.0625,
+          "wall": 247.0,
+          "peak_MiB": 124.44140625,
+          "timeout": true,
+          "exit": 1
+        }
+      },
+      "input": {
+        "passed": false,
+        "model": "4PL",
+        "estimation": "MAP",
+        "N": 100000,
+        "J": 8,
+        "tol": 1e-10,
+        "max_iter": 50000,
+        "data_sha256": "a04463c187bf031b70dfb8beec0765d5f424b4022c7e28cbed48f18158cdadea"
+      },
+      "integral": {
+        "maximum": 1.38777878078145e-17,
+        "L1": 1.11130722679764e-16
+      },
+      "timeouts": [
+        "native"
+      ],
+      "errors": {}
+    },
+    "C7_4PL_MAP_tight": {
+      "resources": {
+        "integral": {
+          "charged": 0.3125,
+          "cap": 20,
+          "cpu": 0.3125,
+          "wall": 1.1559999999990396,
+          "peak_MiB": 83.3984375,
+          "timeout": false,
+          "exit": 0
+        },
+        "native": {
+          "charged": 119.046875,
+          "cap": 120,
+          "cpu": 119.046875,
+          "wall": 245.68800000000192,
+          "peak_MiB": 124.91015625,
+          "timeout": true,
+          "exit": 1
+        }
+      },
+      "input": {
+        "passed": false,
+        "model": "4PL",
+        "estimation": "MAP",
+        "N": 100000,
+        "J": 8,
+        "tol": 1e-10,
+        "max_iter": 50000,
+        "data_sha256": "62b3e49dbc9672c59ae908c87a0929f9289ea47b0c247ecf8af024e450be922c"
+      },
+      "integral": {
+        "maximum": 1.38777878078145e-17,
+        "L1": 1.11130722679764e-16
+      },
+      "timeouts": [
+        "native"
+      ],
+      "errors": {}
+    },
+    "decimal": {
+      "resources": {
+        "native": {
+          "charged": 6.984375,
+          "cap": 45,
+          "cpu": 6.984375,
+          "wall": 17.46900000000096,
+          "peak_MiB": 102.6875,
+          "timeout": false,
+          "exit": 0
+        }
+      },
+      "native": {
+        "passed": true,
+        "gaps": [
+          2.0386796242281775e-16,
+          2.220446049250313e-16,
+          1.2212453270876722e-15
+        ]
+      },
+      "timeouts": [],
+      "errors": {}
+    }
+  }
+}

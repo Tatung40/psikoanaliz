@@ -17,11 +17,11 @@ import inspect
 import io
 import json
 import re
-from functools import lru_cache
 from pathlib import Path
 from string import Formatter
 
 CATALOG = json.loads((Path(__file__).parent / "locales/messages.json").read_text(encoding="utf-8"))
+CATALOG.update(json.loads((Path(__file__).parent / "locales/release.json").read_text(encoding="utf-8")))
 LANGUAGE_KEY = "_presentation_locale"
 _LANGUAGE_WIDGET_KEY = "_presentation_locale_control"
 LANGUAGES = ("tr", "en")
@@ -113,7 +113,7 @@ _EDGE = re.compile(r"^([\W_]*)(.*?)([\W_]*)$", re.S)
 _SPLIT = re.compile(r"(\s+[|›·—]\s+|(?<=[.!?:;])\s+)")
 
 
-_PROTECTED = {}
+
 
 
 def protected():
@@ -123,7 +123,9 @@ def protected():
         state = st.session_state
         names = ("raw_df", "scored_df", *sorted(str(k) for k in list(state.keys()) if str(k).endswith("_source")))
         token = tuple((n, id(state.get(n))) for n in names) + tuple(repr(state.get(n)) for n in ("item_cols", "group_col", "id_col"))
-        if token in _PROTECTED: return _PROTECTED[token]
+        cached = state.get("_translation_labels")
+        if cached is not None and cached[0] == token:
+            return cached[1]
         out = set()
         for name in names:
             frame = state.get(name)
@@ -134,13 +136,13 @@ def protected():
         for name in ("item_cols", "group_col", "id_col"):
             value = state.get(name)
             out.update(map(str, value if isinstance(value, (list, tuple)) else [value] if value else []))
-        _PROTECTED.clear(); _PROTECTED[token] = frozenset(out)
-        return _PROTECTED[token]
+        labels = frozenset(out)
+        state["_translation_labels"] = (token, labels)
+        return labels
     except Exception:
         return frozenset()
 
 
-@lru_cache(maxsize=65536)
 def _en(text, depth=0):
     if not text.strip() or depth > 4: return text
     hit = STATIC.get(text)
@@ -273,7 +275,12 @@ def export_bytes(data, file_name="", mime="", locale=None):
             import csv
             text = data.decode("utf-8-sig") if isinstance(data, (bytes, bytearray)) else data
             bom = isinstance(data, (bytes, bytearray)) and bytes(data).startswith(b"\xef\xbb\xbf")
-            dialect = csv.Sniffer().sniff(text[:4096], delimiters=",;\t") if text.strip() else csv.excel
+            # Masked IRT covariance files use pandas' comma dialect. A 4096-byte
+            # sample can end mid-row before Sniffer sees enough complete rows.
+            if name.endswith("ortak_kovaryans.csv"):
+                dialect = csv.excel
+            else:
+                dialect = csv.Sniffer().sniff(text[:4096], delimiters=",;\t") if text.strip() else csv.excel
             rows = [[tr(cell) for cell in row] for row in csv.reader(io.StringIO(text), dialect)]
             out = io.StringIO(); csv.writer(out, dialect, lineterminator="\n" if "\r\n" not in text else "\r\n").writerows(rows)
             result = out.getvalue()

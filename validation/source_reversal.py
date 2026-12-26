@@ -19,6 +19,16 @@ for _name,_pairs in _json.loads((Path(__file__).with_name("SOURCE_REVERSALS.json
 
 def original_bytes(root,name):
  data=(Path(root)/name).read_bytes()
+ # F23 fixes only circle_arc's collinear return. The historical paired
+ # frequency gate covers linear and equipercentile exclusively. Require
+ # the exact new file AND recover the pre-fix file before the old pins.
+ if name=="core/equating_ctt.py":
+  import hashlib
+  if hashlib.sha256(data).hexdigest()=="9485516cb02ae26a91db39d14c565f6950667037713cbdc71a18fad81bd56555":
+   data=data.replace(b"    if yps[1] == 0:\n        return out",
+                     b"    if yps[1] == 0:\n        out[inside] = x[inside]\n        return out",1)
+   if hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()!="52febcae807af6dbebf6807602b4647eca934af8":
+    raise ValueError("F23 source mismatch")
  if name=="core/irt_multidim_general.py" or name=="validation/mirt_phase3/independent_audit/audit.py":
   from validation.mirt_phase3.independent_audit.amendment import original_bytes as mirt
   return mirt(root,name)

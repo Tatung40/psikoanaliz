@@ -86,14 +86,23 @@ def _constant_public_column(values):
     return len(seen) <= 1
 
 
-def _drop_indices(header, rows=()):
+def _export_method(header, field):
+    if field in ("Kestirim", "Estimation") and ("Klasik ML model seçimi" in header or "Model" in header):
+        return True
+    # The selected scoring rule belongs to each exported ability estimate.
+    return (field in ("Yöntem", "Method") and
+            ({"Birey", "Yetenek (θ)"} <= set(header) or
+             {"Person", "Ability (θ)"} <= set(header)))
+
+
+def _drop_indices(header, rows=(), *, export=False):
     """Columns hidden in ordinary results. Varying scientific methods remain visible."""
     drop = []
     for i, field in enumerate(header):
         key = _base_field(field)
         if key in _ALWAYS_DROP:
             drop.append(i)
-        elif key in _METHOD_FIELDS and _constant_public_column(row[i] for row in rows if i < len(row)):
+        elif key in _METHOD_FIELDS and not (export and _export_method(header, field)) and _constant_public_column(row[i] for row in rows if i < len(row)):
             drop.append(i)
     return drop
 TECH_EXPANDERS = re.compile(r"(?i)(bilimsel kapsam|doğrulama kapsamı|kanıt durumu|destek matrisi|teknik ayrıntı|kestirim özeti|quadrature|"
@@ -503,7 +512,7 @@ def _clean_csv(data):
     if not rows:
         return data
     header, body = rows[0], rows[1:]
-    drop = _drop_indices(header, body)
+    drop = _drop_indices(header, body, export=True)
     cleaned = [_export_record(row, header) for row in body]
     if not drop and cleaned == body:
         return data
@@ -549,7 +558,7 @@ def clean_export(data, mime):
                     key = _base_field(field)
                     if key in _ALWAYS_DROP:
                         drop.append(i)
-                    elif key in _METHOD_FIELDS:
+                    elif key in _METHOD_FIELDS and not _export_method(header, field):
                         values = (ws.cell(ri, i + 1).value for ri in range(2, ws.max_row + 1))
                         if _constant_public_column(values):
                             drop.append(i)
@@ -660,7 +669,7 @@ def _clean_docx(data):
             continue
         header = [c.text.strip() for c in table.rows[0].cells]
         rows = [[c.text for c in row.cells] for row in table.rows[1:]]
-        drop = _drop_indices(header, rows)
+        drop = _drop_indices(header, rows, export=True)
         # Physical cell removal is safe only for a rectangular, unmerged result table.
         merged = bool(table._tbl.xpath(".//w:gridSpan | .//w:vMerge"))
         if drop and not merged:
@@ -799,6 +808,9 @@ ENGINE_BUTTONS = re.compile(r"^(?:▶️\s*)?(?:Python mirt ile (?:hesapla|anali
 def _wrap_button(fn):
     @wraps(fn)
     def call(self, label, *args, **kwargs):
+        # Public sessions cannot initiate a server-side package installation.
+        if kwargs.get("key") == "mfrm_install_tam":
+            return False
         if isinstance(label, str) and ENGINE_BUTTONS.match(label.strip()):
             label = "Hesapla"
         return fn(self, label, *args, **kwargs)

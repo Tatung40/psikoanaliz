@@ -1,0 +1,59 @@
+{
+  "GRM_complete": {
+    "item": true,
+    "EAP": false,
+    "case": [
+      0
+    ]
+  },
+  "GRM_partial": {
+    "item": true,
+    "EAP": false,
+    "case": [
+      2
+    ]
+  },
+  "GPCM_complete": {
+    "item": false,
+    "EAP": false,
+    "case": [
+      3
+    ]
+  },
+  "GPCM_partial": {
+    "item": true,
+    "EAP": true,
+    "case": [
+      4,
+      10
+    ]
+  },
+  "NRM_complete": {
+    "item": true,
+    "EAP": false,
+    "case": [
+      5
+    ]
+  },
+  "NRM_partial": {
+    "item": true,
+    "EAP": false,
+    "case": [
+      6
+    ]
+  },
+  "PCM_complete": {
+    "item": true,
+    "EAP": false,
+    "case": [
+      7
+    ]
+  },
+  "PCM_partial": {
+    "item": true,
+    "EAP": false,
+    "case": [
+      8
+    ]
+  }
+}

@@ -499,11 +499,11 @@ def source_commit():
 
 
 def runtime_hashes(calls=()):
-    hashes = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
+    hashes = {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
             for folder in ('core', 'reports') for p in sorted((ROOT / folder).glob('*.py'))
             if not p.name.startswith('reproducible')}
     for path in _runtime_assets(calls):
-        hashes[str(path.relative_to(ROOT))] = hashlib.sha256(path.read_bytes()).hexdigest()
+        hashes[path.relative_to(ROOT).as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()
     return hashes
 
 
@@ -650,27 +650,34 @@ if not (RUNTIME / "core").is_dir():
     if len(commit) != 40 or any(c not in "0123456789abcdef" for c in commit):
         raise SystemExit("No pinned source commit: extract the accompanying offline ZIP.")
     url = "https://codeload.github.com/Tatung40/psikoanaliz/zip/" + commit
-    with urllib.request.urlopen(url, timeout=30) as response:
-        payload = response.read(50_000_001)
-    if len(payload) > 50_000_000:
-        raise SystemExit("Unexpected source archive size; use the offline ZIP.")
     RUNTIME = Path(tempfile.mkdtemp(prefix="psikoanaliz-runtime-"))
-    with zipfile.ZipFile(io.BytesIO(payload)) as archive:
-        for item in archive.infolist():
-            parts = Path(item.filename).parts[1:]
-            if not parts or ".." in parts:
-                continue
-            if not ((parts[0] in ("core", "reports") and item.filename.endswith(".py")) or "/".join(parts) in MANIFEST["runtime_sha256"]):
-                continue
-            target = RUNTIME.joinpath(*parts)
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes(archive.read(item))
+    # Stream to disk. Materialize only manifest members verified below.
+    with tempfile.TemporaryFile() as source:
+        with urllib.request.urlopen(url, timeout=90) as response:
+            while chunk := response.read(1024 * 1024):
+                if source.tell() + len(chunk) > 256 * 1024**2:
+                    raise SystemExit("Source archive exceeds 256 MiB. Use the offline ZIP.")
+                source.write(chunk)
+        with zipfile.ZipFile(source) as archive:
+            prefix = "psikoanaliz-" + commit + "/"
+            remaining = 256 * 1024**2
+            for name in MANIFEST["runtime_sha256"]:
+                relative = Path(name)
+                if relative.anchor or ".." in relative.parts:
+                    raise SystemExit("Invalid runtime path")
+                item = archive.getinfo(prefix + relative.as_posix())
+                remaining -= item.file_size
+                if remaining < 0:
+                    raise SystemExit("Expanded source limit exceeded")
+                target = RUNTIME / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(archive.read(item))
 for relative, expected in MANIFEST["runtime_sha256"].items():
     if hashlib.sha256((RUNTIME / relative).read_bytes()).hexdigest() != expected:
         raise SystemExit("Calculation source hash mismatch: " + relative)
-sys.path.insert(0, str(RUNTIME))
 results = []
-for call in MANIFEST["calls"]:
+
+def _replay_call(call):
     function = importlib.import_module(call["module"])
     for part in call["function"].split("."):
         function = getattr(function, part)
@@ -680,6 +687,14 @@ for call in MANIFEST["calls"]:
     results.append(result)
     print("\\n", call["module"] + "." + call["function"])
     print(result)
+
+_saved_path = sys.path[:]
+try:
+    sys.path.insert(0, str(RUNTIME))
+    for call in MANIFEST["calls"]:
+        _replay_call(call)
+finally:
+    sys.path[:] = _saved_path
 print("Execution complete; numerical verification requires comparison to original outputs.")
 '''
 
@@ -696,10 +711,10 @@ def bundle(manifest, python):
         # Existing local calculation modules, not an invented equivalent engine.
         for directory in ('core', 'reports'):
             for path in sorted((ROOT / directory).glob('*.py')):
-                archive.write(path, 'runtime/' + str(path.relative_to(ROOT)))
+                archive.write(path, 'runtime/' + path.relative_to(ROOT).as_posix())
         present = set(archive.namelist())
         for path in _runtime_assets(manifest.get('calls',())):
-            name = 'runtime/' + str(path.relative_to(ROOT))
+            name = 'runtime/' + path.relative_to(ROOT).as_posix()
             if name not in present:
                 archive.write(path, name)
                 present.add(name)

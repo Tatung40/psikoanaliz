@@ -26,6 +26,7 @@
       "core.irt_python_mirt_adapter.fit_python_mirt",
       "core.irt_python_mirt_parameters.python_mirt_binary_parameters",
       "core.item_analysis.compute_item_statistics",
+      "core.mfrm.engine_available",
       "core.reliability.compute_reliability_indices",
       "core.scoring.calculate_total_scores",
       "core.scoring.reverse_score_items",
@@ -296,19 +297,29 @@
       "core.irt_library_diagnostics.library_fit_diagnostics",
       "core.irt_library_diagnostics.library_itemfit",
       "core.irt_masked_univariate._data",
-      "core.irt_masked_univariate._profile",
       "core.irt_masked_univariate.fingerprint",
+      "core.irt_masked_univariate.resolve",
       "core.irt_nominal_fit.export_bundle",
       "core.irt_nominal_fit.itemfit_table",
       "core.irt_nominal_total.available",
       "core.irt_nominal_total.fingerprint",
+      "core.irt_observed_binary.COMPLETE",
+      "core.irt_observed_binary.REGISTERED",
+      "core.irt_observed_binary.SETTINGS",
+      "core.irt_observed_binary.verified",
+      "core.irt_observed_polytomous.REGISTERED",
+      "core.irt_observed_polytomous.SETTINGS",
+      "core.irt_observed_polytomous.verified",
       "core.irt_person_abilities.person_abilities",
-      "core.irt_polytomous_methods.SCORING_VERSION",
       "core.irt_polytomous_methods.supported_methods",
+      "core.irt_polytomous_modal_completion.SCORING_VERSION",
       "core.irt_python_mirt_adapter.fit_python_mirt",
+      "core.irt_python_mirt_parameters.python_mirt_binary_parameters",
       "core.irt_python_mirt_report.BINARY",
+      "core.irt_python_mirt_report.LibraryReport",
       "core.irt_python_mirt_report.MODELS",
       "core.irt_python_mirt_report.build_report",
+      "core.irt_python_mirt_report.parameter_table",
       "core.irt_rasch_wright.rasch_wright_tables",
       "core.irt_rasch_wright.wright_exports",
       "core.irt_rasch_wright.wright_figure",
@@ -316,7 +327,8 @@
       "core.polytomous_inference._cache_key",
       "core.polytomous_inference.export_bundle",
       "core.polytomous_inference.parameter_table",
-      "core.polytomous_observed_uncertainty.covariance_table"
+      "core.polytomous_observed_uncertainty.covariance_table",
+      "core.polytomous_observed_uncertainty.digest"
     ],
     "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
   },
@@ -404,6 +416,11 @@
       "core.pcm_qualified_intervals.population",
       "core.pcm_qualified_intervals.profile"
     ],
+    "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
+  },
+  {
+    "screen": "ui/poly_exports.py",
+    "core_imports": [],
     "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
   },
   {

@@ -15,26 +15,26 @@ def compute_item_statistics(
     item_columns: List[str],
     total_scores: Optional[pd.Series] = None,
     is_dichotomous: bool = True,
-    theoretical_min_item: float = 0.0,
-    theoretical_max_item: float = 1.0,
+    theoretical_min_item=None,
+    theoretical_max_item=None,
     overall_alpha: Optional[float] = None
 ) -> Tuple[pd.DataFrame, Dict[str, Any]]:
     """
     Test maddeleri için kapsamlı klasik madde istatistiklerini hesaplar.
-    
+
     Parametreler:
     - df: Katılımcıların madde puanlarını içeren matris
     - item_columns: Madde sütun adları
     - total_scores: Katılımcı toplam puan serisi (Yoksa maddelerin toplamından hesaplanır)
     - is_dichotomous: Maddelerin ikili (0/1) olup olmadığı
-    - theoretical_min_item: Maddelerin kuramsal minimum puanı (Varsayılan: 0.0)
-    - theoretical_max_item: Maddelerin kuramsal maksimum puanı (Varsayılan: 1.0)
+    - theoretical_min_item: Maddelerin kuramsal minimum puanı
+    - theoretical_max_item: Maddelerin kuramsal maksimum puanı
     - overall_alpha: Testin genel Cronbach alfa katsayısı (Madde silindiğinde karşılaştırma için)
-    
+
     Dönüş: (madde_istatistikleri_df, ozet_meta)
     """
     # Sayısal matris ve temizleme
-    item_df = df[item_columns].apply(pd.to_numeric, errors="coerce")
+    item_df = df[item_columns].apply(pd.to_numeric, errors="raise")
     n_examinees, k_items = item_df.shape
 
     if total_scores is None:
@@ -62,9 +62,10 @@ def compute_item_statistics(
     total_mean = float(total_scores.mean())
 
     item_results = []
-    item_range = theoretical_max_item - theoretical_min_item
-    if item_range <= 0:
-        item_range = 1.0
+    is_dichotomous = bool(is_dichotomous and (item_df.isna() | item_df.isin([0, 1])).all().all())
+    def endpoint(value, col):
+        return value[col] if isinstance(value, dict) else value
+
 
     for col in item_columns:
         col_series = item_df[col]
@@ -97,6 +98,15 @@ def compute_item_statistics(
             })
             continue
 
+        low, high = (0, 1) if is_dichotomous else (
+            endpoint(theoretical_min_item, col), endpoint(theoretical_max_item, col))
+        if low is None and high is None:
+            low = item_range = np.nan
+        elif low is None or high is None or not (np.isfinite([low, high]).all()
+                and low < high and valid_series.between(low, high).all()):
+            raise ValueError(f"Geçersiz kuramsal puan aralığı: {col}")
+        else:
+            item_range = high - low
         item_mean = float(valid_series.mean())
         item_median = float(valid_series.median())
         item_var = float(valid_series.var(ddof=1)) if n_valid > 1 else 0.0
@@ -110,7 +120,7 @@ def compute_item_statistics(
             q_val = 1.0 - p_val
         else:
             # Çok kategorili normalize güçlük
-            p_val = (item_mean - theoretical_min_item) / item_range
+            p_val = (item_mean - low) / item_range
             q_val = 1.0 - p_val
 
         # Kalan Puan (Rest Score = Total - Item)
@@ -169,8 +179,8 @@ def compute_item_statistics(
                 lower_p = lower_mean
                 d_val = upper_p - lower_p
             else:
-                upper_p = (upper_mean - theoretical_min_item) / item_range
-                lower_p = (lower_mean - theoretical_min_item) / item_range
+                upper_p = (upper_mean - low) / item_range
+                lower_p = (lower_mean - low) / item_range
                 d_val = (upper_mean - lower_mean) / item_range
         else:
             upper_p = np.nan
@@ -185,7 +195,7 @@ def compute_item_statistics(
         # Kalan k-1 madde matrisi
         remaining_items = [c for c in item_columns if c != col]
         if len(remaining_items) >= 2:
-            rem_df = item_df[remaining_items].dropna()
+            rem_df = item_df.dropna()[remaining_items]
             if len(rem_df) > 1:
                 rem_k = len(remaining_items)
                 rem_item_vars = rem_df.var(ddof=1).sum()
@@ -193,7 +203,7 @@ def compute_item_statistics(
                 if rem_total_var > 1e-12:
                     alpha_deleted = (rem_k / (rem_k - 1)) * (1.0 - (rem_item_vars / rem_total_var))
                 else:
-                    alpha_deleted = 0.0
+                    alpha_deleted = np.nan
             else:
                 alpha_deleted = np.nan
         else:

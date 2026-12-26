@@ -80,18 +80,20 @@ def compute_test_summary(
     p90 = float(np.percentile(clean_scores, 90))
 
     # Taban ve Tavan Etkisi
-    # Kuramsal sınırlar verilmişse kuramsal sınırlara göre, yoksa gözlenen min/max'a göre
-    t_min = theoretical_min_score if theoretical_min_score is not None else min_val
-    t_max = theoretical_max_score if theoretical_max_score is not None else max_val
-
-    floor_count = int((clean_scores <= t_min).sum())
-    floor_pct = float(floor_count / n_examinees * 100) if n_examinees > 0 else 0.0
-
-    ceiling_count = int((clean_scores >= t_max).sum())
-    ceiling_pct = float(ceiling_count / n_examinees * 100) if n_examinees > 0 else 0.0
-
-    # Ortalama güçlük (Puan ortalamasının madde sayısına oranı)
-    mean_difficulty = (mean_val / (t_max - t_min)) if (t_max > t_min) else (mean_val / k_items if k_items > 0 else np.nan)
+    # Gözlenen uçlar kuramsal sınırların yerine geçmez.
+    t_min, t_max = theoretical_min_score, theoretical_max_score
+    floor_count = ceiling_count = None
+    floor_pct = ceiling_pct = mean_difficulty = np.nan
+    if t_min is not None or t_max is not None:
+        if t_min is None or t_max is None or not (np.isfinite([t_min, t_max]).all() and t_min < t_max):
+            raise ValueError("Geçersiz kuramsal puan aralığı")
+        if not clean_scores.between(t_min, t_max).all():
+            raise ValueError("Kuramsal aralık dışında toplam puan")
+        floor_count = int((clean_scores == t_min).sum())
+        ceiling_count = int((clean_scores == t_max).sum())
+        floor_pct = 100 * floor_count / n_examinees
+        ceiling_pct = 100 * ceiling_count / n_examinees
+        mean_difficulty = (mean_val - t_min) / (t_max - t_min)
 
     return {
         "n_examinees": n_examinees,
@@ -151,7 +153,7 @@ def compute_standard_scores(
     percentiles = pd.Series(index=clean_scores.index, dtype=float)
     if valid_mask.sum() > 0:
         valid_vals = clean_scores[valid_mask]
-        ranks = valid_vals.rank(pct=True, method="average") * 100.0
+        ranks = ((valid_vals.rank(method="average") - 0.5) * 100.0 / len(valid_vals)).round(2)
         percentiles[valid_mask] = ranks
     df_std["percentile_rank"] = percentiles
 
