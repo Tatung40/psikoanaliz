@@ -275,7 +275,7 @@ core/equating_intervals.py,8bfd24b39ddd05001413af663565277807e17c1a98f679048de1b
 core/equating_irt.py,67ed14d139deb1c4e68ec9c9f85127d311b00c8084306130943d863189745b7b,code,f3b4fa7092f0,Tatung,2026-11-28,Tatung,3,,AI-ASSISTED (commit metadata); originality not established
 core/equating_kernel.py,9926bd579be1b723f84969c7946ff5089a68c0adbf29335705515e07e99dfad0,code,2c14b1dbb348,Tatung,2026-11-29,Tatung,1,ported from,THIRD-PARTY INDICATOR: review
 core/equating_kernel_uncertainty.py,478d2c35dcc862e9435167ac5235ace122c7731be30568e5e4a37aa1ba207295,code,0dac66c8e613,Tatung,2026-12-04,Tatung,0,,NO MARKER; originality not established
-core/equating_link_uncertainty.py,df9dbfb79456cd586788f9202b106be8c567b62a26218f3aaa12708f21eb6976,code,77f53a5701fa,Tatung,2026-12-05,Tatung,1,,AI-ASSISTED (commit metadata); originality not established
+core/equating_link_uncertainty.py,1b271add7d90fa283ac45a076a9927c70d14fea150d7b9f052f060df833dfb51,code,77f53a5701fa,Tatung,2026-12-05,Tatung,1,,AI-ASSISTED (commit metadata); originality not established
 core/equating_scope.py,5a65b6022458dee4558cfee1f573bf5e264a8a63d76e2d6cea5efb6c988de48e,code,f3b4fa7092f0,Tatung,2026-11-28,Tatung,3,derived from,THIRD-PARTY INDICATOR: review
 core/equating_shared_uncertainty.py,806e418f1188f5a02cd1c31339fc1fe6a1508a08e321f4f14acf56e4f72c6115,code,77f53a5701fa,Tatung,2026-12-05,Tatung,0,,NO MARKER; originality not established
 core/equating_uncertainty.py,d67381ef0a7f567b51c2030daf935576e15d68533cb7e2acea0ee95adb926a29,code,633ba48a76a0,Tatung,2026-12-04,Tatung,0,,NO MARKER; originality not established
@@ -321,7 +321,7 @@ core/irt_library_diagnostics.py,e9c53ec58b43f309d30e2d80ce084d40d0eef1516651a60a
 core/irt_library_parameter_mapping.py,ad45b75c317d2003ce9ad8585543d7747930f1a49cbf4e7ed841e4ff3f13ebb2,code,db16a5ad6f89,Tatung,2026-10-24,Tatung,1,,AI-ASSISTED (commit metadata); originality not established
 core/irt_linking.py,7e89007b458a8cedee843e7e42931099eb450c5de342d0a501ff82bf0a677c53,code,7eb9f2159cf4,Claude,2026-11-02,Claude,1,,AI-ASSISTED (commit metadata); originality not established
 core/irt_masked_joint_information.py,3f2b01a016fee348191bfb7921c41edaa274e54987658b03bb2a324ea30a09db,code,77f53a5701fa,Tatung,2026-12-05,Tatung,0,,NO MARKER; originality not established
-core/irt_masked_univariate.py,adc2861f7e7a22e453317dd76de40ea855f538d682ee2f57971335d0dd65f63f,code,77f53a5701fa,Tatung,2026-12-05,Tatung,2,,AI-ASSISTED (commit metadata); originality not established
+core/irt_masked_univariate.py,85d80a8fbf7dd356d8e7efb9146b15805e178c0d9a8ec030020e1d49fe6ff60d,code,77f53a5701fa,Tatung,2026-12-05,Tatung,2,,AI-ASSISTED (commit metadata); originality not established
 core/irt_mg.py,232a57dbd1560cebc89a86131e5ee8c741154c79f4a2906fdb164a65b13393f6,code,24332c78e8a0,Tatung,2026-10-18,Tatung,0,,NO MARKER; originality not established
 core/irt_mg34.py,3f61d1200c8f220de117a943e7432fd87e93301f472fa74d48511dfb892f515e,code,3382f6e6b87a,Tatung,2026-10-19,Tatung,0,,NO MARKER; originality not established
 core/irt_mirt_3d_information.py,910430a807e3caf4e5b5a8133d8af5f4b92da534e58c019082a3e5d454550fe9,code,75d33037ecd6,Tatung,2026-12-05,Tatung,0,,NO MARKER; originality not established
@@ -677,7 +677,7 @@ tests/fixtures/rasch_b9/truth_dif_known.csv,74cdd72da68ed972fcae2b6869d52cab5f3b
 tests/fixtures/rasch_b9/truth_dif_none.csv,7e680a53b2e7864d959baa4bf7a02e8db49985050c3cadb719fca9dbf8803a4e,dataset/table,2bf6ef159211,Tatung,2026-10-18,Tatung,0,,RIGHTS UNVERIFIED: source/licence of data or asset required
 tests/fixtures/rasch_b9/truth_ld_pair.csv,2093d9d69464db86519951c2ed12cc7e938f911049bac444ec10828e57c9227c,dataset/table,2bf6ef159211,Tatung,2026-10-18,Tatung,0,,RIGHTS UNVERIFIED: source/licence of data or asset required
 tests/fixtures/real_ktk_30x20.csv,1a9ef603843ab48b4c876af10dba083167bec03e5b40fc679f193afa14b7a870,dataset/table,db16a5ad6f89,Tatung,2026-10-24,Tatung,1,,RIGHTS UNVERIFIED: source/licence of data or asset required
-tests/pr_suite.txt,6dd5de533fa1959a98f54639cc634d9b00242fbf144015adb1c40fa4e25f340b,test,e49ef9e848e5,Tatung,2026-11-14,Tatung,21,,AI-ASSISTED (commit metadata); originality not established
+tests/pr_suite.txt,066e3f23a2be625c1be2cd0f13b49090a814a0e2ffcad3ac941f86ae6da81c6d,test,e49ef9e848e5,Tatung,2026-11-14,Tatung,21,,AI-ASSISTED (commit metadata); originality not established
 tests/reproducible_ui.py,00515849822d73580474816bbafd898871c1f6d84dc274ca12297c287423af5b,test,1d1ea0ccdc37,Tatung,2026-10-27,Tatung,0,,NO MARKER; originality not established
 tests/test_2pl_export_visibility.py,edf071dcded74e3de32966df652b74589d1481f6b97cb41cd5be3da65bb15094,test,ea8050285763,Tatung,2026-10-31,Tatung,1,,AI-ASSISTED (commit metadata); originality not established
 tests/test_2pl_word_repro_integration.py,7569967b65f53425038bdc3b9a348ba4e8af604d051b4b3c5b55f1dee2d6f48e,test,43ff7db22234,Tatung,2026-10-31,Tatung,0,,NO MARKER; originality not established
@@ -1021,7 +1021,7 @@ ui/irt_assumptions_view.py,ea2ab32b33ce9c1bc6ee7860485b0c56d540e55b72a410579e932
 ui/irt_b14_view.py,314dbc81cae4203b36e65039db20bd7a279a32e4ff451cd721047cd438900c9a,code,31639c56a740,Tatung,2026-10-22,Claude; Taha; Tatung,7,,AI-ASSISTED (commit metadata); originality not established
 ui/irt_dif_multimodel_view.py,b5f90ffd309a448513f777fdb78fe3eebddb473429d2424cb587922ab20c948a,code,0a289d34d955,Tatung,2026-10-23,Claude; Tatung,1,,AI-ASSISTED (commit metadata); originality not established
 ui/irt_multidim_view.py,a49938e8405edbef2d9e772adc07961b81f64549d458b6db0d5a90be67ace5ec,code,da6b8080d5da,Tatung,2026-10-26,Claude; Tatung,5,,AI-ASSISTED (commit metadata); originality not established
-ui/irt_python_library_view.py,29e70e8ac30a9bbab0e1743a063ec2d8597c5a78649846606b027de103808a2c,code,dc14796e5cca,Tatung,2026-10-23,Claude; Taha; Tatung,21,,AI-ASSISTED (commit metadata); originality not established
+ui/irt_python_library_view.py,82f7fe76f6d8b9b39354e0096c732d1f687bceda447104f1a6115929abf69014,code,dc14796e5cca,Tatung,2026-10-23,Claude; Taha; Tatung,21,,AI-ASSISTED (commit metadata); originality not established
 ui/irt_rsm_view.py,b26094239c004a6b5b55403035aa3234bddf7a4a046589ce6abdfedd3302b4bf,code,db16a5ad6f89,Tatung,2026-10-24,Claude; Taha; Tatung,3,,AI-ASSISTED (commit metadata); originality not established
 ui/irt_solver_controls.py,751b78a8030806de5ab8ef4d29ca5913513c86ad754ce00f8dd667a7c4bca876,code,fa3a7c41a73d,Taha,2026-10-26,Taha; Tatung,2,,AI-ASSISTED (commit metadata); originality not established
 ui/locales/i18n_exempt.json,254a9882d7c9cb09ed114165f660d6982af198304942bcc0cbcbdf5d87d1e2ba,other,262b07d979fd,Tatung,2026-12-10,Tatung,1,,AI-ASSISTED (commit metadata); originality not established
@@ -1133,7 +1133,7 @@ validation/PSYCHOMETRICS_GAP_CLOSURE.md,46b7255d7c5e08e6cfa8452146b6cfc4d47d75c7
 validation/PYTHON_LIBRARY_AUDIT_2026-10.md,5e49ccdf88d0fc5d0c729072f73e4f9e2ca8d8ca1be18e645f25e39838f5d9ef,documentation,abc5687ed052,Claude,2026-10-29,Claude,3,,AI-ASSISTED (commit metadata); originality not established
 validation/PYTHON_MIRT_DIF.md,bc3e68ad1296c1de73073289bcb6330a6b3ace3c126bb254d03bac3edf1bb463,documentation,e0f55f5ff4b3,Taha,2026-10-26,Taha,0,,NO MARKER; originality not established
 validation/PYTHON_MIRT_NINE_MODEL_RESULTS.md,aafd6b597d9c3bc1fd344c3f128701c52ca463c512db325b9527f66a4438044e,documentation,95ef0e5d97a9,Tatung,2026-10-25,Tatung,0,,NO MARKER; originality not established
-validation/REPRODUCIBLE_ANALYSIS_INVENTORY.json,60ffc25eeb1eae54bd3a571e58022623f77b352ed2f3ed8054b5e138105461a5,evidence/data (json),8ea56aed1227,Tatung,2026-10-27,Claude; Taha; Tatung,24,,AI-ASSISTED (commit metadata); originality not established
+validation/REPRODUCIBLE_ANALYSIS_INVENTORY.json,69ef9f2d2dd5c38298acef1d936c804c60e0345c468c043aa3d4fc4ef2b3c116,evidence/data (json),8ea56aed1227,Tatung,2026-10-27,Claude; Taha; Tatung,27,,AI-ASSISTED (commit metadata); originality not established
 validation/REPRODUCIBLE_CODE.md,5c882b33d081eae961e32dfd79fd9b214217020db832df780bef86ac9af5490e,documentation,8ea56aed1227,Tatung,2026-10-27,Tatung,0,,NO MARKER; originality not established
 validation/RSM_VALIDATION.md,dbff118d264824208c4372763c36c5b716386826e88218580643bd142d48261d,documentation,db16a5ad6f89,Tatung,2026-10-24,Tatung,1,,AI-ASSISTED (commit metadata); originality not established
 validation/SCIENTIFIC_AUDIT_PHASE2.md,3df05cef699792baecc554751b942d27d9c03849547661c0d53e5be878926a36,documentation,123e2110aa1d,Claude,2026-11-05,Claude,1,,AI-ASSISTED (commit metadata); originality not established
@@ -3713,7 +3713,7 @@ validation/upstream_audit/upstream_audit.R,823465c60062832d4d79d1ddabfb8df989c39
 core/generalizability_face.py,ccea073a14f68d1016b7dcf23b3636c8944d473e55e0a15f1b514bcac9d56163,code,301ecb078b36,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
 core/rater_uncertainty.py,7f7dc70a1475b817d31631067092e43bab389f7cd2f394ddfb43a4dc8975564f,code,78df7e865bfc,Tatung,2026-12-26,Tatung,0,Adapted from | SPDX-License-Identifier,THIRD-PARTY INDICATOR: review
 tests/test_gt_rater_closure.py,faf92e4e244d40a613364bf759d539287fc5ec9f68dac7358ae2f39112c296f9,test,984558705c95,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
-ui/locales/release.json,8939138c04af7e251a9710945e7f979e200b4a190d41728452133fa3ff471dd9,other,a44848efe955,Tatung,2026-12-25,Tatung,0,,NO MARKER; originality not established
+ui/locales/release.json,ac4fbaeef001e5b08a2a40b1c7d28326b3e94c5611548b891c7440f785535149,other,a44848efe955,Tatung,2026-12-25,Tatung,0,,NO MARKER; originality not established
 validation/gt_rater/PROTOCOL.md,248525d48c0935910ceed7e2ab20d0f72c7f98d447a8de1095ce55674ec090c1,documentation,3214825780fa,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
 validation/gt_rater/README.md,58fde297d767c824d7e207b0b99220f9da7e85f93a0b8ea4b37027adaba9bb87,documentation,378f497af2e5,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
 validation/gt_rater/RESULTS.json,eda132990e8466e3d6396e661a11147e009fe78e00c98b6c3efb3c2b6ec7bade,evidence/data (json),378f497af2e5,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
@@ -3728,3 +3728,53 @@ validation/gt_rater/uncertainty.R,b24752b5a817e2228456cbd7d2c52c71b3f4e00e80ed38
 validation/gt_rater/uncertainty.py,55cdae29c40035acb5e4d154d20841730d6871e36142723135db5b3eee3f5b0d,code,78df7e865bfc,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
 validation/gt_rater/upstream.R,3c20ab0f2d30e074bf216b723be77134512360067283ad4fd4b4f435e252e2ad,code,378f497af2e5,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
 validation/gtheory_designs/SOURCE_REVERSALS.json,03f1465eae94ab429853fdd334b4021cc1e92d4b685a194696da71aefc59708e,evidence/data (json),b1e4515f9e04,Tatung,2026-12-15,Tatung,0,,NO MARKER; originality not established
+core/irt_joint_newton.py,7fdd34d33213fd8374834c81b79825ab9760e012e57f0726fdec0f4076367669,code,ddb5a3727048,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+core/irt_modal_completion.py,91610795484f198c48bdda876d16132e6906ab5fd5489a496aa3a4974fad0a34,code,7f96acd8efe1,Tatung,2026-12-25,Tatung,0,,NO MARKER; originality not established
+core/irt_observed_binary.py,87ac2adfe2163d7faf110adb142ebb1a8586af3164033559369a283d63618c34,code,7f96acd8efe1,Tatung,2026-12-25,Tatung,0,,NO MARKER; originality not established
+core/irt_observed_polytomous.py,d03bd399caa70947312aefc51c1ff6c8eacb53d63f9755430cfbb0908d0b1cb6,code,ddb5a3727048,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+core/irt_polytomous_modal_completion.py,4e13e9e0bab44058f2e6c6e60a9e01a4ee548e7097d4d2167ac461cca9e55a8b,code,ddb5a3727048,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+core/irt_wle_guard.py,4687dfb102b28f89502aa58896e9c61c35549feb3c882744dc45a6683228e0cc,code,72504e63c2ce,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+tests/test_integrated_binary.py,0fff63574e346a16ac39ad49b82258e31b57b5d3df126b5946e9b1ea58dcee0a,test,7f96acd8efe1,Tatung,2026-12-25,Tatung,0,,NO MARKER; originality not established
+tests/test_irt_natural.py,b558e1f756bf0a76ae95eebe8143c7d7b2896dece67d966c0a4d80f89fd941fd,test,65f439e72ec4,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+tests/test_irt_recovery.py,ca1efd962e103b02a5d7921605e07675bd85fb58e0f56d2a4bb8bcb79570378f,test,ddb5a3727048,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+tests/test_irt_recovery_contract.py,b978f1447a90263439eee9422e92bc1c9d147a1535ae0774b6213cb8877679a9,test,f4fa12d561e2,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+validation/irt_recovery/RESULTS.md,df3036917838b1c6c67028fc15972f91bb776ff1632225d1c399fe110cd0f96d,documentation,f4fa12d561e2,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+validation/irt_recovery/REVIEW.md,5e4be3f81015ce3a5defa571d2336c198a87ae7957fa4902b57f973219fbf5c9,documentation,676fa927161a,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+validation/irt_recovery/R_NATURAL.json,41b17abf88a0228b3df1e71566c417572394f2a045c1b1b3422c92f38072826d,evidence/data (json),65f439e72ec4,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+validation/irt_recovery/R_REFERENCE.json,9187e0f557e8dbf53a7d27d2b90bab1ad5fcf9b6598ba3fdf8cab1a11a92e78a,evidence/data (json),ddb5a3727048,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+validation/irt_recovery/cases.py,9579c22c54e91ca9f1f644a4d91708b5a047195528c4b0092ca391b61b429b41,code,ddb5a3727048,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+validation/irt_recovery/checks/diagnostics.jsonl,c457d1957a51a0301df760cba28cc11d02e48c424d585bb33177a5d796be58a9,other,2e8d51905304,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+validation/irt_recovery/checks/points_00.b64,1d94f8ac12f2e1aaee8839b24be45deab828085decd723608cfcefd4a9ca9463,other,c25a74173c99,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+validation/irt_recovery/checks/points_05.b64,9b3ad1a6ab26e5a3a83f1793a087934355271c2c3fdfec81569b58b34933ca84,other,c25a74173c99,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+validation/irt_recovery/checks/points_10.b64,240005706be861d27cab014a19a5937bf2765ebcf88c8f183925aa710316f367,other,0bdd5c06cfa6,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+validation/irt_recovery/checks/points_15.b64,3b8a29eaac651cbf8683de8849d589890f98dfbe984a5ab424611c2e260b07c1,other,0bdd5c06cfa6,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+validation/irt_recovery/checks/points_20.b64,ccfbef0b5d1f23bdceae2d45cb175841385f3f3369eaac1be4d6915c9d350ba2,other,2ddbc5c93cc5,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+validation/irt_recovery/checks/points_25.b64,c267c61dcdd3854a6c746f53d8cad0c35ed59888a29157920aa68dc2796a6133,other,2ddbc5c93cc5,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+validation/irt_recovery/checks/points_30.b64,792b9f48bba653ada636b976f927d9a61d187c25f08743c74f061db6300d46d1,other,5aa4d618775f,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+validation/irt_recovery/checks/points_35.b64,c19ae3cd9aaa9cdd26712fee6cf361cdec7e595922126bfebf8f4271963727a0,other,5aa4d618775f,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+validation/irt_recovery/checks/points_40.b64,f2a55cff2c6a46dc1fd6e8be60d9a7c244fae9630d33d715dba02d39e8f1f7b8,other,2f875aa03b44,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+validation/irt_recovery/compare.py,75b4eb2a4b9602faabd8e9f5d4da5c8ee2bb89c7d1d32324484c1e35d0e0103a,code,ddb5a3727048,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+validation/irt_recovery/coverage/AMENDMENT.md,95d48a49f91469c9769f0315339565f88776ca8287a036c35cdb8d3d00d5c04f,documentation,65f439e72ec4,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+validation/irt_recovery/coverage/FREEZE.txt,546c1f4186b55f5759d98a2d82b07bbbacde9bdff41f222284b2fb995e9af43e,documentation,65f439e72ec4,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+validation/irt_recovery/coverage/FREEZE_AMENDMENT.txt,c568461a34ba4f2c07b0af997c860e9bb2649e7ae6e4628d6444ed8ada7bc864,documentation,65f439e72ec4,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+validation/irt_recovery/coverage/LEDGER.b64,541eedcec3029a6f8b6c7f9d7886a55d83cbd4420759b2d48f8a2cf85870db8a,other,65f439e72ec4,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+validation/irt_recovery/coverage/PROTOCOL.md,025e78241477586185148862d04018de69e1d35d6c80e6accf9172811c10889a,documentation,65f439e72ec4,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+validation/irt_recovery/coverage/RESULT.txt,57bb9d47ce4a86a340d17c8d76b0dfb0476892c3fa51d54fafa7f84f2c4cb427,documentation,65f439e72ec4,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+validation/irt_recovery/coverage/analyse.py,6399642716eb1e20559fe056f118abb2d3e6b2c1a1f6a388ea6218fe8b9f612f,code,65f439e72ec4,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+validation/irt_recovery/coverage/continuation.py,b06214109ad7cb61154c84b40557867e196b83138fa2f0353f22ea1775af7e0e,code,65f439e72ec4,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+validation/irt_recovery/coverage/ledger.py,8cdee984fd4b8da222316365e77d5ab9ecbd8736d80a875a5be48731eebbcf51,code,65f439e72ec4,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+validation/irt_recovery/coverage/run.py,bd0f577086532190e1133c5f62579f9a7c0468cf6ab4902e9344d96c12a49886,code,65f439e72ec4,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+validation/irt_recovery/diagnose.py,afe073732ac3d9f1975236e6e6d34717dc4bc60e6b51d1a7d0e6ff7c21f3dbf2,code,2e8d51905304,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+validation/irt_recovery/downloads.cjs,aa395d23caf39c7d2e12ac1ec543ce2b858f5abb13d9ff5d76602cb65db8d614,other,f4fa12d561e2,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+validation/irt_recovery/integrate.py,53a1f0df46c76fa36c9a3fa0542700aa378f08afeb5178eefe9b1dccc985e141,code,ddb5a3727048,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+validation/irt_recovery/natural.py,daa66b5cee397f7916f713de31086e7721ab4482601feddfda3f1282bc62f004,code,65f439e72ec4,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+validation/irt_recovery/page.py,6213d4ef6468ea66f58eb4489b78d84f7e97ad916bd1d3476f6950fbdff04541,code,f4fa12d561e2,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+validation/irt_recovery/people.R,90682869b2ed493af751ab94f1a2bbe41ef77e144c775b6ce0b3ba41a324e708,code,2e8d51905304,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+validation/irt_recovery/points.py,4eb8728db4fa72702b436ed41b069bba7ecea46da858449b715d8d6a90f52a72,code,2e8d51905304,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+validation/irt_recovery/reconcile.py,13cc4288102676980041dd13c612ad8adc72bede03939e27f7ca075f4d307b77,code,2e8d51905304,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+validation/irt_recovery/reference.R,49a05abfef9cf38d4a7ff4ba6b5a89bcc6049b17a09d7ed299fe27be008dde07,code,676fa927161a,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+validation/irt_recovery/replay.py,d3b4ed690072674ab5f38bde6f432ee603ef69b6fcc269a924aee624e0f471c8,code,f4fa12d561e2,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+validation/irt_recovery/review_data.py,90b51f34ec695b6232f7db577a8d3c84025113d041ef0dfa28b9b58cfe7b9dc1,code,676fa927161a,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+validation/irt_recovery/verify.R,95d95bd62bfe13558442cfe3b7721671fdf4b4aca924fa2aefe026a6642f0aee,code,ddb5a3727048,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+validation/irt_recovery/verify_downloads.py,eb293b1483f2fad7f01513c7790f546a9d54792d64f76fd45037bf30841f3074,code,f4fa12d561e2,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+validation/irt_recovery/wle.R,a7132d8a9b3ee0a2f789345e9f496ab98195fd0f146794dc84c131530cf6a365,code,65f439e72ec4,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established

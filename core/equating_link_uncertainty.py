@@ -208,7 +208,7 @@ def _precision_packet(outcome, responses, item_names):
     from core.irt_observed_binary import verified, vector
     x = np.asarray(responses, float)
     names = list(map(str, item_names))
-    if (verified(outcome, x, names) != "2PL" or outcome.estimation != "ML"
+    if (outcome.masked_profile.get("natural") or verified(outcome, x, names) != "2PL" or outcome.estimation != "ML"
             or x.shape not in ((700, 9), (500, 9)) or not np.isfinite(x).all()):
         raise ValueError("Tam ortak ML kovaryansı bu profil için doğrulanmadı.")
     buf, review = outcome.numeric_review
