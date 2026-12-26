@@ -27,7 +27,7 @@ def test_shared_helper_used_by_nav_and_menu_routes_without_positional_last():
     assert 'aria-expanded", "true"' in src and ":visible" in src and "to_have_count(1" in src and "force" not in src
 
 
-def test_open_menu_waits_for_render_and_ignores_hidden_lists():
+def test_open_menu_waits_for_render_and_ignores_hidden_popovers():
     sync = pytest.importorskip("playwright.sync_api")
     with sync.sync_playwright() as p:
         try:
@@ -43,7 +43,7 @@ def test_open_menu_waits_for_render_and_ignores_hidden_lists():
         browser.close()
 
 
-def test_navigation_does_not_rerun_on_open_and_closes_via_generation_key():
+def test_ribbon_popovers_do_not_rerun_on_open_and_close_via_generation_key():
     import re
     from pathlib import Path
     src = Path(B.ROOT / "app.py").read_text(encoding="utf-8")

@@ -13,6 +13,8 @@ if not getattr(mirt.fit_mirt,"_locale_probe",False):
     observed._locale_probe=True
     mirt.fit_mirt=observed
 # Observe the actual callback's canonical argument and activation outcome.
+from display_headings import install as install_plain_headings
+install_plain_headings()  # same load order as app.py: before the ui package
 from ui import example_datasets_view as examples
 if not getattr(examples.activate,"_locale_probe",False):
     original_activate=examples.activate
