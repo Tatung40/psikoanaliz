@@ -30,7 +30,7 @@ def run(out):
             nav(page, "İki Kategorili Modeller › 2PL"); wait_idle(page)
             page.get_by_text("Kayıp veri danışmanı").first.wait_for(timeout=60_000); step("advice shown on 2PL")
             page.get_by_role("button", name="Kayıp Veri İşlemleri'ne git").first.click()
-            page.get_by_role("heading", name="🧩 Kayıp Veri Analizi ve Atama", exact=True).wait_for(timeout=60_000)
+            page.get_by_role("heading", name="Kayıp Veri Analizi ve Atama", exact=True).wait_for(timeout=60_000)
             page.get_by_role("radio", name=re.compile("^Tam kayıt")).check()
             wait_idle(page); step("missing page reached with listwise selected")
             page.get_by_role("button", name="Seçili yöntemi uygula").click(); wait_idle(page)

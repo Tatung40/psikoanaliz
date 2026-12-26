@@ -1,9 +1,23 @@
 [theme]
-primaryColor = "#164877"
-backgroundColor = "#F8FAFC"
-secondaryBackgroundColor = "#EAF0F7"
-textColor = "#0F172A"
+primaryColor = "#0F766E"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F3F6F9"
+textColor = "#14263D"
+linkColor = "#0F766E"
+borderColor = "#D5DEE8"
+showWidgetBorder = true
+baseRadius = "6px"
 font = "sans serif"
+headingFont = "serif"
+headingFontWeights = [600, 600, 600, 600, 600, 600]
+dataframeHeaderBackgroundColor = "#EDF2F7"
+
+[theme.sidebar]
+backgroundColor = "#12294A"
+secondaryBackgroundColor = "#1C3860"
+textColor = "#E8EEF6"
+primaryColor = "#5EC4B6"
+borderColor = "#2F4B73"
 
 [server]
 headless = true
@@ -13,5 +27,5 @@ maxUploadSize = 50
 gatherUsageStats = false
 
 [client]
-# Primary navigation lives in the top ribbon; in-app st.switch_page links remain functional.
+# Primary navigation is the application sidebar (app.py); Streamlit's own multipage list stays hidden.
 showSidebarNavigation = false

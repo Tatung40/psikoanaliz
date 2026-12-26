@@ -3,6 +3,7 @@ import argparse,io,json,os,pathlib,re,subprocess,sys,time,traceback
 from urllib.parse import quote
 ROOT=pathlib.Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from validation.browser_e2e_polytomous_dif import free_port,wait_ready
+from display_headings import plain
 from ui.i18n import translate
 from core import example_datasets as E
 import pandas as pd
@@ -91,7 +92,7 @@ def run(out):
         option=menu.get_by_role("option",name=expected,exact=True)
         option.click()
         if opens_missing_page:
-            heading=translate("🧩 Kayıp Veri Analizi ve Atama",locale)
+            heading=plain(translate("🧩 Kayıp Veri Analizi ve Atama",locale))      # pictographs are not displayed
             page.get_by_role("heading",name=heading,exact=True).wait_for(timeout=90000)
             ready(page)
             return

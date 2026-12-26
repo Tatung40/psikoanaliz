@@ -21,7 +21,17 @@ def test_menus_are_compact_and_free_of_engine_and_certification_terms():
         assert not re.search(r"Python|mirt|RaschPy|Pingouin|Deneysel|CERTIF|Formel|B1\d|—", l), l
         assert not re.match(r"^\W", l), l      # no per-entry icons
     menus = re.findall(r'^    "([^"]+)": \[', SRC[SRC.index("NAV_GROUPS = {"):SRC.index("def _nav_family")], re.M)
-    assert len(menus) == 9
+    assert menus == ["Ana Sayfa", "Veri Yönetimi", "Klasik Test Kuramı", "Madde Tepki Kuramı",
+                     "Değişen Madde Fonksiyonu Analizleri", "Çok Boyutlu Madde Tepki Kuramı", "Test Eşitleme",
+                     "Genellenebilirlik Kuramı", "Puanlayıcı Güvenirliği", "Raporlar ve Dışa Aktarma", "Kullanım Kılavuzu"]
+
+
+def test_phone_menu_offers_exactly_the_sidebar_routes():
+    at = _groups()
+    keys = [b.key for b in at.button if b.key]
+    side = [k[len("nav_"):] for k in keys if k.startswith("nav_")]
+    phone = [k[len("mnav_"):] for k in keys if k.startswith("mnav_")]
+    assert side == phone and len(side) == len(set(side))
 
 
 def test_every_routed_page_is_reachable_and_selector_navigates():

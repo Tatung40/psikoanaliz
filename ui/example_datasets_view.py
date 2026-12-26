@@ -149,10 +149,10 @@ def render(page):
             st.caption('SENTETİK öğretim verisi — gerçek araştırma verisi veya bilimsel sertifika değildir.')
             st.dataframe(bundle['data'].head(6),hide_index=True)
             # Translate this display-only metadata, not the underlying JSON/CSV schema.
-            st.write({translate('Kimlik'):bundle['id'],translate('Grup'):bundle['group'],
+            st.json({translate('Kimlik'):bundle['id'],translate('Grup'):bundle['group'],
                       translate('Maddeler'):bundle['items'],
                       translate('Desen/model'):translate(bundle['spec'].design or bundle['spec'].model),
-                      translate('Üretim tohumu'):bundle['spec'].seed})
+                      translate('Üretim tohumu'):bundle['spec'].seed},expanded=False)
             with st.expander('Üretici parametreler ve veri sözlüğü'):st.json(bundle['metadata'])
             ext=st.selectbox('İndirme biçimi',['csv','xlsx','tsv','txt'],key='examples_format_'+page)
             files=_files(selected)

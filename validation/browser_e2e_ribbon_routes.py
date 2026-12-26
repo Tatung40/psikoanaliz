@@ -1,6 +1,6 @@
-"""Real-Chromium audit of the top-ribbon navigation (all routes, seven viewport widths).
+"""Real-Chromium audit of the primary navigation (sidebar; Menu button on phones) (all routes, seven viewport widths).
 
-Checks: every ribbon route is reachable and renders without an exception; the dropdown closes after
+Checks: every navigation route is reachable and renders without an exception; the dropdown closes after
 navigation; no horizontal page overflow; data survive navigation; analysis settings (sidebar) stay
 reachable on a phone; privacy clearing works. Screenshots are written for desktop and mobile.
 """
@@ -11,7 +11,6 @@ from validation.browser_e2e_polytomous_dif import ROOT, Server, ribbon_menus, up
 
 WIDTHS = tuple(int(w) for w in os.environ.get("RIBBON_WIDTHS", "").split(",") if w) or (320, 375, 390, 430, 768, 1024, 1440)
 FULL = (1440, 390)
-SKIP = {"🗑️ Oturum Verilerini Temizle"}
 
 
 def overflow(page):
@@ -25,9 +24,12 @@ def open_count(page):
 
 def menu_routes(page, menu):
     button, body = open_menu(page, menu)          # shared readiness contract with nav()
+    if body is None:                              # the section opens its only screen directly
+        close_menu(page, button)
+        return [menu]
     labels = [t.strip() for t in body.get_by_role("button").all_inner_texts()]
     close_menu(page, button)
-    return [l for l in labels if l and l not in SKIP]
+    return [l for l in labels if l]
 
 
 def main(out):
@@ -67,7 +69,7 @@ def main(out):
                                 group = page.locator('[data-testid="stButtonGroup"]')
                 if w in (1440, 390):
                     nav(page, "İki Kategorili Modeller › 2PL"); page.screenshot(path=str(out / f"ribbon_{w}_2pl.png"), full_page=False)
-                    page.get_by_role("button", name="📐 MTK", exact=True).click(); page.wait_for_timeout(500)
+                    open_menu(page, "Madde Tepki Kuramı"); page.wait_for_timeout(500)
                     page.screenshot(path=str(out / f"ribbon_{w}_menu_open.png")); page.keyboard.press("Escape")
                 else:
                     page.screenshot(path=str(out / f"ribbon_{w}_home.png"))
@@ -92,11 +94,11 @@ def main(out):
             res["checks"]["mobile_settings_reachable"] = visible(page.get_by_text("Madde sütunları").first) and page.get_by_role("button", name="Hesapla").count() >= 1
             res["checks"]["no_sidebar_page_navigation"] = page.locator('[data-testid="stSidebarNav"]').count() == 0
             page.screenshot(path=str(out / "ribbon_390_settings.png"))
-            page.get_by_role("button", name="🔐 Oturum", exact=True).click(); wait_idle(page)
+            page.get_by_test_id("stPopover").get_by_role("button", name="Oturum").click(); wait_idle(page)
             page.get_by_role("button", name="🗑️ Oturum Verilerini Temizle", exact=True).click()
             page.wait_for_timeout(1_000); wait_idle(page)
             gone = page.get_by_text("M10", exact=True).count() == 0  # uploaded items no longer offered
-            page.get_by_role("button", name="🔐 Oturum", exact=True).click(); wait_idle(page)
+            page.get_by_test_id("stPopover").get_by_role("button", name="Oturum").click(); wait_idle(page)
             res["checks"]["privacy_cleared"] = gone and visible(page.get_by_text("Henüz analiz için veri yüklenmedi.").first)
             page.screenshot(path=str(out / "ribbon_390_after_clear.png"))
             browser.close()

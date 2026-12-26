@@ -15,8 +15,8 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tools.audit_i18n import has_turkish, NAMES
-from ui.i18n import translate
-from validation.browser_e2e_polytomous_dif import Server, wait_ready
+from ui.design import ENGLISH
+from validation.browser_e2e_polytomous_dif import Server, nav_panel, wait_ready
 
 VIEWPORTS = ((1280, 900), (390, 844))
 ROUTE_CONSTRUCTORS = (
@@ -68,9 +68,13 @@ def run(out):
                         wait_ready(page, 30000)
                         errors = page.get_by_test_id("stException").all_text_contents()
                         assert not errors, errors
-                        for menu in (*groups, "🔐 Oturum"):
-                            assert page.get_by_role("button", name=translate(menu, locale), exact=True).count() == 1, menu
+                        shown = lambda text: ENGLISH[text] if locale == "en" else text
+                        assert page.get_by_test_id("stPopover").get_by_text(shown("Oturum"), exact=True).count() == 1
                         body = page.get_by_test_id("stMain").inner_text()
+                        panel = nav_panel(page)      # opens the Menu popover on phones
+                        for menu in groups:
+                            assert panel.get_by_text(shown(menu), exact=True).filter(visible=True).count() >= 1, menu
+                        body += "\n" + panel.inner_text()
                         hits = foreign_fragments(body, locale)
                         if hits:
                             report["unresolved"].append({"locale": locale, "width": width, "route": route, "strings": hits})
