@@ -3,6 +3,7 @@
 log p_jk(theta) = a_jk theta + b_jk - log sum_l exp(a_jl theta + b_jl). Category labels carry no order.
 Diagnostic only: production scores and refusals are not changed. Proofs: validation/nominal_modes/README.md
 """
+import math
 import numpy as np
 from scipy.special import logsumexp
 
@@ -44,11 +45,15 @@ def nominal_mle(slopes, intercepts, responses, bounds=BOUNDS):
         return out | dict(status="supremum_at_-inf")
     if (own == raw.max(1)).all():
         return out | dict(status="supremum_at_+inf")
-    chosen = a[np.arange(len(k)), k]
+    items = np.arange(len(k))
 
     def score(t):
-        _, m, v, _, _ = _cumulants(a, b, t)
-        return float((chosen - m[0]).sum()), float(v.sum())
+        # Slopes relative to each item's most probable category r: T - sum E[a] = sum(a_x - a_r) - sum p (a - a_r).
+        # The first sum is exact before rounding, the second vanishes with the information, so neither hides it.
+        z = a * t + b; r = z.argmax(1); p = np.exp(z - logsumexp(z, axis=1, keepdims=True)); d = raw - raw[items, r][:, None]
+        shift = (p * d).sum(1)
+        return (math.fsum(np.r_[own, -raw[items, r]]) - math.fsum((p * d).ravel()),
+                float(((p * d ** 2).sum(1) - shift ** 2).sum()))
 
     lo, hi = -1., 1.
     while score(lo)[0] <= 0 and lo > -2. ** 60: lo *= 2
@@ -65,7 +70,7 @@ def nominal_mle(slopes, intercepts, responses, bounds=BOUNDS):
             break
         t = new
     g, h = score(t)
-    if not (h > 0 and np.isfinite(h) and abs(g) <= KKT_TOL):
+    if not (h > 1e-290 and np.isfinite(h) and abs(g) <= KKT_TOL):          # below this, probabilities underflow
         return out | dict(status="unresolved")
     inside = bounds[0] < t < bounds[1]
     return dict(theta=t, SE=h ** -.5, status="finite" if inside else "outside_bounds", score=g)

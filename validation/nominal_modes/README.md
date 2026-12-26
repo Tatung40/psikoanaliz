@@ -19,6 +19,20 @@ The statement uses slopes only, so relabelling categories or adding a constant t
 category labels are not an extremity criterion. A finite MLE outside [-6, 6] is reported as `outside_bounds`, not as infinite.
 The solver is Newton's method inside a bisection bracket on the decreasing score.
 
+**Rounding.** Computed directly, T - sum E[a_j] has a rounding floor near 1e-15, and the error in theta is that floor divided by I. The first version
+of the solver lost all accuracy this way for I below about 1e-15. With r the most probable category of each item, the same score is
+sum (a_jx - a_jr) - sum_j sum_k p_jk (a_jk - a_jr). The first sum is exact before its single rounding. At the root both sums are equal, and since
+I >= sum_j p_jr sum_k p_jk (a_jk - a_jr)^2 with p_jr >= 1/K, their size is at most K I / (smallest nonzero slope gap). The error in theta is
+therefore of the order of the relative error of the probabilities, however small I is. If I < 1e-290 the result is `unresolved`.
+`weak_information.R` checks this in base R with a score summed over response patterns, positive and negative parts apart, so nothing cancels:
+
+| Information | theta error before | theta error after | SE before | SE after |
+|---|---|---|---|---|
+| 1.7e-5 | 1.0e-10 | 6.9e-18 | 2.2e-15 | 2.0e-15 |
+| 5.3e-12 | 6.6e-4 | 1.5e-16 | 2.7e-6 | 4.4e-16 |
+| 1.1e-20 | 3.1 | 9.7e-16 | wrong | 1.8e-15 |
+| 2.1e-42 | 13, class `outside_bounds` | 6.1e-16, class `finite` | wrong | 6.9e-15 |
+
 ## WLE
 f = l + log(I)/2 on [-6, 6]. For this model I' is the sum of third central moments, so f' is Warm's weighted score.
 

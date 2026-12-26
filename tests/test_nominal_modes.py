@@ -107,3 +107,15 @@ def test_production_scores_are_unchanged_and_agree(method, monkeypatch):
         assert abs(table["Yetenek (θ)"] - table.exact_theta)[scored].max() < 1e-4
     else:
         assert (table.mode_check[scored] == "certified").all() and table.location_error[scored].max() < 1e-4
+
+
+def test_mle_keeps_full_accuracy_when_information_vanishes():
+    # T - sum E[a] cancels to rounding noise here; noise / information once moved theta by 3 and changed the class.
+    f = pd.read_csv(HERE / "WEAK_ITEMS.csv"); ref = pd.read_csv(HERE / "WEAK_REFERENCE.csv").set_index("set")
+    assert ref.information.min() < 1e-41
+    for name, g in f.groupby("set"):
+        q = nominal_mle(g[[f"a{i}" for i in range(4)]], g[[f"b{i}" for i in range(4)]], g.x); r = ref.loc[name]
+        assert q["status"] == ("finite" if abs(r.theta) < 6 else "outside_bounds")
+        assert abs(q["theta"] - r.theta) < 1e-12 and abs(q["SE"] / r.SE - 1) < 1e-12
+    far = nominal_mle([[0, 5], [0, 5]], [[0, 1000], [0, -1000.7]], [1, 0])       # probabilities underflow
+    assert far["status"] == "unresolved" and np.isnan(far["theta"])
