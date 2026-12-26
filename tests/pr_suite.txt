@@ -195,3 +195,4 @@ tests/test_integrated_exports.py
 tests/test_gt_rater_closure.py
 tests/test_irt_recovery.py
 tests/test_irt_natural.py
+tests/test_irt_recovery_contract.py

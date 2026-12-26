@@ -508,8 +508,8 @@
     "en": "The model, data and likelihood do not change. Slopes can be any value above 0, thresholds and difficulties any value, and the 3PL guessing parameter is searched between 0 and 1. A result is shown only if a second start and finer nodes confirm it."
   },
   "ui.irtnatural.2": {
-    "tr": "En az bir parametre, kütüphanenin arama sınırları dışında kestirildi. Model ve olabilirlik aynıdır. Bu bölgede veri az bilgi taşır; standart hataları inceleyin.",
-    "en": "At least one parameter was estimated outside the library's search limits. The model and likelihood are the same. The data carry little information in this region, so check the standard errors."
+    "tr": "En az bir madde parametresi kütüphanenin arama sınırları dışında kestirildi. Bu sonuç yalnız sayısal inceleme içindir. Güven aralığı ve ölçek bağlama sunulmaz.",
+    "en": "At least one item parameter falls outside the library’s search limits. These are numerical results only. Confidence intervals and linking are unavailable."
   },
   "ui.irtnatural.3": {
     "tr": "Kütüphanenin arama sınırları dışında da doğrulanabilir bir ML çözümü bulunamadı; sonuç üretilmedi.",
@@ -538,5 +538,13 @@
   "ui.irtnatural.9": {
     "tr": "Seçilen yöntem için en yüksek amaç değeri doğrulanamadı.",
     "en": "Could not verify the best objective value for the selected method."
+  },
+  "ui.irtnatural.10": {
+    "tr": "Madde_Kestirimleri",
+    "en": "Item_estimates"
+  },
+  "ui.irtnatural.11": {
+    "tr": "Madde_Kestirimleri — CSV",
+    "en": "Item estimates — CSV"
   }
 }

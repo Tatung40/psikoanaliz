@@ -877,7 +877,7 @@ def _masked_outputs(saved,report,x,cols,people,method,identifiers):
             cache["localized_zip"]=localized(cache["zip"],current())
             cache["locale"]=current()
     for ext,mime in(('docx','application/vnd.openxmlformats-officedocument.wordprocessingml.document'),('xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'),('zip','application/zip')):
-        st.download_button('Gözlenen yanıt raporu — '+ext.upper(),(saved['masked_exports'].get('localized_zip',saved['masked_exports'][ext]) if ext=='zip' else saved['masked_exports'][ext]),report.model+'_gozlenen.'+ext,mime,key='masked_export_'+ext+'_'+report.model,on_click='ignore')
+        st.download_button('Gözlenen yanıt raporu — '+ext.upper(),(saved['masked_exports'].get('localized_zip',saved['masked_exports'][ext]) if ext=='zip' else saved['masked_exports'][ext]),report.model+'_gozlenen.'+ext,mime,key='masked_export_'+ext+'_'+report.model+'_'+current(),on_click='ignore')
 
 
 def _numeric_outputs(saved,x,cols,ids,outputs,method):
@@ -900,7 +900,7 @@ def _numeric_outputs(saved,x,cols,ids,outputs,method):
     report=LibraryReport(out.model,meta,parameters=params)
     st.info(essential("Sayısal doğruluk bu veride denetlendi. Madde eğriliği aralık kapsaması göstermez. Kişi puanı belirsizliği madde kestirimlerine koşulludur."))
     if out.masked_profile.get("outside"):
-        st.warning(essential("En az bir parametre, kütüphanenin arama sınırları dışında kestirildi. Model ve olabilirlik aynıdır. Bu bölgede veri az bilgi taşır; standart hataları inceleyin."))
+        st.warning(essential("En az bir madde parametresi kütüphanenin arama sınırları dışında kestirildi. Bu sonuç yalnız sayısal inceleme içindir. Güven aralığı ve ölçek bağlama sunulmaz."))
     if outputs["summary"]:
         st.dataframe(pd.DataFrame([meta]),hide_index=True)
     if outputs["parameters"]:
@@ -918,7 +918,7 @@ def _numeric_outputs(saved,x,cols,ids,outputs,method):
         else:
             st.warning(essential("Nominal toplam puan bu sayısal çözümde kullanılamaz. Seçilen yöntem değiştirilmedi."))
     _masked_outputs(saved,report,x,cols,people,method,ids)
-    if out.model=="2PL" and values.shape in ((700,9),(500,9)) and not out.masked_profile["partial"] and not out.masked_profile.get("natural"):
+    if out.model=="2PL" and out.estimation=="ML" and values.shape in ((700,9),(500,9)) and not out.masked_profile["partial"] and not out.masked_profile.get("natural"):
         import json
         packet=public_call("core.equating_link_uncertainty","sampling_packet",out,values,list(cols))
         record_displayed(packet)

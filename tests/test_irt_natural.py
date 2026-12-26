@@ -22,6 +22,9 @@ def test_box_refusal_becomes_the_model_maximum(name):
     with pytest.raises(ValueError):
         natural.solve(name, False)
     _, x, items, out = natural.solve(name)
+    from core.equating_link_uncertainty import sampling_packet
+    with pytest.raises(ValueError):
+        sampling_packet(out, x, items)
     r = masked.curvature(out, x, items)
     first, ref = next(iter(r["tables"].values())), REFERENCE[name]
     assert np.max(abs(first["Kestirim"] - np.array(ref["parameters"]))) <= 1e-6

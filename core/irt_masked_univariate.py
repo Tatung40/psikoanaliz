@@ -40,7 +40,7 @@ def resolve(model,common,estimation,shape,settings,n_categories=None):
 
 def fit_partial(responses,*,model,items=None,estimation="ML",common_discrimination=False,n_categories=None,max_iter=500,tol=1e-4,n_quadpts=21,natural=False):
  x=_data(responses,n_categories or 2);settings=normalize_solver_settings(max_iter=max_iter,tol=tol,n_quadpts=n_quadpts);cfg=resolve(model,common_discrimination,estimation,x.shape,settings,n_categories)
- if natural and not cfg.get("solver"):raise ValueError("Sınır dışı arama yalnız GRM, GPCM, 2PL ve 3PL için ML ile kullanılabilir.")
+ if type(natural) is not bool or natural and not cfg.get("solver"):raise ValueError("Sınır dışı arama yalnız GRM, GPCM, 2PL ve 3PL için ML ile kullanılabilir.")
  if cfg.get("solver"):
   if model not in("1PL","2PL","3PL","4PL"):
    from core.irt_observed_polytomous import fit_numeric as fit_polytomous
@@ -184,8 +184,11 @@ def observed_EAP(outcome,responses,identifiers=None):
   if list(s.person_ids)!=ids.iloc[rows].tolist():raise ValueError("Kişi sırası değişti.")
   return np.asarray(s.theta).ravel(),np.asarray(s.standard_error).ravel()
  if len(rows):
-  coarse,chosen=score(121),score(241);delta=max(float(np.max(abs(a-b)))for a,b in zip(coarse,chosen))
-  if delta>QUADRATURE_TOL:delta=max(float(np.max(abs(a-b)))for a,b in zip(chosen,score(481)))
+  def difference(left,right):
+   if any(not np.isfinite(a).all() for a in (*left,*right)):raise ValueError("EAP quadrature/belirsizlik kapısı geçmedi.")
+   return max(float(np.max(abs(a-b)))for a,b in zip(left,right))
+  coarse,chosen=score(121),score(241);delta=difference(coarse,chosen)
+  if delta>QUADRATURE_TOL:delta=difference(chosen,score(481))
   if delta>QUADRATURE_TOL or not np.isfinite(np.r_[*chosen]).all()or np.any(chosen[1]<=0):raise ValueError("EAP quadrature/belirsizlik kapısı geçmedi.")
   t[rows],sd[rows]=chosen
- return pd.DataFrame({"Birey":ids,"Ham puan":np.where(observed>0,np.nansum(x,1),np.nan),"Gözlenen madde":observed,"Yetenek (θ)":t,"SH (θ)":sd,"Posterior SS (θ)":sd,"Yöntem":"EAP","Model":outcome.model,"Belirsizlik türü":"Gözlenen yanıtlara ve madde kestirimlerine koşullu posterior SS; örnekleme SH değil","Durum":np.where(observed>0,"Hesaplandı; koşullu","Yanıt yok; puan bastırıldı"),"Quadrature max fark":delta})
+ return pd.DataFrame({"Birey":ids,**({} if numeric and outcome.model=="NRM" else {"Ham puan":np.where(observed>0,np.nansum(x,1),np.nan)}),"Gözlenen madde":observed,"Yetenek (θ)":t,"SH (θ)":sd,"Posterior SS (θ)":sd,"Yöntem":"EAP","Model":outcome.model,"Belirsizlik türü":"Gözlenen yanıtlara ve madde kestirimlerine koşullu posterior SS; örnekleme SH değil","Durum":np.where(observed>0,"Hesaplandı; koşullu","Yanıt yok; puan bastırıldı"),"Quadrature max fark":delta})
