@@ -146,3 +146,18 @@ def test_localized_page_and_exports():
         assert all(c.data_type != "f" for s in book for row in s.rows for c in row)
         word = Document(io.BytesIO(files["rapor.docx"]))
         assert any(note in p.text for p in word.paragraphs), [p.text[:45] for p in word.paragraphs]
+
+
+def test_runtime_carries_both_extension_sources_once():
+    from hashlib import sha256
+    from zipfile import ZipFile
+    from core import reproducible
+    calls = [dict(module="core.generalizability_advanced", function="analyze"),
+             dict(module="core.rater_reliability", function="run")]
+    hashes = reproducible.runtime_hashes(calls)
+    with ZipFile(io.BytesIO(reproducible.bundle(dict(packages={}, calls=calls, runtime_sha256=hashes), ""))) as z:
+        for name in ("core/generalizability_face.py", "core/rater_uncertainty.py",
+                     "scripts/gtheory_reml.R", "validation/rater_reliability/evidence.json"):
+            key = "runtime/" + name
+            assert z.namelist().count(key) == 1
+            assert sha256(z.read(key)).hexdigest() == hashes[name]

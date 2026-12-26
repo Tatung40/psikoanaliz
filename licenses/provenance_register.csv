@@ -398,7 +398,7 @@ core/rater_reliability.py,cf1ddbee0875bf191e9eafac4d3b3d7507ee8395756e963d58a16c
 core/reliability.py,2d76c2b5bce07708628fa7fba729898f0e73ff00337e639f5a4781396dc5e4c9,code,89f5d0705ad1,Doç. Dr. Mehmet Taha Eser,2026-10-16,Claude; Doç. Dr. Mehmet Taha Eser; Tatung,2,,AI-ASSISTED (commit metadata); originality not established
 core/reliability_extended.py,e644ac67d26fc741e8a9a6f8c475ad46509709814597cd974db0d69df97b3175,code,7eb9f2159cf4,Claude,2026-11-02,Claude,1,,AI-ASSISTED (commit metadata); originality not established
 core/reliability_intervals.py,315091e23e5083bf178f8cd35c20f4b1458bb28cfed1972c0b4cd99834f2cd65,code,771129000ab1,Tatung,2026-12-07,Tatung,0,,NO MARKER; originality not established
-core/reproducible.py,18c192fb01e2e5cccdf9979ad3d9b8e4cd2130f028d2bad4db0b0a2585a20dc1,code,8ea56aed1227,Tatung,2026-10-27,Claude; Tatung,11,,AI-ASSISTED (commit metadata); originality not established
+core/reproducible.py,b3dbc5df075586e019008b1038f34f463fad9f8ddb29a6d2e6bb03fd8e2ca2f1,code,8ea56aed1227,Tatung,2026-10-27,Claude; Tatung,11,,AI-ASSISTED (commit metadata); originality not established
 core/scoring.py,db172797130d75e0f725ec73c8a907ec25a8394dfa3f7ee36112c926cc90d184,code,89f5d0705ad1,Doç. Dr. Mehmet Taha Eser,2026-10-16,Doç. Dr. Mehmet Taha Eser,0,,NO MARKER; originality not established
 core/test_statistics.py,e76b106394115b63539674cd5a615eeb01b71dd78a297ed9a162920d53baea7b,code,89f5d0705ad1,Doç. Dr. Mehmet Taha Eser,2026-10-16,Doç. Dr. Mehmet Taha Eser,0,,NO MARKER; originality not established
 core/validation.py,ccdf34e9fa6d1fa498a4eda638c0167c7ffde54998eea516571717553c59f2f3,code,89f5d0705ad1,Doç. Dr. Mehmet Taha Eser,2026-10-16,Doç. Dr. Mehmet Taha Eser,0,,NO MARKER; originality not established
@@ -3712,7 +3712,7 @@ validation/upstream_audit/u12/warning_trace.txt,cd5b7d0610b60174cb3885b37760188f
 validation/upstream_audit/upstream_audit.R,823465c60062832d4d79d1ddabfb8df989c395bf95ff4f6b975c365f2e04d34c,code,492c9f296975,Tatung,2026-12-08,Tatung,1,,AI-ASSISTED (commit metadata); originality not established
 core/generalizability_face.py,ccea073a14f68d1016b7dcf23b3636c8944d473e55e0a15f1b514bcac9d56163,code,301ecb078b36,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
 core/rater_uncertainty.py,7f7dc70a1475b817d31631067092e43bab389f7cd2f394ddfb43a4dc8975564f,code,78df7e865bfc,Tatung,2026-12-26,Tatung,0,Adapted from | SPDX-License-Identifier,THIRD-PARTY INDICATOR: review
-tests/test_gt_rater_closure.py,f1f258dfe32bfef1fc640979e808ccd8ad815eadce5d18ce53e4ff14a59e4af0,test,984558705c95,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
+tests/test_gt_rater_closure.py,faf92e4e244d40a613364bf759d539287fc5ec9f68dac7358ae2f39112c296f9,test,984558705c95,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
 ui/locales/release.json,8939138c04af7e251a9710945e7f979e200b4a190d41728452133fa3ff471dd9,other,a44848efe955,Tatung,2026-12-25,Tatung,0,,NO MARKER; originality not established
 validation/gt_rater/PROTOCOL.md,248525d48c0935910ceed7e2ab20d0f72c7f98d447a8de1095ce55674ec090c1,documentation,3214825780fa,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
 validation/gt_rater/README.md,58fde297d767c824d7e207b0b99220f9da7e85f93a0b8ea4b37027adaba9bb87,documentation,378f497af2e5,Tatung,2026-12-26,Tatung,0,,NO MARKER; originality not established
