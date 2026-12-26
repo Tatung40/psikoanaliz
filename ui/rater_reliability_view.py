@@ -135,6 +135,8 @@ def _result_row(out):
     f = lambda v: "—" if v is None or not np.isfinite(v) else f"{v:.4f}"
     main = s.get("estimate", s.get("chi2", s.get("bias")))
     ci = s.get("ci95") or s.get("ci95_bias")
+    if ci and not np.isfinite(ci).all():
+        ci = None
     stat = (f"χ²({s['df']}) = {s['chi2']:.4f}" if "chi2" in s and "df" in s else
             f"F({s['df1']:.0f}, {s['df2']:.0f}) = {s['F']:.4f}" if "F" in s else f"z₀ = {s['z0']:.4f}" if "z0" in s else "—")
     return {"Yöntem": m["name"], "Kısaltma": m["abbr"], "Değer": f(main), "SE": f(s.get("se")),
@@ -209,6 +211,22 @@ def _exports(results, data, cfg):
     return files
 
 
+def _run_selected(methods, data):
+    done, failed = {}, {}
+    for method in methods:
+        try:
+            out = R.run(method, data)
+            if any(not np.isfinite(out["shown"][key]) for key in ("estimate", "chi2", "bias")
+                   if key in out["shown"]):
+                raise R.RaterDataError("Bu veri için katsayı tanımsızdır.")
+            done[method] = out
+        except R.RaterDataError as exc:
+            failed[method] = str(exc)
+        except (ValueError, ArithmeticError, AssertionError, np.linalg.LinAlgError) as exc:
+            failed[method] = "Sayısal hesaplama tamamlanamadı."
+    return done, failed
+
+
 def render():
     st.text("Ağırlıklı kappa sıralı kategori konumlarını kullanır. 1, 2 ve 5 puanları eşit aralıklı üç kategori sayılır.")
     st.header("Puanlayıcı Güvenirliği ve Uyum")
@@ -263,7 +281,8 @@ def render():
                 st.caption("Bu veri ve ayarlar için bu grupta uygun yöntem yok; puanlayıcı/birim sütunlarını veya ölçek düzeyini kontrol edin.")
     fp = hashlib.sha256(json.dumps([st.session_state.get("rr_source"), cfg, sorted(chosen)], default=str).encode()).hexdigest()
     if st.button("Seçili analizleri çalıştır", key="rr_run", type="primary", disabled=not chosen):
-        st.session_state["rr_results"] = {"fp": fp, "out": {m: R.run(m, data) for m in chosen}}
+        done, failed = _run_selected(chosen, data)
+        st.session_state["rr_results"] = {"fp": fp, "out": done, "failed": failed}
     saved = st.session_state.get("rr_results")
     if saved and saved["fp"] != fp:
         st.session_state.pop("rr_results"); saved = None             # stale result after data/selection change
@@ -271,7 +290,10 @@ def render():
         if not saved:
             st.info("Analiz seçip çalıştırın.")
         else:
-            st.dataframe(_results_table(saved["out"]), hide_index=True, use_container_width=True)
+            for m, reason in saved.get("failed", {}).items():
+                st.warning(R.METHODS[m]["abbr"] + " — " + reason)
+            if saved["out"]:
+                st.dataframe(_results_table(saved["out"]), hide_index=True, use_container_width=True)
             for m, out in saved["out"].items():
                 meta = R.METHODS[m]
                 from ui.presentation import results_only
@@ -282,7 +304,7 @@ def render():
                     if "ba_png" not in saved: saved["ba_png"] = _ba_png(out)   # same fp-keyed result -> same figure
                     st.image(saved["ba_png"], caption="Bland–Altman grafiği")
     with st.expander("9. Raporlar ve Dışa Aktarma", expanded=False):
-        if saved:
+        if saved and saved["out"]:
             if "exports" not in saved:          # built once per fp-keyed result; reruns/tabs/downloads reuse the bytes
                 saved["exports"] = _exports(saved["out"], data, cfg)
             files = saved["exports"]

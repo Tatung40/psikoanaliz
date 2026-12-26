@@ -259,6 +259,9 @@ def applicable(method, data):
     if method in {"kripp_nominal", "kripp_ordinal", "kripp_interval", "kripp_ratio"}:
         if int((data.table.notna().sum(axis=1) >= 2).sum()) < 1:
             return False, "En az iki puanı olan birim gerekir."
+        paired = data.table.loc[data.table.notna().sum(axis=1) >= 2]
+        if len({v for v in paired.to_numpy().ravel() if not _isna(v)}) < 2:
+            return False, "Eşleştirilebilir puanlar aynı. Beklenen uyuşmazlık sıfır olduğu için alfa tanımsızdır."
     return True, ""
 
 
