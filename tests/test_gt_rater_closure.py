@@ -72,3 +72,14 @@ def test_cut_adjusts_distance_only():
     for x in (1, 2, -1, float("nan")):
         with pytest.raises(ValueError):
             phi_cut(1, .25, 3, 3, x)
+
+
+def test_unreleased_linearizations():
+    from core import rater_uncertainty as u
+    for method in u.METHODS:
+        data = wide([[1,2],[3,2],[3,3],[4,4],[4,4],[4,2]])
+        result = rr.run(method, data)
+        assert result["result"]["se"] > 0 and len(result["result"]["ci95"]) == 2
+        assert not {"se","ci95"}.intersection(result["shown"])
+    assert u.for_data("kripp_interval", wide([[1,2],[None,2],[None,1]])) is None
+    assert u.for_data("percent_agreement", wide([[2,2],[1,1]])) is None

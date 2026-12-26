@@ -605,6 +605,11 @@ def versions():
 def run(method, data):
     result = compute(method, data)
     keep = validated_outputs(method)
+    from core import rater_uncertainty
+    if method in rater_uncertainty.METHODS and np.isfinite(result["estimate"]):
+        candidate = rater_uncertainty.for_data(method, data)
+        if candidate and abs(candidate["estimate"]-result["estimate"]) <= 1e-12:
+            result.update(se=candidate["se"], ci95=candidate["ci95"])
     # Evidence is output-specific: an unvalidated statistic must not leak via
     # the generic result display, even when it is a primary coefficient.
     # Metadata and plotting coordinates are not inferential results.
