@@ -54,7 +54,8 @@ def _refine_gpcm(model,x,t,se):
         if np.isfinite(h) and h>0:se[n]=1/np.sqrt(h)
     return t,se
 
-def person_scores(outcome,responses,*,method="EAP",identifiers=None):
+def person_scores(outcome,responses,*,method="EAP",identifiers=None,noninformative_mask_declared=False):
+    """Incomplete rows get EAPsum only if the caller declares the mask fixed and noninformative."""
     if method=="EAP":
         from core.irt_binary_persons import binary_person_abilities
         return binary_person_abilities(outcome,responses,identifiers)
@@ -76,7 +77,7 @@ def person_scores(outcome,responses,*,method="EAP",identifiers=None):
     ids=pd.Series(list(identifiers) if identifiers is not None else np.arange(1,len(x)+1))
     if len(ids)!=len(x) or ids.isna().any() or ids.duplicated().any():
         raise ValueError("Birey kimlikleri benzersiz ve satırlarla eşleşmelidir.")
-    if method=="EAPsum" and np.isnan(x).any():
+    if method=="EAPsum" and np.isnan(x).any() and noninformative_mask_declared is not True:
         raise ValueError("EAPsum için eksiksiz yanıt gerekir; farklı yöntem ikame edilmez.")
     count=np.isfinite(x).sum(1);rows=np.flatnonzero(count>0)
     theta=np.full(len(x),np.nan);uncertainty=theta.copy();residual=theta.copy()
@@ -85,14 +86,23 @@ def person_scores(outcome,responses,*,method="EAP",identifiers=None):
         import mirt
         xx=x[rows];api="ML" if method=="MLE" else method
         kwargs={"n_quadpts":241} if method=="EAPsum" else {"bounds":(-6.,6.)}
-        z=mirt.fscores(fit,xx,method=api,person_ids=ids.iloc[rows].tolist(),**kwargs)
-        t=np.asarray(z.theta,float).ravel().copy();se=np.asarray(z.standard_error,float).ravel().copy()
-        if t.shape!=(len(rows),) or se.shape!=t.shape or list(z.person_ids)!=ids.iloc[rows].tolist():
+        whole=np.isfinite(xx).all(1) if method=="EAPsum" else np.ones(len(rows),bool)
+        def native(level,**options):
+            t,se=np.full((2,len(rows)),np.nan);kept=[]
+            if whole.any():
+                z=mirt.fscores(fit,xx[whole],method=api,person_ids=ids.iloc[rows[whole]].tolist(),**options)
+                t[whole]=np.asarray(z.theta,float).ravel();se[whole]=np.asarray(z.standard_error,float).ravel();kept=list(z.person_ids)
+            if not whole.all():
+                from core.irt_masked_total import score_rows,STEPS
+                t[~whole],se[~whole]=score_rows(obj,outcome.model,xx[~whole],STEPS[level])
+            return t,se,kept
+        t,se,kept=native(0,**kwargs)
+        if t.shape!=(len(rows),) or se.shape!=t.shape or kept!=ids.iloc[rows[whole]].tolist():
             raise ValueError("Birey puanlama kimlik/satır sözleşmesi bozuldu.")
         good=np.isfinite(t);reason=np.full(len(rows),"Sonlu kestirim doğrulanamadı",object)
         if method=="EAPsum":
-            fine=mirt.fscores(fit,xx,method=api,n_quadpts=481)
-            delta=np.maximum(abs(t-np.asarray(fine.theta).ravel()),abs(se-np.asarray(fine.standard_error).ravel()))
+            ft,fse,_=native(1,n_quadpts=481)
+            delta=np.maximum(abs(t-ft),abs(se-fse))
             good&=delta<=1e-6;reason[delta>1e-6]="Posterior integrasyon denetimi geçmedi"
         else:
             if outcome.model=="GPCM" and method=="MAP":t,se=_refine_gpcm(obj,xx,t,se)
@@ -110,7 +120,8 @@ def person_scores(outcome,responses,*,method="EAP",identifiers=None):
                 extreme=(total==0)|(total==maximum);good&=~extreme;reason[extreme]="Uç ordinal örüntü: sonlu MLE yok"
         valid_se=np.isfinite(se)&(se>0)
         theta[rows[good]]=t[good];uncertainty[rows[good&valid_se]]=se[good&valid_se]
-        status[rows]=np.where(good,np.where(valid_se,"Hesaplandı; maddelere koşullu","Puan hesaplandı; belirsizlik doğrulanamadı"),reason)
+        done=np.where(whole,"Hesaplandı; maddelere koşullu","Hesaplandı; gözlenen form toplamına koşullu")
+        status[rows]=np.where(good,np.where(valid_se,done,"Puan hesaplandı; belirsizlik doğrulanamadı"),reason)
     terms={"MAP":"Ters log-posterior eğriliği; posterior SS/örnekleme SH değil",
            "MLE":"Gözlenen maddelerin beklenen Fisher bilgisine koşullu SH",
            "WLE":"Gözlenen maddelerin beklenen Fisher bilgisine koşullu SH; ağırlıklı eğrilik değil",
