@@ -10,6 +10,24 @@ import pandas as pd
 import streamlit as st
 
 import core.rater_reliability as R
+from ui.i18n import current, translate
+from ui.presentation import essential
+
+REDUCED = "Etkili serbestlik derecesi gözlenen uyuşmazlıklara bağlıdır. Yaklaşık p için Tip I hata doğrulanmadı."
+ZERO_ICC = "ICC hata varyansı sıfır veya sayısal olarak ayırt edilemiyor. F, p ve güven aralığı verilmez."
+PERM = "Kendall W için p, bağları koruyan 9999 permütasyondan hesaplandı. Ki-kare istatistiği ayrıca gösterilir."
+
+
+def _notice(out):
+    s = out["shown"]
+    if "reduced_support" in s:
+        return REDUCED
+    if "p_method" in s and "p" in s:
+        return PERM
+    if out["method"].startswith("icc_") and "estimate" in s and "F" not in out["result"]:
+        return ZERO_ICC
+    return None
+
 
 EX = Path(__file__).resolve().parents[1] / "examples/rater_reliability"
 REG = json.loads((EX / "registry.json").read_text(encoding="utf-8"))
@@ -26,7 +44,8 @@ def eligible(ids, status):
 
 
 def _csv(df):
-    return df.to_csv(index=False).encode("utf-8-sig")
+    from reports.irt_b14_report import spreadsheet_frame
+    return spreadsheet_frame(df).to_csv(index=False).encode("utf-8-sig")
 
 
 def _read(upload):
@@ -135,8 +154,12 @@ def _result_row(out):
     f = lambda v: "—" if v is None or not np.isfinite(v) else f"{v:.4f}"
     main = s.get("estimate", s.get("chi2", s.get("bias")))
     ci = s.get("ci95") or s.get("ci95_bias")
+    if ci and not np.isfinite(ci).all():
+        ci = None
     stat = (f"χ²({s['df']}) = {s['chi2']:.4f}" if "chi2" in s and "df" in s else
             f"F({s['df1']:.0f}, {s['df2']:.0f}) = {s['F']:.4f}" if "F" in s else f"z₀ = {s['z0']:.4f}" if "z0" in s else "—")
+    if "p_method" in s and "p" in s:
+        stat += " · " + translate("p için permütasyon")
     return {"Yöntem": m["name"], "Kısaltma": m["abbr"], "Değer": f(main), "SE": f(s.get("se")),
             "%95 GA": f"[{ci[0]:.4f}, {ci[1]:.4f}]" if ci else "—", "Test": stat, "p": f(s.get("p")),
             "Birim": out["n_units"], "Puanlayıcı": out["n_raters"], "Kanıt durumu": out["status"]}
@@ -176,6 +199,8 @@ def _docx(results, data, cfg):
         m = R.METHODS[out["method"]]; doc.add_heading(f"{m['name']} ({m['abbr']})", 2)
         doc.add_paragraph(f"Ölçme düzeyi: {m['level']}; puanlayıcı: {m['raters']}; tahminci: {m['formula']}; motor: {m['engine']}.")
         from ui.presentation import results_only
+        if _notice(out):
+            doc.add_paragraph(translate(_notice(out)), style="Caption")
         doc.add_paragraph(results_only(out["interpretation"]))   # same zero-theory rule as the screen
         doc.add_paragraph(f"Bilimsel kanıt durumu: {out['status']} (bağımsız referans: {m['reference']}).")
         if out["method"] == "bland_altman" and {"bias", "loa"} <= set(out["shown"]):
@@ -193,15 +218,19 @@ def _exports(results, data, cfg):
                                             for a, b in o["shown"].items() if a not in ("mean", "difference")}}
                             for k, o in results.items()])
     xbuf = io.BytesIO()
-    with pd.ExcelWriter(xbuf) as w:
-        t.to_excel(w, sheet_name="Bulgular", index=False); details.to_excel(w, sheet_name="Ayrinti", index=False)
-        pd.DataFrame([R.summary(data)]).to_excel(w, sheet_name="Veri_Yapisi", index=False)
+    from reports.irt_b14_report import spreadsheet_frame
+    with pd.ExcelWriter(xbuf, engine="openpyxl") as w:
+        for name, table in (("Bulgular", t), ("Ayrinti", details), ("Veri_Yapisi", pd.DataFrame([R.summary(data)]))):
+            spreadsheet_frame(table).to_excel(w, sheet_name=name, index=False)
     config = {"config": cfg, "methods": list(results), "source": st.session_state.get("rr_source"), "versions": R.versions(),
               "evidence": "validation/rater_reliability/evidence.json"}
     files = {"bulgular.csv": _csv(t), "ayrinti.csv": _csv(details), "bulgular.xlsx": xbuf.getvalue(),
              "rapor.docx": _docx(results, data, cfg), "analiz_yapilandirmasi.json": json.dumps(config, ensure_ascii=False, indent=1).encode()}
     if "bland_altman" in results and {"bias", "loa"} <= set(results["bland_altman"]["shown"]):
         files["bland_altman.png"] = _ba_png(results["bland_altman"])
+    if current() == "en":
+        from ui.i18n import export_bytes
+        files = {name: export_bytes(content, name, locale="en") for name, content in files.items()}
     zbuf = io.BytesIO()
     with zipfile.ZipFile(zbuf, "w", zipfile.ZIP_DEFLATED) as z:
         for name, b in files.items(): z.writestr(name, b)
@@ -209,9 +238,26 @@ def _exports(results, data, cfg):
     return files
 
 
+def _run_selected(methods, data):
+    done, failed = {}, {}
+    for method in methods:
+        try:
+            out = R.run(method, data)
+            if any(not np.isfinite(out["shown"][key]) for key in ("estimate", "chi2", "bias")
+                   if key in out["shown"]):
+                raise R.RaterDataError("Bu veri için katsayı tanımsızdır.")
+            done[method] = out
+        except R.RaterDataError as exc:
+            failed[method] = str(exc)
+        except (ValueError, ArithmeticError, AssertionError, np.linalg.LinAlgError):
+            failed[method] = "Sayısal hesaplama tamamlanamadı."
+    return done, failed
+
+
 def render():
     st.text("Ağırlıklı kappa sıralı kategori konumlarını kullanır. 1, 2 ve 5 puanları eşit aralıklı üç kategori sayılır.")
     st.header("Puanlayıcı Güvenirliği ve Uyum")
+    st.caption("Geniş veride yalnız gözlenen kategoriler kullanılır. AC2 sayısal puan uzaklıklarını kullanır.")
     st.caption("30 yöntem. Sayısal doğrulama: Python motorları bağımsız R referanslarıyla örnek verilerde uyumlu (Kanıt durumu). "
                "Bilimsel sertifika: 30/30 yöntem önkayıtlı simülasyon protokolünde (CERT_PROTOCOL.json, R-A1/R-A2) CERTIFIED; "
                "yalnız protokolün simülasyon tasarımları kapsamındadır, kullanıcı verisi için kanıt değildir.")
@@ -263,7 +309,8 @@ def render():
                 st.caption("Bu veri ve ayarlar için bu grupta uygun yöntem yok; puanlayıcı/birim sütunlarını veya ölçek düzeyini kontrol edin.")
     fp = hashlib.sha256(json.dumps([st.session_state.get("rr_source"), cfg, sorted(chosen)], default=str).encode()).hexdigest()
     if st.button("Seçili analizleri çalıştır", key="rr_run", type="primary", disabled=not chosen):
-        st.session_state["rr_results"] = {"fp": fp, "out": {m: R.run(m, data) for m in chosen}}
+        done, failed = _run_selected(chosen, data)
+        st.session_state["rr_results"] = {"fp": fp, "out": done, "failed": failed}
     saved = st.session_state.get("rr_results")
     if saved and saved["fp"] != fp:
         st.session_state.pop("rr_results"); saved = None             # stale result after data/selection change
@@ -271,9 +318,14 @@ def render():
         if not saved:
             st.info("Analiz seçip çalıştırın.")
         else:
-            st.dataframe(_results_table(saved["out"]), hide_index=True, use_container_width=True)
+            for m, reason in saved.get("failed", {}).items():
+                st.warning(essential(R.METHODS[m]["abbr"] + " — " + translate(reason)))
+            if saved["out"]:
+                st.dataframe(_results_table(saved["out"]), hide_index=True, use_container_width=True)
             for m, out in saved["out"].items():
                 meta = R.METHODS[m]
+                if _notice(out):
+                    st.info(essential(translate(_notice(out))))
                 from ui.presentation import results_only
                 st.markdown(f"**{meta['name']} ({meta['abbr']})** — {results_only(out['interpretation'])}")   # data statements only
                 st.caption(f"Amaç/model: {meta['formula']}. Düzey: {meta['level']}; puanlayıcı: {meta['raters']}; düzen: {meta['layout']}; "
@@ -282,8 +334,9 @@ def render():
                     if "ba_png" not in saved: saved["ba_png"] = _ba_png(out)   # same fp-keyed result -> same figure
                     st.image(saved["ba_png"], caption="Bland–Altman grafiği")
     with st.expander("9. Raporlar ve Dışa Aktarma", expanded=False):
-        if saved:
-            if "exports" not in saved:          # built once per fp-keyed result; reruns/tabs/downloads reuse the bytes
+        if saved and saved["out"]:
+            if saved.get("export_locale") != current() or "exports" not in saved:
+                saved["export_locale"] = current()
                 saved["exports"] = _exports(saved["out"], data, cfg)
             files = saved["exports"]
             cols = st.columns(3)

@@ -135,8 +135,14 @@ def test_structural_fail_closed_rules():
     nominal = load(next(x for x in REG["examples"] if x["method"] == "cohen_kappa"))
     assert not R.applicable("cohen_kappa_linear", nominal)[0] and not R.applicable("pearson", nominal)[0]
     single = R.from_wide(_frame(R1=[1, 2, 2, 3], R2=[1, 2, 3, 3]), "Birim_ID", ["R1", "R2"])
-    with pytest.raises(R.RaterDataError, match="tekil"):
-        R.compute("stuart_maxwell", single)
+    reduced = R.run("stuart_maxwell", single)
+    assert reduced["shown"]["df"] == 1 and reduced["shown"]["chi2"] == pytest.approx(1.)
+    assert "NO COVERAGE CERTIFICATION" in reduced["status"]
+    agree = R.from_wide(_frame(R1=[1, 2, 2, 3], R2=[1, 2, 2, 3]), "Birim_ID", ["R1", "R2"])
+    chain = R.from_wide(_frame(R1=[1, 3], R2=[2, 4]), "Birim_ID", ["R1", "R2"])
+    for method, bad in (("stuart_maxwell", agree), ("bhapkar", agree), ("bhapkar", chain)):
+        with pytest.raises(R.RaterDataError, match="tekil"):
+            R.compute(method, bad)
     const = R.from_wide(_frame(R1=[1, 1, 1], R2=[1, 1, 1]), "Birim_ID", ["R1", "R2"])
     out = R.run("cohen_kappa", const)
     assert not np.isfinite(out["result"]["estimate"]) and "tanımsız" in out["interpretation"]

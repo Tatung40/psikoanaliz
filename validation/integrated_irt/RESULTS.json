@@ -1,0 +1,393 @@
+{
+  "benchmark": {
+    "base": {
+      "fit": 2.046875,
+      "information": 86.140625,
+      "cpu": 92.859375,
+      "wall": 190.9611031999957,
+      "zip_bytes": 261871,
+      "LL": -21504.154751778042,
+      "score": 1.4218433837716777e-06,
+      "peakMiB": 148.26953125
+    },
+    "integrated": {
+      "fit": 7.75,
+      "information": 3.3125,
+      "cpu": 16.125,
+      "wall": 35.17644779999682,
+      "zip_bytes": 261887,
+      "LL": -21504.154751778042,
+      "score": 1.421952960606656e-06,
+      "peakMiB": 174.85546875
+    },
+    "standardized": 3.552038781673472e-06,
+    "ratio": 5.758720930232558
+  },
+  "profiles": {
+    "b2ML": {
+      "python": {
+        "LogLik": -6325.191798900606,
+        "Amaç": -6325.191798900606,
+        "KKT_N": 1.43512014241447e-14,
+        "Koşul": 41.64628764924055,
+        "Kararlılık": 1.5880148594626732e-08,
+        "Louis": 9.447841346534506e-12,
+        "Kestirim_yolu": "observed-binary-newton-louis-v1",
+        "Newton": 2,
+        "tag": "b2ML",
+        "shape": [
+          1200,
+          10
+        ],
+        "fit_information_cpu": 0.0625,
+        "sha256": "bfe8f7d79c605c508582a78bf6cddca83b5480652056e8977544c36bd22f0d38",
+        "cpu": 3.265625,
+        "wall": 8.998146799996903
+      },
+      "initial": {
+        "passed": false,
+        "error": "invalid 'length' argument"
+      },
+      "reference": {
+        "convergence": 0,
+        "score": 9.485879626191571e-12,
+        "parameter": 1.0327183552760744e-10,
+        "LL": 0,
+        "objective": 0,
+        "SE": 2.518809605334127e-10,
+        "covariance": 5.037618495101484e-10,
+        "EAP": 6.661338147750939e-15,
+        "SD": 4.9960036108132044e-15,
+        "passed": true
+      }
+    },
+    "b3MAP": {
+      "python": {
+        "LogLik": -22599.979710950352,
+        "Amaç": -22620.415875846826,
+        "KKT_N": 5.281400978773831e-10,
+        "Koşul": 4708.6925669852335,
+        "Kararlılık": 1.0633169666782478e-07,
+        "Louis": 1.879230693954941e-11,
+        "Kestirim_yolu": "observed-binary-newton-louis-v1",
+        "Newton": 5,
+        "tag": "b3MAP",
+        "shape": [
+          3000,
+          12
+        ],
+        "fit_information_cpu": 1.125,
+        "sha256": "9646070274403b0aeea6f3c25c3cb6e40d7dce1e963fb3d528b20dc893620968",
+        "cpu": 4.421875,
+        "wall": 11.72460339999816
+      },
+      "initial": {
+        "passed": false,
+        "error": "invalid 'length' argument"
+      },
+      "reference": {
+        "convergence": 0,
+        "score": 1.885692727891334e-11,
+        "parameter": 3.349247254536003e-08,
+        "LL": 8.631104719825089e-08,
+        "objective": 0,
+        "SE": 8.184566080426947e-08,
+        "covariance": 1.636913149710807e-07,
+        "EAP": 7.882583474838611e-15,
+        "SD": 5.662137425588298e-15,
+        "passed": true
+      }
+    },
+    "b4MAP": {
+      "python": {
+        "LogLik": -23279.625117196065,
+        "Amaç": -23281.573041286385,
+        "KKT_N": 1.2352847104472412e-10,
+        "Koşul": 18605.082526250033,
+        "Kararlılık": 1.0788392258791838e-06,
+        "Louis": 2.4851356420203216e-11,
+        "Kestirim_yolu": "observed-binary-newton-louis-v1",
+        "Newton": 2,
+        "tag": "b4MAP",
+        "shape": [
+          3000,
+          12
+        ],
+        "fit_information_cpu": 1.25,
+        "sha256": "4a3412d0b6d7050c7c9e222983fd892363901414dd2fe9d85e861d614af40b7a",
+        "cpu": 5.734375,
+        "wall": 15.656866400000581
+      },
+      "initial": {
+        "passed": false,
+        "error": "invalid 'length' argument"
+      },
+      "reference": {
+        "convergence": 0,
+        "score": 2.226820150497133e-11,
+        "parameter": 1.4815604298945573e-08,
+        "LL": 3.5837729228660464e-08,
+        "objective": 0,
+        "SE": 1.6659080781522562e-08,
+        "covariance": 3.331816115096691e-08,
+        "EAP": 7.66053886991358e-15,
+        "SD": 5.662137425588298e-15,
+        "passed": true
+      }
+    },
+    "c1ML": {
+      "python": {
+        "LogLik": -1870.36484181616,
+        "Amaç": -1870.36484181616,
+        "KKT_N": 2.318660723365826e-15,
+        "Koşul": 15.063497896941055,
+        "Kararlılık": 4.281202943527569e-09,
+        "Louis": 5.887641586650165e-12,
+        "Kestirim_yolu": "observed-binary-newton-louis-v1",
+        "Newton": 2,
+        "tag": "c1ML",
+        "shape": [
+          600,
+          7
+        ],
+        "fit_information_cpu": 0.546875,
+        "sha256": "0ca4dfae3cef2a49323b03da85215431c90fe4af54060ab364593c75cd284777",
+        "cpu": 1.265625,
+        "wall": 5.252685799998289
+      },
+      "initial": {
+        "passed": false,
+        "error": "invalid 'length' argument"
+      },
+      "reference": {
+        "convergence": 0,
+        "score": 7.383843002742294e-13,
+        "parameter": 1.311839525897085e-11,
+        "LL": 2.2737367544323206e-13,
+        "objective": 2.2737367544323206e-13,
+        "SE": 2.8580915412135255e-11,
+        "covariance": 9.137009156510259e-11,
+        "EAP": 7.327471962526033e-15,
+        "SD": 5.329070518200751e-15,
+        "passed": true
+      }
+    },
+    "f1MAP": {
+      "python": {
+        "LogLik": -979.343062670252,
+        "Amaç": -990.3813721074534,
+        "KKT_N": 5.329070518200751e-17,
+        "Koşul": 2.2645755578673756,
+        "Kararlılık": 2.5929293552526784e-10,
+        "Louis": 4.3618155140204774e-12,
+        "Kestirim_yolu": "observed-binary-newton-louis-v1",
+        "Newton": 2,
+        "tag": "f1MAP",
+        "shape": [
+          350,
+          6
+        ],
+        "fit_information_cpu": 0.03125,
+        "sha256": "632cdf3d58a976493702b7c952b3e3e6b03ae63f03b76e6d92673c26943133e9",
+        "cpu": 1.3125,
+        "wall": 5.358955199997581
+      },
+      "initial": {
+        "passed": false,
+        "error": "o$convergence == 0 is not TRUE"
+      },
+      "reference": null
+    },
+    "s2ML": {
+      "python": {
+        "LogLik": -4314.222811664406,
+        "Amaç": -4314.222811664406,
+        "KKT_N": 1.0069240800496344e-14,
+        "Koşul": 49.836015044203904,
+        "Kararlılık": 1.5816134876022128e-08,
+        "Louis": 1.66111630014841e-11,
+        "Kestirim_yolu": "observed-binary-newton-louis-v1",
+        "Newton": 2,
+        "tag": "s2ML",
+        "shape": [
+          700,
+          15
+        ],
+        "fit_information_cpu": 0.09375,
+        "sha256": "803c7d75924b2e802464bb56943418ea00cd36f5894af98f8802bf00ecd96bc8",
+        "cpu": 1.4375,
+        "wall": 5.662440599997353
+      },
+      "initial": {
+        "passed": false,
+        "error": "invalid 'length' argument"
+      },
+      "reference": {
+        "convergence": 0,
+        "score": 5.983869422505289e-12,
+        "parameter": 1.7074519575999147e-10,
+        "LL": 0,
+        "objective": 0,
+        "SE": 1.780309233367916e-10,
+        "covariance": 3.560616150317856e-10,
+        "EAP": 6.8833827526759706e-15,
+        "SD": 4.9960036108132044e-15,
+        "passed": true
+      }
+    },
+    "s3MAP": {
+      "python": {
+        "LogLik": -3323.103976321876,
+        "Amaç": -3334.003253755594,
+        "KKT_N": 2.084421524273239e-12,
+        "Koşul": 1230.8358945135417,
+        "Kararlılık": 5.189043993219927e-07,
+        "Louis": 2.241788265477535e-11,
+        "Kestirim_yolu": "observed-binary-newton-louis-v1",
+        "Newton": 2,
+        "tag": "s3MAP",
+        "shape": [
+          800,
+          9
+        ],
+        "fit_information_cpu": 0.4375,
+        "sha256": "73110a2d325a28c0a8e057928552e551242c2791957602a47d48e1a8bf8076a5",
+        "cpu": 1.921875,
+        "wall": 6.629612400000042
+      },
+      "initial": {
+        "passed": false,
+        "error": "invalid 'length' argument"
+      },
+      "reference": {
+        "convergence": 0,
+        "score": 2.0988788484999077e-12,
+        "parameter": 5.7090110416879725e-11,
+        "LL": 4.411049303598702e-11,
+        "objective": 4.547473508864641e-13,
+        "SE": 2.1730794941277054e-10,
+        "covariance": 4.3461576632295653e-10,
+        "EAP": 7.549516567451064e-15,
+        "SD": 5.551115123125783e-15,
+        "passed": true
+      }
+    },
+    "s4MAP": {
+      "python": {
+        "LogLik": -4083.8559990783942,
+        "Amaç": -4083.754089323542,
+        "KKT_N": 2.749311309724334e-10,
+        "Koşul": 2323.2942724342133,
+        "Kararlılık": 4.837141741965344e-07,
+        "Louis": 3.737426814903455e-11,
+        "Kestirim_yolu": "observed-binary-newton-louis-v1",
+        "Newton": 2,
+        "tag": "s4MAP",
+        "shape": [
+          1000,
+          8
+        ],
+        "fit_information_cpu": 1.1875,
+        "sha256": "606cf4f41bf1d2e98ac8727c850739468b3f39ff4dbfbbd09658f7b8ad6aa504",
+        "cpu": 3.171875,
+        "wall": 8.751662299997406
+      },
+      "initial": {
+        "passed": false,
+        "error": "invalid 'length' argument"
+      },
+      "reference": {
+        "convergence": 0,
+        "score": 1.4570868955843253e-12,
+        "parameter": 1.4815023208214484e-08,
+        "LL": 3.60246303898748e-08,
+        "objective": 4.547473508864641e-13,
+        "SE": 1.5872709813180563e-08,
+        "covariance": 3.17454193307202e-08,
+        "EAP": 7.105427357601002e-15,
+        "SD": 5.551115123125783e-15,
+        "passed": true
+      }
+    },
+    "x2ML": {
+      "python": {
+        "LogLik": -3492.154074104399,
+        "Amaç": -3492.154074104399,
+        "KKT_N": 7.968171035449708e-14,
+        "Koşul": 30.732523303433613,
+        "Kararlılık": 1.358158479809707e-08,
+        "Louis": 7.536516542242587e-12,
+        "Kestirim_yolu": "observed-binary-newton-louis-v1",
+        "Newton": 2,
+        "tag": "x2ML",
+        "shape": [
+          700,
+          9
+        ],
+        "fit_information_cpu": 0.0625,
+        "sha256": "f536844690b35c77dc3ffd47c91ca13903f52db917a08a15e69d31f5507a84d0",
+        "cpu": 5.796875,
+        "wall": 15.80769539999892
+      },
+      "initial": {
+        "passed": false,
+        "error": "invalid 'length' argument"
+      },
+      "reference": {
+        "convergence": 0,
+        "score": 1.478446959817679e-12,
+        "parameter": 5.426770144367765e-12,
+        "LL": 0,
+        "objective": 0,
+        "SE": 3.730660225187421e-11,
+        "covariance": 7.5480340942366e-11,
+        "EAP": 8.215650382226158e-15,
+        "SD": 5.551115123125783e-15,
+        "passed": true
+      }
+    },
+    "y2ML": {
+      "python": {
+        "LogLik": -2499.4728136032713,
+        "Amaç": -2499.4728136032713,
+        "KKT_N": 3.402524865017739e-13,
+        "Koşul": 35.671718719016596,
+        "Kararlılık": 1.0659393508757688e-08,
+        "Louis": 7.99066632954059e-12,
+        "Kestirim_yolu": "observed-binary-newton-louis-v1",
+        "Newton": 2,
+        "tag": "y2ML",
+        "shape": [
+          500,
+          9
+        ],
+        "fit_information_cpu": 0.078125,
+        "sha256": "1c78fbc684c7f5b0798e6046baa3749ee06e0be18ea33fd99e3d4afc8ebb6c0f",
+        "cpu": 5.90625,
+        "wall": 15.996317699995416
+      },
+      "initial": {
+        "passed": false,
+        "error": "invalid 'length' argument"
+      },
+      "reference": {
+        "convergence": 0,
+        "score": 6.792214400176359e-13,
+        "parameter": 1.2891021583527618e-11,
+        "LL": 9.094947017729282e-13,
+        "objective": 9.094947017729282e-13,
+        "SE": 4.0493164377153334e-11,
+        "covariance": 8.098613337725387e-11,
+        "EAP": 7.105427357601002e-15,
+        "SD": 4.9960036108132044e-15,
+        "passed": true
+      }
+    }
+  },
+  "diagnostics": "During startup - Warning messages:\n1: Setting LC_COLLATE=C.UTF-8 failed \n2: Setting LC_CTYPE=C.UTF-8 failed \n3: Setting LC_MONETARY=C.UTF-8 failed \n4: Setting LC_TIME=C.UTF-8 failed \n$method\n[1] \"MLE\"\n\n$rows\n[1] 8\n\n$maxima\n         V13          V14 \n3.613896e-10 4.737311e-11 \n\n$method\n[1] \"MAP\"\n\n$rows\n[1] 27\n\n$maxima\n         V13          V14 \n9.333914e-10 3.334451e-07 \n\n$tag\n[1] \"b2ML\"\n\n$derivative\n[1] 0\n\n$FD\n[1] 1.445671082844768e-10\n\n$M2\n[1] 37.4926813616589\n\n$reconstructed\n[1] 37.49268136165891\n\n$analytic\n[1] 37.49268136165891\n\n$tag\n[1] \"b3MAP\"\n\n$derivative\n[1] 3.172954822258251\n\n$FD\n[1] 4.58254545421255e-11\n\n$M2\n[1] 44.5034587011368\n\n$reconstructed\n[1] 44.50345870113564\n\n$analytic\n[1] 47.64200282072376\n\n$tag\n[1] \"b4MAP\"\n\n$derivative\n[1] 3.1189113769577\n\n$FD\n[1] 1.069995203550889e-10\n\n$M2\n[1] 26.1068943063982\n\n$reconstructed\n[1] 26.10689430618136\n\n$analytic\n[1] 24.88254442955033\n\n",
+  "links": "During startup - Warning messages:\n1: Setting LC_COLLATE=C.UTF-8 failed \n2: Setting LC_CTYPE=C.UTF-8 failed \n3: Setting LC_MONETARY=C.UTF-8 failed \n4: Setting LC_TIME=C.UTF-8 failed \nWarning message:\npackage 'equateIRT' was built under R version 4.6.2 \n[[1]]\n[1] \"Haebara\"\n\n[[2]]\n[1] 0\n\n[[3]]\n[1] 0.882803635616263\n\n[[4]]\n[1] 0.00217406700390884\n\n[[5]]\n                     A                    B\nA 0.003862121472967238 0.000506200731218055\nB 0.000506200731218054 0.004676332410787893\n\n[[1]]\n[1] \"Stocking-Lord\"\n\n[[2]]\n[1] 0\n\n[[3]]\n[1] 0.893669377273227\n\n[[4]]\n[1] 0.0202831086171668\n\n[[5]]\n                     A                    B\nA 0.004030111818472223 0.000541127880610024\nB 0.000541127880610023 0.004764355910829117\n\nHaebara 5.039768602443928e-10 1.0788168136599552e-09 2.157633703388409e-09 1.1611240278725649e-10 0.30968996442158564 0.309689965147205\nStocking-Lord 1.9304337642300773e-10 5.057543273068177e-10 1.0115085633617348e-09 1.5885715451301111e-10 1.9807483705442333 1.980748369223651\n",
+  "setup_error": "c1ML {\"passed\":false,\"error\":\"invalid 'length' argument\"} \nf1MAP {\"passed\":false,\"error\":\"o$convergence == 0 is not TRUE\"} \ns2ML {\"passed\":false,\"error\":\"invalid 'length' argument\"} \ns3MAP {\"passed\":false,\"error\":\"invalid 'length' argument\"} \ns4MAP {\"passed\":false,\"error\":\"invalid 'length' argument\"} \nb2ML {\"passed\":false,\"error\":\"invalid 'length' argument\"} \nb3MAP {\"passed\":false,\"error\":\"invalid 'length' argument\"} \nb4MAP {\"passed\":false,\"error\":\"invalid 'length' argument\"} \nx2ML {\"passed\":false,\"error\":\"invalid 'length' argument\"} \ny2ML {\"passed\":false,\"error\":\"invalid 'length' argument\"} \n   user  system elapsed \n  56.14    6.70  137.72 \n",
+  "postprocessing": "During startup - Warning messages:\n1: Setting LC_COLLATE=C.UTF-8 failed \n2: Setting LC_CTYPE=C.UTF-8 failed \n3: Setting LC_MONETARY=C.UTF-8 failed \n4: Setting LC_TIME=C.UTF-8 failed \nc1ML {\"convergence\":0,\"score\":7.3838430027422945e-13,\"parameter\":1.311839525897085e-11,\"LL\":2.2737367544323206e-13,\"objective\":2.2737367544323206e-13,\"SE\":2.8580915412135255e-11,\"covariance\":9.1370091565102586e-11,\"EAP\":7.3274719625260332e-15,\"SD\":5.3290705182007514e-15,\"passed\":true} \ns2ML {\"convergence\":0,\"score\":5.9838694225052888e-12,\"parameter\":1.7074519575999147e-10,\"LL\":0,\"objective\":0,\"SE\":1.780309233367916e-10,\"covariance\":3.5606161503178562e-10,\"EAP\":6.8833827526759706e-15,\"SD\":4.9960036108132044e-15,\"passed\":true} \ns3MAP {\"convergence\":0,\"score\":2.0988788484999077e-12,\"parameter\":5.7090110416879725e-11,\"LL\":4.411049303598702e-11,\"objective\":4.5474735088646412e-13,\"SE\":2.1730794941277054e-10,\"covariance\":4.3461576632295653e-10,\"EAP\":7.5495165674510645e-15,\"SD\":5.5511151231257827e-15,\"passed\":true} \ns4MAP {\"convergence\":0,\"score\":1.4570868955843253e-12,\"parameter\":1.4815023208214484e-08,\"LL\":3.6024630389874801e-08,\"objective\":4.5474735088646412e-13,\"SE\":1.5872709813180563e-08,\"covariance\":3.1745419330720198e-08,\"EAP\":7.1054273576010019e-15,\"SD\":5.5511151231257827e-15,\"passed\":true} \nb2ML {\"convergence\":0,\"score\":9.4858796261915712e-12,\"parameter\":1.0327183552760744e-10,\"LL\":0,\"objective\":0,\"SE\":2.5188096053341269e-10,\"covariance\":5.0376184951014839e-10,\"EAP\":6.6613381477509392e-15,\"SD\":4.9960036108132044e-15,\"passed\":true} \nb3MAP {\"convergence\":0,\"score\":1.8856927278913341e-11,\"parameter\":3.349247254536003e-08,\"LL\":8.631104719825089e-08,\"objective\":0,\"SE\":8.1845660804269471e-08,\"covariance\":1.6369131497108069e-07,\"EAP\":7.8825834748386114e-15,\"SD\":5.6621374255882984e-15,\"passed\":true} \nb4MAP {\"convergence\":0,\"score\":2.226820150497133e-11,\"parameter\":1.4815604298945573e-08,\"LL\":3.5837729228660464e-08,\"objective\":0,\"SE\":1.6659080781522562e-08,\"covariance\":3.331816115096691e-08,\"EAP\":7.6605388699135801e-15,\"SD\":5.6621374255882984e-15,\"passed\":true} \nx2ML {\"convergence\":0,\"score\":1.4784469598176789e-12,\"parameter\":5.4267701443677652e-12,\"LL\":0,\"objective\":0,\"SE\":3.730660225187421e-11,\"covariance\":7.5480340942366001e-11,\"EAP\":8.2156503822261584e-15,\"SD\":5.5511151231257827e-15,\"passed\":true} \ny2ML {\"convergence\":0,\"score\":6.792214400176359e-13,\"parameter\":1.2891021583527618e-11,\"LL\":9.0949470177292824e-13,\"objective\":9.0949470177292824e-13,\"SE\":4.0493164377153334e-11,\"covariance\":8.0986133377253871e-11,\"EAP\":7.1054273576010019e-15,\"SD\":4.9960036108132044e-15,\"passed\":true} \n   user  system elapsed \n   1.69    0.11   11.85 \n",
+  "supplied_confirmation": "During startup - Warning messages:\n1: Setting LC_COLLATE=C.UTF-8 failed \n2: Setting LC_CTYPE=C.UTF-8 failed \n3: Setting LC_MONETARY=C.UTF-8 failed \n4: Setting LC_TIME=C.UTF-8 failed \nc1ML ref score/N 7.4e-13 | parameters 1.3e-11 | SE rel 1.4e-08 | std cov 2.8e-08 | EAP 7.3e-15 SD 5.3e-15 \nf1MAP ref score/N 3.1e-12 | parameters 2.3e-11 | SE rel 1.6e-10 | std cov 3.1e-10 | EAP 6.8e-15 SD 5.6e-15 \ns2ML ref score/N 6e-12 | parameters 1.7e-10 | SE rel 3.2e-08 | std cov 6.3e-08 | EAP 6.9e-15 SD 5e-15 \ns3MAP ref score/N 1e-12 | parameters 5.7e-11 | SE rel 1.3e-07 | std cov 2.5e-07 | EAP 7.3e-15 SD 5.6e-15 \ns4MAP ref score/N 1.5e-12 | parameters 1.5e-08 | SE rel 9.8e-07 | std cov 2e-06 | EAP 7e-15 SD 5.6e-15 \n",
+  "dp": "During startup - Warning messages:\n1: Setting LC_COLLATE=C.UTF-8 failed \n2: Setting LC_CTYPE=C.UTF-8 failed \n3: Setting LC_MONETARY=C.UTF-8 failed \n4: Setting LC_TIME=C.UTF-8 failed \nLoading required package: stats4\nLoading required package: lattice\n     theta       mirt     numeric  P_times_Q\n[1,]    -3 0.19083429 0.006699044 0.19083429\n[2,]    -1 0.22676856 0.084885194 0.22676856\n[3,]     0 0.24890071 0.176252784 0.24890071\n[4,]     1 0.16979089 0.154125231 0.16979089\n[5,]     3 0.01776783 0.017658681 0.01776783\n"
+}

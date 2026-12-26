@@ -18,6 +18,8 @@ def eligible_packet(outcome):
  fixed=outcome.model=="1PL"and isinstance(outcome.fit.model,OneParameterLogistic)
  return bool(outcome.estimation=="ML"and outcome.solver_settings==dict(max_iter=1000,tol=1e-8,n_quadpts=61)and((fixed and(outcome.n_persons,outcome.n_items)==(500,10))or(outcome.model=="2PL"and outcome.n_items==12 and outcome.n_persons in(800,1200))or(outcome.model=="3PL"and(outcome.n_persons,outcome.n_items)==(6000,8))))
 def sampling_packet(outcome,responses,item_names):
+ if getattr(outcome,"numeric_binding",None) is not None:
+  return _precision_packet(outcome,responses,item_names)
  if outcome.model in("GRM","GPCM"):return _poly_sampling_packet(outcome,responses,item_names)
  if outcome.model=="PCM":return _pcm_sampling_packet(outcome,responses,item_names)
  from mirt.results.fit_result import FitResult
@@ -50,6 +52,8 @@ def _validated_link(form_x,form_y,method,*,independent_forms_declared=False):
  from validation.mega_scientific_closure.link_kernel import covariance,forms
  from core.equating_irt import gauss_normal,tcc
  if independent_forms_declared is not True:raise ValueError("Kohortların bağımsızlığı açıkça belirtilmeli; bağımlı formlar için çapraz kovaryans referansı gerekir.")
+ if any(p.get("schema")==PRECISION for p in (form_x,form_y)):
+  return _precision_link(form_x,form_y,method)
  if any(p.get("model")in("GRM","GPCM")for p in(form_x,form_y)):return _poly_link(form_x,form_y,method)
  if any(p.get("model")=="PCM"for p in(form_x,form_y)):return _pcm_link(form_x,form_y,method)
  for p in(form_x,form_y):
@@ -58,6 +62,12 @@ def _validated_link(form_x,form_y,method,*,independent_forms_declared=False):
  if form_x["model"]!=form_y["model"]or form_x["items"]!=form_y["items"]or form_x["response_sha256"]==form_y["response_sha256"]:raise ValueError("Aynı madde sırası, model ve bağımsız iki ayrı form gerekir.")
  case=form_x["model"];ref=json.loads((ROOT/ASSETS[10 if case=="3PL"else 0]).read_text())["models"].get(case,{}).get("methods",{}).get(method,{})
  if not ref.get("passed")or not all(ref.get("gates",{}).values()):raise ValueError("Bu bağlantılama belirsizliği için R kapıları geçmedi.")
+ return _binary_result(form_x,form_y,method,case)
+
+
+def _binary_result(form_x,form_y,method,case):
+ from validation.mega_scientific_closure.link_kernel import covariance,forms
+ from core.equating_irt import gauss_normal,tcc
  fixed=case=="1PL_fixed";three=case=="3PL";J=form_x["J"];z=covariance(form_x["center"],form_y["center"],form_x["covariance"],form_y["covariance"],J,method,fixed=fixed,three=three)
  C=z["covariance"];table=pd.DataFrame([dict(A=z["A"],B=z["B"],SE_A=np.sqrt(C[0,0]),SE_B=np.sqrt(C[1,1]),Cov_AB=C[0,1])]);t,w=gauss_normal(30)
  X=forms(form_x["center"],J,fixed,three);Y=forms(form_y["center"],J,fixed,three);moved=[i.to_base(z["A"],z["B"])for i in X]
@@ -166,7 +176,7 @@ def _poly_sampling_packet(outcome,responses,item_names):
 
 def _poly_link(form_x,form_y,method):
  from core.equating_irt import Item,gauss_normal,tcc
- from core.irt_polytomous_link_kernel import solve
+ from core.polytomous_link_newton import solve
  family=form_x.get("model");proof=_poly_proof(family)
  if method not in("haebara","stocking-lord"):raise ValueError("Yalnız doğrulanmış Haebara veya Stocking–Lord kullanılabilir.")
  proofhash=hashlib.sha256((ROOT/POLY_ASSETS[0 if family=="GRM"else 1]).read_bytes()).hexdigest()
@@ -187,5 +197,59 @@ def _poly_link(form_x,form_y,method):
 def link(form_x,form_y,method,*,independent_forms_declared=False):
  """Keep original form/R/runtime gates before any conditional region derivation."""
  result=_validated_link(form_x,form_y,method,independent_forms_declared=independent_forms_declared)
+ if form_x.get("schema")==PRECISION:return result
  from core.conditional_link_regions import add_link_region
  return add_link_region(result)
+
+PRECISION = "psikoanaliz-2PL-ML-joint-newton-1"
+
+
+def _precision_packet(outcome, responses, item_names):
+    from core.irt_observed_binary import verified, vector
+    x = np.asarray(responses, float)
+    names = list(map(str, item_names))
+    if (outcome.masked_profile.get("natural") or verified(outcome, x, names) != "2PL" or outcome.estimation != "ML"
+            or x.shape not in ((700, 9), (500, 9)) or not np.isfinite(x).all()):
+        raise ValueError("Tam ortak ML kovaryansı bu profil için doğrulanmadı.")
+    buf, review = outcome.numeric_review
+    packet = dict(schema=PRECISION, model="2PL", N=len(x), J=9, items=names,
+                  center=vector(outcome.fit.model, "2PL").tolist(),
+                  covariance=np.frombuffer(buf).reshape(18,18).tolist(),
+                  diagnostics=dict(review), settings=dict(outcome.solver_settings),
+                  estimation="ML", latent_mean=0., latent_variance=1.,
+                  response_sha256=hashlib.sha256(x.tobytes()).hexdigest())
+    packet["sha256"] = _digest(packet)
+    return packet
+
+
+def _precision_link(x, y, method):
+    from core.irt_observed_binary import SETTINGS, VERSION
+    from validation.mega_scientific_closure.link_kernel import gradient
+    error = "Değiştirilmiş veya kapsam dışı ML paketi."
+    if (method not in ("haebara","stocking-lord") or x["items"] != y["items"]
+            or (x["N"], y["N"]) != (700, 500) or x["response_sha256"] == y["response_sha256"]):
+        raise ValueError(error)
+    for p in (x,y):
+        d = p["diagnostics"]
+        v = np.asarray(p["center"], float)
+        if (p["schema"] != PRECISION or p["sha256"] != _digest(p) or p["model"] != "2PL"
+                or p["estimation"] != "ML" or p["latent_mean"] != 0 or p["latent_variance"] != 1
+                or p["settings"] != dict(SETTINGS,solver=VERSION) or p["J"] != 9
+                or len(p["items"]) != 9 or len(set(p["items"])) != 9 or v.shape != (18,)
+                or not np.isfinite(list(d.values())).all() or d["objective"] != d["logLik"]
+                or not (0<=d["score"]<=1e-9 and 1<=d["condition"]<=1e8
+                        and 0<=d["stability"]<=.001 and 0<=d["identity"]<=.001)
+                or not ((v[:9]>.1001).all() and (v[:9]<4.9999).all() and (abs(v[9:])<5.9999).all())):
+            raise ValueError(error)
+    proof=json.loads((ROOT/ASSETS[0]).read_text())["models"]["2PL"]["methods"][method]
+    if not proof.get("passed") or not proof.get("gates") or not all(proof["gates"].values()):
+        raise ValueError(error)
+    result=_binary_result(x,y,method,"2PL")
+    v=np.array([result["meta"]["B"],result["meta"]["A"]])
+    def g(u):
+        return gradient(u,x["center"],y["center"],9,method,False,False)
+    for step in (1e-5,5e-6):
+        H=np.column_stack([(g(v+h)-g(v-h))/(2*step) for h in step*np.eye(2)])
+        if not np.linalg.eigvalsh((H+H.T)/2)[0]>0:
+            raise ValueError(error)
+    return result

@@ -55,11 +55,40 @@ diag <- list(converged=converged, singular=lme4::isSingular(fit,tol=1e-4),
              boundary_components=as.list(variance$source[variance$Variance <= .Machine$double.eps]),
              intercept=as.numeric(lme4::fixef(fit)[1]), logLik=as.numeric(logLik(fit)),
              AIC=AIC(fit), BIC=BIC(fit), observations=nrow(d), REML=TRUE,
+             intercept_variance=if(!structured) as.numeric(stats::vcov(fit)[1,1]) else NULL,
              fixed_rank=qr(lme4::getME(fit,'X'))$rank,
              formula=paste(deparse(formula),collapse=''),
              versions=list(R=R.version.string,lme4=as.character(packageVersion('lme4')),
                            lme4_DESCRIPTION=utils::packageDescription('lme4')$Version,
                            Matrix=as.character(packageVersion('Matrix')),jsonlite=as.character(packageVersion('jsonlite'))))
+# Do not supersede a refusal in the registered 8-person audit.
+registered <- design=="p x (i:r)" && nrow(d) %in% c(93,96) &&
+  nlevels(d$p)==8 && nlevels(d$i)==12 && nlevels(d$r)==3
+face <- function() {
+  if (any(info$conv$opt!=0) || any(!grepl("boundary .*singular",messages)))
+    stop("Full fit optimizer failure")
+  labels <- vapply(names(lme4::getME(fit,"cnms")),component_name,"")
+  zero <- unname(labels[abs(lme4::getME(fit,"theta")) < 1e-4])
+  keep <- setdiff(terms,zero)
+  if (!length(zero) || !"p" %in% keep) stop("No eligible variance face")
+  reduced <- as.formula(paste("score ~ 1 +",paste0("(1|",keep,")",collapse=" + ")))
+  red <- lme4::lmer(reduced, data=d, REML=TRUE,
+    control=lme4::lmerControl(optimizer="bobyqa",calc.derivs=TRUE,optCtrl=list(maxfun=100000)))
+  opt <- red@optinfo
+  eig <- eigen(opt$derivs$Hessian,symmetric=TRUE,only.values=TRUE)$values
+  stopifnot(!length(opt$conv$lme4$messages), !any(opt$conv$opt!=0),
+            !lme4::isSingular(red,tol=1e-4), all(is.finite(eig)), min(eig)>0,
+            max(eig)/min(eig)<=1e8, length(opt$derivs$gradient)==length(keep),
+            max(abs(opt$derivs$gradient))/nrow(d)<=1e-5)
+  v <- as.data.frame(lme4::VarCorr(red))
+  value <- setNames(numeric(length(terms)+1L), c(terms,residual_name))
+  value[vapply(as.character(v$grp),component_name,"")] <- v$vcov
+  list(regular=TRUE, zero=as.list(zero), variance=as.list(value),
+       logLik=as.numeric(logLik(red)), intercept=as.numeric(lme4::fixef(red)[1]),
+       intercept_variance=as.numeric(stats::vcov(red)[1,1]))
+}
+if (diag$singular && !structured && !registered)
+  diag$face <- tryCatch(face(),error=function(e) list(regular=FALSE,reason=conditionMessage(e)))
 jsonlite::write_json(diag,file.path(args[3],'diagnostics.json'),auto_unbox=TRUE,pretty=TRUE,na='null',digits=16)
 re <- lme4::ranef(fit,condVar=TRUE)
 rr <- do.call(rbind,lapply(names(re),function(g) {
