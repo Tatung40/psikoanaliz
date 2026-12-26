@@ -121,6 +121,10 @@ def score_rows(obj, model, responses, step):
     for j, v in enumerate(category_log_probabilities(model, slopes, locations, categories, probe)):
         if not np.allclose(np.exp(v), obj.probability(probe[:, None], item_idx=j)[:, :v.shape[1]], rtol=0, atol=1e-12):
             raise ValueError("Item parameterisation differs from the fitted model.")
+    return rows_by_total(model, slopes, locations, categories, x, step)
+
+
+def rows_by_total(model, slopes, locations, categories, x, step):
     mean = np.empty(len(x)); sd = mean.copy(); observed = np.isfinite(x)
     masks, group = np.unique(observed, axis=0, return_inverse=True); group = np.ravel(group)
     for g, mask in enumerate(masks):

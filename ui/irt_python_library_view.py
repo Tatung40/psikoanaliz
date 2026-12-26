@@ -42,6 +42,11 @@ def _person_table(saved, responses, model, identifiers=None, method='EAP', *, sc
     if model=='NRM' and method=='EAPsum':
         from core.irt_nominal_total import fingerprint
         key+=('nominal-weighted-total',fingerprint(),repr(np.asarray(score_weights).tolist()),repr(list(identifiers)if identifiers is not None else None),hashlib.sha256(np.asarray(responses,float).tobytes()).hexdigest())
+    options=saved.get('person_options') or {}  # opt-in choices of this page; shared by every person export
+    if options.get('mask_declared'):key+=('mask-declared',)
+    if options.get('modes'):
+        from core.irt_person_modes import VERSION as modes_version
+        key+=(modes_version,)
     cache=st.session_state.setdefault('python_mirt_person_scores',{})
     sources=st.session_state.setdefault('python_mirt_person_score_sources',{})
     from core.reproducible import _ACTIVE
@@ -77,7 +82,10 @@ def _person_table(saved, responses, model, identifiers=None, method='EAP', *, sc
         elif module=='core.irt_polytomous_methods' and completed:
             module='core.irt_polytomous_modal_completion'
         people=public_call(module,'person_scores',saved['outcome'],responses,
-                          method=method,identifiers=identifiers)
+                          method=method,identifiers=identifiers,**(dict(noninformative_mask_declared=True) if options.get('mask_declared') else {}))
+    if options.get('modes'):
+        from core.reproducible import public_call
+        people=public_call('core.irt_person_modes','attach',people,saved['outcome'],responses,method)
     cache[key]=people
     sources[key]=(current,())
     return people
@@ -185,6 +193,8 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
         origin=1 if minimum==1 else 0
         inferred=int(maximum)-origin+1 if pd.notna(maximum) and np.isfinite(maximum) else 3
         categories=int(st.number_input('Kategori sayısı',min_value=3,max_value=20,value=max(3,min(20,inferred)),step=1,key=f'python_mirt_categories_{model}'))
+    from ui.irt_person_options import controls as person_controls
+    person_options=person_controls(model,person_method,bool(cols) and bool(data[cols].isna().any().any()),model)
     from ui.missing_advisor_view import panel as missing_panel
     if model in ('GRM','PCM','GPCM','NRM') and cols and data[cols].isna().any().any():
         st.info("Eksik yanıtlarda yalnız doğrulanmış ML profili kullanılabilir. Olabilirlik gözlenen yanıtlardan hesaplanır. Atama yapılmaz. Eksikliğin göz ardı edilebilir olduğu varsayılır.")
@@ -308,6 +318,7 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
         except Exception as e:
             saved=None;st.error(f'Kestirim yapılamadı: {e}')
     if saved is None:return
+    saved['person_options']=person_options
     record_displayed(saved['outcome'])
     if getattr(saved['outcome'],'numeric_binding',None) is not None:
         ids=data[id_col].tolist() if id_col in data else None
@@ -392,6 +403,7 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
         if model=='1PL':report.metadata['1PL tanımlaması']='Ortak a' if common_discrimination else 'Sabit a = 1'
     if model in ('GRM','PCM','GPCM','NRM'):
         report.metadata['Birey kestirimi']=person_method
+        if person_options.get('mask_declared'):report.metadata['Eksiklik beyanı']='Gözlenen toplam puan biliniyorken eksik yanıt deseni yeteneğe bağlı değil (kullanıcı beyanı)'
     if _additional_map(saved['outcome']):
         report.metadata['Klasik ML model seçimi']='KAPALI (MAP)'
         report.metadata['Madde önseli']='b ~ N(0,2)' if model=='1PL' and not common_discrimination else 'a ~ LogNormal(0,.5); b düz kutu önseli'
@@ -895,6 +907,7 @@ def _numeric_outputs(saved,x,cols,ids,outputs,method):
     verified(out,values,cols)
     meta=dict(Model=out.model,N=len(x),Madde=len(cols),Kestirim=out.estimation,
               LogLik=out.fit.log_likelihood,Yakınsama=out.fit.converged,**out.solver_settings)
+    if (saved.get('person_options') or {}).get('mask_declared'):meta['Eksiklik beyanı']='Gözlenen toplam puan biliniyorken eksik yanıt deseni yeteneğe bağlı değil (kullanıcı beyanı)'
     params=(python_mirt_binary_parameters(out.fit,model=out.model,item_names=list(cols)) if out.model in BINARY
             else parameter_table(out.fit,out.model,list(map(str,cols)),saved["key"][4]))
     report=LibraryReport(out.model,meta,parameters=params)
@@ -912,7 +925,7 @@ def _numeric_outputs(saved,x,cols,ids,outputs,method):
             try:
                 people=_display_scores(saved,x,out.model,ids,method)
             except (ValueError,TypeError,KeyError) as exc:
-                st.warning(str(exc))
+                st.warning(essential(str(exc)))
             if people is not None:
                 st.dataframe(people,hide_index=True)
         else:

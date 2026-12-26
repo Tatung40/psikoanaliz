@@ -38,19 +38,25 @@ def _analyse(frame, identification, points, with_lr):
     return out
 
 
-def _selected_persons(req, method, identifiers, conditional_intervals=False):
+def _selected_persons(req, method, identifiers, conditional_intervals=False, mask_declared=False, modes=False):
     """Session-owned cache of actual postprocessing producers; never item fitting."""
     from core import reproducible as capture
     from core.irt_rsm_person_methods import SCORING_VERSION
     cache = req.setdefault("conditional_person_cache", {})
     identity = tuple(identifiers) if identifiers is not None else None
-    key = (method, SCORING_VERSION, identity, conditional_intervals)
+    key = (method, SCORING_VERSION, identity, conditional_intervals, mask_declared, modes)
     entry = cache.get(key)
     if entry is not None and capture.restore_cached_producer(entry["table"], entry["producer"]):
         return entry["table"]
-    table = capture.public_call("core.irt_rsm_person_methods", "person_scores",
-                                req["result"].get("person_fit", req["result"]["fit"]), method=method, identifiers=identifiers,
-                                conditional_intervals=conditional_intervals, known_items_declared=conditional_intervals)
+    fit = req["result"].get("person_fit", req["result"]["fit"])
+    if method == "EAP + WLE":
+        table = req["result"]["persons"]
+    else:
+        table = capture.public_call("core.irt_rsm_person_methods", "person_scores", fit, method=method, identifiers=identifiers,
+                                    conditional_intervals=conditional_intervals, known_items_declared=conditional_intervals,
+                                    **({"noninformative_mask_declared": True} if mask_declared else {}))
+    if modes:
+        table = capture.public_call("core.irt_person_modes", "attach", table, fit, None, "WLE" if method == "EAP + WLE" else method)
     cache[key] = dict(table=table, producer=capture._ACTIVE.get())
     return table
 
@@ -99,6 +105,9 @@ def render(data, item_cols=(), id_col=None, group_col=None):
         from core.irt_rsm_person_methods import supported_methods
         person_method = st.radio("Birey Yetenek Kestirimi", ["EAP + WLE", *supported_methods()],
                                  horizontal=True, key="rsm_person_method")
+        from ui.irt_person_options import controls as person_controls
+        person_options = person_controls("RSM", "WLE" if person_method == "EAP + WLE" else person_method,
+                                         bool(cols) and bool(data[cols].isna().any().any()), "RSM")
         if st.button("▶️ RSM analizini başlat", type="primary", key="rsm_run"):
             try:
                 if len(cols) < 2:
@@ -139,13 +148,13 @@ def render(data, item_cols=(), id_col=None, group_col=None):
         return
     f, pers, ifit = res["fit"], res["persons"], res["item_fit"]
     person_error = None
-    if person_method != "EAP + WLE":
+    if person_method != "EAP + WLE" or person_options.get("modes"):
         try:
             identifiers = data[id_col].tolist() if id_col in data.columns else None
             conditional_intervals = person_method=="MLE" and st.checkbox(
                 "Known frozen items: show asymptotic MLE intervals (item-estimation uncertainty excluded)",
                 value=False,key="rsm_known_item_mle_intervals")
-            pers = _selected_persons(req, person_method, identifiers, conditional_intervals)
+            pers = _selected_persons(req, person_method, identifiers, conditional_intervals, **person_options)
             if pers.attrs.get("conditional_inference"):st.caption(pers.attrs["conditional_inference"])
         except (ValueError, TypeError) as exc:
             person_error = str(exc)
@@ -255,7 +264,7 @@ def render(data, item_cols=(), id_col=None, group_col=None):
     with tabs[6]:
         if "base_metadata" not in req:
             req["base_metadata"] = metadata(f, req["ident"], req["points"], len(data))
-        meta = pd.concat([req["base_metadata"], pd.DataFrame([("Birey kestirimi", person_method)],
+        meta = pd.concat([req["base_metadata"], pd.DataFrame([("Birey kestirimi", person_method)] + ([("Eksiklik beyanı", "Gözlenen toplam puan biliniyorken eksik yanıt deseni yeteneğe bağlı değil (kullanıcı beyanı)")] if person_options.get("mask_declared") else []),
                          columns=["Alan", "Değer"])], ignore_index=True)
         sheets = {"Meta": meta, "Madde konumları": tables["items"], "Ortak adımlar": tables["steps"],
                   "Örtük dağılım": tables["latent"], "Madde uyumu": ifit, "Kişiler": pers}

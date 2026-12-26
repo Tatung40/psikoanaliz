@@ -118,9 +118,19 @@ def person_scores(outcome,responses,*,method="EAP",identifiers=None,noninformati
             if method=="MLE" and outcome.model!="NRM":
                 total=np.nansum(xx,1);maximum=np.sum(np.where(np.isfinite(xx),cats-1,0),axis=1)
                 extreme=(total==0)|(total==maximum);good&=~extreme;reason[extreme]="Uç ordinal örüntü: sonlu MLE yok"
+        exact={}
+        if method!="EAPsum":
+            from core.irt_person_modes import without_floor
+            exact=without_floor(outcome,xx,t,method)      # the library floors category probabilities at 1e-10
+            for i,q in exact.items():
+                good[i]=q["status"] in ("finite","certified","highest")
+                if good[i]:t[i],se[i],residual[rows[i]]=q["theta"],q["SE"],q.get("score",0.)
+                elif not reason[i].startswith("Uç"):reason[i]="Kesin olabilirlikte arama sınırları içinde doğrulanmış çözüm yok; puan bastırıldı"
         valid_se=np.isfinite(se)&(se>0)
         theta[rows[good]]=t[good];uncertainty[rows[good&valid_se]]=se[good&valid_se]
         done=np.where(whole,"Hesaplandı; maddelere koşullu","Hesaplandı; gözlenen form toplamına koşullu")
+        done=done.astype(object)
+        done[list(exact)]="Hesaplandı; maddelere koşullu (olasılık tabanı olmadan)"
         status[rows]=np.where(good,np.where(valid_se,done,"Puan hesaplandı; belirsizlik doğrulanamadı"),reason)
     terms={"MAP":"Ters log-posterior eğriliği; posterior SS/örnekleme SH değil",
            "MLE":"Gözlenen maddelerin beklenen Fisher bilgisine koşullu SH",

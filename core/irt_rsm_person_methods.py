@@ -23,7 +23,7 @@ def supported_methods():
     except (OSError,ValueError,KeyError,TypeError,PackageNotFoundError):
         return ()
 
-def person_scores(f,*,method="MAP",identifiers=None,conditional_intervals=False,known_items_declared=False):
+def person_scores(f,*,method="MAP",identifiers=None,conditional_intervals=False,known_items_declared=False,noninformative_mask_declared=False):
     """Score original rows at an existing RSM fit; missingness is never imputed."""
     if method not in supported_methods():
         raise ValueError("Bu RSM birey yöntemi için bağımsız sayısal doğrulama bulunmuyor.")
@@ -50,7 +50,9 @@ def person_scores(f,*,method="MAP",identifiers=None,conditional_intervals=False,
         from core.irt_observed_total import rsm_total_grid
         proof=json.loads((ROOT/"validation/global_output_closure/MASTER_RSM_EVIDENCE.json").read_text())
         point=json.loads(json.loads((ROOT/"validation/global_output_batch2/RSM_EVIDENCE.json").read_text())["files"]["point.json"])
-        if not proof["report"]["passed"] or not all(proof["report"]["gates"].values()) or steps.shape!=(8,3) or abs(sigma-point["sigma"])>1e-12 or not np.allclose(steps,np.asarray(point["delta"])[:,None]+np.asarray(point["tau"])[None,:],rtol=0,atol=1e-12):
+        archived=steps.shape==(8,3) and abs(sigma-point["sigma"])<=1e-12 and np.allclose(steps,np.asarray(point["delta"])[:,None]+np.asarray(point["tau"])[None,:],rtol=0,atol=1e-12)
+        declared_total=noninformative_mask_declared is True and not archived
+        if not declared_total and (not proof["report"]["passed"] or not all(proof["report"]["gates"].values()) or steps.shape!=(8,3) or abs(sigma-point["sigma"])>1e-12 or not np.allclose(steps,np.asarray(point["delta"])[:,None]+np.asarray(point["tau"])[None,:],rtol=0,atol=1e-12)):
             raise ValueError("Bu eksik-form EAPsum katsayı/ölçek profili bağımsız R ile doğrulanmadı; yanıtlar atanmaz.")
     import mirt
     from mirt.models import RatingScaleModel
@@ -63,7 +65,14 @@ def person_scores(f,*,method="MAP",identifiers=None,conditional_intervals=False,
     counts=np.isfinite(x).sum(1);rows=np.flatnonzero(counts>0)
     theta=np.full(len(x),np.nan);uncertainty=theta.copy();residual=theta.copy()
     status=np.full(len(x),"Yanıt yok; puan bastırıldı",object)
-    if len(rows) and partial_total:
+    if len(rows) and partial_total and declared_total:
+        # theta = sigma z: a GPCM with slope sigma and steps/sigma on z ~ N(0,1); the free-sigma scale is restored exactly.
+        from core.irt_masked_total import STEPS,rows_by_total
+        (t,s),(ft,fs)=(rows_by_total("GPCM",np.full(len(steps),sigma),steps/sigma,np.full(len(steps),C),x[rows],h) for h in STEPS)
+        good=np.isfinite(ft)&np.isfinite(fs)&(sigma*np.maximum(abs(t-ft),abs(s-fs))<=1e-6)
+        theta[rows]=np.where(good,sigma*ft,np.nan);uncertainty[rows]=np.where(good,sigma*fs,np.nan)
+        status[rows]=np.where(good,"Hesaplandı; gözlenen form toplamına koşullu","EAPsum integrasyon denetimi geçmedi; puan bastırıldı")
+    elif len(rows) and partial_total:
         masks=np.sum(np.isfinite(x[rows]).astype(np.int64)*(1<<np.arange(x.shape[1])),axis=1)
         totals=np.nansum(x[rows],axis=1).astype(int)
         a=rsm_total_grid(steps,sigma,masks,241);b=rsm_total_grid(steps,sigma,masks,481)
@@ -118,7 +127,7 @@ def person_scores(f,*,method="MAP",identifiers=None,conditional_intervals=False,
     table=pd.DataFrame({"Birey":ids,"Ham puan":np.where(counts>0,np.nansum(x,1),np.nan),
         "Gözlenen madde":counts,"Yetenek (θ)":theta,"SH (θ)":uncertainty,"Yöntem":method,
         "Belirsizlik türü":terms[method],"Puanlama sonucu":status,"KKT artık":residual})
-    table.attrs["numerical_evidence"]=("Observed-form exact convolution, R reference47632717491; LIMITED fixed-point numerical evidence" if partial_total else "RSM fixed free-sigma reference, run47098527297; no CI-coverage claim")
+    table.attrs["numerical_evidence"]=("Observed-form total under a declared noninformative mask, validation/person_modes; no CI-coverage claim" if partial_total and declared_total else "Observed-form exact convolution, R reference47632717491; LIMITED fixed-point numerical evidence" if partial_total else "RSM fixed free-sigma reference, run47098527297; no CI-coverage claim")
     if conditional_intervals:
         table=_qualified_mle_intervals(f,table,method,known_items_declared)
     return table

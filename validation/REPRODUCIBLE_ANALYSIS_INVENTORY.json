@@ -275,6 +275,11 @@
     "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
   },
   {
+    "screen": "ui/irt_person_options.py",
+    "core_imports": [],
+    "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
+  },
+  {
     "screen": "ui/irt_python_library_view.py",
     "core_imports": [
       "core.equating_link_uncertainty.eligible_packet",
@@ -316,6 +321,7 @@
       "core.irt_observed_polytomous.SETTINGS",
       "core.irt_observed_polytomous.verified",
       "core.irt_person_abilities.person_abilities",
+      "core.irt_person_modes.VERSION",
       "core.irt_polytomous_methods.supported_methods",
       "core.irt_polytomous_modal_completion.SCORING_VERSION",
       "core.irt_python_mirt_adapter.fit_python_mirt",
