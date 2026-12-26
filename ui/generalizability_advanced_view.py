@@ -18,6 +18,9 @@ def _downloads(tables, settings, prefix):
     files = {k+'.csv':_safe(v).to_csv(index=True).encode('utf-8-sig') for k,v in tables.items()}
     files['tables.xlsx'] = _xlsx(tables)
     files['settings.json'] = json.dumps(settings,ensure_ascii=False,indent=2,default=str).encode()
+    from ui.i18n import current, export_bytes
+    if current() == "en":
+        files = {k: export_bytes(v, k, locale="en") for k, v in files.items()}
     st.download_button('XLSX indir',files['tables.xlsx'],prefix+'.xlsx',key=prefix+'_xlsx',on_click='ignore')
     st.download_button('ZIP (CSV/XLSX/ayarlar)',_zip(files),prefix+'.zip',key=prefix+'_zip',on_click='ignore')
 
@@ -97,15 +100,20 @@ def render(data, result=None, multivariate_only=False):
                 cut=float(st.number_input('Kesim puanı',value=0.,key='gt_cut'))
                 mean=result['settings'].get('model_mean',result['settings'].get('library_input',{}).get('center'))
                 row=result['errors'].iloc[0]
-                st.metric('Phi-cut (kare kayıp)',f"{ga.phi_cut(row.universe,row.absolute_error,mean,cut):.6f}")
+                plugin = ga.phi_cut(row.universe,row.absolute_error,mean,cut)
+                st.metric('Phi-cut (kare kayıp)',f"{plugin:.6f}")
+                summary = {"Kesim puanı": cut, "Phi-cut (kare kayıp)": plugin}
                 spread = result["settings"].get("model_mean_variance")
                 if spread is not None:
                     try:
                         adjusted = ga.phi_cut(row.universe, row.absolute_error, mean, cut, spread)
+                        summary.update({"Ortalama varyansı": spread, "Düzeltilmiş Phi-cut": adjusted})
                         st.metric("Phi-cut (ortalama varyansı düzeltmesi)", f"{adjusted:.6f}")
                     except ValueError as exc:
                         st.caption(str(exc))
                     st.caption("İlk değer doğrudan kestirimdir. Düzeltme yalnız kareli uzaklığa uygulanır. Oranın yansızlığı garanti edilmez.")
+                st.download_button("Phi-cut sonuçları — CSV", _safe(pd.DataFrame([summary])).to_csv(index=False).encode("utf-8-sig"),
+                                   "phi_cut.csv", "text/csv", key="gt_cut_csv", on_click="ignore")
                 st.caption('Standart Phi veya sınıflama doğruluğu değildir; beklenen kareli kesim uzaklığı oranıdır. Parametre GA üretmez.')
     return
 

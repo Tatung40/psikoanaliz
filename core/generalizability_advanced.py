@@ -260,8 +260,10 @@ def analyze(data, design, columns, score, scenarios=None, engine='auto', fixed_f
                 'model_mean': diagnostics['intercept']*scale+center,
                 'seed': 'Not applicable: deterministic REML', 'convergence': diagnostics,
                 'r_script_sha256': hashlib.sha256((ROOT/'scripts/gtheory_reml.R').read_bytes()).hexdigest()}
-    if not isinstance(design, dict) and (valid or boundary["passed"]):
-        settings["model_mean_variance"] = diagnostics["intercept_variance"]*scale**2
+    spread = diagnostics.get("intercept_variance")
+    if (not isinstance(design, dict) and (valid or boundary["passed"])
+            and spread is not None and np.isfinite(spread) and spread > 0):
+        settings["model_mean_variance"] = spread*scale**2
     settings['boundary_variance_audit'] = boundary
     if isinstance(design,dict):
         settings.update(design_plan=validation['plan'],fixed_facets=validation['plan']['fixed'],

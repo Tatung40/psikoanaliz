@@ -74,7 +74,7 @@
     },
     {
       "old": "",
-      "new": "    if not isinstance(design, dict) and (valid or boundary[\"passed\"]):\n        settings[\"model_mean_variance\"] = diagnostics[\"intercept_variance\"]*scale**2\n"
+      "new": "    spread = diagnostics.get(\"intercept_variance\")\n    if (not isinstance(design, dict) and (valid or boundary[\"passed\"])\n            and spread is not None and np.isfinite(spread) and spread > 0):\n        settings[\"model_mean_variance\"] = spread*scale**2\n"
     },
     {
       "old": "def phi_cut(universe, absolute_error, mean, cut):\n    values = np.array([universe, absolute_error, mean, cut], float)\n    if not np.isfinite(values).all() or universe <= 0 or absolute_error < 0:\n",

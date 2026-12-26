@@ -29,7 +29,7 @@ for j,(design,d) in enumerate(cases()):
     b = s["boundary_variance_audit"]
     obj = dict(design=design, status=a["status"], variance=a["variance"].Variance.to_dict(),
                audit=b, coefficients=a["g"].loc["p"].tolist(), mean=s["model_mean"],
-               mean_variance=s.get("model_mean_variance",s["convergence"].get("intercept_variance",0)*s["score_scale"]**2),
+               mean_variance=s["model_mean_variance"],
                logLik=s["convergence"]["logLik"], versions=s["convergence"]["versions"])
     with open(f"g{j}.json", "x") as stream:
         json.dump(obj,stream,default=float)
