@@ -72,14 +72,41 @@ def test_total_score_posterior_is_not_pattern_EAP_except_by_PCM_sufficiency(mode
     assert spread < 1e-9 if model == "PCM" else spread > 1e-2
 
 
-def test_mask_probability_may_depend_on_the_observed_total_only():
-    par, t, pat, like = grid_patterns("GPCM"); s = pat.sum(1)
-    q = masked_total_posterior("GPCM", *par, np.ones(3, bool))
-    def posterior_mean(c, v):
-        w = like[:, s == v] @ c[s == v]; return t @ w / w.sum()
-    by_total = .1 + .08 * s; by_item = .1 + .25 * pat[:, 0]     # both depend on observed responses only
-    assert max(abs(posterior_mean(by_total, v) - q["theta"][v]) for v in range(10)) < 1e-9
-    assert max(abs(posterior_mean(by_item, v) - q["theta"][v]) for v in range(10)) > 1e-2
+@pytest.mark.parametrize("model", MODELS)
+def test_mask_condition_is_theta_free_probability_given_the_total(model):
+    par, t, pat, like = grid_patterns(model); s = pat.sum(1)
+    q = masked_total_posterior(model, *par, np.ones(3, bool))
+    def worst(c):                                              # c(theta, x) = P(R = M | theta, X_M = x)
+        w = like * c
+        return max(abs(t @ w[:, s == v].sum(1) / w[:, s == v].sum() - q["theta"][v]) for v in range(10))
+    assert worst(np.ones(64)) < 1e-9 and worst(np.full(64, .3)) < 1e-9       # fixed form, MCAR
+    assert worst(.1 + .08 * s) < 1e-9                                        # total-dependent, theta-free
+    mar = worst(.1 + .25 * pat[:, 0])                                        # MAR through one observed answer
+    assert mar < 1e-9 if model == "PCM" else mar > 1e-2                      # sufficiency rescues PCM only
+    assert worst(1 / (1 + np.exp(-t))[:, None] * np.ones(64)) > 1e-2         # depends on theta: never ignorable
+
+
+@pytest.mark.parametrize("model", MODELS)
+def test_error_bound_covers_the_actual_error_on_coarse_grids(model):
+    ref = pd.read_csv(HERE / "REFERENCE.csv").query("fixture=='stress' and model==@model and mask==31")
+    par = items("stress", model); informative = 0
+    for step in (.5, .25, .125, .0625, .02):
+        q = masked_total_posterior(model, *par, np.ones(5, bool), step)
+        error = np.maximum(abs(q["theta"] - ref.theta), abs(q["SD"] - ref.SD))
+        assert (error <= q["bound"] + 1e-12).all()
+        informative += bool((q["bound"] < 1).all() and error.max() > 1e-12)
+    assert (q["bound"] < 1e-12).all() and (model == "PCM" or informative)
+
+
+def test_rare_totals_beyond_double_range_have_the_exact_normal_limit():
+    # Far steps: P(1|theta) = exp(a(theta-b)) to rounding, so all-correct gives N(sum a, 1), log mass A^2/2 - sum a b.
+    a = np.full(5, 2.); b = np.full((5, 1), 200.); c = np.full(5, 2)
+    for model in ("GPCM", "GRM"):
+        q = masked_total_posterior(model, a, b, c, np.ones(5, bool))
+        assert q["limit"] == 80 and q["log_mass"][5] < -1900 and q["bound"].max() < 1e-8
+        np.testing.assert_allclose([q["theta"][5], q["SD"][5], q["log_mass"][5]], [10, 1, 50 - 2000], rtol=1e-11)
+    q = masked_total_posterior("GPCM", a, b * 5, c, np.ones(5, bool))
+    assert q["bound"][0] < 1e-8 < q["bound"][5]                # mass exp(-9950): not certified, so it is withheld
 
 
 def test_stability_long_forms_mixed_categories_and_refusals():
