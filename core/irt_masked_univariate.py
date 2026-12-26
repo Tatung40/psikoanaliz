@@ -9,7 +9,7 @@ SETTINGS=dict(max_iter=1000,tol=1e-8,n_quadpts=61)
 SETTINGS_4PL=dict(max_iter=50000,tol=1e-10,n_quadpts=61)  # registered D4 4PL solver (MAP4PL_PROTOCOL.json)
 ASSETS=("validation/mega_scientific_closure/U_EVIDENCE.json","validation/mega_scientific_closure/univariate_kernel.py","validation/global_output_batch5/joint_kernel.py","validation/binary_methods/EVIDENCE.json","validation/mega_scientific_closure/PARTIAL_EAP_EVIDENCE.json","validation/mega_scientific_closure_ii/GRM_INFORMATION.json","validation/mega_scientific_closure_ii/GRM_EAP.json","validation/mega_scientific_closure_iii/GPCM_INFORMATION.json","core/irt_gpcm_joint_refinement.py","validation/global_output_closure/RECOVERY3PL_INFORMATION_EVIDENCE.json","validation/global_output_closure/MAP3PL_INFORMATION_EVIDENCE.json","validation/global_output_closure/MAP4PL_INFORMATION_EVIDENCE.json","core/map4pl_observed_information.py")
 def fingerprint():
- return tuple(hashlib.sha256(p.read_bytes()).hexdigest()if p.is_file()else"MISSING"for p in(Path(__file__),ROOT/"validation/poly_recovery/routes.json",ROOT/"core/irt_observed_binary.py",ROOT/"core/irt_map3_precision_check.py",*(ROOT/x for x in ASSETS)))
+ return tuple(hashlib.sha256(p.read_bytes()).hexdigest()if p.is_file()else"MISSING"for p in(Path(__file__),ROOT/"validation/poly_recovery/routes.json",ROOT/"core/irt_observed_binary.py",ROOT/"core/irt_observed_polytomous.py",ROOT/"core/irt_joint_newton.py",ROOT/"core/irt_map3_precision_check.py",*(ROOT/x for x in ASSETS)))
 def _profile(model,common,estimation,shape,settings,n_categories=None):
  case="1PL_common"if model=="1PL"and common else"1PL_fixed"if model=="1PL"else model
  if case=="4PL":
@@ -30,11 +30,20 @@ def resolve(model,common,estimation,shape,settings,n_categories=None):
       and (case,estimation) in MASKED and (not common or model=="1PL")):
    return dict(case=case,solver=VERSION)
   raise ValueError("Eksik yanıtlı kestirim bu model/örneklem/çözücü profilinde doğrulanmadı.")
+ from core import irt_observed_polytomous as poly
+ if model in poly.MODELS and not (tuple(shape)+(n_categories,)==poly.REGISTERED and settings==SETTINGS):
+  # The registered N500/J8/C4 profile with its own settings keeps its evidence and never falls through.
+  if version("mirt")=="1.2.0" and settings==poly.SETTINGS and estimation=="ML" and not common:
+   return dict(case=model,solver=poly.VERSION)
+  raise ValueError(poly.REASONS["PROFILE"])
  return _profile(model,common,estimation,shape,settings,n_categories)
 
 def fit_partial(responses,*,model,items=None,estimation="ML",common_discrimination=False,n_categories=None,max_iter=500,tol=1e-4,n_quadpts=21):
  x=_data(responses,n_categories or 2);settings=normalize_solver_settings(max_iter=max_iter,tol=tol,n_quadpts=n_quadpts);cfg=resolve(model,common_discrimination,estimation,x.shape,settings,n_categories)
  if cfg.get("solver"):
+  if model not in("1PL","2PL","3PL","4PL"):
+   from core.irt_observed_polytomous import fit_numeric as fit_polytomous
+   return fit_polytomous(x,model,n_categories,items)
   from core.irt_observed_binary import fit_numeric
   return fit_numeric(x,cfg["case"],estimation,items)
  if model in("1PL","2PL")and n_categories not in(None,2):raise ValueError("İkili modelde iki kategori gerekir.")
@@ -57,6 +66,9 @@ def fit_partial(responses,*,model,items=None,estimation="ML",common_discriminati
  return out
 def curvature(outcome,responses,item_names):
  if getattr(outcome,"numeric_binding",None) is not None:
+  if outcome.model not in("1PL","2PL","3PL","4PL"):
+   from core.irt_observed_polytomous import tables as polytomous_tables
+   return polytomous_tables(outcome,responses,item_names)
   from core.irt_observed_binary import tables
   return tables(outcome,responses,item_names)
  from mirt.results.fit_result import FitResult
@@ -152,9 +164,10 @@ def observed_EAP(outcome,responses,identifiers=None):
  from core.polytomous_observed_uncertainty import supported
  numeric=getattr(outcome,"numeric_binding",None) is not None
  if numeric:
-  from core.irt_observed_binary import verified
+  if outcome.model in("1PL","2PL","3PL","4PL"):from core.irt_observed_binary import verified
+  else:from core.irt_observed_polytomous import verified
   verified(outcome,x)
- if (outcome.model in("3PL","4PL") and not numeric) or (outcome.model=="GPCM" and not (
+ if (outcome.model in("3PL","4PL") and not numeric) or (outcome.model=="GPCM" and not numeric and not (
      supported("GPCM",True,True) and getattr(outcome,"masked_profile",{}).get("case")=="GPCM"
      and outcome.fit.converged and outcome.estimation=="ML" and outcome.solver_settings==SETTINGS
      and version("mirt")=="1.2.0" and x.shape==(500,8) and outcome.n_categories==4)):

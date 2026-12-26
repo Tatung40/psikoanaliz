@@ -37,7 +37,7 @@ def _person_table(saved, responses, model, identifiers=None, method='EAP', *, sc
         key+=(digest(),repr(list(identifiers) if identifiers is not None else None),
               hashlib.sha256(np.asarray(responses,float).tobytes()).hexdigest())
     if model in ('GRM','PCM','GPCM','NRM') and method!='EAP':
-        from core.irt_polytomous_methods import SCORING_VERSION as poly_version
+        from core.irt_polytomous_modal_completion import SCORING_VERSION as poly_version
         key+=(poly_version,)
     if model=='NRM' and method=='EAPsum':
         from core.irt_nominal_total import fingerprint
@@ -71,6 +71,8 @@ def _person_table(saved, responses, model, identifiers=None, method='EAP', *, sc
         module='core.irt_polytomous_methods' if model in ('GRM','PCM','GPCM','NRM') else 'core.irt_binary_methods'
         if module=='core.irt_binary_methods' and method in ('MAP','MLE'):
             module='core.irt_modal_completion'
+        elif module=='core.irt_polytomous_methods' and method in ('MAP','MLE'):
+            module='core.irt_polytomous_modal_completion'
         people=public_call(module,'person_scores',saved['outcome'],responses,
                           method=method,identifiers=identifiers)
     cache[key]=people
@@ -155,7 +157,11 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
         if (model,estimation) in COMPLETE:
             precision=st.checkbox("Sayısal hassasiyet seçeneği (EM 500, 1e-4, GH61 ve ortak Newton)",key="binary_precision_"+model)
             if precision:
-                st.caption(essential("Bu ayrı çözüm yalnız madde parametreleri, eğrilik ve koşullu EAP içindir. Aralık ve model karşılaştırması üretmez."))
+                st.caption(essential("Bu ayrı çözüm madde parametrelerini, eğriliği ve maddelere koşullu kişi puanlarını verir. Aralık ve model karşılaştırması üretmez."))
+    if model in ("GRM","PCM","GPCM","NRM") and cols and not data[cols].isna().any().any():
+        precision=st.checkbox("Sayısal hassasiyet seçeneği (EM 500, 1e-4, GH61 ve ortak Newton)",key="poly_precision_"+model)
+        if precision:
+            st.caption(essential("Bu ayrı çözüm madde parametrelerini, eğriliği ve maddelere koşullu kişi puanlarını verir. Aralık ve model karşılaştırması üretmez."))
     if model=='NRM':
         raw_labels=st.text_input('Nominal kategoriler (kod sırası; başarı sırası değil)',value='A,B,C,D',key='python_mirt_nominal_labels')
         labels=tuple(v.strip().upper() for v in raw_labels.split(','));categories=len(labels)
@@ -210,8 +216,13 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
                     x=data[cols].apply(pd.to_numeric,errors='raise');origin=int(x.min().min())
                     if origin not in(0,1):raise ValueError('Sıralı kodlar0/1 ile başlamalı.')
                     x=x-origin;observed=tuple(str(i)for i in range(origin,origin+categories))
-                from core.irt_masked_univariate import _data,_profile
-                _data(x.to_numpy(float),categories);_profile(model,False,estimation,x.shape,solver_options,categories)
+                from core.irt_masked_univariate import _data,resolve
+                from core.irt_observed_polytomous import REGISTERED as registered,SETTINGS as numeric_settings
+                _data(x.to_numpy(float),categories)
+                if x.shape+(categories,)!=registered or solver_options!=dict(max_iter=1000,tol=1e-8,n_quadpts=61):
+                    solver_options=dict(numeric_settings)
+                    st.caption(essential("Eksik yanıtlı bu veri için gözlenen olabilirlik 500 iterasyon, 0.0001 tolerans ve 61 düğümle ortak Newton çözümüyle hesaplanır. Seçilen çözücü ayarları kullanılmaz."))
+                cfg=resolve(model,False,estimation,x.shape,solver_options,categories)
             else:
                 x,observed=prepare_polytomous(data[cols],model,categories=labels if model=='NRM' else None)
             if len(observed)!=categories:raise ValueError('Seçilen kategori sayısı gözlenen etiketlerle uyuşmuyor.')
@@ -249,7 +260,10 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
                                 common_discrimination=common_discrimination)
                 fit_kwargs.update(solver_options)
                 multistart_result=None
-                if precision:
+                if precision and model not in BINARY:
+                    from core.reproducible import public_call
+                    outcome=public_call("core.irt_observed_polytomous","fit_numeric",x.to_numpy(),model,categories,list(cols))
+                elif precision:
                     from core.reproducible import public_call
                     outcome=public_call("core.irt_observed_binary","fit_numeric",x.to_numpy(),model,estimation,list(cols))
                 elif multi:
@@ -262,7 +276,7 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
                     multistart_result=(ms_table,ms_notes)
                 elif partial:
                     from core.reproducible import public_call
-                    if model in BINARY and cfg.get("solver"):
+                    if cfg.get("solver"):
                         fit_kwargs["items"]=list(cols)
                     outcome=public_call('core.irt_masked_univariate','fit_partial',x.to_numpy(),**fit_kwargs)
                 elif model in ('1PL','2PL') and estimation=='MAP':
@@ -278,7 +292,7 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
                     outcome,refinement=public_call('core.irt_4pl_ml_refine','refine_outcome',outcome,x.to_numpy())
             saved=dict(key=key,outcome=outcome,multistart=multistart_result,refinement_4pl_ml=refinement,
                        global_calibration_profile={"start":"native default","acceleration":"none","selection":"single fit"} if not multi else None)
-            if partial and model=='GPCM':
+            if partial and model=='GPCM' and not cfg.get('solver'):
                 saved['global_calibration_profile']={'start':'native default EM endpoint','acceleration':'none','selection':'registered observed-ML joint continuation','refinement':getattr(outcome,'masked_profile',{}).get('joint_refinement')}
             st.session_state[f'python_mirt_fit_{model}']=saved
         except Exception as e:
@@ -831,7 +845,8 @@ def _masked_outputs(saved,report,x,cols,people,method,identifiers):
             cached=dict(key=key,result=dict(tables={},metadata={'Belirsizlik':'WITHHELD','Neden':str(exc)}),recorder=None)
     derived=cached['result']
     if derived['metadata'].get('Neden'):
-        st.warning(derived['metadata']['Neden'])
+        from ui.presentation import essential
+        st.warning(essential(derived['metadata']['Neden']))   # otherwise the text gate hides why uncertainty is missing
     elif 'Parametre_SH_GA' in derived['tables']:
         st.info(derived['metadata']['Belirsizlik'])
     from ui.i18n import current
@@ -858,18 +873,22 @@ def _masked_outputs(saved,report,x,cols,people,method,identifiers):
 def _numeric_outputs(saved,x,cols,ids,outputs,method):
     """Keep the precision result outside every legacy inference and LRT path."""
     from ui.presentation import essential
-    from core.irt_observed_binary import verified
-    from core.irt_python_mirt_report import LibraryReport
+    from core.irt_python_mirt_report import LibraryReport,parameter_table
     from core.irt_python_mirt_parameters import python_mirt_binary_parameters
     from core.reproducible import public_call
     out=saved["outcome"]
-    values=x.to_numpy()
+    values=x.to_numpy(float)
+    if out.model in BINARY:
+        from core.irt_observed_binary import verified
+    else:
+        from core.irt_observed_polytomous import verified
     verified(out,values,cols)
     meta=dict(Model=out.model,N=len(x),Madde=len(cols),Kestirim=out.estimation,
               LogLik=out.fit.log_likelihood,Yakınsama=out.fit.converged,**out.solver_settings)
-    params=python_mirt_binary_parameters(out.fit,model=out.model,item_names=list(cols))
+    params=(python_mirt_binary_parameters(out.fit,model=out.model,item_names=list(cols)) if out.model in BINARY
+            else parameter_table(out.fit,out.model,list(map(str,cols)),saved["key"][4]))
     report=LibraryReport(out.model,meta,parameters=params)
-    st.info(essential("Sayısal doğruluk bu veride denetlendi. Madde eğriliği aralık kapsaması göstermez. EAP belirsizliği madde kestirimlerine koşulludur."))
+    st.info(essential("Sayısal doğruluk bu veride denetlendi. Madde eğriliği aralık kapsaması göstermez. Kişi puanı belirsizliği madde kestirimlerine koşulludur."))
     if outputs["summary"]:
         st.dataframe(pd.DataFrame([meta]),hide_index=True)
     if outputs["parameters"]:
@@ -877,7 +896,7 @@ def _numeric_outputs(saved,x,cols,ids,outputs,method):
         st.download_button("Madde parametreleri — CSV",_csv(params),"items.csv","text/csv",key="precision_items_"+out.model,on_click="ignore")
     people=None
     if outputs["persons"]:
-        if method=="EAP":
+        if not (out.model=="NRM" and method=="EAPsum"):
             try:
                 people=_display_scores(saved,x,out.model,ids,method)
             except (ValueError,TypeError,KeyError) as exc:
@@ -885,7 +904,7 @@ def _numeric_outputs(saved,x,cols,ids,outputs,method):
             if people is not None:
                 st.dataframe(people,hide_index=True)
         else:
-            st.warning(essential("Bu sayısal çözümde yalnız EAP kullanılabilir. Seçilen yöntem değiştirilmedi."))
+            st.warning(essential("Nominal toplam puan bu sayısal çözümde kullanılamaz. Seçilen yöntem değiştirilmedi."))
     _masked_outputs(saved,report,x,cols,people,method,ids)
     if out.model=="2PL" and values.shape in ((700,9),(500,9)) and not out.masked_profile["partial"]:
         import json

@@ -39,10 +39,11 @@ def test_registered_route_never_falls_through(monkeypatch):
         with pytest.raises(ValueError,match="missing proof"):
             masked.resolve(model,False,"MAP",shape,numeric.SETTINGS)
     with pytest.raises(ValueError,match="missing proof"):
-        masked.resolve("GPCM",False,"ML",(40,5),numeric.SETTINGS)
-    for model,est in (("4PL","ML"),("3PL","ML"),("1PL","MAP"),("2PL","MAP")):
-        with pytest.raises(ValueError):
-            masked.resolve(model,False,est,(40,8),numeric.SETTINGS)
+        masked.resolve("GPCM",False,"ML",(500,8),masked.SETTINGS,4)
+    with pytest.raises(ValueError):
+        masked.resolve("4PL",False,"ML",(40,8),numeric.SETTINGS)
+    for model,est in (("3PL","ML"),("1PL","MAP"),("2PL","MAP")):       # opened by tests/test_irt_recovery.py evidence
+        assert masked.resolve(model,False,est,(40,8),numeric.SETTINGS)["solver"]==numeric.VERSION
 
 
 @pytest.mark.parametrize("x", [[[np.nan]],[[np.inf,1]],[[1,2]],[[0,np.nan],[1,np.nan]]])

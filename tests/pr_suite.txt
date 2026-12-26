@@ -193,3 +193,4 @@ tests/test_release_remediation.py
 tests/test_integrated_binary.py
 tests/test_integrated_exports.py
 tests/test_gt_rater_closure.py
+tests/test_irt_recovery.py

@@ -438,5 +438,65 @@
   "fmt.gt_rater.30": {
     "tr": "{0}: χ²({1}) = {2}, p ≈ {3}. Serbestlik derecesi örneklemdeki uyuşmazlıklara bağlıdır. Büyük örneklem yaklaşımı için Tip I hata doğrulanmadı.",
     "en": "{0}: χ²({1}) = {2}, p ≈ {3}. Degrees of freedom depend on observed disagreements. Type I error for the large-sample approximation has not been verified."
+  },
+  "ui.irtrecovery.0": {
+    "tr": "Bu ayrı çözüm madde parametrelerini, eğriliği ve maddelere koşullu kişi puanlarını verir. Aralık ve model karşılaştırması üretmez.",
+    "en": "This separate solution provides item parameters, curvature and person scores conditional on the items. It produces no intervals or model comparison."
+  },
+  "ui.irtrecovery.1": {
+    "tr": "Eksik yanıtlı bu veri için gözlenen olabilirlik 500 iterasyon, 0.0001 tolerans ve 61 düğümle ortak Newton çözümüyle hesaplanır. Seçilen çözücü ayarları kullanılmaz.",
+    "en": "For these incomplete responses, the observed likelihood is solved by joint Newton with 500 iterations, tolerance 0.0001 and 61 nodes. The selected solver settings are not used."
+  },
+  "ui.irtrecovery.2": {
+    "tr": "Sayısal doğruluk bu veride denetlendi. Madde eğriliği aralık kapsaması göstermez. Kişi puanı belirsizliği madde kestirimlerine koşulludur.",
+    "en": "Numerical accuracy was checked on these data. Item curvature does not show interval coverage. Person score uncertainty is conditional on the item estimates."
+  },
+  "ui.irtrecovery.3": {
+    "tr": "Nominal toplam puan bu sayısal çözümde kullanılamaz. Seçilen yöntem değiştirilmedi.",
+    "en": "The nominal total score is not available in this numerical solution. The selected method was not changed."
+  },
+  "ui.irtrecovery.4": {
+    "tr": "Eğim, güçlük veya tahmin parametresi aralığın yapay sınırında; iç nokta çözümü yok, sonuç üretilmedi.",
+    "en": "A slope, difficulty or guessing parameter is at the artificial limit of its range. No interior solution was reached and no result was produced."
+  },
+  "ui.irtrecovery.5": {
+    "tr": "Hesaplandı; maddelere koşullu (Newton ile tamamlandı)",
+    "en": "Calculated, conditional on the items (completed by Newton)"
+  },
+  "ui.irtrecovery.6": {
+    "tr": "Bu sayısal çözüm yalnız GRM, PCM, GPCM ve NRM için ML ile, 500 iterasyon, 0.0001 tolerans ve 61 düğümle kullanılabilir.",
+    "en": "This numerical solution is available only for GRM, PCM, GPCM and NRM with ML, 500 iterations, tolerance 0.0001 and 61 nodes."
+  },
+  "ui.irtrecovery.7": {
+    "tr": "En az üç madde, benzersiz madde adları, yanıtı olan en az 30 kişi ve 0'dan başlayan kategori kodları gerekir.",
+    "en": "At least three items, unique item names, 30 people with responses and category codes starting at 0 are required."
+  },
+  "ui.irtrecovery.8": {
+    "tr": "Kütüphane olabilirliği ile gözlenen yanıtlardan hesaplanan olabilirlik uyuşmuyor.",
+    "en": "The library likelihood does not match the likelihood calculated from the observed responses."
+  },
+  "ui.irtrecovery.9": {
+    "tr": "Ortak Newton çözümü durağan noktaya ulaşamadı; sonuç üretilmedi.",
+    "en": "The joint Newton solution did not reach a stationary point. No result was produced."
+  },
+  "ui.irtrecovery.10": {
+    "tr": "Sonuç, yanıtlar veya madde sırası bu sayısal çözümle eşleşmiyor.",
+    "en": "The result, responses or item order do not match this numerical solution."
+  },
+  "fmt.irtrecovery.0": {
+    "tr": "Her maddede tanımlı her kategoriden en az bir yanıt gerekir. Eksik kategori: {0}",
+    "en": "Every item needs at least one response in every defined category. Missing category: {0}"
+  },
+  "fmt.irtrecovery.1": {
+    "tr": "İç nokta çözümü yok: bir parametre sınırda ya da eşikler çakışıyor. Madde: {0}",
+    "en": "No interior solution: a parameter is at its limit or thresholds coincide. Item: {0}"
+  },
+  "fmt.irtrecovery.2": {
+    "tr": "Gözlenen bilgi denetimi geçmedi; sonuç üretilmedi. Kod: {0}",
+    "en": "The observed information check failed. No result was produced. Code: {0}"
+  },
+  "ui.irtrecovery.11": {
+    "tr": "Sınır noktası: en az bir maddede c = 0. Kısıtlı ML nokta kestirimi doğrulandı. Sınırda olağan bilgi kuramı geçerli değildir; standart hata ve kovaryans verilmez.",
+    "en": "Boundary point: c = 0 for at least one item. The constrained ML point estimate was verified. Ordinary information theory does not hold at the boundary, so no standard errors or covariance are given."
   }
 }

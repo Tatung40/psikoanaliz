@@ -62,8 +62,9 @@ class Engine:
 
 VERSION = "observed-binary-newton-louis-v1"
 SETTINGS = dict(max_iter=500,tol=1e-4,n_quadpts=61)
-MASKED = {("1PL_common","ML"),("2PL","ML"),("3PL","MAP"),("4PL","MAP")}
-COMPLETE = {("2PL","ML"),("3PL","MAP"),("4PL","MAP")}
+MASKED = {("1PL_common","ML"),("2PL","ML"),("3PL","MAP"),("4PL","MAP"),
+          ("1PL_fixed","ML"),("1PL_fixed","MAP"),("1PL_common","MAP"),("2PL","MAP"),("3PL","ML")}
+COMPLETE = {("2PL","ML"),("3PL","MAP"),("4PL","MAP"),("2PL","MAP"),("3PL","ML")}
 REFUSAL = "Gözlenen veri durağanlık/bilgi kapısı geçmedi; sonuç üretilmedi."
 
 
@@ -138,8 +139,60 @@ def solve(e,start):
                 v=trial
                 break
         else:
-            break
+            # Below floating-point resolution the objective cannot rank two points. Only here, after every halving
+            # failed, let the exact score decide on the full Newton step. Successful paths are unchanged.
+            trial=v+direction
+            if not ((trial>=lo).all() and (trial<=hi).all()):
+                break
+            _,new,score=e(trial)
+            if not (abs(new-obj)<=64*np.finfo(float).eps*max(1.,abs(obj)) and np.max(abs(score))<=.5*np.max(abs(g))):
+                break
+            v=trial
     raise ValueError(REFUSAL)
+
+def solve_3pl_ml(e,start):
+    """3PL ML: c=0 belongs to the parameter space, so its maximum may be a constrained point with c_j=0."""
+    from core.irt_joint_newton import NotSolved, ascend
+    lo,hi=BOX[e.kind].T
+    def evaluate(v,information):
+        r=e(v,information)
+        return r[1:] if information else r[1:3]
+    try:
+        return ascend(evaluate,start,e.N,lo,hi,closed=e.kind==2)
+    except NotSolved as error:
+        raise ValueError(REFUSAL if error.code=="STALL" else
+            "Eğim, güçlük veya tahmin parametresi aralığın yapay sınırında; iç nokta çözümü yok, sonuç üretilmedi.") from None
+
+
+def audit_face(e,v,active):
+    """Constrained point only: KKT signs and the unchanged interior checks on the free coordinates. No covariance."""
+    free=np.flatnonzero(~active)
+    lo,hi=BOX[e.kind].T
+    if (v[free]<=lo[free]+1e-4).any() or (v[free]>=hi[free]-1e-4).any() or (v[active]!=lo[active]).any():
+        raise ValueError(REFUSAL)
+    ll,obj,g,I=e(v,True)
+    F=I[np.ix_(free,free)]
+    score=float(np.max(abs(g[free]))/e.N)
+    if not np.isfinite([ll,obj]).all() or not score<=1e-9 or not (g[active]<0).all() or not (np.diag(F)>0).all():
+        raise ValueError(REFUSAL)
+    den=np.sqrt(np.outer(np.diag(F),np.diag(F)))
+    ev,scaled=np.linalg.eigvalsh(F),np.linalg.eigvalsh(F/den)
+    if min(ev[0],scaled[0])<=0 or max(ev[-1]/ev[0],scaled[-1]/scaled[0])>1e8:
+        raise ValueError(REFUSAL)
+    mats=[]
+    for step in (1e-4,5e-5):
+        H=np.empty_like(F)
+        for k,i in enumerate(free):
+            delta=np.zeros_like(v)
+            delta[i]=step*max(1.,abs(v[i]))
+            H[:,k]=(e(v-delta)[2]-e(v+delta)[2])[free]/(2*delta[i])
+        mats.append(H)
+    stability=float(np.max(abs(mats[0]-mats[1])/den))
+    identity=float(np.max(abs(F-(4*mats[1]-mats[0])/3)/den))
+    if not (stability<=.001 and identity<=.001):
+        raise ValueError(REFUSAL)
+    return dict(logLik=ll,objective=obj,score=score,condition=float(ev[-1]/ev[0]),stability=stability,identity=identity)
+
 
 def _binding(out,x):
     import hashlib
@@ -179,7 +232,11 @@ def finish(fit,x,case,estimation):
     for a,b in ((ll,fit.log_likelihood),(obj,fit.log_posterior if e.map else fit.log_likelihood)):
         if b is None or not np.isfinite([a,b]).all() or abs(a-b)>1e-6*max(1.,abs(b)):
             raise ValueError("Kütüphane olabilirliği ile hedef uyuşmuyor.")
-    v,steps=solve(e,initial)
+    active=np.zeros(e.m,bool)
+    if case=="3PL" and estimation=="ML":
+        v,steps,active=solve_3pl_ml(e,initial)
+    else:
+        v,steps=solve(e,initial)
     model=fit.model.copy()
     p=expand(v,e.ix)
     model.set_parameters(**{key:p[i].copy() for i,key in enumerate(
@@ -187,9 +244,9 @@ def finish(fit,x,case,estimation):
     if not np.array_equal(vector(model,case),v):
         raise ValueError(REFUSAL)
     model._is_fitted=True
-    r=audit(e,v)
+    r=audit_face(e,v,active) if active.any() else audit(e,v)
     ll,objective=r['logLik'],r['objective']
-    if not np.isfinite([ll,objective]).all() or objective<obj:
+    if not np.isfinite([ll,objective]).all() or objective<obj-64*np.finfo(float).eps*max(1.,abs(obj)):
         raise ValueError(REFUSAL)
     fresh=dataclasses.replace(fit,model=model,log_likelihood=ll,n_parameters=e.m,
         log_posterior=objective if e.map else None, aic=2*e.m-2*ll,bic=e.m*np.log(len(x))-2*ll,
@@ -201,7 +258,7 @@ def finish(fit,x,case,estimation):
 def fit_numeric(x,case,estimation,items=None):
     import mirt
     from importlib.metadata import version
-    from mirt.estimation.priors import default_priors
+    from mirt.estimation.priors import LogNormalPrior,NormalPrior,default_priors
     from core.irt_python_mirt_adapter import PythonMirtResult
     x=np.asarray(x,float)
     if (version("mirt")!="1.2.0" or x.ndim!=2 or x.shape[1]<3 or np.isinf(x).any()
@@ -220,14 +277,19 @@ def fit_numeric(x,case,estimation,items=None):
     if case=="1PL_common":
         kwargs["constraints"]=[dict(parameter="discrimination",items=list(range(x.shape[1])))]
     if estimation=="MAP":
-        kwargs["priors"]=default_priors(case)
+        # The priors of the existing complete and registered masked MAP routes.
+        kwargs["priors"]=({"difficulty":NormalPrior(mu=0,sigma=2)} if case=="1PL_fixed" else default_priors(case)
+                          if case in ("3PL","4PL") else {"discrimination":LogNormalPrior(mu=0,sigma=.5)})
     fit=mirt.fit_mirt(x,model="2PL" if case=="1PL_common" else model,**SETTINGS,**kwargs)
     fresh,steps,r=finish(fit,x,case,estimation)
     out=PythonMirtResult("python_mirt",model,*x.shape,None,fresh,estimation=estimation,
           solver_settings=dict(SETTINGS,solver=VERSION),scientific_status="Numerical curvature only")
     out.masked_profile=dict(case=case,common=case=="1PL_common",steps=steps,solver=VERSION,
                             partial=partial,names=names)
-    out.numeric_review=(r.pop('covariance').tobytes(),tuple(sorted(r.items())))
+    covariance=r.pop("covariance",None)          # absent on a c=0 face: no standard error, no covariance
+    if covariance is None:
+        out.masked_profile["boundary"]=tuple(names[j] for j in np.flatnonzero(fresh.model.parameters["guessing"]==0))
+    out.numeric_review=(b"" if covariance is None else covariance.tobytes(),tuple(sorted(r.items())))
     out.numeric_binding=_binding(out,x)
     return out
 
@@ -260,6 +322,12 @@ def tables(out,x,items):
                 labels[i]="Ortak:a" if case=="1PL_common" and h==0 else f"{names[j]}:{q}"
     if len(set(labels))!=len(v):
         raise ValueError(REFUSAL)
+    face=out.masked_profile.get("boundary")
+    if face:
+        note="Sınır noktası: en az bir maddede c = 0. Kısıtlı ML nokta kestirimi doğrulandı. Sınırda olağan bilgi kuramı geçerli değildir; standart hata ve kovaryans verilmez."
+        return dict(tables={"Madde_Kestirimleri":pd.DataFrame({"Parametre":labels,"Kestirim":v})},
+                    metadata=dict(LogLik=r["logLik"],Amaç=r["objective"],KKT_N=r["score"],Koşul=r["condition"],
+                        Belirsizlik="WITHHELD",Neden=note,Kestirim_yolu=VERSION,Newton=out.masked_profile["steps"]))
     C=np.frombuffer(out.numeric_review[0],dtype=float).reshape(len(v),len(v))
     field="Posterior eğrilik SS" if out.estimation=="MAP" else "Gözlenen bilgi eğrilik SS"
     t=pd.DataFrame({"Parametre":labels,"Kestirim":v,field:np.sqrt(np.diag(C))})
