@@ -152,6 +152,16 @@ Uygulamanın internet üzerinden her cihazdan (bilgisayar, tablet, telefon) 7/24
 
 ---
 
+### R tabanlı analizler için sunucu kurulumu
+
+Community Cloud `packages.txt` ile APT bağımlılıklarını kurar, ancak `Dockerfile` dosyasını çalıştırmaz. Bu nedenle `r-base` kurulmuş olması, Genellenebilirlik Kuramı için gerekli **lme4 2.1-0 ve jsonlite** paketlerinin bulunduğunu garanti etmez. Uygulama analiz sırasında paket kurmaz ve R REML yerine ANOVA/ML kullanmaz.
+
+Tam R destekli dağıtım için Docker destekleyen bir test sunucusunda önce `docker build -t eserpsychometrics:uat .` çalıştırın. Docker imajı sabitlenmiş R paketlerini derleme aşamasında kurar; ayrıcalıksız uygulama hesabıyla MFRM, MIRT ve gerçek bir G/REML çalıştırma kontrolünü geçmelidir. Ardından `docker run --rm -p 127.0.0.1:8501:8501 eserpsychometrics:uat` ile yerel test edin. Bu kontrol bir kapsam veya çıkarımsal sertifika değildir. Üretim adresini/dalını değiştirmeden önce test ortamını doğrulayın; imaj dağıtılırken mevcut lisans ve karşılık gelen kaynak kurallarını izleyin.
+
+Docker dışı yönetilen bir sunucuda aynı R paketlerini yönetici, kurulum aşamasında `Rscript scripts/install_gtheory_runtime.R runtime` ile sağlar ve servis hesabı altında doğrular.
+
+---
+
 ## 🧪 Birim ve Doğrulama Testlerini Çalıştırma
 
 PsikoAnaliz, yüksek psikometrik kesinlik protokolüyle geliştirilmiştir:
