@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 from core.reproducible import displayed
+from ui.presentation import essential
 from core.irt_multidim import BIFACTOR_RECOVERY,MODELS,LIMITATION,fit,report,structure,support_matrix
 from core.python_mirt_dif import fingerprint
 from core import irt_multidim_factorized as factorized
@@ -151,13 +152,16 @@ def render(data=None,item_cols=(),id_col=None):
      fitted_at=perf_counter();base_result=report(outcome,ids)
      result=decorate_native(outcome,base_result,ids,extra_metadata=dict(Input_fingerprint=key,ID_column=person,
                               Calibration_seconds=fitted_at-started,Base_reporting_seconds=perf_counter()-fitted_at))
+     from core.reproducible import public_call
+     with st.spinner('Kişi puanları hesaplanıyor'):result=public_call('core.irt_multidim_modes','refine',outcome,result)
    if outcome is None or model not in ('2PL','GRM','GPCM','PCM','Rasch','1PL (a=1)','NRM') or efa:
     result['metadata']['Input_fingerprint']=key;result['metadata']['ID_column']=person
    saved=dict(key=key,result=result,outcome=outcome,policy_proof=evidence_fingerprint());st.session_state[KEY]=saved
   except Exception as exc:st.error(f'Kestirim/raporlama başarısız: {exc}')
  if not saved:return
  if saved.get('outcome') is not None and saved.get('policy_proof')!=evidence_fingerprint():
-  saved['result']=refresh_policy(saved['outcome'],saved['result']);saved['policy_proof']=evidence_fingerprint()
+  from core.reproducible import public_call
+  saved['result']=public_call('core.irt_multidim_modes','refine',saved['outcome'],refresh_policy(saved['outcome'],saved['result']));saved['policy_proof']=evidence_fingerprint()
   saved.pop('bundle_key',None)
  result=saved['result']
  person_method=st.radio('Kişi puanlama yöntemi',['EAP / MAP','WLE'],horizontal=True,key='md_person_method')
@@ -182,7 +186,7 @@ def render(data=None,item_cols=(),id_col=None):
  if not result['metadata']['Converged']:st.error('NOT CONVERGED — yalnız geçici parametreler; puanlar ve eğriler kapalı.')
  if result['metadata'].get('At_box_bound'):st.warning('Kutu sınırında parametre var (Boundaries tablosu): ilgili yük/eşik ve standart hata yorumlanmamalı; örneklemi büyütün veya yapıyı gözden geçirin.')
  tabs=st.tabs(['Özet / yakınsama','Parametreler / yapı','Kişi puanları','Bilgi / SEM','Eğriler','Raporlar'])
- for tab,names in zip(tabs[:4],[['Summary','Fit','Output_scope'],['Parameters','SharedSteps','Pattern','Covariance','Correlation','Boundaries','LoadingMatrix','Joint_parameter_SD','Joint_parameter_covariance','Conditional_item_Wald'],(['WLE','WLEWeightedCovariance'] if person_method=='WLE' else ['EAP','MAP','PosteriorCovariance']),['SEM','IIF','TIF','Directional_TIF','Directional_IIF','DerivedDiagnostics']]):
+ for tab,names in zip(tabs[:4],[['Summary','Fit','Output_scope'],['Parameters','SharedSteps','Pattern','Covariance','Correlation','Boundaries','LoadingMatrix','Joint_parameter_SD','Joint_parameter_covariance','Conditional_item_Wald'],(['WLE','WLEWeightedCovariance'] if person_method=='WLE' else ['EAP','EAP_fixed_grid','MAP','PosteriorCovariance']),['SEM','IIF','TIF','Directional_TIF','Directional_IIF','DerivedDiagnostics']]):
   with tab:
    for name in names:
     if name in tables:st.write(name);st.dataframe(tables[name],hide_index=True)
@@ -195,6 +199,11 @@ def render(data=None,item_cols=(),id_col=None):
    st.plotly_chart(go.Figure(go.Heatmap(z=m.to_numpy(),x=m.columns,y=names)).update_layout(title='IRT ayırıcılık vektörleri — standartlaştırılmış FA yükleri değildir'),key='md_loading_heatmap',use_container_width=True)
  with tabs[2]:
   if weighted_error:st.warning(weighted_error)
+  if person_method=='EAP / MAP' and result['metadata'].get('Person_integration'):
+   meta=result['metadata'];st.caption(essential(meta['Person_integration']))
+   if 'LogLik_accurate_at_estimates' in meta:
+    st.dataframe(pd.DataFrame([{'Sabit ızgaranın en büyük hatası (EAP veya SS)':meta['Fixed_grid_largest_error'],'Hatası 0,01 üzerinde olan kişi':meta['Persons_fixed_grid_error_above_0_01'],'Log-olabilirlik (sabit ızgara)':meta['LogLik'],'Log-olabilirlik (doğru integral, aynı maddeler)':meta['LogLik_accurate_at_estimates']}]),hide_index=True)
+    st.caption(essential('Madde kestirimleri sabit ızgarayla bulunmuştur. İki log-olabilirlik farklıysa düğüm sayısını artırıp modeli yeniden kestirin.'))
   if person_method=='EAP / MAP' and 'EAP' in tables and {'F1','F2'}<=set(tables['EAP']):
    import plotly.graph_objects as go
    t=tables['EAP']

@@ -30,6 +30,17 @@ class Engine:
         s.O=(y>=0).astype(float);s.Y=np.where(y>0,1.,0.);s.N=len(x);s.J=x.shape[1];s.case=case;s.map=estimation=="MAP";s.ix=layout(case,s.J);s.m=int(s.ix.max())+1
         q,w=np.polynomial.hermite.hermgauss(nodes);s.q=q*2**.5;s.lw=np.log(w/np.pi**.5);s.kind=np.empty(s.m,int)
         for h in range(4):s.kind[s.ix[h][s.ix[h]>=0]]=h
+    def trapezoid(s,step):
+        """Trapezoidal rule on [-9, 9]. Its error is proved by quadrature_error; the likelihood is otherwise the same."""
+        s.q=np.arange(-9.,9.+step/2,step);s.lw=-s.q**2/2-.5*np.log(2*np.pi)+np.log(step);s.step=step;return s
+    def quadrature_error(s,v):
+        """Proved bound on |log L_h - log L|. For |Im t| <= w = pi/(2 max a), |P| <= c+d and |Q| <= 2-c-d, so a pattern's
+        marginal is wrong by at most 2 prod max(c+d,2-c-d) exp(w^2/2)/(exp(2 pi w/h)-1) plus the normal tails."""
+        a,b,c,d=expand(v,s.ix);w=np.pi/(2*max(a.max(),.5));t=s.q[:,None]-b;D=d-c
+        with np.errstate(divide="ignore"):lp,lq=np.log(c+D*expit(a*t)),np.log((1-d)+D*expit(-a*t))
+        m=logsumexp(s.Y@lp.T+(s.O-s.Y)@lq.T+s.lw,axis=1);growth=(s.O*np.log(np.maximum(c+d,2-c-d))).sum(1)
+        e=np.exp(np.logaddexp(np.log(2)+growth+w*w/2-2*np.pi*w/s.step,np.log(4)-(9-s.step)**2/2)-m)
+        return float(s.f@(-np.log1p(-e))) if (e<1).all() else np.inf
     def add(s,g):
         o=np.zeros(s.m);k=s.ix>=0;np.add.at(o,s.ix[k],g[k]);return o
     def __call__(s,v,info=False):
@@ -69,6 +80,8 @@ MASKED = {("1PL_common","ML"),("2PL","ML"),("3PL","MAP"),("4PL","MAP"),
           ("1PL_fixed","ML"),("1PL_fixed","MAP"),("1PL_common","MAP"),("2PL","MAP"),("3PL","ML")}
 COMPLETE = {("2PL","ML"),("3PL","MAP"),("4PL","MAP"),("2PL","MAP"),("3PL","ML")}
 NATURAL_REFUSAL = "Kütüphanenin arama sınırları dışında da doğrulanabilir bir ML çözümü bulunamadı; sonuç üretilmedi."
+TRAPEZOID_VERSION = NATURAL_VERSION+"+trapezoid-1"    # separate label: same likelihood, proved integration error instead of GH61
+TRAPEZOID_LIMIT = 1e-8                               # largest proved error of the total log likelihood
 NODES_REFUSAL = "Çözüm daha ince integral düğümleriyle doğrulanmadı; sonuç üretilmedi."
 REFUSAL = "Gözlenen veri durağanlık/bilgi kapısı geçmedi; sonuç üretilmedi."
 
@@ -191,6 +204,27 @@ def confirm(e,x,v,active):
             raise ValueError(NODES_REFUSAL)
 
 
+def solve_trapezoid(x,case,start):
+    """Refine the rule until its proved error at the solution is below TRAPEZOID_LIMIT, then repeat from a neutral start and a finer rule."""
+    def climb(v):
+        for step in (1/16,1/32,1/64,1/128):
+            e=Engine(x,case,"ML").trapezoid(step);e.limits=NATURAL
+            v,steps,active=solve_3pl_ml(e,v);error=e.quadrature_error(v)
+            if error<=TRAPEZOID_LIMIT:
+                return e,v,steps,active,error
+        raise ValueError(NODES_REFUSAL)
+    e,v,steps,active,error=climb(start)
+    share=np.nanmean(np.asarray(x,float),axis=0)
+    other=climb(np.r_[np.ones(e.J),-np.log(share/(1-share)),np.full(e.J if case=="3PL" else 0,.15)])
+    if not np.array_equal(other[3],active) or not np.max(abs(other[1]-v))<=1e-3:
+        raise ValueError(NATURAL_REFUSAL)
+    fine=Engine(x,case,"ML").trapezoid(e.step/2);fine.limits=NATURAL
+    close,_,face=solve_3pl_ml(fine,v)
+    if not np.array_equal(face,active) or not np.max(abs(close-v))<=1e-6:
+        raise ValueError(NODES_REFUSAL)
+    return e,v,steps,active,error
+
+
 def audit_face(e,v,active):
     """Constrained point only: KKT signs and the unchanged interior checks on the free coordinates. No covariance."""
     free=np.flatnonzero(~active)
@@ -247,7 +281,7 @@ def _binding(out,x):
     return h.digest()
 
 
-def finish(fit,x,case,estimation,natural=False):
+def finish(fit,x,case,estimation,natural=False,trapezoid=False):
     import dataclasses
     if not fit.converged or fit.model.n_factors!=1 or fit.n_observations!=len(x):
         raise ValueError(REFUSAL)
@@ -263,7 +297,9 @@ def finish(fit,x,case,estimation,natural=False):
         if b is None or not np.isfinite([a,b]).all() or abs(a-b)>1e-6*max(1.,abs(b)):
             raise ValueError("Kütüphane olabilirliği ile hedef uyuşmuyor.")
     active=np.zeros(e.m,bool)
-    if natural or (case=="3PL" and estimation=="ML"):
+    if trapezoid:
+        e,v,steps,active,error=solve_trapezoid(x,case,initial);obj=e(initial)[1]
+    elif natural or (case=="3PL" and estimation=="ML"):
         v,steps,active=solve_3pl_ml(e,initial)
         if natural:
             confirm(e,x,v,active)
@@ -278,6 +314,7 @@ def finish(fit,x,case,estimation,natural=False):
     model._is_fitted=True
     r=audit_face(e,v,active) if active.any() else audit(e,v)
     ll,objective=r['logLik'],r['objective']
+    if trapezoid:r=dict(r,step=e.step,quadrature_error=error)
     if not np.isfinite([ll,objective]).all() or objective<obj-64*np.finfo(float).eps*max(1.,abs(obj)):
         raise ValueError(REFUSAL)
     fresh=dataclasses.replace(fit,model=model,log_likelihood=ll,n_parameters=e.m,
@@ -287,8 +324,14 @@ def finish(fit,x,case,estimation,natural=False):
     return fresh,steps,r
 
 
-def fit_numeric(x,case,estimation,items=None,natural=False):
-    """natural=True (2PL and 3PL ML) searches the model's own parameter space instead of the library's limits."""
+def settings(route,review):
+    """EM settings of the start, plus the final integration rule when it is not GH61."""
+    return dict(SETTINGS,solver=route,**({"final_rule":"trapezoid [-9, 9]","step":review["step"]} if route==TRAPEZOID_VERSION else {}))
+
+
+def fit_numeric(x,case,estimation,items=None,natural=False,trapezoid=False):
+    """trapezoid=True (only with natural) replaces GH61 by a trapezoidal rule with a proved error, under its own label.
+    natural=True (2PL and 3PL ML) searches the model's own parameter space instead of the library's limits."""
     import mirt
     from importlib.metadata import version
     from mirt.estimation.priors import LogNormalPrior,NormalPrior,default_priors
@@ -300,6 +343,8 @@ def fit_numeric(x,case,estimation,items=None,natural=False):
         raise ValueError(REFUSAL)
     if type(natural) is not bool or natural and (case,estimation) not in {("2PL","ML"),("3PL","ML")}:
         raise ValueError("Sınır dışı arama yalnız GRM, GPCM, 2PL ve 3PL için ML ile kullanılabilir.")
+    if type(trapezoid) is not bool or trapezoid and not natural:
+        raise ValueError("Hata sınırı kanıtlanmış integral yalnız sınır dışı aramayla kullanılabilir.")
     partial=bool(np.isnan(x).any())
     model=case.split("_")[0]
     if ((case,estimation) not in (MASKED if partial else COMPLETE)
@@ -316,15 +361,17 @@ def fit_numeric(x,case,estimation,items=None,natural=False):
         kwargs["priors"]=({"difficulty":NormalPrior(mu=0,sigma=2)} if case=="1PL_fixed" else default_priors(case)
                           if case in ("3PL","4PL") else {"discrimination":LogNormalPrior(mu=0,sigma=.5)})
     fit=mirt.fit_mirt(x,model="2PL" if case=="1PL_common" else model,**SETTINGS,**kwargs)
-    fresh,steps,r=finish(fit,x,case,estimation,natural)
-    route=NATURAL_VERSION if natural else VERSION
+    fresh,steps,r=finish(fit,x,case,estimation,natural,trapezoid)
+    route=TRAPEZOID_VERSION if trapezoid else NATURAL_VERSION if natural else VERSION
     out=PythonMirtResult("python_mirt",model,*x.shape,None,fresh,estimation=estimation,
-          solver_settings=dict(SETTINGS,solver=route),scientific_status="Numerical curvature only")
+          solver_settings=settings(route,r),scientific_status="Numerical curvature only")
     out.masked_profile=dict(case=case,common=case=="1PL_common",steps=steps,solver=route,
                             partial=partial,names=names)
     covariance=r.pop("covariance",None)          # absent on a c=0 face: no standard error, no covariance
     if covariance is None:
         out.masked_profile["boundary"]=tuple(names[j] for j in np.flatnonzero(fresh.model.parameters["guessing"]==0))
+    if trapezoid:
+        out.masked_profile["trapezoid"]=r["step"]
     if natural:
         ix=layout(case,x.shape[1])
         kind=np.array([h for h in range(4) for _ in ix[h][ix[h]>=0]])
@@ -342,8 +389,9 @@ REGISTERED={"1PL":(1000,10),"2PL":(1200,10),"3PL":(3000,12),"4PL":(3000,12)}
 
 def verified(out,x,items=None):
     cfg=out.masked_profile
-    route=NATURAL_VERSION if cfg.get("natural") else VERSION
-    if (not hasattr(out,"numeric_review") or cfg.get("solver")!=route or out.solver_settings!=dict(SETTINGS,solver=route)
+    route=TRAPEZOID_VERSION if cfg.get("trapezoid") else NATURAL_VERSION if cfg.get("natural") else VERSION
+    if (not hasattr(out,"numeric_review") or cfg.get("solver")!=route
+        or out.solver_settings!=settings(route,dict(out.numeric_review[1]))
         or getattr(out,"numeric_binding",None)!=_binding(out,x)
         or (items is not None and cfg["names"] is not None and tuple(map(str,items))!=cfg["names"])):
         raise ValueError(REFUSAL)
@@ -372,6 +420,7 @@ def tables(out,x,items):
         return dict(tables={"Madde_Kestirimleri":pd.DataFrame({"Parametre":labels,"Kestirim":v})},
                     metadata=dict(LogLik=r["logLik"],Amaç=r["objective"],KKT_N=r["score"],Koşul=r["condition"],
                         Belirsizlik="WITHHELD",Neden=note,Kestirim_yolu=out.masked_profile["solver"],Newton=out.masked_profile["steps"],
+                        **({"İntegral":"Yamuk kuralı","İntegral adımı":r["step"],"LogL integral hata sınırı":r["quadrature_error"]} if "step" in r else {}),
                         **({"Kütüphane_sınırı_dışı":", ".join(dict.fromkeys(out.masked_profile["outside"]))}
                            if out.masked_profile.get("outside") else {})))
     C=np.frombuffer(out.numeric_review[0],dtype=float).reshape(len(v),len(v))
@@ -382,5 +431,6 @@ def tables(out,x,items):
                 metadata=dict(LogLik=r["logLik"],Amaç=r["objective"],KKT_N=r["score"],
                     Koşul=r["condition"],Kararlılık=r["stability"],Louis=r["identity"],
                     Kestirim_yolu=out.masked_profile["solver"],Newton=out.masked_profile["steps"],
+                        **({"İntegral":"Yamuk kuralı","İntegral adımı":r["step"],"LogL integral hata sınırı":r["quadrature_error"]} if "step" in r else {}),
                         **({"Kütüphane_sınırı_dışı":", ".join(dict.fromkeys(out.masked_profile["outside"]))}
                            if out.masked_profile.get("outside") else {})))

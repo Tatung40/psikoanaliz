@@ -719,12 +719,76 @@
     "tr": "Kişi quadrature denetimi geçmedi: kanıtlanmış hata sınırı 1e-6 altında değil; çıktı kapalı.",
     "en": "Person quadrature check failed: the proved error bound is not below 1e-6; output withheld."
   },
-  "ui.binarymodes.7": {
-    "tr": "GH241 koşullu posterior (GH121/GH481 denetimli; ikili modellerde uyuşmazsa hata sınırı kanıtlanmış yamuk kuralı); kişi kapsaması NOT CERTIFIED.",
-    "en": "GH241 conditional posterior (checked with GH121/GH481; for binary models a trapezoidal rule with a proved error bound if they disagree); person coverage is NOT CERTIFIED."
-  },
   "ui.binarymodes.8": {
     "tr": "Eksiksiz yanıt gerekir.",
     "en": "Complete responses are required."
+  },
+  "ui.exactintegration.0": {
+    "tr": "Hata sınırı kanıtlanmış integral kullan",
+    "en": "Use integration with a proved error bound"
+  },
+  "ui.exactintegration.1": {
+    "tr": "61 düğüm yerine yamuk kuralı kullanılır; model, veri ve olabilirlik değişmez. Log-olabilirliğin integral hatası için kanıtlanmış üst sınır 1e-8'dir. Sonuç, ikinci bir başlangıç ve yarı adımla doğrulanamazsa gösterilmez.",
+    "en": "A trapezoidal rule replaces the 61 nodes; the model, data and likelihood do not change. The integration error of the log likelihood has a proved upper bound of 1e-8. The result is shown only if a second start and half the step confirm it."
+  },
+  "ui.exactintegration.2": {
+    "tr": "Hata sınırı kanıtlanmış integral yalnız sınır dışı aramayla kullanılabilir.",
+    "en": "Integration with a proved error bound is available only with the search outside the limits."
+  },
+  "ui.exactintegration.3": {
+    "tr": "Hata sınırı kanıtlanmış integral yalnız 2PL ve 3PL ML içindir.",
+    "en": "Integration with a proved error bound is only for 2PL and 3PL ML."
+  },
+  "ui.exactintegration.4": {
+    "tr": "Yamuk kuralı",
+    "en": "Trapezoidal rule"
+  },
+  "ui.exactintegration.5": {
+    "tr": "İntegral",
+    "en": "Integration"
+  },
+  "ui.exactintegration.6": {
+    "tr": "İntegral adımı",
+    "en": "Integration step"
+  },
+  "ui.exactintegration.7": {
+    "tr": "LogL integral hata sınırı",
+    "en": "Integration error bound of logL"
+  },
+  "ui.exactintegration.8": {
+    "tr": "Kişi puanları hesaplanıyor",
+    "en": "Computing person scores"
+  },
+  "ui.exactintegration.9": {
+    "tr": "Kişi puanları kişiye uyarlanmış integralle hesaplandı. Sabit ızgaranın değerleri EAP_fixed_grid tablosundadır; arşivlenmiş R karşılaştırması o tablo içindir.",
+    "en": "Person scores were computed with integration adapted to each person. The fixed-grid values are in the table EAP_fixed_grid; the archived R comparison refers to that table."
+  },
+  "ui.exactintegration.10": {
+    "tr": "Kişiye uyarlanmış integral bu boyut veya veri büyüklüğünde uygulanmadı; EAP ve posterior SS sabit ızgaraya bağlıdır.",
+    "en": "Integration adapted to each person was not applied for this number of dimensions or data size; EAP and posterior SD depend on the fixed grid."
+  },
+  "ui.exactintegration.11": {
+    "tr": "Sabit ızgaranın en büyük hatası (EAP veya SS)",
+    "en": "Largest error of the fixed grid (EAP or SD)"
+  },
+  "ui.exactintegration.12": {
+    "tr": "Hatası 0,01 üzerinde olan kişi",
+    "en": "Persons with an error above 0.01"
+  },
+  "ui.exactintegration.13": {
+    "tr": "Log-olabilirlik (sabit ızgara)",
+    "en": "Log likelihood (fixed grid)"
+  },
+  "ui.exactintegration.14": {
+    "tr": "Log-olabilirlik (doğru integral, aynı maddeler)",
+    "en": "Log likelihood (accurate integration, same items)"
+  },
+  "ui.exactintegration.15": {
+    "tr": "Madde kestirimleri sabit ızgarayla bulunmuştur. İki log-olabilirlik farklıysa düğüm sayısını artırıp modeli yeniden kestirin.",
+    "en": "The item estimates were found with the fixed grid. If the two log likelihoods differ, increase the number of nodes and fit the model again."
+  },
+  "ui.exactintegration.16": {
+    "tr": "Bu model için kesin çok boyutlu puan yok.",
+    "en": "No exact multidimensional score exists for this model."
   }
 }
