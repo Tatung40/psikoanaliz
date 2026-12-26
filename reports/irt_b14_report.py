@@ -6,15 +6,19 @@ import numpy as np
 import pandas as pd
 
 def _safe(v):
-    if isinstance(v,str) and v.lstrip().startswith(("=","+","-","@")):
+    if isinstance(v,str) and v.lstrip().lstrip('\ufeff').lstrip().startswith(("=","+","-","@")):
         return "'"+v
     return v
 
 def safe_frame(frame):
     from reports.itemfit_presentation import itemfit_frame
-    out=itemfit_frame(frame).copy()
+    return spreadsheet_frame(itemfit_frame(frame))
+
+def spreadsheet_frame(frame):
+    # Escape presentation copies only. A response named Infit is still a response.
+    out=frame.copy()
     for col in out:
-        if pd.api.types.is_object_dtype(out[col]) or pd.api.types.is_string_dtype(out[col]):
+        if not pd.api.types.is_numeric_dtype(out[col]):
             out[col]=out[col].map(_safe)
     out.columns=[_safe(str(c)) for c in out.columns]
     return out

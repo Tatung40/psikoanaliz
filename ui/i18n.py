@@ -275,7 +275,12 @@ def export_bytes(data, file_name="", mime="", locale=None):
             import csv
             text = data.decode("utf-8-sig") if isinstance(data, (bytes, bytearray)) else data
             bom = isinstance(data, (bytes, bytearray)) and bytes(data).startswith(b"\xef\xbb\xbf")
-            dialect = csv.Sniffer().sniff(text[:4096], delimiters=",;\t") if text.strip() else csv.excel
+            # Masked IRT covariance files use pandas' comma dialect. A 4096-byte
+            # sample can end mid-row before Sniffer sees enough complete rows.
+            if name.endswith("ortak_kovaryans.csv"):
+                dialect = csv.excel
+            else:
+                dialect = csv.Sniffer().sniff(text[:4096], delimiters=",;\t") if text.strip() else csv.excel
             rows = [[tr(cell) for cell in row] for row in csv.reader(io.StringIO(text), dialect)]
             out = io.StringIO(); csv.writer(out, dialect, lineterminator="\n" if "\r\n" not in text else "\r\n").writerows(rows)
             result = out.getvalue()

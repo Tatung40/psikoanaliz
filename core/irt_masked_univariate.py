@@ -9,7 +9,7 @@ SETTINGS=dict(max_iter=1000,tol=1e-8,n_quadpts=61)
 SETTINGS_4PL=dict(max_iter=50000,tol=1e-10,n_quadpts=61)  # registered D4 4PL solver (MAP4PL_PROTOCOL.json)
 ASSETS=("validation/mega_scientific_closure/U_EVIDENCE.json","validation/mega_scientific_closure/univariate_kernel.py","validation/global_output_batch5/joint_kernel.py","validation/binary_methods/EVIDENCE.json","validation/mega_scientific_closure/PARTIAL_EAP_EVIDENCE.json","validation/mega_scientific_closure_ii/GRM_INFORMATION.json","validation/mega_scientific_closure_ii/GRM_EAP.json","validation/mega_scientific_closure_iii/GPCM_INFORMATION.json","core/irt_gpcm_joint_refinement.py","validation/global_output_closure/RECOVERY3PL_INFORMATION_EVIDENCE.json","validation/global_output_closure/MAP3PL_INFORMATION_EVIDENCE.json","validation/global_output_closure/MAP4PL_INFORMATION_EVIDENCE.json","core/map4pl_observed_information.py")
 def fingerprint():
- return tuple(hashlib.sha256(p.read_bytes()).hexdigest()if p.is_file()else"MISSING"for p in(Path(__file__),ROOT/"validation/poly_recovery/routes.json",*(ROOT/x for x in ASSETS)))
+ return tuple(hashlib.sha256(p.read_bytes()).hexdigest()if p.is_file()else"MISSING"for p in(Path(__file__),ROOT/"validation/poly_recovery/routes.json",ROOT/"core/irt_observed_binary.py",ROOT/"core/irt_observed_polytomous.py",ROOT/"core/irt_joint_newton.py",ROOT/"core/irt_map3_precision_check.py",*(ROOT/x for x in ASSETS)))
 def _profile(model,common,estimation,shape,settings,n_categories=None):
  case="1PL_common"if model=="1PL"and common else"1PL_fixed"if model=="1PL"else model
  if case=="4PL":
@@ -22,8 +22,31 @@ def _data(responses,C=2):
  x=np.asarray(responses,float)
  if x.ndim!=2 or np.isinf(x).any()or not np.isnan(x).any()or not np.isin(x[np.isfinite(x)],np.arange(C)).all()or np.isnan(x).all(0).any()or np.count_nonzero(~np.isnan(x).all(1))<30 or any(set(c[np.isfinite(c)])!=set(range(C))for c in x.T):raise ValueError("Tanımlı gözlenen kategori kodları ve her maddede tüm kategoriler gerekli; tamamen eksik maddeler kestirilemez.")
  return x
-def fit_partial(responses,*,model,estimation="ML",common_discrimination=False,n_categories=None,max_iter=500,tol=1e-4,n_quadpts=21):
- x=_data(responses,n_categories or 2);settings=normalize_solver_settings(max_iter=max_iter,tol=tol,n_quadpts=n_quadpts);cfg=_profile(model,common_discrimination,estimation,x.shape,settings,n_categories)
+def resolve(model,common,estimation,shape,settings,n_categories=None):
+ from core.irt_observed_binary import REGISTERED, MASKED, SETTINGS as precision, VERSION
+ if model in REGISTERED and tuple(shape)!=REGISTERED[model]:
+  case=("1PL_common" if common else "1PL_fixed") if model=="1PL" else model
+  if (version("mirt")=="1.2.0" and settings==precision and n_categories in (None,2)
+      and (case,estimation) in MASKED and (not common or model=="1PL")):
+   return dict(case=case,solver=VERSION)
+  raise ValueError("Eksik yanıtlı kestirim bu model/örneklem/çözücü profilinde doğrulanmadı.")
+ from core import irt_observed_polytomous as poly
+ if model in poly.MODELS and not (tuple(shape)+(n_categories,)==poly.REGISTERED and settings==SETTINGS):
+  # The registered N500/J8/C4 profile with its own settings keeps its evidence and never falls through.
+  if version("mirt")=="1.2.0" and settings==poly.SETTINGS and estimation=="ML" and not common:
+   return dict(case=model,solver=poly.VERSION)
+  raise ValueError(poly.REASONS["PROFILE"])
+ return _profile(model,common,estimation,shape,settings,n_categories)
+
+def fit_partial(responses,*,model,items=None,estimation="ML",common_discrimination=False,n_categories=None,max_iter=500,tol=1e-4,n_quadpts=21,natural=False):
+ x=_data(responses,n_categories or 2);settings=normalize_solver_settings(max_iter=max_iter,tol=tol,n_quadpts=n_quadpts);cfg=resolve(model,common_discrimination,estimation,x.shape,settings,n_categories)
+ if type(natural) is not bool or natural and not cfg.get("solver"):raise ValueError("Sınır dışı arama yalnız GRM, GPCM, 2PL ve 3PL için ML ile kullanılabilir.")
+ if cfg.get("solver"):
+  if model not in("1PL","2PL","3PL","4PL"):
+   from core.irt_observed_polytomous import fit_numeric as fit_polytomous
+   return fit_polytomous(x,model,n_categories,items,natural)
+  from core.irt_observed_binary import fit_numeric
+  return fit_numeric(x,cfg["case"],estimation,items,natural)
  if model in("1PL","2PL")and n_categories not in(None,2):raise ValueError("İkili modelde iki kategori gerekir.")
  import mirt
  kwargs=dict(model=cfg["model"],**settings,priors=None,compute_standard_errors=False)
@@ -43,6 +66,12 @@ def fit_partial(responses,*,model,estimation="ML",common_discrimination=False,n_
  out.masked_profile=cfg
  return out
 def curvature(outcome,responses,item_names):
+ if getattr(outcome,"numeric_binding",None) is not None:
+  if outcome.model not in("1PL","2PL","3PL","4PL"):
+   from core.irt_observed_polytomous import tables as polytomous_tables
+   return polytomous_tables(outcome,responses,item_names)
+  from core.irt_observed_binary import tables
+  return tables(outcome,responses,item_names)
  from mirt.results.fit_result import FitResult
  from validation.mega_scientific_closure.univariate_kernel import vector,information
  x=_data(responses,outcome.n_categories or 2);cfg=_profile(outcome.model,bool(getattr(outcome,"masked_profile",{}).get("common")),outcome.estimation,x.shape,outcome.solver_settings,outcome.n_categories);fit=outcome.fit;names=list(map(str,item_names))
@@ -93,7 +122,12 @@ def curvature(outcome,responses,item_names):
   if not all(np.asarray(m.free_parameter_masks[k],bool).all()for k in("discrimination","difficulty","guessing")):raise ValueError("Tam serbest 3PL madde maskesi gerekli.")
  if cfg["case"]=="GRM"and np.any(np.diff(b,axis=1)<=1e-6):raise ValueError("Sıralı eşik kapısı geçmedi.")
  if cfg["case"]=="GPCM"and not all(np.asarray(m.free_parameter_masks[k],bool).all()for k in("discrimination","steps")):raise ValueError("Tam serbest GPCM madde maskesi gerekli.")
- z,w=np.polynomial.hermite.hermgauss(61);rec=information(cfg,m,x,z*np.sqrt(2),w/np.sqrt(np.pi),v)
+ if cfg["case"]=="3PL" and outcome.estimation=="MAP":
+  from core.irt_map3_precision_check import registered
+  rec=registered(x,v)
+  if fit.log_posterior is None or not abs(rec["common_objective"]-fit.log_posterior)<=1e-6:raise ValueError("Gözlenen veri durağanlık/bilgi kapısı geçmedi; belirsizlik gösterilmez.")
+ else:
+  z,w=np.polynomial.hermite.hermgauss(61);rec=information(cfg,m,x,z*np.sqrt(2),w/np.sqrt(np.pi),v)
  if not rec["preflight"]or not np.isfinite(rec["common_logLik"])or not np.isfinite(fit.log_likelihood)or abs(rec["common_logLik"]-fit.log_likelihood)>1e-6:raise ValueError("Gözlenen veri durağanlık/bilgi kapısı geçmedi; belirsizlik gösterilmez.")
  note="Posterior eğrilik SS; örnekleme SH/GA değil."if outcome.estimation=="MAP"else"Gözlenen marjinal ML bilgi eğrilik SS; örnekleme kapsaması/GA sertifikası değil."
  J=x.shape[1];labels=([f"{n}:b"for n in names]if cfg["fixed"]else["Ortak:a"]+[f"{n}:b"for n in names]if cfg["common"]else[f"{n}:a"for n in names]+[f"{n}:b"for n in names])
@@ -129,7 +163,12 @@ def observed_EAP(outcome,responses,identifiers=None):
  if x.ndim!=2 or x.shape[1]!=outcome.n_items or np.isinf(x).any()or not np.isin(x[np.isfinite(x)],range(outcome.n_categories or 2)).all()or len(ids)!=len(x)or ids.isna().any()or ids.duplicated().any():raise ValueError("Yanıt kodları, kimlikler veya madde sırası uyuşmuyor.")
  observed=np.isfinite(x).sum(1);rows=np.flatnonzero(observed>0);t=np.full(len(x),np.nan);sd=t.copy();delta=0.
  from core.polytomous_observed_uncertainty import supported
- if outcome.model in("3PL","4PL") or (outcome.model=="GPCM" and not (
+ numeric=getattr(outcome,"numeric_binding",None) is not None
+ if numeric:
+  if outcome.model in("1PL","2PL","3PL","4PL"):from core.irt_observed_binary import verified
+  else:from core.irt_observed_polytomous import verified
+  verified(outcome,x)
+ if (outcome.model in("3PL","4PL") and not numeric) or (outcome.model=="GPCM" and not numeric and not (
      supported("GPCM",True,True) and getattr(outcome,"masked_profile",{}).get("case")=="GPCM"
      and outcome.fit.converged and outcome.estimation=="ML" and outcome.solver_settings==SETTINGS
      and version("mirt")=="1.2.0" and x.shape==(500,8) and outcome.n_categories==4)):
@@ -137,7 +176,7 @@ def observed_EAP(outcome,responses,identifiers=None):
  if outcome.model in("PCM","NRM","GRM"):
   old=json.loads((ROOT/(ASSETS[6]if outcome.model=="GRM"else ASSETS[4])).read_text())["models"].get(outcome.model,{})
   if not old.get("passed")or not all(old.get("gates",{}).values()):raise ValueError("Bağımsız eksik-yanıt EAP kanıtı yok.")
- elif outcome.model!="GPCM":
+ elif outcome.model!="GPCM" and (not numeric or outcome.model in ("1PL","2PL")):
   old=json.loads((ROOT/ASSETS[3]).read_text())["person_report"]["models"]["1PL"if outcome.model=="1PL"else"2PL"]["methods"]["EAP"]
   if not(old["theta_pass"]and old["uncertainty_pass"]and old["quadrature_pass"]):raise ValueError("Bağımsız EAP kanıtı yok.")
  def score(n):
@@ -145,8 +184,11 @@ def observed_EAP(outcome,responses,identifiers=None):
   if list(s.person_ids)!=ids.iloc[rows].tolist():raise ValueError("Kişi sırası değişti.")
   return np.asarray(s.theta).ravel(),np.asarray(s.standard_error).ravel()
  if len(rows):
-  coarse,chosen=score(121),score(241);delta=max(float(np.max(abs(a-b)))for a,b in zip(coarse,chosen))
-  if delta>QUADRATURE_TOL:delta=max(float(np.max(abs(a-b)))for a,b in zip(chosen,score(481)))
+  def difference(left,right):
+   if any(not np.isfinite(a).all() for a in (*left,*right)):raise ValueError("EAP quadrature/belirsizlik kapısı geçmedi.")
+   return max(float(np.max(abs(a-b)))for a,b in zip(left,right))
+  coarse,chosen=score(121),score(241);delta=difference(coarse,chosen)
+  if delta>QUADRATURE_TOL:delta=difference(chosen,score(481))
   if delta>QUADRATURE_TOL or not np.isfinite(np.r_[*chosen]).all()or np.any(chosen[1]<=0):raise ValueError("EAP quadrature/belirsizlik kapısı geçmedi.")
   t[rows],sd[rows]=chosen
- return pd.DataFrame({"Birey":ids,"Ham puan":np.where(observed>0,np.nansum(x,1),np.nan),"Gözlenen madde":observed,"Yetenek (θ)":t,"SH (θ)":sd,"Posterior SS (θ)":sd,"Yöntem":"EAP","Model":outcome.model,"Belirsizlik türü":"Gözlenen yanıtlara ve madde kestirimlerine koşullu posterior SS; örnekleme SH değil","Durum":np.where(observed>0,"Hesaplandı; koşullu","Yanıt yok; puan bastırıldı"),"Quadrature max fark":delta})
+ return pd.DataFrame({"Birey":ids,**({} if numeric and outcome.model=="NRM" else {"Ham puan":np.where(observed>0,np.nansum(x,1),np.nan)}),"Gözlenen madde":observed,"Yetenek (θ)":t,"SH (θ)":sd,"Posterior SS (θ)":sd,"Yöntem":"EAP","Model":outcome.model,"Belirsizlik türü":"Gözlenen yanıtlara ve madde kestirimlerine koşullu posterior SS; örnekleme SH değil","Durum":np.where(observed>0,"Hesaplandı; koşullu","Yanıt yok; puan bastırıldı"),"Quadrature max fark":delta})

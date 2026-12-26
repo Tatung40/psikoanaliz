@@ -246,5 +246,305 @@
   "ui.polyrecovery.observed": {
     "tr": "Eksik yanıtlarda yalnız doğrulanmış ML profili kullanılabilir. Olabilirlik gözlenen yanıtlardan hesaplanır. Atama yapılmaz. Eksikliğin göz ardı edilebilir olduğu varsayılır.",
     "en": "Only the verified ML profile is available for incomplete responses. The likelihood uses observed responses without imputation and assumes ignorable missingness."
+  },
+  "ui.irtjoint.0": {
+    "tr": "Sayısal hassasiyet seçeneği (EM 500, 1e-4, GH61 ve ortak Newton)",
+    "en": "Precision option (500 EM iterations, 1e-4, GH61 and joint Newton)"
+  },
+  "ui.irtjoint.1": {
+    "tr": "Bu ayrı çözüm yalnız madde parametreleri, eğrilik ve koşullu EAP içindir. Aralık ve model karşılaştırması üretmez.",
+    "en": "This separate solution provides item parameters, curvature and conditional EAP only. Intervals and model comparisons are unavailable."
+  },
+  "ui.irtjoint.2": {
+    "tr": "Eksik yanıtlı bu 4PL profili için gelişmiş ayarlarda 500 iterasyon, 0.0001 tolerans ve 61 düğüm seçin.",
+    "en": "For this incomplete 4PL profile, select 500 iterations, 0.0001 tolerance and 61 nodes in advanced settings."
+  },
+  "ui.irtjoint.3": {
+    "tr": "Eksik yanıtlarda çoklu başlangıç kullanılamaz.",
+    "en": "Multiple starts are unavailable with incomplete responses."
+  },
+  "ui.irtjoint.4": {
+    "tr": "Sayısal doğruluk bu veride denetlendi. Madde eğriliği aralık kapsaması göstermez. EAP belirsizliği madde kestirimlerine koşulludur.",
+    "en": "Numerical accuracy was checked on these data. Item curvature does not establish interval coverage. EAP uncertainty is conditional on the estimated items."
+  },
+  "ui.irtjoint.5": {
+    "tr": "Desteklenen profillerde yalnız gözlenen yanıtlar kullanılır ve eksikliğin göz ardı edilebilir olduğu varsayılır. Duyarlılık seçenekleri arasında önerilen birincil yöntem yoktur.",
+    "en": "Supported profiles use observed responses only and assume ignorable missingness. No single sensitivity option is recommended as the primary method."
+  },
+  "ui.irtjoint.6": {
+    "tr": "Bu sayısal çözümde yalnız EAP kullanılabilir. Seçilen yöntem değiştirilmedi.",
+    "en": "Only EAP is available for this numerical solution. Your selected method was left unchanged."
+  },
+  "ui.irtjoint.7": {
+    "tr": "Hesaplandı; madde kestirimlerine koşullu (Newton ile tamamlandı)",
+    "en": "Computed conditional on item estimates (Newton completion)"
+  },
+  "ui.irtjoint.8": {
+    "tr": "Madde parametreleri — CSV",
+    "en": "Item parameters — CSV"
+  },
+  "ui.irtjoint.9": {
+    "tr": "Gözlenen veri durağanlık/bilgi kapısı geçmedi; sonuç üretilmedi.",
+    "en": "The observed response fit failed stationarity or information checks. No result was produced."
+  },
+  "ui.irtjoint.10": {
+    "tr": "Gözlenen bilgi eğrilik SS",
+    "en": "Observed information curvature SD"
+  },
+  "ui.irtjoint.11": {
+    "tr": "Posterior eğrilik SS",
+    "en": "Posterior curvature SD"
+  },
+  "ui.irtjoint.12": {
+    "tr": "Kestirim_yolu",
+    "en": "Estimation path"
+  },
+  "ui.irtjoint.13": {
+    "tr": "Kararlılık",
+    "en": "Stability"
+  },
+  "ui.irtjoint.14": {
+    "tr": "Koşul",
+    "en": "Condition"
+  },
+  "ui.irtjoint.15": {
+    "tr": "Amaç",
+    "en": "Objective"
+  },
+  "ui.irtjoint.objective": {
+    "tr": "Kütüphane olabilirliği ile hedef uyuşmuyor.",
+    "en": "The likelihood or posterior does not match the fitted objective."
+  },
+  "ui.gt_rater.0": {
+    "tr": "Etkili serbestlik derecesi gözlenen uyuşmazlıklara bağlıdır. Yaklaşık p için Tip I hata doğrulanmadı.",
+    "en": "Effective degrees of freedom depend on observed disagreements. Type I error has not been verified for this approximate p-value."
+  },
+  "ui.gt_rater.1": {
+    "tr": "ICC hata varyansı sıfır veya sayısal olarak ayırt edilemiyor. F, p ve güven aralığı verilmez.",
+    "en": "ICC error variance is zero or numerically indistinguishable from zero. F, p and confidence limits are unavailable."
+  },
+  "ui.gt_rater.2": {
+    "tr": "Kendall W için p, bağları koruyan 9999 permütasyondan hesaplandı. Ki-kare istatistiği ayrıca gösterilir.",
+    "en": "The p-value for Kendall’s W uses 9,999 tie-preserving permutations. The chi-square statistic is shown separately."
+  },
+  "ui.gt_rater.3": {
+    "tr": "p için permütasyon",
+    "en": "permutation p"
+  },
+  "ui.gt_rater.4": {
+    "tr": "Geniş veride yalnız gözlenen kategoriler kullanılır. AC2 sayısal puan uzaklıklarını kullanır.",
+    "en": "Only observed categories count in wide data. AC2 uses numerical score distances."
+  },
+  "ui.gt_rater.5": {
+    "tr": "Tüm puanlar aynı. ICC tanımsızdır.",
+    "en": "All ratings are identical. ICC is undefined."
+  },
+  "ui.gt_rater.6": {
+    "tr": "ICC için en az beş puan gerekir.",
+    "en": "ICC requires at least five ratings."
+  },
+  "ui.gt_rater.7": {
+    "tr": "Birim varyansı ve hata varyansı sıfır. ICC tanımsızdır.",
+    "en": "Unit and error variances are zero. ICC is undefined."
+  },
+  "ui.gt_rater.8": {
+    "tr": "ICC paydası tanımsızdır.",
+    "en": "The ICC denominator is undefined."
+  },
+  "ui.gt_rater.9": {
+    "tr": "Eşleştirilebilir puanlar aynı. Beklenen uyuşmazlık sıfır olduğu için alfa tanımsızdır.",
+    "en": "Pairable ratings are constant. Alpha is undefined because expected disagreement is zero."
+  },
+  "ui.gt_rater.10": {
+    "tr": "Uyuşmayan çift yok. McNemar testi tanımsızdır.",
+    "en": "No discordant pairs. McNemar’s test is undefined."
+  },
+  "ui.gt_rater.11": {
+    "tr": "Uyuşmazlık matrisi tekil. Etkili serbestlik derecesi doğrulanamadı.",
+    "en": "The disagreement matrix is singular. Effective degrees of freedom could not be verified."
+  },
+  "ui.gt_rater.12": {
+    "tr": "Grup içi marjinal farklar tanımlanamıyor.",
+    "en": "Within-group marginal differences are unidentifiable."
+  },
+  "ui.gt_rater.13": {
+    "tr": "Bhapkar kovaryans matrisi tekil.",
+    "en": "The Bhapkar covariance matrix is singular."
+  },
+  "ui.gt_rater.14": {
+    "tr": "İki marjinal homojenlik hesabı uyuşmuyor.",
+    "en": "The two marginal homogeneity calculations disagree."
+  },
+  "ui.gt_rater.15": {
+    "tr": "Bu veri için katsayı tanımsızdır.",
+    "en": "The coefficient is undefined for these data."
+  },
+  "ui.gt_rater.16": {
+    "tr": "Sayısal hesaplama tamamlanamadı.",
+    "en": "The numerical calculation could not be completed."
+  },
+  "ui.gt_rater.17": {
+    "tr": "Sıfır varyans sınırında yalnız yerel REML nokta kestirimleri gösterilir. Bileşen SH ve GA değerleri verilmez.",
+    "en": "At the zero-variance boundary only local REML point estimates are shown. Component SEs and confidence limits are unavailable."
+  },
+  "ui.gt_rater.18": {
+    "tr": "D düzeyleri benzersiz olmalıdır. Rastgele yüzeyler için 1–100, yapılandırılmış desen için 2–100 kullanın.",
+    "en": "Use distinct D levels, 1–100 for random facets and 2–100 for structured designs."
+  },
+  "ui.gt_rater.19": {
+    "tr": "D düzeyleri: virgülle ayrılmış, benzersiz 1–100 tamsayılar.",
+    "en": "Enter distinct comma-separated integers from 1 to 100 for D levels."
+  },
+  "ui.gt_rater.20": {
+    "tr": "Phi-cut (ortalama varyansı düzeltmesi)",
+    "en": "Phi-cut (mean variance adjustment)"
+  },
+  "ui.gt_rater.21": {
+    "tr": "İlk değer doğrudan kestirimdir. Düzeltme yalnız kareli uzaklığa uygulanır. Oranın yansızlığı garanti edilmez.",
+    "en": "The first value is the plug-in estimate. The adjustment applies only to squared distance. The ratio may still be biased."
+  },
+  "ui.gt_rater.22": {
+    "tr": "Düzeltilmiş pay pozitif olmadığı için Phi-cut hesaplanamadı.",
+    "en": "The adjusted numerator is nonpositive. Adjusted Phi-cut is unavailable."
+  },
+  "ui.gt_rater.23": {
+    "tr": "Tek değişkenli: R lme4 REML · Çok değişkenli: deneysel MV-REML · Genel sertifika değildir",
+    "en": "Univariate R lme4 REML · Experimental multivariate REML · No general certification"
+  },
+  "ui.gt_rater.24": {
+    "tr": "Çok değişkenli G — deneysel MV-REML",
+    "en": "Multivariate G — experimental MV-REML"
+  },
+  "ui.gt_rater.25": {
+    "tr": "Phi-cut sonuçları — CSV",
+    "en": "Phi-cut results — CSV"
+  },
+  "ui.gt_rater.26": {
+    "tr": "Düzeltilmiş Phi-cut",
+    "en": "Adjusted Phi-cut"
+  },
+  "ui.gt_rater.27": {
+    "tr": "Ortalama varyansı",
+    "en": "Mean variance"
+  },
+  "ui.gt_rater.28": {
+    "tr": "Sadece doğrulanmış nokta kestirimleri. Sıfır sınırında bileşen aralığı verilmez.",
+    "en": "Only numerically checked point estimates. No component intervals at a zero boundary."
+  },
+  "ui.gt_rater.29": {
+    "tr": "NUMERICALLY CHECKED / REDUCED SUPPORT; NO COVERAGE CERTIFICATION",
+    "en": "Numerically checked on reduced support. No coverage claim."
+  },
+  "fmt.gt_rater.30": {
+    "tr": "{0}: χ²({1}) = {2}, p ≈ {3}. Serbestlik derecesi örneklemdeki uyuşmazlıklara bağlıdır. Büyük örneklem yaklaşımı için Tip I hata doğrulanmadı.",
+    "en": "{0}: χ²({1}) = {2}, p ≈ {3}. Degrees of freedom depend on observed disagreements. Type I error for the large-sample approximation has not been verified."
+  },
+  "ui.irtrecovery.0": {
+    "tr": "Bu ayrı çözüm madde parametrelerini, eğriliği ve maddelere koşullu kişi puanlarını verir. Aralık ve model karşılaştırması üretmez.",
+    "en": "This separate solution provides item parameters, curvature and person scores conditional on the items. It produces no intervals or model comparison."
+  },
+  "ui.irtrecovery.1": {
+    "tr": "Eksik yanıtlı bu veri için gözlenen olabilirlik 500 iterasyon, 0.0001 tolerans ve 61 düğümle ortak Newton çözümüyle hesaplanır. Seçilen çözücü ayarları kullanılmaz.",
+    "en": "For these incomplete responses, the observed likelihood is solved by joint Newton with 500 iterations, tolerance 0.0001 and 61 nodes. The selected solver settings are not used."
+  },
+  "ui.irtrecovery.2": {
+    "tr": "Sayısal doğruluk bu veride denetlendi. Madde eğriliği aralık kapsaması göstermez. Kişi puanı belirsizliği madde kestirimlerine koşulludur.",
+    "en": "Numerical accuracy was checked on these data. Item curvature does not show interval coverage. Person score uncertainty is conditional on the item estimates."
+  },
+  "ui.irtrecovery.3": {
+    "tr": "Nominal toplam puan bu sayısal çözümde kullanılamaz. Seçilen yöntem değiştirilmedi.",
+    "en": "The nominal total score is not available in this numerical solution. The selected method was not changed."
+  },
+  "ui.irtrecovery.4": {
+    "tr": "Eğim, güçlük veya tahmin parametresi aralığın yapay sınırında; iç nokta çözümü yok, sonuç üretilmedi.",
+    "en": "A slope, difficulty or guessing parameter is at the artificial limit of its range. No interior solution was reached and no result was produced."
+  },
+  "ui.irtrecovery.5": {
+    "tr": "Hesaplandı; maddelere koşullu (Newton ile tamamlandı)",
+    "en": "Calculated, conditional on the items (completed by Newton)"
+  },
+  "ui.irtrecovery.6": {
+    "tr": "Bu sayısal çözüm yalnız GRM, PCM, GPCM ve NRM için ML ile, 500 iterasyon, 0.0001 tolerans ve 61 düğümle kullanılabilir.",
+    "en": "This numerical solution is available only for GRM, PCM, GPCM and NRM with ML, 500 iterations, tolerance 0.0001 and 61 nodes."
+  },
+  "ui.irtrecovery.7": {
+    "tr": "En az üç madde, benzersiz madde adları, yanıtı olan en az 30 kişi ve 0'dan başlayan kategori kodları gerekir.",
+    "en": "At least three items, unique item names, 30 people with responses and category codes starting at 0 are required."
+  },
+  "ui.irtrecovery.8": {
+    "tr": "Kütüphane olabilirliği ile gözlenen yanıtlardan hesaplanan olabilirlik uyuşmuyor.",
+    "en": "The library likelihood does not match the likelihood calculated from the observed responses."
+  },
+  "ui.irtrecovery.9": {
+    "tr": "Ortak Newton çözümü durağan noktaya ulaşamadı; sonuç üretilmedi.",
+    "en": "The joint Newton solution did not reach a stationary point. No result was produced."
+  },
+  "ui.irtrecovery.10": {
+    "tr": "Sonuç, yanıtlar veya madde sırası bu sayısal çözümle eşleşmiyor.",
+    "en": "The result, responses or item order do not match this numerical solution."
+  },
+  "fmt.irtrecovery.0": {
+    "tr": "Her maddede tanımlı her kategoriden en az bir yanıt gerekir. Eksik kategori: {0}",
+    "en": "Every item needs at least one response in every defined category. Missing category: {0}"
+  },
+  "fmt.irtrecovery.1": {
+    "tr": "İç nokta çözümü yok: bir parametre sınırda ya da eşikler çakışıyor. Madde: {0}",
+    "en": "No interior solution: a parameter is at its limit or thresholds coincide. Item: {0}"
+  },
+  "fmt.irtrecovery.2": {
+    "tr": "Gözlenen bilgi denetimi geçmedi; sonuç üretilmedi. Kod: {0}",
+    "en": "The observed information check failed. No result was produced. Code: {0}"
+  },
+  "ui.irtrecovery.11": {
+    "tr": "Sınır noktası: en az bir maddede c = 0. Kısıtlı ML nokta kestirimi doğrulandı. Sınırda olağan bilgi kuramı geçerli değildir; standart hata ve kovaryans verilmez.",
+    "en": "Boundary point: c = 0 for at least one item. The constrained ML point estimate was verified. Ordinary information theory does not hold at the boundary, so no standard errors or covariance are given."
+  },
+  "ui.irtnatural.0": {
+    "tr": "Kütüphanenin arama sınırları dışında da ara",
+    "en": "Also search outside the library's limits"
+  },
+  "ui.irtnatural.1": {
+    "tr": "Model, veri ve olabilirlik değişmez. Eğim 0'dan büyük, eşik ve güçlük her değerde olabilir; 3PL tahmin parametresi 0 ile 1 arasında aranır. Sonuç, ikinci bir başlangıç ve daha ince düğümlerle doğrulanamazsa gösterilmez.",
+    "en": "The model, data and likelihood do not change. Slopes can be any value above 0, thresholds and difficulties any value, and the 3PL guessing parameter is searched between 0 and 1. A result is shown only if a second start and finer nodes confirm it."
+  },
+  "ui.irtnatural.2": {
+    "tr": "En az bir madde parametresi kütüphanenin arama sınırları dışında kestirildi. Bu sonuç yalnız sayısal inceleme içindir. Güven aralığı ve ölçek bağlama sunulmaz.",
+    "en": "At least one item parameter falls outside the library’s search limits. These are numerical results only. Confidence intervals and linking are unavailable."
+  },
+  "ui.irtnatural.3": {
+    "tr": "Kütüphanenin arama sınırları dışında da doğrulanabilir bir ML çözümü bulunamadı; sonuç üretilmedi.",
+    "en": "No verifiable ML solution was found outside the library's search limits either. No result was produced."
+  },
+  "ui.irtnatural.4": {
+    "tr": "Çözüm daha ince integral düğümleriyle doğrulanmadı; sonuç üretilmedi.",
+    "en": "Finer integration nodes did not confirm the solution. No result was produced."
+  },
+  "ui.irtnatural.5": {
+    "tr": "Sınır dışı arama yalnız GRM, GPCM, 2PL ve 3PL için ML ile kullanılabilir.",
+    "en": "The search outside the limits is available only for GRM, GPCM, 2PL and 3PL with ML."
+  },
+  "ui.irtnatural.7": {
+    "tr": "Kütüphane_sınırı_dışı",
+    "en": "Outside_library_limits"
+  },
+  "ui.irtnatural.6": {
+    "tr": "Birden çok yerel maksimum; WLE puanı gösterilmedi",
+    "en": "Several local maxima; WLE score not shown"
+  },
+  "ui.irtnatural.8": {
+    "tr": "Birden çok yerel maksimum olasılığı dışlanamadı. WLE puanı gösterilmedi.",
+    "en": "Competing maxima could not be ruled out. The WLE score is unavailable."
+  },
+  "ui.irtnatural.9": {
+    "tr": "Seçilen yöntem için en yüksek amaç değeri doğrulanamadı.",
+    "en": "Could not verify the best objective value for the selected method."
+  },
+  "ui.irtnatural.10": {
+    "tr": "Madde_Kestirimleri",
+    "en": "Item_estimates"
+  },
+  "ui.irtnatural.11": {
+    "tr": "Madde_Kestirimleri — CSV",
+    "en": "Item estimates — CSV"
   }
 }

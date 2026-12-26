@@ -40,12 +40,15 @@ def banner():
         st.session_state.pop("missing_applied", None); st.rerun()
 
 
-def panel(page, frame, columns, key="missing_advisor"):
+def panel(page, frame, columns, key="missing_advisor", *, observed_note=None):
     """Render the advice for `columns` of `frame` on `page`; returns the advice dict (None when nothing is missing)."""
     cols = [c for c in columns if c in frame.columns]
     if not cols or not frame[cols].isna().to_numpy().any():
         return None
     adv = A.advise(frame, cols, page); p = adv["pattern"]
+    if observed_note is not None:
+        # Keep the same explicit sensitivity handoff and provenance.
+        adv = dict(adv, reason=observed_note)
     box = st.success if adv["status"] == "native" else st.warning
     from ui.presentation import essential
     box(essential(f"**Kayıp veri danışmanı:** {p['missing_cells']} kayıp hücre (%{p['missing_pct']:.1f}); {p['rows_with_missing']} satır "
