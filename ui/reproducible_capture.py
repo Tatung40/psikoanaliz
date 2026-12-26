@@ -76,6 +76,19 @@ def replay_manifest(recorder):
     if 'ui.equating_view' in modules:
         for relative in ('ui/__init__.py', 'ui/presentation.py', 'ui/i18n.py', 'ui/locales/messages.json', 'ui/locales/release.json', 'ui/equating_view.py'):
             manifest['runtime_sha256'][relative]=hashlib.sha256((base.ROOT/relative).read_bytes()).hexdigest()
+    if any((c["module"],c["function"]) in {
+        ("core.polytomous_observed_uncertainty","review"),
+        ("core.irt_masked_univariate","curvature"),
+        ("core.irt_masked_univariate","observed_EAP")
+    } for c in manifest["calls"]):
+        for relative in ("validation/poly_recovery/routes.json",
+                         "validation/evidence/p4_confirm/REPORT.json",
+                         "validation/p4_confirm/PROTOCOL.json","validation/p4_confirm/RUN.json",
+                         "validation/global_output_batch3/ITEM_COVARIANCE_EVIDENCE.json",
+                         "validation/global_output_batch3/ITEM_COVARIANCE_PROTOCOL.json"):
+            path=base.ROOT/relative
+            if path.is_file():
+                manifest["runtime_sha256"][relative]=hashlib.sha256(path.read_bytes()).hexdigest()
     # A raw-core replay must carry the very same reference gate as the UI.
     if modules & {'core.dif_center','core.dif_lord_rasch'}:
         for relative in ('validation/lord_rasch_free_scale/results/report.json',
@@ -88,6 +101,12 @@ def replay_manifest(recorder):
 def python_code(manifest):
     code=base.python_code(manifest)
     if code is None:return None
+    # Windows redirected stdout may use a code page that cannot print θ.
+    # Only the standalone script changes its own stream, never the host app.
+    if "validation/poly_recovery/routes.json" in manifest["runtime_sha256"]:
+        code=code.replace("MANIFEST = json.loads(", """if __name__ == "__main__" and hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+MANIFEST = json.loads(""",1)
     # Same existing pinned source fallback, with an exact manifest allowlist.
     old='if not parts or parts[0] not in ("core", "reports") or ".." in parts or not item.filename.endswith(".py"):'
     new='if not parts or ".." in parts or "/".join(parts) not in MANIFEST["runtime_sha256"]:'

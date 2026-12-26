@@ -162,8 +162,9 @@ def d_study(result, scenarios):
     if set(scenarios) != set(counts) or scenarios.get('p') != [counts['p']]:
         raise ValueError('Yüzeyler aynı, birey sayısı sabit olmalıdır.')
     if any(not isinstance(v, list) or not v or len(v) != len(set(v)) or
-           any(type(x) is not int or not 2 <= x <= 100 for x in v) for v in scenarios.values()):
-        raise ValueError('D düzeyleri benzersiz 2–100 tamsayılar olmalıdır.')
+           any(type(x) is not int or not (2 if f == 'p' or isinstance(spec, dict) else 1) <= x <= 100
+               for x in v) for f, v in scenarios.items()):
+        raise ValueError('D düzeyleri benzersiz olmalıdır. Rastgele yüzeyler için 1–100, yapılandırılmış desen için 2–100 kullanın.')
     if np.prod([len(v) for v in scenarios.values()]) > 10000:
         raise ValueError('Arama sınırı: en çok 10000 senaryo.')
     rows = []
@@ -227,6 +228,27 @@ def analyze(data, design, columns, score, scenarios=None, engine='auto', fixed_f
     if not valid and diagnostics.get('singular') and not isinstance(design,dict):
         from core.generalizability_boundary import audit
         boundary = audit(df, variance, design)
+        candidate = diagnostics.pop("face", {})
+        if candidate and boundary.get("reason") == "Outside independently checked boundary profile":
+            from core.generalizability_face import verify
+            try:
+                boundary = verify(df, list(variance.index), diagnostics["standardized_logLik"],
+                                  candidate, validation["kernel_min_eigenvalue"])
+            except (ValueError, RuntimeError, KeyError, TypeError, ArithmeticError, np.linalg.LinAlgError) as exc:
+                boundary = dict(passed=False, reason=str(exc))
+            if boundary["passed"]:
+                diagnostics["original"] = diagnostics.copy()
+                diagnostics["intercept"] = candidate["intercept"]
+                diagnostics["intercept_variance"] = candidate["intercept_variance"]
+                diagnostics["logLik"] += boundary["logLik_gain"]
+                diagnostics["standardized_logLik"] = candidate["logLik"]
+                diagnostics["boundary_components"] = boundary["boundary_components"]
+                diagnostics.pop("AIC")
+                diagnostics.pop("BIC")
+                variance["Variance"] = [candidate["variance"][s]*scale**2 for s in variance.index]
+                variance["coefficient_variance"] = variance.Variance
+                variance["contribution_pct"] = 100*variance.Variance/variance.Variance.sum()
+                effects = effects.iloc[:0].copy()  # no BLUPs from the original fit
     status = 'LIBRARY TESTED' if valid else 'BOUNDARY POINT / LIMITED NUMERICAL' if boundary['passed'] else 'NOT CERTIFIED'
     settings = {'design': design, 'columns': columns, 'score': score, 'engine': 'R lme4 REML',
                 'profile': profile, 'fixed_facets': [], 'level_map': validation['levels'],
@@ -238,6 +260,10 @@ def analyze(data, design, columns, score, scenarios=None, engine='auto', fixed_f
                 'model_mean': diagnostics['intercept']*scale+center,
                 'seed': 'Not applicable: deterministic REML', 'convergence': diagnostics,
                 'r_script_sha256': hashlib.sha256((ROOT/'scripts/gtheory_reml.R').read_bytes()).hexdigest()}
+    spread = diagnostics.get("intercept_variance")
+    if (not isinstance(design, dict) and (valid or boundary["passed"])
+            and spread is not None and np.isfinite(spread) and spread > 0):
+        settings["model_mean_variance"] = spread*scale**2
     settings['boundary_variance_audit'] = boundary
     if isinstance(design,dict):
         settings.update(design_plan=validation['plan'],fixed_facets=validation['plan']['fixed'],
@@ -299,11 +325,14 @@ def optimize_design(result, scenarios, target_g=.8, target_phi=.8, event_cost=1.
                          'facet_costs':costs,'budget':budget,'scope':'Only enumerated balanced D targets; no fit rerun'}}
 
 
-def phi_cut(universe, absolute_error, mean, cut):
-    values = np.array([universe, absolute_error, mean, cut], float)
-    if not np.isfinite(values).all() or universe <= 0 or absolute_error < 0:
+def phi_cut(universe, absolute_error, mean, cut, mean_variance=0.):
+    """Optional estimated-mean adjustment to the squared distance only."""
+    values = np.array([universe, absolute_error, mean, cut, mean_variance], float)
+    if not np.isfinite(values).all() or universe <= 0 or absolute_error < 0 or mean_variance < 0:
         raise ValueError('Phi-cut için geçerli varyans, ortalama ve kesim gerekir.')
-    numerator = universe+(mean-cut)**2
+    numerator = universe+(mean-cut)**2-mean_variance
+    if numerator <= 0:
+        raise ValueError("Düzeltilmiş pay pozitif olmadığı için Phi-cut hesaplanamadı.")
     return numerator/(numerator+absolute_error)
 
 

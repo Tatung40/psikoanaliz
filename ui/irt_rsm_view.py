@@ -151,7 +151,21 @@ def render(data, item_cols=(), id_col=None, group_col=None):
             person_error = str(exc)
             pers = pd.DataFrame()
 
-    tables = f["tables"]
+    from core.reproducible import public_call, displayed
+    if "analytic_covariance" not in res:
+        try:
+            res["analytic_covariance"]=public_call("core.polytomous_information","rsm_covariance",res["person_fit"])
+        except (ValueError,ArithmeticError,np.linalg.LinAlgError):
+            res["analytic_covariance"]=None
+    joint=res["analytic_covariance"]
+    if joint is not None:
+        displayed(joint)
+    # Retain numerical uncertainty, suppress unsupported Wald intervals in every display/export.
+    tables = dict(f["tables"])
+    for name in ("items","steps"):
+        frame=tables[name]
+        tables[name]=frame.drop(columns=[c for c in frame if "%95" in c]).copy()
+        tables[name]["SH yöntemi"]=f["se_reason"] or "Gözlenen bilgi, ortak adımlar dahil. Kapsama doğrulanmadı."
     with tabs[1]:
         c = st.columns(5)
         c[0].metric("N", f["n"]); c[1].metric("Madde", f["k"]); c[2].metric("Kategori", f["C"])
@@ -181,7 +195,12 @@ def render(data, item_cols=(), id_col=None, group_col=None):
         if np.any(np.diff(f["tau"]) < 0):
             st.warning("Adım parametreleri sıralı değil (τ_s+1 < τ_s). Bu bir kestirim hatası değildir; bazı "
                        "kategorilerin hiçbir θ düzeyinde en olası kategori olmadığını gösterir.")
-        st.caption(f["se_reason"] or "SH: gözlenen bilgi matrisinin tersi; %95 Wald aralıkları.")
+        st.caption(f["se_reason"] or "Gözlenen bilgi, ortak adımlar dahil. Kapsama doğrulanmadı.")
+        if joint is not None:
+            st.caption("Tam kovaryans son adımı da içerir. Adımların toplamı sıfırdır.")
+            st.dataframe(joint,hide_index=True)
+        elif not f["se_reason"]:
+            st.caption("Analitik kovaryans doğrulanamadı. SH değerleri özgün sayısal bilgi matrisine dayanır.")
     with tabs[3]:
         if person_error:
             st.error(person_error)
@@ -240,6 +259,7 @@ def render(data, item_cols=(), id_col=None, group_col=None):
                          columns=["Alan", "Değer"])], ignore_index=True)
         sheets = {"Meta": meta, "Madde konumları": tables["items"], "Ortak adımlar": tables["steps"],
                   "Örtük dağılım": tables["latent"], "Madde uyumu": ifit, "Kişiler": pers}
+        if joint is not None:sheets["Ortak_Kovaryans"]=joint
         if person_error:sheets.pop("Kişiler")
         if res.get("lr"):
             sheets["RSM-PCM LR"] = res["lr"]["table"].assign(LR=res["lr"]["LR"], sd=res["lr"]["df"], p=res["lr"]["p"])

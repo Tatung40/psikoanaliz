@@ -30,9 +30,18 @@ def test_frozen_full_covariance_actual_R_and_exports_no_fit(monkeypatch):
  assert C.shape==R.shape==(32,32)
  assert np.max(abs(C-R)/(rs[:,None]*rs[None,:]))<=.001
  assert np.all(abs(np.sqrt(np.diag(C))-rs)<=1e-5+.001*abs(rs))
+ # Preserve the no-evidence refusal. The new independent reference is
+ # required for the additional observed-response EAP output.
+ from core import polytomous_observed_uncertainty as evidence
+ with monkeypatch.context() as missing:
+  missing.setattr(evidence,"REFERENCE",HERE/"unavailable.json")
+  people=observed_EAP(out,x.to_numpy(),list(range(len(x))))
+  assert people[["Yetenek (θ)","SH (θ)"]].isna().all().all()
+  assert people["Belirsizlik türü"].str.contains("WITHHELD").all()
  people=observed_EAP(out,x.to_numpy(),list(range(len(x))))
- assert people[["Yetenek (θ)","SH (θ)"]].isna().all().all()
- assert people["Belirsizlik türü"].str.contains("WITHHELD").all()
+ assert people["Yöntem"].eq("EAP").all()
+ assert np.isfinite(people["Yetenek (θ)"]).all() and (people["Posterior SS (θ)"]>0).all()
+ np.testing.assert_array_equal(people["SH (θ)"],people["Posterior SS (θ)"])
  report=build_report(out,model="GPCM",items=list(x),labels=tuple(cfg["labels"]));assert not report.errors,report.errors
  bundle=exports(report,value,x,people,list(range(len(x))))
  np.testing.assert_allclose(pd.read_excel(io.BytesIO(bundle["xlsx"]),sheet_name="Ortak_Kovaryans").iloc[:,1:],C,atol=1e-12,rtol=0)
@@ -68,7 +77,9 @@ def test_real_GPCM_first_click_downloads_replay_and_no_refit(tmp_path,monkeypatc
  np.testing.assert_allclose(pd.read_excel(io.BytesIO(bundle["xlsx"]),sheet_name="Madde_Egrilik_SS")[numeric],tab[numeric],atol=1e-12,rtol=0)
  with zipfile.ZipFile(io.BytesIO(bundle["zip"]))as z:
   person=pd.read_csv(z.open("Kisi_Yetenekleri.csv"));assert person.Birey.tolist()==ids
-  assert person[["Yetenek (θ)","SH (θ)"]].isna().all().all()
+  assert person["Yöntem"].eq("EAP").all()
+  assert np.isfinite(person["Yetenek (θ)"]).all() and (person["Posterior SS (θ)"]>0).all()
+  np.testing.assert_array_equal(person["SH (θ)"],person["Posterior SS (θ)"])
   np.testing.assert_array_equal(pd.read_csv(z.open("Eksik_Maskesi.csv")).iloc[:,1:].to_numpy(bool),x.isna())
  doc=Document(io.BytesIO(bundle["docx"]));assert any("Parametre"in[c.text for c in t.rows[0].cells]for t in doc.tables)
  rec=app.session_state["_repro_pages"][page];assert not rec.errors,rec.errors
