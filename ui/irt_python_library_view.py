@@ -877,7 +877,7 @@ def _masked_outputs(saved,report,x,cols,people,method,identifiers):
             cache["localized_zip"]=localized(cache["zip"],current())
             cache["locale"]=current()
     for ext,mime in(('docx','application/vnd.openxmlformats-officedocument.wordprocessingml.document'),('xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'),('zip','application/zip')):
-        st.download_button('Gözlenen yanıt raporu — '+ext.upper(),(saved['masked_exports'].get('localized_zip',saved['masked_exports'][ext]) if ext=='zip' else saved['masked_exports'][ext]),report.model+'_gozlenen.'+ext,mime,key='masked_export_'+ext+'_'+report.model+'_'+current(),on_click='ignore')
+        st.download_button('Gözlenen yanıt raporu — '+ext.upper(),(saved['masked_exports'].get('localized_zip',saved['masked_exports'][ext]) if ext=='zip' else saved['masked_exports'][ext]),report.model+'_gozlenen.'+ext,mime,key='masked_export_'+ext+'_'+report.model,on_click='ignore')
 
 
 def _numeric_outputs(saved,x,cols,ids,outputs,method):
