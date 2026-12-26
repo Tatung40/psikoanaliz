@@ -26,7 +26,7 @@ def _data_fingerprint(frame):
 def _csv(frame):return safe_frame(frame).to_csv(index=False).encode('utf-8-sig')
 
 
-def _person_table(saved, responses, model, identifiers=None, method='EAP', *, score_weights=None, mask_declared=False, modes=False):
+def _person_table(saved, responses, model, identifiers=None, method='EAP', *, score_weights=None):
     """Session-local derived scores; person controls never enter the item-fit key."""
     key=(saved['key'],SCORING_VERSION,model,method,id(saved['outcome'].fit))
     if model in ("1PL","2PL","3PL","4PL"):
@@ -42,8 +42,9 @@ def _person_table(saved, responses, model, identifiers=None, method='EAP', *, sc
     if model=='NRM' and method=='EAPsum':
         from core.irt_nominal_total import fingerprint
         key+=('nominal-weighted-total',fingerprint(),repr(np.asarray(score_weights).tolist()),repr(list(identifiers)if identifiers is not None else None),hashlib.sha256(np.asarray(responses,float).tobytes()).hexdigest())
-    if mask_declared:key+=('mask-declared',)
-    if modes:
+    options=saved.get('person_options') or {}  # opt-in choices of this page; shared by every person export
+    if options.get('mask_declared'):key+=('mask-declared',)
+    if options.get('modes'):
         from core.irt_person_modes import VERSION as modes_version
         key+=(modes_version,)
     cache=st.session_state.setdefault('python_mirt_person_scores',{})
@@ -81,8 +82,8 @@ def _person_table(saved, responses, model, identifiers=None, method='EAP', *, sc
         elif module=='core.irt_polytomous_methods' and completed:
             module='core.irt_polytomous_modal_completion'
         people=public_call(module,'person_scores',saved['outcome'],responses,
-                          method=method,identifiers=identifiers,**(dict(noninformative_mask_declared=True) if mask_declared else {}))
-    if modes:
+                          method=method,identifiers=identifiers,**(dict(noninformative_mask_declared=True) if options.get('mask_declared') else {}))
+    if options.get('modes'):
         from core.reproducible import public_call
         people=public_call('core.irt_person_modes','attach',people,saved['outcome'],responses,method)
     cache[key]=people
@@ -94,9 +95,9 @@ def _additional_map(outcome):
     return outcome.model in ('1PL','2PL') and getattr(outcome,'estimation',None)=='MAP'
 
 
-def _display_scores(saved,x,model,ids,person_method,*,score_weights=None,**options):
+def _display_scores(saved,x,model,ids,person_method,*,score_weights=None):
     """Use one first-click scoring path for both standard and precision reports."""
-    return _person_table(saved,x.to_numpy(),model,ids,person_method,score_weights=score_weights,**options)
+    return _person_table(saved,x.to_numpy(),model,ids,person_method,score_weights=score_weights)
 
 
 def render(data,items=(),id_col=None,group_col=None,model='1PL'):
@@ -317,10 +318,11 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
         except Exception as e:
             saved=None;st.error(f'Kestirim yapılamadı: {e}')
     if saved is None:return
+    saved['person_options']=person_options
     record_displayed(saved['outcome'])
     if getattr(saved['outcome'],'numeric_binding',None) is not None:
         ids=data[id_col].tolist() if id_col in data else None
-        return _numeric_outputs(saved,x,cols,ids,outputs,person_method,person_options)
+        return _numeric_outputs(saved,x,cols,ids,outputs,person_method)
     if partial and model=='GPCM':
         trace=getattr(saved['outcome'],'masked_profile',{}).get('joint_refinement',{})
         if trace.get('accepted'):
@@ -461,7 +463,7 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
                     'Yetenek (θ)':raw_people['θ'],'SH (θ)':raw_people['Posterior SD'],'Yöntem':'EAP','Model':model})
             elif model in ('1PL','2PL','3PL','4PL','GRM','PCM','GPCM','NRM'):
                 # Same fit + same scoring version -> reuse the scored table so a plain rerun keeps the Word cache.
-                people=_display_scores(saved,x,model,ids,person_method,score_weights=score_weights,**person_options)
+                people=_display_scores(saved,x,model,ids,person_method,score_weights=score_weights)
             else:people=person_abilities(x.to_numpy(),report.curves,model=model,identifiers=ids)
             st.dataframe(safe_frame(people).round(4),hide_index=True,use_container_width=True)
             st.download_button('Birey yetenekleri — CSV',_csv(people),
@@ -890,7 +892,7 @@ def _masked_outputs(saved,report,x,cols,people,method,identifiers):
         st.download_button('Gözlenen yanıt raporu — '+ext.upper(),(saved['masked_exports'].get('localized_zip',saved['masked_exports'][ext]) if ext=='zip' else saved['masked_exports'][ext]),report.model+'_gozlenen.'+ext,mime,key='masked_export_'+ext+'_'+report.model,on_click='ignore')
 
 
-def _numeric_outputs(saved,x,cols,ids,outputs,method,options=None):
+def _numeric_outputs(saved,x,cols,ids,outputs,method):
     """Keep the precision result outside every legacy inference and LRT path."""
     from ui.presentation import essential
     from core.irt_python_mirt_report import LibraryReport,parameter_table
@@ -905,7 +907,7 @@ def _numeric_outputs(saved,x,cols,ids,outputs,method,options=None):
     verified(out,values,cols)
     meta=dict(Model=out.model,N=len(x),Madde=len(cols),Kestirim=out.estimation,
               LogLik=out.fit.log_likelihood,Yakınsama=out.fit.converged,**out.solver_settings)
-    if (options or {}).get('mask_declared'):meta['Eksiklik beyanı']='Eksik yanıt deseni yeteneğe bağlı değil (kullanıcı beyanı)'
+    if (saved.get('person_options') or {}).get('mask_declared'):meta['Eksiklik beyanı']='Eksik yanıt deseni yeteneğe bağlı değil (kullanıcı beyanı)'
     params=(python_mirt_binary_parameters(out.fit,model=out.model,item_names=list(cols)) if out.model in BINARY
             else parameter_table(out.fit,out.model,list(map(str,cols)),saved["key"][4]))
     report=LibraryReport(out.model,meta,parameters=params)
@@ -921,7 +923,7 @@ def _numeric_outputs(saved,x,cols,ids,outputs,method,options=None):
     if outputs["persons"]:
         if not (out.model=="NRM" and method=="EAPsum"):
             try:
-                people=_display_scores(saved,x,out.model,ids,method,**(options or {}))
+                people=_display_scores(saved,x,out.model,ids,method)
             except (ValueError,TypeError,KeyError) as exc:
                 st.warning(essential(str(exc)))
             if people is not None:

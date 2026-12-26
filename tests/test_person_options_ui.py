@@ -24,6 +24,12 @@ def page(model, data, locale="tr", **state):
     return app.run()
 
 
+def intact(app):
+    """Derived-score options never withdraw the Word report or the replay code of the calibration."""
+    page = app.session_state["nav_page"]
+    return not app.session_state["_repro_pages"][page].errors and page in app.session_state["_academic_history"]
+
+
 def masked(data):
     x = data.astype(float).copy()
     for j, c in enumerate(x):
@@ -42,6 +48,7 @@ def test_masked_total_needs_the_declaration_and_reaches_every_export(locale):
     assert not any("KKT artık" in d.value or "KKT residual" in d.value for d in app.dataframe)
     app.checkbox(key="mask_declared_PCM").check().run()
     assert not app.exception and not app.error and any(len(d.value) == len(data) and d.value.iloc[:, 3].notna().all() for d in app.dataframe)
+    assert intact(app)
     files = app.session_state["python_mirt_fit_PCM"]["masked_exports"]
     with zipfile.ZipFile(io.BytesIO(files["zip"])) as z:
         people = pd.read_csv(z.open("Kisi_Yetenekleri.csv")); meta = json.loads(z.read("manifest.json"))
@@ -70,9 +77,10 @@ def test_mode_check_adds_columns_without_changing_scores(model, monkeypatch):
         boxes = [c for c in app.checkbox if c.key == "person_modes_" + model]
         if (model, method) == ("GRM", "WLE"):
             assert not boxes; continue                 # no proof exists for the GRM weighted likelihood
-        before = people(); assert not boxes[0].value and not set(ADDED[method]) & set(before)
+        before = people(); assert intact(app)
+        assert not boxes[0].value and not set(ADDED[method]) & set(before)
         app.checkbox(key="person_modes_" + model).check().run(); after = people()
-        assert not app.exception and set(ADDED[method]) <= set(after)
+        assert not app.exception and intact(app) and set(ADDED[method]) <= set(after)
         pd.testing.assert_frame_equal(after[before.columns], before)
         doc = Document(io.BytesIO(app.session_state["_academic_history"]["MTK: Python mirt " + model]["docx"]))
         assert any(ADDED[method][0] in c.text for t in doc.tables for row in t.rows for c in row.cells)
@@ -91,9 +99,9 @@ def test_rsm_page_offers_both_options():
     app.radio(key="rsm_person_method").set_value("EAPsum").run()
     assert not app.exception and any("doğrulanmadı" in e.value for e in app.error)
     app.checkbox(key="mask_declared_RSM").check().run()
-    assert not app.exception and not app.error and table("EAPsum")["Yetenek (θ)"].notna().all()
+    assert not app.exception and not app.error and intact(app) and table("EAPsum")["Yetenek (θ)"].notna().all()
     app.radio(key="rsm_person_method").set_value("EAP + WLE").run(); app.checkbox(key="person_modes_RSM").check().run()
-    q = table("EAP + WLE"); done = q["WLE θ (doğrulanmış)"].notna()
+    assert intact(app); q = table("EAP + WLE"); done = q["WLE θ (doğrulanmış)"].notna()
     assert not app.exception and done.mean() > .95 and abs(q["WLE θ"] - q["WLE θ (doğrulanmış)"])[done].max() < 1e-9
     app.radio(key="rsm_person_method").set_value("MLE").run()
     assert not app.exception and table("MLE")["MLE sınıfı"].isin(["Sonlu ve tek", "Sonlu MLE yok (−∞)", "Sonlu MLE yok (+∞)"]).all()
@@ -111,8 +119,8 @@ def test_replay_package_reproduces_the_declared_and_checked_tables(monkeypatch, 
     try:
         fit = base.public_call("core.irt_python_mirt_adapter", "fit_python_mirt", data.to_numpy(), model="PCM", n_categories=4)
         saved = dict(key=("replay",), outcome=fit)
-        total = view._person_table(saved, x, "PCM", method="EAPsum", mask_declared=True)
-        people = view._person_table(saved, x, "PCM", method="MLE", modes=True)
+        total = view._person_table(saved | dict(person_options=dict(mask_declared=True)), x, "PCM", method="EAPsum")
+        people = view._person_table(saved | dict(person_options=dict(modes=True)), x, "PCM", method="MLE")
     finally:
         base.finish()
     manifest = replay_manifest(recorder); assert not manifest["unsupported"], manifest["unsupported"]
