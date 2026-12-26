@@ -34,7 +34,8 @@ jobs:
           use-public-rspm: true
       - uses: r-lib/actions/setup-r-dependencies@1e03434f9fdf4224c0fdecbfa86c12cc9505979a
         with:
-          packages: any::mirt@1.48
+          packages: "cran::mirt@1.48\nany::nloptr"
+          dependencies: '"hard"'
           cache-version: 2
       - name: Install Python scientific dependencies
         run: python -m pip install -r requirements.txt 'mirt==1.2.0'

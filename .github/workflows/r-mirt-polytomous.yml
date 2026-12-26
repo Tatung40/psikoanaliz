@@ -33,8 +33,9 @@ jobs:
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           packages: |
-            any::mirt@1.48
+            cran::mirt@1.48
             any::jsonlite
+          dependencies: '"hard"'
           cache-version: 1
       - name: Python dependencies
         run: python -m pip install -r requirements.txt
