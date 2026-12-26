@@ -439,7 +439,13 @@ def compute(method, data):
         return {"estimate": float(r.statistic), "p": float(r.pvalue), "ci95": [float(ci.low), float(ci.high)]}
     if method == "mcnemar":
         from statsmodels.stats.contingency_tables import mcnemar
-        r = mcnemar(_table2(data, cats), exact=False, correction=True)
+        t = _table2(data, cats)
+        b, c = t[0, 1], t[1, 0]
+        if b + c == 0:
+            raise RaterDataError("Uyuşmayan çift yok. McNemar testi tanımsızdır.")
+        if b == c:  # The continuity correction cannot exceed |b-c|.
+            return {"chi2": 0., "df": 1, "p": 1.}
+        r = mcnemar(t, exact=False, correction=True)
         return {"chi2": float(r.statistic), "df": 1, "p": float(r.pvalue)}
     if method in ("stuart_maxwell", "bhapkar"):
         from statsmodels.stats.contingency_tables import SquareTable
