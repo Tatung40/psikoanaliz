@@ -174,15 +174,18 @@ def confirm(e,x,v,active):
     """Outside the library's limits: same maximum from a neutral start, and a GH61 solution that finer nodes repeat."""
     share=np.nanmean(np.asarray(x,float),axis=0)
     neutral=np.r_[np.ones(e.J),-np.log(share/(1-share)),np.full(e.J if e.case=="3PL" else 0,.15)]
-    again,_,_=solve_3pl_ml(e,neutral)
-    if np.max(abs(again-v))>1e-3:
+    again,_,other=solve_3pl_ml(e,neutral)
+    if not np.array_equal(other,active) or not np.max(abs(again-v))<=1e-3:
         raise ValueError(NATURAL_REFUSAL)
     fine=Engine(x,e.case,"ML",241)
     fine.limits=NATURAL
     close,_,face=solve_3pl_ml(fine,v)
     if not np.array_equal(face,active) or np.max(abs(close-v))>1e-3:
         raise ValueError(NODES_REFUSAL)
-    if not active.any():
+    if active.any():
+        audit_face(fine,close,face)
+    else:
+        audit(fine,close)
         se=[np.sqrt(np.diag(np.linalg.inv(engine(point,True)[3]))) for engine,point in ((e,v),(fine,close))]
         if not np.max(abs(se[1]/se[0]-1))<=1e-3:
             raise ValueError(NODES_REFUSAL)
@@ -223,6 +226,7 @@ def _binding(out,x):
     from importlib.metadata import version
     from pathlib import Path
     h=hashlib.sha256(Path(__file__).read_bytes())
+    h.update(Path(__file__).with_name("irt_joint_newton.py").read_bytes())
     h.update(out.numeric_review[0])
     h.update(repr(out.numeric_review[1]).encode())
     f=out.fit
@@ -294,7 +298,7 @@ def fit_numeric(x,case,estimation,items=None,natural=False):
         or not np.isin(x[np.isfinite(x)],[0,1]).all() or np.count_nonzero(~np.isnan(x).all(1))<30
         or not ((x==0).any(0)&(x==1).any(0)).all()):
         raise ValueError(REFUSAL)
-    if natural and (case,estimation) not in {("2PL","ML"),("3PL","ML")}:
+    if type(natural) is not bool or natural and (case,estimation) not in {("2PL","ML"),("3PL","ML")}:
         raise ValueError("Sınır dışı arama yalnız GRM, GPCM, 2PL ve 3PL için ML ile kullanılabilir.")
     partial=bool(np.isnan(x).any())
     model=case.split("_")[0]

@@ -69,7 +69,9 @@ def _person_table(saved, responses, model, identifiers=None, method='EAP', *, sc
     else:
         from core.reproducible import public_call
         module='core.irt_polytomous_methods' if model in ('GRM','PCM','GPCM','NRM') else 'core.irt_binary_methods'
-        completed=method in ('MAP','MLE') or (method=='WLE' and (getattr(saved['outcome'],'masked_profile',None) or {}).get('outside'))
+        profile = getattr(saved['outcome'], 'masked_profile', None) or {}
+        completed = method in ('MAP', 'MLE') or (method == 'WLE' and (
+            profile.get('natural') or (model == '3PL' and profile.get('solver') and saved['outcome'].estimation == 'ML')))
         if module=='core.irt_binary_methods' and completed:
             module='core.irt_modal_completion'
         elif module=='core.irt_polytomous_methods' and completed:
@@ -246,7 +248,7 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
     identity_hash=_data_fingerprint(data[[id_col]]) if id_col in data.columns else None
     key=(identity_hash,tuple(cols),_data_fingerprint(x),categories,tuple(labels),estimation,tuple(sorted(solver_options.items())),'nine-model-report-v2',common_discrimination)+(('multistart',) if multi else ())
     if precision:
-        key+=("observed-binary-newton-louis-v1",)
+        key+=("observed-binary-newton-louis-v1" if model in BINARY else "observed-polytomous-newton-louis-v1",)
     if natural:
         key+=("natural-space",)
     if partial or precision:

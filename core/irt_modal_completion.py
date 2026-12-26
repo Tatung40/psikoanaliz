@@ -2,7 +2,7 @@
 import numpy as np
 from scipy.special import expit
 
-from core.irt_binary_methods import KKT_TOL, _objective, modal_diagnostics, person_scores as _native_scores
+from core.irt_binary_methods import KKT_TOL, modal_diagnostics, person_scores as _native_scores
 
 
 def unique_mode(p, y, t, map_score):
@@ -38,26 +38,23 @@ def unique_mode(p, y, t, map_score):
     return bool(np.all(upper < 0))
 
 
-def _global_wle(outcome, frame, x):
-    """Outside the library's limits a steep 3PL item can give the WLE objective several maxima. Keep only the highest."""
-    rows = np.flatnonzero(frame["Yetenek (θ)"].notna())
-    if len(rows):
-        use, own = x[rows], frame["Yetenek (θ)"].to_numpy(float)[rows]
-        value = _objective(outcome.fit.model, use, own, "WLE")
-        best = np.max([_objective(outcome.fit.model, use, np.full(len(rows), t), "WLE") for t in np.linspace(-6., 6., 513)], axis=0)
-        for k in rows[best > value + 1e-6]:
-            frame.loc[k, ["Yetenek (θ)", "SH (θ)", "KKT artık", "Durum"]] = [np.nan, np.nan, np.nan, "Birden çok yerel maksimum; WLE puanı gösterilmedi"]
-    return frame
-
-
 def person_scores(outcome, responses, *, method, identifiers=None):
     import mirt
+    profile = getattr(outcome, "masked_profile", None) or {}
+    if hasattr(outcome, "numeric_binding"):
+        from core.irt_observed_binary import verified
+        verified(outcome, responses)
     frame = _native_scores(outcome, responses, method=method, identifiers=identifiers)
-    if method == "WLE" and (getattr(outcome, "masked_profile", None) or {}).get("outside"):
-        return _global_wle(outcome, frame, np.asarray(responses, float))
+    def screened():
+        if ((profile.get("natural") and method == "WLE") or
+                (profile.get("solver") and outcome.model == "3PL" and outcome.estimation == "ML"
+                 and method in ("MAP", "MLE", "WLE"))):
+            from core.irt_wle_guard import checked_scores
+            return checked_scores(outcome, frame, np.asarray(responses, float), method)
+        return frame
     bad = np.flatnonzero(frame["Durum"].str.startswith("Durağanlık"))
     if method not in ("MLE", "MAP") or not len(bad):
-        return frame
+        return screened()
     x = np.asarray(responses, float)[bad]
     name = "ML" if method == "MLE" else "MAP"
     model = outcome.fit.model
@@ -90,7 +87,7 @@ def person_scores(outcome, responses, *, method, identifiers=None):
                       check(np.full_like(t, 6.))["objective"])
     se = np.asarray(raw.standard_error).ravel()
     ok = ((H>0) & np.isfinite(H) & np.isfinite(I) & (I>0) & (se>0) & np.isfinite(se)
-          & (abs(initial)<6-1e-4) & (abs(t-initial)<=.001)
+          & (abs(t)<6-1e-4) & (abs(initial)<6-1e-4) & (abs(t-initial)<=.001)
           & (abs(d["projected_score"])<=KKT_TOL) & (d["derivative_step_difference"]<=1e-6)
           & (d["objective"]>=base) & (d["objective"]>ends) & np.isfinite(d["objective"]))
     for k in np.flatnonzero(ok):
@@ -98,4 +95,4 @@ def person_scores(outcome, responses, *, method, identifiers=None):
             frame.loc[bad[k], ["Yetenek (θ)", "SH (θ)", "KKT artık", "Durum"]] = [
                 t[k], 1/np.sqrt(I[k]), d["projected_score"][k],
                 "Hesaplandı; madde kestirimlerine koşullu (Newton ile tamamlandı)"]
-    return frame
+    return screened()

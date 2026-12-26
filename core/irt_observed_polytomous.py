@@ -97,9 +97,15 @@ def _confirm(e, x, v, lower, upper):
         close = ascend(fine, v, e.n, lower, upper, e.feasible)[0]
     except NotSolved:
         refuse("NATURAL")
-    if np.max(abs(again - v)) > AGREE:
+    if not np.max(abs(again - v)) <= AGREE:
         refuse("NATURAL")
-    se = [np.sqrt(np.diag(np.linalg.inv(engine(point, True)[2]))) for engine, point in ((e, v), (fine, close))]
+    se = []
+    for engine, point in ((e, v), (fine, close)):
+        info = engine(point, True)[2]
+        eig = np.linalg.eigvalsh(info)
+        if not (eig[0] > 0 and eig[-1]/eig[0] <= 1e8):
+            refuse("NODES")
+        se.append(np.sqrt(np.diag(np.linalg.inv(info))))
     if not (np.max(abs(close - v)) <= AGREE and np.max(abs(se[1] / se[0] - 1)) <= AGREE):
         refuse("NODES")
 
@@ -110,7 +116,7 @@ def fit_numeric(x, model, n_categories, items, natural=False):
     import mirt
     from core.irt_python_mirt_adapter import PythonMirtResult
     names = tuple(map(str, items)) if items is not None else None
-    if version("mirt") != "1.2.0" or model not in MODELS:
+    if type(natural) is not bool or version("mirt") != "1.2.0" or model not in MODELS:
         refuse("PROFILE")
     if natural and model not in NATURAL:
         refuse("NATURAL_MODEL")
@@ -129,7 +135,7 @@ def fit_numeric(x, model, n_categories, items, natural=False):
     if not e.feasible(start):
         refuse("BOUNDARY", owner(np.flatnonzero(np.diff(start[:, 1:]).min(1) <= MARGIN) * e.shape[1]))
     before = e(start.ravel())[0]
-    if abs(before - fit.log_likelihood) > 1e-6 * max(1., abs(before)):
+    if not np.isfinite([before, fit.log_likelihood]).all() or abs(before - fit.log_likelihood) > 1e-6 * max(1., abs(before)):
         refuse("LIKELIHOOD")
     try:                                   # EM is only a start: the audit below, not EM's flag, decides convergence
         v, steps, _ = ascend(e, start.ravel(), len(x), lower + MARGIN, upper - MARGIN, e.feasible)
@@ -151,7 +157,7 @@ def fit_numeric(x, model, n_categories, items, natural=False):
         refuse("LIKELIHOOD")
     fitted._is_fitted = True
     actual = np.asarray(fitted.probability(e.nodes[:, None])).transpose(1, 0, 2)
-    if np.max(abs(actual - rec["probability"])) > 1e-10:
+    if not np.isfinite(actual).all() or actual.shape != rec["probability"].shape or np.max(abs(actual - rec["probability"])) > 1e-10:
         refuse("LIKELIHOOD")
     fresh = dataclasses.replace(fit, model=fitted, log_likelihood=ll, log_posterior=None, n_parameters=v.size,
                                 aic=2 * v.size - 2 * ll, bic=v.size * np.log(len(x)) - 2 * ll, standard_errors={}, vcov=None,

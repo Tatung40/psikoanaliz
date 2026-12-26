@@ -530,5 +530,13 @@
   "ui.irtnatural.6": {
     "tr": "Birden çok yerel maksimum; WLE puanı gösterilmedi",
     "en": "Several local maxima; WLE score not shown"
+  },
+  "ui.irtnatural.8": {
+    "tr": "Birden çok yerel maksimum olasılığı dışlanamadı. WLE puanı gösterilmedi.",
+    "en": "Competing maxima could not be ruled out. The WLE score is unavailable."
+  },
+  "ui.irtnatural.9": {
+    "tr": "Seçilen yöntem için en yüksek amaç değeri doğrulanamadı.",
+    "en": "Could not verify the best objective value for the selected method."
   }
 }
