@@ -85,7 +85,7 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 
 ## ui/generalizability_view.py
 
-- Tek değişkenli: R lme4 REML · Çok değişkenli: doğrulanmış MV-REML · Genel sertifika değildir
+- Tek değişkenli: R lme4 REML · Çok değişkenli: deneysel MV-REML · Genel sertifika değildir
 - Eski GeneralizIT kayıtları yeniden üretim için korunur.
 - Çalıştırılan veri ve ayarları taşıyan .py/ZIP: ortak </> Python Kodları sekmesinde.
 

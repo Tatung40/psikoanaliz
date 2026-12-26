@@ -429,7 +429,7 @@ docs/RASCH_B9_VALIDATION.md,cd6669060fe8bd655915d371162690ff209b2e63d9f996aa973e
 docs/RASCH_VALIDATION.md,a4848e7677d273398a48bc4e990cc34fdcd5549be6cb4cce1d97b85ffb2728cb,documentation,1a0cbaed9aac,Tatung,2026-10-18,Tatung,0,,NO MARKER; originality not established
 docs/SHINYITEMANALYSIS_COMPARISON.md,cb4f70088ae7f468cf42bf83721bc48c4c5344dcec020f42e11a8cb0df85c4fb,documentation,987e073eef04,Tatung,2026-11-30,Tatung,1,,AI-ASSISTED (commit metadata); originality not established
 docs/TECHNICAL_VALIDATION_MANUAL_INFERENTIAL.md,7fb3e2f9a217d0f5ea66294f68c1385ef7f7cbcffc16a55267f2993615103725,documentation,ea8045e84d90,Tatung,2026-12-09,Tatung,1,,AI-ASSISTED (commit metadata); originality not established
-docs/UI_TECHNICAL_NOTES.md,a8abc8cb638b925cf8fea6c1d19098a990794910bbf3bf478b095ec187a35862,documentation,c3a62d1db890,Tatung,2026-11-29,Tatung,7,,AI-ASSISTED (commit metadata); originality not established
+docs/UI_TECHNICAL_NOTES.md,851ab4a405c4326a493c2b65500a4805a6ecbb1edfaa0b4c31da1008a41d77b3,documentation,c3a62d1db890,Tatung,2026-11-29,Claude; Tatung,9,,AI-ASSISTED (commit metadata); originality not established
 examples/mfrm/balanced_3facet.csv,c2721be0f24fff2423b7ef666764b03d2d80b1598e9407ad30d5646e4e6e20da,dataset/table,b3b9e4239845,Claude,2026-11-07,Claude,1,,RIGHTS UNVERIFIED: source/licence of data or asset required
 examples/mfrm/build.py,78afdab5821efad14fd8c7a894a765dd1d1173181b767ff6df65709a54187ca5,code,b3b9e4239845,Claude,2026-11-07,Claude,1,,AI-ASSISTED (commit metadata); originality not established
 examples/mfrm/disconnected.csv,6f618b629114e03e50bfa09dc3ae9198e2c9e6b41807f3bb4e1cedc24dc50243,dataset/table,b3b9e4239845,Claude,2026-11-07,Claude,1,,RIGHTS UNVERIFIED: source/licence of data or asset required
