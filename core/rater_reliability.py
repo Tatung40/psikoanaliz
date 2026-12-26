@@ -410,6 +410,44 @@ def _bland_altman(data):
             "mean": ((x[:, 0] + x[:, 1]) / 2).tolist(), "difference": d.tolist()}
 
 
+def _homogeneity_reduced_support(t, method):
+    """Remove only the graph nullspace. Preserve all units, including concordant ones."""
+    from scipy.sparse.csgraph import connected_components
+    from statsmodels.stats.contingency_tables import SquareTable
+    n, k = t.sum(), len(t)
+    d = t.sum(1) - t.sum(0)
+    V = np.diag(t.sum(1) + t.sum(0)) - t - t.T
+    components, label = connected_components((t+t.T)>0, directed=False)
+    df = k - components
+    if not df or components == 1 or np.linalg.matrix_rank(V) != df:
+        raise RaterDataError("Uyuşmazlık matrisi tekil. Etkili serbestlik derecesi doğrulanamadı.")
+    groups = [np.flatnonzero(label == i) for i in range(components)]
+    if any(d[g].sum() != 0 for g in groups):
+        raise RaterDataError("Grup içi marjinal farklar tanımlanamıyor.")
+    general = float(d @ np.linalg.pinv(V, hermitian=True) @ d)
+    if method == "bhapkar":
+        if np.linalg.matrix_rank(V - np.outer(d, d)/n) != df or general >= n*(1-1e-10):
+            raise RaterDataError("Bhapkar kovaryans matrisi tekil.")
+        general /= 1 - general/n
+    # Identify one reference vertex from each component, then combine just
+    # those vertices. The remaining principal blocks and margin contrasts persist.
+    rest = np.concatenate([g[1:] for g in groups])
+    M = np.zeros((df+1, k))
+    M[0, [g[0] for g in groups]] = 1
+    M[np.arange(1, df+1), rest] = 1
+    merged = M @ t @ M.T
+    if df == 1:
+        b, c = merged[0, 1], merged[1, 0]
+        w = (b-c)**2 / (b+c)
+        if method == "bhapkar":
+            w /= 1-w/n
+    else:
+        w = SquareTable(merged, shift_zeros=False).homogeneity(method=method).statistic
+    if not np.isfinite([w, general]).all() or w < 0 or abs(w-general) > 1e-8*max(1., abs(general)):
+        raise RaterDataError("İki marjinal homojenlik hesabı uyuşmuyor.")
+    return dict(chi2=float(w), df=int(df), p=float(stats.chi2.sf(w, df)), reduced_support=int(components))
+
+
 def compute(method, data):
     ok, reason = applicable(method, data)
     if not ok:
@@ -484,8 +522,11 @@ def compute(method, data):
         t = _table2(data, cats); k = len(cats)
         S = -(t + t.T)[:k - 1, :k - 1]; np.fill_diagonal(S, (t.sum(0) + t.sum(1) - 2 * np.diag(t))[:k - 1])
         if np.linalg.matrix_rank(S) < k - 1:
-            raise RaterDataError("Marjinal homojenlik kovaryans matrisi tekil (ör. bir kategoride hiç uyuşmazlık yok); "
-                                 "test bu tabloda tanımsızdır.")
+            return _homogeneity_reduced_support(t, method)
+        if method == "bhapkar":
+            d = (t.sum(1) - t.sum(0))[:-1]
+            if np.linalg.matrix_rank(S - np.outer(d, d)/t.sum()) < k - 1:
+                raise RaterDataError("Bhapkar kovaryans matrisi tekil.")
         r = SquareTable(t, shift_zeros=False).homogeneity(method=method)
         return {"chi2": float(r.statistic), "df": int(r.df), "p": float(r.pvalue)}
     if method == "bland_altman": return _bland_altman(data)
@@ -526,6 +567,9 @@ def interpret(method, result, data):
         return f"{m['name']}: bu çıktı için bağımsız sayısal kanıt bulunmadığından değer raporlanmamıştır."
     f = lambda v: f"{v:.3f}"
     if m["group"] == "sistematik" and method != "bland_altman":
+        if "reduced_support" in result:
+            return (f"{m['name']}: χ²({result['df']}) = {f(result['chi2'])}, p ≈ {result['p']:.4f}. "
+                    "Serbestlik derecesi örneklemdeki uyuşmazlıklara bağlıdır. Büyük örneklem yaklaşımı için Tip I hata doğrulanmadı.")
         sig = "istatistiksel olarak anlamlı" if result["p"] < .05 else "α = .05 düzeyinde anlamlı değil"
         return (f"{m['name']}: χ²({result['df']}) = {f(result['chi2'])}, p = {result['p']:.4f}. Puanlayıcıların marjinal "
                 f"dağılımları arasındaki fark {sig}; bu test uyumun derecesini değil sistematik farklılığı (yanlılığı) sınar.")
@@ -564,8 +608,11 @@ def run(method, data):
     # Evidence is output-specific: an unvalidated statistic must not leak via
     # the generic result display, even when it is a primary coefficient.
     # Metadata and plotting coordinates are not inferential results.
-    metadata = {"n", "pairs", "pairable_units", "mean", "difference"}
+    metadata = {"n", "pairs", "pairable_units", "mean", "difference", "reduced_support"}
     shown = {k: v for k, v in result.items() if k in keep or k in metadata}
-    return {"method": method, "result": result, "shown": shown, "status": status(method),
+    label = status(method)
+    if "reduced_support" in result:
+        label = "NUMERICALLY CHECKED / REDUCED SUPPORT; NO COVERAGE CERTIFICATION"
+    return {"method": method, "result": result, "shown": shown, "status": label,
             "interpretation": interpret(method, shown, data), "n_units": data.n_units, "n_raters": data.n_raters,
             "categories": [_label(c) for c in data.categories()], "engine": METHODS[method]["engine"], "versions": versions()}
