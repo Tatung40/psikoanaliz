@@ -110,6 +110,24 @@ def certified_wle(slopes, intercepts, responses, bounds=BOUNDS):
     return dict(theta=t, SE=info ** -.5, status="certified", location_error=q["location_error"])
 
 
+def _nothing_higher(f, theta, bounds, curvature, cells=512):
+    """True when f <= f(theta) + 1e-6 on the domain, given f'' >= -curvature: on a cell of width h, f is at most its larger end value
+    plus curvature h^2/8. A GRM item with fewer categories is the limit of one whose extra thresholds go to infinity, so the bound of
+    core.irt_wle_guard holds for it too."""
+    left = np.linspace(*bounds, cells + 1)[:-1]; h = (bounds[1] - bounds[0]) / cells; target = f(theta)[0] + 1e-6
+    for _ in range(30):
+        top = np.maximum(f(left), f(left + h))
+        if not np.isfinite(top).all() or top.max() > target:
+            return False
+        left = left[top + curvature * h * h / 8 > target]
+        if not len(left):
+            return True
+        if len(left) > 20000:
+            return False
+        h /= 2; left = np.r_[left, left + h]
+    return False
+
+
 def graded_wle(slopes, thresholds, responses, bounds=BOUNDS):
     """GRM maximum of log L + log(I)/2, the registered objective. The existing curvature bound of core.irt_wle_guard shows that
     nothing in the domain is higher by more than 1e-6; uniqueness of the location is not claimed."""
@@ -119,12 +137,13 @@ def graded_wle(slopes, thresholds, responses, bounds=BOUNDS):
     ok = ~np.isnan(x)
     if not ok.any():
         return none
-    a, b, k = a[ok], b[ok], x[ok].astype(int); top = b.shape[1]; i = np.arange(len(a))
+    a, b, k = a[ok], b[ok], x[ok].astype(int); i = np.arange(len(a)); padded = not np.isfinite(b).all()
+    step = np.full((len(a), b.shape[1] - 1), np.inf); inner = np.isfinite(b[:, 1:]); step[inner] = (b[:, 1:][inner] - b[:, :-1][inner])
 
     def parts(t):                                           # g = d log P / (a dt), w = F(1-F), s = -dg / (a dt)
         z = a[:, None] * (np.atleast_1d(t)[:, None, None] - b); one, nil = np.ones(z.shape[:2] + (1,)), np.zeros(z.shape[:2] + (1,))
         F, Q = np.concatenate([one, expit(z), nil], 2), np.concatenate([nil, expit(-z), one], 2)
-        P = F[..., :-1] * Q[..., 1:]; P[..., 1:-1] *= -np.expm1(-a[:, None] * np.diff(b, axis=1))
+        P = F[..., :-1] * Q[..., 1:]; P[..., 1:-1] *= -np.expm1(-a[:, None] * step)
         g = Q[..., :-1] - F[..., 1:]; w = F * Q; v = w * (Q - F); s = w[..., :-1] + w[..., 1:]
         info = (a ** 2 * (P * s).sum(2)).sum(1); slope = (a ** 3 * (P * (g * s + v[..., :-1] + v[..., 1:])).sum(2)).sum(1)
         with np.errstate(divide="ignore", invalid="ignore"):
@@ -139,7 +158,10 @@ def graded_wle(slopes, thresholds, responses, bounds=BOUNDS):
     _, g, info = (float(v[0]) for v in parts(t))
     if abs(g) > KKT_TOL or not info > 1e-290:
         return none | dict(status="not_stationary")
-    if tuple(bounds) != BOUNDS or not _screen("GRM", dict(discrimination=a, thresholds=b), x[ok][None], np.array([t]), "WLE")[0]:
+    if padded:
+        if not _nothing_higher(lambda s: parts(s)[0], t, bounds, .5 * (a @ a) + .75 * a.max() ** 2):
+            return none | dict(status="tied_or_unresolved")
+    elif tuple(bounds) != BOUNDS or not _screen("GRM", dict(discrimination=a, thresholds=b), x[ok][None], np.array([t]), "WLE")[0]:
         return none | dict(status="tied_or_unresolved")
     return dict(theta=t, SE=info ** -.5, status="highest", location_error=np.nan)
 
@@ -148,9 +170,8 @@ def solver(model, slopes, places, C, bounds, method, prior=0.):
     """One exact solver per row for the registered objective, in the log domain and without a probability floor."""
     if model == "GRM":
         if method == "WLE":
-            if len(set(C)) > 1:
-                return lambda r: dict(theta=np.nan, SE=np.nan, status="tied_or_unresolved", location_error=np.nan)
-            return lambda r: graded_wle(slopes, places, r, bounds)
+            b = np.array([np.r_[np.asarray(row, float)[:c - 1], np.full(max(C) - c, np.inf)] for row, c in zip(places, C)])
+            return lambda r: graded_wle(slopes, b, r, bounds)
         return lambda r: graded_mle(slopes, places, C, r, bounds, prior)
     A, B = (slopes, places) if model == "NRM" else nominal_form(slopes, places, C)
     return (lambda r: certified_wle(A, B, r, bounds)) if method == "WLE" else (lambda r: nominal_mle(A, B, r, bounds, prior))
