@@ -79,13 +79,16 @@ The previous rule reached errors of 0.055 and 0.067 in the same search and withh
 ## 4. Found in addition, and limitations
 
 - **Rasch, 61 nodes (new).** The Rasch page had no node check. Largest EAP error in 500 simulated persons: 3e-6 at 40 items, 1.2e-4 at 60, 0.0033 at 100, 0.034 at 200. Same correction and label.
+- **Model comparison page (new).** Its EAP used the library's default of 49 nodes, off by up to 1.5e-4 for PCM (8 items, 500 persons, sums 0 to 24). Same correction. The browser check
+  `validation/browser_e2e_polytomous_dif.py` used the same 49 nodes as its reference; it now uses 241, which agree with the exact posterior to 4e-14. Its limit of 1e-6 is unchanged.
 - **3PL/4PL and RSM pages with several factors (new).** They scored on the calibration nodes. Same correction; the node values stay in the table `EAP_fixed_grid`.
 - **Calibration still uses the library's floor.** The EM of Python mirt is unchanged. Archived 4PL fits agreed with the exact likelihood to 2e-12, but no general guarantee exists for sparse, steep items.
 - Three-dimensional scores with steep items may be withheld. Above 5,000 (2-D) or 1,000 (3-D) patterns the fixed grid stays and is named.
 - 4PL ML remains refused where c or d are not identified. The three steep 3PL data sets, the case refused at 161 nodes and all c and d intervals remain refused.
 - Scores are conditional on known items. No coverage, sampling or model-fit claim. The mask condition cannot be tested with the data.
 - The DIF engine is outside this work and unchanged.
-- The replay script of a page covers Python. No R replay exists for the exact scores. Pages were run in Streamlit's test harness, not in a browser.
+- The replay script of a page covers Python. No R replay exists for the exact scores. Pages were run in Streamlit's test harness;
+  the comparison page also in Chromium for GRM, PCM, GPCM and NRM.
 
 ## 5. Reproduce
 

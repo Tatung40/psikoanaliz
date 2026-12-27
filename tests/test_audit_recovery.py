@@ -121,6 +121,16 @@ def test_weak_nominal_items_are_located(size):
     assert p.loc[0, "SH (θ)"] == pytest.approx(1 / (size * np.sqrt(6 * 1.25)), rel=1e-6)
 
 
+def test_comparison_page_scores_do_not_depend_on_the_default_node_count():
+    import mirt
+    from core.irt_b14_persons_info import person_scores
+    from core.irt_python_mirt_adapter import fit_python_mirt
+    from validation.browser_e2e_polytomous_dif import ordinal_data
+    x = ordinal_data(); fit = fit_python_mirt(x.to_numpy(int), model="PCM", n_categories=4).fit
+    theta = person_scores(dict(result=fit, coded=x, model="PCM"))["θ"].to_numpy(); read = lambda n: np.ravel(mirt.fscores(fit, x.to_numpy(int), method="EAP", n_quadpts=n).theta)
+    assert abs(theta - read(241)).max() < 1e-6 < 1e-4 < abs(read(None) - read(241)).max()
+
+
 def test_independent_programs_on_weak_items():
     q = pd.read_csv(HERE / "WEAK.csv"); q["version"] = q.version.astype(str); truth = np.where(q.slopes == "0 51 102", 320 / 51, 0.); assert set(q.version) == {"1.48", "1.49"}
     assert abs(q.base_R - truth).max() < 1e-5 and (abs(q.mirt_ML - truth) > .01).groupby(q.version).sum().to_dict() == {"1.48": 3, "1.49": 2}
