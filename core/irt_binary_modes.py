@@ -171,7 +171,8 @@ def posterior(items, x, step=1 / 64, limit=20.):
     top = f.max(1); w = np.exp(f - top[:, None]); m0 = w.sum(1); mean = w @ t / m0; var = (w * (t - mean[:, None]) ** 2).sum(1) / m0
     with np.errstate(divide="ignore", over="ignore"):
         width = np.minimum(np.pi / (2 * np.maximum((abs(a) * seen).max(1), 1e-300)), 5.)
-        strip = np.log(2) + (seen * np.log(np.maximum(c + d, 2 - c - d))).sum(1) + width ** 2 / 2 - 2 * np.pi * width / step
+        turn = 2 * np.pi * width / step
+        strip = np.log(2) + (seen * np.log(np.maximum(c + d, 2 - c - d))).sum(1) + width ** 2 / 2 - turn - np.log(-np.expm1(-turn))
         tail = np.log(4 * (limit ** 2 + 2)) - .5 * (limit - step) ** 2
         size = np.log((1 + width ** 2) * (1 + abs(mean)) ** 2 + 1)
         e = np.exp(np.logaddexp(strip, tail) + size - top - np.log(m0))          # relative error of the centred moments

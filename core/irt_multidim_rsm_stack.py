@@ -85,6 +85,7 @@ def report(outcome,person_ids=None):
   Pattern=pd.DataFrame(p.astype(int),index=x.columns,columns=[f'F{d+1}' for d in range(q)]).reset_index(names='Item'),Covariance=pd.DataFrame(np.eye(q),index=[f'F{d+1}' for d in range(q)],columns=[f'F{d+1}' for d in range(q)]).reset_index(names='Factor'),
   StructuralRows=pd.DataFrame([dict(Structural_row=d*n+i,Original_ID=ids[i],Factor=f'F{d+1}') for d in range(q) for i in range(n)]))
  if f.converged:
+  replaced=0;grid=pd.DataFrame({'ID':ids})  # library grid values farther than 1e-6 from the posterior with a proved error (core.irt_exact_eap)
   for method in ('EAP','MAP'):
    scores=pd.DataFrame({'ID':ids})
    for d in range(q):
@@ -95,7 +96,14 @@ def report(outcome,person_ids=None):
     if method=='EAP':
      sd=np.asarray(native.standard_error).reshape(-1)
      if not np.isfinite(sd).all() or np.any(sd<0):raise ValueError('Geçersiz RSM posterior SD')
+     from core.irt_exact_eap import corrected
+     grid[f'F{d+1}']=theta;grid[f'Posterior_SD_F{d+1}']=sd
+     theta,sd,new,_=corrected(f.model,'RSM',np.where(responses<0,np.nan,responses),theta,sd);replaced+=int(new.sum());scores[f'F{d+1}']=theta
      scores[f'Posterior_SD_F{d+1}']=sd
    frames[method]=scores
+  if replaced:
+   from core.irt_multidim_modes import GRID,TEXT
+   frames[GRID]=grid;metadata.update(Person_integration=TEXT,EAP_values_from_exact_integral=replaced)
+   frames['Summary']=pd.DataFrame([dict(Setting=k,Value=str(v)) for k,v in metadata.items()])
   frames.update(surface_tables(Curves(f.model,p,len(labels)),list(x.columns),labels,q))
  return dict(metadata=metadata,tables=frames)

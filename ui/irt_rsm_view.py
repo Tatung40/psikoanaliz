@@ -105,7 +105,7 @@ def render(data, item_cols=(), id_col=None, group_col=None):
         from core.irt_rsm_person_methods import supported_methods
         person_method = st.radio("Birey Yetenek Kestirimi", ["EAP + WLE", *supported_methods()],
                                  horizontal=True, key="rsm_person_method")
-        from ui.irt_person_options import controls as person_controls
+        from ui.irt_person_options import MASK_DECLARED, controls as person_controls
         person_options = person_controls("RSM", "WLE" if person_method == "EAP + WLE" else person_method,
                                          bool(cols) and bool(data[cols].isna().any().any()), "RSM")
         if st.button("▶️ RSM analizini başlat", type="primary", key="rsm_run"):
@@ -264,7 +264,7 @@ def render(data, item_cols=(), id_col=None, group_col=None):
     with tabs[6]:
         if "base_metadata" not in req:
             req["base_metadata"] = metadata(f, req["ident"], req["points"], len(data))
-        meta = pd.concat([req["base_metadata"], pd.DataFrame([("Birey kestirimi", person_method)] + ([("Eksiklik beyanı", "Gözlenen toplam puan biliniyorken eksik yanıt deseni yeteneğe bağlı değil (kullanıcı beyanı)")] if person_options.get("mask_declared") else []),
+        meta = pd.concat([req["base_metadata"], pd.DataFrame([("Birey kestirimi", person_method)] + ([("Eksiklik beyanı", MASK_DECLARED)] if person_options.get("mask_declared") else []),
                          columns=["Alan", "Değer"])], ignore_index=True)
         sheets = {"Meta": meta, "Madde konumları": tables["items"], "Ortak adımlar": tables["steps"],
                   "Örtük dağılım": tables["latent"], "Madde uyumu": ifit, "Kişiler": pers}

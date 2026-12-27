@@ -6,7 +6,7 @@ import hashlib,json
 import numpy as np
 import pandas as pd
 from core.irt_binary_methods import modal_diagnostics,_objective
-SCORING_VERSION="polytomous-person-1"
+SCORING_VERSION="polytomous-person-2-exact-information"
 ROOT=Path(__file__).resolve().parents[1]
 EVIDENCE={"EVIDENCE.json":"eeee956b1e60f967b69d2f47e446c95261de5191","EAPSUM_EVIDENCE.json":"9e2319aa48335799b2f30d0c067b58be943c5756"}
 MODELS=("GRM","PCM","GPCM","NRM")
@@ -32,10 +32,9 @@ def supported_methods(model):
     return methods
 
 def _information(model,x,t):
-    info=np.zeros(len(t))
-    for j in range(x.shape[1]):
-        info+=np.asarray(model.information(t[:,None],item_idx=j),float).ravel()*np.isfinite(x[:,j])
-    return info
+    """Expected information of the observed items; the library drops categories with probability <= 1e-10 (core.irt_exact_information)."""
+    from core.irt_exact_information import of_model
+    return (of_model(model,model.model_name,t)*np.isfinite(x)).sum(1)
 
 def _refine_gpcm(model,x,t,se):
     """Three descent Newton steps at most, only after the unchanged KKT gate fails."""
@@ -124,7 +123,7 @@ def person_scores(outcome,responses,*,method="EAP",identifiers=None,noninformati
             exact=without_floor(outcome,xx,t,method)      # the library floors category probabilities at 1e-10
             for i,q in exact.items():
                 good[i]=q["status"] in ("finite","certified","highest")
-                if good[i]:t[i],se[i],residual[rows[i]]=q["theta"],q["SE"],q.get("score",0.)
+                if good[i]:t[i],se[i],residual[rows[i]]=q["theta"],q["SE"],q["score"]
                 elif not reason[i].startswith("Uç"):reason[i]="Kesin olabilirlikte arama sınırları içinde doğrulanmış çözüm yok; puan bastırıldı"
         valid_se=np.isfinite(se)&(se>0)
         theta[rows[good]]=t[good];uncertainty[rows[good&valid_se]]=se[good&valid_se]

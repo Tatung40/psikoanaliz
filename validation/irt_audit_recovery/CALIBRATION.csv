@@ -1,0 +1,6 @@
+case,code,message,iterations,logLik,logLik_gap,free_score_per_person,largest_score_at_c0,smallest_scaled_curvature,largest_distance,c_at_0,c_at_0_production
+3pl_1000x10_5,0,both X-convergence and relative convergence (5),19,-4930.131151950,0.000e+00,1.103e-14,-4.112e-04,7.594e-03,3.801e-07,4,4
+3pl_500x15_4,0,both X-convergence and relative convergence (5),18,-3762.868414416,0.000e+00,2.422e-14,-5.802e-04,9.823e-03,6.536e-07,6,6
+3pl_500x15_5,0,relative convergence (4),19,-3640.948839197,0.000e+00,1.806e-13,-2.220e-03,2.615e-03,2.389e-07,4,4
+3pl_500x15_7,0,both X-convergence and relative convergence (5),14,-3797.007188498,0.000e+00,8.660e-13,-8.765e-04,3.436e-03,2.742e-09,7,7
+3pl_500x15_8,0,relative convergence (4),18,-3611.772581769,0.000e+00,8.357e-09,-2.009e-04,1.539e-03,1.794e-06,2,2

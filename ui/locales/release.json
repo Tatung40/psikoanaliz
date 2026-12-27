@@ -548,28 +548,28 @@
     "en": "Item estimates — CSV"
   },
   "ui.personmodes.0": {
-    "tr": "Gözlenen toplam puan biliniyorken eksik yanıt deseninin yeteneğe bağlı olmadığını beyan ediyorum",
-    "en": "I declare that, given the observed total score, the missing-response pattern does not depend on ability"
+    "tr": "Yanıtlanan madde formunun önceden sabit olduğunu ya da aynı formun toplam puanı biliniyorken seçiminin yeteneğe bağlı olmadığını beyan ediyorum",
+    "en": "I declare that the form of answered items was fixed in advance, or that, given the total score on that same form, its selection does not depend on ability"
   },
   "ui.personmodes.1": {
-    "tr": "Koşul: P(eksik deseni | θ, gözlenen toplam) θ'ya göre sabittir. Bu koşul veriden sınanamaz. SH sütunu sonsal standart sapmadır, örnekleme standart hatası değildir.",
-    "en": "Condition: P(missing pattern | θ, observed total) is constant in θ. The data cannot test this condition. The SE column is a posterior standard deviation, not a sampling standard error."
+    "tr": "Koşul: Her sabit form m için P(yanıtlanan form = m | θ, m formunun toplamı) θ'ya göre sabittir. Yanıtlara bakılarak seçilen maddeler (örneğin iki yanıttan büyüğü) bu koşulu bozar. Bu koşul veriden sınanamaz. SH sütunu sonsal standart sapmadır, örnekleme standart hatası değildir.",
+    "en": "Condition: for every fixed form m, P(answered form = m | θ, total on form m) is constant in θ. Items chosen by looking at the answers (for example the larger of two responses) break this condition. The data cannot test it. The SE column is a posterior standard deviation, not a sampling standard error."
   },
   "ui.personmodes.2": {
     "tr": "Kişi çözümünün varlığını ve tekliğini denetle",
     "en": "Check that the person solution exists and is unique"
   },
   "ui.personmodes.3": {
-    "tr": "Puanlar değişmez. Denetim sütunları tabloya ve dosyalara eklenir. Madde parametreleri bilinen kabul edilir. Güven aralığı üretilmez.",
-    "en": "Scores do not change. The check columns are added to the table and the files. Item parameters are treated as known. No confidence interval is produced."
+    "tr": "Puanlar değişmez. Denetim sütunları tabloya ve dosyalara eklenir. Madde parametreleri bilinen kabul edilir. Güven aralığı üretilmez. Tekliğin kanıtlanamadığı satırda bu açıkça yazılır.",
+    "en": "Scores do not change. The check columns are added to the table and the files. Item parameters are treated as known. No confidence interval is produced. A row says so when uniqueness could not be proved."
   },
   "ui.personmodes.4": {
     "tr": "Eksiklik beyanı",
     "en": "Missingness declaration"
   },
   "ui.personmodes.5": {
-    "tr": "Gözlenen toplam puan biliniyorken eksik yanıt deseni yeteneğe bağlı değil (kullanıcı beyanı)",
-    "en": "Given the observed total score, the missing-response pattern does not depend on ability (declared by the user)"
+    "tr": "Yanıtlanan form önceden sabit ya da aynı formun toplam puanı biliniyorken formun seçimi yeteneğe bağlı değil (kullanıcı beyanı)",
+    "en": "The answered form was fixed in advance, or, given the total score on that same form, its selection does not depend on ability (declared by the user)"
   },
   "ui.personmodes.6": {
     "tr": "MLE sınıfı",
@@ -680,8 +680,8 @@
     "en": "MAP SD (exact)"
   },
   "ui.exactpersons.3": {
-    "tr": "En yüksek değer (1e-6 içinde) doğrulandı",
-    "en": "Highest value verified (within 1e-6)"
+    "tr": "En yüksek değer (1e-6 içinde) doğrulandı; teklik kanıtlanmadı",
+    "en": "Highest value verified (within 1e-6); uniqueness not proved"
   },
   "ui.exactpersons.4": {
     "tr": "Hesaplandı; maddelere koşullu (olasılık tabanı olmadan)",
@@ -790,5 +790,41 @@
   "ui.exactintegration.16": {
     "tr": "Bu model için kesin çok boyutlu puan yok.",
     "en": "No exact multidimensional score exists for this model."
+  },
+  "ui.exacteap.0": {
+    "tr": "EAP (tabansız yamuk kuralı; kanıtlanmış hata sınırı)",
+    "en": "EAP (trapezoidal rule without a probability floor; proved error bound)"
+  },
+  "ui.exacteap.1": {
+    "tr": "mirt.fscores GH61 değerleri, kanıtlanmış hata sınırlı integralle denetlenir; 1e-6’dan fazla sapan değer değiştirilir.",
+    "en": "mirt.fscores GH61 values are checked against an integral with a proved error bound; a value off by more than 1e-6 is replaced."
+  },
+  "ui.exacteap.2": {
+    "tr": "GH241 koşullu posterior, kanıtlanmış hata sınırlı integralle denetlenir; 1e-6’dan fazla sapan değer değiştirilir. Kişi kapsaması NOT CERTIFIED.",
+    "en": "GH241 conditional posterior, checked against an integral with a proved error bound; a value off by more than 1e-6 is replaced. Person coverage NOT CERTIFIED."
+  },
+  "ui.exacteap.3": {
+    "tr": "Bu model için kesin EAP yok.",
+    "en": "No exact EAP is available for this model."
+  },
+  "ui.exacteap.4": {
+    "tr": "Geçersiz ikili madde parametreleri.",
+    "en": "Invalid binary item parameters."
+  },
+  "ui.exacteap.5": {
+    "tr": "Eşit kategori sayısı gerekli.",
+    "en": "Equal numbers of categories are required."
+  },
+  "ui.exacteap.6": {
+    "tr": "Pozitif eğim ve artan eşikler gerekli.",
+    "en": "Positive slopes and increasing thresholds are required."
+  },
+  "ui.exacteap.7": {
+    "tr": "Bu model için kesin bilgi yok.",
+    "en": "No exact information is available for this model."
+  },
+  "fmt.exacteap.0": {
+    "tr": "{0} kişinin EAP puanı tabansız yamuk kuralıyla hesaplandı; sabit düğümlü değer 1e-6'dan fazla sapıyordu.",
+    "en": "EAP scores of {0} persons were computed with the trapezoidal rule without a probability floor; the fixed-node value was off by more than 1e-6."
   }
 }

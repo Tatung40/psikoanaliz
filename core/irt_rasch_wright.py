@@ -24,7 +24,11 @@ def rasch_wright_tables(outcome,responses,*,item_names,identifiers=None,bins=30)
     theta=np.asarray(sc.theta,float).reshape(-1);sd=np.asarray(sc.standard_error,float).reshape(-1)
     if theta.shape!=(len(x),) or sd.shape!=theta.shape or not np.array_equal(sc.person_ids,ids) or not np.isfinite(np.r_[theta,sd,items.b]).all() or np.any(sd<=0):
         raise ValueError('Geçersiz kişi/madde kestirimleri.')
+    # GH61 is too coarse for long tests (posterior SD near the node spacing); values off by more than 1e-6 are replaced.
+    from core.irt_exact_eap import METHOD,corrected
+    theta,sd,new,_=corrected(fit.model,'Rasch',x,theta,sd)
     people=pd.DataFrame({'Birey':ids,'θ':theta,'Posterior SD':sd})
+    if new.any():people['Yöntem']=np.where(new,METHOD,'EAP')
     items=items[['Madde','b']].sort_values('b',kind='stable').reset_index(drop=True)
     lo=min(theta.min(),items.b.min())-.5;hi=max(theta.max(),items.b.max())+.5
     counts,edges=np.histogram(theta,bins=np.linspace(lo,hi,bins+1))

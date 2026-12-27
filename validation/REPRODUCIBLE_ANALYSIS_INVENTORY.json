@@ -276,7 +276,9 @@
   },
   {
     "screen": "ui/irt_person_options.py",
-    "core_imports": [],
+    "core_imports": [
+      "core.irt_exact_eap.METHOD"
+    ],
     "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
   },
   {

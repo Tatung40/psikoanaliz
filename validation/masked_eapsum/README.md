@@ -35,7 +35,8 @@ almost everywhere.
 
 The MAR row: for PCM the total is sufficient, so P(X_M = x | S = s, theta) is free of theta, and so is C_s. For GRM and GPCM that conditional
 law varies with theta. Pattern EAP is valid under MAR in all three models. An earlier version of this note said MAR fails for every model;
-that was wrong for PCM. Data cannot confirm the condition, so `noninformative_mask_declared=True` stays required.
+that was wrong for PCM. The observed total here is always the total on the fixed form M, which is defined even when another form was answered;
+it is not the total of whatever was reported (`validation/irt_audit_recovery`, finding 7). Data cannot confirm the condition, so `noninformative_mask_declared=True` stays required.
 
 ## Error certificate
 Write m_s for the computed mass, c for the computed mean, and phi, Q for the standard normal density and upper tail.

@@ -6,7 +6,7 @@ The posterior SD conditions on fitted items; it is not a frequentist SE/CI.
 import numpy as np
 import pandas as pd
 
-SCORING_VERSION = "library-gh121-241-481-v4"
+SCORING_VERSION = "library-gh121-241-481-exact-posterior-v5"
 QUADRATURE_TOL = 1e-6
 
 
@@ -53,13 +53,16 @@ def binary_person_abilities(outcome, responses, identifiers=None):
         delta, check = gap(g241, score(481)), "GH481"
     if delta > QUADRATURE_TOL:
         raise ValueError(f"Kişi quadrature denetimi geçmedi: GH241/GH481 farkı {delta:.3g}; çıktı kapalı.")
-    theta, sd = results[-1]
+    # Every library grid shares one probability floor (1e-10), so agreeing grids can agree on a wrong posterior. The floor-free
+    # posterior with a proved error bound decides: library values within the same tolerance stay bit for bit, others are replaced.
+    from core.irt_exact_eap import METHOD, corrected
+    theta, sd, new, bound = corrected(fit.model, outcome.model, x, *results[-1])
     return pd.DataFrame({
         "Birey": ids, "Ham puan": x.sum(axis=1).astype(int),
         "Yetenek (θ)": theta, "SH (θ)": sd, "Posterior SS (θ)": sd,
-        "Yöntem": f"EAP (mirt.fscores GH241; {check} denetimli)",
+        "Yöntem": np.where(new, METHOD, f"EAP (mirt.fscores GH241; {check} denetimli)"),
         "Model": outcome.model,
         "Belirsizlik türü": "Madde kestirimlerine koşullu posterior SS; örnekleme SH/GA değil",
         "Bilimsel durum": "NOT CERTIFIED — kişi geri kazanımı/kapsaması doğrulanmadı",
-        "Quadrature max fark": delta,
+        "Quadrature max fark": np.where(new, bound, delta),
     })

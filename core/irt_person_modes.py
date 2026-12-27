@@ -7,9 +7,10 @@ Proofs: validation/person_modes/README.md
 import math
 import numpy as np
 from scipy.special import expit, logsumexp
-from core.irt_nominal_modes import BOUNDS, KKT_TOL, _items, certify_wle, nominal_mle, wle_objective
+from core.irt_exact_information import item_information
+from core.irt_nominal_modes import BOUNDS, KKT_TOL, _items, certify_maximum, certify_wle, decreasing_root, nominal_mle, wle_objective
 
-VERSION = "person-modes-1"
+VERSION = "person-modes-2"
 AGREEMENT = 1e-3        # the existing score agreement limit of tests/test_polytomous_person_methods.py
 DIFFERS = "Raporlanan puan kesin çözümden farklı"
 ORDINAL = ("PCM", "GPCM", "RSM")
@@ -17,7 +18,7 @@ MLE_TEXT = {"finite": "Sonlu ve tek", "outside_bounds": "Sonlu; arama sınırı 
             "supremum_at_+inf": "Sonlu MLE yok (+∞)", "nonidentifiable": "Tanımlanamaz", "no_response": "Yanıt yok",
             "unresolved": "Çözülemedi"}
 MAP_TEXT = {"finite": "Tek en büyük değer doğrulandı", "outside_bounds": "Sonlu; arama sınırı dışında"}
-WLE_TEXT = {"highest": "En yüksek değer (1e-6 içinde) doğrulandı", "certified": "Tek en büyük değer doğrulandı", "higher_value": "Daha yüksek bir değer var", "boundary": "Arama sınırında",
+WLE_TEXT = {"highest": "En yüksek değer (1e-6 içinde) doğrulandı; teklik kanıtlanmadı", "certified": "Tek en büyük değer doğrulandı", "higher_value": "Daha yüksek bir değer var", "boundary": "Arama sınırında",
             "tied_or_unresolved": "Eşit veya ayırt edilemeyen değerler", "not_stationary": "Durağan nokta değil",
             "not_a_maximum": "En büyük değer değil", "no_information": "Bilgi yok"}
 MAP_COLUMNS = ("MAP denetimi", "MAP θ (kesin)", "MAP SS (kesin)")
@@ -60,21 +61,10 @@ def graded_mle(slopes, thresholds, categories, responses, bounds=BOUNDS, prior=0
         g = math.fsum((sign * slope)[up]) + math.fsum(sign * slope * np.where(up, -tail, tail))
         return g - prior * t, float((slope ** 2 * tail * expit(abs(v))).sum()) + prior
 
-    lo, hi = -1., 1.
-    while score(lo)[0] <= 0 and lo > -2. ** 60: lo *= 2
-    while score(hi)[0] >= 0 and hi < 2. ** 60: hi *= 2
-    if not score(lo)[0] > 0 > score(hi)[0]:
+    found = decreasing_root(score)
+    if found is None:
         return out | dict(status="unresolved")
-    t = 0.
-    for _ in range(300):
-        g, h = score(t)
-        lo, hi = (t, hi) if g > 0 else (lo, t)
-        step = t + g / h if h > 0 else np.inf
-        new = step if lo < step < hi else .5 * (lo + hi)
-        if g == 0 or abs(new - t) <= 4e-16 * max(1., abs(t)):
-            break
-        t = new
-    g, h = score(t); info = prior and h                     # MAP: observed curvature of the log posterior
+    t, g, h = found; info = prior and h                     # MAP: observed curvature of the log posterior
     for s, v in zip(a, b) if not prior else ():                                  # expected information: sum_k P_k (d log P_k / dt)^2
         u = s * (t - v); F, Q = np.r_[1., expit(u), 0.], np.r_[0., expit(-u), 1.]
         P = F[:-1] * Q[1:] * np.r_[1., -np.expm1(-s * np.diff(v)), 1.]
@@ -86,28 +76,32 @@ def graded_mle(slopes, thresholds, categories, responses, bounds=BOUNDS, prior=0
 
 def certified_wle(slopes, intercepts, responses, bounds=BOUNDS):
     """Highest interior maximum of log L + log(I)/2 on a grid, polished, and returned only if certify_wle proves it unique."""
-    none = dict(theta=np.nan, SE=np.nan, status="boundary", location_error=np.nan)
+    none = dict(theta=np.nan, SE=np.nan, status="boundary", location_error=np.nan, score=np.nan)
     a, b, k, raw = _items(slopes, intercepts, responses)
     if not len(k) or not (np.ptp(raw, axis=1) > 0).any():
         return none | dict(status="no_information")
     grid = np.linspace(*bounds, 601); i = int(np.argmax(wle_objective(a, b, k, grid)[0]))
     if i in (0, len(grid) - 1):
         return none
-    lo, hi, t = grid[i - 1], grid[i + 1], grid[i]
-    for _ in range(80):
-        _, g, h = (float(v[0]) for v in wle_objective(a, b, k, t))
-        lo, hi = (t, hi) if g > 0 else (lo, t)
-        step = t - g / h if h < 0 else np.inf
-        new = step if lo < step < hi else .5 * (lo + hi)
-        if g == 0 or abs(new - t) <= 4e-16 * max(1., abs(t)):
-            break
-        t = new
+    t, g = _polish(lambda t: wle_objective(a, b, k, t), grid[i - 1], grid[i + 1])
     q = certify_wle(slopes, intercepts, responses, t, bounds)
     if q["status"] != "certified":
         return none | dict(status=q["status"])
     z = a * t + b; p = np.exp(z - z.max(1, keepdims=True)); p /= p.sum(1, keepdims=True)
     info = float((p * (a - (p * a).sum(1, keepdims=True)) ** 2).sum())
-    return dict(theta=t, SE=info ** -.5, status="certified", location_error=q["location_error"])
+    return dict(theta=t, SE=info ** -.5, status="certified", location_error=q["location_error"], score=g)
+
+
+def _polish(objective, lo, hi):
+    """Zero of f' in a cell around the highest grid point; every third step halves the cell."""
+    t = .5 * (lo + hi)
+    for n in range(180):
+        _, g, h = (float(v[0]) for v in objective(t)[:3]); lo, hi = (t, hi) if g > 0 else (lo, t)
+        step = t - g / h if h < 0 else np.inf
+        if g == 0 or hi - lo <= 4e-16 * max(1., abs(t)) or abs(step - t) <= 4e-16 * max(1., abs(t)):
+            break
+        t = step if lo < step < hi and n % 3 < 2 else .5 * (lo + hi)
+    return t, float(objective(t)[1][0])
 
 
 def _nothing_higher(f, theta, bounds, curvature, cells=512):
@@ -129,41 +123,47 @@ def _nothing_higher(f, theta, bounds, curvature, cells=512):
 
 
 def graded_wle(slopes, thresholds, responses, bounds=BOUNDS):
-    """GRM maximum of log L + log(I)/2, the registered objective. The existing curvature bound of core.irt_wle_guard shows that
-    nothing in the domain is higher by more than 1e-6; uniqueness of the location is not claimed."""
-    from core.irt_wle_guard import _screen
+    """GRM maximum of log L + log(I)/2, the registered objective. "certified": the only maximum in the domain. "highest": only that nothing
+    in the domain is higher by more than 1e-6 is proved.
+
+    In units of a_j: P' = P g, g = Q_k - F_(k+1), g' = -s, s = w_k + w_(k+1) >= 0, s' = v, |v| <= s, |v'| <= s, |v''| <= 2 s. So
+    H = sum P s has H'' = sum P (g^2 s + 2 g v - s^2 + v') and |H'| <= 2 H, |H''| <= 4 H, |H'''| <= 12.5 H. With I = sum a_j^2 H_j and
+    a the largest slope, |(log I)'''| <= (12.5 + 24 + 16) a^3. With |(log P)'''| <= a^3/(3 sqrt 3) this bounds the third derivative."""
     a, b, x = np.asarray(slopes, float), np.asarray(thresholds, float), np.asarray(responses, float)
-    none = dict(theta=np.nan, SE=np.nan, status="no_information", location_error=np.nan)
+    none = dict(theta=np.nan, SE=np.nan, status="no_information", location_error=np.nan, score=np.nan)
     ok = ~np.isnan(x)
     if not ok.any():
         return none
-    a, b, k = a[ok], b[ok], x[ok].astype(int); i = np.arange(len(a)); padded = not np.isfinite(b).all()
+    a, b, k = a[ok], b[ok], x[ok].astype(int); i = np.arange(len(a))
     step = np.full((len(a), b.shape[1] - 1), np.inf); inner = np.isfinite(b[:, 1:]); step[inner] = (b[:, 1:][inner] - b[:, :-1][inner])
 
-    def parts(t):                                           # g = d log P / (a dt), w = F(1-F), s = -dg / (a dt)
+    def parts(t):                                           # the objective, its first two derivatives and the information
         z = a[:, None] * (np.atleast_1d(t)[:, None, None] - b); one, nil = np.ones(z.shape[:2] + (1,)), np.zeros(z.shape[:2] + (1,))
         F, Q = np.concatenate([one, expit(z), nil], 2), np.concatenate([nil, expit(-z), one], 2)
         P = F[..., :-1] * Q[..., 1:]; P[..., 1:-1] *= -np.expm1(-a[:, None] * step)
-        g = Q[..., :-1] - F[..., 1:]; w = F * Q; v = w * (Q - F); s = w[..., :-1] + w[..., 1:]
-        info = (a ** 2 * (P * s).sum(2)).sum(1); slope = (a ** 3 * (P * (g * s + v[..., :-1] + v[..., 1:])).sum(2)).sum(1)
+        g = Q[..., :-1] - F[..., 1:]; w = F * Q; r = w * (Q - F); r2 = w * ((Q - F) ** 2 - 2 * w)
+        s, v, v1 = (y[..., :-1] + y[..., 1:] for y in (w, r, r2))
+        info = (a ** 2 * (P * s).sum(2)).sum(1); slope = (a ** 3 * (P * (g * s + v)).sum(2)).sum(1)
+        bend = (a ** 4 * (P * (g * g * s + 2 * g * v - s * s + v1)).sum(2)).sum(1)
         with np.errstate(divide="ignore", invalid="ignore"):
-            return np.log(P[:, i, k]).sum(1) + .5 * np.log(info), (a * g[:, i, k]).sum(1) + .5 * slope / info, info
+            return (np.log(P[:, i, k]).sum(1) + .5 * np.log(info), (a * g[:, i, k]).sum(1) + .5 * slope / info,
+                    -(a * a * s[:, i, k]).sum(1) + .5 * (bend / info - (slope / info) ** 2), info)
 
     grid = np.linspace(*bounds, 601); f = parts(grid)[0]; n = int(np.argmax(f)) if np.isfinite(f).any() else 0
     if n in (0, len(grid) - 1):
         return none | dict(status="boundary")
-    lo, hi = grid[n - 1], grid[n + 1]
-    for _ in range(60):
-        t = .5 * (lo + hi); lo, hi = (t, hi) if parts(t)[1][0] > 0 else (lo, t)
-    _, g, info = (float(v[0]) for v in parts(t))
+    t, g = _polish(parts, grid[n - 1], grid[n + 1]); info = float(parts(t)[3][0])
     if abs(g) > KKT_TOL or not info > 1e-290:
         return none | dict(status="not_stationary")
-    if padded:
-        if not _nothing_higher(lambda s: parts(s)[0], t, bounds, .5 * (a @ a) + .75 * a.max() ** 2):
-            return none | dict(status="tied_or_unresolved")
-    elif tuple(bounds) != BOUNDS or not _screen("GRM", dict(discrimination=a, thresholds=b), x[ok][None], np.array([t]), "WLE")[0]:
+    loss = .5 * (a @ a) + .75 * a.max() ** 2; found = dict(theta=t, SE=info ** -.5, location_error=np.nan, score=g)
+    if bounds[0] + 1e-4 < t < bounds[1] - 1e-4:
+        size = a @ (np.where(np.isfinite(b), abs(b), 0.).sum(1) + max(map(abs, bounds)))
+        q = certify_maximum(lambda v: parts(v)[:3], t, (a ** 3).sum() / (3 * 3 ** .5) + 26.25 * a.max() ** 3, loss, size, bounds)
+        if q["status"] == "certified":
+            return found | dict(status="certified", location_error=q["location_error"])
+    if not _nothing_higher(lambda s: parts(s)[0], t, bounds, loss):
         return none | dict(status="tied_or_unresolved")
-    return dict(theta=t, SE=info ** -.5, status="highest", location_error=np.nan)
+    return found | dict(status="highest")
 
 
 def solver(model, slopes, places, C, bounds, method, prior=0.):
@@ -187,21 +187,43 @@ def exact_log_likelihood(model, slopes, places, C, x, theta):
     return sum(np.where(seen[:, j], lp[rows, code[:, j]], 0.) for j, lp in enumerate(logs))
 
 
+def exact_score(model, slopes, places, C, x, theta):
+    """d log L / d theta per row at theta."""
+    total = np.zeros(len(x)); t = np.asarray(theta, float)
+    for j, c in enumerate(C):
+        i = np.flatnonzero(np.isfinite(x[:, j])); k = x[i, j].astype(int)
+        if model == "GRM":
+            b = np.r_[-np.inf, np.asarray(places[j], float)[:c - 1], np.inf]; a = slopes[j]
+            total[i] += a * (expit(-a * (t[i] - b[k])) - expit(a * (t[i] - b[k + 1])))
+        else:
+            a, d = (slopes[j], places[j]) if model == "NRM" else (v[0] for v in nominal_form(slopes[j:j + 1], [places[j]], [c]))
+            z = np.outer(t[i], a) + d; total[i] += (np.exp(z - logsumexp(z, axis=1, keepdims=True)) * (a[k][:, None] - a)).sum(1)
+    return total
+
+
 def without_floor(outcome, x, theta, method):
-    """Exact solutions for the rows whose library log-likelihood differs from the exact one by more than the 1e-8 limit of the
-    RSM page and, for WLE, for the rows where a grid point is higher than the reported score (a lower local maximum)."""
-    model, slopes, places, C, bounds = _parameters(outcome)
-    at = np.where(np.isfinite(theta), theta, 0.)
+    """Exact solutions for the rows whose library score is not the exact solution. A row is kept only if
+    - its library log-likelihood equals the exact one within the 1e-8 limit of the RSM page;
+    - MLE, MAP: the exact score changes sign within AGREEMENT of it, which locates the unique root of a concave objective. The
+      stationarity limit alone does not: with little information a small score is found far from the root;
+    - WLE: it is higher than the two points at distance AGREEMENT, and no grid point is higher (a lower local maximum)."""
+    model, slopes, places, C, bounds = _parameters(outcome); known = np.isfinite(theta)
+    at = np.where(known, theta, 0.); value = lambda t: exact_log_likelihood(model, slopes, places, C, x, t)
     library = np.asarray(outcome.fit.model.log_likelihood(x, at[:, None]), float)
-    exact = exact_log_likelihood(model, slopes, places, C, x, at); wrong = ~(abs(exact - library) <= 1e-8)
+    exact = value(at); wrong = ~(abs(exact - library) <= 1e-8); near = (at - AGREEMENT, at + AGREEMENT)
     if method == "WLE":
-        seen = np.isfinite(x); info = lambda v: np.stack([np.asarray(outcome.fit.model.information(v[:, None], item_idx=j), float).ravel()
-                                                          for j in range(x.shape[1])], 1)
+        seen = np.isfinite(x); info = lambda v: item_information(model, slopes, places, C, v)
         grid = np.linspace(*bounds, 241); I = info(grid); best = np.full(len(x), -np.inf)
         with np.errstate(divide="ignore"):
+            here = exact + .5 * np.log((info(at) * seen).sum(1)); resolution = 64 * np.finfo(float).eps * (1 + abs(here))
             for t, row in zip(grid, I):
-                best = np.fmax(best, exact_log_likelihood(model, slopes, places, C, x, np.full(len(x), t)) + .5 * np.log(seen @ row))
-            wrong |= best > exact + .5 * np.log((info(at) * seen).sum(1)) + 1e-6
+                best = np.fmax(best, value(np.full(len(x), t)) + .5 * np.log(seen @ row))
+            wrong |= best > here + 1e-6
+            for t in near:
+                wrong |= known & ~(value(t) + .5 * np.log((info(t) * seen).sum(1)) < here - resolution)
+    else:
+        prior = float(method == "MAP"); low, high = (exact_score(model, slopes, places, C, x, t) - prior * t for t in near)
+        wrong |= known & (abs(at) < bounds[1] - 1e-4) & ~((low > 0) & (high < 0))
     rows = np.flatnonzero(wrong)
     solve = solver(model, slopes, places, C, bounds, method, float(method == "MAP"))
     return {int(i): solve(x[i]) for i in rows}

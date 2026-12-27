@@ -39,7 +39,8 @@ class Engine:
         a,b,c,d=expand(v,s.ix);w=np.pi/(2*max(a.max(),.5));t=s.q[:,None]-b;D=d-c
         with np.errstate(divide="ignore"):lp,lq=np.log(c+D*expit(a*t)),np.log((1-d)+D*expit(-a*t))
         m=logsumexp(s.Y@lp.T+(s.O-s.Y)@lq.T+s.lw,axis=1);growth=(s.O*np.log(np.maximum(c+d,2-c-d))).sum(1)
-        e=np.exp(np.logaddexp(np.log(2)+growth+w*w/2-2*np.pi*w/s.step,np.log(4)-(9-s.step)**2/2)-m)
+        strip=2*np.pi*w/s.step;strip+=np.log(-np.expm1(-strip))    # log(exp(x)-1), the factor of the bound; exp(-x) alone is smaller
+        e=np.exp(np.logaddexp(np.log(2)+growth+w*w/2-strip,np.log(4)-(9-s.step)**2/2)-m)
         return float(s.f@(-np.log1p(-e))) if (e<1).all() else np.inf
     def add(s,g):
         o=np.zeros(s.m);k=s.ix>=0;np.add.at(o,s.ix[k],g[k]);return o
@@ -195,8 +196,13 @@ def confirm(e,x,v,active):
     close,_,face=solve_3pl_ml(fine,v)
     if not np.array_equal(face,active) or np.max(abs(close-v))>1e-3:
         raise ValueError(NODES_REFUSAL)
+    _repeat_audit(e,v,fine,close,active)
+
+
+def _repeat_audit(e,v,fine,close,active):
+    """Curvature audit at the finer solution; in the interior also the relative agreement of the standard errors."""
     if active.any():
-        audit_face(fine,close,face)
+        audit_face(fine,close,active)
     else:
         audit(fine,close)
         se=[np.sqrt(np.diag(np.linalg.inv(engine(point,True)[3]))) for engine,point in ((e,v),(fine,close))]
@@ -205,7 +211,8 @@ def confirm(e,x,v,active):
 
 
 def solve_trapezoid(x,case,start):
-    """Refine the rule until its proved error at the solution is below TRAPEZOID_LIMIT, then repeat from a neutral start and a finer rule."""
+    """Refine the rule until its proved error at the solution is below TRAPEZOID_LIMIT, then repeat from a neutral start and a finer rule.
+    The finer solution passes the same curvature audit and, inside the space, repeats the standard errors within 1e-3 as in confirm."""
     def climb(v):
         for step in (1/16,1/32,1/64,1/128):
             e=Engine(x,case,"ML").trapezoid(step);e.limits=NATURAL
@@ -222,6 +229,7 @@ def solve_trapezoid(x,case,start):
     close,_,face=solve_3pl_ml(fine,v)
     if not np.array_equal(face,active) or not np.max(abs(close-v))<=1e-6:
         raise ValueError(NODES_REFUSAL)
+    _repeat_audit(e,v,fine,close,face)
     return e,v,steps,active,error
 
 

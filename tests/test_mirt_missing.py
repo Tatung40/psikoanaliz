@@ -70,7 +70,7 @@ def test_unarchived_profiles_are_refused(monkeypatch):
     from pathlib import Path
     original=Path.read_text
     def absent(p,*a,**k):
-        if str(p).endswith("mirt_missing/EVIDENCE.json"):raise FileNotFoundError
+        if p.as_posix().endswith("mirt_missing/EVIDENCE.json"):raise FileNotFoundError
         return original(p,*a,**k)
     monkeypatch.setattr(Path,"read_text",absent)
     with pytest.raises(ValueError,match="kanıtı"):require_verified("2PL")
