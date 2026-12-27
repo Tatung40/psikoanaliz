@@ -23,5 +23,37 @@ p<-r$par;on<-p<=lo;free<-!on;V<-H(p)[free,free];D<-sqrt(diag(V));put<-function(y
 r2<-nlminb(p[free]*D,function(y)-f(put(y))$l,function(y)-f(put(y))$g[free]/D,function(y)H(put(y))[free,free]/outer(D,D),
  lower=lo[free]*D,upper=hi[free]*D)
 p<-put(r2$par);h<-f(p);V<-H(p)[free,free];D<-sqrt(diag(V));ev<-eigen(V/outer(D,D),symmetric=TRUE,only.values=TRUE)$values
-cat(sprintf("%s,%d,%s,%d,%.9f,%.3e,%.3e,%.3e,%.3e,%.3e,%d,%d\n",A[3],r2$convergence,gsub(",",";",r2$message),r$iterations+r2$iterations,h$l,f(p0)$l-h$l,max(abs(h$g[free]))/N,
- if(any(on))max(h$g[on])/N else NA,min(ev),max(abs(p-p0)),sum(on),sum(p0==0)),file=A[4],append=TRUE)
+# A relative-convergence return can leave a resolvable score in a weak
+# direction even when the predicted log-likelihood gain is below one ulp.
+# Take ONE Newton step on the same face, independent of the comparison
+# coefficients. Re-evaluate the full score and curvature at the new point.
+stopifnot(r2$convergence==0, all(is.finite(h$g)), all(p[on]==0),
+          all(h$g[on]<0), all(ev>0), all(p[free]>lo[free]), all(p<hi))
+before<-p; initial<-h; scaled<-V/outer(D,D)
+step<-solve(scaled,h$g[free]/D)/D
+predicted<-sum(step*h$g[free])/2
+trial<-p;trial[free]<-p[free]+step
+stopifnot(all(is.finite(trial)), all(trial[free]>lo[free]), all(trial<hi))
+nextfit<-f(trial)
+score<-function(g) max(abs(g[free]))/N
+# Roundoff in the sum of log masses can obscure the sign of a sub-ulp
+# improvement. Never accept a worse score or cross an active constraint.
+stopifnot(is.finite(nextfit$l), all(is.finite(nextfit$g)),
+          nextfit$l >= h$l - .Machine$double.eps*abs(h$l),
+          all(nextfit$g[on]<0))
+if(score(nextfit$g)<score(h$g)){
+ p<-trial;h<-nextfit;V<-H(p)[free,free];D<-sqrt(diag(V))
+ ev<-eigen(V/outer(D,D),symmetric=TRUE,only.values=TRUE)$values
+}
+# p0 is used for comparison only. Preserve the pre-step diagnostics too.
+gap<-f(p0)$l-h$l
+record<-data.frame(case=A[3],code=r2$convergence,message=r2$message,iterations=r$iterations+r2$iterations,
+ logLik=h$l,logLik_gap=gap,free_score_per_person=score(h$g),largest_score_at_c0=max(h$g[on])/N,
+ smallest_scaled_curvature=min(ev),largest_distance=max(abs(p-p0)),c_at_0=sum(on),c_at_0_production=sum(p0==0),
+ before_distance=max(abs(before-p0)),before_free_score=score(initial$g),before_condition=kappa(scaled,exact=TRUE),
+ max_step=max(abs(step)),predicted_gain=predicted,actual_gain=h$l-initial$l,condition=max(ev)/min(ev),
+ R=as.character(getRversion()))
+write.table(record,file=A[4],sep=",",row.names=FALSE,col.names=!file.exists(A[4]),append=file.exists(A[4]))
+if(length(A)>=5) write.csv(data.frame(before,after=p,score=h$g/N,active=on),A[5],row.names=FALSE)
+stopifnot(score(h$g)<1e-7, min(ev)>1e-3, identical(unname(on),unname(p0==0)),
+          abs(gap)<1e-8, max(abs(p-p0))<1e-5)

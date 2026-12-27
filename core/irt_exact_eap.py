@@ -94,7 +94,9 @@ def posterior(spec, x):
 def scores(model, name, x):
     """posterior() once per distinct response pattern."""
     x = np.asarray(x, float)
-    patterns, where = np.unique(np.where(np.isfinite(x), x, -1.), axis=0, return_inverse=True)
+    if np.isinf(x).any() or (x < 0).any():
+        raise ValueError("Yanıtlar geçerli kategori kodları veya NaN olmalıdır.")
+    patterns, where = np.unique(np.where(np.isnan(x), -1., x), axis=0, return_inverse=True)
     parts = posterior(items(model, name), np.where(patterns < 0, np.nan, patterns))
     return tuple(v[np.ravel(where)] for v in parts)
 

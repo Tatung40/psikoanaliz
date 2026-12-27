@@ -8,13 +8,13 @@ import math
 import numpy as np
 from scipy.special import expit, logsumexp
 from core.irt_exact_information import item_information
-from core.irt_nominal_modes import BOUNDS, KKT_TOL, _items, certify_maximum, certify_wle, decreasing_root, nominal_mle, wle_objective
+from core.irt_nominal_modes import BOUNDS, KKT_TOL, WALL, root_status, _items, certify_maximum, certify_wle, decreasing_root, nominal_mle, wle_objective
 
 VERSION = "person-modes-2"
 AGREEMENT = 1e-3        # the existing score agreement limit of tests/test_polytomous_person_methods.py
 DIFFERS = "Raporlanan puan kesin çözümden farklı"
 ORDINAL = ("PCM", "GPCM", "RSM")
-MLE_TEXT = {"finite": "Sonlu ve tek", "outside_bounds": "Sonlu; arama sınırı dışında", "supremum_at_-inf": "Sonlu MLE yok (−∞)",
+MLE_TEXT = {"boundary": "Arama sınırında", "finite": "Sonlu ve tek", "outside_bounds": "Sonlu; arama sınırı dışında", "supremum_at_-inf": "Sonlu MLE yok (−∞)",
             "supremum_at_+inf": "Sonlu MLE yok (+∞)", "nonidentifiable": "Tanımlanamaz", "no_response": "Yanıt yok",
             "unresolved": "Çözülemedi"}
 MAP_TEXT = {"finite": "Tek en büyük değer doğrulandı", "outside_bounds": "Sonlu; arama sınırı dışında"}
@@ -71,7 +71,7 @@ def graded_mle(slopes, thresholds, categories, responses, bounds=BOUNDS, prior=0
         info += s * s * float((P * (Q[:-1] - F[1:]) ** 2).sum())
     if not (min(h, info) > 1e-290 and np.isfinite(info) and abs(g) <= KKT_TOL):
         return out | dict(status="unresolved")
-    return dict(theta=t, SE=info ** -.5, status="finite" if bounds[0] < t < bounds[1] else "outside_bounds", score=g)
+    return dict(theta=t, SE=info ** -.5, status=root_status(t, bounds, lambda u: score(u)[0]), score=g)
 
 
 def certified_wle(slopes, intercepts, responses, bounds=BOUNDS):
@@ -156,11 +156,12 @@ def graded_wle(slopes, thresholds, responses, bounds=BOUNDS):
     if abs(g) > KKT_TOL or not info > 1e-290:
         return none | dict(status="not_stationary")
     loss = .5 * (a @ a) + .75 * a.max() ** 2; found = dict(theta=t, SE=info ** -.5, location_error=np.nan, score=g)
-    if bounds[0] + 1e-4 < t < bounds[1] - 1e-4:
-        size = a @ (np.where(np.isfinite(b), abs(b), 0.).sum(1) + max(map(abs, bounds)))
-        q = certify_maximum(lambda v: parts(v)[:3], t, (a ** 3).sum() / (3 * 3 ** .5) + 26.25 * a.max() ** 3, loss, size, bounds)
-        if q["status"] == "certified":
-            return found | dict(status="certified", location_error=q["location_error"])
+    if not bounds[0] + WALL < t < bounds[1] - WALL:
+        return none | dict(status="boundary")
+    size = a @ (np.where(np.isfinite(b), abs(b), 0.).sum(1) + max(map(abs, bounds)))
+    q = certify_maximum(lambda v: parts(v)[:3], t, (a ** 3).sum() / (3 * 3 ** .5) + 26.25 * a.max() ** 3, loss, size, bounds)
+    if q["status"] == "certified":
+        return found | dict(status="certified", location_error=q["location_error"])
     if not _nothing_higher(lambda s: parts(s)[0], t, bounds, loss):
         return none | dict(status="tied_or_unresolved")
     return found | dict(status="highest")
@@ -223,7 +224,10 @@ def without_floor(outcome, x, theta, method):
                 wrong |= known & ~(value(t) + .5 * np.log((info(t) * seen).sum(1)) < here - resolution)
     else:
         prior = float(method == "MAP"); low, high = (exact_score(model, slopes, places, C, x, t) - prior * t for t in near)
-        wrong |= known & (abs(at) < bounds[1] - 1e-4) & ~((low > 0) & (high < 0))
+        # If the location check crosses the existing refusal band, solve
+        # and classify from the score signs at the two inner walls.
+        overlaps = (near[0] <= bounds[0] + WALL) | (near[1] >= bounds[1] - WALL)
+        wrong |= known & (overlaps | ~((low > 0) & (high < 0)))
     rows = np.flatnonzero(wrong)
     solve = solver(model, slopes, places, C, bounds, method, float(method == "MAP"))
     return {int(i): solve(x[i]) for i in rows}

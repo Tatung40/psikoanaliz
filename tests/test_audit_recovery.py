@@ -1,5 +1,6 @@
 """Adversarial regressions of the independent IRT audit of a267328a against 40-digit references (validation/irt_audit_recovery)."""
 import io
+import json
 import re
 from pathlib import Path, PureWindowsPath
 from types import SimpleNamespace
@@ -151,6 +152,7 @@ def test_the_intended_change_of_the_golden_master_is_a_correction(model):
     w = np.exp(f - f.max(1, keepdims=True)) * np.r_[1, np.tile([4, 2], 6000)[:-1], 1]; w /= w.sum(1, keepdims=True); mean = w @ t; sd = np.sqrt(w @ t ** 2 - mean ** 2)
     library = mirt.fscores(result["result"], x, method="EAP"); old = np.c_[np.ravel(library.theta), np.ravel(library.standard_error)]; page = person_scores(result); new = page[["θ", "SH(θ)"]].to_numpy()
     gap = abs(old - np.c_[mean, sd]).max(1); moved = (new != old).any(1)
+    assert (np.flatnonzero(moved) + 1).tolist() == json.loads((HERE / "EAP_ROWS.json").read_text()).get(model, [])
     assert moved.any() == (model != "NRM") and np.array_equal(moved, gap > 1e-6) and np.array_equal(moved, page["Yöntem"].str.contains("yamuk")) and abs(new[moved] - np.c_[mean, sd][moved]).max(initial=0) < 1e-10
 
 
@@ -223,6 +225,48 @@ def test_five_3pl_fits_are_confirmed_by_a_converged_independent_run():
     assert (q.largest_score_at_c0 < 0).all() and (q.c_at_0 == q.c_at_0_production).all() and (q.logLik_gap.abs() < 1e-8).all() and (q.largest_distance < 1e-5).all()
 
 
+def test_cold_3pl_active_faces_and_full_scores():
+    """Independent likelihood and physical score at the saved R coefficients, no refit."""
+    from scipy.special import logsumexp
+    from validation.irt_recovery.natural import CASES
+
+    tab = pd.read_csv(HERE / "CALIBRATION_POLISHED.csv").set_index("case")
+    assert tab.index.is_unique
+    point = pd.read_csv(HERE / "COLD_POINTS.csv")
+    original = pd.read_csv(ROOT / "validation/exact_integration/POINTS.csv")
+    keys = ["case", "parameter", "item"]
+    assert point[keys].equals(original[keys]) and set(tab.index) == set(original.case)
+    assert (tab.code == 0).all() and (tab.smallest_scaled_curvature > 1e-3).all()
+    assert (tab.logLik_gap.abs() < 1e-8).all() and (tab.largest_distance < 1e-5).all()
+    assert (tab.free_score_per_person < 1e-7).all() and (tab.largest_score_at_c0 < 0).all()
+    # GL32 on [-12,12] versus the independent R GL10 on [-9,9].
+    z, w = np.polynomial.legendre.leggauss(32)
+    t = (np.arange(-48, 48)[:, None]/4 + (1 + z)/8).ravel()
+    lw = np.log(np.tile(w/8, 96)/np.sqrt(2*np.pi)) - t*t/2
+    for name, row in tab.iterrows():
+        q = point[point.case == name]
+        target = original.loc[q.index, "value"].to_numpy()
+        mask = q.active.to_numpy()
+        for values in (q.before, q.after, target):
+            np.testing.assert_array_equal(values == 0, mask)
+        assert mask.sum() == row.c_at_0 == row.c_at_0_production
+        assert np.max(abs(q.after - target)) < 1e-5
+        x = CASES[name][2]()
+        patterns, count = np.unique(np.nan_to_num(x, nan=-1.), axis=0, return_counts=True)
+        a, b, c = q.after.to_numpy().reshape(3, -1)
+        delta = t[:, None] - b
+        s, r = expit(a*delta), expit(-a*delta)
+        p, v = c + (1-c)*s, (1-c)*r
+        logmass = (patterns == 1) @ np.log(p).T + (patterns == 0) @ np.log(v).T + lw
+        ell = logsumexp(logmass, axis=1)
+        post = count[:, None]*np.exp(logmass - ell[:, None])
+        deriv = (post.T @ (patterns == 1))/p - (post.T @ (patterns == 0))/v
+        grad = np.concatenate([(deriv*u).sum(0) for u in (v*s*delta, -a*v*s, r)])/len(x)
+        assert abs(count @ ell - row.logLik) < 1e-8
+        assert np.max(abs(grad - q.score)) < 1e-12
+        assert max(grad[mask]) < 0 and max(abs(grad[~mask])) < 1e-7
+
+
 def test_the_strip_factor_is_not_understated_and_the_finer_rule_is_audited(monkeypatch):
     from core import irt_observed_binary as ob
     rng = np.random.default_rng(8); t = rng.standard_normal(400); x = (rng.random((400, 6)) < expit(1.2 * (t[:, None] - np.linspace(-1, 1, 6)))).astype(float)
@@ -291,3 +335,110 @@ def test_running_page_shows_and_exports_the_exact_score(locale, monkeypatch):
     doc = Document(io.BytesIO(app.session_state["_academic_history"]["MTK: Python mirt GRM"]["docx"]))
     cells = [c.text for t in doc.tables for row in t.rows for c in row.cells]; words = " ".join(q.text for q in doc.paragraphs)
     assert any(c.startswith(f"{float(u[0]):.3f}"[:5]) for c in cells) and any(n in words + " ".join(cells) for n in ("without a probability floor", "tabansız yamuk kuralıyla"))
+
+# Independent re-audit of 877b9714 ---------------------------------------------
+
+@pytest.mark.parametrize("direction", [-1., 1.])
+@pytest.mark.parametrize("target,expected", [(6., "outside_bounds"), (6.+2**-25, "outside_bounds"),
+                                             (5.99995, "boundary"), (5.99, "finite")])
+def test_weak_nominal_root_requires_interior_bracket(direction, target, expected):
+    from core.irt_nominal_modes import nominal_mle
+    from ui.irt_python_library_view import _person_table
+    # For the middle category the score has the sign of t - theta.
+    t = direction * target
+    slope = 2.**-30
+    a = np.tile([0., slope, 2*slope], (6, 1))
+    b = np.tile([0., -6., -2*slope*t], (6, 1))
+    x = np.ones((1, 6))
+    result = nominal_mle(a, b, x[0])
+    assert result["status"] == expected
+    from mirt.models.polytomous import NominalResponseModel
+    out = outcome_of("NRM", [[0, 1, 2, 3, 0, 0, 0, 0]] * 6)
+    model = NominalResponseModel(6, 3)
+    model.set_parameters(slopes=a, intercepts=b)
+    model._is_fitted = True
+    import dataclasses
+    out.fit = dataclasses.replace(out.fit, model=model)
+    out.n_categories = 3
+    page = _person_table(dict(key=("wall", t), outcome=out, person_options={"modes": True}), x, "NRM", method="MLE")
+    if expected != "finite":
+        assert page[["Yetenek (θ)", "SH (θ)"]].isna().all().all()
+        assert page["MLE sınıfı"].iloc[0] != "Sonlu ve tek"
+    else:
+        assert page["Yetenek (θ)"].iloc[0] == pytest.approx(t, abs=1e-5)
+
+
+def test_refusal_band_on_both_replaced_and_native_scores():
+    from core.irt_nominal_modes import nominal_mle
+    from core.irt_person_modes import graded_mle
+    from ui.irt_python_library_view import _person_table
+    for slope in (1e-7, 1e-4):
+        t = 5.99995
+        row = [0., slope, 2*slope, slope, 0., 0., -2*slope*t, 0.]
+        out = outcome_of("NRM", [row]*6)
+        page = _person_table(dict(key=("band", slope), outcome=out), np.ones((1, 6)), "NRM", method="MLE")
+        assert page[["Yetenek (θ)", "SH (θ)"]].isna().all().all()
+    assert nominal_mle([[0, 1, 2]], [[0, 0, -12]], [1])["status"] == "outside_bounds"
+    assert graded_mle([1, 1], [[t], [t]], [2, 2], [1, 0])["status"] == "boundary"
+
+
+def test_exact_eap_does_not_recode_negative_category_as_missing():
+    from core.irt_exact_eap import posterior_scores
+    out = outcome_of("GRM", [[1., -1., 0., 1.]]*3)
+    with pytest.raises(ValueError):
+        posterior_scores(out, np.array([[0., 1., -2.]]))
+
+
+def test_4pl_full_triangle_and_physical_stationarity():
+    from core.irt_4pl_ml_refine import _physical, _projected, _loss, _loglik
+    q, w = np.polynomial.hermite_e.hermegauss(61)
+    lw = np.log(w/w.sum())
+    N = 4_000_000
+    for d in (2/N, 1e-6, 1.):
+        v = np.array([1., 0., 0., d])
+        np.testing.assert_allclose(_physical(np.r_[v[:3], -np.log(d)], 1), v, rtol=2e-15, atol=0)
+        terms = [_loglik(v, np.array([[x]]), q, lw, 1, True) for x in (1., 0.)]
+        ll = terms[0][0] + (N-1)*terms[1][0]
+        g = (terms[0][1] + (N-1)*terms[1][1])/N
+        assert ll == pytest.approx(np.log(d/2)+(N-1)*np.log1p(-d/2), abs=2e-8)
+        assert g[3] == pytest.approx((1-N*d/2)/(N*d*(1-d/2)), abs=1e-12)
+        assert _projected(v, g, [(.1,5.),(-6.,6.),(0.,.5),(0.,1.)])[3] == g[3]
+    v[3] = 0.
+    assert _loglik(v, np.array([[1.]]), q, lw, 1) == -np.inf
+    ll, g = _loglik(v, np.array([[0.]]), q, lw, 1, True)
+    np.testing.assert_allclose([ll, *g], [0,0,0,-.5,-.5], atol=1e-14)
+    v = np.array([1.25, .4, .15, .3])
+    loss = lambda z: _loss(z, np.array([[1.],[0.],[0.]]), q, lw, 1)
+    fd = [(loss(v+h)[0]-loss(v-h)[0])/2e-5 for h in np.eye(4)*1e-5]
+    np.testing.assert_allclose(loss(v)[1], fd, atol=1e-8, rtol=1e-6)
+
+
+def test_golden_score_changes_never_cover_other_fields(tmp_path, monkeypatch):
+    import copy
+    from tools import golden_master as gm
+    before, after = [1., .5, "old"], [1.25, .4, "new"]
+    def frame():
+        return {"__frame__": ["Sıra", "Ham puan", "θ", "SH(θ)", "Yöntem"],
+                "rows": [[1, 7, *before], [2, 10, *before]]}
+    old = {"b14": {m: {"persons": frame(), "tables": {"Kişi Yetenekleri": frame()}}
+                   for m in ("GRM", "PCM", "GPCM")}}
+    monkeypatch.setattr(gm, "_reviewed_scores", lambda *_: {1: (before, after)})
+    new = copy.deepcopy(old)
+    gm.apply_reviewed_eap(new)
+    left, right = tmp_path/"left.gz", tmp_path/"right.gz"
+    gm.save(old, left)
+    gm.save(new, right)
+    args = ["compare", str(left), str(right), "--review-b14-eap"]
+    assert gm.main(args) == 0
+    for m in new["b14"]:
+        for i, j in [(0, 0), (0, 1), (0, 2), (0, 3), (0, 4), (1, 2)]:
+            for table in ("persons", "tables"):
+                corrupt = copy.deepcopy(new)
+                t = corrupt["b14"][m][table]
+                if table == "tables":
+                    t = t["Kişi Yetenekleri"]
+                t["rows"][i][j] = -999
+                gm.save(corrupt, right)
+                assert gm.main(args) == 1
+    with pytest.raises(ValueError):
+        gm.main(args + ["--intended", "/b14/GRM/persons/rows["])

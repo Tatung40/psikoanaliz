@@ -174,9 +174,7 @@ jobs:
             --intended '/python_mirt_models/1PL/warnings[1]:' \
             --intended '/python_mirt_models/Rasch/metadata/Sertifika durumu' --intended '/python_mirt_models/1PL/metadata/Sertifika durumu' --intended '/python_mirt_models/2PL/metadata/Sertifika durumu' --intended '/python_mirt_models/3PL/metadata/Sertifika durumu' --intended '/python_mirt_models/4PL/metadata/Sertifika durumu' \
             --intended '/python_dif/2PL/tables/Raju_area:' \
-            --intended '/b14/GRM/persons/rows[' --intended '/b14/GRM/tables/Kişi Yetenekleri/rows[' \
-            --intended '/b14/PCM/persons/rows[' --intended '/b14/PCM/tables/Kişi Yetenekleri/rows[' \
-            --intended '/b14/GPCM/persons/rows[' --intended '/b14/GPCM/tables/Kişi Yetenekleri/rows[' \
+            --review-b14-eap \
             --intended /generalizability \
             --intended /example_library/rater_117 --intended /example_library/rater_118 --intended /example_library/rater_119 \
             --intended /example_library/mfrm_120 --intended /example_library/mfrm_121 --intended /example_library/mfrm_122

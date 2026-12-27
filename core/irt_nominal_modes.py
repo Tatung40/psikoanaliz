@@ -9,6 +9,7 @@ from scipy.special import logsumexp
 
 BOUNDS = (-6., 6.)      # the registered person search domain
 KKT_TOL = 1e-5
+WALL = 1e-4          # existing refusal band in irt_polytomous_methods
 GAP = 1e-6              # a rival this close to the candidate counts as tied
 
 
@@ -61,9 +62,39 @@ def decreasing_root(score):
     return None
 
 
+def root_status(t, bounds, score):
+    """Strict concavity makes the score signs decisive, even if the root rounds inward."""
+    lo, hi = bounds
+    if score(lo + WALL) > 0 > score(hi - WALL):
+        return "finite" if lo + WALL < t < hi - WALL else "unresolved"
+    if score(lo) <= 0 or score(hi) >= 0:
+        return "outside_bounds"
+    return "boundary"
+
+
+def _wall_score(a, b, k, prior, t):
+    # Sum observed-minus-category slope differences before division.
+    # Slow path for cancellation at a wall. Decimal.from_float retains the
+    # exact input doubles. Never infer the sign from a rounded Newton iterate.
+    from decimal import Decimal, localcontext
+    with localcontext() as ctx:
+        ctx.prec = 80
+        dec = Decimal.from_float
+        x = dec(float(t))
+        total = -dec(float(prior)) * x
+        for slopes, offsets, code in zip(a, b, k):
+            s = [dec(float(v)) for v in slopes]
+            z = [v*x + dec(float(d)) for v, d in zip(s, offsets)]
+            top = max(z)
+            weights = [(v-top).exp() for v in z]
+            total += sum((s[code]-v)*w for v, w in zip(s, weights)) / sum(weights)
+        return total
+
+
 def nominal_mle(slopes, intercepts, responses, bounds=BOUNDS, prior=0.):
     """prior is the precision of a N(0, 1/prior) density: 0 gives the MLE, otherwise the MAP, which always exists.
-    status: finite | outside_bounds | supremum_at_-inf | supremum_at_+inf | nonidentifiable | no_response."""
+    The unconstrained root and its SE are diagnostic only unless status is finite.
+    status: finite | boundary | unresolved | outside_bounds | supremum_at_-inf | supremum_at_+inf | nonidentifiable | no_response."""
     a, b, k, raw = _items(slopes, intercepts, responses)
     out = dict(theta=np.nan, SE=np.nan, status="no_response", score=np.nan)
     if not len(k):
@@ -92,8 +123,16 @@ def nominal_mle(slopes, intercepts, responses, bounds=BOUNDS, prior=0.):
     t, g, h = found
     if not (h > 1e-290 and np.isfinite(h) and abs(g) <= KKT_TOL):          # below this, probabilities underflow
         return out | dict(status="unresolved")
-    inside = bounds[0] < t < bounds[1]
-    return dict(theta=t, SE=h ** -.5, status="finite" if inside else "outside_bounds", score=g)
+    def wall(u):
+        value = score(u)[0]
+        # Cancellation check only, never a tolerance for accepting a root.
+        scale = np.ptp(raw, axis=1).sum() * (1 + np.max(abs(raw))*abs(u) + np.max(abs(b))) + abs(prior*u)
+        if abs(value) > 64 * np.finfo(float).eps * scale:
+            return value
+        return _wall_score(raw, b, k, prior, u)
+
+    status = root_status(t, bounds, wall)
+    return dict(theta=t, SE=h ** -.5, status=status, score=g)
 
 
 def wle_objective(a, b, k, theta):
