@@ -298,6 +298,43 @@ def compare(expected, actual, path='', rtol=1e-6, atol=1e-8, out=None):
     return out
 
 
+def _reviewed_scores(model, indices):
+    """Replay the paired old and corrected columns on this runner, independent of the page."""
+    import mirt
+    from core.irt_b14 import fit_b14
+    from core.irt_exact_eap import METHOD, corrected
+    from threadpoolctl import threadpool_limits
+    with threadpool_limits(limits=1):
+        bundle = _example(model)
+        result = fit_b14(bundle['data'][bundle['items']], model)
+        fit = result['result']
+        x = result['coded'].to_numpy(int)
+        old = mirt.fscores(fit, x, method='EAP')
+        u, s = np.ravel(old.theta), np.ravel(old.standard_error)
+        mean, sd, moved, _ = corrected(fit.model, model, x, u, s)
+    if not fit.converged or list(np.flatnonzero(moved) + 1) != indices:
+        raise ValueError(f'{model}: unexpected correction set or unconverged replay')
+    return {i + 1: ([float(u[i]), float(s[i]), 'EAP (Python mirt fscores)'],
+                    [float(mean[i]), float(sd[i]), METHOD]) for i in np.flatnonzero(moved)}
+
+
+def apply_reviewed_eap(reference):
+    """Update only the three approved fields in the old snapshot. Compare the entire new snapshot exactly."""
+    rows = json.loads((ROOT / 'validation/irt_audit_recovery/EAP_ROWS.json').read_text(encoding='utf8'))
+    for model in ('GRM', 'PCM', 'GPCM'):
+        record = reference['b14'][model]
+        changes = _reviewed_scores(model, rows[model])
+        for frame in (record['persons'], record['tables']['Kişi Yetenekleri']):
+            if frame['__frame__'] != ['Sıra', 'Ham puan', 'θ', 'SH(θ)', 'Yöntem']:
+                raise ValueError(f'{model}: unexpected person schema')
+            for number, (before, after) in changes.items():
+                row = frame['rows'][number - 1]
+                if row[0] != number or row[2:] != before:
+                    raise ValueError(f'{model}: different reference at row {number}')
+                row[2:] = after
+        print(f'{model} reviewed EAP rows = {len(changes)}')
+
+
 def main(argv=None):
     import argparse
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
@@ -305,6 +342,7 @@ def main(argv=None):
     cap = sub.add_parser('capture'); cap.add_argument('out'); cap.add_argument('--root')
     cmp_ = sub.add_parser('compare'); cmp_.add_argument('reference'); cmp_.add_argument('current')
     cmp_.add_argument('--rtol', type=float, default=0.); cmp_.add_argument('--atol', type=float, default=0.)
+    cmp_.add_argument('--review-b14-eap', action='store_true')
     cmp_.add_argument('--intended', action='append', default=[],
                       help='path prefix of a reviewed, intended output change; it must actually differ')
     args = parser.parse_args(argv)
@@ -319,8 +357,15 @@ def main(argv=None):
         print(f'captured {list(data)} -> {args.out}')
         return 0
     reference, current = load(args.reference), load(args.current)
+    if args.review_b14_eap:
+        apply_reviewed_eap(reference)
     differences = compare(reference, current, rtol=args.rtol, atol=args.atol)
     for prefix in args.intended:
+        # Never reintroduce a person-row bypass through --intended.
+        if any(prefix.startswith(table) or table.startswith(prefix)
+               for m in ('GRM', 'PCM', 'GPCM', 'NRM')
+               for table in (f'/b14/{m}/persons/', f'/b14/{m}/tables/Kişi Yetenekleri/')):
+            raise ValueError('Use --review-b14-eap for reviewed score changes')
         changed = [d for d in differences if d.startswith(prefix)]
         differences = [d for d in differences if not d.startswith(prefix)]
         if not changed:  # a stale allowance must not silently widen the gate

@@ -1,7 +1,7 @@
 """Nominal response model: exact MLE existence and a finite-domain check of the WLE mode, items known.
 
 log p_jk(theta) = a_jk theta + b_jk - log sum_l exp(a_jl theta + b_jl). Category labels carry no order.
-Diagnostic only: production scores and refusals are not changed. Proofs: validation/nominal_modes/README.md
+Proofs: validation/nominal_modes/README.md
 """
 import math
 import numpy as np
@@ -9,6 +9,7 @@ from scipy.special import logsumexp
 
 BOUNDS = (-6., 6.)      # the registered person search domain
 KKT_TOL = 1e-5
+WALL = 1e-4          # existing refusal band in irt_polytomous_methods
 GAP = 1e-6              # a rival this close to the candidate counts as tied
 
 
@@ -31,9 +32,69 @@ def _cumulants(a, b, theta):
     return logp, m, (p * d ** 2).sum(2), (p * d ** 3).sum(2), (p * d ** 4).sum(2)
 
 
+LOCATIONS = (1e-9, 1e-7, 1e-5)      # accepted half widths of a proved root interval, relative to max(1, |theta|); the wider ones are
+                                    # for slopes so small that rounding of the score hides its sign closer to the root
+
+
+def decreasing_root(score):
+    """(theta, score, curvature) at the root of a decreasing score, or None. score(t) returns the value and minus the derivative.
+
+    A small score is no evidence of closeness to the root when the information is small. The root is returned only if the score is seen to
+    change sign within LOCATIONS[-1] of it. Newton steps are taken inside a bracket; every third step halves the bracket, so it always closes."""
+    lo, hi = -1., 1.
+    while score(lo)[0] <= 0 and lo > -2. ** 60: lo *= 2
+    while score(hi)[0] >= 0 and hi < 2. ** 60: hi *= 2
+    if not score(lo)[0] > 0 > score(hi)[0]:
+        return None
+    t = 0.
+    for n in range(400):
+        g, h = score(t)
+        if g > 0: lo = max(lo, t)
+        elif g < 0: hi = min(hi, t)
+        step = t + g / h if h > 0 else np.inf
+        near = LOCATIONS[0] * max(1., abs(t))
+        if abs(step - t) <= near / 4 and any(score(t - w * max(1., abs(t)))[0] > 0 > score(t + w * max(1., abs(t)))[0] for w in LOCATIONS):
+            t = step if abs(score(step)[0]) < abs(g) else t
+            return (t, *score(t))
+        t = step if lo < step < hi and n % 3 < 2 else .5 * (lo + hi)
+        if hi - lo <= near / 4:
+            return (t, *score(t))
+    return None
+
+
+def root_status(t, bounds, score):
+    """Strict concavity makes the score signs decisive, even if the root rounds inward."""
+    lo, hi = bounds
+    if score(lo + WALL) > 0 > score(hi - WALL):
+        return "finite" if lo + WALL < t < hi - WALL else "unresolved"
+    if score(lo) <= 0 or score(hi) >= 0:
+        return "outside_bounds"
+    return "boundary"
+
+
+def _wall_score(a, b, k, prior, t):
+    # Sum observed-minus-category slope differences before division.
+    # Slow path for cancellation at a wall. Decimal.from_float retains the
+    # exact input doubles. Never infer the sign from a rounded Newton iterate.
+    from decimal import Decimal, localcontext
+    with localcontext() as ctx:
+        ctx.prec = 80
+        dec = Decimal.from_float
+        x = dec(float(t))
+        total = -dec(float(prior)) * x
+        for slopes, offsets, code in zip(a, b, k):
+            s = [dec(float(v)) for v in slopes]
+            z = [v*x + dec(float(d)) for v, d in zip(s, offsets)]
+            top = max(z)
+            weights = [(v-top).exp() for v in z]
+            total += sum((s[code]-v)*w for v, w in zip(s, weights)) / sum(weights)
+        return total
+
+
 def nominal_mle(slopes, intercepts, responses, bounds=BOUNDS, prior=0.):
     """prior is the precision of a N(0, 1/prior) density: 0 gives the MLE, otherwise the MAP, which always exists.
-    status: finite | outside_bounds | supremum_at_-inf | supremum_at_+inf | nonidentifiable | no_response."""
+    The unconstrained root and its SE are diagnostic only unless status is finite.
+    status: finite | boundary | unresolved | outside_bounds | supremum_at_-inf | supremum_at_+inf | nonidentifiable | no_response."""
     a, b, k, raw = _items(slopes, intercepts, responses)
     out = dict(theta=np.nan, SE=np.nan, status="no_response", score=np.nan)
     if not len(k):
@@ -56,25 +117,22 @@ def nominal_mle(slopes, intercepts, responses, bounds=BOUNDS, prior=0.):
         return (math.fsum(np.r_[own, -raw[items, r]]) - math.fsum((p * d).ravel()) - prior * t,
                 float(((p * d ** 2).sum(1) - shift ** 2).sum()) + prior)
 
-    lo, hi = -1., 1.
-    while score(lo)[0] <= 0 and lo > -2. ** 60: lo *= 2
-    while score(hi)[0] >= 0 and hi < 2. ** 60: hi *= 2
-    if not score(lo)[0] > 0 > score(hi)[0]:
+    found = decreasing_root(score)
+    if found is None:
         return out | dict(status="unresolved")
-    t = 0.
-    for _ in range(300):                                   # Newton inside a bisection bracket; the score decreases
-        g, h = score(t)
-        lo, hi = (t, hi) if g > 0 else (lo, t)
-        step = t + g / h if h > 0 else np.inf
-        new = step if lo < step < hi else .5 * (lo + hi)
-        if g == 0 or abs(new - t) <= 4e-16 * max(1., abs(t)):
-            break
-        t = new
-    g, h = score(t)
+    t, g, h = found
     if not (h > 1e-290 and np.isfinite(h) and abs(g) <= KKT_TOL):          # below this, probabilities underflow
         return out | dict(status="unresolved")
-    inside = bounds[0] < t < bounds[1]
-    return dict(theta=t, SE=h ** -.5, status="finite" if inside else "outside_bounds", score=g)
+    def wall(u):
+        value = score(u)[0]
+        # Cancellation check only, never a tolerance for accepting a root.
+        scale = np.ptp(raw, axis=1).sum() * (1 + np.max(abs(raw))*abs(u) + np.max(abs(b))) + abs(prior*u)
+        if abs(value) > 64 * np.finfo(float).eps * scale:
+            return value
+        return _wall_score(raw, b, k, prior, u)
+
+    status = root_status(t, bounds, wall)
+    return dict(theta=t, SE=h ** -.5, status=status, score=g)
 
 
 def wle_objective(a, b, k, theta):
@@ -100,27 +158,34 @@ def certify_wle(slopes, intercepts, responses, theta, bounds=BOUNDS, max_cells=2
         return fail("no_information")
     if not (np.isfinite(theta) and bounds[0] + 1e-4 < theta < bounds[1] - 1e-4):
         return fail("boundary")
-    top, g, h = (float(v[0]) for v in wle_objective(a, b, k, theta))
+    third = (D ** 3).sum() / (6 * 3 ** .5) + 3.93 * D.max() ** 3
+    loss = (D ** 2).sum() / 4 + (D ** 2).max() / 4         # f'' >= -loss everywhere
+    size = np.abs(b).sum() + max(map(abs, bounds)) * np.abs(a).sum()
+    return certify_maximum(lambda t: wle_objective(a, b, k, t), theta, third, loss, size, bounds, max_cells)
+
+
+def certify_maximum(objective, theta, third, loss, size, bounds=BOUNDS, max_cells=20000):
+    """The proof shared by the nominal models and GRM: objective(t) gives f, f', f''; |f'''| <= third, f'' >= -loss, size scales rounding."""
+    fail = lambda s: dict(status=s, location_error=np.nan, radius=np.nan)
+    top, g, h = (float(v[0]) for v in objective(theta))
     if not np.isfinite([top, g, h]).all() or abs(g) > KKT_TOL:
         return fail("not_stationary")
     if h >= -1e-8:
         return fail("not_a_maximum")
     # Around theta: f'' at 256 cell midpoints plus |f'''| <= third gives f'' < 0 on the whole interval, so the
     # stationary point there is unique; it must also stand clear of the values at the ends.
-    third = (D ** 3).sum() / (6 * 3 ** .5) + 3.93 * D.max() ** 3
     for radius in .5 * 2. ** -np.arange(12):
         ends = np.array([theta - radius, theta + radius])
         if ends[0] < bounds[0] or ends[1] > bounds[1]:
             continue
         mid = theta + radius * (np.arange(-128, 128) + .5) / 128
-        steep = wle_objective(a, b, k, mid)[2].max() + third * radius / 256
-        value, slope, _ = wle_objective(a, b, k, ends)
+        steep = objective(mid)[2].max() + third * radius / 256
+        value, slope, _ = objective(ends)
         if steep < 0 and slope[0] > 0 > slope[1] and value.max() < top - 4 * GAP:
             break
     else:
         return fail("tied_or_unresolved")
-    loss = (D ** 2).sum() / 4 + (D ** 2).max() / 4         # f'' >= -loss everywhere
-    fuzz = 1e-10 * (1 + abs(top) + np.abs(b).sum() + max(map(abs, bounds)) * np.abs(a).sum())
+    fuzz = 1e-10 * (1 + abs(top) + size)
     if fuzz >= GAP / 4:
         return fail("tied_or_unresolved")
     limit = top - GAP
@@ -129,7 +194,7 @@ def certify_wle(slopes, intercepts, responses, theta, bounds=BOUNDS, max_cells=2
         if v > u:
             e = np.linspace(u, v, 65); left.append(e[:-1]); right.append(e[1:])
     left, right = np.concatenate(left), np.concatenate(right); used = 0
-    fl, fr = (wle_objective(a, b, k, t)[0] for t in (left, right))
+    fl, fr = (objective(t)[0] for t in (left, right))
     while len(left):
         used += len(left)
         seen = max(fl.max(), fr.max())
@@ -140,7 +205,7 @@ def certify_wle(slopes, intercepts, responses, theta, bounds=BOUNDS, max_cells=2
         w = right - left
         open_ = np.maximum(fl, fr) + loss * w ** 2 / 8 + fuzz >= limit
         left, right, fl, fr = left[open_], right[open_], fl[open_], fr[open_]
-        mid = .5 * (left + right); fm = wle_objective(a, b, k, mid)[0] if len(mid) else mid
+        mid = .5 * (left + right); fm = objective(mid)[0] if len(mid) else mid
         left, right, fl, fr = np.r_[left, mid], np.r_[mid, right], np.r_[fl, fm], np.r_[fm, fr]
     return dict(status="certified", location_error=abs(g) / -steep, radius=radius)
 

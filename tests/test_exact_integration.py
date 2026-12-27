@@ -121,7 +121,7 @@ def test_graded_wle_with_unequal_category_counts_matches_base_r():
         for j, v in enumerate(b):
             places[j, :len(v)] = v
         q = persons.solver("GRM", d.a.to_numpy(), places, C, persons.BOUNDS, "WLE")(d.x.to_numpy(float))
-        assert q["status"] == "highest" and abs(q["theta"] - r.theta) <= 1e-6 and abs(q["SE"] - r.se) <= 1e-6
+        assert q["status"] in ("highest", "certified") and abs(q["theta"] - r.theta) <= 1e-6 and abs(q["SE"] - r.se) <= 1e-6
 
 
 def test_english_word_figures_keep_the_plotted_numbers():

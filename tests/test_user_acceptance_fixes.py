@@ -97,7 +97,7 @@ def test_rater_selector_lists_only_eligible_methods_and_drops_stale_selection():
 
 def test_person_gate_checks_reported_grid_without_relaxing_tolerance():
     from core import irt_binary_persons as B
-    assert B.QUADRATURE_TOL == 1e-6 and B.SCORING_VERSION.endswith("v4")
+    assert B.QUADRATURE_TOL == 1e-6 and B.SCORING_VERSION.endswith("v5")
     src = Path(B.__file__).read_text(encoding="utf-8")
     assert "score(481)" in src and "delta > QUADRATURE_TOL" in src
 

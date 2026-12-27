@@ -1,5 +1,8 @@
 # Accurate integration in IRT calibration and multidimensional person scoring
 
+> Later work: `validation/irt_audit_recovery` replaces the lattice agreement check of section 2 by a proved bound and repeats the base R calibrations of section 3 with
+> convergence. The text and tables below record the state at that time.
+
 Handoff for independent review. Nothing here changes a certification status, prior, threshold, frozen protocol or archived record. No confidence
 interval or p-value is added.
 

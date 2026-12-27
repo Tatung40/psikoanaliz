@@ -316,7 +316,7 @@ def flow_polytomous(browser, outdir, log, models=("GRM", "PCM", "GPCM", "NRM")):
                 ppath = download(page, "Kişi yeteneklerini CSV indir", outdir / model)
                 xpath = download(page, "B14 tüm tablolar Excel", outdir / model)
                 coded = np.asarray(frame.replace({"A": 0, "B": 1, "C": 2, "D": 3}), int)
-                theta_ref = np.asarray(mirt.fscores(ref_fit, coded, method="EAP").theta, float).reshape(-1)
+                theta_ref = np.asarray(mirt.fscores(ref_fit, coded, method="EAP", n_quadpts=241).theta, float).reshape(-1)  # the default 49 nodes miss PCM by 1.5e-4
                 dtheta = float(np.abs(pd.read_csv(ppath)["θ"].to_numpy() - theta_ref).max())
                 sheets = pd.read_excel(xpath, sheet_name=None)
                 plotly = page.locator("[data-testid=stPlotlyChart]").count()
