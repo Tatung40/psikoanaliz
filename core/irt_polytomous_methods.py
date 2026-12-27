@@ -33,8 +33,10 @@ def supported_methods(model):
 
 def _information(model,x,t):
     """Expected information of the observed items; the library drops categories with probability <= 1e-10 (core.irt_exact_information)."""
-    from core.irt_exact_information import of_model
-    return (of_model(model,model.model_name,t)*np.isfinite(x)).sum(1)
+    from core.irt_exact_information import information
+    info=np.zeros(len(t))
+    for j,column in enumerate(information(model,model.model_name,t).T):info+=column*np.isfinite(x[:,j])
+    return info
 
 def _refine_gpcm(model,x,t,se):
     """Three descent Newton steps at most, only after the unchanged KKT gate fails."""

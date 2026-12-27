@@ -162,6 +162,8 @@ jobs:
           # 4-dp rounded and SEM/error-budget tables are added (validation/generalizability/PROTOCOL_FINAL.json).
           # Binary certification: new metadata field 'Sertifika durumu' (validation/binary_certification; no numerical change).
           # B14 "Bilimsel durum" text now states the R mirt / Monte Carlo evidence (PR #97; no numerical change).
+          # Comparison-page EAP: rows the library's default 49 nodes miss by more than 1e-6 are replaced (validation/irt_audit_recovery;
+          # tests/test_audit_recovery.py proves for each changed row that the old value was wrong and the new one is right). NRM is identical.
           python tools/golden_master.py compare /tmp/golden-reference.json.gz /tmp/golden-current.json.gz \
             --intended /example_library/mirt_051 --intended /example_library/mirt_052 --intended /example_library/mirt_053 \
             --intended '/b14/GRM/tables/Meta/rows[1][1]:' --intended '/b14/PCM/tables/Meta/rows[1][1]:' \
@@ -172,6 +174,9 @@ jobs:
             --intended '/python_mirt_models/1PL/warnings[1]:' \
             --intended '/python_mirt_models/Rasch/metadata/Sertifika durumu' --intended '/python_mirt_models/1PL/metadata/Sertifika durumu' --intended '/python_mirt_models/2PL/metadata/Sertifika durumu' --intended '/python_mirt_models/3PL/metadata/Sertifika durumu' --intended '/python_mirt_models/4PL/metadata/Sertifika durumu' \
             --intended '/python_dif/2PL/tables/Raju_area:' \
+            --intended '/b14/GRM/persons/rows[' --intended '/b14/GRM/tables/Kişi Yetenekleri/rows[' \
+            --intended '/b14/PCM/persons/rows[' --intended '/b14/PCM/tables/Kişi Yetenekleri/rows[' \
+            --intended '/b14/GPCM/persons/rows[' --intended '/b14/GPCM/tables/Kişi Yetenekleri/rows[' \
             --intended /generalizability \
             --intended /example_library/rater_117 --intended /example_library/rater_118 --intended /example_library/rater_119 \
             --intended /example_library/mfrm_120 --intended /example_library/mfrm_121 --intended /example_library/mfrm_122

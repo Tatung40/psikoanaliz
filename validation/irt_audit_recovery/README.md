@@ -11,7 +11,7 @@ interval or p-value is added. Every audit counterexample was reproduced on `a267
 | 2 | Two shifted lattices can share their error | Resolved in two dimensions. In three dimensions resolved with refusals | 0.0230 EAP, 0.0091 SD, 0.0114 covariance, 0.0249 log mass | 1.0e-9, 5.1e-8, 1.0e-7, 5.0e-9 on the audit's 150 points |
 | 3 | Weak nominal information read as a boundary or a wrong location | Resolved | 0.0042 on the page and 0.0276 in the solver (SE 5e6); 5.882 for 6.2745, called finite inside ±6 | 2.6e-9; 6.2745 reported as outside the bounds |
 | 4 | 4PL refinement objective clipped, its derivative not | Resolved as an implementation defect. The c and d refusals stay | 14.04, 19.37, 23.03 in log likelihood at 9, 17, 31 items | 0 to 16 digits; score equals the 40-digit derivative to 2e-15 |
-| 5 | GRM information in the tails | Resolved | 100% relative (up to 6e-10 absolute) | at most 8e-15 relative |
+| 5 | GRM information in the tails | Resolved | 100% relative (up to 6e-10 absolute) | replaced values: at most 8e-15 relative; library values kept only within 1e-10 |
 | 6 | Independent check of five 3PL calibrations incomplete | Resolved for these five | five of five base R runs ended with code 1; one parameter 0.74 away | five of five end with code 0; largest distance 1.8e-6 |
 | 7 | Mask declaration ambiguous; diagnostic fields inconsistent | Resolved | "observed total" also describes a form chosen from the answers; a placeholder 0 as KKT residual | condition states the total of the same fixed form; the residual is computed; uniqueness claimed only when proved |
 | 8 | One test compares a Windows path with slashes | Corrected; not run on Windows here | failure on Windows | `as_posix()`; checked with `PureWindowsPath` |
@@ -40,8 +40,8 @@ eigenvalue of the item information falls from 0.8 to 1e-8 as d-c falls from 0.7 
 `validation/exact_integration` (section 5) stand.
 
 **5. Information.** The library drops categories with P <= 1e-10; where one category has nearly all the probability, the dropped ones carry the information. Now
-I = a^2 sum_k P_k (w_k + w_(k+1)), w = F(1-F), for GRM and I = sum_(c<d) P_c P_d (a_c-a_d)^2 for PCM, GPCM, NRM: nonnegative terms, no cancellation. The same forms are used for the
-two- and three-dimensional GRM and NRM tables. `core/irt_multidim.py` is pinned by archived evidence and unchanged; the page step after it writes the tables.
+I = a^2 sum_k P_k (w_k + w_(k+1)), w = F(1-F), for GRM and I = sum_(c<d) P_c P_d (a_c-a_d)^2 for PCM, GPCM, NRM: nonnegative terms, no cancellation. A library value within 1e-10 relative stays bit for bit (its own
+rounding reaches 1.2e-11). The same forms and the same rule serve the two- and three-dimensional GRM and NRM tables. `core/irt_multidim.py` is pinned by archived evidence and unchanged; the page step after it writes the tables.
 
 **6. 3PL.** The earlier script gave `nlminb` no curvature and asked for tolerances below rounding. `calibration.R` starts cold, uses its own quadrature, score and curvature, and finishes in
 curvature-scaled coordinates. All free scores are below 1e-8 per person, scores at c = 0 are negative and the scaled free curvature is positive definite.
@@ -79,7 +79,9 @@ The previous rule reached errors of 0.055 and 0.067 in the same search and withh
 ## 4. Found in addition, and limitations
 
 - **Rasch, 61 nodes (new).** The Rasch page had no node check. Largest EAP error in 500 simulated persons: 3e-6 at 40 items, 1.2e-4 at 60, 0.0033 at 100, 0.034 at 200. Same correction and label.
-- **Model comparison page (new).** Its EAP used the library's default of 49 nodes, off by up to 1.5e-4 for PCM (8 items, 500 persons, sums 0 to 24). Same correction. The browser check
+- **Model comparison page (new).** Its EAP used the library's default of 49 nodes, off by up to 1.5e-4 for PCM in one simulated data set. In the shipped examples of the exact
+  golden-master comparison, 24 (GRM), 248 (PCM) and 276 (GPCM) persons change by up to 2.7e-4; NRM and every other output are identical. Those rows are declared there as an intended
+  change, and a test shows for each that the old value was off by more than 1e-6 and the new one matches Simpson's rule. Same correction. The browser check
   `validation/browser_e2e_polytomous_dif.py` used the same 49 nodes as its reference; it now uses 241, which agree with the exact posterior to 4e-14. Its limit of 1e-6 is unchanged.
 - **3PL/4PL and RSM pages with several factors (new).** They scored on the calibration nodes. Same correction; the node values stay in the table `EAP_fixed_grid`.
 - **Calibration still uses the library's floor.** The EM of Python mirt is unchanged. Archived 4PL fits agreed with the exact likelihood to 2e-12, but no general guarantee exists for sparse, steep items.

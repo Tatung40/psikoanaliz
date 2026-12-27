@@ -131,6 +131,29 @@ def test_comparison_page_scores_do_not_depend_on_the_default_node_count():
     assert abs(theta - read(241)).max() < 1e-6 < 1e-4 < abs(read(None) - read(241)).max()
 
 
+@pytest.mark.parametrize("model", ["GRM", "PCM", "GPCM", "NRM"])
+def test_the_intended_change_of_the_golden_master_is_a_correction(model):
+    """The only output of tools/golden_master.py this work changes: comparison-page EAP rows whose value on the library's 49 nodes was off by
+    more than 1e-6. The reference is Simpson's rule on the category probabilities written out here."""
+    import mirt
+    from core.irt_b14 import fit_b14
+    from core.irt_b14_persons_info import person_scores
+    from tools.golden_master import _example
+    bundle = _example(model); result = fit_b14(bundle["data"][bundle["items"]], model, categories=["A", "B", "C", "D"] if model == "NRM" else None)
+    x = np.asarray(result["coded"], int); p = {k: np.asarray(v, float) for k, v in result["result"].model.parameters.items()}; t = np.linspace(-12, 12, 12001); f = -t * t / 2 + np.zeros((len(x), 1))
+    for j in range(x.shape[1]):
+        if model == "GRM":
+            up = expit(p["discrimination"][j] * (t[:, None] - p["thresholds"][j])); q = np.log(np.c_[np.ones(len(t)), up] - np.c_[up, np.zeros(len(t))])
+        else:
+            z = np.outer(t, p["slopes"][j]) + p["intercepts"][j] if model == "NRM" else np.c_[np.zeros(len(t)), np.cumsum((p["discrimination"][j] if model == "GPCM" else 1.) * (t[:, None] - p["steps"][j]), 1)]
+            q = z - np.log(np.exp(z).sum(1, keepdims=True))
+        f = f + q[:, x[:, j]].T
+    w = np.exp(f - f.max(1, keepdims=True)) * np.r_[1, np.tile([4, 2], 6000)[:-1], 1]; w /= w.sum(1, keepdims=True); mean = w @ t; sd = np.sqrt(w @ t ** 2 - mean ** 2)
+    library = mirt.fscores(result["result"], x, method="EAP"); old = np.c_[np.ravel(library.theta), np.ravel(library.standard_error)]; page = person_scores(result); new = page[["θ", "SH(θ)"]].to_numpy()
+    gap = abs(old - np.c_[mean, sd]).max(1); moved = (new != old).any(1)
+    assert moved.any() == (model != "NRM") and np.array_equal(moved, gap > 1e-6) and np.array_equal(moved, page["Yöntem"].str.contains("yamuk")) and abs(new[moved] - np.c_[mean, sd][moved]).max(initial=0) < 1e-10
+
+
 def test_independent_programs_on_weak_items():
     q = pd.read_csv(HERE / "WEAK.csv"); q["version"] = q.version.astype(str); truth = np.where(q.slopes == "0 51 102", 320 / 51, 0.); assert set(q.version) == {"1.48", "1.49"}
     assert abs(q.base_R - truth).max() < 1e-5 and (abs(q.mirt_ML - truth) > .01).groupby(q.version).sum().to_dict() == {"1.48": 3, "1.49": 2}
@@ -155,11 +178,14 @@ def test_4pl_objective_and_score_are_those_of_the_stated_likelihood(J):
 
 # 5. information in the tails ----------------------------------------------------------------------------------------------------------------
 @pytest.mark.parametrize("case", list(cases.INFORMATION))
-def test_information_table_has_full_relative_accuracy(case):
+def test_information_is_exact_in_the_tails_and_the_librarys_own_elsewhere(case):
     from core.irt_b14_persons_info import information_table
+    from core.irt_exact_information import TOLERANCE, of_model
     name, p = cases.INFORMATION[case]; out = outcome_of(name, [p]); ref = np.array([REFERENCE[case, f"info({t:g})"] for t in cases.THETA])
-    q = information_table(dict(result=out.fit, items=["I1"], model=name), np.array(cases.THETA)); np.testing.assert_allclose(q["I_I1"], ref, rtol=1e-12)
-    np.testing.assert_allclose(q["SEM(θ)"], ref ** -.5, rtol=1e-12)
+    q = information_table(dict(result=out.fit, items=["I1"], model=name), np.array(cases.THETA)); np.testing.assert_allclose(q["I_I1"], ref, rtol=2 * TOLERANCE)
+    np.testing.assert_allclose(q["SEM(θ)"], ref ** -.5, rtol=2 * TOLERANCE); np.testing.assert_allclose(of_model(out.fit.model, name, cases.THETA)[:, 0], ref, rtol=1e-12)
+    library = np.ravel(out.fit.model.information(np.array(cases.THETA)[:, None], item_idx=0)); good = abs(library / ref - 1) < TOLERANCE / 2
+    assert np.array_equal(q["I_I1"][good], library[good]) and (q["I_I1"][~good] != library[~good]).all()          # correct library values stay bit for bit
 
 
 def test_two_factor_information_equals_the_scalar_form_along_the_loading():
@@ -183,6 +209,9 @@ def test_two_factor_information_equals_the_scalar_form_along_the_loading():
     old = surface_tables(g, ["i1", "i2"], list(range(4)), 2); old["Directional_TIF"] = _directions(old["TIF"], 2, False)
     new = surfaces(dict(fit=SimpleNamespace(model=g), pattern=np.ones((2, 2)), coded=pd.DataFrame(np.zeros((1, 2)))), old)
     for k, v in new.items(): pd.testing.assert_frame_equal(v, old[k], check_exact=False, rtol=1e-5, atol=1e-8)
+    exact = matrices(g, np.c_[old["SEM"][["Theta1", "Theta2"]]], 2); trace = np.trace(exact, axis1=2, axis2=3); was, now = (d["IIF"]["Information"].to_numpy().reshape(exact.shape) for d in (old, new))
+    bad = abs(was - exact).max((2, 3)) > 1e-10 * trace; assert 0 < bad.sum() < bad.size and np.array_equal(now[~bad], was[~bad]) and (abs(now - exact).max((2, 3)) <= 1e-10 * trace).all()
+    clean = ~bad.any(1); assert old["SEM"][clean].equals(new["SEM"][clean]) and np.array_equal(*(d["TIF"]["Information"].to_numpy().reshape(-1, 4)[clean] for d in (old, new)))
 
 
 # 6. 3PL calibration -------------------------------------------------------------------------------------------------------------------------

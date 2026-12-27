@@ -40,8 +40,8 @@ def information_table(result, theta=None):
     items = list(result["items"])
     name = result.get("model") or getattr(model, "model_name", None)
     if name in ("GRM", "PCM", "GPCM", "NRM"):
-        from core.irt_exact_information import of_model  # the library drops categories with probability <= 1e-10
-        info = of_model(model, name, theta)
+        from core.irt_exact_information import information  # the library drops categories with probability <= 1e-10
+        info = information(model, name, theta)
     else:
         info = np.column_stack([np.asarray(model.information(theta[:, None], item_idx=j), float).reshape(-1)
                                 for j in range(len(items))])
