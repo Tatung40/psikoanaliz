@@ -1,0 +1,30 @@
+name: G-theory workflow in the production image
+# Streamlit Community Cloud does not build the Dockerfile; this check covers the container deployment only.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - Dockerfile
+      - .dockerignore
+      - requirements-linux-py311.lock
+      - scripts/install_gtheory_runtime.R
+      - scripts/gtheory_reml.R
+      - core/generalizability*.py
+      - ui/generalizability*.py
+      - validation/container_gtheory_workflow.py
+      - .github/workflows/container-gtheory.yml
+permissions: {contents: read}
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - run: docker build -t psikoanaliz:gtheory .
+      - name: Page, REML, exports and both languages as the unprivileged user, without network
+        run: |
+          set -o pipefail
+          docker run --rm --network none psikoanaliz:gtheory python validation/container_gtheory_workflow.py | tee container-gtheory.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with: {name: container-gtheory, path: container-gtheory.json}
