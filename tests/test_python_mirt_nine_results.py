@@ -172,8 +172,10 @@ def test_actual_streamlit_tables_plots_downloads_and_invalidation(calibrated,mon
         assert report.parameters['Kullanım durumu'].eq(label).all()
         assert outcome.scientific_status=='EXPERIMENTAL_NOT_INDEPENDENTLY_VALIDATED'
     person_columns = set(at.dataframe[parameter_index+1].value.columns)
-    assert {'Birey','Ham puan','Yetenek (θ)','SH (θ)','Model'} <= person_columns
-    assert 'Yöntem' not in person_columns  # constant method belongs in the guide, not every result row
+    assert {'Birey','Ham puan','Yetenek (θ)','SH (θ)'} <= person_columns
+    # One model and one scoring rule per page: neither belongs on every result row.
+    assert not {'Yöntem','Model','Belirsizlik türü'} & person_columns
+    assert all('Tanı kodu' not in getattr(d.value,'columns',[]) for d in at.dataframe)
     assert len(at.dataframe[parameter_index+1].value)==len(frame)
     at.run();assert len(calls)==1 and len(at.dataframe)==tables and len(rendered_figures)==8
     assert {d.key for d in scientific_downloads(at)} == download_keys
