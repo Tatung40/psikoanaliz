@@ -22,6 +22,8 @@ borderColor = "#2F4B73"
 [server]
 headless = true
 maxUploadSize = 50
+# Classroom pilot: no module unloading while other sessions are importing.
+fileWatcherType = "none"
 
 [browser]
 gatherUsageStats = false
