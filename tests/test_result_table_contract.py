@@ -1,5 +1,6 @@
 """Result tables show results: repeated descriptive columns are not shown, information that varies is never lost."""
 import io
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -105,3 +106,15 @@ def test_page_shows_the_note_once_and_never_filters_the_loaded_data(locale, note
     assert "Model" not in app.dataframe[1].value
     captions = [c.value for c in app.caption]
     assert len(captions) == 1 and captions[0].startswith(note) and (TERM in captions[0]) == (locale == "tr")
+
+
+@pytest.mark.parametrize("subject", ["mirt.fscores GH61 değerleri", "GH241 koşullu posterior"])
+def test_person_score_note_is_a_complete_sentence_and_not_a_warning(subject):
+    from ui.i18n import translate
+    from ui.presentation import PERSON_NOTE, clean, route
+    source = Path(__file__).resolve().parents[1].joinpath("ui/irt_python_library_view.py").read_text(encoding="utf-8")
+    text = f"{subject}, kanıtlanmış hata sınırlı integralle denetlenir; 1e-6’dan fazla sapan değer değiştirilir."
+    assert text in source
+    shown, _ = clean("N(0,1) EAP; SH(θ) posterior SS’dir, bilgi SEM’i değildir. " + text, "caption")
+    assert shown == PERSON_NOTE and route("caption", shown) == "caption"
+    assert translate(shown, "en").startswith("Ability values are checked against an integral with a proved error bound")

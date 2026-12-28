@@ -803,6 +803,10 @@
     "tr": "GH241 koşullu posterior, kanıtlanmış hata sınırlı integralle denetlenir; 1e-6’dan fazla sapan değer değiştirilir. Kişi kapsaması NOT CERTIFIED.",
     "en": "GH241 conditional posterior, checked against an integral with a proved error bound; a value off by more than 1e-6 is replaced. Person coverage NOT CERTIFIED."
   },
+  "ui.exacteap.note": {
+    "tr": "Yetenek değerleri kanıtlanmış hata sınırlı integralle denetlenir, 1e-6’dan fazla sapan değer değiştirilir.",
+    "en": "Ability values are checked against an integral with a proved error bound, and a value off by more than 1e-6 is replaced."
+  },
   "ui.exacteap.3": {
     "tr": "Bu model için kesin EAP yok.",
     "en": "No exact EAP is available for this model."
