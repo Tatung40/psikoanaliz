@@ -121,3 +121,5 @@ Reconciled with the independent audit: licenses/GROK_AUDIT_RECONCILIATION.md. De
   - Inventory, SBOM and resolved list were regenerated from an environment installed with `--require-hashes` from the lock: 63 allowed, 7 approved, 0 unknown.
   - Streamlit 1.69.0 changed its frontend notices. They are added in `licenses/third_party/streamlit-1.69.0/`, and the app page serves them.
 - **Receipt binding:** the joint-DIF parity receipt records the hash of `requirements.txt` and an exact GitHub runner platform. It could not match a hosted or Docker runtime before this change, and it is not regenerated or edited here. Its absence only withholds output.
+- **Container evidence:** the image now includes lme4 2.1-0 and five further R packages (minqa, rbibutils, RcppEigen, Rdpack, reformulas). Inventory (280 Debian, 105 R, 73 Python), source manifest (458 rows) and corresponding-source archive were rebuilt for commit 2252b846 without gaps. Details: `licenses/DISTRIBUTION_NOTICE.md`.
+- **Verdict:** the technical licence gates pass. This is not legal clearance. Ownership, legal review and release approval remain with the owner.

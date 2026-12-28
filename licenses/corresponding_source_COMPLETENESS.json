@@ -1,9 +1,9 @@
 {
   "debian_source_packages": 163,
-  "cran_packages": 85,
+  "cran_packages": 91,
   "python_distributions": 73,
   "python_without_sdist_permissive": [],
-  "files": 672,
+  "files": 678,
   "problems": [],
   "complete_except_blocked": true,
   "resolved_components": {
