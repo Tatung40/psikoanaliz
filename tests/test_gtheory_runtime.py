@@ -23,25 +23,26 @@ def test_only_the_pinned_version_counts_as_installed(tmp_path, monkeypatch):
 
 
 def test_install_lock_cleanup_timeout_and_no_false_success(tmp_path, monkeypatch):
-    if not shutil.which("Rscript"):
-        pytest.skip("NOT EXECUTED: Rscript unavailable")
+    rscript = tmp_path / "Rscript"      # process contract only; the real build runs in the free-hosting workflow
+    rscript.write_text('#!/bin/sh\nexec sh -c "$2"\n', encoding="utf-8"); rscript.chmod(0o755)
+    monkeypatch.setattr(G.shutil, "which", lambda name: str(rscript))
     library = tmp_path / "Rlib"; (library / "00LOCK-lme4").mkdir(parents=True); (library / "Rcpp").mkdir()
     lock = tmp_path / "install.lock"
     with lock.open("a+") as held:
         fcntl.flock(held, fcntl.LOCK_EX)
-        assert G.install(lock_path=lock, library=library, command="quit(status = 0)")[0] == "busy"
+        assert G.install(lock_path=lock, library=library, command="exit 0")[0] == "busy"
         assert (library / "00LOCK-lme4").exists()
-    assert G.install(lock_path=lock, library=library, command="quit(status = 1)")[0] == "failed"
+    assert G.install(lock_path=lock, library=library, command="exit 1")[0] == "failed"
     assert not list(library.glob("00LOCK*")) and (library / "Rcpp").is_dir()
     marker, start = tmp_path / "orphan.txt", time.monotonic()
     state, log = G.install(lock_path=lock, library=library, timeout=2,
-                           command=f'system("sh -c \'sleep 4; touch {marker}\'", wait = TRUE)')
+                           command=f"sh -c 'sleep 4; touch {marker}'; true")
     assert state == "failed" and "TIMEOUT" in log and time.monotonic() - start < 10
     time.sleep(4); assert not marker.exists()
     monkeypatch.setattr(G, "verify", lambda: (False, "REML bridge failed"))
-    assert G.install(lock_path=lock, library=library, command="quit(status = 0)") == ("failed", "REML bridge failed")
+    assert G.install(lock_path=lock, library=library, command="exit 0") == ("failed", "REML bridge failed")
     monkeypatch.setattr(G, "verify", lambda: (True, ""))
-    assert G.install(lock_path=lock, library=library, command="quit(status = 0)") == ("ok", "")
+    assert G.install(lock_path=lock, library=library, command="exit 0") == ("ok", "")
 
 
 def test_page_offers_but_never_starts_the_installation(monkeypatch):
@@ -59,3 +60,16 @@ def test_page_offers_but_never_starts_the_installation(monkeypatch):
     monkeypatch.setattr(G, "installed", broken)
     page = AppTest.from_string(script).run()
     assert not page.button and not page.exception
+
+
+def test_a_second_user_is_told_that_an_installation_is_running(monkeypatch):
+    """The display layer drops ordinary notices; the installer's state messages must survive it."""
+    from streamlit.testing.v1 import AppTest
+    monkeypatch.setattr(G.shutil, "which", lambda name: "/usr/bin/" + name)
+    monkeypatch.setattr(G, "installed", lambda: False)
+    monkeypatch.setattr(G, "install", lambda: ("busy", ""))
+    page = AppTest.from_string("from ui import presentation\npresentation.install()\n"
+                               "from ui import gtheory_runtime as G\nG.render()\n").run()
+    assert any("kaynak sınırına" in w.value for w in page.warning)
+    page.button(key="gt_install_lme4").click().run()
+    assert not page.exception and any("Başka bir oturumda" in w.value for w in page.warning)

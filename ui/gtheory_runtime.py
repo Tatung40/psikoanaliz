@@ -17,6 +17,7 @@ import numpy as np
 import streamlit as st
 
 from core.mfrm import INSTALL_LOCK, user_r_library
+from ui.presentation import essential
 
 LME4_VERSION = "2.1-0"
 INSTALL_R = ('lib <- path.expand(Sys.getenv("R_LIBS_USER")); dir.create(lib, recursive=TRUE, showWarnings=FALSE); '
@@ -95,15 +96,16 @@ def render():
     except (OSError, subprocess.SubprocessError):
         return  # unusable R: the analysis itself refuses and explains
     with st.expander("R lme4 kurulumu (bu sunucuda eksik)", expanded=False):
-        st.warning("G kuramı kestirimi R lme4 2.1-0 gerektirir. Paket kaynak koddan derlenir; işlem birkaç dakika sürer "
-                   "ve ücretsiz sunucunun kaynak sınırına takılabilir. Kurulum yalnız bu sunucu örneği için geçerlidir.")
+        st.warning(essential(
+            "G kuramı kestirimi R lme4 2.1-0 gerektirir. Paket kaynak koddan derlenir; işlem birkaç dakika sürer "
+            "ve ücretsiz sunucunun kaynak sınırına takılabilir. Kurulum yalnız bu sunucu örneği için geçerlidir."))
         if st.button("lme4 2.1-0 kurulumunu başlat", key="gt_install_lme4"):
             with st.spinner("R lme4 kuruluyor; bu işlem birkaç dakika sürebilir..."):
                 state, log = install()
             if state == "ok":
                 st.rerun()
             elif state == "busy":
-                st.warning("Başka bir oturumda R paketi kuruluyor. Birkaç dakika sonra sayfayı yenileyin.")
+                st.warning(essential("Başka bir oturumda R paketi kuruluyor. Birkaç dakika sonra sayfayı yenileyin."))
             else:
                 st.error("lme4 kurulamadı; kestirim başlatılmadı. Kurulum günlüğünün son bölümü:")
                 st.code(log)
