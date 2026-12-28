@@ -144,8 +144,10 @@ def render_answer_key(df, items, prefix="ak"):
         except ValueError as exc:
             st.error(str(exc))
             return
-        scored, _ = score_dichotomous(data, item_columns=items, answer_key=key, missing_as_zero=missing_zero,
+        result, _ = score_dichotomous(data, item_columns=items, answer_key=key, missing_as_zero=missing_zero,
                                       id_column=s.get("id_col"))
+        scored = result.copy()
+        s["_scored_by_key"] = (result, scored)  # unchanged call output: keeps the analysis script on later reruns
         if s.get("group_col") in df.columns:
             scored[s.group_col] = df[s.group_col]
         s.scored_df = scored

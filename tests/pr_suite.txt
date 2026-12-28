@@ -85,6 +85,7 @@ tests/test_dimensionality_localfit.py
 tests/test_dimensionality_localfit_streamlit.py
 tests/test_irt_itemfit.py
 tests/test_startup_imports.py
+tests/test_display_reset.py
 tests/test_python_mirt_2pl_word_live_flow.py
 tests/test_reproducible.py
 tests/test_reproducible_result_fields.py
