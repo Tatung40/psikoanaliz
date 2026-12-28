@@ -371,7 +371,8 @@ def ctt_context(frame, items):
 
 
 def ctt_reliability(frame, items, options):
-    result = compute_reliability_indices(frame, items, is_dichotomous=options["is_dichotomous"])
+    with st.spinner("Güvenirlik katsayıları hesaplanıyor…"):
+        result = compute_reliability_indices(frame, items, is_dichotomous=options["is_dichotomous"])
     st.session_state.reliability_data = result
     return result
 
@@ -1823,9 +1824,9 @@ elif selected_page in ("MTK: 1PL", "MTK: 2PL", "MTK: 3PL", "MTK: 4PL", "MTK: Kar
             if st.button("▶️ Model Karşılaştırması", type="primary", key="irt_compare_run"):
                 history = st.session_state.get("python_mirt_experimental_results", {})
                 same = (tuple(irt_columns), data.shape, key[2], "ML", tuple(sorted(SOLVER.items())))
-                rows, progress = [], st.progress(0., text="Modeller kestiriliyor…")
+                rows, progress = [], st.progress(0., text="Model parametreleri kestiriliyor…")
                 for i, m in enumerate(MODELS):
-                    progress.progress(i / len(MODELS), text=f"{m} kestiriliyor…")
+                    progress.progress(i / len(MODELS), text=f"{m} modelinin parametreleri kestiriliyor…")
                     entry = history.get(m)
                     fit = entry["fit"].fit if entry is not None and tuple(entry["fingerprint"]) == same else None
                     if fit is None:
