@@ -1,0 +1,3 @@
+Retrieved verbatim from github.com/streamlit/streamlit tag 1.69.0 (commit 4cb44c5edf18b3e64a3c20e1fe621522ff203c26): NOTICES (third-party notices for the frontend bundle), LICENSE (Apache-2.0) and font licences. LICENSE and the font licences are byte-identical to tag 1.68.0. The 1.69.0 wheel ships none of these files.
+Copyleft mentions in NOTICES: elkjs 0.12.1 (EPL-2.0 with GPL-3.0-or-later as secondary licence; shipped as static/js/elk-*.js) and jszip (MIT OR GPL-3.0-or-later; no match in the shipped static files). Both versions are unchanged from 1.68.0.
+The directory streamlit-1.68.0 is kept as the record of the review of 2026-12-15.

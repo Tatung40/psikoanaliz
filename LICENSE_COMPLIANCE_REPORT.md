@@ -110,3 +110,16 @@ Reconciled with the independent audit: licenses/GROK_AUDIT_RECONCILIATION.md. De
 
 ## Round 9
 - **D10 resolved:** exact GCC runtime sources identified by binary match and included; the Docker corresponding-source archive is complete (licenses/DISTRIBUTION_NOTICE.md).
+
+## Round 10 (2026-12-28, main 3bc8f534)
+- **Failed gate on main:** krippendorff 0.10.0 was published on 2026-12-28 05:47 UTC. `requirements.txt` accepted any version below 1.0, so CI resolved it and `--check` failed closed as designed.
+  - Licence evidence (wheel and sdist verified against the PyPI sha256): GPL-3.0-or-later, as for 0.9.0. The licence did not change.
+  - The release adds new code (bootstrap intervals, further metrics, result types) that has no numerical validation in this project. The reviewed version, the Docker lock and the source archive all use 0.9.0.
+  - **Resolution:** `requirements.txt` pins krippendorff 0.9.0 and pingouin 0.6.1, the two GPL-3 engines that are imported in-process. No approval was added or changed. 0.10.0 needs its own review and an owner decision.
+- **Reconciliation of the other reviewed dependencies:** the Docker lock had moved past the inventory of 2026-12-15 for 10 of 70 distributions: plotly 7.3.0, protobuf 7.37.1, Pygments 2.21.1, pyparsing 3.3.4, python-multipart 0.0.37, starlette 1.11.2, streamlit 1.69.0, urllib3 2.8.1, uvicorn 0.58.0 and XlsxWriter 3.3.7.
+  - All 10 declare permissive licences. The 7 approved non-permissive packages have the approved versions.
+  - Inventory, SBOM and resolved list were regenerated from an environment installed with `--require-hashes` from the lock: 63 allowed, 7 approved, 0 unknown.
+  - Streamlit 1.69.0 changed its frontend notices. They are added in `licenses/third_party/streamlit-1.69.0/`, and the app page serves them.
+- **Receipt binding:** the joint-DIF parity receipt records the hash of `requirements.txt` and an exact GitHub runner platform. It could not match a hosted or Docker runtime before this change, and it is not regenerated or edited here. Its absence only withholds output.
+- **Container evidence:** the image now includes lme4 2.1-0 and five further R packages (minqa, rbibutils, RcppEigen, Rdpack, reformulas). Inventory (280 Debian, 105 R, 73 Python), source manifest (458 rows) and corresponding-source archive were rebuilt for commit 2252b846 without gaps. Details: `licenses/DISTRIBUTION_NOTICE.md`.
+- **Verdict:** the technical licence gates pass. This is not legal clearance. Ownership, legal review and release approval remain with the owner.

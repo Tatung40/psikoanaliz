@@ -1,7 +1,9 @@
 # Third-party software and license inventory
 Baseline: 8d12ff5271dcd248951933308128af29fb05dc7d; audit date 2026-12-15. This is a partial, evidence-based inventory, not a legal certification. Third-party components retain their own terms. Dependency ranges are not installed-version evidence; exact wheel/source notices and transitive dependencies must be captured for each release.
 
-## Python dependencies: resolved inventory and SBOM (verified 2026-12-15)
+## Python dependencies: resolved inventory and SBOM (verified 2026-12-15, regenerated 2026-12-28)
+Update of 2026-12-28: the inventory, SBOM and resolved list now describe `requirements-linux-py311.lock`, the set installed in the Docker image. pingouin 0.6.1 and krippendorff 0.9.0 are pinned in `requirements.txt`. The 7 non-permissive packages below keep the listed versions, with technical approval recorded in `licenses/policy.json` (not legal clearance).
+
 Inputs: `requirements.txt` was resolved in a clean virtual environment (Python 3.11, Linux x86_64; the same target as the Dockerfile and CI) from the installed wheel metadata.
 - `licenses/python_inventory.json`: 70 distributions (direct and transitive), with License-Expression / License / classifiers and the license files shipped in each wheel.
 - `licenses/sbom-python.cdx.json`: CycloneDX SBOM of the same environment.
@@ -36,7 +38,7 @@ Other notes:
 |---|---|
 | R mirt 1.48 (Chalmers) | GPL (>= 3), verified cran/mirt 1.48 DESCRIPTION; separate Rscript adapter; installed by Docker |
 | TAM 4.3-25 (Robitzsch, Kiefer, Wu) | GPL (>= 2), verified cran/TAM 4.3-25 DESCRIPTION; separate Rscript adapter; installed by Docker |
-| lme4 2.1-0 | GPL (>= 2), verified cran/lme4 2.1-0 DESCRIPTION; separate Rscript adapter; pinned in code. **Not installed by the current Dockerfile** (operational gap: REML G-theory in that image depends on lme4 being present) |
+| lme4 2.1-0 | GPL (>= 2), verified cran/lme4 2.1-0 DESCRIPTION; separate Rscript adapter; pinned in code. Installed by the Dockerfile and present in the image inventory of 2026-12-28; its dependencies minqa and rbibutils are GPL-2 only |
 | facet 0.0.11 | GPL-3 per existing source review; not integrated; no copying intended |
 | R, Matrix, jsonlite, nloptr, Deriv, remotes, other R packages | Inventory exact installed versions, DESCRIPTION and full license files before distribution |
 | Debian/python base image, BLAS/LAPACK, compiler/runtime libraries | Inventory exact image digest and OS package copyrights/source obligations before image distribution |

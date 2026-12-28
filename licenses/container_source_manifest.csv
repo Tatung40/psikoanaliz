@@ -7,7 +7,7 @@ debian,bash,5.2.15-2+b13,bash,5.2.15-2,see /usr/share/doc/bash/copyright,https:/
 debian,binutils,2.40-2,binutils,2.40-2,see /usr/share/doc/binutils/copyright,https://snapshot.debian.org/package/binutils/2.40-2/
 debian,binutils-common,2.40-2,binutils,2.40-2,see /usr/share/doc/binutils-common/copyright,https://snapshot.debian.org/package/binutils/2.40-2/
 debian,binutils-x86-64-linux-gnu,2.40-2,binutils,2.40-2,see /usr/share/doc/binutils-x86-64-linux-gnu/copyright,https://snapshot.debian.org/package/binutils/2.40-2/
-debian,bsdutils,1:2.38.1-5+deb12u3,util-linux,2.38.1-5+deb12u3,see /usr/share/doc/bsdutils/copyright,https://snapshot.debian.org/package/util-linux/2.38.1-5+deb12u3/
+debian,bsdutils,1:2.38.1-5+deb12u4,util-linux,2.38.1-5+deb12u4,see /usr/share/doc/bsdutils/copyright,https://snapshot.debian.org/package/util-linux/2.38.1-5+deb12u4/
 debian,build-essential,12.9,build-essential,12.9,see /usr/share/doc/build-essential/copyright,https://snapshot.debian.org/package/build-essential/12.9/
 debian,bzip2,1.0.8-5+b1,bzip2,1.0.8-5,see /usr/share/doc/bzip2/copyright,https://snapshot.debian.org/package/bzip2/1.0.8-5/
 debian,ca-certificates,20250419~deb12u2,ca-certificates,20250419~deb12u2,see /usr/share/doc/ca-certificates/copyright,https://snapshot.debian.org/package/ca-certificates/20250419~deb12u2/
@@ -52,7 +52,7 @@ debian,libaudit1,1:3.0.9-1,audit,1:3.0.9-1,see /usr/share/doc/libaudit1/copyrigh
 debian,libbinutils,2.40-2,binutils,2.40-2,see /usr/share/doc/libbinutils/copyright,https://snapshot.debian.org/package/binutils/2.40-2/
 debian,libblas-dev,3.11.0-2,lapack,3.11.0-2,see /usr/share/doc/libblas-dev/copyright,https://snapshot.debian.org/package/lapack/3.11.0-2/
 debian,libblas3,3.11.0-2,lapack,3.11.0-2,see /usr/share/doc/libblas3/copyright,https://snapshot.debian.org/package/lapack/3.11.0-2/
-debian,libblkid1,2.38.1-5+deb12u3,util-linux,2.38.1-5+deb12u3,see /usr/share/doc/libblkid1/copyright,https://snapshot.debian.org/package/util-linux/2.38.1-5+deb12u3/
+debian,libblkid1,2.38.1-5+deb12u4,util-linux,2.38.1-5+deb12u4,see /usr/share/doc/libblkid1/copyright,https://snapshot.debian.org/package/util-linux/2.38.1-5+deb12u4/
 debian,libbrotli1,1.0.9-2+deb12u1,brotli,1.0.9-2+deb12u1,see /usr/share/doc/libbrotli1/copyright,https://snapshot.debian.org/package/brotli/1.0.9-2+deb12u1/
 debian,libbsd0,0.11.7-2,libbsd,0.11.7-2,see /usr/share/doc/libbsd0/copyright,https://snapshot.debian.org/package/libbsd/0.11.7-2/
 debian,libbz2-1.0,1.0.8-5+b1,bzip2,1.0.8-5,see /usr/share/doc/libbz2-1.0/copyright,https://snapshot.debian.org/package/bzip2/1.0.8-5/
@@ -77,7 +77,7 @@ debian,libdb5.3,5.3.28+dfsg2-1,db5.3,5.3.28+dfsg2-1,see /usr/share/doc/libdb5.3/
 debian,libdebconfclient0,0.270,cdebconf,0.270,see /usr/share/doc/libdebconfclient0/copyright,https://snapshot.debian.org/package/cdebconf/0.270/
 debian,libdeflate0,1.14-1,libdeflate,1.14-1,see /usr/share/doc/libdeflate0/copyright,https://snapshot.debian.org/package/libdeflate/1.14-1/
 debian,libdpkg-perl,1.21.23,dpkg,1.21.23,see /usr/share/doc/libdpkg-perl/copyright,https://snapshot.debian.org/package/dpkg/1.21.23/
-debian,libexpat1,2.5.0-1+deb12u5,expat,2.5.0-1+deb12u5,see /usr/share/doc/libexpat1/copyright,https://snapshot.debian.org/package/expat/2.5.0-1+deb12u5/
+debian,libexpat1,2.5.0-1+deb12u6,expat,2.5.0-1+deb12u6,see /usr/share/doc/libexpat1/copyright,https://snapshot.debian.org/package/expat/2.5.0-1+deb12u6/
 debian,libext2fs2,1.47.0-2+b2,e2fsprogs,1.47.0-2,see /usr/share/doc/libext2fs2/copyright,https://snapshot.debian.org/package/e2fsprogs/1.47.0-2/
 debian,libffi8,3.4.4-1,libffi,3.4.4-1,see /usr/share/doc/libffi8/copyright,https://snapshot.debian.org/package/libffi/3.4.4-1/
 debian,libfontconfig1,2.14.1-4,fontconfig,2.14.1-4,see /usr/share/doc/libfontconfig1/copyright,https://snapshot.debian.org/package/fontconfig/2.14.1-4/
@@ -125,7 +125,7 @@ debian,liblz4-1,1.9.4-1,lz4,1.9.4-1,see /usr/share/doc/liblz4-1/copyright,https:
 debian,liblzma-dev,5.4.1-1+deb12u2,xz-utils,5.4.1-1+deb12u2,see /usr/share/doc/liblzma-dev/copyright,https://snapshot.debian.org/package/xz-utils/5.4.1-1+deb12u2/
 debian,liblzma5,5.4.1-1+deb12u2,xz-utils,5.4.1-1+deb12u2,see /usr/share/doc/liblzma5/copyright,https://snapshot.debian.org/package/xz-utils/5.4.1-1+deb12u2/
 debian,libmd0,1.0.4-2,libmd,1.0.4-2,see /usr/share/doc/libmd0/copyright,https://snapshot.debian.org/package/libmd/1.0.4-2/
-debian,libmount1,2.38.1-5+deb12u3,util-linux,2.38.1-5+deb12u3,see /usr/share/doc/libmount1/copyright,https://snapshot.debian.org/package/util-linux/2.38.1-5+deb12u3/
+debian,libmount1,2.38.1-5+deb12u4,util-linux,2.38.1-5+deb12u4,see /usr/share/doc/libmount1/copyright,https://snapshot.debian.org/package/util-linux/2.38.1-5+deb12u4/
 debian,libmpc3,1.3.1-1,mpclib3,1.3.1-1,see /usr/share/doc/libmpc3/copyright,https://snapshot.debian.org/package/mpclib3/1.3.1-1/
 debian,libmpfr6,4.2.0-1,mpfr4,4.2.0-1,see /usr/share/doc/libmpfr6/copyright,https://snapshot.debian.org/package/mpfr4/4.2.0-1/
 debian,libncurses-dev,6.4-4,ncurses,6.4-4,see /usr/share/doc/libncurses-dev/copyright,https://snapshot.debian.org/package/ncurses/6.4-4/
@@ -139,10 +139,10 @@ debian,libnlopt0,2.7.1-5,nlopt,2.7.1-5,see /usr/share/doc/libnlopt0/copyright,ht
 debian,libnsl-dev,1.3.0-2,libnsl,1.3.0-2,see /usr/share/doc/libnsl-dev/copyright,https://snapshot.debian.org/package/libnsl/1.3.0-2/
 debian,libnsl2,1.3.0-2,libnsl,1.3.0-2,see /usr/share/doc/libnsl2/copyright,https://snapshot.debian.org/package/libnsl/1.3.0-2/
 debian,libp11-kit0,0.24.1-2,p11-kit,0.24.1-2,see /usr/share/doc/libp11-kit0/copyright,https://snapshot.debian.org/package/p11-kit/0.24.1-2/
-debian,libpam-modules,1.5.2-6+deb12u2,pam,1.5.2-6+deb12u2,see /usr/share/doc/libpam-modules/copyright,https://snapshot.debian.org/package/pam/1.5.2-6+deb12u2/
-debian,libpam-modules-bin,1.5.2-6+deb12u2,pam,1.5.2-6+deb12u2,see /usr/share/doc/libpam-modules-bin/copyright,https://snapshot.debian.org/package/pam/1.5.2-6+deb12u2/
-debian,libpam-runtime,1.5.2-6+deb12u2,pam,1.5.2-6+deb12u2,see /usr/share/doc/libpam-runtime/copyright,https://snapshot.debian.org/package/pam/1.5.2-6+deb12u2/
-debian,libpam0g,1.5.2-6+deb12u2,pam,1.5.2-6+deb12u2,see /usr/share/doc/libpam0g/copyright,https://snapshot.debian.org/package/pam/1.5.2-6+deb12u2/
+debian,libpam-modules,1.5.2-6+deb12u3,pam,1.5.2-6+deb12u3,see /usr/share/doc/libpam-modules/copyright,https://snapshot.debian.org/package/pam/1.5.2-6+deb12u3/
+debian,libpam-modules-bin,1.5.2-6+deb12u3,pam,1.5.2-6+deb12u3,see /usr/share/doc/libpam-modules-bin/copyright,https://snapshot.debian.org/package/pam/1.5.2-6+deb12u3/
+debian,libpam-runtime,1.5.2-6+deb12u3,pam,1.5.2-6+deb12u3,see /usr/share/doc/libpam-runtime/copyright,https://snapshot.debian.org/package/pam/1.5.2-6+deb12u3/
+debian,libpam0g,1.5.2-6+deb12u3,pam,1.5.2-6+deb12u3,see /usr/share/doc/libpam0g/copyright,https://snapshot.debian.org/package/pam/1.5.2-6+deb12u3/
 debian,libpango-1.0-0,1.50.12+ds-1,pango1.0,1.50.12+ds-1,see /usr/share/doc/libpango-1.0-0/copyright,https://snapshot.debian.org/package/pango1.0/1.50.12+ds-1/
 debian,libpangocairo-1.0-0,1.50.12+ds-1,pango1.0,1.50.12+ds-1,see /usr/share/doc/libpangocairo-1.0-0/copyright,https://snapshot.debian.org/package/pango1.0/1.50.12+ds-1/
 debian,libpangoft2-1.0-0,1.50.12+ds-1,pango1.0,1.50.12+ds-1,see /usr/share/doc/libpangoft2-1.0-0/copyright,https://snapshot.debian.org/package/pango1.0/1.50.12+ds-1/
@@ -178,7 +178,7 @@ debian,libsemanage-common,3.4-1,libsemanage,3.4-1,see /usr/share/doc/libsemanage
 debian,libsemanage2,3.4-1+b5,libsemanage,3.4-1,see /usr/share/doc/libsemanage2/copyright,https://snapshot.debian.org/package/libsemanage/3.4-1/
 debian,libsepol2,3.4-2.1,libsepol,3.4-2.1,see /usr/share/doc/libsepol2/copyright,https://snapshot.debian.org/package/libsepol/3.4-2.1/
 debian,libsm6,2:1.2.3-1,libsm,2:1.2.3-1,see /usr/share/doc/libsm6/copyright,https://snapshot.debian.org/package/libsm/2:1.2.3-1/
-debian,libsmartcols1,2.38.1-5+deb12u3,util-linux,2.38.1-5+deb12u3,see /usr/share/doc/libsmartcols1/copyright,https://snapshot.debian.org/package/util-linux/2.38.1-5+deb12u3/
+debian,libsmartcols1,2.38.1-5+deb12u4,util-linux,2.38.1-5+deb12u4,see /usr/share/doc/libsmartcols1/copyright,https://snapshot.debian.org/package/util-linux/2.38.1-5+deb12u4/
 debian,libsqlite3-0,3.40.1-2+deb12u2,sqlite3,3.40.1-2+deb12u2,see /usr/share/doc/libsqlite3-0/copyright,https://snapshot.debian.org/package/sqlite3/3.40.1-2+deb12u2/
 debian,libss2,1.47.0-2+b2,e2fsprogs,1.47.0-2,see /usr/share/doc/libss2/copyright,https://snapshot.debian.org/package/e2fsprogs/1.47.0-2/
 debian,libssh2-1,1.10.0-3+deb12u1,libssh2,1.10.0-3+deb12u1,see /usr/share/doc/libssh2-1/copyright,https://snapshot.debian.org/package/libssh2/1.10.0-3+deb12u1/
@@ -201,7 +201,7 @@ debian,libtsan2,12.2.0-14+deb12u1,gcc-12,12.2.0-14+deb12u1,see /usr/share/doc/li
 debian,libubsan1,12.2.0-14+deb12u1,gcc-12,12.2.0-14+deb12u1,see /usr/share/doc/libubsan1/copyright,https://snapshot.debian.org/package/gcc-12/12.2.0-14+deb12u1/
 debian,libudev1,252.39-1~deb12u2,systemd,252.39-1~deb12u2,see /usr/share/doc/libudev1/copyright,https://snapshot.debian.org/package/systemd/252.39-1~deb12u2/
 debian,libunistring2,1.0-2,libunistring,1.0-2,see /usr/share/doc/libunistring2/copyright,https://snapshot.debian.org/package/libunistring/1.0-2/
-debian,libuuid1,2.38.1-5+deb12u3,util-linux,2.38.1-5+deb12u3,see /usr/share/doc/libuuid1/copyright,https://snapshot.debian.org/package/util-linux/2.38.1-5+deb12u3/
+debian,libuuid1,2.38.1-5+deb12u4,util-linux,2.38.1-5+deb12u4,see /usr/share/doc/libuuid1/copyright,https://snapshot.debian.org/package/util-linux/2.38.1-5+deb12u4/
 debian,libuv1,1.44.2-1+deb12u1,libuv1,1.44.2-1+deb12u1,see /usr/share/doc/libuv1/copyright,https://snapshot.debian.org/package/libuv1/1.44.2-1+deb12u1/
 debian,libuv1-dev,1.44.2-1+deb12u1,libuv1,1.44.2-1+deb12u1,see /usr/share/doc/libuv1-dev/copyright,https://snapshot.debian.org/package/libuv1/1.44.2-1+deb12u1/
 debian,libwebp7,1.2.4-0.2+deb12u1,libwebp,1.2.4-0.2+deb12u1,see /usr/share/doc/libwebp7/copyright,https://snapshot.debian.org/package/libwebp/1.2.4-0.2+deb12u1/
@@ -221,18 +221,18 @@ debian,libxrender1,1:0.9.10-1.1,libxrender,1:0.9.10-1.1,see /usr/share/doc/libxr
 debian,libxss1,1:1.2.3-1,libxss,1:1.2.3-1,see /usr/share/doc/libxss1/copyright,https://snapshot.debian.org/package/libxss/1:1.2.3-1/
 debian,libxt6,1:1.2.1-1.1,libxt,1:1.2.1-1.1,see /usr/share/doc/libxt6/copyright,https://snapshot.debian.org/package/libxt/1:1.2.1-1.1/
 debian,libxxhash0,0.8.1-1,xxhash,0.8.1-1,see /usr/share/doc/libxxhash0/copyright,https://snapshot.debian.org/package/xxhash/0.8.1-1/
-debian,libzstd1,1.5.4+dfsg2-5,libzstd,1.5.4+dfsg2-5,see /usr/share/doc/libzstd1/copyright,https://snapshot.debian.org/package/libzstd/1.5.4+dfsg2-5/
-debian,linux-libc-dev,6.1.194-1,linux,6.1.194-1,see /usr/share/doc/linux-libc-dev/copyright,https://snapshot.debian.org/package/linux/6.1.194-1/
-debian,login,1:4.13+dfsg1-1+deb12u2,shadow,1:4.13+dfsg1-1+deb12u2,see /usr/share/doc/login/copyright,https://snapshot.debian.org/package/shadow/1:4.13+dfsg1-1+deb12u2/
+debian,libzstd1,1.5.4+dfsg2-5+deb12u1,libzstd,1.5.4+dfsg2-5+deb12u1,see /usr/share/doc/libzstd1/copyright,https://snapshot.debian.org/package/libzstd/1.5.4+dfsg2-5+deb12u1/
+debian,linux-libc-dev,6.1.195-1,linux,6.1.195-1,see /usr/share/doc/linux-libc-dev/copyright,https://snapshot.debian.org/package/linux/6.1.195-1/
+debian,login,1:4.13.1+dfsg1-0+deb12u1,shadow,1:4.13.1+dfsg1-0+deb12u1,see /usr/share/doc/login/copyright,https://snapshot.debian.org/package/shadow/1:4.13.1+dfsg1-0+deb12u1/
 debian,logsave,1.47.0-2+b2,e2fsprogs,1.47.0-2,see /usr/share/doc/logsave/copyright,https://snapshot.debian.org/package/e2fsprogs/1.47.0-2/
 debian,make,4.3-4.1,make-dfsg,4.3-4.1,see /usr/share/doc/make/copyright,https://snapshot.debian.org/package/make-dfsg/4.3-4.1/
 debian,mawk,1.3.4.20200120-3.1,mawk,1.3.4.20200120-3.1,see /usr/share/doc/mawk/copyright,https://snapshot.debian.org/package/mawk/1.3.4.20200120-3.1/
-debian,mount,2.38.1-5+deb12u3,util-linux,2.38.1-5+deb12u3,see /usr/share/doc/mount/copyright,https://snapshot.debian.org/package/util-linux/2.38.1-5+deb12u3/
+debian,mount,2.38.1-5+deb12u4,util-linux,2.38.1-5+deb12u4,see /usr/share/doc/mount/copyright,https://snapshot.debian.org/package/util-linux/2.38.1-5+deb12u4/
 debian,ncurses-base,6.4-4,ncurses,6.4-4,see /usr/share/doc/ncurses-base/copyright,https://snapshot.debian.org/package/ncurses/6.4-4/
 debian,ncurses-bin,6.4-4,ncurses,6.4-4,see /usr/share/doc/ncurses-bin/copyright,https://snapshot.debian.org/package/ncurses/6.4-4/
 debian,netbase,6.4,netbase,6.4,see /usr/share/doc/netbase/copyright,https://snapshot.debian.org/package/netbase/6.4/
 debian,openssl,3.0.22-1~deb12u2,openssl,3.0.22-1~deb12u2,see /usr/share/doc/openssl/copyright,https://snapshot.debian.org/package/openssl/3.0.22-1~deb12u2/
-debian,passwd,1:4.13+dfsg1-1+deb12u2,shadow,1:4.13+dfsg1-1+deb12u2,see /usr/share/doc/passwd/copyright,https://snapshot.debian.org/package/shadow/1:4.13+dfsg1-1+deb12u2/
+debian,passwd,1:4.13.1+dfsg1-0+deb12u1,shadow,1:4.13.1+dfsg1-0+deb12u1,see /usr/share/doc/passwd/copyright,https://snapshot.debian.org/package/shadow/1:4.13.1+dfsg1-0+deb12u1/
 debian,patch,2.7.6-7+deb12u1,patch,2.7.6-7+deb12u1,see /usr/share/doc/patch/copyright,https://snapshot.debian.org/package/patch/2.7.6-7+deb12u1/
 debian,perl,5.36.0-7+deb12u4,perl,5.36.0-7+deb12u4,see /usr/share/doc/perl/copyright,https://snapshot.debian.org/package/perl/5.36.0-7+deb12u4/
 debian,perl-base,5.36.0-7+deb12u4,perl,5.36.0-7+deb12u4,see /usr/share/doc/perl-base/copyright,https://snapshot.debian.org/package/perl/5.36.0-7+deb12u4/
@@ -270,8 +270,8 @@ debian,tzdata,2026f-0+deb12u1,tzdata,2026f-0+deb12u1,see /usr/share/doc/tzdata/c
 debian,ucf,3.0043+nmu1+deb12u1,ucf,3.0043+nmu1+deb12u1,see /usr/share/doc/ucf/copyright,https://snapshot.debian.org/package/ucf/3.0043+nmu1+deb12u1/
 debian,unzip,6.0-28+deb12u1,unzip,6.0-28+deb12u1,see /usr/share/doc/unzip/copyright,https://snapshot.debian.org/package/unzip/6.0-28+deb12u1/
 debian,usr-is-merged,37~deb12u1,usrmerge,37~deb12u1,see /usr/share/doc/usr-is-merged/copyright,https://snapshot.debian.org/package/usrmerge/37~deb12u1/
-debian,util-linux,2.38.1-5+deb12u3,util-linux,2.38.1-5+deb12u3,see /usr/share/doc/util-linux/copyright,https://snapshot.debian.org/package/util-linux/2.38.1-5+deb12u3/
-debian,util-linux-extra,2.38.1-5+deb12u3,util-linux,2.38.1-5+deb12u3,see /usr/share/doc/util-linux-extra/copyright,https://snapshot.debian.org/package/util-linux/2.38.1-5+deb12u3/
+debian,util-linux,2.38.1-5+deb12u4,util-linux,2.38.1-5+deb12u4,see /usr/share/doc/util-linux/copyright,https://snapshot.debian.org/package/util-linux/2.38.1-5+deb12u4/
+debian,util-linux-extra,2.38.1-5+deb12u4,util-linux,2.38.1-5+deb12u4,see /usr/share/doc/util-linux-extra/copyright,https://snapshot.debian.org/package/util-linux/2.38.1-5+deb12u4/
 debian,x11-common,1:7.7+23,xorg,1:7.7+23,see /usr/share/doc/x11-common/copyright,https://snapshot.debian.org/package/xorg/1:7.7+23/
 debian,xauth,1:1.1.2-1,xauth,1:1.1.2-1,see /usr/share/doc/xauth/copyright,https://snapshot.debian.org/package/xauth/1:1.1.2-1/
 debian,xdg-utils,1.1.3-4.1,xdg-utils,1.1.3-4.1,see /usr/share/doc/xdg-utils/copyright,https://snapshot.debian.org/package/xdg-utils/1.1.3-4.1/
@@ -279,7 +279,7 @@ debian,xz-utils,5.4.1-1+deb12u2,xz-utils,5.4.1-1+deb12u2,see /usr/share/doc/xz-u
 debian,zip,3.0-13+deb12u1,zip,3.0-13+deb12u1,see /usr/share/doc/zip/copyright,https://snapshot.debian.org/package/zip/3.0-13+deb12u1/
 debian,zlib1g,1:1.2.13.dfsg-1+deb12u1,zlib,1:1.2.13.dfsg-1+deb12u1,see /usr/share/doc/zlib1g/copyright,https://snapshot.debian.org/package/zlib/1:1.2.13.dfsg-1+deb12u1/
 debian,zlib1g-dev,1:1.2.13.dfsg-1+deb12u1,zlib,1:1.2.13.dfsg-1+deb12u1,see /usr/share/doc/zlib1g-dev/copyright,https://snapshot.debian.org/package/zlib/1:1.2.13.dfsg-1+deb12u1/
-R,admisc,0.42,CRAN,,GPL (>= 3),https://cran.r-project.org/src/contrib/Archive/admisc/admisc_0.42.tar.gz
+R,admisc,0.43,CRAN,,GPL (>= 3),https://cran.r-project.org/src/contrib/Archive/admisc/admisc_0.43.tar.gz
 R,audio,0.1-13,CRAN,,MIT + file LICENSE,https://cran.r-project.org/src/contrib/Archive/audio/audio_0.1-13.tar.gz
 R,beepr,2.0.1,CRAN,,GPL-3,https://cran.r-project.org/src/contrib/Archive/beepr/beepr_2.0.1.tar.gz
 R,brio,1.1.5,CRAN,,MIT + file LICENSE,https://cran.r-project.org/src/contrib/Archive/brio/brio_1.1.5.tar.gz
@@ -300,15 +300,17 @@ R,fs,2.1.0,CRAN,,MIT + file LICENSE,https://cran.r-project.org/src/contrib/Archi
 R,future,1.83.0,CRAN,,Apache License (>= 2),https://cran.r-project.org/src/contrib/Archive/future/future_1.83.0.tar.gz
 R,future.apply,1.21.0,CRAN,,GPL (>= 2),https://cran.r-project.org/src/contrib/Archive/future.apply/future.apply_1.21.0.tar.gz
 R,generics,0.1.4,CRAN,,MIT + file LICENSE,https://cran.r-project.org/src/contrib/Archive/generics/generics_0.1.4.tar.gz
-R,globals,0.20.0,CRAN,,LGPL (>= 2.1),https://cran.r-project.org/src/contrib/Archive/globals/globals_0.20.0.tar.gz
+R,globals,0.21.0,CRAN,,LGPL (>= 2.1),https://cran.r-project.org/src/contrib/Archive/globals/globals_0.21.0.tar.gz
 R,glue,1.8.1,CRAN,,MIT + file LICENSE,https://cran.r-project.org/src/contrib/Archive/glue/glue_1.8.1.tar.gz
 R,GPArotation,2026.8-2,CRAN,,GPL (>= 2),https://cran.r-project.org/src/contrib/Archive/GPArotation/GPArotation_2026.8-2.tar.gz
 R,gridExtra,2.3.1,CRAN,,GPL (>= 2),https://cran.r-project.org/src/contrib/Archive/gridExtra/gridExtra_2.3.1.tar.gz
 R,gtable,0.3.6,CRAN,,MIT + file LICENSE,https://cran.r-project.org/src/contrib/Archive/gtable/gtable_0.3.6.tar.gz
-R,jsonlite,2.0.0,CRAN,,MIT + file LICENSE,https://cran.r-project.org/src/contrib/Archive/jsonlite/jsonlite_2.0.0.tar.gz
+R,jsonlite,2.1.0,CRAN,,MIT + file LICENSE,https://cran.r-project.org/src/contrib/Archive/jsonlite/jsonlite_2.1.0.tar.gz
 R,lifecycle,1.0.5,CRAN,,MIT + file LICENSE,https://cran.r-project.org/src/contrib/Archive/lifecycle/lifecycle_1.0.5.tar.gz
-R,listenv,1.1.0,CRAN,,Apache License (>= 2),https://cran.r-project.org/src/contrib/Archive/listenv/listenv_1.1.0.tar.gz
+R,listenv,1.2.0,CRAN,,Apache License (>= 2),https://cran.r-project.org/src/contrib/Archive/listenv/listenv_1.2.0.tar.gz
+R,lme4,2.1-0,CRAN,,GPL (>= 2),https://cran.r-project.org/src/contrib/Archive/lme4/lme4_2.1-0.tar.gz
 R,magrittr,2.0.5,CRAN,,MIT + file LICENSE,https://cran.r-project.org/src/contrib/Archive/magrittr/magrittr_2.0.5.tar.gz
+R,minqa,1.2.8,CRAN,,GPL-2,https://cran.r-project.org/src/contrib/Archive/minqa/minqa_1.2.8.tar.gz
 R,mirt,1.48,CRAN,,GPL (>= 3),https://cran.r-project.org/src/contrib/Archive/mirt/mirt_1.48.tar.gz
 R,mvtnorm,1.5-0,CRAN,,GPL-2,https://cran.r-project.org/src/contrib/Archive/mvtnorm/mvtnorm_1.5-0.tar.gz
 R,nloptr,2.2.1,CRAN,,LGPL (>= 3),https://cran.r-project.org/src/contrib/Archive/nloptr/nloptr_2.2.1.tar.gz
@@ -323,7 +325,7 @@ R,pkgload,1.5.3,CRAN,,MIT + file LICENSE,https://cran.r-project.org/src/contrib/
 R,polycor,0.8-2,CRAN,,GPL (>= 2),https://cran.r-project.org/src/contrib/Archive/polycor/polycor_0.8-2.tar.gz
 R,praise,1.0.0,CRAN,,MIT + file LICENSE,https://cran.r-project.org/src/contrib/Archive/praise/praise_1.0.0.tar.gz
 R,processx,3.10.0,CRAN,,MIT + file LICENSE,https://cran.r-project.org/src/contrib/Archive/processx/processx_3.10.0.tar.gz
-R,progressr,1.1.0,CRAN,,Apache License (>= 2),https://cran.r-project.org/src/contrib/Archive/progressr/progressr_1.1.0.tar.gz
+R,progressr,1.2.0,CRAN,,Apache License (>= 2),https://cran.r-project.org/src/contrib/Archive/progressr/progressr_1.2.0.tar.gz
 R,proxy,0.4-29,CRAN,,GPL-2 | GPL-3,https://cran.r-project.org/src/contrib/Archive/proxy/proxy_0.4-29.tar.gz
 R,ps,1.9.3,CRAN,,MIT + file LICENSE,https://cran.r-project.org/src/contrib/Archive/ps/ps_1.9.3.tar.gz
 R,qs2,0.5.0,CRAN,,GPL-3,https://cran.r-project.org/src/contrib/Archive/qs2/qs2_0.5.0.tar.gz
@@ -331,12 +333,16 @@ R,R.methodsS3,1.8.2,CRAN,,LGPL (>= 2.1),https://cran.r-project.org/src/contrib/A
 R,R.oo,1.27.1,CRAN,,LGPL (>= 2.1),https://cran.r-project.org/src/contrib/Archive/R.oo/R.oo_1.27.1.tar.gz
 R,R.utils,2.13.0,CRAN,,LGPL (>= 2.1),https://cran.r-project.org/src/contrib/Archive/R.utils/R.utils_2.13.0.tar.gz
 R,R6,2.6.1,CRAN,,MIT + file LICENSE,https://cran.r-project.org/src/contrib/Archive/R6/R6_2.6.1.tar.gz
+R,rbibutils,2.4.1,CRAN,,GPL-2,https://cran.r-project.org/src/contrib/Archive/rbibutils/rbibutils_2.4.1.tar.gz
 R,Rcpp,1.1.2,CRAN,,GPL (>= 2),https://cran.r-project.org/src/contrib/Archive/Rcpp/Rcpp_1.1.2.tar.gz
-R,RcppArmadillo,15.8.0-1,CRAN,,GPL (>= 2),https://cran.r-project.org/src/contrib/Archive/RcppArmadillo/RcppArmadillo_15.8.0-1.tar.gz
-R,RcppParallel,6.2.1,CRAN,,GPL (>= 3),https://cran.r-project.org/src/contrib/Archive/RcppParallel/RcppParallel_6.2.1.tar.gz
+R,RcppArmadillo,15.8.1-1,CRAN,,GPL (>= 2),https://cran.r-project.org/src/contrib/Archive/RcppArmadillo/RcppArmadillo_15.8.1-1.tar.gz
+R,RcppEigen,0.5.0.1-1,CRAN,,GPL (>= 2) | file LICENSE,https://cran.r-project.org/src/contrib/Archive/RcppEigen/RcppEigen_0.5.0.1-1.tar.gz
+R,RcppParallel,6.2.2,CRAN,,GPL (>= 3),https://cran.r-project.org/src/contrib/Archive/RcppParallel/RcppParallel_6.2.2.tar.gz
+R,Rdpack,2.6.6,CRAN,,GPL (>= 2),https://cran.r-project.org/src/contrib/Archive/Rdpack/Rdpack_2.6.6.tar.gz
+R,reformulas,0.4.4,CRAN,,GPL-3,https://cran.r-project.org/src/contrib/Archive/reformulas/reformulas_0.4.4.tar.gz
 R,remotes,2.5.0,CRAN,,MIT + file LICENSE,https://cran.r-project.org/src/contrib/Archive/remotes/remotes_2.5.0.tar.gz
 R,rlang,1.3.0,CRAN,,MIT + file LICENSE,https://cran.r-project.org/src/contrib/Archive/rlang/rlang_1.3.0.tar.gz
-R,rprojroot,2.1.1,CRAN,,MIT + file LICENSE,https://cran.r-project.org/src/contrib/Archive/rprojroot/rprojroot_2.1.1.tar.gz
+R,rprojroot,2.1.2,CRAN,,MIT + file LICENSE,https://cran.r-project.org/src/contrib/Archive/rprojroot/rprojroot_2.1.2.tar.gz
 R,sessioninfo,1.2.4,CRAN,,GPL-2,https://cran.r-project.org/src/contrib/Archive/sessioninfo/sessioninfo_1.2.4.tar.gz
 R,SimDesign,2.29,CRAN,,GPL (>= 2),https://cran.r-project.org/src/contrib/Archive/SimDesign/SimDesign_2.29.tar.gz
 R,splines2,0.5.4,CRAN,,GPL (>= 3),https://cran.r-project.org/src/contrib/Archive/splines2/splines2_0.5.4.tar.gz
@@ -385,82 +391,69 @@ python,certifi,2026.11.20,PyPI,,MPL-2.0,https://pypi.org/project/certifi/2026.11
 python,charset-normalizer,3.5.3,PyPI,,MIT,https://pypi.org/project/charset-normalizer/3.5.3/#files
 python,click,8.5.1,PyPI,,BSD-3-Clause,https://pypi.org/project/click/8.5.1/#files
 python,cloudpickle,3.1.3,PyPI,,BSD-3-Clause,https://pypi.org/project/cloudpickle/3.1.3/#files
-python,contourpy,1.3.3,PyPI,,"BSD 3-Clause License
-
- Copyright (c) 2021-2025, ContourPy Developers.
- All right",https://pypi.org/project/contourpy/1.3.3/#files
-python,cycler,0.12.1,PyPI,,"Copyright (c) 2015, matplotlib project
-All rights reserved.
-
-Redistribution and ",https://pypi.org/project/cycler/0.12.1/#files
+python,contourpy,1.3.3,PyPI,,BSD-3-Clause,https://pypi.org/project/contourpy/1.3.3/#files
+python,cycler,0.12.1,PyPI,,BSD-3-Clause,https://pypi.org/project/cycler/0.12.1/#files
 python,et_xmlfile,2.0.0,PyPI,,MIT,https://pypi.org/project/et_xmlfile/2.0.0/#files
 python,fonttools,4.69.1,PyPI,,MIT,https://pypi.org/project/fonttools/4.69.1/#files
 python,formulaic,1.2.2,PyPI,,MIT,https://pypi.org/project/formulaic/1.2.2/#files
-python,generalizit,0.1.2,PyPI,,,https://pypi.org/project/generalizit/0.1.2/#files
+python,generalizit,0.1.2,PyPI,,MIT,https://pypi.org/project/generalizit/0.1.2/#files
 python,h11,0.16.0,PyPI,,MIT,https://pypi.org/project/h11/0.16.0/#files
 python,idna,3.22,PyPI,,BSD-3-Clause,https://pypi.org/project/idna/3.22/#files
 python,iniconfig,2.3.1,PyPI,,MIT,https://pypi.org/project/iniconfig/2.3.1/#files
 python,interface_meta,2.0.1,PyPI,,MIT,https://pypi.org/project/interface_meta/2.0.1/#files
-python,itsdangerous,2.2.0,PyPI,,,https://pypi.org/project/itsdangerous/2.2.0/#files
-python,Jinja2,3.1.6,PyPI,,,https://pypi.org/project/Jinja2/3.1.6/#files
+python,itsdangerous,2.2.0,PyPI,,BSD-3-Clause,https://pypi.org/project/itsdangerous/2.2.0/#files
+python,Jinja2,3.1.6,PyPI,,BSD-3-Clause,https://pypi.org/project/Jinja2/3.1.6/#files
 python,joblib,1.6.0,PyPI,,BSD-3-Clause,https://pypi.org/project/joblib/1.6.0/#files
 python,jsonschema,4.26.0,PyPI,,MIT,https://pypi.org/project/jsonschema/4.26.0/#files
 python,jsonschema-specifications,2025.9.1,PyPI,,MIT,https://pypi.org/project/jsonschema-specifications/2025.9.1/#files
-python,kiwisolver,1.5.1,PyPI,,"=========================
- The Kiwi licensing terms
-=========================
-Ki",https://pypi.org/project/kiwisolver/1.5.1/#files
+python,kiwisolver,1.5.1,PyPI,,BSD-3-Clause,https://pypi.org/project/kiwisolver/1.5.1/#files
 python,krippendorff,0.9.0,PyPI,,GPL-3.0-or-later,https://pypi.org/project/krippendorff/0.9.0/#files
 python,lxml,6.2.1,PyPI,,BSD-3-Clause,https://pypi.org/project/lxml/6.2.1/#files
 python,MarkupSafe,3.0.4,PyPI,,BSD-3-Clause,https://pypi.org/project/MarkupSafe/3.0.4/#files
-python,matplotlib,3.11.2,PyPI,,"License agreement for matplotlib versions 1.3.0 and later
- =====================",https://pypi.org/project/matplotlib/3.11.2/#files
+python,matplotlib,3.11.2,PyPI,,LicenseRef-Matplotlib AND Apache-2.0 AND Bitstream-Charter AND CC0-1.0 AND (FTL OR GPL-2.0-or-later) AND LicenseRef-BaKoMa-Fonts AND LicenseRef-Matplotlib-gist-yorick-colormaps AND MIT AND MIT-Modern-Variant AND OFL-1.1 AND Qhull,https://pypi.org/project/matplotlib/3.11.2/#files
 python,mirt,1.2.0,PyPI,,MIT,https://pypi.org/project/mirt/1.2.0/#files
 python,narwhals,2.31.0,PyPI,,MIT,https://pypi.org/project/narwhals/2.31.0/#files
-python,numpy,2.4.6,PyPI,,BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0,https://pypi.org/project/numpy/2.4.6/#files
+python,numpy,2.4.6,PyPI,,(BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0) AND BSD-3-Clause AND BSD-3-Clause-Open-MPI AND GPL-3.0-or-later WITH GCC-exception-3.1 AND LGPL-2.1-or-later,https://pypi.org/project/numpy/2.4.6/#files
 python,openpyxl,3.1.5,PyPI,,MIT,https://pypi.org/project/openpyxl/3.1.5/#files
 python,packaging,26.4,PyPI,,Apache-2.0 OR BSD-2-Clause,https://pypi.org/project/packaging/26.4/#files
 python,pandas,3.1.2,PyPI,,BSD-3-Clause,https://pypi.org/project/pandas/3.1.2/#files
 python,pandas-flavor,0.8.1,PyPI,,MIT,https://pypi.org/project/pandas-flavor/0.8.1/#files
-python,patsy,1.0.3,PyPI,,2-clause BSD,https://pypi.org/project/patsy/1.0.3/#files
+python,patsy,1.0.3,PyPI,,BSD-2-Clause AND PSF-2.0,https://pypi.org/project/patsy/1.0.3/#files
 python,pillow,13.0.0,PyPI,,MIT-CMU,https://pypi.org/project/pillow/13.0.0/#files
-python,pingouin,0.6.1,PyPI,,GPL-3.0,https://pypi.org/project/pingouin/0.6.1/#files
+python,pingouin,0.6.1,PyPI,,GPL-3.0-only,https://pypi.org/project/pingouin/0.6.1/#files
 python,pip,24.0,PyPI,,MIT,https://pypi.org/project/pip/24.0/#files
-python,plotly,7.2.0,PyPI,,MIT,https://pypi.org/project/plotly/7.2.0/#files
+python,plotly,7.3.0,PyPI,,MIT,https://pypi.org/project/plotly/7.3.0/#files
 python,pluggy,1.7.0,PyPI,,MIT,https://pypi.org/project/pluggy/1.7.0/#files
-python,protobuf,7.37.0,PyPI,,BSD-3-Clause,https://pypi.org/project/protobuf/7.37.0/#files
-python,pyarrow,26.0.1,PyPI,,Apache-2.0,https://pypi.org/project/pyarrow/26.0.1/#files
-python,pydeck,0.9.4,PyPI,,Apache License 2.0,https://pypi.org/project/pydeck/0.9.4/#files
-python,Pygments,2.21.0,PyPI,,BSD-2-Clause,https://pypi.org/project/Pygments/2.21.0/#files
-python,pyparsing,3.3.3,PyPI,,MIT,https://pypi.org/project/pyparsing/3.3.3/#files
+python,protobuf,7.37.1,PyPI,,BSD-3-Clause,https://pypi.org/project/protobuf/7.37.1/#files
+python,pyarrow,26.0.1,PyPI,,Apache-2.0 AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND LicenseRef-pyarrow-bundled-unidentified-BSD-style AND MIT AND ZPL-2.1,https://pypi.org/project/pyarrow/26.0.1/#files
+python,pydeck,0.9.4,PyPI,,Apache-2.0,https://pypi.org/project/pydeck/0.9.4/#files
+python,Pygments,2.21.1,PyPI,,BSD-2-Clause,https://pypi.org/project/Pygments/2.21.1/#files
+python,pyparsing,3.3.4,PyPI,,MIT,https://pypi.org/project/pyparsing/3.3.4/#files
 python,pytest,9.2.0,PyPI,,MIT,https://pypi.org/project/pytest/9.2.0/#files
 python,python-dateutil,4.0.0,PyPI,,BSD-3-Clause,https://pypi.org/project/python-dateutil/4.0.0/#files
 python,python-docx,1.2.0,PyPI,,MIT,https://pypi.org/project/python-docx/1.2.0/#files
-python,python-multipart,0.0.34,PyPI,,Apache-2.0,https://pypi.org/project/python-multipart/0.0.34/#files
+python,python-multipart,0.0.37,PyPI,,Apache-2.0,https://pypi.org/project/python-multipart/0.0.37/#files
 python,PyYAML,6.0.5,PyPI,,MIT,https://pypi.org/project/PyYAML/6.0.5/#files
-python,raschpy,1.4.0,PyPI,,"Apache License
-                           Version 2.0, January 2004
-            ",https://pypi.org/project/raschpy/1.4.0/#files
+python,raschpy,1.4.0,PyPI,,Apache-2.0,https://pypi.org/project/raschpy/1.4.0/#files
 python,referencing,0.37.0,PyPI,,MIT,https://pypi.org/project/referencing/0.37.0/#files
 python,requests,2.34.2,PyPI,,Apache-2.0,https://pypi.org/project/requests/2.34.2/#files
 python,rpds-py,2026.9.1,PyPI,,MIT,https://pypi.org/project/rpds-py/2026.9.1/#files
 python,scikit-learn,1.9.1,PyPI,,BSD-3-Clause,https://pypi.org/project/scikit-learn/1.9.1/#files
-python,scipy,1.17.1,PyPI,,"Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Developers.
- All rights rese",https://pypi.org/project/scipy/1.17.1/#files
-python,seaborn,0.13.2,PyPI,,,https://pypi.org/project/seaborn/0.13.2/#files
+python,scipy,1.17.1,PyPI,,BSD-3-Clause AND BSD-3-Clause AND BSD-3-Clause-Open-MPI AND GPL-3.0-or-later WITH GCC-exception-3.1 AND LGPL-2.1-or-later,https://pypi.org/project/scipy/1.17.1/#files
+python,seaborn,0.13.2,PyPI,,BSD-3-Clause,https://pypi.org/project/seaborn/0.13.2/#files
 python,setuptools,79.0.1,PyPI,,,https://pypi.org/project/setuptools/79.0.1/#files
-python,starlette,1.10.0,PyPI,,BSD-3-Clause,https://pypi.org/project/starlette/1.10.0/#files
+python,starlette,1.11.2,PyPI,,BSD-3-Clause,https://pypi.org/project/starlette/1.11.2/#files
 python,statsmodels,0.15.0,PyPI,,BSD-3-Clause,https://pypi.org/project/statsmodels/0.15.0/#files
-python,streamlit,1.68.0,PyPI,,Apache-2.0,https://pypi.org/project/streamlit/1.68.0/#files
+python,streamlit,1.69.0,PyPI,,Apache-2.0,https://pypi.org/project/streamlit/1.69.0/#files
 python,tabulate,0.10.0,PyPI,,MIT,https://pypi.org/project/tabulate/0.10.0/#files
 python,threadpoolctl,3.8.0,PyPI,,BSD-3-Clause,https://pypi.org/project/threadpoolctl/3.8.0/#files
 python,typing_extensions,4.16.0,PyPI,,PSF-2.0,https://pypi.org/project/typing_extensions/4.16.0/#files
 python,tzdata,2026.6,PyPI,,Apache-2.0,https://pypi.org/project/tzdata/2026.6/#files
-python,urllib3,2.8.0,PyPI,,MIT,https://pypi.org/project/urllib3/2.8.0/#files
-python,uvicorn,0.57.0,PyPI,,BSD-3-Clause,https://pypi.org/project/uvicorn/0.57.0/#files
+python,urllib3,2.8.1,PyPI,,MIT,https://pypi.org/project/urllib3/2.8.1/#files
+python,uvicorn,0.58.0,PyPI,,BSD-3-Clause,https://pypi.org/project/uvicorn/0.58.0/#files
 python,watchdog,7.1.1,PyPI,,Apache-2.0,https://pypi.org/project/watchdog/7.1.1/#files
 python,websockets,17.4,PyPI,,BSD-3-Clause,https://pypi.org/project/websockets/17.4/#files
 python,wheel,0.46.3,PyPI,,MIT,https://pypi.org/project/wheel/0.46.3/#files
 python,wrapt,2.5.2,PyPI,,BSD-2-Clause,https://pypi.org/project/wrapt/2.5.2/#files
 python,xarray,2026.9.0,PyPI,,Apache-2.0,https://pypi.org/project/xarray/2026.9.0/#files
-python,xlsxwriter,3.3.6,PyPI,,BSD-2-Clause,https://pypi.org/project/xlsxwriter/3.3.6/#files
+python,xlsxwriter,3.3.7,PyPI,,BSD-2-Clause,https://pypi.org/project/xlsxwriter/3.3.7/#files

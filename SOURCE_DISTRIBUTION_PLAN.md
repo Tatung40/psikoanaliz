@@ -19,7 +19,7 @@ This plan applies only when copies are conveyed: container images, packages or i
 
    Publish these next to the image, or provide a written offer valid for at least three years (GPLv3 §6(b)).
 4. **Fill the open gaps before distribution:**
-   - The Dockerfile does not install lme4.
+   - The Dockerfile does not install lme4. (Resolved: the image inventory of 2026-12-28 contains lme4 2.1-0, and its source is in the archive.)
    - The Streamlit 1.68 wheel ships a minified frontend without third-party notices; obtain Streamlit's upstream NOTICES for the exact release.
    - The Rust crates in python mirt 1.2.0 are covered by its embedded SBOM: 34 crates, MIT OR Apache-2.0, plus BSD-2-Clause, Apache-2.0 WITH LLVM-exception and Unicode-3.0.
 

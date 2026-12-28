@@ -1,4 +1,4 @@
-# Resolved 2026-12-15 from requirements.txt (Python 3.11, linux x86_64 = Dockerfile/CI target); evidence for licenses/python_inventory.json, not a lock file.
+# Resolved versions of requirements-linux-py311.lock (Python 3.11, linux x86_64 = Dockerfile target), verified 2026-12-28 from an environment installed with --require-hashes; evidence for licenses/python_inventory.json, not a lock file.
 altair==6.4.0
 anyio==4.16.0
 attrs==26.1.0
@@ -36,17 +36,17 @@ pandas-flavor==0.8.1
 patsy==1.0.3
 pillow==13.0.0
 pingouin==0.6.1
-plotly==7.2.0
+plotly==7.3.0
 pluggy==1.7.0
-protobuf==7.37.0
+protobuf==7.37.1
 pyarrow==26.0.1
 pydeck==0.9.4
-pygments==2.21.0
-pyparsing==3.3.3
+pygments==2.21.1
+pyparsing==3.3.4
 pytest==9.2.0
 python-dateutil==4.0.0
 python-docx==1.2.0
-python-multipart==0.0.34
+python-multipart==0.0.37
 pyyaml==6.0.5
 raschpy==1.4.0
 referencing==0.37.0
@@ -55,17 +55,17 @@ rpds-py==2026.9.1
 scikit-learn==1.9.1
 scipy==1.17.1
 seaborn==0.13.2
-starlette==1.10.0
+starlette==1.11.2
 statsmodels==0.15.0
-streamlit==1.68.0
+streamlit==1.69.0
 tabulate==0.10.0
 threadpoolctl==3.8.0
 typing-extensions==4.16.0
 tzdata==2026.6
-urllib3==2.8.0
-uvicorn==0.57.0
+urllib3==2.8.1
+uvicorn==0.58.0
 watchdog==7.1.1
 websockets==17.4
 wrapt==2.5.2
 xarray==2026.9.0
-xlsxwriter==3.3.6
+xlsxwriter==3.3.7

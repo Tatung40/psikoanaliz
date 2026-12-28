@@ -6,7 +6,7 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parents[1]
 FILES = [("LICENSE", "LICENSE"), ("COPYRIGHT_NOTICE.md", "COPYRIGHT_NOTICE.md"), ("THIRD_PARTY_LICENSES.md", "THIRD_PARTY_LICENSES.md"),
          ("licenses/DISTRIBUTION_NOTICE.md", "DISTRIBUTION_NOTICE.md"), ("licenses/upstream/ADAPTED_GPL_CODE.md", "ADAPTED_GPL_CODE.md"),
-         ("licenses/third_party/streamlit-1.68.0/NOTICES", "STREAMLIT_FRONTEND_NOTICES.txt"),
+         ("licenses/third_party/streamlit-1.69.0/NOTICES", "STREAMLIT_FRONTEND_NOTICES.txt"),
          ("licenses/third_party/freetype-2.14.3/FTL.TXT", "FREETYPE_FTL.txt"), ("REFERENCES.md", "REFERENCES.md"), ("CITATION.cff", "CITATION.cff")]
 TEXT = {
     "Türkçe": dict(

@@ -508,14 +508,14 @@
    "direct": true
   },
   "plotly": {
-   "version": "7.2.0",
+   "version": "7.3.0",
    "declared": "MIT",
    "declared_basis": "License-Expression",
    "bundled_component_licenses": [],
    "effective_expression": "MIT",
    "license_files": [
     "../../../share/jupyter/labextensions/jupyterlab-plotly/static/third-party-licenses.json",
-    "plotly-7.2.0.dist-info/licenses/LICENSE.txt",
+    "plotly-7.3.0.dist-info/licenses/LICENSE.txt",
     "plotly/labextension/static/third-party-licenses.json"
    ],
    "status": "ALLOWED",
@@ -534,13 +534,13 @@
    "direct": false
   },
   "protobuf": {
-   "version": "7.37.0",
+   "version": "7.37.1",
    "declared": "BSD-3-Clause",
    "declared_basis": "License field (strict SPDX)",
    "bundled_component_licenses": [],
    "effective_expression": "BSD-3-Clause",
    "license_files": [
-    "protobuf-7.37.0.dist-info/LICENSE"
+    "protobuf-7.37.1.dist-info/LICENSE"
    ],
    "status": "ALLOWED",
    "direct": false
@@ -578,25 +578,25 @@
    "direct": false
   },
   "pygments": {
-   "version": "2.21.0",
+   "version": "2.21.1",
    "declared": "BSD-2-Clause",
    "declared_basis": "License-Expression",
    "bundled_component_licenses": [],
    "effective_expression": "BSD-2-Clause",
    "license_files": [
-    "pygments-2.21.0.dist-info/licenses/LICENSE"
+    "pygments-2.21.1.dist-info/licenses/LICENSE"
    ],
    "status": "ALLOWED",
    "direct": false
   },
   "pyparsing": {
-   "version": "3.3.3",
+   "version": "3.3.4",
    "declared": "MIT",
    "declared_basis": "License-Expression",
    "bundled_component_licenses": [],
    "effective_expression": "MIT",
    "license_files": [
-    "pyparsing-3.3.3.dist-info/licenses/LICENSE"
+    "pyparsing-3.3.4.dist-info/licenses/LICENSE"
    ],
    "status": "ALLOWED",
    "direct": false
@@ -638,13 +638,13 @@
    "direct": true
   },
   "python-multipart": {
-   "version": "0.0.34",
+   "version": "0.0.37",
    "declared": "Apache-2.0",
    "declared_basis": "License-Expression",
    "bundled_component_licenses": [],
    "effective_expression": "Apache-2.0",
    "license_files": [
-    "python_multipart-0.0.34.dist-info/licenses/LICENSE.txt"
+    "python_multipart-0.0.37.dist-info/licenses/LICENSE.txt"
    ],
    "status": "ALLOWED",
    "direct": false
@@ -758,13 +758,13 @@
    "direct": false
   },
   "starlette": {
-   "version": "1.10.0",
+   "version": "1.11.2",
    "declared": "BSD-3-Clause",
    "declared_basis": "License-Expression",
    "bundled_component_licenses": [],
    "effective_expression": "BSD-3-Clause",
    "license_files": [
-    "starlette-1.10.0.dist-info/licenses/LICENSE.md"
+    "starlette-1.11.2.dist-info/licenses/LICENSE.md"
    ],
    "status": "ALLOWED",
    "direct": false
@@ -785,7 +785,7 @@
    "direct": true
   },
   "streamlit": {
-   "version": "1.68.0",
+   "version": "1.69.0",
    "declared": "Apache-2.0",
    "declared_basis": "License-Expression",
    "bundled_component_licenses": [],
@@ -844,25 +844,25 @@
    "direct": false
   },
   "urllib3": {
-   "version": "2.8.0",
+   "version": "2.8.1",
    "declared": "MIT",
    "declared_basis": "License-Expression",
    "bundled_component_licenses": [],
    "effective_expression": "MIT",
    "license_files": [
-    "urllib3-2.8.0.dist-info/licenses/LICENSE.txt"
+    "urllib3-2.8.1.dist-info/licenses/LICENSE.txt"
    ],
    "status": "ALLOWED",
    "direct": false
   },
   "uvicorn": {
-   "version": "0.57.0",
+   "version": "0.58.0",
    "declared": "BSD-3-Clause",
    "declared_basis": "License-Expression",
    "bundled_component_licenses": [],
    "effective_expression": "BSD-3-Clause",
    "license_files": [
-    "uvicorn-0.57.0.dist-info/licenses/LICENSE.md"
+    "uvicorn-0.58.0.dist-info/licenses/LICENSE.md"
    ],
    "status": "ALLOWED",
    "direct": false
@@ -917,13 +917,13 @@
    "direct": false
   },
   "xlsxwriter": {
-   "version": "3.3.6",
+   "version": "3.3.7",
    "declared": "BSD-2-Clause",
    "declared_basis": "License-Expression",
    "bundled_component_licenses": [],
    "effective_expression": "BSD-2-Clause",
    "license_files": [
-    "xlsxwriter-3.3.6.dist-info/licenses/LICENSE.txt"
+    "xlsxwriter-3.3.7.dist-info/licenses/LICENSE.txt"
    ],
    "status": "ALLOWED",
    "direct": true

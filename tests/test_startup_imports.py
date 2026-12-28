@@ -72,3 +72,34 @@ def test_fresh_modules_are_kept_and_changed_files_trigger_reimport(monkeypatch, 
     dropped = project_modules.purge_stale()
     assert "core.reproducible" in dropped and "core.reproducible" not in sys.modules
     importlib.import_module("core.reproducible")
+
+
+def test_import_in_progress_in_another_session_is_not_stale(monkeypatch, tmp_path, restore_project_modules):
+    """Two sessions starting together: the check must not unload a module that is still being imported."""
+    import threading
+    package = importlib.import_module("core")
+    (tmp_path / "slow_probe.py").write_text(
+        "import sys\nsys._probe_started.set()\nsys._probe_release.wait(20)\nready = True\n", encoding="utf-8")
+    monkeypatch.setattr(package, "__path__", [*package.__path__, str(tmp_path)])
+    monkeypatch.setattr(sys, "_probe_started", threading.Event(), raising=False)
+    monkeypatch.setattr(sys, "_probe_release", threading.Event(), raising=False)
+    monkeypatch.setattr(sys, project_modules._RECORD, {}, raising=False)
+    errors = []
+
+    def load():
+        try:
+            assert importlib.import_module("core.slow_probe").ready
+        except BaseException as error:
+            errors.append(repr(error))
+
+    other = threading.Thread(target=load)
+    other.start()
+    try:
+        assert sys._probe_started.wait(20)
+        dropped = project_modules.purge_stale()
+        project_modules.record_loaded()
+        recorded = "core.slow_probe" in getattr(sys, project_modules._RECORD)
+    finally:
+        sys._probe_release.set()
+        other.join(20)
+    assert (dropped, recorded, errors) == ([], False, [])
