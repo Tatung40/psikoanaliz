@@ -9,8 +9,10 @@ st.expander and st.dataframe / st.table at the presentation boundary only:
 - certification and developer-state labels are not public result content; scientific gates still determine whether
   a result exists, while actual failures keep one natural actionable notice;
 - headings are shortened (engine names, θ suffixes);
-- status, engine, convergence and other developer columns are dropped; a repeated method column is dropped only
-  when it is constant and therefore carries no row-level result information.
+- status, engine, convergence and other developer columns are dropped; a repeated method or model column is dropped only
+  when it is constant and therefore carries no row-level result information;
+- an explanation that repeats on every row is written once under the table; values that vary, comparison tables and
+  reasons for missing results stay in the table.
 Statistical engines, gates, raw data and reproducibility records are unchanged; a refused output is still never produced.
 """
 import re
@@ -95,16 +97,64 @@ def _export_method(header, field):
              {"Person", "Ability (θ)"} <= set(header)))
 
 
-def _drop_indices(header, rows=(), *, export=False):
+# Descriptive columns covered by the same rule. Names are canonical (Turkish) and exported (English).
+_fields = lambda *names: frozenset(_base_field(x) for x in names)
+_MODEL_FIELD = _fields("Model")
+_ROW_FIELDS = _fields("Birey", "Person", "Madde", "Item", "Çapa", "Anchor")      # one row per person, item or anchor
+_MODEL_SUBJECT = _fields("LogLik", "AIC", "BIC", "AICc", "SABIC", "p")          # fit or test under a model: it identifies the result
+_STATE_FIELDS = _fields("Durum", "Status")
+_CODE_FIELDS = _fields("Tanı kodu", "Diagnostic code")
+_LIMIT_FIELDS = _fields("Sınırlılık", "Limitation")
+_REPEATED_SUMMARY = _fields("Birey kestirimi", "Global · Kestirim", "Global · Model")
+_NOTE_FIELDS = _fields("Belirsizlik türü", "SH yöntemi", "Sınırlılık")
+_DEVELOPER_STATE = re.compile(r"(?:IMPLEMENTED|LIBRARY TESTED|(?:NOT )?CERTIFIED|EXPERIMENTAL|UNVERIFIED)"
+                              r"(?:\s*/\s*(?:IMPLEMENTED|LIBRARY TESTED|(?:NOT )?CERTIFIED|EXPERIMENTAL|UNVERIFIED))*")
+_COMPUTED = re.compile(r"(?:Hesaplandı|Computed)\b")
+
+
+def _repeated_text(values):
+    """The one text shared by every row of a table with several rows; otherwise None."""
+    values = [str(v).strip() if v is not None else "" for v in values]
+    return values[0] if len(values) > 1 and values[0] and values[0].casefold() != "nan" and len(set(values)) == 1 else None
+
+
+def _descriptive_indices(header, column, *, export=False, word=False):
+    """Repeated descriptive columns. ``column(i)`` returns the values of one column.
+
+    Data files keep the model and the scoring state, which identify a file on its own. Developer states and the
+    code that duplicates a written limitation are not public result content anywhere."""
+    names = [_base_field(x) for x in header]
+    present, drop = set(names), []
+    rows = bool(present & _ROW_FIELDS)      # never judge a user's own table by the names of its columns
+    for i, key in enumerate(names):
+        if key in _CODE_FIELDS:
+            hide = bool(present & _LIMIT_FIELDS)
+        elif key in _STATE_FIELDS and rows:
+            values = [str(v).strip() for v in column(i)]
+            hide = bool(values) and all(_DEVELOPER_STATE.fullmatch(v) for v in values)
+            hide = hide or not export and bool(_COMPUTED.match(_repeated_text(values) or ""))
+        elif key in _MODEL_FIELD:
+            hide = ((word or not export) and rows and not present & _MODEL_SUBJECT
+                    and _repeated_text(column(i)) is not None)
+        else:
+            hide = not export and key in _REPEATED_SUMMARY and _constant_public_column(column(i))
+        if hide:
+            drop.append(i)
+    return drop
+
+
+def _drop_indices(header, rows=(), *, export=False, word=False):
     """Columns hidden in ordinary results. Varying scientific methods remain visible."""
-    drop = []
+    drop = _descriptive_indices(header, lambda i: [row[i] for row in rows if i < len(row)], export=export, word=word)
     for i, field in enumerate(header):
         key = _base_field(field)
         if key in _ALWAYS_DROP:
             drop.append(i)
         elif key in _METHOD_FIELDS and not (export and _export_method(header, field)) and _constant_public_column(row[i] for row in rows if i < len(row)):
             drop.append(i)
-    return drop
+    return sorted(set(drop))
+
+
 TECH_EXPANDERS = re.compile(r"(?i)(bilimsel kapsam|doğrulama kapsamı|kanıt durumu|destek matrisi|teknik ayrıntı|kestirim özeti|quadrature|"
                             r"gerçek destek|nasıl hazırlamalı|ne demek|gerekçesi|"
                             r"üretici parametreler|veri sözlüğü)")
@@ -404,7 +454,12 @@ def clean_frame(data):
     from reports.itemfit_presentation import itemfit_frame
     data = itemfit_frame(data)
     drop = _drop_indices(list(data.columns), list(data.itertuples(index=False, name=None)))
-    df = data.drop(columns=[data.columns[i] for i in drop])
+    notes = [(str(c), text) for i, c in enumerate(data.columns) if i not in drop and _base_field(c) in _NOTE_FIELDS
+             for text in [_repeated_text(data.iloc[:, i])] if text and len(text) > 40]
+    keep = [i for i, c in enumerate(data.columns) if i not in drop and str(c) not in dict(notes)]
+    df = data.iloc[:, keep]
+    if notes:
+        df.attrs["presentation_notes"] = notes
     for c in df.columns:
         if str(c) in ("Yöntem", "Method") and (pd.api.types.is_object_dtype(df[c]) or pd.api.types.is_string_dtype(df[c])):
             df = df.assign(**{c: df[c].map(_method_text)})
@@ -426,11 +481,23 @@ def _strip_status(v):
     return v if out == v else out.strip(" —-:;")
 
 
+def _user_data(data):
+    """Previews of the loaded responses are the user's own columns, whatever their names are."""
+    if not isinstance(data, pd.DataFrame):
+        return False
+    return any(isinstance(raw, pd.DataFrame) and len(data.columns) and set(data.columns) <= set(raw.columns)
+               for raw in (st.session_state.get(k) for k in ("raw_df", "scored_df")))
+
+
 def _wrap_frame(fn):
     @wraps(fn)
     def call(self, data=None, *args, **kwargs):
-        shown = clean_frame(data)
+        shown = data if _user_data(data) else clean_frame(data)
         out = fn(self, shown, *args, **kwargs)
+        if isinstance(shown, pd.DataFrame):
+            from ui.i18n import translate
+            for name, text in shown.attrs.get("presentation_notes", ()):
+                _ORIG["caption"](self, f"{translate(name)}: {translate(text)}")
         if isinstance(shown, pd.DataFrame) and shown.attrs.get("itemfit_presentation_note"):
             _ORIG["caption"](self, shown.attrs["itemfit_presentation_note"])
         return out
@@ -553,7 +620,8 @@ def clean_export(data, mime):
                 if complex_sheet or ws.max_row < 1:
                     continue
                 header = [ws.cell(1, ci).value for ci in range(1, ws.max_column + 1)]
-                drop = []
+                drop = _descriptive_indices(header, lambda i: [ws.cell(ri, i + 1).value for ri in range(2, ws.max_row + 1)],
+                                            export=True)
                 for i, field in enumerate(header):
                     key = _base_field(field)
                     if key in _ALWAYS_DROP:
@@ -565,7 +633,7 @@ def clean_export(data, mime):
                 # Delete adjacent columns as one block, right-to-left, to avoid repeatedly
                 # shifting every populated cell in large result workbooks.
                 groups = []
-                for i in sorted(drop, reverse=True):
+                for i in sorted(set(drop), reverse=True):
                     if groups and i == groups[-1][0] - 1:
                         groups[-1][0] = i
                     else:
@@ -669,7 +737,7 @@ def _clean_docx(data):
             continue
         header = [c.text.strip() for c in table.rows[0].cells]
         rows = [[c.text for c in row.cells] for row in table.rows[1:]]
-        drop = _drop_indices(header, rows, export=True)
+        drop = _drop_indices(header, rows, export=True, word=True)
         # Physical cell removal is safe only for a rectangular, unmerged result table.
         merged = bool(table._tbl.xpath(".//w:gridSpan | .//w:vMerge"))
         if drop and not merged:
