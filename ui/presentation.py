@@ -45,7 +45,11 @@ INTERNAL = re.compile(r"(\b(?:core|ui|reports)\.\w+|\b[A-Z]\w*(?:Result|Error|Ex
                       r"serializ|no faithful public|@attr|Traceback|\bspec_model\b|Teknik ayrıntı)")
 STRONG = re.compile(r"(?i:sertifik|not validated|sayısal kanıt|iddiası? yok|doğrulama kanıtı|bağımsız bilimsel doğrulama|kanıt yalnız incelenen koşullar|not certified|certif|withheld|not executed|generated|unverified|validation/|github|requirements-repro|eşdeğerlik)")
 FAIL = re.compile(r"(?i:yakınsamadı|yakınsamayan|yakınsamamış|yakınsama ölçütünü sağlamadı|başarısız|üretilemedi|oluşturulamadı|(?<!standart )\bhata)")
+# Person scores: the check of the numerical integration, shown whole. Without its first half it read like a data warning.
+PERSON_NOTE = "Yetenek değerleri kanıtlanmış hata sınırlı integralle denetlenir, 1e-6’dan fazla sapan değer değiştirilir."
 PRE = [(re.compile(p), r) for p, r in (
+    (r"(?:mirt\.fscores GH61 değerleri|GH241 koşullu posterior), kanıtlanmış hata sınırlı integralle denetlenir; "
+     r"1e-6’dan fazla sapan değer değiştirilir\.", PERSON_NOTE),
     (r"^Bilimsel kullanım sınırı:\s*", ""), (r"\s*\(mirt varsayılan önselleri\)", ""),
     (r"\s*Kanıt:.*?\)\.(?=\s|$)", ""), (r"\s*Normal olmayan θ dağılımında hata belirgin biçimde artar\.", ""),
     (r"\s*—\s*gerçek araştırma verisi veya bilimsel sertifika değildir", " — gerçek araştırma verisi değildir"),
@@ -389,6 +393,8 @@ def keep(text):
 
 def route(kind, text):
     """'warning' | 'caption' | None: how a cleaned message is shown (zero-theory policy)."""
+    if text.strip() == PERSON_NOTE:
+        return "caption"
     if kind == "success":
         return "warning" if BLOCKING.search(text) and not SUCCESS_NARRATIVE.search(text) else None
     if kind in ("info", "warning", "caption"):
