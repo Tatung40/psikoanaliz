@@ -1,9 +1,9 @@
 """B14 completion: person scores, information functions and model comparison for GRM/PCM/GPCM/NRM.
 
 All quantities come from the fitted Python mirt model object (no reconstructed coefficients):
-  * persons: mirt.fscores EAP with posterior SD (NRM: the latent axis sign is the library's; it is
+  * persons: mirt.fscores EAP with posterior SD, rows off by more than 1e-6 replaced by core.irt_exact_eap (NRM: the latent axis sign is the library's; it is
     not a success direction);
-  * information: model.information(theta, item_idx) per item, test information as the sum and
+  * information: core.irt_exact_information per item at the fitted parameters, test information as the sum and
     SEM = 1/sqrt(test information); independently checked against sum_c (dP_c/dtheta)^2 / P_c
     (tests/test_irt_b14_persons_info.py and validation/evidence/p4_polytomous);
   * comparison: logLik/AIC/BIC/npar per ordinal model on the same coded data. Only PCM within GPCM
@@ -24,7 +24,11 @@ def person_scores(result, method="EAP"):
     theta = np.asarray(sc.theta, float).reshape(-1); se = np.asarray(sc.standard_error, float).reshape(-1)
     if len(theta) != len(x):
         raise ValueError("Kişi kestirimi sayısı veri satırlarıyla uyuşmuyor.")
-    out = pd.DataFrame({"Sıra": np.arange(1, len(x) + 1), "θ": theta, "SH(θ)": se, "Yöntem": f"{method} (Python mirt fscores)"})
+    label = np.full(len(x), f"{method} (Python mirt fscores)", object)
+    if method == "EAP":                                     # library grid checked against the posterior with a proved error
+        from core.irt_exact_eap import METHOD, corrected
+        theta, se, new, _ = corrected(result["result"].model, result["model"], x, theta, se); label[new] = METHOD
+    out = pd.DataFrame({"Sıra": np.arange(1, len(x) + 1), "θ": theta, "SH(θ)": se, "Yöntem": label})
     if result["model"] != "NRM":
         out.insert(1, "Ham puan", x.sum(1))
     return out
@@ -34,8 +38,13 @@ def information_table(result, theta=None):
     model = result["result"].model
     theta = np.linspace(-4, 4, 161) if theta is None else np.asarray(theta, float)
     items = list(result["items"])
-    info = np.column_stack([np.asarray(model.information(theta[:, None], item_idx=j), float).reshape(-1)
-                            for j in range(len(items))])
+    name = result.get("model") or getattr(model, "model_name", None)
+    if name in ("GRM", "PCM", "GPCM", "NRM"):
+        from core.irt_exact_information import information  # the library drops categories with probability <= 1e-10
+        info = information(model, name, theta)
+    else:
+        info = np.column_stack([np.asarray(model.information(theta[:, None], item_idx=j), float).reshape(-1)
+                                for j in range(len(items))])
     if not np.isfinite(info).all() or (info < -1e-10).any():
         raise ValueError("Geçersiz bilgi fonksiyonu değerleri.")
     frame = pd.DataFrame(info, columns=[f"I_{i}" for i in items]); frame.insert(0, "θ", theta)

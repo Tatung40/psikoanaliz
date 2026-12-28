@@ -249,6 +249,12 @@ def figure(fig, locale=None, keep=None):
     tr = lambda v: translate(v, locale, keep)
 
     def walk(node, parent=""):
+        if isinstance(node, dict) and {"dtype", "bdata"} <= set(node):   # plotly 6 encodes arrays; static export needs the numbers
+            import base64
+            import numpy as np
+            values = np.frombuffer(base64.b64decode(node["bdata"]), dtype=node["dtype"])
+            shape = node.get("shape")
+            return values if shape is None else values.reshape([int(n) for n in (shape.split(",") if isinstance(shape, str) else np.atleast_1d(shape))])
         if isinstance(node, dict):
             return {k: (tr(v) if isinstance(v, str) and k in ("text", "name", "title", "hovertemplate", "legendgrouptitle")
                         else [tr(x) for x in v] if k in ("ticktext", "x", "y", "labels") and isinstance(v, (list, tuple)) and v and all(isinstance(x, str) for x in v)

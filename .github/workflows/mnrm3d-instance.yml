@@ -17,7 +17,7 @@ jobs:
       - uses: r-lib/actions/setup-r@1e03434f9fdf4224c0fdecbfa86c12cc9505979a
         with: {r-version: '4.6.1', use-public-rspm: true}
       - uses: r-lib/actions/setup-r-dependencies@1e03434f9fdf4224c0fdecbfa86c12cc9505979a
-        with: {packages: "any::mirt@1.48\nany::numDeriv\nany::jsonlite\nany::mvtnorm", cache-version: 3}
+        with: {packages: "cran::mirt@1.48\nany::numDeriv\nany::jsonlite\nany::mvtnorm", dependencies: '"hard"', cache-version: 3}
       - name: Native
         run: python validation/global_output_closure/mnrm3d_instance_driver.py native
       - name: R (only if native passed)

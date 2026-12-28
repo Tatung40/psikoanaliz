@@ -70,7 +70,7 @@ def test_unarchived_profiles_are_refused(monkeypatch):
     from pathlib import Path
     original=Path.read_text
     def absent(p,*a,**k):
-        if str(p).endswith("mirt_missing/EVIDENCE.json"):raise FileNotFoundError
+        if p.as_posix().endswith("mirt_missing/EVIDENCE.json"):raise FileNotFoundError
         return original(p,*a,**k)
     monkeypatch.setattr(Path,"read_text",absent)
     with pytest.raises(ValueError,match="kanıtı"):require_verified("2PL")
@@ -143,7 +143,8 @@ def test_archived_missing_ui_upload_results_xlsx_zip_docx_without_recalibration(
     covariance=result["tables"]["PosteriorCovariance"]
     assert covariance.loc[covariance.ID==ids[0],"Covariance"].isna().all()
     assert np.isfinite(covariance.loc[covariance.ID!=ids[0],"Covariance"]).all()
-    eap=result["tables"]["EAP"];reference=pd.read_csv(io.StringIO(files["M2PL_MCAR/fit/eap.csv"]))
+    # The archived R scores were computed on the declared fixed grid, so they belong to the fixed-grid table.
+    eap=result["tables"]["EAP_fixed_grid"];reference=pd.read_csv(io.StringIO(files["M2PL_MCAR/fit/eap.csv"]))
     np.testing.assert_allclose(eap.loc[1:,["F1","F2"]],reference[["F1","F2"]],atol=.001,rtol=0)
     book=pd.read_excel(io.BytesIO(saved["bundle"]["xlsx"]),sheet_name=None)
     assert book["EAP"].ID.tolist()==ids and book["EAP"].loc[0,["F1","F2"]].isna().all()

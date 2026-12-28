@@ -17,7 +17,7 @@ jobs:
       - uses: r-lib/actions/setup-r@1e03434f9fdf4224c0fdecbfa86c12cc9505979a
         with: {r-version: '4.6.1', use-public-rspm: true}
       - uses: r-lib/actions/setup-r-dependencies@1e03434f9fdf4224c0fdecbfa86c12cc9505979a
-        with: {packages: "any::mirt@1.48\nany::numDeriv\nany::jsonlite\nany::nloptr", cache-version: 2}
+        with: {packages: "cran::mirt@1.48\nany::numDeriv\nany::jsonlite\nany::nloptr", dependencies: '"hard"', cache-version: 2}
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with: {name: map4pl-item-raw, run-id: 48161678952, github-token: '${{ github.token }}', path: validation-output/map4pl_v3}
       - run: |

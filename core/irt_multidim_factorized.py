@@ -86,6 +86,7 @@ def report(outcome,person_ids=None):
  if metadata['Converged']:
   ids=list(x.index) if person_ids is None else list(person_ids)
   if len(ids)!=len(x) or pd.Series(ids).isna().any() or not pd.Index(ids).is_unique:raise ValueError('Kimlikler benzersiz, eksiksiz ve satırlarla eşleşmeli')
+  replaced=0;grid=pd.DataFrame({'ID':ids})  # library grid values farther than 1e-6 from the posterior with a proved error (core.irt_exact_eap)
   for method in ('EAP','MAP'):
    scores=pd.DataFrame({'ID':ids})
    for d,index,f in blocks:
@@ -96,7 +97,14 @@ def report(outcome,person_ids=None):
     if method=='EAP':
      sd=np.asarray(native.standard_error).reshape(-1)
      if len(sd)!=len(x) or not np.isfinite(sd).all() or np.any(sd<0):raise ValueError('Geçersiz posterior SD; raporlama engellendi')
+     from core.irt_exact_eap import corrected
+     grid[f'F{d+1}']=values;grid[f'Posterior_SD_F{d+1}']=sd
+     values,sd,new,_=corrected(f.model,outcome['family'],x.iloc[:,index].to_numpy(),values,sd);replaced+=int(new.sum());scores[f'F{d+1}']=values
      scores[f'Posterior_SD_F{d+1}']=sd
    frames[method]=scores
+  if replaced:
+   from core.irt_multidim_modes import GRID,TEXT
+   frames[GRID]=grid;metadata.update(Person_integration=TEXT,EAP_values_from_exact_integral=replaced)
+   frames['Summary']=pd.DataFrame([dict(Setting=k,Value=str(v)) for k,v in metadata.items()])
   frames.update(surface_tables(Curves(blocks,p),list(x.columns),outcome['labels'],q))
  return dict(metadata=metadata,tables=frames)

@@ -14,6 +14,7 @@ from core.irt_binary_persons import binary_person_abilities,SCORING_VERSION
 from ui.irt_solver_controls import solver_controls
 from core.irt_rasch_wright import rasch_wright_tables,wright_figure,wright_exports
 from core.irt_library_diagnostics import library_itemfit
+from ui.irt_person_options import MASK_DECLARED,replaced_note
 
 
 def _data_fingerprint(frame):
@@ -42,6 +43,11 @@ def _person_table(saved, responses, model, identifiers=None, method='EAP', *, sc
     if model=='NRM' and method=='EAPsum':
         from core.irt_nominal_total import fingerprint
         key+=('nominal-weighted-total',fingerprint(),repr(np.asarray(score_weights).tolist()),repr(list(identifiers)if identifiers is not None else None),hashlib.sha256(np.asarray(responses,float).tobytes()).hexdigest())
+    options=saved.get('person_options') or {}  # opt-in choices of this page; shared by every person export
+    if options.get('mask_declared'):key+=('mask-declared',)
+    if options.get('modes'):
+        from core.irt_person_modes import VERSION as modes_version
+        key+=(modes_version,)
     cache=st.session_state.setdefault('python_mirt_person_scores',{})
     sources=st.session_state.setdefault('python_mirt_person_score_sources',{})
     from core.reproducible import _ACTIVE
@@ -65,7 +71,12 @@ def _person_table(saved, responses, model, identifiers=None, method='EAP', *, sc
         from core.reproducible import public_call
         people=public_call('core.irt_masked_univariate','observed_EAP',saved['outcome'],responses,identifiers=identifiers)
     elif method=='EAP':
-        people=binary_person_abilities(saved['outcome'],responses,identifiers=identifiers)
+        try:
+            people=binary_person_abilities(saved['outcome'],responses,identifiers=identifiers)
+        except ValueError as error:
+            if not str(error).startswith('Kişi quadrature denetimi geçmedi: GH241'):raise
+            from core.reproducible import public_call
+            people=public_call('core.irt_binary_modes' if model in BINARY else 'core.irt_exact_eap','posterior_scores',saved['outcome'],responses,identifiers=identifiers)
     else:
         from core.reproducible import public_call
         module='core.irt_polytomous_methods' if model in ('GRM','PCM','GPCM','NRM') else 'core.irt_binary_methods'
@@ -77,7 +88,12 @@ def _person_table(saved, responses, model, identifiers=None, method='EAP', *, sc
         elif module=='core.irt_polytomous_methods' and completed:
             module='core.irt_polytomous_modal_completion'
         people=public_call(module,'person_scores',saved['outcome'],responses,
-                          method=method,identifiers=identifiers)
+                          method=method,identifiers=identifiers,**(dict(noninformative_mask_declared=True) if options.get('mask_declared') else {}))
+        if model in ('1PL','2PL','3PL','4PL') and method in ('MLE','MAP','WLE'):
+            people=public_call('core.irt_binary_modes','verified',people,saved['outcome'],responses,method)
+    if options.get('modes'):
+        from core.reproducible import public_call
+        people=public_call('core.irt_person_modes','attach',people,saved['outcome'],responses,method)
     cache[key]=people
     sources[key]=(current,())
     return people
@@ -185,6 +201,8 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
         origin=1 if minimum==1 else 0
         inferred=int(maximum)-origin+1 if pd.notna(maximum) and np.isfinite(maximum) else 3
         categories=int(st.number_input('Kategori sayısı',min_value=3,max_value=20,value=max(3,min(20,inferred)),step=1,key=f'python_mirt_categories_{model}'))
+    from ui.irt_person_options import controls as person_controls
+    person_options=person_controls(model,person_method,bool(cols) and bool(data[cols].isna().any().any()),model)
     from ui.missing_advisor_view import panel as missing_panel
     if model in ('GRM','PCM','GPCM','NRM') and cols and data[cols].isna().any().any():
         st.info("Eksik yanıtlarda yalnız doğrulanmış ML profili kullanılabilir. Olabilirlik gözlenen yanıtlardan hesaplanır. Atama yapılmaz. Eksikliğin göz ardı edilebilir olduğu varsayılır.")
@@ -245,12 +263,20 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
         natural=st.checkbox("Kütüphanenin arama sınırları dışında da ara",key="natural_space_"+model)
         if natural:
             st.caption(essential("Model, veri ve olabilirlik değişmez. Eğim 0'dan büyük, eşik ve güçlük her değerde olabilir; 3PL tahmin parametresi 0 ile 1 arasında aranır. Sonuç, ikinci bir başlangıç ve daha ince düğümlerle doğrulanamazsa gösterilmez."))
+    trapezoid=False
+    if natural and model in ("2PL","3PL"):
+        trapezoid=st.checkbox("Hata sınırı kanıtlanmış integral kullan",key="trapezoid_"+model)
+        if trapezoid:
+            st.caption(essential("61 düğüm yerine yamuk kuralı kullanılır; model, veri ve olabilirlik değişmez. Log-olabilirliğin integral hatası için kanıtlanmış üst sınır 1e-8'dir. Sonuç, ikinci bir başlangıç ve yarı adımla doğrulanamazsa gösterilmez."))
     identity_hash=_data_fingerprint(data[[id_col]]) if id_col in data.columns else None
     key=(identity_hash,tuple(cols),_data_fingerprint(x),categories,tuple(labels),estimation,tuple(sorted(solver_options.items())),'nine-model-report-v2',common_discrimination)+(('multistart',) if multi else ())
     if precision:
         key+=("observed-binary-newton-louis-v1" if model in BINARY else "observed-polytomous-newton-louis-v1",)
     if natural:
         key+=("natural-space",)
+    if trapezoid:
+        key+=("trapezoid",)
+    rule=dict(trapezoid=True) if trapezoid else {}
     if partial or precision:
         from core.irt_masked_univariate import fingerprint as masked_fingerprint
         key+=('observed-response-v1',masked_fingerprint())
@@ -275,7 +301,7 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
                     outcome=public_call("core.irt_observed_polytomous","fit_numeric",x.to_numpy(),model,categories,list(cols),natural=natural)
                 elif precision:
                     from core.reproducible import public_call
-                    outcome=public_call("core.irt_observed_binary","fit_numeric",x.to_numpy(),model,estimation,list(cols),natural=natural)
+                    outcome=public_call("core.irt_observed_binary","fit_numeric",x.to_numpy(),model,estimation,list(cols),natural=natural,**rule)
                 elif multi:
                     from core.reproducible import public_call
                     # 4PL: 8 multistart fits at the D4 setting (tol 1e-10) are too slow for an opt-in diagnostic; they run at
@@ -287,7 +313,7 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
                 elif partial:
                     from core.reproducible import public_call
                     if cfg.get("solver"):
-                        fit_kwargs.update(items=list(cols),natural=natural)
+                        fit_kwargs.update(items=list(cols),natural=natural,**rule)
                     outcome=public_call('core.irt_masked_univariate','fit_partial',x.to_numpy(),**fit_kwargs)
                 elif model in ('1PL','2PL') and estimation=='MAP':
                     from core.reproducible import public_call
@@ -308,6 +334,7 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
         except Exception as e:
             saved=None;st.error(f'Kestirim yapılamadı: {e}')
     if saved is None:return
+    saved['person_options']=person_options
     record_displayed(saved['outcome'])
     if getattr(saved['outcome'],'numeric_binding',None) is not None:
         ids=data[id_col].tolist() if id_col in data else None
@@ -392,6 +419,7 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
         if model=='1PL':report.metadata['1PL tanımlaması']='Ortak a' if common_discrimination else 'Sabit a = 1'
     if model in ('GRM','PCM','GPCM','NRM'):
         report.metadata['Birey kestirimi']=person_method
+        if person_options.get('mask_declared'):report.metadata['Eksiklik beyanı']=MASK_DECLARED
     if _additional_map(saved['outcome']):
         report.metadata['Klasik ML model seçimi']='KAPALI (MAP)'
         report.metadata['Madde önseli']='b ~ N(0,2)' if model=='1PL' and not common_discrimination else 'a ~ LogNormal(0,.5); b düz kutu önseli'
@@ -438,7 +466,7 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
         st.download_button('Madde parametreleri — CSV',_csv(report.parameters),f'{model}_parameters.csv','text/csv',key=f'python_mirt_parameters_csv_{model}',on_click='ignore')
         st.caption('a: ayırt edicilik; b: güçlük/eşik/adım. c/d: alt/üst asimptot. NRM A/D: kategori eğimi/kesişimi; kategori0 referans. SH/GA bu ortak tabloda üretilmez.')
     if outputs['persons']:st.markdown('### Birey Yetenek Kestirimleri (θ)'+(' — '+person_method if person_method!='EAP' else ''))
-    if outputs['persons'] and person_method=='EAP':st.caption('N(0,1) EAP; SH(θ) posterior SS’dir, bilgi SEM’i değildir. '+('Rasch: desteklenen mirt.fscores GH61 API.' if model=='Rasch' else 'GH241 koşullu posterior (GH121/GH481 denetimli); kişi kapsaması NOT CERTIFIED.' if model in ('1PL','2PL','3PL','4PL','GRM','PCM','GPCM','NRM') else '161 noktalı [-4,4] ızgara.'))
+    if outputs['persons'] and person_method=='EAP':st.caption('N(0,1) EAP; SH(θ) posterior SS’dir, bilgi SEM’i değildir. '+('mirt.fscores GH61 değerleri, kanıtlanmış hata sınırlı integralle denetlenir; 1e-6’dan fazla sapan değer değiştirilir.' if model=='Rasch' else 'GH241 koşullu posterior, kanıtlanmış hata sınırlı integralle denetlenir; 1e-6’dan fazla sapan değer değiştirilir. Kişi kapsaması NOT CERTIFIED.' if model in ('1PL','2PL','3PL','4PL','GRM','PCM','GPCM','NRM') else '161 noktalı [-4,4] ızgara.'))
     if outputs['persons'] and (report.metadata.get('Yakınsama') is not True or report.errors):
         st.warning('Yakınsama veya rapor hatası nedeniyle kişi kestirimleri kesin sonuç olarak sunulmaz.')
     elif outputs['persons'] and not report.curves.empty:
@@ -448,12 +476,13 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
                 rasch_tables=rasch_wright_tables(saved['outcome'],x,item_names=cols,identifiers=ids)
                 raw_people=rasch_tables['persons']
                 people=pd.DataFrame({'Birey':raw_people.Birey,'Ham puan':x.to_numpy().sum(1),
-                    'Yetenek (θ)':raw_people['θ'],'SH (θ)':raw_people['Posterior SD'],'Yöntem':'EAP','Model':model})
+                    'Yetenek (θ)':raw_people['θ'],'SH (θ)':raw_people['Posterior SD'],'Yöntem':raw_people.get('Yöntem','EAP'),'Model':model})
             elif model in ('1PL','2PL','3PL','4PL','GRM','PCM','GPCM','NRM'):
                 # Same fit + same scoring version -> reuse the scored table so a plain rerun keeps the Word cache.
                 people=_display_scores(saved,x,model,ids,person_method,score_weights=score_weights)
             else:people=person_abilities(x.to_numpy(),report.curves,model=model,identifiers=ids)
             st.dataframe(safe_frame(people).round(4),hide_index=True,use_container_width=True)
+            replaced_note(people)
             st.download_button('Birey yetenekleri — CSV',_csv(people),
                                f'{model}_person_theta.csv','text/csv',
                                key=f'python_mirt_persons_csv_{model}',on_click='ignore')
@@ -895,6 +924,7 @@ def _numeric_outputs(saved,x,cols,ids,outputs,method):
     verified(out,values,cols)
     meta=dict(Model=out.model,N=len(x),Madde=len(cols),Kestirim=out.estimation,
               LogLik=out.fit.log_likelihood,Yakınsama=out.fit.converged,**out.solver_settings)
+    if (saved.get('person_options') or {}).get('mask_declared'):meta['Eksiklik beyanı']=MASK_DECLARED
     params=(python_mirt_binary_parameters(out.fit,model=out.model,item_names=list(cols)) if out.model in BINARY
             else parameter_table(out.fit,out.model,list(map(str,cols)),saved["key"][4]))
     report=LibraryReport(out.model,meta,parameters=params)
@@ -912,9 +942,10 @@ def _numeric_outputs(saved,x,cols,ids,outputs,method):
             try:
                 people=_display_scores(saved,x,out.model,ids,method)
             except (ValueError,TypeError,KeyError) as exc:
-                st.warning(str(exc))
+                st.warning(essential(str(exc)))
             if people is not None:
                 st.dataframe(people,hide_index=True)
+                replaced_note(people)
         else:
             st.warning(essential("Nominal toplam puan bu sayısal çözümde kullanılamaz. Seçilen yöntem değiştirilmedi."))
     _masked_outputs(saved,report,x,cols,people,method,ids)

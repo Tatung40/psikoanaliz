@@ -68,9 +68,10 @@ jobs:
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           packages: |
-            any::mirt@1.48
+            cran::mirt@1.48
             any::nloptr
             any::jsonlite
+          dependencies: '"hard"'
           cache-version: 2
       - name: Python dependencies (existing environment specification)
         run: python -m pip install -r requirements.txt 'mirt==1.2.0'
@@ -156,9 +157,10 @@ jobs:
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           packages: |
-            any::mirt@1.48
+            cran::mirt@1.48
             any::nloptr
             any::jsonlite
+          dependencies: '"hard"'
           cache-version: 2
       - run: python -m pip install -r requirements.txt 'mirt==1.2.0'
       - name: Bounded observed-response native/R execution

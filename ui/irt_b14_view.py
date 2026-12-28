@@ -146,6 +146,8 @@ def render(data,existing_item_cols=(),id_col=None,group_col=None):
                 ids=data[id_col].tolist() if id_col in data.columns else None
                 persons=public_call("core.irt_polytomous_methods","b14_person_scores",result,method=person_method,identifiers=ids)
             st.dataframe(persons.head(200).round(4),hide_index=True,use_container_width=True)
+            from ui.irt_person_options import replaced_note
+            replaced_note(persons)
             if truncation_note(min(len(persons),200),len(persons)):st.caption(truncation_note(min(len(persons),200),len(persons),export="CSV"))
             if person_method=="EAP":st.caption(f"EAP θ ve posterior SS (Python mirt fscores); {len(persons)} kişi. Kişi kimlikleri eklenmez."
                        + (" NRM'de θ ekseninin işareti kütüphaneye aittir; başarı yönü değildir." if model=="NRM" else ""))

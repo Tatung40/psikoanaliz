@@ -38,15 +38,17 @@ def resolve(model,common,estimation,shape,settings,n_categories=None):
   raise ValueError(poly.REASONS["PROFILE"])
  return _profile(model,common,estimation,shape,settings,n_categories)
 
-def fit_partial(responses,*,model,items=None,estimation="ML",common_discrimination=False,n_categories=None,max_iter=500,tol=1e-4,n_quadpts=21,natural=False):
+def fit_partial(responses,*,model,items=None,estimation="ML",common_discrimination=False,n_categories=None,max_iter=500,tol=1e-4,n_quadpts=21,natural=False,trapezoid=False):
  x=_data(responses,n_categories or 2);settings=normalize_solver_settings(max_iter=max_iter,tol=tol,n_quadpts=n_quadpts);cfg=resolve(model,common_discrimination,estimation,x.shape,settings,n_categories)
  if type(natural) is not bool or natural and not cfg.get("solver"):raise ValueError("Sınır dışı arama yalnız GRM, GPCM, 2PL ve 3PL için ML ile kullanılabilir.")
  if cfg.get("solver"):
   if model not in("1PL","2PL","3PL","4PL"):
+   if trapezoid:raise ValueError("Hata sınırı kanıtlanmış integral yalnız 2PL ve 3PL ML içindir.")
    from core.irt_observed_polytomous import fit_numeric as fit_polytomous
    return fit_polytomous(x,model,n_categories,items,natural)
   from core.irt_observed_binary import fit_numeric
-  return fit_numeric(x,cfg["case"],estimation,items,natural)
+  return fit_numeric(x,cfg["case"],estimation,items,natural,trapezoid)
+ if trapezoid:raise ValueError("Hata sınırı kanıtlanmış integral yalnız 2PL ve 3PL ML içindir.")
  if model in("1PL","2PL")and n_categories not in(None,2):raise ValueError("İkili modelde iki kategori gerekir.")
  import mirt
  kwargs=dict(model=cfg["model"],**settings,priors=None,compute_standard_errors=False)
@@ -156,12 +158,12 @@ def _curvature_4pl(outcome,x,names,fit):
  cov=np.asarray(rec["covariance"]);table=pd.DataFrame({"Parametre":labels,"Kestirim":v,"Posterior eğrilik SS":rec["SE"],"Belirsizlik türü":note})
  return dict(tables={"Madde_Egrilik_SS":table,"Ortak_Kovaryans":pd.DataFrame(cov,index=labels,columns=labels).rename_axis("Parametre").reset_index()},metadata=dict(Durum="AVAILABLE WITH LIMITED EVIDENCE",Belirsizlik=note,LogLik=rec["common_logLik"],LogPrior=rec["common_logPrior"],Amaç=rec["common_objective"],KKT_N=rec["score_per_person"],Koşul=rec["condition"],Kararlılık=rec["information_stability"],Eksik_hücre=int(np.isnan(x).sum()),GA_p="WITHHELD",Kestirim_yolu="Native mirt1.2 4PL MAP EM (tol1e-10, max_iter50000, GH61) + kesin Louis posterior eğriliği"))
 def observed_EAP(outcome,responses,identifiers=None):
- """Same native GH241 EAP/121-481 audit, observed rows only; complete path unchanged."""
+ """Native GH241 EAP of the observed responses, each row checked against the posterior with a proved error (core.irt_exact_eap)."""
  import mirt
  from core.irt_binary_persons import QUADRATURE_TOL
  x=np.asarray(responses,float);ids=pd.Series(list(identifiers)if identifiers is not None else list(range(1,len(x)+1)))
  if x.ndim!=2 or x.shape[1]!=outcome.n_items or np.isinf(x).any()or not np.isin(x[np.isfinite(x)],range(outcome.n_categories or 2)).all()or len(ids)!=len(x)or ids.isna().any()or ids.duplicated().any():raise ValueError("Yanıt kodları, kimlikler veya madde sırası uyuşmuyor.")
- observed=np.isfinite(x).sum(1);rows=np.flatnonzero(observed>0);t=np.full(len(x),np.nan);sd=t.copy();delta=0.
+ observed=np.isfinite(x).sum(1);rows=np.flatnonzero(observed>0);t=np.full(len(x),np.nan);sd=t.copy();delta=0.;gaps=np.zeros(len(x));method=np.full(len(x),"EAP",object)
  from core.polytomous_observed_uncertainty import supported
  numeric=getattr(outcome,"numeric_binding",None) is not None
  if numeric:
@@ -185,10 +187,11 @@ def observed_EAP(outcome,responses,identifiers=None):
   return np.asarray(s.theta).ravel(),np.asarray(s.standard_error).ravel()
  if len(rows):
   def difference(left,right):
-   if any(not np.isfinite(a).all() for a in (*left,*right)):raise ValueError("EAP quadrature/belirsizlik kapısı geçmedi.")
+   if any(not np.isfinite(a).all() or np.any(b[1]<=0) for b in (left,right) for a in b):raise ValueError("EAP quadrature/belirsizlik kapısı geçmedi.")
    return max(float(np.max(abs(a-b)))for a,b in zip(left,right))
   coarse,chosen=score(121),score(241);delta=difference(coarse,chosen)
   if delta>QUADRATURE_TOL:delta=difference(chosen,score(481))
-  if delta>QUADRATURE_TOL or not np.isfinite(np.r_[*chosen]).all()or np.any(chosen[1]<=0):raise ValueError("EAP quadrature/belirsizlik kapısı geçmedi.")
-  t[rows],sd[rows]=chosen
- return pd.DataFrame({"Birey":ids,**({} if numeric and outcome.model=="NRM" else {"Ham puan":np.where(observed>0,np.nansum(x,1),np.nan)}),"Gözlenen madde":observed,"Yetenek (θ)":t,"SH (θ)":sd,"Posterior SS (θ)":sd,"Yöntem":"EAP","Model":outcome.model,"Belirsizlik türü":"Gözlenen yanıtlara ve madde kestirimlerine koşullu posterior SS; örnekleme SH değil","Durum":np.where(observed>0,"Hesaplandı; koşullu","Yanıt yok; puan bastırıldı"),"Quadrature max fark":delta})
+  from core.irt_exact_eap import METHOD,corrected  # library grids share a probability floor; the proved posterior decides
+  t[rows],sd[rows],new,bound=corrected(outcome.fit.model,outcome.model,x[rows],*chosen)
+  method[rows[new]]=METHOD;gaps[rows]=np.where(new|(delta>QUADRATURE_TOL),bound,delta)
+ return pd.DataFrame({"Birey":ids,**({} if numeric and outcome.model=="NRM" else {"Ham puan":np.where(observed>0,np.nansum(x,1),np.nan)}),"Gözlenen madde":observed,"Yetenek (θ)":t,"SH (θ)":sd,"Posterior SS (θ)":sd,"Yöntem":method,"Model":outcome.model,"Belirsizlik türü":"Gözlenen yanıtlara ve madde kestirimlerine koşullu posterior SS; örnekleme SH değil","Durum":np.where(observed>0,"Hesaplandı; koşullu","Yanıt yok; puan bastırıldı"),"Quadrature max fark":np.where(observed>0,gaps,delta)})

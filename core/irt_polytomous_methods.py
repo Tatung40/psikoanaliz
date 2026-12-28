@@ -6,7 +6,8 @@ import hashlib,json
 import numpy as np
 import pandas as pd
 from core.irt_binary_methods import modal_diagnostics,_objective
-SCORING_VERSION="polytomous-person-1"
+from core.irt_nominal_modes import BOUNDS, WALL
+SCORING_VERSION="polytomous-person-3-wall-signs"
 ROOT=Path(__file__).resolve().parents[1]
 EVIDENCE={"EVIDENCE.json":"eeee956b1e60f967b69d2f47e446c95261de5191","EAPSUM_EVIDENCE.json":"9e2319aa48335799b2f30d0c067b58be943c5756"}
 MODELS=("GRM","PCM","GPCM","NRM")
@@ -32,9 +33,10 @@ def supported_methods(model):
     return methods
 
 def _information(model,x,t):
+    """Expected information of the observed items; the library drops categories with probability <= 1e-10 (core.irt_exact_information)."""
+    from core.irt_exact_information import information
     info=np.zeros(len(t))
-    for j in range(x.shape[1]):
-        info+=np.asarray(model.information(t[:,None],item_idx=j),float).ravel()*np.isfinite(x[:,j])
+    for j,column in enumerate(information(model,model.model_name,t).T):info+=column*np.isfinite(x[:,j])
     return info
 
 def _refine_gpcm(model,x,t,se):
@@ -54,7 +56,8 @@ def _refine_gpcm(model,x,t,se):
         if np.isfinite(h) and h>0:se[n]=1/np.sqrt(h)
     return t,se
 
-def person_scores(outcome,responses,*,method="EAP",identifiers=None):
+def person_scores(outcome,responses,*,method="EAP",identifiers=None,noninformative_mask_declared=False):
+    """Incomplete rows get EAPsum only if the caller declares the mask fixed and noninformative."""
     if method=="EAP":
         from core.irt_binary_persons import binary_person_abilities
         return binary_person_abilities(outcome,responses,identifiers)
@@ -76,7 +79,7 @@ def person_scores(outcome,responses,*,method="EAP",identifiers=None):
     ids=pd.Series(list(identifiers) if identifiers is not None else np.arange(1,len(x)+1))
     if len(ids)!=len(x) or ids.isna().any() or ids.duplicated().any():
         raise ValueError("Birey kimlikleri benzersiz ve satırlarla eşleşmelidir.")
-    if method=="EAPsum" and np.isnan(x).any():
+    if method=="EAPsum" and np.isnan(x).any() and noninformative_mask_declared is not True:
         raise ValueError("EAPsum için eksiksiz yanıt gerekir; farklı yöntem ikame edilmez.")
     count=np.isfinite(x).sum(1);rows=np.flatnonzero(count>0)
     theta=np.full(len(x),np.nan);uncertainty=theta.copy();residual=theta.copy()
@@ -85,14 +88,23 @@ def person_scores(outcome,responses,*,method="EAP",identifiers=None):
         import mirt
         xx=x[rows];api="ML" if method=="MLE" else method
         kwargs={"n_quadpts":241} if method=="EAPsum" else {"bounds":(-6.,6.)}
-        z=mirt.fscores(fit,xx,method=api,person_ids=ids.iloc[rows].tolist(),**kwargs)
-        t=np.asarray(z.theta,float).ravel().copy();se=np.asarray(z.standard_error,float).ravel().copy()
-        if t.shape!=(len(rows),) or se.shape!=t.shape or list(z.person_ids)!=ids.iloc[rows].tolist():
+        whole=np.isfinite(xx).all(1) if method=="EAPsum" else np.ones(len(rows),bool)
+        def native(level,**options):
+            t,se=np.full((2,len(rows)),np.nan);kept=[]
+            if whole.any():
+                z=mirt.fscores(fit,xx[whole],method=api,person_ids=ids.iloc[rows[whole]].tolist(),**options)
+                t[whole]=np.asarray(z.theta,float).ravel();se[whole]=np.asarray(z.standard_error,float).ravel();kept=list(z.person_ids)
+            if not whole.all():
+                from core.irt_masked_total import score_rows,STEPS
+                t[~whole],se[~whole]=score_rows(obj,outcome.model,xx[~whole],STEPS[level])
+            return t,se,kept
+        t,se,kept=native(0,**kwargs)
+        if t.shape!=(len(rows),) or se.shape!=t.shape or kept!=ids.iloc[rows[whole]].tolist():
             raise ValueError("Birey puanlama kimlik/satır sözleşmesi bozuldu.")
         good=np.isfinite(t);reason=np.full(len(rows),"Sonlu kestirim doğrulanamadı",object)
         if method=="EAPsum":
-            fine=mirt.fscores(fit,xx,method=api,n_quadpts=481)
-            delta=np.maximum(abs(t-np.asarray(fine.theta).ravel()),abs(se-np.asarray(fine.standard_error).ravel()))
+            ft,fse,_=native(1,n_quadpts=481)
+            delta=np.maximum(abs(t-ft),abs(se-fse))
             good&=delta<=1e-6;reason[delta>1e-6]="Posterior integrasyon denetimi geçmedi"
         else:
             if outcome.model=="GPCM" and method=="MAP":t,se=_refine_gpcm(obj,xx,t,se)
@@ -100,7 +112,7 @@ def person_scores(outcome,responses,*,method="EAP",identifiers=None):
             residual[rows]=audit["projected_score"]
             stationary=np.isfinite(audit["projected_score"])&(abs(audit["projected_score"])<=1e-5)&(audit["derivative_step_difference"]<=1e-6)
             good&=stationary;reason[~stationary]="Durağanlık denetimi geçmedi"
-            boundary=abs(t)>=6-1e-4;good&=~boundary;reason[boundary]="Arama sınırında; puan bastırıldı"
+            boundary=abs(t)>=BOUNDS[1]-WALL;good&=~boundary;reason[boundary]="Arama sınırında; puan bastırıldı"
             if method in ("MLE","WLE"):
                 info=_information(obj,xx,np.where(np.isfinite(t),t,0.))
                 with np.errstate(divide="ignore",invalid="ignore"):se=1/np.sqrt(info)
@@ -108,9 +120,22 @@ def person_scores(outcome,responses,*,method="EAP",identifiers=None):
             if method=="MLE" and outcome.model!="NRM":
                 total=np.nansum(xx,1);maximum=np.sum(np.where(np.isfinite(xx),cats-1,0),axis=1)
                 extreme=(total==0)|(total==maximum);good&=~extreme;reason[extreme]="Uç ordinal örüntü: sonlu MLE yok"
+        exact={}
+        if method!="EAPsum":
+            from core.irt_person_modes import without_floor
+            exact=without_floor(outcome,xx,t,method)      # the library floors category probabilities at 1e-10
+            for i,q in exact.items():
+                good[i]=(q["status"] in ("finite","certified","highest")
+                         and BOUNDS[0]+WALL < q["theta"] < BOUNDS[1]-WALL
+                         and np.isfinite(q["score"]) and abs(q["score"])<=1e-5)
+                if good[i]:t[i],se[i],residual[rows[i]]=q["theta"],q["SE"],q["score"]
+                elif not reason[i].startswith("Uç"):reason[i]="Kesin olabilirlikte arama sınırları içinde doğrulanmış çözüm yok; puan bastırıldı"
         valid_se=np.isfinite(se)&(se>0)
         theta[rows[good]]=t[good];uncertainty[rows[good&valid_se]]=se[good&valid_se]
-        status[rows]=np.where(good,np.where(valid_se,"Hesaplandı; maddelere koşullu","Puan hesaplandı; belirsizlik doğrulanamadı"),reason)
+        done=np.where(whole,"Hesaplandı; maddelere koşullu","Hesaplandı; gözlenen form toplamına koşullu")
+        done=done.astype(object)
+        done[list(exact)]="Hesaplandı; maddelere koşullu (olasılık tabanı olmadan)"
+        status[rows]=np.where(good,np.where(valid_se,done,"Puan hesaplandı; belirsizlik doğrulanamadı"),reason)
     terms={"MAP":"Ters log-posterior eğriliği; posterior SS/örnekleme SH değil",
            "MLE":"Gözlenen maddelerin beklenen Fisher bilgisine koşullu SH",
            "WLE":"Gözlenen maddelerin beklenen Fisher bilgisine koşullu SH; ağırlıklı eğrilik değil",
