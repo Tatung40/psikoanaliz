@@ -1694,5 +1694,53 @@
   "ui.b6e0737dd2e4": {
     "tr": "bu modeller bilgi ölçütü değeri küçük olsa bile önerilmez.",
     "en": "these models are not recommended even if their information criterion is small."
+  },
+  "ui.progress.0": {
+    "tr": "Model parametreleri kestiriliyor…",
+    "en": "Estimating model parameters…"
+  },
+  "ui.progress.1": {
+    "tr": "Çok gruplu modellerin parametreleri kestiriliyor…",
+    "en": "Estimating multigroup model parameters…"
+  },
+  "ui.progress.2": {
+    "tr": "Birey yetenek düzeyleri kestiriliyor…",
+    "en": "Estimating person ability levels…"
+  },
+  "ui.progress.3": {
+    "tr": "Varyans bileşenleri kestiriliyor…",
+    "en": "Estimating variance components…"
+  },
+  "ui.progress.4": {
+    "tr": "Güvenirlik katsayıları hesaplanıyor…",
+    "en": "Computing reliability coefficients…"
+  },
+  "ui.progress.5": {
+    "tr": "DIF istatistikleri hesaplanıyor…",
+    "en": "Computing DIF statistics…"
+  },
+  "ui.progress.6": {
+    "tr": "Standart hatalar bootstrap ile kestiriliyor…",
+    "en": "Estimating standard errors by bootstrap…"
+  },
+  "ui.progress.7": {
+    "tr": "Özdeğerler ve faktör yükleri hesaplanıyor…",
+    "en": "Computing eigenvalues and factor loadings…"
+  },
+  "ui.progress.8": {
+    "tr": "Model parametreleri, yerel bağımsızlık ve madde uyumu hesaplanıyor…",
+    "en": "Computing model parameters, local independence and item fit…"
+  },
+  "ui.progress.9": {
+    "tr": "Ek grafikler hazırlanıyor…",
+    "en": "Preparing additional charts…"
+  },
+  "ui.progress.10": {
+    "tr": "Dışa aktarma dosyaları hazırlanıyor…",
+    "en": "Preparing export files…"
+  },
+  "fmt.progress.0": {
+    "tr": "{0} modelinin parametreleri kestiriliyor…",
+    "en": "Estimating {0} model parameters…"
   }
 }

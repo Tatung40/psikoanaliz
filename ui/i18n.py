@@ -569,9 +569,35 @@ def _pyplot(raw, self_, values, tr):
         return raw(*([self_] if self_ is not None else []), **values)
 
 
+# What a progress message shows: the scientific operation, not the software or solver that carries it out. Views keep their
+# text; engine names and versions stay in the results, reports and reproducibility records.
+_MODEL = "Model parametreleri kestiriliyor…"
+_GROUPS = "Çok gruplu modellerin parametreleri kestiriliyor…"
+PROGRESS = {
+    "Python mirt kestirimi çalışıyor": _MODEL,
+    "Deneysel Python mirt kestirimi hesaplanıyor…": _MODEL,
+    "Gerçek Python mirt marjinal ML kestirimi": _MODEL,
+    "Deneysel SciPy genel CFA marjinal ML kestirimi": _MODEL,
+    "RaschPy kestirimi...": _MODEL,
+    "Çok kategorili model kalibre ediliyor": _MODEL,
+    "Rasch modeli kestiriliyor (MML)…": _MODEL,
+    "RSM kestiriliyor…": _MODEL,
+    "Gerçek Python mirt çok gruplu ML kestirimi": _GROUPS,
+    "GRM ortak çok gruplu modelleri kestiriliyor": _GROUPS,
+    "Kişi puanları hesaplanıyor": "Birey yetenek düzeyleri kestiriliyor…",
+    "G/D çalışmaları hesaplanıyor…": "Varyans bileşenleri kestiriliyor…",
+    "DIF hesaplanıyor…": "DIF istatistikleri hesaplanıyor…",
+    "Bootstrap yeniden kestirimleri...": "Standart hatalar bootstrap ile kestiriliyor…",
+    "Hesaplanıyor...": "Özdeğerler ve faktör yükleri hesaplanıyor…",
+    "Kestirim ve tanılar hesaplanıyor...": "Model parametreleri, yerel bağımsızlık ve madde uyumu hesaplanıyor…",
+    "Ek grafikler...": "Ek grafikler hazırlanıyor…",
+    "Hazırlanıyor...": "Dışa aktarma dosyaları hazırlanıyor…",
+}
+
+
 def _wrap_spinner(raw):
     def spinner(text="In progress...", *args, **kwargs):
-        return raw(translate(text), *args, **kwargs)
+        return raw(translate(PROGRESS.get(text, text)).rstrip(".… ") + "…", *args, **kwargs)
     spinner.__signature__ = inspect.signature(raw); setattr(spinner, _FLAG, True)
     return spinner
 

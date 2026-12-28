@@ -309,7 +309,8 @@ def render():
                 st.caption("Bu veri ve ayarlar için bu grupta uygun yöntem yok; puanlayıcı/birim sütunlarını veya ölçek düzeyini kontrol edin.")
     fp = hashlib.sha256(json.dumps([st.session_state.get("rr_source"), cfg, sorted(chosen)], default=str).encode()).hexdigest()
     if st.button("Seçili analizleri çalıştır", key="rr_run", type="primary", disabled=not chosen):
-        done, failed = _run_selected(chosen, data)
+        with st.spinner("Güvenirlik katsayıları hesaplanıyor…"):
+            done, failed = _run_selected(chosen, data)
         st.session_state["rr_results"] = {"fp": fp, "out": done, "failed": failed}
     saved = st.session_state.get("rr_results")
     if saved and saved["fp"] != fp:
