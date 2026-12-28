@@ -256,7 +256,7 @@ def test_dif_group_labels_translate_without_renaming_group_values(monkeypatch, l
         return label, tuple(map(format_func, options))
 
     wrapped = i18n._wrap(raw, "selectbox")
-    for key, source, shown in zip(("dc_ref", "dc_focal"), groups, titles):
+    for key, source, shown in zip(("dc_ref", "dc_focal", "b34_ref", "b34_foc"), groups * 2, titles * 2):
         assert wrapped(source, groups, key=key) == (shown, groups)
         assert wrapped(source, groups, key="uploaded_column") == (source, groups)
 
@@ -296,3 +296,49 @@ def test_uat_localizes_runtime_labels_without_changing_canonical_values(source, 
     assert translate(source, "en") == english
     assert translate(source, "tr") == source
     assert translate(source, "en", keep=frozenset({source})) == source
+
+
+def test_bold_chart_titles_reused_headings_and_table_heads_are_localized():
+    from core.test_statistics import compute_frequency_distribution
+    from ui.i18n import figure
+    from ui.charts import apply_academic_layout
+    import plotly.graph_objects as go
+    chart = apply_academic_layout(go.Figure(), "Madde Güçlük İndeksleri (p) Dağılımı", "Maddeler", "Güçlük İndeksi (p)")
+    assert figure(chart, "en", frozenset()).layout.title.text == "<b>Distribution of Item Difficulty Indices (p)</b>"
+    assert chart.layout.title.text == "<b>Madde Güçlük İndeksleri (p) Dağılımı</b>"
+    # Section headings become plain expander labels in the presentation layer.
+    for source in ("⚖️ KTK Düzeyinde Madde Güçlük Farkı (Δp) Taraması", "📊 Grup Puan Karşılaştırması (sınıf)"):
+        assert translate("#### " + source, "en") == "#### " + translate(source, "en")
+        assert translate(source, "en") != source and translate(source, "tr") == source
+    table = compute_frequency_distribution(pd.Series([1, 2, 2, 3]))
+    shown = frame(table, "en", frozenset())
+    assert {"Cumulative Frequency", "Cumulative Percent (%)", "Percentile Rank (PR)"} <= set(shown.columns)
+    assert "Kümülatif Frekans" in table.columns and (shown.to_numpy() == table.to_numpy()).all()
+
+
+def test_result_columns_assigned_in_the_application_have_catalog_entries():
+    """Column labels assigned after a table is built are not visible to the literal scan of tools/audit_i18n.py."""
+    import ast
+    from pathlib import Path
+    root, missing = Path(__file__).resolve().parents[1], {}
+    for path in [root / "app.py", *(root / "core").glob("*.py"), *(root / "ui").glob("*.py")]:
+        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+            if (isinstance(node, ast.Subscript) and isinstance(node.ctx, ast.Store) and isinstance(node.slice, ast.Constant)
+                    and isinstance(node.slice.value, str) and re.search("[çğıöşüÇĞİÖŞÜ]", node.slice.value)
+                    and translate(node.slice.value, "en") == node.slice.value):
+                missing[node.slice.value] = f"{path.name}:{node.lineno}"
+    assert not missing
+
+
+@pytest.mark.parametrize("bic", [(100, 101, 104), (120, 103, 100), (100, 109, 130)])
+@pytest.mark.parametrize("reason", ["yakınsamadı", "çalıştırılmadı", None])
+def test_model_comparison_paragraph_is_translated_completely(bic, reason):
+    from core.irt_model_comparison import MODELS, four_pl_gate, interpretation
+    reason = reason or four_pl_gate(300, 8, 3)[1]
+    for eligible in ((1, 1, 1, 0), (1, 1, 0, 0), (0, 0, 0, 0)):
+        rows = [dict(Model=m, eligible=bool(e), reason=reason, AIC=100. + 5 * k * (-1) ** k, BIC=float(b), k=8 * (k + 1), boundary=0)
+                for k, (m, e, b) in enumerate(zip(MODELS, eligible, (*bic, 140)))]
+        source = interpretation(rows)
+        shown = translate(source, "en")
+        assert not re.search("[çğıöşüÇĞİÖŞÜ]", shown), shown
+        assert re.findall(r"\d+\.\d\d", shown) == re.findall(r"\d+\.\d\d", source)
