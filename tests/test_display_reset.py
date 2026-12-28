@@ -43,10 +43,10 @@ def _run(tmp_path):
     return NOTICE in shown, [list(d.value.columns) for d in at.dataframe if "Yetenek (θ)" in d.value.columns][-1]
 
 
-def _redeploy():
+def _redeploy(monkeypatch):
     """The previous version showed every column; its modules are then dropped, as after a pull on the host."""
     old = importlib.import_module("ui.presentation")
-    old.clean_frame = lambda data, *args, **kwargs: data
+    monkeypatch.setattr(old, "clean_frame", lambda data, *args, **kwargs: data)  # undone: other tests share it
     for name in [n for n in sys.modules if n.split(".")[0] in (*project_modules.ROOTS, "display_headings")]:
         del sys.modules[name]
 
@@ -54,20 +54,20 @@ def _redeploy():
 def test_redeploy_applies_current_rules(tmp_path, restore_modules, monkeypatch):
     monkeypatch.chdir(ROOT)
     assert _run(tmp_path) == (True, ["Birey", "Yetenek (θ)"])
-    _redeploy()
+    _redeploy(monkeypatch)
     with monkeypatch.context() as patch:  # the reported failure: old rules stay, essential notices disappear
         patch.setattr(display_reset, "release", lambda: [])
         assert _run(tmp_path) == (False, ["Birey", "Yetenek (θ)", "Model"])
-    _redeploy()
+    _redeploy(monkeypatch)
     assert _run(tmp_path) == (True, ["Birey", "Yetenek (θ)"])
     assert display_reset.release() == []  # nothing to do while the version is unchanged
 
 
-def test_release_restores_streamlit_methods(restore_modules):
+def test_release_restores_streamlit_methods(restore_modules, monkeypatch):
     import streamlit as st
     from streamlit.delta_generator import DeltaGenerator
     importlib.import_module("ui.academic_word")._install()
-    _redeploy()
+    _redeploy(monkeypatch)
     names = display_reset.release()
     assert {"dataframe", "caption", "download_button", "selectbox", "spinner"} <= set(names)
     for name in names:
