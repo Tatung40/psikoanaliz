@@ -14,6 +14,8 @@ from display_reset import release as _release_display
 _release_display()  # no display rules of the previous version either
 from display_headings import install as _install_plain_headings
 _install_plain_headings()  # before the ui package: affects displayed headings only
+from r_runtime import ensure as _ensure_r_packages
+_ensure_r_packages()  # pinned R packages provided by the server itself; never started or chosen by a visitor
 
 import numpy as np
 import pandas as pd
@@ -1645,6 +1647,8 @@ elif selected_page == "MTK: Çok Yüzeyli Rasch (MFRM)":
     ready, reason = tam_available()
     if not ready:
         st.error("MFRM motoru kullanılamıyor: " + reason)
+        from ui.gtheory_runtime import render as show_r_state
+        show_r_state("TAM")
     else:
         from ui.mfrm_view import render as render_mfrm
         instrument_code_capture(globals())

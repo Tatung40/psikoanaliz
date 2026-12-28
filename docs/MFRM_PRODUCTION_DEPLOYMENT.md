@@ -28,3 +28,25 @@ This is a deployment *alternative*, not an automatic migration of the existing S
   Turkish explanation. No estimate is produced and no alternative estimator is used.
 - **Working path:** use the `Dockerfile` image, which builds TAM 4.3-25 and fails if `engine_available()` is false, or any
   host with R and TAM 4.3-25 installed. Live hosting status: **NOT VERIFIED.**
+
+## Server-side provisioning on Community Cloud (2026-12-28)
+
+This section supersedes the feasibility result above, which is kept as a record.
+
+- **Control.** `scripts/r_runtime.lock.json` fixes lme4 2.1-0, TAM 4.3-25 and their CRAN dependencies by version and
+  SHA-256 checksum, with the same versions as the container image. Only a change merged into the repository alters it.
+  R itself and its recommended packages come from the Debian release through `packages.txt`.
+- **Start.** On Community Cloud (`/mount/src`) the server starts `r_runtime.py` once, as a separate low-priority
+  process, when it finds that the locked packages are missing. Pages show the state only. Visitors cannot start, choose
+  or change an installation.
+- **Acceptance.** A package group is used only after every checksum and version matches and the unchanged production
+  bridge has analysed its fixture. Until then the analyses refuse, without a substitute estimator.
+- **Persistence.** The packages stay on the host's disk across in-place updates and process restarts. A rebuilt host
+  starts with an empty disk and provisions the same versions again. An interrupted or damaged build is discarded.
+  After three failed attempts, at least 15 minutes apart, the server stops trying; a rebuild or a corrected lock file
+  starts afresh.
+- **Administrator.** On another host run `python r_runtime.py` under the service account. The environment variable
+  `PSIKOANALIZ_R_RUNTIME` enables (`1`) or disables (`0`) automatic provisioning. The log is
+  `~/.local/share/psikoanaliz-r/install.log`.
+- **Verification.** `.github/workflows/mfrm-free-tam-trial.yml` repeats the host's steps on Debian trixie as an
+  unprivileged user, kills the first build, and checks the recovered engines against the independent mfrmr reference.

@@ -1,13 +1,10 @@
 name: Free-hosting R engine trial (TAM and lme4)
 # Emulates the free Streamlit Community Cloud path: Debian trixie, apt packages from packages.txt, a non-root app user
-# and the install commands of the MFRM and G-theory pages, then both engines end to end. This does not deploy or touch
-# any hosted app.
+# and the server's own provisioning of the locked R packages (r_runtime.py), including recovery from a killed build,
+# then both engines end to end. This does not deploy or touch any hosted app.
 on:
-  push:
-    branches: [fix/mfrm-streamlit-free-r-tam-trial, fix/mfrm-cloud-install-lock]
-    paths: [packages.txt, ui/mfrm_view.py, tools/mfrm_free_trial.py, .github/workflows/mfrm-free-tam-trial.yml, core/mfrm.py, scripts/mfrm_tam.R]
   pull_request:
-    paths: [packages.txt, ui/gtheory_runtime.py, scripts/gtheory_reml.R, core/mfrm.py, scripts/mfrm_tam.R, .github/workflows/mfrm-free-tam-trial.yml]
+    paths: [packages.txt, r_runtime.py, scripts/r_runtime.lock.json, tests/test_r_runtime.py, scripts/gtheory_reml.R, core/mfrm.py, scripts/mfrm_tam.R, .github/workflows/mfrm-free-tam-trial.yml]
 permissions: {contents: read}
 jobs:
   trial:
@@ -26,20 +23,22 @@ jobs:
         run: |
           useradd -m appuser && chown -R appuser "$GITHUB_WORKSPACE"
           su appuser -c "python3 -m venv /home/appuser/venv && /home/appuser/venv/bin/pip install -q -r $GITHUB_WORKSPACE/requirements.txt pytest"
-      - name: Button install command as appuser (TAM 4.3-25 into the per-user library)
-        run: su appuser -c "cd $GITHUB_WORKSPACE && /home/appuser/venv/bin/python tools/mfrm_free_trial.py /tmp/trial_report.json"
-      - name: Three MFRM examples end to end with the real engine (appuser)
-        if: always()
-        run: su appuser -c "cd $GITHUB_WORKSPACE && REQUIRE_MFRM_R=1 /home/appuser/venv/bin/python -m pytest -q tests/test_mfrm.py -k 'three_examples or live_tam or always_visible' -p no:cacheprovider --basetemp=/tmp/mfrm-trial"
-      - name: G-theory install command as appuser (lme4 2.1-0) and the REML bridge
+      - name: Provisioning as the server starts it, killed half-way and recovered (appuser)
         run: |
-          su appuser -c "cd $GITHUB_WORKSPACE && /home/appuser/venv/bin/python -c 'from ui import gtheory_runtime as G; r = G.install(); print(r); assert r[0] == \"ok\" and G.installed()'"
-          su appuser -c "cd $GITHUB_WORKSPACE && /home/appuser/venv/bin/python -m pytest -q tests/test_gtheory_runtime.py tests/test_gtheory_advanced.py -p no:cacheprovider --basetemp=/tmp/gt-trial"
-      - name: Report
-        if: always()
-        run: cat /tmp/trial_report.json || true
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
-        with:
-          name: mfrm-free-trial
-          path: /tmp/trial_report.json
+          cat > /tmp/provision.sh <<'SH'
+          set -eu
+          cd "$GITHUB_WORKSPACE"; py=/home/appuser/venv/bin/python; log=$HOME/.local/share/psikoanaliz-r/install.log
+          $py -c 'import r_runtime as R; R.ensure()'
+          sleep 60; pkill -9 -u appuser -f r_runtime.py; pkill -9 -u appuser -f 'R CMD INSTALL|exec/R' || true
+          $py -c 'import r_runtime as R; assert not R.library("lme4") and R._attempt("lme4")["attempts"] == 1; R.PAUSE = 0; R.ensure()'
+          sleep 5
+          while $py -c 'import r_runtime as R, sys; sys.exit(not R._running())'; do sleep 15; done
+          cat "$log"
+          $py -c 'import r_runtime as R, os; assert not R.activate(); print(os.environ["R_LIBS"])' > /tmp/r_libs
+          SH
+          chmod 644 /tmp/provision.sh
+          su appuser -c "export PSIKOANALIZ_R_RUNTIME=1 GITHUB_WORKSPACE=$GITHUB_WORKSPACE; bash /tmp/provision.sh"
+      - name: Three MFRM examples against the independent mfrmr reference with the real engine (appuser)
+        run: su appuser -c "cd $GITHUB_WORKSPACE && R_LIBS=$(cat /tmp/r_libs) REQUIRE_MFRM_R=1 /home/appuser/venv/bin/python -m pytest -q tests/test_mfrm.py -k 'three_examples or live_tam or always_visible' -p no:cacheprovider --basetemp=/tmp/mfrm-trial"
+      - name: G-theory REML bridge and provisioning rules (appuser)
+        run: su appuser -c "cd $GITHUB_WORKSPACE && R_LIBS=$(cat /tmp/r_libs) /home/appuser/venv/bin/python -m pytest -q tests/test_r_runtime.py tests/test_gtheory_advanced.py -p no:cacheprovider --basetemp=/tmp/gt-trial"

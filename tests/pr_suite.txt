@@ -199,3 +199,4 @@ tests/test_irt_recovery.py
 tests/test_irt_natural.py
 tests/test_irt_recovery_contract.py
 tests/test_progress_messages.py
+tests/test_r_runtime.py

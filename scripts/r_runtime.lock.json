@@ -1,0 +1,24 @@
+{
+ "source": "https://cloud.r-project.org/src/contrib",
+ "groups": {
+  "lme4": [
+   {"package": "Rcpp", "version": "1.1.2", "sha256": "2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3"},
+   {"package": "RcppEigen", "version": "0.5.0.1-1", "sha256": "971de52a7c117689a7eaa32d6b0681c270ed5872da15c65ff177cf251ce77126"},
+   {"package": "minqa", "version": "1.2.8", "sha256": "5941e4b9b01978fc6d9fe24e6ca60cca66883fe9fa6ff3cbfa32aa1ac9db5467"},
+   {"package": "nloptr", "version": "2.2.1", "sha256": "76ba40750b475c8b1ad6a86c9e05f0c1746af16d965235ff9293953920aed7f4"},
+   {"package": "rbibutils", "version": "2.4.1", "sha256": "da313d920a0f35ffdf30a54929ba8904b2b5a0d7f11a519db8674148129c8f32"},
+   {"package": "Rdpack", "version": "2.6.6", "sha256": "b4e19d22bd5a2ec79cdb08ba209e79c66ea16dbc2fd2e7db8bca46412651cbdb"},
+   {"package": "reformulas", "version": "0.4.4", "sha256": "6a76d85eb4e19325aef87510180175f8cd7b5904a7075c89aff073765529e2f7"},
+   {"package": "jsonlite", "version": "2.1.0", "sha256": "342412ae7b52c6695d5f94333113439475b334cf9b51b2572bc7547a16f44e29"},
+   {"package": "lme4", "version": "2.1-0", "sha256": "361d6eba45826b6ff4972eac57d400c4c7198506430418217af693adedd54b4b"}
+  ],
+  "TAM": [
+   {"package": "RcppArmadillo", "version": "15.8.1-1", "sha256": "f813f89858a39a73b18410c73e9679408d584490d8a2335d51bb5c6f380f5a2d"},
+   {"package": "mvtnorm", "version": "1.5-0", "sha256": "f3848f7d85ddfbe2f53687ac0232e943812236f80901a99098496d644c8604d0"},
+   {"package": "admisc", "version": "0.43", "sha256": "b74c355cbbfc158340bddff723f6454323eb53d20b89e8654be985fade8b4c8e"},
+   {"package": "polycor", "version": "0.8-2", "sha256": "618e9548f5a63b8487a5aa62d5b9bab8c7e845c693a04986608dcf03f6951f5a"},
+   {"package": "CDM", "version": "8.3-14", "sha256": "1faec752a3547257649b420c9d0c6d1df28042ee061366ab9ce9991d7278a7a0"},
+   {"package": "TAM", "version": "4.3-25", "sha256": "27e29714741b80ebe8c8dc412ca3751143583c7f4960300367db44bf697fc7ac"}
+  ]
+ }
+}

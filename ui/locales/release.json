@@ -1742,5 +1742,13 @@
   "fmt.progress.0": {
     "tr": "{0} modelinin parametreleri kestiriliyor…",
     "en": "Estimating {0} model parameters…"
+  },
+  "ui.rruntime.0": {
+    "tr": "Sunucudaki sabitlenmiş R paketleri hazırlanamadı. Analiz, yönetici sorunu giderene kadar kapalıdır.",
+    "en": "The pinned R packages could not be prepared on this server. The analysis stays closed until the administrator resolves the problem."
+  },
+  "ui.rruntime.1": {
+    "tr": "Sunucu, sabitlenmiş R paketlerini hazırlıyor. Bu analiz birkaç dakika sonra kullanılabilir; sayfayı daha sonra yenileyin.",
+    "en": "The server is preparing the pinned R packages. This analysis will be available in a few minutes; refresh the page later."
   }
 }
