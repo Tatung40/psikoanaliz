@@ -826,5 +826,869 @@
   "fmt.exacteap.0": {
     "tr": "{0} kişinin EAP puanı tabansız yamuk kuralıyla hesaplandı; sabit düğümlü değer 1e-6'dan fazla sapıyordu.",
     "en": "EAP scores of {0} persons were computed with the trapezoidal rule without a probability floor; the fixed-node value was off by more than 1e-6."
+  },
+  "ui.uat.0": {
+    "tr": "Kategorik Uyum",
+    "en": "Categorical Agreement"
+  },
+  "ui.uat.1": {
+    "tr": "5. Kategorik Uyum",
+    "en": "5. Categorical Agreement"
+  },
+  "ui.uat.2": {
+    "tr": "Desen",
+    "en": "Design"
+  },
+  "ui.uat.3": {
+    "tr": "Uzun",
+    "en": "Long"
+  },
+  "ui.uat.4": {
+    "tr": "Lojistik regresyon",
+    "en": "Logistic regression"
+  },
+  "ui.uat.5": {
+    "tr": "Gözlenen Puan DIF",
+    "en": "Observed-score DIF"
+  },
+  "ui.uat.6": {
+    "tr": "eksik yok (tam çiftler)",
+    "en": "no missing values (complete pairs)"
+  },
+  "ui.uat.7": {
+    "tr": "eksik yok",
+    "en": "no missing values"
+  },
+  "ui.uat.8": {
+    "tr": "wide veya kategori-sıklık",
+    "en": "wide or category-frequency"
+  },
+  "ui.uat.9": {
+    "tr": "eksik yok; her birimde aynı puanlayıcı sayısı",
+    "en": "no missing values; same number of raters per unit"
+  },
+  "ui.uat.10": {
+    "tr": "R lme4 2.1-0 ve jsonlite gereklidir; otomatik paket kurulmaz.",
+    "en": "R lme4 2.1-0 and jsonlite are required; packages are not installed automatically."
+  },
+  "fmt.uat.0": {
+    "tr": "{0} ({1}) = {2}; {3} birim ve {4} puanlayıcı.",
+    "en": "{0} ({1}) = {2}; {3} units and {4} raters."
+  },
+  "fmt.uat.1": {
+    "tr": "%95 GA [{0}, {1}].",
+    "en": "95% CI [{0}, {1}]."
+  },
+  "fmt.uat.2": {
+    "tr": "{0} ({1}) = {2}; {3} birim ve {4} puanlayıcı. %95 GA [{5}, {6}].",
+    "en": "{0} ({1}) = {2}; {3} units and {4} raters. 95% CI [{5}, {6}]."
+  },
+  "ui.uat.11": {
+    "tr": "Gözlenen Puan DIF Academic Report",
+    "en": "Observed-score DIF Academic Report"
+  },
+  "ui.6668b82f683b": {
+    "tr": "Aralık durumu",
+    "en": "Interval status"
+  },
+  "ui.6b36b33c1482": {
+    "tr": "Aralık notu",
+    "en": "Interval note"
+  },
+  "ui.b8daeab0239f": {
+    "tr": "Artık korelasyon (1F)",
+    "en": "Residual correlation (1F)"
+  },
+  "ui.3d729df3cec7": {
+    "tr": "B (başarılı)",
+    "en": "B (successful)"
+  },
+  "ui.9a92a93913fd": {
+    "tr": "Bağımsızlık koşulu",
+    "en": "Independence condition"
+  },
+  "ui.4b18f753bbd3": {
+    "tr": "Bootstrap kritik değerini aşar",
+    "en": "Exceeds bootstrap critical value"
+  },
+  "ui.57f84f436332": {
+    "tr": "DIF (düzeltilmiş p < alpha)",
+    "en": "DIF (adjusted p < alpha)"
+  },
+  "ui.8873896049ce": {
+    "tr": "DIF türü",
+    "en": "DIF type"
+  },
+  "ui.e3df819b012d": {
+    "tr": "Doğrulama kapsamı",
+    "en": "Validation scope"
+  },
+  "ui.7db4b7edb314": {
+    "tr": "En küçük AIC",
+    "en": "Smallest AIC"
+  },
+  "ui.4d35fc3625a2": {
+    "tr": "En küçük BIC",
+    "en": "Smallest BIC"
+  },
+  "ui.527ce837b2e4": {
+    "tr": "Etkileşim LR",
+    "en": "Interaction LR"
+  },
+  "ui.80554466ea58": {
+    "tr": "Eşleştirmede",
+    "en": "In matching set"
+  },
+  "ui.36d2300ab59c": {
+    "tr": "Gözlenen_kovaryans",
+    "en": "Observed_covariance"
+  },
+  "ui.4a01bd47854e": {
+    "tr": "Güven kümesi boş",
+    "en": "Confidence set empty"
+  },
+  "ui.779c7177e97a": {
+    "tr": "Karar",
+    "en": "Decision"
+  },
+  "ui.41caba4b461f": {
+    "tr": "Katsayılar",
+    "en": "Coefficients"
+  },
+  "ui.e1285dc4a864": {
+    "tr": "Kesişim θ*",
+    "en": "Crossing θ*"
+  },
+  "ui.6be383cf3492": {
+    "tr": "Klasik ML model seçimi",
+    "en": "Classical ML model selection"
+  },
+  "ui.a0dfbd90ab61": {
+    "tr": "Kümülatif Frekans",
+    "en": "Cumulative Frequency"
+  },
+  "ui.12e34fe58f3a": {
+    "tr": "Kümülatif Yüzde (%)",
+    "en": "Cumulative Percent (%)"
+  },
+  "ui.297577536e95": {
+    "tr": "Küresel referans kapsamı",
+    "en": "Global reference scope"
+  },
+  "ui.de05a23f0d6b": {
+    "tr": "Küresel seed",
+    "en": "Global seed"
+  },
+  "ui.64603ecfa61b": {
+    "tr": "MML eğrilik SS",
+    "en": "MML curvature SD"
+  },
+  "ui.4c2deb193984": {
+    "tr": "Madde önseli",
+    "en": "Item prior"
+  },
+  "ui.e3d8d0de4c93": {
+    "tr": "Posterior aralık türü",
+    "en": "Posterior interval type"
+  },
+  "ui.726c81763be2": {
+    "tr": "Puan durumu",
+    "en": "Score status"
+  },
+  "ui.bca7401b2063": {
+    "tr": "Puan türü",
+    "en": "Score type"
+  },
+  "ui.a404bc320dcc": {
+    "tr": "Puanlayıcı hücreleri (bootstrap SE/GA)",
+    "en": "Rater cells (bootstrap SE/CI)"
+  },
+  "ui.c07b954ebfdc": {
+    "tr": "Sentetik ağırlık",
+    "en": "Synthetic weight"
+  },
+  "ui.311ff2a857b2": {
+    "tr": "Skor aralık türü",
+    "en": "Score interval type"
+  },
+  "ui.f5a6ad142d93": {
+    "tr": "Sınırdaki parametre",
+    "en": "Boundary parameter"
+  },
+  "ui.86e8f7f954ce": {
+    "tr": "Toplam",
+    "en": "Total"
+  },
+  "ui.b06a64c7023d": {
+    "tr": "Uyum ölçütü yorumu",
+    "en": "Fit criterion interpretation"
+  },
+  "ui.c59a53f7ddbf": {
+    "tr": "Yakınsamaİzi",
+    "en": "ConvergenceTrace"
+  },
+  "ui.565cfa045894": {
+    "tr": "Yüzdelik Sıra (PR)",
+    "en": "Percentile Rank (PR)"
+  },
+  "ui.507501c0878c": {
+    "tr": "p_açıklaması",
+    "en": "p_explanation"
+  },
+  "ui.600635c747f5": {
+    "tr": "Örüntüler",
+    "en": "Patterns"
+  },
+  "ui.08a24723d591": {
+    "tr": "Uygula",
+    "en": "Apply"
+  },
+  "ui.626256eaa2b7": {
+    "tr": "Doluluk %",
+    "en": "Completeness %"
+  },
+  "ui.1f3207978f79": {
+    "tr": "Mutlak Fark",
+    "en": "Absolute Difference"
+  },
+  "ui.41c1ceee55b0": {
+    "tr": "Cronbach Alfa (α)",
+    "en": "Cronbach's Alpha (α)"
+  },
+  "ui.e8af1ba5b6ff": {
+    "tr": "Eksik",
+    "en": "Missing"
+  },
+  "ui.4fae15899d7e": {
+    "tr": "(Eksik)",
+    "en": "(Missing)"
+  },
+  "ui.21ddb4f5a6ab": {
+    "tr": "Frekans",
+    "en": "Frequency"
+  },
+  "ui.b0e05508a6ce": {
+    "tr": "Frekans (f)",
+    "en": "Frequency (f)"
+  },
+  "ui.0feedadb3f5f": {
+    "tr": "Frekans (n)",
+    "en": "Frequency (n)"
+  },
+  "ui.69ca01341eb8": {
+    "tr": "Fark (Δp = p_ref - p_foc)",
+    "en": "Difference (Δp = p_ref - p_foc)"
+  },
+  "ui.37852b0eee39": {
+    "tr": "Fark (1. − 2.)",
+    "en": "Difference (1st − 2nd)"
+  },
+  "ui.127331f6c4ae": {
+    "tr": "Frekans kestirimi",
+    "en": "Frequency estimation"
+  },
+  "ui.7c6042452172": {
+    "tr": "Ham varyans",
+    "en": "Raw variance"
+  },
+  "ui.05516aa8bd9b": {
+    "tr": "Karma format (3PL + GPCM)",
+    "en": "Mixed format (3PL + GPCM)"
+  },
+  "ui.0e9c8e9428ca": {
+    "tr": "Kategori kodu",
+    "en": "Category code"
+  },
+  "ui.57c00eb35a11": {
+    "tr": "Korelasyon",
+    "en": "Correlation"
+  },
+  "ui.68d5b600b2df": {
+    "tr": "Korelasyon (r)",
+    "en": "Correlation (r)"
+  },
+  "ui.06243b286d43": {
+    "tr": "tetrachoric korelasyon",
+    "en": "tetrachoric correlation"
+  },
+  "ui.a0504d249b15": {
+    "tr": "pearson korelasyon",
+    "en": "pearson correlation"
+  },
+  "ui.6e3ed73c1d3b": {
+    "tr": "polychoric korelasyon",
+    "en": "polychoric correlation"
+  },
+  "ui.9b3c235132d9": {
+    "tr": "Tetrachoric korelasyon",
+    "en": "Tetrachoric correlation"
+  },
+  "ui.07d13eb71656": {
+    "tr": "Medyan",
+    "en": "Median"
+  },
+  "ui.d1a8ad531124": {
+    "tr": "Medyan (Ortanca)",
+    "en": "Median"
+  },
+  "ui.e6b81cb9ab09": {
+    "tr": "Metrik",
+    "en": "Metric"
+  },
+  "ui.a970d738259f": {
+    "tr": "Model beklenen",
+    "en": "Model-expected"
+  },
+  "ui.74fdb8590e77": {
+    "tr": "Odak − referans",
+    "en": "Focal − reference"
+  },
+  "ui.b286dedc53bd": {
+    "tr": "Odak lehine",
+    "en": "Favors focal"
+  },
+  "ui.3eb491cfc8c9": {
+    "tr": "Referans lehine",
+    "en": "Favors reference"
+  },
+  "ui.1838629ae147": {
+    "tr": "Reddedilmedi",
+    "en": "Not rejected"
+  },
+  "ui.6ab6dc7ec62e": {
+    "tr": "Reddedildi",
+    "en": "Rejected"
+  },
+  "ui.5f242021d70c": {
+    "tr": "Oran",
+    "en": "Proportion"
+  },
+  "ui.074acf620e9a": {
+    "tr": "Raporlar",
+    "en": "Reports"
+  },
+  "ui.c33594abd607": {
+    "tr": "Referans (temel) form",
+    "en": "Reference (base) form"
+  },
+  "ui.7faf16784e50": {
+    "tr": "Standart Sapma",
+    "en": "Standard Deviation"
+  },
+  "ui.388c62cad879": {
+    "tr": "Standart Sapma (s)",
+    "en": "Standard Deviation (s)"
+  },
+  "ui.892316dadab1": {
+    "tr": "Taban Etkisi (Floor %)",
+    "en": "Floor Effect (%)"
+  },
+  "ui.51852f0421af": {
+    "tr": "Tavan Etkisi (Ceiling %)",
+    "en": "Ceiling Effect (%)"
+  },
+  "ui.3a64053094d6": {
+    "tr": "Tek boyutluluk",
+    "en": "Unidimensionality"
+  },
+  "ui.5da57b457b37": {
+    "tr": "Tekrar",
+    "en": "Replication"
+  },
+  "ui.e10cd9b63ff4": {
+    "tr": "Test bilgi fonksiyonu (TIF)",
+    "en": "Test information function (TIF)"
+  },
+  "ui.7ba9d6e5eea6": {
+    "tr": "Varyans",
+    "en": "Variance"
+  },
+  "ui.cb7396adae36": {
+    "tr": "Yorum",
+    "en": "Interpretation"
+  },
+  "ui.2f6f335437dd": {
+    "tr": "Maksimum",
+    "en": "Maximum"
+  },
+  "ui.a6ddfd399dc6": {
+    "tr": "1,96 × SEM",
+    "en": "1.96 × SEM"
+  },
+  "ui.085f92cd3beb": {
+    "tr": "Φ (mutlak)",
+    "en": "Φ (absolute)"
+  },
+  "ui.1090cde066bf": {
+    "tr": "lnOR %95 alt",
+    "en": "lnOR 95% lower"
+  },
+  "ui.b29842f3a989": {
+    "tr": "lnOR %95 üst",
+    "en": "lnOR 95% upper"
+  },
+  "ui.7d11209ad161": {
+    "tr": "r_pbis (Kalan)",
+    "en": "r_pbis (Rest)"
+  },
+  "ui.95a9360dfafd": {
+    "tr": "$$D = p_{üst} - p_{alt}$$",
+    "en": "$$D = p_{upper} - p_{lower}$$"
+  },
+  "ui.d28eaaf099d7": {
+    "tr": "$$X_{kalan} = X_{toplam} - X_i$$",
+    "en": "$$X_{rest} = X_{total} - X_i$$"
+  },
+  "ui.b9f6f4048a4e": {
+    "tr": "$$r_{ir} = \\frac{\\text{Cov}(X_i, X_{kalan})}{s_i \\cdot s_{kalan}}$$",
+    "en": "$$r_{ir} = \\frac{\\text{Cov}(X_i, X_{rest})}{s_i \\cdot s_{rest}}$$"
+  },
+  "ui.1640e71d98be": {
+    "tr": "Puanlama & Veri Hazırlama Academic Report",
+    "en": "Scoring & Data Preparation Academic Report"
+  },
+  "ui.4bbb8ee070d5": {
+    "tr": "Güvenirlik & Ölçme Hatası Academic Report",
+    "en": "Reliability & Measurement Error Academic Report"
+  },
+  "ui.d06dd24bbcc5": {
+    "tr": "Grup Bazlı Analizler Academic Report",
+    "en": "Group-Based Analyses Academic Report"
+  },
+  "ui.5ebc226f6027": {
+    "tr": "Varsayım Denetimi Academic Report",
+    "en": "Assumption Check Academic Report"
+  },
+  "ui.29e2982f6ce4": {
+    "tr": "Çok Kategorili B14 Academic Report",
+    "en": "Polytomous B14 Academic Report"
+  },
+  "ui.633d3eb8e7b5": {
+    "tr": "Çok Kategorili Formel DIF Academic Report",
+    "en": "Polytomous Formal DIF Academic Report"
+  },
+  "ui.bbfe1a72a859": {
+    "tr": "Çok Modelli DIF Taraması Academic Report",
+    "en": "Multi-Model DIF Screening Academic Report"
+  },
+  "fmt.2dfb8e9a19d8": {
+    "tr": "Mevcut Alfa = {0}",
+    "en": "Current Alpha = {0}"
+  },
+  "fmt.ae33f8296eff": {
+    "tr": "Ort = {0}",
+    "en": "Mean = {0}"
+  },
+  "fmt.105ba61bf20b": {
+    "tr": "Odak ({0}) p",
+    "en": "Focal ({0}) p"
+  },
+  "fmt.af272a1e592d": {
+    "tr": "Referans ({0}) p",
+    "en": "Reference ({0}) p"
+  },
+  "fmt.c4fb4608b257": {
+    "tr": "Standart mod: max_iter={0}",
+    "en": "Standard mode: max_iter={0}"
+  },
+  "ui.983d544e867b": {
+    "tr": "Boyut",
+    "en": "Dimension"
+  },
+  "ui.13f489102c8f": {
+    "tr": "Modeller iç içe yapıdadır: 1PL tüm maddelerde ortak (a = 1) ayırt edicilik, 2PL maddeye göre değişen ayırt edicilik, 3PL ek olarak alt asimptot (şans) parametresi ve 4PL alt ve üst asimptot parametreleri içerir.",
+    "en": "The models are nested: the 1PL has a common discrimination for all items (a = 1), the 2PL an item-specific discrimination, the 3PL additionally a lower-asymptote (guessing) parameter and the 4PL lower- and upper-asymptote parameters."
+  },
+  "ui.a5fd4d719367": {
+    "tr": "nominal / sıralı",
+    "en": "nominal / ordinal"
+  },
+  "ui.ba31a4bb7e89": {
+    "tr": "nominal (ikili)",
+    "en": "nominal (binary)"
+  },
+  "ui.fc34e1f57a27": {
+    "tr": "eksik izinli",
+    "en": "missing values allowed"
+  },
+  "ui.ee229fa5935c": {
+    "tr": "eksik izinli (en az iki puanı olan birimler)",
+    "en": "missing values allowed (units with at least two ratings)"
+  },
+  "ui.a3bb7a0bb61d": {
+    "tr": "eksik izinli; puanlar > 0",
+    "en": "missing values allowed; ratings > 0"
+  },
+  "ui.53b2df79db9d": {
+    "tr": "wide (eksik izinli)",
+    "en": "wide (missing values allowed)"
+  },
+  "ui.792bef718f10": {
+    "tr": "wide (eşleşmiş nicel ölçümler)",
+    "en": "wide (paired quantitative measurements)"
+  },
+  "ui.1c9bab24365a": {
+    "tr": "wide (satır = sıralanan nesne)",
+    "en": "wide (row = ranked object)"
+  },
+  "ui.462ffe3701f9": {
+    "tr": "wide (tam çapraz)",
+    "en": "wide (fully crossed)"
+  },
+  "ui.7d796ca159db": {
+    "tr": "wide (tam çapraz, eksiksiz)",
+    "en": "wide (fully crossed, complete)"
+  },
+  "ui.b8d866724ed5": {
+    "tr": "≥2 (aynı puanlayıcılar)",
+    "en": "≥2 (same raters)"
+  },
+  "ui.75d6c81729db": {
+    "tr": "≥2 (birim başına sabit sayı)",
+    "en": "≥2 (constant number per unit)"
+  },
+  "ui.34551ae82596": {
+    "tr": "McDonald Omega — ham toplam (ω_t)",
+    "en": "McDonald Omega — raw total (ω_t)"
+  },
+  "ui.5137e280a0d4": {
+    "tr": "3PL/4PL ve yakınsamayan kestirimlerde p/karar kapalıdır.",
+    "en": "p values and decisions are disabled for the 3PL/4PL and for nonconverged estimates."
+  },
+  "ui.13511454fcbd": {
+    "tr": "Tamamlandı — 3PL büyüklük çalışmasında ölçüt karşılanmadı (≤ .075); p değeri kapalıdır.",
+    "en": "Completed — criterion not met in the 3PL size study (≤ .075); p value disabled."
+  },
+  "ui.21ab5b2c345e": {
+    "tr": "KRİTİK SORUN",
+    "en": "CRITICAL ISSUE"
+  },
+  "ui.91b840aebee2": {
+    "tr": "SEM hata marjı tek başına kapsama doğrulaması değildir.",
+    "en": "The SEM error margin alone does not validate coverage."
+  },
+  "ui.5241d2b59a2f": {
+    "tr": "Feldt model varsayımları sağlanmadan genel kapsama iddiası yoktur.",
+    "en": "No general coverage claim is made unless the Feldt model assumptions hold."
+  },
+  "ui.eb62e940953b": {
+    "tr": "Bifaktör",
+    "en": "Bifactor"
+  },
+  "ui.91259c274c9e": {
+    "tr": "Keşfedici",
+    "en": "Exploratory"
+  },
+  "ui.ba4bd95a3db3": {
+    "tr": "Durağanlık",
+    "en": "Stationarity"
+  },
+  "ui.cfdbb71f1265": {
+    "tr": "kanıt kaydı yok",
+    "en": "no evidence record"
+  },
+  "ui.d4bbc3b33ebe": {
+    "tr": "eşik çıkarımı",
+    "en": "threshold inference"
+  },
+  "ui.3ba7478a64bd": {
+    "tr": "parametre çıkarımı",
+    "en": "parameter inference"
+  },
+  "ui.98d7b166a73f": {
+    "tr": "TERS ÇALIŞIYOR",
+    "en": "REVERSED"
+  },
+  "ui.0f5efc785e80": {
+    "tr": "tablodaki yöntem tanımı",
+    "en": "method defined in the table"
+  },
+  "ui.3e01af4a95df": {
+    "tr": "mevcut yöntem profili",
+    "en": "current method profile"
+  },
+  "ui.cdba346cae28": {
+    "tr": "NRM: eta_c=A_c*theta+D_c; referans kategori eta_0=0. Kaynak/bağımsız doğrulama ayrıntıları POLYTOMOUS_DIF_VALIDATION.md dosyasındadır.",
+    "en": "NRM: eta_c=A_c*theta+D_c; reference category eta_0=0. Source and independent validation details are in POLYTOMOUS_DIF_VALIDATION.md."
+  },
+  "ui.7916c8f0474b": {
+    "tr": "Bağlantı",
+    "en": "Linking"
+  },
+  "ui.66912cb53bd9": {
+    "tr": "Dönüşüm",
+    "en": "Transformation"
+  },
+  "ui.bb7fa5bf893d": {
+    "tr": "Eşzamanlı",
+    "en": "Concurrent"
+  },
+  "ui.7dff13dc151d": {
+    "tr": "SEE LIMITED / kayıtlı pozitif ortak frekans profili",
+    "en": "SEE LIMITED / registered positive joint-frequency profile"
+  },
+  "ui.ab95e106cbf6": {
+    "tr": "Kişi quadrature denetimi geçmedi: GH241",
+    "en": "Person quadrature check failed: GH241"
+  },
+  "ui.2b2869725d1a": {
+    "tr": "Uyarılar",
+    "en": "Warnings"
+  },
+  "ui.15202f029d17": {
+    "tr": "Madde SH/GA/p ve biçimsel uyum/LR çıkarımı kapalıdır.",
+    "en": "Item SE/CI/p and formal fit/LR inference are disabled."
+  },
+  "ui.64404f589042": {
+    "tr": "GA/p ve biçimsel uyum/LR çıkarımı kapalıdır; ortak bilgi eğrilik SS yalnız belirtilen sınırlı sayısal profilde açıktır.",
+    "en": "CI/p and formal fit/LR inference are disabled; the joint-information curvature SD is available only in the stated limited numerical profile."
+  },
+  "ui.8c42a5eb882f": {
+    "tr": "Parametre SH/GA/p, global veya madde uyumu çıkarımı ve biçimsel karşılaştırma kapalıdır.",
+    "en": "Parameter SE/CI/p, global or item-fit inference and formal comparison are disabled."
+  },
+  "ui.a4e139f023d6": {
+    "tr": "GA/p, global veya madde uyumu çıkarımı ve biçimsel karşılaştırma kapalıdır.",
+    "en": "CI/p, global or item-fit inference and formal comparison are disabled."
+  },
+  "fmt.cd9158f023b8": {
+    "tr": "{0} ({1} sınır kestirimi)",
+    "en": "{0} ({1} boundary estimates)"
+  },
+  "ui.e0484424d7f5": {
+    "tr": "Uygun",
+    "en": "Eligible"
+  },
+  "ui.0059bfc57922": {
+    "tr": "Alan",
+    "en": "Field"
+  },
+  "ui.bf4df839da01": {
+    "tr": "Analize devam edilebilir.",
+    "en": "The analysis can proceed."
+  },
+  "ui.1123d4578fb0": {
+    "tr": "Beklenen",
+    "en": "Expected"
+  },
+  "ui.723357b31c0a": {
+    "tr": "Beklenen (1)",
+    "en": "Expected (1)"
+  },
+  "ui.db6e2d1839ff": {
+    "tr": "Beklenen oran",
+    "en": "Expected proportion"
+  },
+  "ui.eff25df37c95": {
+    "tr": "Bootstrap %95 (maks. Q3*)",
+    "en": "Bootstrap 95% (max. Q3*)"
+  },
+  "ui.c667649bfcc4": {
+    "tr": "Dairesel yay",
+    "en": "Circle-arc"
+  },
+  "ui.76a613f0afd2": {
+    "tr": "En seyrek kategori (n)",
+    "en": "Sparsest category (n)"
+  },
+  "ui.bc91fce11d6f": {
+    "tr": "Etiket",
+    "en": "Label"
+  },
+  "ui.a35ce1958f52": {
+    "tr": "Etiketler",
+    "en": "Labels"
+  },
+  "ui.c3a10ee95301": {
+    "tr": "Kod",
+    "en": "Code"
+  },
+  "ui.a46c94c52373": {
+    "tr": "MML kestirimi",
+    "en": "MML estimation"
+  },
+  "ui.625e05adf04a": {
+    "tr": "MODEL SONRASI",
+    "en": "POST-ESTIMATION"
+  },
+  "ui.ae66b8711fc4": {
+    "tr": "Monotonluk",
+    "en": "Monotonicity"
+  },
+  "ui.b25a14f2be99": {
+    "tr": "Motor",
+    "en": "Engine"
+  },
+  "ui.b30291302cf2": {
+    "tr": "Ortak a",
+    "en": "Common a"
+  },
+  "ui.51361ecab72b": {
+    "tr": "Parametre SH/GA",
+    "en": "Parameter SE/CI"
+  },
+  "ui.d0afd5f9bc01": {
+    "tr": "Parametre tablosu",
+    "en": "Parameter table"
+  },
+  "ui.15f704d590d6": {
+    "tr": "Uniform / konum",
+    "en": "Uniform / location"
+  },
+  "ui.d724fb5e6748": {
+    "tr": "Uyumlu",
+    "en": "Fit"
+  },
+  "ui.c72d009c7951": {
+    "tr": "Yineleme",
+    "en": "Iteration"
+  },
+  "ui.25ede1c6c84c": {
+    "tr": "Kategori 0",
+    "en": "Category 0"
+  },
+  "ui.190a55faca31": {
+    "tr": "Kategori 1",
+    "en": "Category 1"
+  },
+  "ui.5d7c756a174b": {
+    "tr": "Kategori 2",
+    "en": "Category 2"
+  },
+  "ui.a3579fe07c6b": {
+    "tr": "Kategori 3",
+    "en": "Category 3"
+  },
+  "ui.613ab42feff9": {
+    "tr": "Kategori 4",
+    "en": "Category 4"
+  },
+  "ui.8e20c27ad89a": {
+    "tr": "Kategori 5",
+    "en": "Category 5"
+  },
+  "ui.09675cbaf184": {
+    "tr": "Kategori 6",
+    "en": "Category 6"
+  },
+  "ui.42e77828cd4a": {
+    "tr": "Kategori 7",
+    "en": "Category 7"
+  },
+  "ui.66d4e83b159d": {
+    "tr": "Kategori 8",
+    "en": "Category 8"
+  },
+  "ui.f70b70ae4670": {
+    "tr": "Kategori 9",
+    "en": "Category 9"
+  },
+  "ui.73fa58adbe1f": {
+    "tr": "Uyumsuz (FDR)",
+    "en": "Misfit (FDR)"
+  },
+  "fmt.e756d3c9345e": {
+    "tr": "Kategori {0} eğim",
+    "en": "Category {0} slope"
+  },
+  "fmt.f55f9dd5cba6": {
+    "tr": "Kategori {0} kesişim",
+    "en": "Category {0} intercept"
+  },
+  "ui.f9dfec008ad1": {
+    "tr": "MTK: Çok Kategorili",
+    "en": "IRT: Polytomous"
+  },
+  "ui.cd4501b4e72b": {
+    "tr": "Alan odak−referans",
+    "en": "Area focal−reference"
+  },
+  "ui.d9a4275dcce2": {
+    "tr": "σ = 1 sabit",
+    "en": "σ = 1 fixed"
+  },
+  "ui.8c2d6b756b83": {
+    "tr": "serbest",
+    "en": "free"
+  },
+  "ui.56f6805d3903": {
+    "tr": "σ serbest (Rasch)",
+    "en": "σ free (Rasch)"
+  },
+  "ui.28ef4e72e9ee": {
+    "tr": "SH(θ) WLE",
+    "en": "SE(θ) WLE"
+  },
+  "ui.b54d954d9bf6": {
+    "tr": "Ortogonal",
+    "en": "Orthogonal"
+  },
+  "ui.949d78b04949": {
+    "tr": "Çok Kategorili MTK",
+    "en": "Polytomous IRT"
+  },
+  "ui.10c84bb4cd33": {
+    "tr": "Yönlü test bilgisi e′Ie; diğer koordinatlar 0",
+    "en": "Directional test information e′Ie; other coordinates 0"
+  },
+  "ui.5316a1652650": {
+    "tr": "Eksik veri otomatik doldurulmaz. İşlem bütçesi aşılırsa kestirim engellenir.",
+    "en": "Missing data are not imputed automatically. Estimation is blocked if the computation budget is exceeded."
+  },
+  "fmt.f35dcc430a57": {
+    "tr": "EAP θ ve posterior SS; {0} kişi.",
+    "en": "EAP θ and posterior SD; {0} persons."
+  },
+  "fmt.0908207b0293": {
+    "tr": "{0} kişi × {1} madde; {2}",
+    "en": "{0} persons × {1} items; {2}"
+  },
+  "fmt.b3e0092a8306": {
+    "tr": "**Karar:** {0}",
+    "en": "**Decision:** {0}"
+  },
+  "ui.be1544789e1e": {
+    "tr": "GPCM bifactor — ortogonal G+S (Python, deneysel)",
+    "en": "GPCM bifactor — orthogonal G+S (Python, experimental)"
+  },
+  "ui.b6ac22cf8bb1": {
+    "tr": "GRM bifactor — ortogonal G+S (Python, deneysel)",
+    "en": "GRM bifactor — orthogonal G+S (Python, experimental)"
+  },
+  "ui.a9f0419f07ae": {
+    "tr": "DIF Analizleri",
+    "en": "DIF Analyses"
+  },
+  "fmt.268baf59643c": {
+    "tr": "{0} kişi × {1} madde",
+    "en": "{0} persons × {1} items"
+  },
+  "ui.8807a12b76e3": {
+    "tr": "sonlu olmayan logLik",
+    "en": "nonfinite logLik"
+  },
+  "fmt.b0ff7fc4b5ad": {
+    "tr": "1PL ({0})",
+    "en": "1PL ({0})"
+  },
+  "fmt.618fa8f60404": {
+    "tr": "2PL ({0})",
+    "en": "2PL ({0})"
+  },
+  "fmt.914f3cc73f49": {
+    "tr": "3PL ({0})",
+    "en": "3PL ({0})"
+  },
+  "fmt.3c9297a42f8c": {
+    "tr": "4PL ({0})",
+    "en": "4PL ({0})"
+  },
+  "fmt.16829eddec89": {
+    "tr": "{0} sınır kestirimi",
+    "en": "{0} boundary estimates"
+  },
+  "ui.b6e0737dd2e4": {
+    "tr": "bu modeller bilgi ölçütü değeri küçük olsa bile önerilmez.",
+    "en": "these models are not recommended even if their information criterion is small."
   }
 }

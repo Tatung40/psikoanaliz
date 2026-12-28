@@ -13,6 +13,7 @@ Design (no runtime translation API, no model refit on language switch):
 """
 import hashlib
 from contextlib import contextmanager
+from functools import lru_cache
 import inspect
 import io
 import json
@@ -69,6 +70,12 @@ def localized_frame(frame, column_keys, locale="tr"):
 # ---------------------------------------------------------------- catalog lookup
 STATIC = {row["tr"]: row["en"] for key, row in CATALOG.items() if not key.startswith("fmt.") and row["tr"] != row["en"]}
 _STRIPPED = {k.strip(): v.strip() for k, v in STATIC.items() if k.strip()}
+# The presentation layer reuses markdown section headings as plain expander labels.
+_HEADING = re.compile(r"#{1,6}\s+")
+for _tr, _english in list(_STRIPPED.items()):
+    if _HEADING.match(_tr) and "\n" not in _tr:
+        _STRIPPED.setdefault(_HEADING.sub("", _tr, count=1), _HEADING.sub("", _english, count=1))
+del _tr, _english
 
 # Presentation wrappers may capitalize canonical labels after source extraction.
 # Exact translations take priority; do not guess when folded labels are ambiguous.
@@ -107,8 +114,11 @@ def _template(tr):
 
 TEMPLATES = sorted(((_template(row["tr"]), row["en"], len(re.sub(r"\{\d+\}", "", row["tr"])))
                     for key, row in CATALOG.items() if key.startswith("fmt.")), key=lambda x: -x[2])
+TEMPLATES += [(_template(_HEADING.sub("", row["tr"], count=1)), _HEADING.sub("", row["en"], count=1), 0)
+              for key, row in CATALOG.items() if key.startswith("fmt.") and _HEADING.match(row["tr"])]
 _MD = re.compile(r"^(\s*(?:#{1,6}\s+|[-*+]\s+|>\s*|\d+[.)]\s+)*)(.*?)(\s*)$", re.S)
 _WRAP = re.compile(r"^(\*\*|\*|_|`)(.+)\1$", re.S)
+_BOLD = re.compile(r"^<b>(.+)</b>$", re.S)  # chart titles
 _EDGE = re.compile(r"^([\W_]*)(.*?)([\W_]*)$", re.S)
 _SPLIT = re.compile(r"(\s+[|›·—]\s+|(?<=[.!?:;])\s+)")
 
@@ -143,10 +153,30 @@ def protected():
         return frozenset()
 
 
+@lru_cache(maxsize=8192)
+def _entry(text):
+    """Translation of a text that is one catalog entry or template as a whole, otherwise None."""
+    core = text.strip()
+    if core.count("(") != core.count(")"): return None
+    hit = _STRIPPED.get(core) or _FOLDED.get(_fold(core))
+    if hit is None:
+        for pattern, english, _ in TEMPLATES:
+            match = pattern.match(core)
+            if match:
+                hit = english.format(*(_en(v, 1) for _, v in sorted(match.groupdict().items(), key=lambda kv: int(kv[0][1:]))))
+                break
+    if hit is None and core.endswith(";"):
+        hit = _entry(core[:-1])
+        if hit is not None: hit += ";"
+    return None if hit is None else text[:len(text) - len(text.lstrip())] + hit + text[len(text.rstrip()):]
+
+
 def _en(text, depth=0):
     if not text.strip() or depth > 4: return text
     hit = STATIC.get(text)
     if hit is not None: return hit
+    bold = _BOLD.match(text)
+    if bold: return f"<b>{_en(bold.group(1), depth + 1)}</b>"
     core = text.strip()
     if core in _STRIPPED:
         return text[:len(text) - len(text.lstrip())] + _STRIPPED[core] + text[len(text.rstrip()):]
@@ -174,6 +204,11 @@ def _en(text, depth=0):
     if wrapped:
         out = _en(wrapped.group(2), depth + 1)
         if out != wrapped.group(2): return lead + wrapped.group(1) + out + wrapped.group(1) + tail
+    # Composed paragraphs: an entry can contain ";" or ":" itself, so find the shortest leading part that is an entry.
+    pieces = _SPLIT.split(text)
+    for k in range(1, len(pieces) - 1, 2):
+        head = _entry("".join(pieces[:k]))
+        if head is not None: return head + pieces[k] + _en("".join(pieces[k + 1:]), depth)
     for key in _PREFIX:
         if text.startswith(key) and text != key:
             return STATIC[key] + _en(text[len(key):], depth + 1)
@@ -347,7 +382,7 @@ _SELECTBOX_CAPTIONS = {
                        "bonferroni": "Bonferroni", "none": "Düzeltme yok"},
 }
 # These titles are developer copy even when a group value uses the same text.
-_DIF_GROUP_LABELS = {"dc_ref": "Referans", "dc_focal": "Odak"}
+_DIF_GROUP_LABELS = {"dc_ref": "Referans", "dc_focal": "Odak", "b34_ref": "Referans", "b34_foc": "Odak"}
 TEXT_ARGS = {"markdown": "body", "caption": "body", "title": "body", "header": "body", "subheader": "body",
              "text": "body", "info": "body", "warning": "body", "error": "body", "success": "body",
              "button": "label", "download_button": "label", "form_submit_button": "label", "expander": "label",
@@ -355,7 +390,7 @@ TEXT_ARGS = {"markdown": "body", "caption": "body", "title": "body", "header": "
              "progress": "text", "toast": "body", "status": "label"}
 FRAMES = {"dataframe": "data", "table": "data", "bar_chart": "data", "line_chart": "data",
           "area_chart": "data", "scatter_chart": "data"}
-FIELDS = ("label", "help", "placeholder", "caption", "text", "body", "title")
+FIELDS = ("label", "help", "placeholder", "caption", "text", "body", "title", "x_label", "y_label")
 
 
 def _stable_key(name, bound):
