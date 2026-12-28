@@ -342,3 +342,20 @@ def test_model_comparison_paragraph_is_translated_completely(bic, reason):
         shown = translate(source, "en")
         assert not re.search("[çğıöşüÇĞİÖŞÜ]", shown), shown
         assert re.findall(r"\d+\.\d\d", shown) == re.findall(r"\d+\.\d\d", source)
+
+
+@pytest.mark.parametrize(("locale", "expected"), [
+    ("en", ("Mean total score of the other items", "Observed category proportion")),
+    ("tr", ("Diğer maddelerin ortalama toplam puanı", "Gözlenen kategori oranı")),
+])
+def test_native_chart_axis_labels_are_localized(monkeypatch, locale, expected):
+    from ui import i18n
+    monkeypatch.setattr(i18n, "current", lambda: locale)
+    monkeypatch.setattr(i18n, "protected", frozenset)
+
+    def raw(data, *, x_label=None, y_label=None):
+        return x_label, y_label
+
+    wrapped = i18n._wrap(raw, "line_chart")
+    assert wrapped(pd.DataFrame({"A": [1.]}), x_label="Diğer maddelerin ortalama toplam puanı",
+                   y_label="Gözlenen kategori oranı") == expected

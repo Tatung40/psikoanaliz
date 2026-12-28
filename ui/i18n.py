@@ -390,7 +390,7 @@ TEXT_ARGS = {"markdown": "body", "caption": "body", "title": "body", "header": "
              "progress": "text", "toast": "body", "status": "label"}
 FRAMES = {"dataframe": "data", "table": "data", "bar_chart": "data", "line_chart": "data",
           "area_chart": "data", "scatter_chart": "data"}
-FIELDS = ("label", "help", "placeholder", "caption", "text", "body", "title")
+FIELDS = ("label", "help", "placeholder", "caption", "text", "body", "title", "x_label", "y_label")
 
 
 def _stable_key(name, bound):
