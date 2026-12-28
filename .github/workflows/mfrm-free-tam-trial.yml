@@ -1,11 +1,13 @@
-name: MFRM free-hosting R/TAM trial
-# Emulates the free Streamlit Community Cloud path for branch fix/mfrm-streamlit-free-r-tam-trial: Debian trixie,
-# apt packages from packages.txt, a non-root app user, the page's own TAM install command, then the three MFRM examples
-# end to end with the real engine. This does not deploy or touch any hosted app.
+name: Free-hosting R engine trial (TAM and lme4)
+# Emulates the free Streamlit Community Cloud path: Debian trixie, apt packages from packages.txt, a non-root app user
+# and the install commands of the MFRM and G-theory pages, then both engines end to end. This does not deploy or touch
+# any hosted app.
 on:
   push:
     branches: [fix/mfrm-streamlit-free-r-tam-trial, fix/mfrm-cloud-install-lock]
     paths: [packages.txt, ui/mfrm_view.py, tools/mfrm_free_trial.py, .github/workflows/mfrm-free-tam-trial.yml, core/mfrm.py, scripts/mfrm_tam.R]
+  pull_request:
+    paths: [packages.txt, ui/gtheory_runtime.py, scripts/gtheory_reml.R, core/mfrm.py, scripts/mfrm_tam.R, .github/workflows/mfrm-free-tam-trial.yml]
 permissions: {contents: read}
 jobs:
   trial:
@@ -29,6 +31,10 @@ jobs:
       - name: Three MFRM examples end to end with the real engine (appuser)
         if: always()
         run: su appuser -c "cd $GITHUB_WORKSPACE && REQUIRE_MFRM_R=1 /home/appuser/venv/bin/python -m pytest -q tests/test_mfrm.py -k 'three_examples or live_tam or always_visible' -p no:cacheprovider --basetemp=/tmp/mfrm-trial"
+      - name: G-theory install command as appuser (lme4 2.1-0) and the REML bridge
+        run: |
+          su appuser -c "cd $GITHUB_WORKSPACE && /home/appuser/venv/bin/python -c 'from ui import gtheory_runtime as G; r = G.install(); print(r); assert r[0] == \"ok\" and G.installed()'"
+          su appuser -c "cd $GITHUB_WORKSPACE && /home/appuser/venv/bin/python -m pytest -q tests/test_gtheory_runtime.py tests/test_gtheory_advanced.py -p no:cacheprovider --basetemp=/tmp/gt-trial"
       - name: Report
         if: always()
         run: cat /tmp/trial_report.json || true

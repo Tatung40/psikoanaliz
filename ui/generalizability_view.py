@@ -11,6 +11,7 @@ from core import generalizability_advanced as ga
 from core.python_mirt_dif import fingerprint
 from core.generalizability_boundary import fingerprint as _legacy_fingerprint
 from core.reproducible import capture_view
+from ui import gtheory_runtime
 from ui.presentation import essential
 from ui.i18n import current as locale, export_bytes, translate
 from ui.dimensionality_localfit_view import _safe, _xlsx, _zip, _png_lines
@@ -70,6 +71,7 @@ def render(data, item_cols=()):
                     'D Çalışması', 'Grafikler', 'Akademik Rapor', 'Gelişmiş Çalışmalar'])
     with tabs[0]:
         st.info('Tek değişkenli G çalışmaları R lme4 REML ile kestirilir. R yoksa analiz yapılmaz; ANOVA veya ML ikame edilmez. Eski GeneralizIT kayıtları yeniden üretim için korunur.')
+        gtheory_runtime.render()
         form = st.radio('Veri biçimi', ['Uzun', 'Geniş (birey × madde)', 'Çok değişkenli (uzun)'], key='gt_format', horizontal=True)
         if form=='Çok değişkenli (uzun)':
             st.session_state.pop('gt_result',None)

@@ -16778,5 +16778,29 @@
   "report.joint_dif.method": {
     "tr": "Yöntem ve açıklamalar",
     "en": "Method and explanations"
+  },
+  "ui.10161b1f6b61": {
+    "tr": "R lme4 kurulumu (bu sunucuda eksik)",
+    "en": "R lme4 installation (missing on this server)"
+  },
+  "ui.0eeeddace0cc": {
+    "tr": "G kuramı kestirimi R lme4 2.1-0 gerektirir. Paket kaynak koddan derlenir; işlem birkaç dakika sürer ve ücretsiz sunucunun kaynak sınırına takılabilir. Kurulum yalnız bu sunucu örneği için geçerlidir.",
+    "en": "G-theory estimation requires R lme4 2.1-0. The package is compiled from source; this takes a few minutes and may hit the free server's resource limit. The installation applies only to this server instance."
+  },
+  "ui.15ae835d89f4": {
+    "tr": "lme4 2.1-0 kurulumunu başlat",
+    "en": "Start the lme4 2.1-0 installation"
+  },
+  "ui.440eb9eb330a": {
+    "tr": "R lme4 kuruluyor; bu işlem birkaç dakika sürebilir...",
+    "en": "Installing R lme4; this may take a few minutes..."
+  },
+  "ui.a52a48b4a373": {
+    "tr": "Başka bir oturumda R paketi kuruluyor. Birkaç dakika sonra sayfayı yenileyin.",
+    "en": "An R package is being installed in another session. Refresh the page in a few minutes."
+  },
+  "ui.a2ae21a9f6ac": {
+    "tr": "lme4 kurulamadı; kestirim başlatılmadı. Kurulum günlüğünün son bölümü:",
+    "en": "lme4 could not be installed; no estimation was started. Last part of the installation log:"
   }
 }
