@@ -93,7 +93,7 @@ def test_recovery_after_interruption_damage_and_host_rebuild(host):
     assert R.library("lme4") is None and R.provision() == "ok" and not (R.STORE / "lme4-stopped").exists()
     R._marker("TAM").write_text("{", encoding="utf-8")                          # damaged record
     assert R.activate() == ["TAM"] and R.provision() == "ok" and R.activate() == []
-    library = Path(R.library("lme4")); R._remove(library / "lme4")               # missing package
+    library = Path(R.library("lme4")); library.chmod(0o700); R._remove(library / "lme4"); library.chmod(0o500)   # lost package
     assert R.library("lme4") is None and R.provision() == "ok"
     R._remove(R.STORE)                                                          # rebuilt host: empty disk
     R.ensure(); assert host.started == [1] and R.provision() == "ok" and R.activate() == []
