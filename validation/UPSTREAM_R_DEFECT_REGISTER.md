@@ -198,3 +198,16 @@ The identified values apply to the named versions only. No upstream submission.
 | irr 0.85 ICC(A,k) | Lower limit 0.772965 | Transforming the package's single-measure limits by the average-measure identity gives 0.777474, matching psych 2.4.1. The historical disagreement remains recorded |
 | irr 0.85 stuart.maxwell.mh | Equal margins cause removal of a category with nonzero discordance, giving 15.655835 | Solving the full estimable contrast system gives 27.464254 |
 | gtheory 0.1.2 dstudy | Facet i gives 0.958009 and Task gives 0.820237 on identical data | First matches the squared residual divisor 25. One division by 5 gives 0.820237. Object and facet were both renamed in the supplied example |
+
+## U13–U15 — mirt 1.49 and development 1.49.6 person scoring
+
+Checked by execution on 2026-12-28 in stable 1.49 and in `philchalmers/mirt` commit `53e56d8753993a6f02cb9ec4ac4da9e108b82fb8`. All three persist in both.
+References: 40-digit closed forms and base R. Evidence, correction and regression test: [upstream_audit/mirt_1_49](upstream_audit/mirt_1_49/README.md).
+
+| ID | Defect | Class | Largest measured error |
+|---|---|---|---|
+| U13 | Linear predictor limited to ±35 and probability floors: wrong exact EAP for patterns that contradict a steep item | CONFIRMED DEFECT | EAP −3.351852 against −1.491236 (2PL, 9 items) |
+| U14 | Finite ML of nominal patterns reported as −Inf; diverging sign wrong for weak 2PL items | CONFIRMED DEFECT | −Inf against θ = 0, SE 15.359495 (100 items) |
+| U15 | WLE returns a strictly lower local maximum of the same objective | CONFIRMED DEFECT | θ .98519 against 5.27510, objective lower by 1.52328 (3PL, 6 items) |
+
+U14 replaces the 1.48 shortcut of U4, which 1.49 revised. Not submitted.

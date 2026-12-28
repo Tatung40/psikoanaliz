@@ -35,3 +35,29 @@ def test_frozen_auditor_view_never_changes_data_or_other_source_hashes():
         assert module.digest(changed)!=LEGACY_SHA
     assert module.digest is original
     assert module.digest(source)==hashlib.sha256(source).hexdigest()
+
+def test_source_identity_stays_anchored_when_replay_imports_runtime_copy(tmp_path,monkeypatch):
+    import importlib.util,sys,shutil
+    from validation import archived_source_identity as audit
+    from validation import source_reversal
+    root=audit._ROOT
+    replay=tmp_path/"runtime"/"validation";replay.mkdir(parents=True)
+    for name in ("source_reversal.py","SOURCE_REVERSALS.json"):
+        shutil.copyfile(root/"validation"/name,replay/name)
+    spec=importlib.util.spec_from_file_location("validation.source_reversal",replay/"source_reversal.py")
+    copied=importlib.util.module_from_spec(spec);spec.loader.exec_module(copied)
+    monkeypatch.setitem(sys.modules,"validation.source_reversal",copied)
+    path=root/"core/rasch.py"
+    expected="405dd1720bdea1e811ad3c34eeec49af7f8f608fde143d7c71adebb8d0a38a17"
+    assert hashlib.sha256(path.read_bytes()).hexdigest()=="14d5117e4d65b73db443a651de5f628d977c905012f79a2d9a25932f93e923b8"
+    assert copied.amended_relative(path) is None  # wrong root in the original caller
+    assert hashlib.sha256(copied.original_bytes(root,"core/rasch.py")).hexdigest()==expected
+    assert source_matches(path,expected)
+    assert not source_matches(path,"0"*64)
+    outside=tmp_path/"core"/"rasch.py";outside.parent.mkdir()
+    outside.write_bytes(path.read_bytes())
+    assert not source_matches(outside,expected)
+    # Undocumented edits must not disappear when exact reversal is applied.
+    outside.write_bytes(path.read_bytes()+b"\n# unregistered edit\n")
+    assert hashlib.sha256(copied.original_bytes(tmp_path,"core/rasch.py")).hexdigest()!=expected
+    assert not source_matches(outside,expected)

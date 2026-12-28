@@ -20,9 +20,13 @@ def source_matches(path,expected):
     path=Path(path);data=path.read_bytes()
     digest=lambda b:hashlib.sha256(b).hexdigest()
     if digest(data)==expected:return True
-    from validation.source_reversal import amended_relative,original_bytes
-    rel=amended_relative(path)
-    if rel is not None:return digest(original_bytes(_ROOT,rel))==expected  # documented exact reversal only
+    from validation.source_reversal import AMENDED,original_bytes
+    # A replay may import source_reversal from its extracted runtime. Resolve
+    # the candidate against this auditor's own repository, not that module's
+    # __file__. Reverse only explicitly documented paths in this repository.
+    try:rel=path.resolve().relative_to(_ROOT).as_posix()
+    except ValueError:rel=None
+    if rel in AMENDED:return digest(original_bytes(_ROOT,rel))==expected
     if path.parts[-2:]!=('core','irt_dif.py') or expected!=LEGACY_SHA:return False
     if digest(data[:LEGACY_SIZE])!=expected:return False
     try:

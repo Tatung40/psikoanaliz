@@ -15,12 +15,18 @@ jobs:
       - uses: r-lib/actions/setup-r@1e03434f9fdf4224c0fdecbfa86c12cc9505979a
         with: {r-version: release, use-public-rspm: true}
       - uses: r-lib/actions/setup-r-dependencies@1e03434f9fdf4224c0fdecbfa86c12cc9505979a
-        with: {packages: "any::psych\nany::lavaan\nany::jsonlite", cache-version: 1}
+        with: {packages: "any::psych\nany::lavaan\nany::jsonlite\nany::reliacoef", cache-version: 2}
       - run: pip install -r requirements.txt
       - run: |
           mkdir -p out
           python validation/ctt_reference/python_values.py out
           Rscript validation/ctt_reference/r_values.R out
           python validation/ctt_reference/compare.py out
+      - name: Rerun the archived extended comparison
+        run: |
+          mkdir -p out/extended
+          python validation/ctt_reference/extended/python_values.py out/extended
+          Rscript validation/ctt_reference/extended/r_values.R out/extended
+          python validation/ctt_reference/extended/compare.py out/extended
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with: {name: ctt-reference, path: out/}

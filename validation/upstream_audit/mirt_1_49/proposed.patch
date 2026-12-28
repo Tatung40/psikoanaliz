@@ -1,0 +1,327 @@
+diff --git a/R/PLCI.mirt.R b/R/PLCI.mirt.R
+index a63aa3b..d7bacf9 100644
+--- a/R/PLCI.mirt.R
++++ b/R/PLCI.mirt.R
+@@ -142,8 +142,11 @@ PLCI.mirt <- function(mod, parnum = NULL, alpha = .05,
+         }
+         as <- fit$value[sv$parname %in% paste0('a', 1L:30L)]
+         if(sum(asigns * sign(as)) < 0L) return(-1e10)
+-        path$x <- c(path$x, value)
+-        path$values <- cbind(path$values, fit$value)
++        # estimates that did not converge (e.g., slopes that diverge) are not useful starting values
++        if(fit$converged){
++            path$x <- c(path$x, value)
++            path$values <- cbind(path$values, fit$value)
++        }
+         ret <- fit$LL - get.LL
+         if(print_debug) cat('parnum = ', which, '; value = ', round(value, 3),
+                             '; min = ', round(ret, 3), '\n')
+@@ -355,5 +358,5 @@ EM_refit <- function(EMargs, sv, constrain){
+     value <- unlist(lapply(pars, function(x) x@par))
+     value <- value[match(sv$parnum, unlist(lapply(pars, function(x) x@parnum)))]
+     value[logits] <- antilogit(value[logits])
+-    list(LL=LL, value=unname(value))
++    list(LL=LL, value=unname(value), converged=isTRUE(as.logical(fit$converge)))
+ }
+diff --git a/R/fscores.internal.R b/R/fscores.internal.R
+index cdaa114..91b531a 100644
+--- a/R/fscores.internal.R
++++ b/R/fscores.internal.R
+@@ -467,27 +467,25 @@ setMethod(
+     		} else if(method == "ML"){
+                 isna <- apply(object@Data$tabdata[,-ncol(object@Data$tabdata),drop=FALSE], 1L,
+                               function(x) sum(is.na(x)))[keep]
+-                # a pattern has ML -Inf (+Inf) when every answered item is in the category that
+-                # dominates as theta -> -Inf (+Inf). For ordinal items with positive slopes this
+-                # is the lowest (highest) category, but not for nominal items or negative slopes
+-                lowcat <- rep(1L, J)
+-                highcat <- K
+-                if(nfact == 1L){
+-                    for(i in seq_len(J)){
+-                        if(pars[[i]]@nfixedeffects > 0L) next
+-                        P <- try(ProbTrace(pars[[i]], matrix(c(-30, 30))), silent=TRUE)
+-                        if(is(P, 'try-error') || any(!is.finite(P))) next
+-                        lowcat[i] <- which.max(P[1L, ])
+-                        highcat[i] <- which.max(P[2L, ])
+-                    }
++                # a pattern has ML -Inf (+Inf) when the log-probability of every response is
++                # non-increasing (non-decreasing) in theta
++                low <- high <- matrix(0, 1L, itemloc[J + 1L] - 1L)
++                concave <- nfact == 1L
++                for(i in seq_len(J)){
++                    pick <- itemloc[i]:(itemloc[i + 1L] - 1L)
++                    tails <- if(nfact == 1L) extreme_categories(pars[[i]])
++                        else list(low = seq_len(K[i]) == 1L, high = seq_len(K[i]) == K[i], concave=FALSE)
++                    low[pick] <- tails$low
++                    high[pick] <- tails$high
++                    concave <- concave && tails$concave
+                 }
+-    			allzero <- (rowSums(tabdata[,itemloc[-length(itemloc)] + lowcat - 1L, drop=FALSE]) + isna) == J
+-    			allmcat <- (rowSums(tabdata[,itemloc[-length(itemloc)] + highcat - 1L, drop=FALSE]) + isna) == J
++                allzero <- as.vector(tabdata %*% t(low)) + isna == J
++                allmcat <- as.vector(tabdata %*% t(high)) + isna == J
+     			scores[allmcat,] <- Inf
+                 SEscores[allmcat,] <- NA
+                 scores[allzero,] <- -Inf
+                 SEscores[allzero,] <- NA
+-                tmp <- myApply(X=matrix(seq_len(nrow(scores))), MARGIN=1L, FUN=ML, progress=verbose,
++                tmp <- myApply(X=matrix(seq_len(nrow(scores))), MARGIN=1L, FUN=ML, progress=verbose, finite=concave,
+                                scores=scores, pars=pars, item_weights=item_weights_long,
+                                tabdata=tabdata, itemloc=itemloc, gp=gp, prodlist=prodlist, den_fun=NULL,
+                                CUSTOM.IND=CUSTOM.IND, return.acov=return.acov, hessian=estHess,
+@@ -1167,8 +1165,32 @@ MAP <- function(ID, scores, pars, tabdata, itemloc, gp, prodlist, CUSTOM.IND, it
+     return(c(estimate$estimate, SEest, estimate$code))
+ }
+ 
++# categories whose log-probability is non-increasing (low) or non-decreasing (high) in a
++# unidimensional theta. In divide-by-total models d log P_k / d theta = s_k - sum_m P_m s_m, which has
++# a constant sign only when s_k is the smallest or largest category slope. With concave = TRUE the
++# log-likelihood is strictly concave, and any other pattern has a finite and unique ML
++extreme_categories <- function(x){
++    K <- x@ncat
++    if(x@nfixedeffects == 0L && class(x) %in% c('dich', 'graded', 'gpcm', 'nominal')){
++        poly <- class(x) %in% c('gpcm', 'nominal')
++        if(!poly || length(x@par) == 2L * K + 1L){
++            s <- x@par[1L] * (if(poly) x@par[1L + seq_len(K)] else seq_len(K))
++            concave <- class(x) != 'dich' || (antilogit(x@par[3L]) == 0 && antilogit(x@par[4L]) == 1)
++            return(list(low = s == min(s), high = s == max(s), concave = concave && max(s) > min(s)))
++        }
++    }
++    low <- 1L
++    high <- K
++    P <- try(ProbTrace(x, matrix(c(-30, 30))), silent=TRUE)
++    if(x@nfixedeffects == 0L && !is(P, 'try-error') && all(is.finite(P))){
++        low <- which.max(P[1L, ])
++        high <- which.max(P[2L, ])
++    }
++    list(low = seq_len(K) == low, high = seq_len(K) == high, concave = FALSE)
++}
++
+ ML <- function(ID, scores, pars, tabdata, itemloc, gp, prodlist, CUSTOM.IND,
+-               item_weights, hessian, return.acov = FALSE, den_fun, max_theta, ...){
++               item_weights, hessian, return.acov = FALSE, den_fun, max_theta, finite = FALSE, ...){
+     if(any(scores[ID, ] %in% c(-Inf, Inf, NA)))
+         return(c(scores[ID, ], rep(NA, ncol(scores) + !return.acov)))
+     estimate <- try(nlm(MAP.mirt,scores[ID, ],pars=pars,patdata=tabdata[ID, ], den_fun=NULL,
+@@ -1189,7 +1211,7 @@ ML <- function(ID, scores, pars, tabdata, itemloc, gp, prodlist, CUSTOM.IND,
+         if(is(vcov, 'try-error') || is(SEest, 'try-error') || any(is.nan(SEest))){
+             vcov <- matrix(NA, ncol(scores), ncol(scores))
+             SEest <- rep(NA, ncol(scores))
+-        } else if(any(SEest > 30)){
++        } else if(!finite && any(SEest > 30)){
+             est[SEest > 30] <- Inf * sign(est[SEest > 30])
+             SEest[SEest > 30] <- NA
+         }
+@@ -1253,7 +1275,37 @@ WLE_all <- function(scores, pars, tabdata, itemloc, CUSTOM.IND, hessian, item_we
+         }
+         rowSums(log_itemtrace) + suppressWarnings(log(infos)) / 2
+     }
++    # The information term can create several local maxima (Jeffreys/Warm objective), so Newton
++    # steps from one start are not sufficient: also start from the two best maxima on a grid
++    grid <- matrix(seq(-max_theta, max_theta, length.out=1L + 2L * ceiling(10 * max_theta)))
++    P <- computeItemtrace(pars=pars, Theta=grid, itemloc=itemloc, CUSTOM.IND=CUSTOM.IND)
++    infos <- vapply(seq_len(ncol(data)), function(i) item_weights[itemloc[i]] *
++        ItemInfo2(x=pars[[i]], Theta=grid, DERIV=DERIV[[i]],
++                  P=P[ , itemloc[i]:(itemloc[i+1L]-1L), drop=FALSE]), numeric(nrow(grid)))
++    obj <- tabdata %*% (t(log(P)) * item_weights) + suppressWarnings(log(observed %*% t(infos))) / 2
++    obj[!is.finite(obj)] <- -Inf
++    G <- ncol(obj)
++    peak <- obj >= cbind(-Inf, obj[ ,-G, drop=FALSE]) & obj >= cbind(obj[ ,-1L, drop=FALSE], -Inf)
++    obj[!peak] <- -Inf
+     opt <- crm_newton(fn, start=scores[ ,1L], max_theta=max_theta)
++    value <- function(x){
++        ret <- rep(-Inf, length(x))
++        idx <- which(is.finite(x))
++        if(length(idx)) ret[idx] <- fn(x[idx], idx)
++        ifelse(is.finite(ret), ret, -Inf)
++    }
++    f <- value(opt$theta)
++    for(k in 1L:2L){
++        best <- max.col(obj, ties.method='first')
++        cell <- cbind(seq_len(nrow(obj)), best)
++        start <- ifelse(is.finite(obj[cell]) & !is.na(scores[ ,1L]), grid[best], NA)
++        alt <- crm_newton(fn, start=start, max_theta=max_theta)
++        fnew <- value(alt$theta)
++        better <- which(fnew > f + 1e-8)
++        for(nm in names(opt)) opt[[nm]][better] <- alt[[nm]][better]
++        f[better] <- fnew[better]
++        obj[cell] <- -Inf
++    }
+     vcov <- if(hessian) -1 / opt$hess else rep(NA_real_, nrow(scores))
+     if(return.acov) return(matrix(vcov))
+     cbind(opt$theta, suppressWarnings(sqrt(vcov)), opt$code)
+diff --git a/src/Misc.h b/src/Misc.h
+index f472559..8175db3 100644
+--- a/src/Misc.h
++++ b/src/Misc.h
+@@ -20,5 +20,8 @@ SEXP vec2mat(vector<double> &, const int &, const int &);
+ void if_omp_set_num_threads(const int &);
+ 
+ const double ABS_MAX_Z = 35;
++// limits for category probabilities whose logarithm enters a likelihood: exp(-300)^2 is still representable
++const double ABS_MAX_TRACE_Z = 300;
++const double MIN_TRACE = 1e-150;
+ 
+ #endif
+diff --git a/src/traceLinePts.cpp b/src/traceLinePts.cpp
+index a3b87fe..5ebbc6b 100644
+--- a/src/traceLinePts.cpp
++++ b/src/traceLinePts.cpp
+@@ -57,10 +57,11 @@ void P_dich(vector<double> &P, const vector<double> &par, const NumericMatrix &T
+             for (int j = 0; j < nfact; ++j)
+                 z += par[j] * Theta(i,j);
+             if(USEOT) z += ot[i];
+-            if(z > ABS_MAX_Z) z = ABS_MAX_Z;
+-            else if(z < -ABS_MAX_Z) z = -ABS_MAX_Z;
+-            P[i+N] = g + (u - g) /(1.0 + exp(-z));
+-            P[i] = 1.0 - P[i + N];
++            if(z > ABS_MAX_TRACE_Z) z = ABS_MAX_TRACE_Z;
++            else if(z < -ABS_MAX_TRACE_Z) z = -ABS_MAX_TRACE_Z;
++            P[i+N] = g + (u - g) / (1.0 + exp(-z));
++            // complement without cancellation: 1 - P is 0 in double precision for z > 36.7
++            P[i] = (1.0 - u) + (u - g) / (1.0 + exp(z));
+         }
+     }
+ }
+@@ -104,9 +105,15 @@ void P_graded(vector<double> &P, const vector<double> &par,
+             int which = N * (nint + 1) - 1;
+             for(int i = (Pk.ncol()-2); i >= 0; --i){
+                 for(int j = (N-1); j >= 0; --j){
+-                    P[which] = Pk(j,i) - Pk(j,i+1);
+-                    if(P[which] < 1e-20) P[which] = 1e-20;
+-                    else if((1.0 - P[which]) < 1e-20) P[which] = 1.0 - 1e-20;
++                    // F(z_i) - F(z_{i+1}) = F(z_i) F(-z_{i+1}) (1 - exp(d_{i+1} - d_i)), without cancellation
++                    double lin = 0.0;
++                    for(int k = 0; k < nfact; ++k) lin += a[k] * Theta(j,k);
++                    if(ot.size() > 1) lin += ot[j];
++                    double p = 1.0;
++                    if(i > 0) p *= 1.0 / (1.0 + exp(-(lin + d[i-1])));
++                    if(i < nint) p *= 1.0 / (1.0 + exp(lin + d[i]));
++                    if(i > 0 && i < nint) p *= -expm1(d[i] - d[i-1]);
++                    P[which] = p < MIN_TRACE ? MIN_TRACE : p;
+                     --which;
+                 }
+             }
+@@ -154,7 +161,7 @@ void P_gpcmIRT(vector<double> &P, const vector<double> &par,
+     for(int i = 0; i < Pk.ncol(); ++i){
+         for(int j = 0; j < Pk.nrow(); ++j){
+             P[which] = Pk(j,i);
+-            if(P[which] < 1e-50) P[which] = 1e-50;
++            if(P[which] < MIN_TRACE) P[which] = MIN_TRACE;
+             else if((1.0 - P[which]) < 1e-50) P[which] = 1.0 - 1e-50;
+             ++which;
+         }
+@@ -222,7 +229,7 @@ void P_nominal(vector<double> &P, const vector<double> &par,
+         for(int j = 0; j < ncat; ++j){
+             for(int i = 0; i < N; ++i){
+                 P[which] = Num(i,j) / Den[i];
+-                if(P[which] < 1e-50) P[which] = 1e-50;
++                if(P[which] < MIN_TRACE) P[which] = MIN_TRACE;
+                 else if((1.0 - P[which]) < 1e-50) P[which] = 1.0 - 1e-50;
+                 ++which;
+             }
+@@ -294,7 +301,7 @@ void P_nominal2(vector<double> &P, const vector<double> &par,
+         for(int j = 0; j < ncat; ++j){
+             for(int i = 0; i < N; ++i){
+                 P[which] = Num(i,j) / Den[i];
+-                if(P[which] < 1e-50) P[which] = 1e-50;
++                if(P[which] < MIN_TRACE) P[which] = MIN_TRACE;
+                 else if((1.0 - P[which]) < 1e-50) P[which] = 1.0 - 1e-50;
+                 ++which;
+             }
+@@ -327,7 +334,7 @@ void P_nested(vector<double> &P, const vector<double> &par,
+         } else {
+             for(int j = 0; j < N; ++j){
+                 P[which] = Pd[j] * Pn[j + k*N];
+-                if(P[which] < 1e-50) P[which] = 1e-50;
++                if(P[which] < MIN_TRACE) P[which] = MIN_TRACE;
+                 else if((1.0 - P[which]) < 1e-50) P[which] = 1.0 - 1e-50;
+                 ++which;
+             }
+@@ -406,7 +413,7 @@ void P_lca(vector<double> &P, const vector<double> &par, const NumericMatrix &Th
+         for(int j = 0; j < ncat; ++j){
+             for(int i = 0; i < N; ++i){
+                 P[which] = Num(i,j) / Den[i];
+-                if(P[which] < 1e-50) P[which] = 1e-50;
++                if(P[which] < MIN_TRACE) P[which] = MIN_TRACE;
+                 else if((1.0 - P[which]) < 1e-50) P[which] = 1.0 - 1e-50;
+                 ++which;
+             }
+@@ -571,7 +578,7 @@ void P_ggum(vector<double> &P, const vector<double> &par,
+     for(int j = 0; j < ncat; ++j){
+        for(int i = 0; i < N; ++i){
+             P[which] = Num(i,j) / Den[i];
+-            if(P[which] < 1e-50) P[which] = 1e-50;
++            if(P[which] < MIN_TRACE) P[which] = MIN_TRACE;
+             else if((1.0 - P[which]) < 1e-50) P[which] = 1.0 - 1e-50;
+             ++which;
+         }
+diff --git a/tests/testthat/extratests/test-101-scoring-extremes.R b/tests/testthat/extratests/test-101-scoring-extremes.R
+new file mode 100644
+index 0000000..c532816
+--- /dev/null
++++ b/tests/testthat/extratests/test-101-scoring-extremes.R
+@@ -0,0 +1,63 @@
++fixed_model <- function(items, itemtype, K){
++    J <- length(items)
++    dat <- matrix(rep(0:(K - 1), J), K, dimnames = list(NULL, paste0('j', 1:J)))
++    values <- mirt(dat, 1, itemtype, pars = 'values', verbose = FALSE)
++    for(j in 1:J)
++        for(n in names(items[[j]]))
++            values$value[values$item == paste0('j', j) & values$parname == n] <- items[[j]][n]
++    values$est <- FALSE
++    suppressWarnings(mirt(dat, 1, itemtype, pars = values, TOL = NaN, verbose = FALSE, calcNull = FALSE))
++}
++
++test_that('category probabilities keep their logarithm beyond |z| = 35', {
++    item <- extract.item(fixed_model(list(c(a1 = 1, d = 0)), '2PL', 2), 1)
++    z <- c(-200, -60, -36, 0, 36, 60, 200)
++    P <- probtrace(item, matrix(z))
++    expect_equal(log(P[, 1]), plogis(-z, log.p = TRUE), tolerance = 1e-12, ignore_attr = TRUE)
++    expect_equal(log(P[, 2]), plogis(z, log.p = TRUE), tolerance = 1e-12, ignore_attr = TRUE)
++})
++
++test_that('EAP is correct for patterns that contradict a steep item', {
++    # eight easy items failed, one difficult item solved; reference from adaptive integration
++    mod <- fixed_model(c(rep(list(c(a1 = 1, d = 3)), 8), list(c(a1 = 4.9, d = -4.9 * 5.9))), '2PL', 2)
++    logpost <- function(th) 8 * plogis(-(th + 3), log.p = TRUE) + plogis(4.9 * (th - 5.9), log.p = TRUE) - th^2 / 2
++    top <- optimize(logpost, c(-8, 8), maximum = TRUE)$objective
++    m <- sapply(0:1, function(k) sum(sapply(-10:9, function(lo)
++        integrate(function(th) th^k * exp(logpost(th) - top), lo, lo + 1, rel.tol = 1e-12)$value)))
++    fs <- fscores(mod, method = 'EAP', response.pattern = matrix(c(rep(0, 8), 1), 1),
++                  quadpts = 1201, theta_lim = c(-12, 12))
++    expect_equal(unname(fs[1, 'F1']), m[2] / m[1], tolerance = 1e-8)      # -1.491236, was -3.351852
++})
++
++test_that('ML is finite for nominal patterns with an interior maximum', {
++    nom <- function(ak, d) c(a1 = 1, setNames(c(ak, d), c(paste0('ak', 0:2), paste0('d', 0:2))))
++    ml <- function(slope, d, J, x)
++        fscores(fixed_model(rep(list(nom(slope * 0:2, c(0, d, 0))), J), 'nominal', 3),
++                method = 'ML', response.pattern = matrix(x, 1, J), verbose = FALSE)[1, c('F1', 'SE_F1')]
++    # by symmetry the maximum is 0, with information 2 J slope^2 / (2 + exp(d))
++    for(case in list(c(.01, 1, 100), c(.1, 4, 6))){
++        fs <- ml(case[1], case[2], case[3], 1)
++        expect_equal(unname(fs[1]), 0, tolerance = 1e-6)
++        expect_equal(unname(fs[2]), sqrt((2 + exp(case[2])) / (2 * case[3] * case[1]^2)), tolerance = 1e-3)
++    }
++    # the categories with the smallest and largest slopes still diverge
++    expect_equal(unname(ml(.1, 4, 6, 0)[1]), -Inf)
++    expect_equal(unname(ml(.1, 4, 6, 2)[1]), Inf)
++    # both categories of a weak item can dominate at the same end of (-30, 30)
++    weak <- fixed_model(rep(list(c(a1 = .1, d = 4)), 5), '2PL', 2)
++    expect_equal(unname(fscores(weak, method = 'ML', response.pattern = matrix(1, 1, 5))[1, 'F1']), Inf)
++})
++
++test_that('WLE scores are global maxima', {
++    b <- c(-5, -4, 0, 4, 5, 5.5); a <- c(1, 1, 1, 1.5, 2, 2)
++    mod <- fixed_model(Map(function(a, b) c(a1 = a, d = -a * b, g = .2), a, b), '3PL', 2)
++    Y <- as.matrix(expand.grid(rep(list(0:1), 6)))[2:62, ]
++    obj <- function(th, y){
++        s <- plogis(a * (th - b)); p <- .2 + .8 * s; q <- .8 * plogis(-a * (th - b))
++        sum(log(ifelse(y == 1, p, q))) + log(sum((a * .8 * s * (1 - s))^2 / (p * q))) / 2
++    }
++    fs <- fscores(mod, method = 'WLE', response.pattern = Y, append_response.pattern = FALSE, verbose = FALSE)[, 1]
++    grid <- seq(-20, 20, by = .02)
++    best <- apply(Y, 1, function(y) max(sapply(grid, obj, y = y)))
++    expect_true(all(mapply(function(th, i) obj(th, Y[i, ]), fs, seq_along(fs)) > best - 1e-6))
++})
