@@ -4,6 +4,8 @@ import pandas as pd
 import streamlit as st
 from project_modules import purge_stale, record_loaded
 purge_stale()  # before any project import (in-place redeploy)
+from display_reset import release as _release_display
+_release_display()
 from display_headings import install as _install_plain_headings
 _install_plain_headings()
 from ui.i18n import install as _install_i18n

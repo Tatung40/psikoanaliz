@@ -10,6 +10,8 @@ import os
 
 from project_modules import purge_stale, record_loaded
 purge_stale()  # before any project import: no stale modules after an in-place redeploy
+from display_reset import release as _release_display
+_release_display()  # no display rules of the previous version either
 from display_headings import install as _install_plain_headings
 _install_plain_headings()  # before the ui package: affects displayed headings only
 
@@ -606,6 +608,8 @@ elif selected_page == "3. Puanlama & Veri Hazırlama":
         if st.session_state.scored_df is not None:
             st.markdown("---")
             st.subheader("📋 Puanlanmış Veri Matrisi")
+            _by_key = st.session_state.get("_scored_by_key") or (None, None)
+            record_displayed(_by_key[0] if _by_key[1] is st.session_state.scored_df else st.session_state.scored_df)
             st.dataframe(st.session_state.scored_df.head(10), use_container_width=True)
 
             download_table_pair(st.session_state.scored_df,
