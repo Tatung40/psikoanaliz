@@ -92,6 +92,10 @@ def tables(result, locale):
             "Kosullu_AB_Bolgesi": "Koşullu A/B bölgesi",
         }.get(name, name)
         frame = raw.drop(columns=["Sertifika"], errors="ignore").copy()
+        # The application Word renderer omits constant model labels. Use
+        # the summary once in every format. Keep per-item mixed labels.
+        if "Model" in frame and frame["Model"].nunique() == 1:
+            frame.drop(columns=["Model"], inplace=True)
         if en:
             for col in ("Tür", "Bağlantı", "Gösterge", "Referans", "Kosul"):
                 if col in frame:

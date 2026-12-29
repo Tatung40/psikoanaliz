@@ -64,6 +64,7 @@ def test_examples_and_eligible_methods(model):
             assert r["meta"]["A"] == 1
         tables = report.tables(r, "en")
         assert all(not f.empty for f in tables.values())
+        assert ("Model" in tables["X · Original item parameters"]) == (model == "MIXED")
         assert ("Category probabilities" in tables) == nominal
         assert ("Test characteristic curves" in tables) != nominal
         assert not any(str(k).startswith("p0") for f in tables.values() for k in f)
