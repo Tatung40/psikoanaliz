@@ -17,6 +17,7 @@ def test_actual_EG_firstclick_all_exports_cache_and_scope():
  from streamlit.testing.v1 import AppTest
  import ui.equating_view as V
  at=AppTest.from_file(str(ROOT/"app.py"),default_timeout=120);at.session_state["nav_page"]="Test Eşitleme: KTK";at.run()
+ at.radio(key="eq_source_ctt").set_value("example").run()
  at.selectbox(key="eq_ctt_type_EG").set_value("linear").run()
  at.selectbox(key="eq_ctt_ci_profile").set_value("ctt_eg").run()
  at.checkbox(key="eq_ctt_ci_assumptions").check().run()

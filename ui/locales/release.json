@@ -1,4 +1,500 @@
 {
+  "display.equating.inverse.0": {
+    "tr": "Sonlu bir gerçek puan kökü için iki form da madde içermeli ve D sonlu, pozitif olmalıdır.",
+    "en": "True scores require a nonempty form and finite D > 0"
+  },
+  "display.equating.inverse.1": {
+    "tr": "Madde eğimi ile ölçek sabitinin çarpımı sıfır veya sonlu değil.",
+    "en": "Nonfinite or zero logit scale"
+  },
+  "display.equating.inverse.2": {
+    "tr": "Gerçek puan için madde logiti sonlu değil.",
+    "en": "Nonfinite true-score logit"
+  },
+  "display.equating.inverse.3": {
+    "tr": "Bu gerçek puana karşılık gelen sonlu yetenek değeri sayısal olarak gösterilemiyor.",
+    "en": "No representable finite true-score root"
+  },
+  "display.equating.inverse.4": {
+    "tr": "Bulunan yetenek değeri başlangıç formunun gerçek puanını yeterli doğrulukta vermiyor.",
+    "en": "True-score inverse failed the score round trip"
+  },
+  "display.equating.inverse.5": {
+    "tr": "Sonlu bir yetenek değerinde ulaşılabilen tam sayı gerçek puan yok.",
+    "en": "No attainable integer true score"
+  },
+  "ui.linking.equating": {
+    "tr": "Test Eşitleme",
+    "en": "Test Equating"
+  },
+  "ui.linking.ml_tag": {
+    "tr": " (ML belirsizliği)",
+    "en": " (ML uncertainty)"
+  },
+  "ui.linking.local.0": {
+    "tr": "Kaynak",
+    "en": "Source"
+  },
+  "ui.linking.local.1": {
+    "tr": "Dosya",
+    "en": "File"
+  },
+  "ui.linking.local.2": {
+    "tr": "Hedef form",
+    "en": "Target form"
+  },
+  "ui.linking.local.3": {
+    "tr": "Ara form",
+    "en": "Intermediate form"
+  },
+  "ui.linking.local.4": {
+    "tr": "Karma model",
+    "en": "Mixed model"
+  },
+  "ui.linking.local.5": {
+    "tr": "Ortak test",
+    "en": "Anchor test"
+  },
+  "ui.linking.local.6": {
+    "tr": "Loglineer derece",
+    "en": "Loglinear degree"
+  },
+  "ui.linking.local.7": {
+    "tr": "Grup büyüklükleri",
+    "en": "Group sizes"
+  },
+  "ui.linking.local.8": {
+    "tr": "Örnek paketler ayrı katılımcı gruplarına aittir.",
+    "en": "The example packets use separate cohorts."
+  },
+  "ui.linking.local.9": {
+    "tr": "A ve B için standart hatalar tam madde kovaryansına dayanır. Bunlar puan dönüşüm hataları değildir.",
+    "en": "A and B standard errors use full item covariance. They describe link uncertainty, not score conversion error."
+  },
+  "ui.linking.local.10": {
+    "tr": "Form parametreleri",
+    "en": "Form parameters"
+  },
+  "ui.linking.local.11": {
+    "tr": "Referans form",
+    "en": "Reference form"
+  },
+  "ui.linking.local.12": {
+    "tr": "c ve d alt ve üst asimptotlardır. b güçlük parametresidir.",
+    "en": "c and d are lower and upper asymptotes. b denotes difficulty."
+  },
+  "ui.linking.local.13": {
+    "tr": "Her formda tüm maddeler aynı adım vektörünü paylaşır. İlk adım sıfırdır.",
+    "en": "Items share one step vector within each form. The first step is zero."
+  },
+  "ui.linking.local.14": {
+    "tr": "Her iki dosya aynı X ve Y ölçeklerini kullanmalıdır. Madde kimlikleri model içinde eşleştirilir.",
+    "en": "Both files must use the same X and Y scales. Item IDs are matched within model."
+  },
+  "ui.linking.local.15": {
+    "tr": "Test karakteristik eğrisi, her yetenek düzeyinde beklenen toplam puanı gösterir.",
+    "en": "A test characteristic curve shows the expected total score at each ability level."
+  },
+  "ui.linking.local.16": {
+    "tr": "Gözlenen puan hesabı yerel bağımsızlık ve Y ölçeğinde −4 ile 4 arasında 41 noktalı standart normal ağırlıklar varsayar.",
+    "en": "Observed scores assume local independence and 41 standard normal weights from −4 to 4 on Y."
+  },
+  "ui.linking.local.17": {
+    "tr": "1PL IRF/TRF karşılaştırmasında R paketinin çözümü yakınsamadı. Bağımsız sabit eğimli hesapla uyum yalnızca sayısal kanıttır.",
+    "en": "The R package did not converge in the 1PL IRF/TRF comparison. Agreement with a separate fixed-slope check is numerical evidence only."
+  },
+  "ui.linking.0": {
+    "tr": "Test Bağlama",
+    "en": "Test Linking"
+  },
+  "ui.linking.1": {
+    "tr": "Veri kaynağı",
+    "en": "Data source"
+  },
+  "ui.linking.2": {
+    "tr": "Test Eşitleme · Klasik Test Kuramı",
+    "en": "Test Equating · Classical test theory"
+  },
+  "ui.linking.3": {
+    "tr": "Test Eşitleme · KTK",
+    "en": "Test Equating · CTT"
+  },
+  "ui.linking.4": {
+    "tr": "Her form için tam kovaryanslı ML paketi gerekir. Aynı maddeleri aynı sırada kullanın.",
+    "en": "Supply full-covariance ML packets with identical items in identical order."
+  },
+  "ui.linking.5": {
+    "tr": "Bağlama yöntemi",
+    "en": "Linking method"
+  },
+  "ui.linking.6": {
+    "tr": "Formlar bağımsız katılımcı gruplarında kalibre edildi.",
+    "en": "Forms were calibrated in independent cohorts."
+  },
+  "ui.linking.7": {
+    "tr": "Bağlama ve belirsizliği hesapla",
+    "en": "Calculate linking and uncertainty"
+  },
+  "ui.linking.8": {
+    "tr": "Test Bağlama · ML",
+    "en": "Test Linking · ML"
+  },
+  "ui.linking.9": {
+    "tr": "Ağı hesapla",
+    "en": "Calculate network"
+  },
+  "ui.linking.10": {
+    "tr": "Test Bağlama · Ağ",
+    "en": "Test Linking · Network"
+  },
+  "ui.linking.11": {
+    "tr": "Test Eşitleme · MTK",
+    "en": "Test Equating · IRT"
+  },
+  "ui.linking.12": {
+    "tr": "Kalibre edilmiş madde parametreleri kullanın. Aynı kimlikler aynı maddeyi ve kategori sırasını göstermelidir.",
+    "en": "Use calibrated item parameters. Matching IDs must denote identical items with the same category order."
+  },
+  "ui.linking.13": {
+    "tr": "Ortak maddelerin değişmezliği varsayılır. En büyük mutlak olasılık farkı, dönüşüm sonrasında −4 ile 4 arasındaki 41 noktada hesaplanır. Sabit parametrelerden örnekleme hatası hesaplanmaz.",
+    "en": "Anchor invariance is assumed. Maximum absolute probability differences use 41 points from −4 to 4 after transformation. Fixed parameters provide no sampling errors."
+  },
+  "ui.linking.14": {
+    "tr": "Yükleme",
+    "en": "Upload"
+  },
+  "ui.linking.15": {
+    "tr": "Puan dönüşüm grafiği",
+    "en": "Score conversion plot"
+  },
+  "ui.linking.16": {
+    "tr": "Formların eğimleri",
+    "en": "Form scale factors"
+  },
+  "ui.linking.17": {
+    "tr": "İlk ortak madde · kategori eğrileri",
+    "en": "First anchor · category curves"
+  },
+  "ui.linking.18": {
+    "tr": "Test eğrilerinin karşılaştırması",
+    "en": "Comparison of test curves"
+  },
+  "ui.linking.19": {
+    "tr": "Puan verisi",
+    "en": "Score data"
+  },
+  "ui.linking.20": {
+    "tr": "İç",
+    "en": "Internal"
+  },
+  "ui.linking.21": {
+    "tr": "Dış",
+    "en": "External"
+  },
+  "ui.linking.22": {
+    "tr": "P ağırlığı",
+    "en": "P weight"
+  },
+  "ui.linking.23": {
+    "tr": "Tablo, X puanının Y formundaki karşılığını verir. Aynı yapıyı ölçen formlar gereklidir.",
+    "en": "The table converts X scores to the Y scale. The forms must measure the same construct."
+  },
+  "ui.linking.24": {
+    "tr": "Model veya madde sırası uyuşmuyor.",
+    "en": "Model or item order mismatch."
+  },
+  "ui.linking.25": {
+    "tr": "Serbest eğri hizalamasında eğimler 1/A olur. Bu dönüşüm PCM'nin birim eğimini korumaz.",
+    "en": "Free curve alignment gives slopes 1/A and does not preserve unit PCM slopes."
+  },
+  "ui.linking.26": {
+    "tr": "En az üç form gerekir.",
+    "en": "At least three forms required."
+  },
+  "ui.linking.27": {
+    "tr": "Eşzamanlı Test Bağlama",
+    "en": "Simultaneous Test Linking"
+  },
+  "ui.linking.28": {
+    "tr": "Zincir boyunca hata birikir. Ters yönde ayrı kestirim matematiksel tersten farklı olabilir. Bisektör ağırlıksızdır. Standart hata verilmez.",
+    "en": "Error accumulates along links. Reverse estimates can differ from algebraic inverses. Unweighted bisector only. No standard errors."
+  },
+  "ui.linking.29": {
+    "tr": "ML paketleriyle bağlama belirsizliği",
+    "en": "Linking uncertainty from ML packets"
+  },
+  "ui.linking.30": {
+    "tr": "Çoklu form ağı (en az üç form)",
+    "en": "Multiple-form network (three or more forms)"
+  },
+  "ui.linking.31": {
+    "tr": "Üç formda zincir eşitleme",
+    "en": "Three-form chain equating"
+  },
+  "ui.linking.32": {
+    "tr": "En az iki ortak madde gerekir.",
+    "en": "At least two anchors required."
+  },
+  "ui.linking.33": {
+    "tr": "Simetrik ölçüt (Q1 + Q2)",
+    "en": "Symmetric criterion (Q1 + Q2)"
+  },
+  "ui.linking.34": {
+    "tr": "Gerçek ve gözlenen puan",
+    "en": "True and observed scores"
+  },
+  "ui.linking.35": {
+    "tr": "Gerçek puan",
+    "en": "True score"
+  },
+  "ui.linking.36": {
+    "tr": "Gözlenen puan",
+    "en": "Observed score"
+  },
+  "ui.linking.37": {
+    "tr": "Eşitleme",
+    "en": "Equating"
+  },
+  "ui.linking.38": {
+    "tr": "Sırasız kategorilerde puan eşitlemesi yapılmaz. Bağımsız karşılaştırma yalnız bir veri setini kapsar.",
+    "en": "Unordered categories preclude score equating. Independent comparison covers only one dataset."
+  },
+  "ui.linking.39": {
+    "tr": "Sabit parametrelerle sayısal karşılaştırma yapılmıştır. Örnekleme çıkarımı kapsam dışıdır.",
+    "en": "Numerical comparison covers fixed parameters only. Sampling inference is unavailable."
+  },
+  "ui.linking.40": {
+    "tr": "X puanı Y puanına çevrilir. Formlar aynı yapıyı ölçmeli ve benzer güvenirlikte olmalıdır.",
+    "en": "X scores convert to Y scores. Forms must measure the same construct with similar reliability."
+  },
+  "ui.linking.41": {
+    "tr": "Seçili model",
+    "en": "Selected model"
+  },
+  "ui.linking.42": {
+    "tr": "1PL IRF/TRF için bağımsız R çözümü yakınsamadı. Sonuç yalnız betimseldir.",
+    "en": "The independent 1PL IRF/TRF reference did not converge. Use descriptively only."
+  },
+  "ui.linking.43": {
+    "tr": "Yorum ve sınırlılıklar",
+    "en": "Interpretation and limitations"
+  },
+  "ui.linking.44": {
+    "tr": "Raporlar ve indirmeler",
+    "en": "Reports and downloads"
+  },
+  "ui.linking.45": {
+    "tr": "İç çapa toplam puanla uyumsuz.",
+    "en": "Internal anchor is incompatible with total score."
+  },
+  "ui.linking.46": {
+    "tr": "Kayıt",
+    "en": "Records"
+  },
+  "ui.linking.47": {
+    "tr": "Formlar ve puan aralıkları",
+    "en": "Forms and ranges"
+  },
+  "ui.linking.48": {
+    "tr": "Model ve yöntem",
+    "en": "Model and method"
+  },
+  "ui.linking.49": {
+    "tr": "Ortak (Çapa) Maddeler",
+    "en": "Anchor items"
+  },
+  "ui.linking.50": {
+    "tr": "Ölçek",
+    "en": "Scale"
+  },
+  "ui.linking.51": {
+    "tr": "Form ve madde sayısı",
+    "en": "Items per form"
+  },
+  "ui.linking.52": {
+    "tr": "Ölçek yönü",
+    "en": "Scale direction"
+  },
+  "ui.linking.53": {
+    "tr": "Tüm formlar birlikte kestirildi. θ(temel) = A·θ(form) + B. Standart hata verilmez.",
+    "en": "All forms are aligned jointly. θ(base) = A·θ(form) + B. Standard errors unavailable."
+  },
+  "ui.linking.54": {
+    "tr": "Y ve Z, X ölçeğine taşınır. Tablo X puanlarını Y ve Z puanlarına dönüştürür. Standart hata verilmez.",
+    "en": "Y and Z are aligned to X. The table converts X scores to Y and Z scores. No standard errors."
+  },
+  "ui.linking.55": {
+    "tr": "Kendi verimi yükle",
+    "en": "Upload my own data"
+  },
+  "ui.linking.56": {
+    "tr": "Örnek veri seti kullan",
+    "en": "Use an example dataset"
+  },
+  "ui.linking.57": {
+    "tr": "Analiz ve veri özeti",
+    "en": "Analysis and data summary"
+  },
+  "ui.linking.58": {
+    "tr": "İkili ağ, zincir ve bisektör",
+    "en": "Pairwise network, chain and bisector"
+  },
+  "ui.linking.59": {
+    "tr": "Eşzamanlı çoklu form",
+    "en": "Simultaneous linking"
+  },
+  "ui.linking.60": {
+    "tr": "Analiz reddedildi",
+    "en": "Analysis refused"
+  },
+  "ui.linking.61": {
+    "tr": "Sürekleştirilmiş eşdeğerler kırpılmaz. Zincirde belirsizlik birikir.",
+    "en": "Continuized scores are not clipped. Uncertainty accumulates across links."
+  },
+  "ui.linking.62": {
+    "tr": "Bu yöntem ve desen için eşitleme standart hatası veya güven aralığı verilmez.",
+    "en": "No equating standard error or confidence interval is available for this method and design."
+  },
+  "ui.linking.63": {
+    "tr": "Bağlama Sabitleri",
+    "en": "Linking constants"
+  },
+  "ui.linking.64": {
+    "tr": "X · Özgün madde parametreleri",
+    "en": "X · Original item parameters"
+  },
+  "ui.linking.65": {
+    "tr": "Y · Özgün madde parametreleri",
+    "en": "Y · Original item parameters"
+  },
+  "ui.linking.66": {
+    "tr": "X · Y ölçeğinde madde parametreleri",
+    "en": "X · Items on the Y scale"
+  },
+  "ui.linking.67": {
+    "tr": "Zincir bağlama sabitleri",
+    "en": "Chain linking constants"
+  },
+  "ui.linking.68": {
+    "tr": "Bağlama ağı",
+    "en": "Linking network"
+  },
+  "ui.linking.69": {
+    "tr": "Y puan dağılımı",
+    "en": "Y score distribution"
+  },
+  "ui.linking.70": {
+    "tr": "Bağlama belirsizliği",
+    "en": "Linking uncertainty"
+  },
+  "ui.linking.71": {
+    "tr": "Koşullu A/B bölgesi",
+    "en": "Conditional A/B region"
+  },
+  "ui.linking.72": {
+    "tr": "X puanı",
+    "en": "X score"
+  },
+  "ui.linking.73": {
+    "tr": "Y eşdeğeri",
+    "en": "Y equivalent"
+  },
+  "ui.linking.74": {
+    "tr": "Z eşdeğeri",
+    "en": "Z equivalent"
+  },
+  "ui.linking.75": {
+    "tr": "Mahalanobis sınırı (kare)",
+    "en": "Squared Mahalanobis limit"
+  },
+  "ui.linking.76": {
+    "tr": "MTK Puan Eşitleme",
+    "en": "IRT score equating"
+  },
+  "ui.linking.77": {
+    "tr": "Bağımsız eşdeğer gruplar ve grup içi bağımsız özdeş örnekleme altında asimptotik noktasal %95 Wald aralıkları. Sonlu örneklem kapsaması ve eşzamanlı bantlar doğrulanmadı.",
+    "en": "Pointwise asymptotic 95% Wald intervals assume equivalent independent groups and i.i.d. sampling within groups. Finite-sample coverage and simultaneous bands are unverified."
+  },
+  "ui.linking.78": {
+    "tr": "NRM için puan eşitleme reddedilir",
+    "en": "Score equating is unavailable for nominal categories."
+  },
+  "ui.linking.79": {
+    "tr": "NRM: kategori sırası iki formda aynı olmalıdır. Az sayıda ortak maddeyle ölçek kararsız olabilir.",
+    "en": "NRM requires matching category order across forms. Few anchors can make the scale unstable."
+  },
+  "ui.linking.80": {
+    "tr": "A = 1 sabittir. Yalnızca B kestirilir.",
+    "en": "A is fixed at 1. Only B is estimated."
+  },
+  "ui.linking.81": {
+    "tr": "İki form için Y ölçeğinde aynı dağılım kullanılır. Sürekleştirilmiş eşdeğerler puan sınırına kırpılmaz.",
+    "en": "The same distribution on Y is used for both forms. Continuized scores are not clipped."
+  },
+  "ui.linking.82": {
+    "tr": "Zincir eşitleme üç form gerektirir",
+    "en": "Chain equating requires three forms."
+  },
+  "ui.linking.83": {
+    "tr": "4PL: yalnızca X eğrisinin açık değer aralığındaki tam puanlar dönüştürülür.",
+    "en": "4PL conversion covers only integers strictly inside the range of the X curve."
+  },
+  "ui.linking.84": {
+    "tr": "Bağlama",
+    "en": "Linking"
+  },
+  "ui.linking.85": {
+    "tr": "Zincir bağlama hatayı biriktirir ve tek yönlü ölçütlerle yön bağımlıdır (ileri∘ters ≠ özdeşlik); bisektör yol ortalamasıdır. Ağırlıklı bisektör ve SE WITHHELD.",
+    "en": "Errors accumulate along chains. One-way criteria can be directional. Only unweighted bisectors are available, without standard errors."
+  },
+  "ui.linking.86": {
+    "tr": "Sonlu θ ile ulaşılabilen tam gerçek puan yoktur.",
+    "en": "No integer true score corresponds to a finite θ."
+  },
+  "ui.linking.87": {
+    "tr": "Alt asimptota kadar oransal uç değer kuralı uygulanır. Bu satırlarda sonlu θ yoktur.",
+    "en": "Scores through the lower asymptote use proportional conversion with no finite θ."
+  },
+  "ui.linking.88": {
+    "tr": "En_yüksek_puan",
+    "en": "Maximum score"
+  },
+  "ui.linking.89": {
+    "tr": "Koşullu asimptotik noktasal %95 Wald aralığı",
+    "en": "Conditional pointwise asymptotic 95% Wald interval"
+  },
+  "ui.linking.90": {
+    "tr": "Eşdeğer puan",
+    "en": "Equivalent score"
+  },
+  "fmt.ui.linking.91": {
+    "tr": "{0} satırın ilk 80'i. Tüm tablo CSV ve Excel dosyalarında.",
+    "en": "First 80 of {0} rows. Full table in CSV and Excel."
+  },
+  "ui.linking.92": {
+    "tr": "Beklenen puan",
+    "en": "Expected score"
+  },
+  "ui.linking.93": {
+    "tr": "Geçersiz yol veya yetersiz ortak madde",
+    "en": "Invalid path or too few anchors"
+  },
+  "ui.linking.94": {
+    "tr": "Bağlama ölçütü yakınsamadı",
+    "en": "The linking criterion did not converge."
+  },
+  "ui.linking.95": {
+    "tr": "Test Bağlama Akademik Rapor",
+    "en": "Test Linking Academic Report"
+  },
+  "ui.linking.96": {
+    "tr": "Test Eşitleme: MTK Puan Eşitleme Akademik Rapor",
+    "en": "IRT Test Equating Academic Report"
+  },
+  "ui.linking.97": {
+    "tr": "Test Eşitleme: KTK Akademik Rapor",
+    "en": "Classical Test Equating Academic Report"
+  },
   "ui.release.0": {
     "tr": "Normalize güçlük, D ve sınır etkileri için Veri Yükleme sayfasında kuramsal sınırları belirtin.",
     "en": "Enter theoretical bounds on Data Upload to calculate normalized difficulty, D and floor and ceiling effects."

@@ -40,6 +40,7 @@ def test_actual_first_click_see_exports_cache_and_offline_replay(tmp_path):
  from tests.test_equating_replay_lifecycle import replay
  at=AppTest.from_file(str(ROOT/"app.py"),default_timeout=120)
  at.session_state["nav_page"]="Test Eşitleme: KTK";at.run()
+ at.radio(key="eq_source_ctt").set_value("example").run()
  at.selectbox(key="eq_ctt_type_EG").set_value("linear").run()
  at.button(key="eq_ctt_run").click().run()
  assert not at.exception,[x.value for x in at.exception]

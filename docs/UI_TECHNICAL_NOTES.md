@@ -66,11 +66,6 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 - Kalibrasyon motoru: {…} — durum: {…}
 - NOT CERTIFIED: 1PL/2PL p/BH-FDR keşifseldir;
 
-## ui/equating_view.py
-
-- NRM: yalnız Haebara bağlantılama (EXPERIMENTAL);
-- **WITHHELD / KAPSAM DIŞI**
-
 ## ui/example_datasets_view.py
 
 - Kendi Veri Setimi Nasıl Hazırlamalıyım?
