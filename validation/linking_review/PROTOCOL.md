@@ -23,3 +23,16 @@ infer population coverage or attach SEs from the point checks.
 Exercise uploaded and explicitly selected example data, intent invalidation,
 independent sessions, both languages, actual downloads and numerical replay.
 No historical records or gates are amended.
+
+Additional discrimination checks before running fixed-slope comparisons
+
+The failed free-slope comparisons on 1PL and PCM remain recorded. Check
+their actual A=1 paths directly with independent base R, for mean shift
+and each one- and two-way curve criterion. Require 1e-5 for the intercept
+and 1e-4 for true/observed conversions using the same endpoint convention.
+For the four nonconverged equateMultiple 1PL examples check the restricted
+IRF/TRF objectives by independently optimizing only the two shifts, with
+normal Gauss–Hermite weights from Golub–Welsch. Compare both the original
+a=1/D reference and the unit-slope UI design. Require positive curvature,
+reference convergence and max shift error at most 1e-6. Keep those
+comparisons separate from the package discrepancy, regardless of outcome.
