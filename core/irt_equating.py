@@ -10,7 +10,6 @@ solvable range are NaN (not ±99 sentinels).
 Status: IMPLEMENTED / PUBLISHED-EXAMPLE MATCHED / NOT CERTIFIED.
 """
 import numpy as np
-from scipy.optimize import brentq
 from core.irt_linking import item_matrix, probability
 
 
@@ -19,21 +18,12 @@ def tcc(theta, params, D=1.7):
 
 
 def true_score_equating(x, y, D=1.7):
+    from core.equating_irt import Item, true_score
+
+    # Use the same true-score inverse for the published 3PL API.
     px, py = item_matrix(x), item_matrix(y)
-    cx, cy, nx, ny = px[:, 2].sum(), py[:, 2].sum(), len(px), len(py)
-    rows = []
-    for s in range(nx + 1):
-        if s <= cx:
-            theta, eq = np.nan, (s * cy / cx if cx > 0 else 0.)
-        elif s >= nx:
-            theta, eq = np.nan, float(ny)
-        else:
-            theta = brentq(lambda t: tcc(t, px, D)[0] - s, -60., 60., xtol=1e-14, rtol=1e-15, maxiter=500)
-            eq = float(tcc(theta, py, D)[0])
-        rows.append((s, theta, eq))
-    s, theta, eq = map(np.asarray, zip(*rows))
-    return dict(score=s.astype(int), theta=theta.astype(float), y_equivalent=eq.astype(float),
-                status="IMPLEMENTED / PUBLISHED-EXAMPLE MATCHED / NOT CERTIFIED")
+    result = true_score([Item("drm", row) for row in px], [Item("drm", row) for row in py], D)
+    return dict(result, status="IMPLEMENTED / PUBLISHED-EXAMPLE MATCHED / NOT CERTIFIED")
 
 
 def lord_wingersky(params, theta, weights, D=1.7):

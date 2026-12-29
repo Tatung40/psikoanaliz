@@ -318,35 +318,142 @@ def tcc(items, theta, D=1.7):
     return sum(i.expected(theta, D) for i in items)
 
 
+def _true_curve(items, D):
+    """Compile the ordered-item score and a cancellation-safe root residual.
+
+    Each binary/GRM step contributes its nearer asymptote plus a signed
+    logistic tail. Each partial-credit item contributes its modal category
+    plus the softmax-weighted offsets from that category. Keep the tails
+    separate until *after* subtracting the requested integer.
+    """
+    from math import exp, expm1, fsum, isfinite, log, tanh
+
+    if not items or not isfinite(D) or D <= 0:
+        raise ValueError("True scores require a nonempty form and finite D > 0")
+    logistic, partial = [], []
+    for item in items:
+        a, b, *rest = map(float, item.p)
+        rate = float(D) * a
+        if not 0 < rate < float("inf"):
+            raise ValueError("Nonfinite or zero logit scale")
+        if item.model in ("drm", "4pl"):
+            logistic.append((rate, b, rest[0], rest[1] if item.model == "4pl" else 1.0))
+        elif item.model == "grm":
+            logistic.extend((rate, cut, 0., 1.) for cut in [b, *rest])
+        elif item.model in ("gpcm", "rsm"):
+            steps = [b, *([b + tau for tau in rest] if item.model == "rsm" else rest)]
+            partial.append((rate, steps))
+        else:
+            raise ValueError("Unordered categories have no true score")
+
+    # Equivalent centered formulas avoid rounding tiny logits to a
+    # constant probability when all weights are within a factor of two.
+    log_two = log(2.)
+
+    def value(theta, score=None):
+        base = [] if score is None else [-float(score)]
+        tails = []
+        for rate, b, lo, hi in logistic:
+            z = rate * (theta - b)
+            if not isfinite(z):
+                raise ValueError("Nonfinite true-score logit")
+            if abs(z) <= log_two:
+                base.extend((lo / 2, hi / 2))
+                tails.append((0., (hi - lo) * tanh(z / 2) / 2))
+                continue
+            base.append(hi if z > 0 else lo)
+            exponent = -abs(z)
+            tails.append((exponent, ((lo - hi) if z > 0 else (hi - lo)) / (1 + exp(exponent))))
+        for rate, steps in partial:
+            logits = [0.]
+            for cut in steps:
+                logits.append(logits[-1] + rate * (theta - cut))
+            if not all(map(isfinite, logits)):
+                raise ValueError("Nonfinite true-score logit")
+            peak = max(logits)
+            relative = [v - peak for v in logits]
+            mass = fsum(exp(v) for v in relative)
+            if min(relative) >= -log_two:
+                center = len(steps) / 2
+                base.append(center)
+                # sum(j-center) = 0, so expm1 retains the first-order signal.
+                tails.extend((0., (j - center) * expm1(v) / mass) for j, v in enumerate(relative))
+            else:
+                mode = logits.index(peak)
+                base.append(mode)
+                tails.extend((v, (j - mode) / mass) for j, v in enumerate(relative) if j != mode)
+
+        offset = fsum(base)
+        # If the base cancels exactly, scale the entire residual by one
+        # positive factor. Even two subnormal tails can identify a root.
+        shift = max(v for v, _ in tails) if score is not None and offset == 0 else 0.
+        return fsum([offset] + [w * exp(v - shift) for v, w in tails])
+
+    return value
+
+
+def _true_inverse(curve, score):
+    """Bracket a strictly interior score without imposing a latent support."""
+    from sys import float_info
+
+    # The TCC derivative is positive (logistic derivatives or D*a times
+    # category variance). The open-range check gives opposite signs at
+    # infinity. Doubling reaches the finite root or exhausts binary64.
+    def residual(t):
+        return curve(t, score)
+
+    f0 = residual(0.)
+    if f0 == 0:
+        return 0.
+    left, right = 0., (1. if f0 < 0 else -1.)
+    while True:
+        f = residual(right)
+        if f == 0:
+            return right
+        if (f < 0) != (f0 < 0):
+            return brentq(residual, *sorted((left, right)), xtol=1e-14, rtol=1e-15, maxiter=500)
+        if abs(right) == float_info.max:
+            raise ValueError("No representable finite true-score root")
+        left = right
+        right = (2 * right if abs(right) <= float_info.max / 2
+                 else (float_info.max if right > 0 else -float_info.max))
+
+
 def true_score(form_x, form_y, D=1.7):
     """IRT true-score equating; X items must already be on the Y scale."""
-    if any(i.model == "nrm" for i in list(form_x) + list(form_y)):
+    from math import fsum
+
+    form_x, form_y = list(form_x), list(form_y)
+    items = form_x + form_y
+    if any(i.model == "nrm" for i in items):
         raise ValueError("NRM için puan eşitleme reddedildi (sıralı olmayan kategoriler)")
-    if any(i.model == "4pl" for i in list(form_x) + list(form_y)):
-        # Never map scores outside the range of the true-score function.
-        if not all(i.model == "4pl" for i in list(form_x) + list(form_y)):
-            raise ValueError("Mixed 4PL true-score conversion is unsupported")
-        lo, hi = (sum(i.p[j] for i in form_x) for j in (2, 3))
-        s = np.arange(len(form_x)+1)
-        th, eq = np.full(len(s), np.nan), np.full(len(s), np.nan)
-        for k in s[(lo < s) & (s < hi)]:
-            th[k] = brentq(lambda t: tcc(form_x, t, D)[0] - k, -60, 60, xtol=1e-14, rtol=1e-15, maxiter=500)
-            eq[k] = tcc(form_y, th[k], D)[0]
-        return dict(score=s, theta=th, y_equivalent=eq)
-    lo_x = sum(i.p[2] for i in form_x if i.model == "drm"); hi_x = sum(i.ncat - 1 for i in form_x)
-    lo_y = sum(i.p[2] for i in form_y if i.model == "drm"); hi_y = sum(i.ncat - 1 for i in form_y)
-    rows = []
-    for s in range(int(hi_x) + 1):
-        if s <= lo_x:
-            theta, eq = np.nan, (s * lo_y / lo_x if lo_x > 0 else 0.)
-        elif s >= hi_x:
-            theta, eq = np.nan, float(hi_y)
+    four = any(i.model == "4pl" for i in items)
+    if four and not all(i.model == "4pl" for i in items):
+        raise ValueError("Mixed 4PL true-score conversion is unsupported")
+    x, y = _true_curve(form_x, D), _true_curve(form_y, D)
+    lower = [float(i.p[2]) for i in form_x if i.model in ("drm", "4pl")]
+    upper = [float(i.p[3]) if four else i.ncat - 1 for i in form_x]
+    lo_x = fsum(lower)
+    lo_y = fsum(i.p[2] for i in form_y if i.model == "drm")
+    hi_y = sum(i.ncat - 1 for i in form_y)
+    scores = np.arange(sum(i.ncat - 1 for i in form_x) + 1)
+    th, eq = np.full(len(scores), np.nan), np.full(len(scores), np.nan)
+    for k in range(len(scores)):
+        if fsum([*lower, -k]) >= 0:
+            if not four:
+                eq[k] = k * lo_y / lo_x if lo_x > 0 else 0.
+        elif fsum([*upper, -k]) <= 0:
+            if not four:
+                eq[k] = hi_y
         else:
-            theta = brentq(lambda t: tcc(form_x, t, D)[0] - s, -60, 60, xtol=1e-14, rtol=1e-15, maxiter=500)
-            eq = float(tcc(form_y, theta, D)[0])
-        rows.append((s, theta, eq))
-    s, th, eq = map(np.asarray, zip(*rows))
-    return dict(score=s.astype(int), theta=th, y_equivalent=eq)
+            root = _true_inverse(x, k)
+            # Extreme location/scale may leave no representable inverse.
+            # Enforce the existing 1e-4 score-table agreement requirement
+            # on X itself before reporting a conversion on Y.
+            if not np.isfinite(root) or abs(x(root) - k) > 1e-4:
+                raise ValueError("True-score inverse failed the score round trip")
+            th[k], eq[k] = root, y(root)
+    return dict(score=scores, theta=th, y_equivalent=eq)
 
 
 def score_distribution(items, theta, weights, D=1.7):

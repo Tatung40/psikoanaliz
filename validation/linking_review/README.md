@@ -98,3 +98,31 @@ external engines only as references. No vendored implementation or change
 to licensing, historical evidence, scientific gates or G-theory sources.
 Shared navigation, report naming and translation changes are scoped to
 these analysis routes. Recheck shared files against main before integration.
+
+## True-score inverse amendment
+
+The previous bracket failed on two identical items with D=1.7 and
+(a,b,c,d)=(0.1,0.021,0.1,0.500001). Even at θ=60, TCC−1 was −2.78416e−5.
+The reflected case (0.1,−0.021,0.499999,0.9) had positive residual at −60.
+Two unit-slope binary locations −960 and 1040 also returned −60 instead of
+their midpoint 40 because both tails rounded away.
+
+For finite θ the derivative is positive for each logistic component, for the
+GRM sum of cumulative probabilities and for partial-credit scores (D a times
+category variance). Thus each score strictly between the limits has one root.
+Search in the direction of its residual sign change, doubling from zero until
+bracketed or binary64 is exhausted. Retain Brent's tolerances and iteration
+limit. Subtract the target before adding signed tail contributions. When
+the base cancels, a common positive multiplier preserves the residual sign
+even when both tails would underflow. Center near-uniform probabilities with
+tanh or expm1. Refuse nonfinite calculations and failed X round trips at the
+registered score-table tolerance. The legacy binary API uses the same inverse.
+No extrapolation of 4PL endpoints or change to the 3PL proportional rule.
+
+Run tests/test_true_score_inverse.py. Its independent 90-digit Decimal
+reference evaluates b + log((s/J−c)/(d−s/J))/(D a) on the binary64 inputs
+and a different target form. Roots were 75.89876368271389 and
+−75.89876368304043. Both map 1 to 1. Across seven checks, max relative
+θ discrepancy was 4.14e−16 or less (absolute 1.193e−7 at |θ|≈2.886e8),
+target score discrepancy 2.78e−17 or less. No latent truncation, endpoint
+imputation, optimizer retuning or coverage claim.

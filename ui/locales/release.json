@@ -1,4 +1,28 @@
 {
+  "display.equating.inverse.0": {
+    "tr": "Sonlu bir gerçek puan kökü için iki form da madde içermeli ve D sonlu, pozitif olmalıdır.",
+    "en": "True scores require a nonempty form and finite D > 0"
+  },
+  "display.equating.inverse.1": {
+    "tr": "Madde eğimi ile ölçek sabitinin çarpımı sıfır veya sonlu değil.",
+    "en": "Nonfinite or zero logit scale"
+  },
+  "display.equating.inverse.2": {
+    "tr": "Gerçek puan için madde logiti sonlu değil.",
+    "en": "Nonfinite true-score logit"
+  },
+  "display.equating.inverse.3": {
+    "tr": "Bu gerçek puana karşılık gelen sonlu yetenek değeri sayısal olarak gösterilemiyor.",
+    "en": "No representable finite true-score root"
+  },
+  "display.equating.inverse.4": {
+    "tr": "Bulunan yetenek değeri başlangıç formunun gerçek puanını yeterli doğrulukta vermiyor.",
+    "en": "True-score inverse failed the score round trip"
+  },
+  "display.equating.inverse.5": {
+    "tr": "Sonlu bir yetenek değerinde ulaşılabilen tam sayı gerçek puan yok.",
+    "en": "No attainable integer true score"
+  },
   "ui.linking.equating": {
     "tr": "Test Eşitleme",
     "en": "Test Equating"
