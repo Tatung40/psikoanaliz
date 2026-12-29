@@ -47,7 +47,11 @@ def test_2pl_word_download_is_last_output_and_docx_holds_real_results():
     at, items = _app("2PL", "irt_006")
     labels = [d.proto.label for d in _downloads(at)]
     assert labels[-1] == "2PL Akademik Rapor", labels
-    assert any(m.value == "### 📄 Akademik 2PL Raporu" for m in at.markdown)
+    # A display reset installs the plain-heading wrapper before localization.
+    # In an already localized test process install() deliberately leaves it off.
+    # Require the exact title once in either rendering, including its level.
+    headings = [m.value for m in at.markdown if "Akademik 2PL Raporu" in m.value]
+    assert headings in (["### Akademik 2PL Raporu"], ["### 📄 Akademik 2PL Raporu"]), headings
     store = at.session_state["python_mirt_2pl_word"]
     assert store["error"] is None and store["key"] == at.session_state["python_mirt_fit_2PL"]["key"]
     doc = Document(io.BytesIO(store["docx"]))
