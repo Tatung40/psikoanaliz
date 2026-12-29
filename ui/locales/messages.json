@@ -18454,5 +18454,9 @@
   "display.equating.18": {
     "tr": "Bu veri için analitik eşitleme standart hatası hesaplanamadı.",
     "en": "Matched analytical EG SEE unavailable."
+  },
+  "ui.equating.cb_mean": {
+    "tr": "Farklı puan aralıkları: ortalama eşitlemede eğim puan aralıkları oranıdır.",
+    "en": "Different score ranges: in mean equating the slope is the ratio of the score ranges."
   }
 }

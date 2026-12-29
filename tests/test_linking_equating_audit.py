@@ -113,3 +113,11 @@ def test_engine_refusals_have_a_turkish_text():
     from ui.i18n import translate
     assert translate("Disconnected anchor network", "tr") == "Formlar ortak maddelerle birbirine bağlı değil"
     assert translate("Disconnected anchor network", "en") == "Disconnected anchor network"
+
+
+def test_counterbalanced_mean_with_unequal_ranges_states_its_slope():
+    rng = np.random.default_rng(5)
+    d = pd.DataFrame(dict(group=np.repeat([1, 2], 60), x=rng.integers(0, 26, 120), y=rng.integers(0, 19, 120)))
+    result = view.ctt_compute(d, "CB", "mean", None, None, None, 25, 18, None)
+    np.testing.assert_allclose(np.diff(result["tables"]["Puan dönüşüm tablosu"]["y_eşdeğeri"]), 18 / 25, rtol=1e-12)
+    assert any("puan aralıkları oranıdır" in w for w in result["warnings"])

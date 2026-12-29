@@ -193,6 +193,8 @@ def ctt_compute(df, design, type_, method, w1, degree, kx, ky, kv, internal=True
             raise ValueError("CB verisi 'group' (1: X sonra Y, 2: Y sonra X), 'x' ve 'y' sütunları gerektirir")
         g1, g2 = df[df.group.astype(str) == "1"], df[df.group.astype(str) == "2"]
         r = C.counterbalanced(C.bifreq(g1.x, g1.y, kx, ky), C.bifreq(g2.x, g2.y, kx, ky), type_)
+        if type_ == "mean" and kx != ky:
+            warnings.append("Farklı puan aralıkları: ortalama eşitlemede eğim puan aralıkları oranıdır.")
         warnings.append("CB: iki sıralamanın momentleri eşit ağırlıkla birleştirilir; sıralama etkisi varsayımı kullanıcıya aittir.")
     elif design == "SG":
         if not {"x", "y"} <= set(df.columns):

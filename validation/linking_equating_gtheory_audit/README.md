@@ -9,7 +9,7 @@ Independent recalculation of the combined state of PR 340, 342 and 341. The scri
 | Haebara / Stocking–Lord used one starting point and could stop in a degenerate local minimum, reported as converged | GPCM, three anchors, exact solution A = 0.6, B = 3 | A = 0.00096, B = 0.0048, criterion 2.62 | A = 0.6, B = 3, criterion < 1e-15 |
 | Kernel equating inverted a probability that had underflowed to 0 and returned the edge of the search interval | 51-point scale, scores observed between 38 and 48 | −1000 for X = 0 | −1.6467396440 (500-digit reference −1.6467396440) |
 | Uniform kernel has bounded support, so scores outside it have no unique equivalent | same data | −1000 | refused with an explanation |
-| NEAT mean equating used slope 1 while EG and CB use the ratio of score ranges | X 0–40, Y 0–25, target group P | up to 8.05 points from R equate | 1.8e-12 |
+| NEAT mean equating used slope 1 while EG and CB here, and R equate for EG and NEAT, use the ratio of score ranges | X 0–40, Y 0–25, target group P | up to 8.05 points from R equate | 1.8e-12 |
 | Eight refusals of the ML linking page lost their English text; one home-page card kept the former Turkish term | | Turkish text on the English page | corrected |
 | Upload refusals of the linking and equating pages were English in both languages and often named only a column | 3PL table without c | “3PL: c” | full sentence in the selected language; the acceptance rules are unchanged |
 
@@ -36,6 +36,7 @@ Frequency of the first defect: 55 of 264 GPCM Haebara cases with 3 to 6 anchors 
 
 * Frequency estimation and Braun–Holland: the package applies the synthetic weight to counts. With unequal groups its effective weight is w N1 / (w N1 + (1 − w) N2). At that weight both agree to 1.2e-14. The module follows the published definition.
 * Highest score with zero frequency on a longer X form: the package returns the X score, which lies outside the Y scale. The module returns the upper limit of Y.
+* Counterbalanced mean equating with unequal score ranges: the package reads the range of Y from the X margin of the second table, so its slope is 1. The module uses the range ratio, as for EG, and now says so. Equal ranges agree, and linear equating agrees to 1.8e-15.
 * Chained equipercentile, 7e-9: the package rounds percentile ranks to 10 decimals.
 
 ## True-score inverse
