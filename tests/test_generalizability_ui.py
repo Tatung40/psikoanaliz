@@ -2,7 +2,6 @@
 import io
 import json
 import re
-import subprocess
 import zipfile
 from pathlib import Path
 
@@ -15,7 +14,7 @@ from streamlit.testing.v1 import AppTest
 from core import example_datasets as E
 from core import gtheory as G
 from tests._ui_text import has_scripts
-from tests.test_gtheory_engine import available, data, reml  # noqa: F401  (fixture)
+from tests.test_gtheory_engine import available, data
 from tests.test_word_standard import assert_word_standard
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -170,23 +169,6 @@ def test_exports_carry_the_displayed_values(language):
         assert not [line for line in lines if has_turkish(NAMES.sub('', line))]
 
 
-@pytest.mark.parametrize('design,fixed', [('p x (r:i)', ()), ('p x i x r', ('i',))])
-def test_downloaded_r_code_reproduces_the_results(reml, design, fixed, tmp_path):  # noqa: F811
-    """The script holds its data and compares its own results with the reported ones."""
-    from reports import gtheory_outputs as O
-    d = data(design, 6, {'p': 9})
-    d = d[np.random.default_rng(3).random(len(d)) > .07].reset_index(drop=True)
-    facets = {f: f for f in 'pir'}
-    result = G.analyze(d, design, facets, 'score', fixed=fixed, moment_method=G.HENDERSON3 if fixed else G.HENDERSON1)
-    assert set(result['estimates']) == {G.ANOVA, G.REML}, result['refused']
-    path = tmp_path / 'analysis.R'
-    path.write_text(O.r_script(result, d, facets, 'score', {}, 'en'), encoding='utf-8')
-    done = subprocess.run(['Rscript', str(path)], capture_output=True, text=True, timeout=120, cwd=tmp_path)
-    assert done.returncode == 0, done.stderr[-800:]
-    difference = float(re.findall(r'[-+.\de]+', done.stdout.strip().splitlines()[-1])[-1])
-    assert difference < 1e-4
-
-
 def test_no_table_brings_an_unnamed_row_number_into_the_workbook(monkeypatch):
     import ui.gtheory_view as V
     original, books = V._xlsx, []
@@ -211,12 +193,3 @@ def test_workbook_and_bundle_hold_unrounded_results():
     np.testing.assert_allclose(book['ANOVA']['Kareler toplamı'].dropna(), result['estimates'][G.ANOVA]['anova'].ss, rtol=1e-12)
     archive = zipfile.ZipFile(io.BytesIO(_zip({'a.json': json.dumps(result['settings'], default=str).encode()})))
     assert archive.testzip() is None
-
-
-def test_reml_on_the_page(reml):  # noqa: F811
-    at = app(estimators=(G.ANOVA, G.REML))
-    result = at.session_state['gt_result']
-    a, r = (result['estimates'][k]['table'].raw for k in (G.ANOVA, G.REML))
-    assert (a > 0).all() and not result['refused']
-    np.testing.assert_allclose(r, a, atol=1e-4 * a.sum())
-    assert result['estimates'][G.REML]['diagnostics']['versions']['lme4_DESCRIPTION'] == '2.1-0'

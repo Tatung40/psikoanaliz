@@ -26,7 +26,7 @@ jobs:
       - name: Engine and page with the pinned lme4
         env: {REQUIRE_GT_UI_R: '1'}
         run: |
-          pytest -q tests/test_gtheory_engine.py &
+          pytest -q tests/test_gtheory_engine.py validation/gtheory_rebuild/reml_checks.py &
           pytest -q tests/test_generalizability_ui.py tests/test_gtheory_advanced_ui.py -k 'not example' &
           pytest -q tests/test_generalizability_ui.py -k example &
           for job in $(jobs -p); do wait "$job" || failed=1; done; test -z "$failed"

@@ -18,6 +18,8 @@ Rscript validation/gtheory_rebuild/extra.R OUT/extra
 python validation/gtheory_rebuild/extra.py --compare OUT/extra validation/gtheory_rebuild/EVIDENCE_EXTRA.json
 ```
 
+`reml_checks.py` holds the tests that need R (REML, the downloaded R code and REML on the page). `pytest validation/gtheory_rebuild/reml_checks.py` fails where lme4 2.1-0 is missing; the G-theory workflow runs it.
+
 Run from the repository root with `PYTHONPATH=.`. The output directories must be empty. VCA, gtheory and gtheoryr are used where installed.
 
 ## Data sets

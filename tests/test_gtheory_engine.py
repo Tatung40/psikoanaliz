@@ -1,6 +1,5 @@
 """Generalizability engine against formulas written out here; no code of the engine is used for the expected values."""
 import itertools
-import os
 import shutil
 import subprocess
 
@@ -75,12 +74,9 @@ def indicator(d, members):
     return np.eye(code.max() + 1)[code]
 
 
-@pytest.mark.parametrize('replicated', [False, True])
-@pytest.mark.parametrize('design', list(G.DESIGNS))
+@pytest.mark.parametrize('design,replicated', [(d, r) for d in G.DESIGNS for r in ((True,) if G.DESIGNS[d]['replicated'] else (False, True))])
 def test_every_design_against_explicit_projections(design, replicated):
     """Sums of squares as projections, expected mean squares as traces, components as the solution of the EMS equations."""
-    if G.DESIGNS[design]['replicated'] != replicated and G.DESIGNS[design]['replicated']:
-        pytest.skip('this design always has replicated observations')
     size = {'p': 3, 'i': 2, 'r': 2, 'o': 2} if len(G.DESIGNS[design]['facets']) == 4 else {'p': 4, 'i': 3, 'r': 2}
     d = data(design, 7, size, 2 if replicated else 1)
     r = fit(d, design, replicated=replicated)
@@ -304,46 +300,19 @@ def available():
                                       capture_output=True, timeout=60).returncode == 0
 
 
-@pytest.fixture(scope='module')
-def reml():
-    ready = available()
-    if os.environ.get('REQUIRE_GT_UI_R') == '1':
-        assert ready, 'the pinned lme4 is required here'
-    if not ready:
-        pytest.skip('the pinned lme4 is not installed')
-
-
-def test_reml_equals_anova_for_balanced_data_with_positive_components(reml):
+def test_scoring_reaches_the_restricted_maximum_from_a_distant_start():
+    """For balanced data with positive components the restricted maximum is the ANOVA solution, so no R is needed."""
     for design, seed in (('p x i', 3), ('p x (r:i)', 2)):
         for seed in range(seed, seed + 50):
-            d = data(design, seed, {'p': 12})
-            if (fit(d, design)['estimates']['ANOVA']['table'].raw > 0).all():
+            d, plan = data(design, seed, {'p': 12}), G.design_plan(design)
+            prep = G.prepare(d, plan, {f: f for f in plan['facets']}, 'score')
+            anova = fit(d, design)['estimates']['ANOVA']['table'].raw.to_numpy() / prep['scale'] ** 2
+            if (anova > 0).all():
                 break
-        r = fit(d, design, (G.ANOVA, G.REML))
-        a, b = (r['estimates'][k]['table'].raw for k in (G.ANOVA, G.REML))
-        np.testing.assert_allclose(b, a, atol=1e-4 * a.sum())
-
-
-def test_reml_boundary_and_a_fit_that_stopped_short_of_the_maximum(reml, monkeypatch):
-    for seed in range(100):
-        d = data('p x i x r', seed, {'p': 8})
-        raw = fit(d, 'p x i x r')['estimates']['ANOVA']['table'].raw
-        if raw.min() < -.02 * raw.abs().sum() and raw['p'] > 0:
-            break
-    e = fit(d, 'p x i x r', (G.REML,))['estimates'][G.REML]
-    assert e['diagnostics']['boundary'] and (e['table'].raw >= 0).all()
-    original = pd.read_csv
-
-    def shifted(path, *a, **k):
-        table = original(path, *a, **k)
-        return table.assign(Variance=table.Variance * 1.6) if str(path).endswith('variance.csv') else table
-    monkeypatch.setattr(G.pd, 'read_csv', shifted)
-    again = fit(d, 'p x i x r', (G.REML,))['estimates'][G.REML]              # the same maximum, reached by scoring
-    assert again['diagnostics']['scoring_steps'] > 0 and e['diagnostics']['scoring_steps'] == 0
-    np.testing.assert_allclose(again['table'].raw, e['table'].raw, atol=1e-4 * e['table'].raw.sum())
-    monkeypatch.setattr(G, '_finish', lambda prep, plan, values: (values, G._restricted_state(prep, plan, values), 0))
-    with pytest.raises(G.GTheoryError, match='optimumluk'):                  # and never accepted without it
-        fit(d, 'p x i x r', (G.REML,))
+        start = anova * np.resize([1.6, .5], len(anova))
+        values, state, steps = G._finish(prep, plan, start)
+        assert steps > 0 and state['loglik'] > G._restricted_state(prep, plan, start)['loglik']
+        np.testing.assert_allclose(values, anova, atol=1e-5 * anova.sum())
 
 
 def test_recorded_evidence_belongs_to_this_engine_and_covers_the_protocol():
