@@ -211,12 +211,7 @@
   },
   {
     "screen": "ui/gtheory_runtime.py",
-    "core_imports": [
-      "core.generalizability_advanced.analyze",
-      "core.generalizability_advanced.example",
-      "core.mfrm.INSTALL_LOCK",
-      "core.mfrm.user_r_library"
-    ],
+    "core_imports": [],
     "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
   },
   {
