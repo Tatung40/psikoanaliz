@@ -47,6 +47,7 @@ Random forms, 60-digit bisection, slopes from 0.05: relative error of θ at most
 
 * Observed-score equating of five forms (3PL, 4PL, GRM, GPCM, mixed), written from the definition: score distributions agree to 1.4e-16, equivalents to 1.6e-9. The difference comes from percentile ranks rounded to 10 decimals, as in R equate.
 * `link_se.py`: delta-method standard errors of A and B for the 2PL, 3PL, GRM and GPCM example packets, Haebara and Stocking–Lord. All eight pairs agree to 1.7e-4 relative.
+* Kernel equating depends slightly on the processor. The bandwidth is the minimum of a flat penalty, and rounding moves it by about 3e-8. In the 51-point example above, dy/dh reaches 67 far outside the observed scores, so the score for X = 0 is −1.64673964 with the SkylakeX kernels of OpenBLAS and −1.64673801 with the Haswell kernels. Within the observed scores, rounding noise in the penalty moved the results by at most 2e-8. The first version of the regression test compared the full calculation with a reference for one processor at 1e-6 and failed in CI (job 162561907506). The solver is now tested at fixed bandwidths at 1e-9, and the full calculation at 1e-4.
 
 ## Generalizability theory
 

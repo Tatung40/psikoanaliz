@@ -35,14 +35,27 @@ def _concentrated():
     return dict(r=r / r.sum(), s=s / s.sum(), N=int(r.sum()), M=int(s.sum()))
 
 
-def test_kernel_equating_solves_the_tails_instead_of_returning_the_search_bound():
+TAIL_SCORES = [0, 10, 20, 30]
+TAIL_REFERENCE = [-1.6467396439680965, 8.2499655986737177, 18.14507565575627, 28.032858486847855]
+
+
+def test_kernel_tail_solver_at_fixed_bandwidths():
     """Probabilities down to e^-3124. The search bound (-1000) used to be reported as an equated score.
 
-    References: root of log G(y) = log F(x) from the definition of the continuized distributions with 500 digits (mpmath).
+    References: root of log G(y) = log F(x) from the definition of the continuized distributions with 500 digits (mpmath),
+    for the two bandwidths below.
     """
+    c = _concentrated(); x = np.arange(51.); hx, hy = 0.5132399806761586, 0.5047173083899815
+    y = K._equivalent(x, (c["r"], x, hx, *K.moments(c["r"], x, c["N"])), (c["s"], x, hy, *K.moments(c["s"], x, c["M"])), "gaussian")
+    np.testing.assert_allclose(y[TAIL_SCORES], TAIL_REFERENCE, rtol=0, atol=1e-9)
+
+
+def test_kernel_equating_returns_finite_ordered_tails():
+    """The bandwidth is the minimum of a flat penalty, so rounding moves it by about 3e-8 between processors. The slope
+    dy/dh reaches 67 in these tails, which moves the score by a few 1e-6. The solver itself is tested above at 1e-9."""
     y = K.kernel_equate("EG", **_concentrated())["eqYx"]
     assert np.all(np.diff(y) > 0) and y.min() > -5 and y.max() < 55
-    np.testing.assert_allclose(y[[0, 10, 20, 30]], [-1.6467396439680965, 8.2499655986737177, 18.14507565575627, 28.032858486847855], atol=1e-6)
+    np.testing.assert_allclose(y[TAIL_SCORES], TAIL_REFERENCE, rtol=0, atol=1e-4)
 
 
 def test_uniform_kernel_refuses_scores_without_a_unique_equivalent():
