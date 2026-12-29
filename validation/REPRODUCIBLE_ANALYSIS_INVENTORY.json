@@ -151,28 +151,36 @@
     "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
   },
   {
+    "screen": "ui/equating_screen.py",
+    "core_imports": [
+      "core.equating_inputs",
+      "core.equating_intervals.PROFILES",
+      "core.equating_intervals.fingerprint",
+      "core.equating_intervals.population",
+      "core.equating_link_uncertainty.fingerprint",
+      "core.equating_shared_uncertainty._fingerprint",
+      "core.frequency_qualified_intervals.fingerprint",
+      "core.frequency_qualified_intervals.population"
+    ],
+    "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
+  },
+  {
     "screen": "ui/equating_view.py",
     "core_imports": [
       "core.equating_ctt",
-      "core.equating_intervals.PROFILES",
-      "core.equating_intervals.fingerprint",
+      "core.equating_inputs",
       "core.equating_intervals.intervals",
-      "core.equating_intervals.population",
       "core.equating_irt",
       "core.equating_kernel",
       "core.equating_kernel_uncertainty.kernel_eg_see",
-      "core.equating_link_uncertainty.fingerprint",
       "core.equating_scope.CTT_SCOPE",
       "core.equating_scope.IRT_SCOPE",
       "core.equating_scope.WITHHELD",
       "core.equating_scope.scope_label",
-      "core.equating_shared_uncertainty._fingerprint",
       "core.equating_shared_uncertainty.bootstrap_frequency_see",
       "core.equating_shared_uncertainty.joint_kernel_see",
       "core.equating_uncertainty.eg_linear_see",
-      "core.frequency_qualified_intervals.compute",
-      "core.frequency_qualified_intervals.fingerprint",
-      "core.frequency_qualified_intervals.population"
+      "core.frequency_qualified_intervals.compute"
     ],
     "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
   },

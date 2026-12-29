@@ -221,3 +221,35 @@ def test_independent_shift_comparisons():
     for k, b, y in rows:
         assert b <= (1e-6 if k.startswith("network") else 1e-5), (k, b)
         assert y <= (1e-6 if k.startswith("network") else 1e-4), (k, y)
+
+
+def test_online_manifest_includes_actual_view_dependencies(tmp_path):
+    """Online replay gets only the files named in runtime_sha256."""
+    import hashlib
+    import os
+    import subprocess
+    import sys
+    from core.reproducible import begin, finish, runtime_hashes
+    from ui.reproducible_capture import replay_manifest
+
+    frame = data._csv(screen._example("irt_dich.csv", "3PL"))
+    rec = begin("equating")
+    try:
+        view.direct_compute((frame,), "3PL", False, "stocking-lord", False, "both")
+    finally:
+        finish()
+    files = replay_manifest(rec)["runtime_sha256"]
+    assert "core/reproducible.py" in files
+    assert "core/reproducible.py" not in runtime_hashes([])
+    for name, digest in files.items():
+        raw = (ROOT / name).read_bytes()
+        assert hashlib.sha256(raw).hexdigest() == digest
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(raw)
+    subprocess.run(
+        [sys.executable, "-c", "from ui.equating_view import direct_compute, ctt_compute"],
+        cwd=tmp_path,
+        env=dict(os.environ, PYTHONPATH=""),
+        check=True,
+    )

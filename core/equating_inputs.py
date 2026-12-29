@@ -50,6 +50,8 @@ def _scores(df, design):
         "CB": ("group", "x", "y"),
     }
     if design not in fields or not set(fields[design]) <= set(df) or not df.columns.is_unique:
+        if design == "SG":
+            raise ValueError("SG verisi aynı kişilere ait 'x' ve 'y' sütunları gerektirir")
         raise ValueError(f"{design}: " + ", ".join(fields.get(design, ())))
     cols = fields[design]
     if design != "SG":
