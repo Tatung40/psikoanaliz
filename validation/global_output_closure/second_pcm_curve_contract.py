@@ -33,7 +33,7 @@ def test_actual_full_cov_R_and_exports_freshprocess_replay_no_itemfit(method,key
  entry=dict(key=method,result=r,bundle=None);UI._exports("PCMcurve"+key,"PCM eğri bağlantılama",entry,"tcc");b=entry["bundle"]
  UI._exports("PCMcurve"+key,"PCM eğri bağlantılama",entry,"tcc");assert entry["bundle"]is b
  cols=["A","B","SE_A","SE_B","Cov_AB"]
- np.testing.assert_allclose(pd.read_excel(io.BytesIO(b["xlsx"]),sheet_name="Bağlantılama belirsizliği")[cols],t[cols],atol=1e-12,rtol=0)
+ np.testing.assert_allclose(pd.read_excel(io.BytesIO(b["xlsx"]),sheet_name="Bağlama belirsizliği")[cols],t[cols],atol=1e-12,rtol=0)
  assert b"SE_A"in b["csv"]
  with zipfile.ZipFile(io.BytesIO(b["docx"]))as z:assert "SE_A"in z.read("word/document.xml").decode()
  with zipfile.ZipFile(io.BytesIO(b["zip"]))as z:assert {"sonuclar.csv","sonuclar.xlsx","akademik_rapor.docx","grafik.png","manifest.json"}<=set(z.namelist())

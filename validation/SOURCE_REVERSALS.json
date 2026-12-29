@@ -47,6 +47,10 @@
   ],
   "core/reproducible.py": [
     [
+      "    needed = any(c.get('module') in ('core.generalizability_advanced','core.gtheory') and c.get('function')=='analyze' for c in calls)",
+      "    needed = any(c.get('module')=='core.generalizability_advanced' and c.get('function')=='analyze' for c in calls)"
+    ],
+    [
       "    if modules.intersection({'core.irt_global_fit', 'core.irt_python_mirt_adapter', 'core.frequency_qualified_intervals', 'core.equating_shared_uncertainty', 'core.equating_ctt', 'ui.equating_view'}):",
       "    if modules.intersection({'core.irt_global_fit', 'core.irt_python_mirt_adapter'}):"
     ],

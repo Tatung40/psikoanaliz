@@ -8,7 +8,6 @@ dense restricted likelihood maximised with SciPy for the data with missing cells
 import io
 import json
 import sys
-import zipfile
 from pathlib import Path
 
 import numpy as np
@@ -19,10 +18,11 @@ from streamlit.testing.v1 import AppTest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from core import generalizability_advanced as ga  # noqa: E402
+from core import gtheory as G  # noqa: E402
 from tools.audit_i18n import NAMES, has_turkish  # noqa: E402
 
 PAGE = "Genellenebilirlik Kuramı (G ve D Çalışmaları)"
-FILES = {"G_D.xlsx", "RAPOR.txt", "settings.json", "engine.log", "variance.csv", "variance.png", "D.png", "d.csv"}
+FILES = {"gt_xlsx", "gt_zip", "gt_r", "gt_csv", "gt_png", "academic_word", "repro_zip"}
 
 
 def balanced_reference(d):
@@ -60,7 +60,10 @@ def reml_reference(d):
 def shown(at):
     out = []
     for e in at.main:
-        for name in ("value", "label", "body", "help", "placeholder"):
+        # A choice widget holds the canonical value; the person reads its translated options.
+        choices = getattr(e, "options", None)
+        out += [str(v) for v in choices or []]
+        for name in ("label", "body", "help", "placeholder") if choices else ("value", "label", "body", "help", "placeholder"):
             v = getattr(e, name, None)
             if isinstance(v, str):
                 out.append(v)
@@ -85,26 +88,21 @@ def workflow(data, design, locale):
     at.radio(key="_presentation_locale_control").set_value(locale).run()
     assert at.session_state["_presentation_locale"] == locale
     result = at.session_state["gt_result"]
-    assert result["settings"]["engine"] == "R lme4 REML" and result["status"] == "LIBRARY TESTED", result["status"]
-    assert result["settings"]["versions"]["lme4_DESCRIPTION"] == "2.1-0"
-    assert len(at.get("download_button")) >= 4
+    assert not result["refused"], result["refused"]
+    reml = result["estimates"][G.REML]
+    assert reml["diagnostics"]["verified"] and reml["diagnostics"]["versions"]["lme4_DESCRIPTION"] == "2.1-0"
+    assert FILES <= {b.key for b in at.get("download_button")}
     leaks = sorted({line for text in shown(at) for line in text.splitlines()
                     if locale == "en" and has_turkish(NAMES.sub("", line))})
-    from ui import generalizability_view as view
-    from ui import i18n
-    from unittest.mock import patch
-    with patch.object(view, "locale", lambda: locale), patch.object(i18n, "current", lambda *a, **k: locale):
-        tables, files, report = view.exports(result, .8)
-        archive = zipfile.ZipFile(io.BytesIO(view._zip(files)))
-    assert FILES <= {n for n in archive.namelist()}, sorted(FILES-set(archive.namelist()))
-    assert archive.testzip() is None and files["variance.png"].startswith(b"\x89PNG")
-    v = pd.read_csv(io.BytesIO(files["variance.csv"]), index_col=0)
-    np.testing.assert_allclose(v.iloc[:, 0].to_numpy(float), result["variance"].Variance.to_numpy(), rtol=1e-12)
-    book = pd.read_excel(io.BytesIO(files["G_D.xlsx"]), sheet_name=None)
-    assert len(book) >= 4
-    assert json.loads(files["settings.json"])["input_sha256"] == result["settings"]["input_sha256"]
+    from reports import gtheory_outputs as O
+    from ui.dimensionality_localfit_view import _xlsx
+    facets = {f: f for f in result["plan"]["facets"]}
+    book = pd.read_excel(io.BytesIO(_xlsx(O.full_tables(result, facets, {}))), sheet_name=None)
+    exported = next(t for name, t in book.items() if name.startswith("REML"))
+    np.testing.assert_allclose(exported["Varyans kestirimi"], reml["table"].raw, rtol=1e-12)
     if locale == "en":
-        leaks += [f"report: {line}" for line in report.splitlines() if has_turkish(NAMES.sub("", line))]
+        script = O.r_script(result, data, facets, "score", {}, "en")
+        leaks += [f"script: {line}" for line in script.splitlines() if has_turkish(NAMES.sub("", line))]
     return result, leaks
 
 
@@ -116,9 +114,9 @@ def main():
         values = {}
         for locale in ("tr", "en"):
             result, leaks = workflow(data, design, locale)
-            values[locale] = result["variance"].Variance
+            values[locale] = result["estimates"][G.REML]["table"].raw
             ok &= not leaks
-            out[f"{design} {locale}"] = dict(status=result["status"], untranslated=leaks)
+            out[f"{design} {locale}"] = dict(estimators=list(result["estimates"]), untranslated=leaks)
         np.testing.assert_array_equal(values["tr"], values["en"])
         got = values["tr"].to_dict()
         if design == "p x i":
@@ -133,7 +131,7 @@ def main():
                                deviance_gap=2*(f-best))
             ok &= abs(2*(f-best)) < 1e-4
         ok &= gap < 1e-4
-        out[design].update(versions=result["settings"]["versions"], variance=got)
+        out[design].update(versions=result["estimates"][G.REML]["diagnostics"]["versions"], variance=got)
     out["passed"] = bool(ok)
     print(json.dumps(out, ensure_ascii=False, indent=1, default=float))
     return 0 if ok else 1

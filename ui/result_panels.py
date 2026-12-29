@@ -21,6 +21,8 @@ def report_name(page,state):
     if page in dynamic:
         key,suffix=dynamic[page];model=state.get(key)
         if model in ('Rasch','1PL','2PL','3PL','4PL','GRM','PCM','GPCM','RSM','NRM'):return model+suffix
+    if page == 'Test Eşitleme: MTK Bağlantılama':
+        return 'Test Bağlama'
     names={'KTK: Çift Motor Rapor':'KTK Çift Motor','10. Raporlama':'KTK Toplu Rapor',
            'MTK: Karşılaştırma':'MTK Model Karşılaştırması','MTK: GRM Formel DIF':'GRM DIF',
            'Çok Boyutlu MTK (MIRT)':'Çok Boyutlu MTK (MIRT)',

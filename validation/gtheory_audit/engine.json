@@ -1,0 +1,167 @@
+{
+ "base": "0681034f2dfb9cafbf3960298746bf4eec488b2c",
+ "current": "79729f1c3c968911da4af8644b6afc42fe479fe0608d4929ab3e15ec844a9c5b",
+ "parent": "029268412de553a38ed60d7403346f8dba5024d15c6fceba939fb05fcc17cc5d",
+ "reverse": [
+  {
+   "at": 135,
+   "old": "",
+   "new": "    if scope not in ('within', 'across'):\n        raise GTheoryError('Karşılaştırma kapsamı geçersiz.')\n"
+  },
+  {
+   "at": 199,
+   "old": "",
+   "new": "        if len(set(labels[f])) != len(levels):\n            raise GTheoryError('Aynı metne dönüşen farklı düzey kimlikleri var.')\n"
+  },
+  {
+   "at": 244,
+   "old": "",
+   "new": "    if not np.isfinite(scale) or scale <= 0 or not np.isfinite(centre):\n        raise GTheoryError('Puan ölçeği sayısal hesaplama aralığının dışında.')\n"
+  },
+  {
+   "at": 472,
+   "old": "    if prep['balanced']:\n        coefficients = coefficients.round(6)\n",
+   "new": ""
+  },
+  {
+   "at": 604,
+   "old": "                                  'json:' + json.dumps(bridge), str(folder), 'profile' if profile else 'none'],\n",
+   "new": "                                  'json:' + json.dumps(bridge), str(folder), 'profile' if profile else 'none', repr(float(level))],\n"
+  },
+  {
+   "at": 617,
+   "old": "",
+   "new": "    # Preserve the likelihood offset of lme4's original fixed-effect coding.\n    original = _restricted_state(prep, plan, values) if ((values > 0) & (values < 1e-10)).any() else None\n"
+  },
+  {
+   "at": 621,
+   "old": "",
+   "new": "    first = (original or state or {}).get('loglik')\n"
+  },
+  {
+   "at": 629,
+   "old": "        first = state['loglik']\n",
+   "new": ""
+  },
+  {
+   "at": 633,
+   "old": "            info['logLik'] += state['loglik'] - first\n",
+   "new": "        info['logLik'] += state['loglik'] - first\n"
+  },
+  {
+   "at": 654,
+   "old": "    if len(limits):\n        limits = limits.set_index('source').reindex(table.index)\n        table['lower'], table['upper'] = limits.lower * scale, limits.upper * scale\n        table['interval'] = 'profile'\n",
+   "new": "    profile_table, profile_status = None, 'off'\n    if profile:\n        profile_status = info.get('profile_status', 'ML_gate')\n        if not info['converged'] or info['singular'] or not info['hessian_pd'] or zero.any():\n            profile_status = 'REML_gate'\n        elif steps or not np.array_equal(values, variance.to_numpy(float)):\n            profile_status = 'refined'\n        elif profile_status == 'ML':\n            profile_table = _checked_profile(info, limits, plan, level, scale)\n            if profile_table is None:\n                profile_status = 'ML_gate'\n"
+  },
+  {
+   "at": 666,
+   "old": "    diagnostics = dict(converged=True, optimizer_messages=[str(m) for m in info.get('messages') or []], **check,\n",
+   "new": "    diagnostics = dict(converged=True, r_converged=info['converged'], r_singular=info['singular'], optimizer_messages=[str(m) for m in info.get('messages') or []], **check,\n"
+  },
+  {
+   "at": 670,
+   "old": "    return dict(table=table, covariance=covariance, diagnostics=diagnostics)\n",
+   "new": "    diagnostics.update(profile_requested=float(level) if profile else None, profile_status=profile_status,\n                       profile_level=info.get('profile_level') if profile_table is not None else None)\n    return dict(table=table, covariance=covariance, diagnostics=diagnostics, ml_profile=profile_table)\n\n\ndef _checked_profile(info, limits, plan, level, scale):\n    # Verify the actual level, component identities and ML centres before displaying any limits.\n    terms = plan['components']\n    centres = info.get('profile_variance', {})\n    if (info.get('profile_level') != level or set(centres) != set(terms) or\n            len(limits) != len(terms) or set(limits.source) != set(terms)):\n        return None\n    out = limits.set_index('source').loc[terms, ['lower', 'upper']].copy()\n    out.insert(0, 'ml', pd.Series(centres))\n    out *= scale\n    if (not np.isfinite(out.to_numpy()).all() or (out.lower < 0).any() or (out.ml <= 0).any()\n            or (out.lower > out.ml).any() or (out.ml > out.upper).any()):\n        return None\n    out.insert(0, 'source', [plan['labels'][t] for t in terms])\n    return out\n"
+  },
+  {
+   "at": 699,
+   "old": "    if any(not np.isfinite(sizes[f]) or sizes[f] <= 0 for f in needed):\n        raise GTheoryError('Yüzey büyüklükleri pozitif olmalıdır.')\n",
+   "new": "    for f in needed:\n        _count(sizes[f])\n"
+  },
+  {
+   "at": 726,
+   "old": "",
+   "new": "def _check_level(level):\n    if not isinstance(level, (int, float, np.floating)) or not .5 < level < 1:\n        raise GTheoryError('Güven düzeyi 0.50 ile 1 arasında olmalıdır.')\n\n\n"
+  },
+  {
+   "at": 737,
+   "old": "",
+   "new": "    _check_level(level)\n"
+  },
+  {
+   "at": 800,
+   "old": "    if not .5 < level < 1:\n        raise GTheoryError('Güven düzeyi 0.50 ile 1 arasında olmalıdır.')\n",
+   "new": "    _check_level(level)\n"
+  },
+  {
+   "at": 805,
+   "old": "        if scope == 'across':\n",
+   "new": "        if scope != 'within':\n"
+  },
+  {
+   "at": 827,
+   "old": "                              moment_method=moment_method, fixed=plan['fixed'], replicated=plan['replicated']))\n",
+   "new": "                              moment_method=moment_method, fixed=plan['fixed'], replicated=plan['replicated'],\n                              profile=bool(profile), level=float(level), scope=scope))\n"
+  },
+  {
+   "at": 848,
+   "old": "",
+   "new": "def _count(v):\n    if isinstance(v, (bool, np.bool_)) or not isinstance(v, (int, float, np.integer, np.floating)) or not np.isfinite(v) or v < 1 or int(v) != v:\n        raise GTheoryError('Düzey ve birey sayıları pozitif tam sayı olmalıdır.')\n    return int(v)\n\n\n"
+  },
+  {
+   "at": 860,
+   "old": "        values = [int(v) for v in scenarios.get(f, [result['sizes'][f]])]\n",
+   "new": "        values = [_count(v) for v in scenarios.get(f, [result['sizes'][f]])]\n"
+  },
+  {
+   "at": 894,
+   "old": "def _distinct(plan, facet, grid, persons):\n",
+   "new": "def _distinct(plan, facet, grid, persons, counts):\n"
+  },
+  {
+   "at": 896,
+   "old": "    total = np.ones(len(grid))\n    for f in plan['closure'][facet]:\n        total = total * (persons if f == 'p' else grid[f].to_numpy(float) if f in grid else 1.)\n",
+   "new": "    closure = set(plan['closure'][facet])\n    # Persons are the total across strata. A separate facet nested only\n    # in strata must instead be charged once inside each observed stratum.\n    shared = closure & set(plan['strata'])\n    if 'p' in closure:\n        total = np.full(len(grid), persons, dtype=float)\n    elif shared:\n        parents = [f for f in shared if not any(f != g and f in plan['closure'][g] for g in shared)]\n        if len(parents) != 1:\n            raise GTheoryError('İç içe katmanlarda farklı düzeylerin toplam maliyeti belirlenemedi.')\n        total = np.full(len(grid), counts[parents[0]], dtype=float)\n    else:\n        total = np.ones(len(grid))\n    for f in closure - set(plan['closure']['p']):\n        total *= grid[f].to_numpy(float)\n"
+  },
+  {
+   "at": 921,
+   "old": "",
+   "new": "    persons = _count(persons)\n"
+  },
+  {
+   "at": 935,
+   "old": "        cost = cost + value * _distinct(plan, f, table, float(persons))\n",
+   "new": "        cost = cost + value * _distinct(plan, f, table, float(persons), result['counts'].set_index('facet').levels)\n"
+  },
+  {
+   "at": 973,
+   "old": "    values = coefficients(estimate['table'].used, plan, {**result['sizes'], **(sizes or {})}, result['scope'])\n",
+   "new": "    if set(sizes or {}) - set(decision_facets(plan)):\n        raise GTheoryError('Yalnız rastgele yüzeylerin büyüklüğü değiştirilebilir.')\n    values = coefficients(estimate['table'].used, plan, {**result['sizes'], **{k: _count(v) for k, v in (sizes or {}).items()}}, result['scope'])\n"
+  },
+  {
+   "at": 1027,
+   "old": "",
+   "new": "    if data[dimension].nunique() != len(names):\n        raise GTheoryError('Aynı metne dönüşen farklı düzey kimlikleri var.')\n"
+  },
+  {
+   "at": 1089,
+   "old": "",
+   "new": "    if (set(sizes or {}) - set(names) or (weights is not None and set(weights) != set(names))\n            or any(set(v) - set(base[n]) for n,v in (sizes or {}).items())):\n        raise GTheoryError('Boyut adları, yüzeyler veya ağırlıklar desenle uyuşmuyor.')\n"
+  },
+  {
+   "at": 1093,
+   "old": "        base[n].update({f: int(v) for f, v in ((sizes or {}).get(n) or {}).items()})\n",
+   "new": "        base[n].update({f: _count(v) for f, v in ((sizes or {}).get(n) or {}).items()})\n"
+  },
+  {
+   "at": 1122,
+   "old": "    if np.all(np.diag(universe) > 0):\n        correlation = universe / np.sqrt(np.outer(np.diag(universe), np.diag(universe)))\n",
+   "new": "    if valid['universe']:\n        candidate = universe / np.sqrt(np.outer(np.diag(universe), np.diag(universe)))\n        if np.isfinite(candidate).all() and (np.abs(candidate) <= 1).all():\n            correlation = candidate\n"
+  },
+  {
+   "at": 1127,
+   "old": "    if valid['universe'] and w @ universe @ w > 0:\n        u = float(w @ universe @ w)\n",
+   "new": "    u = float(w @ universe @ w)\n    # Two length-k dot products. A positive floating-point remainder smaller\n    # than their forward roundoff bound cannot identify a nonzero composite.\n    steps = 2 * len(w) * np.finfo(float).eps\n    error = (steps / (1 - steps)) * (abs(w) @ abs(universe) @ abs(w))\n    if valid['universe'] and np.isfinite(u) and u > error:\n"
+  },
+  {
+   "at": 1134,
+   "old": "        if valid['relative']:\n",
+   "new": "        if valid['relative'] and np.isfinite(w @ relative @ w) and w @ relative @ w >= 0:\n"
+  },
+  {
+   "at": 1137,
+   "old": "        if valid['absolute']:\n",
+   "new": "        if valid['absolute'] and np.isfinite(w @ absolute @ w) and w @ absolute @ w >= 0:\n"
+  }
+ ]
+}

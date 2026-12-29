@@ -74,7 +74,7 @@ def replay_manifest(recorder):
         for relative in ('ui/__init__.py', 'ui/presentation.py', 'ui/i18n.py', 'ui/locales/messages.json', 'ui/locales/release.json', 'ui/wright_map.py'):
             manifest['runtime_sha256'][relative]=hashlib.sha256((base.ROOT/relative).read_bytes()).hexdigest()
     if 'ui.equating_view' in modules:
-        for relative in ('ui/__init__.py', 'ui/presentation.py', 'ui/i18n.py', 'ui/locales/messages.json', 'ui/locales/release.json', 'ui/equating_view.py'):
+        for relative in ('ui/__init__.py', 'ui/presentation.py', 'ui/i18n.py', 'ui/locales/messages.json', 'ui/locales/release.json', 'ui/equating_view.py', 'core/reproducible.py'):
             manifest['runtime_sha256'][relative]=hashlib.sha256((base.ROOT/relative).read_bytes()).hexdigest()
     if any((c["module"],c["function"]) in {
         ("core.polytomous_observed_uncertainty","review"),

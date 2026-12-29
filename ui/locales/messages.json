@@ -1,4 +1,8 @@
 {
+  "ui.gtheory.cost_strata": {
+    "tr": "İç içe katmanlarda farklı düzeylerin toplam maliyeti belirlenemedi.",
+    "en": "The total cost of distinct levels in nested strata could not be determined."
+  },
   "presentation.engine_version": {
     "tr": "Motor sürümü",
     "en": "Engine version"
@@ -2942,10 +2946,6 @@
   "ui.2a0ad52eeeb4": {
     "tr": "G ve D çalışmalarını çalıştır",
     "en": "Run G and D studies"
-  },
-  "ui.cef2bc4f6830": {
-    "tr": "G/D çalışmaları hesaplanıyor…",
-    "en": "Computing G/D studies…"
   },
   "ui.84d21c59b06d": {
     "tr": "Geçersiz Fisher bilgi matrisi",
@@ -16778,5 +16778,1685 @@
   "report.joint_dif.method": {
     "tr": "Yöntem ve açıklamalar",
     "en": "Method and explanations"
+  },
+  "ui.gtheory.ec4f52edac42": {
+    "tr": "Sunucudaki sabitlenmiş R paketleri hazırlanamadı. REML kestirimi, yönetici sorunu giderene kadar kapalıdır; ANOVA kestirimi kullanılabilir.",
+    "en": "The pinned R packages could not be prepared on the server. REML estimation is unavailable until the administrator resolves the problem; ANOVA estimation is available."
+  },
+  "ui.gtheory.ba92073633cd": {
+    "tr": "Sunucu, sabitlenmiş R paketlerini hazırlıyor. REML kestirimi birkaç dakika sonra kullanılabilir; ANOVA kestirimi şimdi kullanılabilir.",
+    "en": "The server is preparing the pinned R packages. REML estimation will be available in a few minutes; ANOVA estimation is available now."
+  },
+  "ui.gtheory.705970d45154": {
+    "tr": "Güven düzeyi (%)",
+    "en": "Confidence level (%)"
+  },
+  "ui.gtheory.48076f895284": {
+    "tr": "REML: lme4 çözümünden sonra ek Fisher puanlama adımı",
+    "en": "REML: additional Fisher scoring steps after the lme4 solution"
+  },
+  "ui.gtheory.2eb3d34117fd": {
+    "tr": "ANOVA tablosu",
+    "en": "ANOVA table"
+  },
+  "ui.gtheory.1848a6de6395": {
+    "tr": "Sıfır sınırındaki bileşenler için standart hata verilmez.",
+    "en": "No standard error is given for components at the zero boundary."
+  },
+  "ui.gtheory.e3db075771b6": {
+    "tr": "Cronbach, L. J., Gleser, G. C., Nanda, H. ve Rajaratnam, N. (1972). The dependability of behavioral measurements. Wiley.",
+    "en": "Cronbach, L. J., Gleser, G. C., Nanda, H., & Rajaratnam, N. (1972). The dependability of behavioral measurements. Wiley."
+  },
+  "ui.gtheory.210482c69d13": {
+    "tr": "Shavelson, R. J. ve Webb, N. M. (1991). Generalizability theory: A primer. Sage.",
+    "en": "Shavelson, R. J., & Webb, N. M. (1991). Generalizability theory: A primer. Sage."
+  },
+  "ui.gtheory.5db49a908bf5": {
+    "tr": "Searle, S. R., Casella, G. ve McCulloch, C. E. (1992). Variance components. Wiley.",
+    "en": "Searle, S. R., Casella, G., & McCulloch, C. E. (1992). Variance components. Wiley."
+  },
+  "ui.gtheory.1d9617100c17": {
+    "tr": "Word raporu",
+    "en": "Word report"
+  },
+  "ui.gtheory.eb13d114ce68": {
+    "tr": "Kestirim: ANOVA ve beklenen çarpım ortalamaları",
+    "en": "Estimation: ANOVA and expected mean products"
+  },
+  "ui.gtheory.833dab5c4c26": {
+    "tr": "Kestirim: REML",
+    "en": "Estimation: REML"
+  },
+  "ui.gtheory.66776f51f982": {
+    "tr": "Her satır tek bir puandır: birey (p), madde (i), puanlayıcı (r) ve varsa zaman (o) kimlikleri ayrı sütunlarda, puan sayısal bir sütundadır. Yuvalanmış düzeylere benzersiz kimlik verin: puanlayıcılar maddelerin içindeyse I01_R01 ve I02_R01 farklı puanlayıcılardır. Eksik hücreler için satırı silin veya puanı boş bırakın. Birey × madde verisi geniş biçimde de yüklenebilir: her madde bir sütun. Çok değişkenli çözümlemede puanın boyutu ayrı bir sütunda yer alır.",
+    "en": "Each row is a single score: the person (p), item (i), rater (r) and, if present, occasion (o) identifiers are in separate columns and the score is in a numeric column. Give nested levels unique identifiers: when raters are nested in items, I01_R01 and I02_R01 are different raters. For missing cells, delete the row or leave the score empty. Person × item data can also be uploaded in wide form, with one column per item. In a multivariate analysis, the dimension of each score is in a separate column."
+  },
+  "ui.gtheory.a3bb68172150": {
+    "tr": "p × i — bireyler maddelerle çaprazlanmış",
+    "en": "p × i — persons crossed with items"
+  },
+  "ui.gtheory.198906ef0288": {
+    "tr": "p × r — bireyler puanlayıcılarla çaprazlanmış",
+    "en": "p × r — persons crossed with raters"
+  },
+  "ui.gtheory.c0c313deb12a": {
+    "tr": "i:p — her birey farklı maddeleri yanıtlıyor",
+    "en": "i:p — each person answers different items"
+  },
+  "ui.gtheory.31ee44f123ff": {
+    "tr": "p × i × r — bütün yüzeyler çaprazlanmış",
+    "en": "p × i × r — all facets crossed"
+  },
+  "ui.gtheory.92be6e9b748c": {
+    "tr": "p × (r:i) — puanlayıcılar maddelerin içinde",
+    "en": "p × (r:i) — raters nested in items"
+  },
+  "ui.gtheory.9abb6ec99eb1": {
+    "tr": "p × (i:r) — maddeler puanlayıcıların içinde",
+    "en": "p × (i:r) — items nested in raters"
+  },
+  "ui.gtheory.c791765b99f6": {
+    "tr": "(r:p) × i — her bireyin kendi puanlayıcıları var",
+    "en": "(r:p) × i — each person has their own raters"
+  },
+  "ui.gtheory.80a0bc7dee9a": {
+    "tr": "(i:p) × r — her bireyin kendi maddeleri var",
+    "en": "(i:p) × r — each person has their own items"
+  },
+  "ui.gtheory.4ed3b605405b": {
+    "tr": "r:(p × i) — her birey ve madde için ayrı puanlayıcılar",
+    "en": "r:(p × i) — separate raters for each person and item"
+  },
+  "ui.gtheory.c2179d61a583": {
+    "tr": "r:i:p — puanlayıcı maddede, madde bireyde yuvalanmış",
+    "en": "r:i:p — raters nested in items, items nested in persons"
+  },
+  "ui.gtheory.bb9be3106dab": {
+    "tr": "i:r:p — madde puanlayıcıda, puanlayıcı bireyde yuvalanmış",
+    "en": "i:r:p — items nested in raters, raters nested in persons"
+  },
+  "ui.gtheory.52da9d7aa440": {
+    "tr": "(p:i) × r — bireyler maddelerin (veya grupların) içinde",
+    "en": "(p:i) × r — persons nested in items (or groups)"
+  },
+  "ui.gtheory.df211dfe804e": {
+    "tr": "(p:r) × i — bireyler puanlayıcıların (veya sınıfların) içinde",
+    "en": "(p:r) × i — persons nested in raters (or classes)"
+  },
+  "ui.gtheory.1720b9caaff4": {
+    "tr": "p:i:r — birey maddede, madde puanlayıcıda yuvalanmış (tekrarlı)",
+    "en": "p:i:r — persons nested in items, items nested in raters (replicated)"
+  },
+  "ui.gtheory.c7f6f1fd121d": {
+    "tr": "p:r:i — birey puanlayıcıda, puanlayıcı maddede yuvalanmış (tekrarlı)",
+    "en": "p:r:i — persons nested in raters, raters nested in items (replicated)"
+  },
+  "ui.gtheory.fa5de37ee9cb": {
+    "tr": "p:(i × r) — bireyler madde ve puanlayıcı hücrelerinde (tekrarlı)",
+    "en": "p:(i × r) — persons nested in item and rater cells (replicated)"
+  },
+  "ui.gtheory.6bb294aaab5d": {
+    "tr": "p × i × r × o — bütün yüzeyler çaprazlanmış",
+    "en": "p × i × r × o — all facets crossed"
+  },
+  "ui.gtheory.625710ce0b4c": {
+    "tr": "p × (r:i) × o — puanlayıcılar maddelerin içinde",
+    "en": "p × (r:i) × o — raters nested in items"
+  },
+  "ui.gtheory.065c44cd3a20": {
+    "tr": "p × (i:r) × o — maddeler puanlayıcıların içinde",
+    "en": "p × (i:r) × o — items nested in raters"
+  },
+  "ui.gtheory.9288131607ce": {
+    "tr": "p × (r:(i × o)) — her madde ve zaman için ayrı puanlayıcılar",
+    "en": "p × (r:(i × o)) — separate raters for each item and occasion"
+  },
+  "ui.gtheory.eb3a09516594": {
+    "tr": "p × (r:i:o) — puanlayıcı maddede, madde zamanda yuvalanmış",
+    "en": "p × (r:i:o) — raters nested in items, items nested in occasions"
+  },
+  "ui.gtheory.4e75722a2b85": {
+    "tr": "Kendi desenimi tanımla",
+    "en": "Define my own design"
+  },
+  "ui.gtheory.10f2d36868dc": {
+    "tr": "ANOVA (beklenen kareler ortalaması)",
+    "en": "ANOVA (expected mean squares)"
+  },
+  "ui.gtheory.c4152cb803a2": {
+    "tr": "REML (kısıtlı en çok olabilirlik)",
+    "en": "REML (restricted maximum likelihood)"
+  },
+  "ui.gtheory.4c9aab7dc5f1": {
+    "tr": "Henderson III (ardışık)",
+    "en": "Henderson III (sequential)"
+  },
+  "ui.gtheory.66568d7b91a4": {
+    "tr": "Aynı katmandaki bireyler",
+    "en": "Persons in the same stratum"
+  },
+  "ui.gtheory.66fb71e6a027": {
+    "tr": "Bütün bireyler (katman, bireyin özelliği sayılır)",
+    "en": "All persons (the stratum counts as a characteristic of the person)"
+  },
+  "ui.gtheory.1e9d087579a6": {
+    "tr": "Cronbach, L. J., Gleser, G. C., Nanda, H. ve Rajaratnam, N. (1972). *The dependability of behavioral measurements*. Wiley.",
+    "en": "Cronbach, L. J., Gleser, G. C., Nanda, H., & Rajaratnam, N. (1972). *The dependability of behavioral measurements*. Wiley."
+  },
+  "ui.gtheory.245f2fa25e04": {
+    "tr": "Shavelson, R. J. ve Webb, N. M. (1991). *Generalizability theory: A primer*. Sage.",
+    "en": "Shavelson, R. J., & Webb, N. M. (1991). *Generalizability theory: A primer*. Sage."
+  },
+  "ui.gtheory.5918bde0ef99": {
+    "tr": "Searle, S. R., Casella, G. ve McCulloch, C. E. (1992). *Variance components*. Wiley.",
+    "en": "Searle, S. R., Casella, G., & McCulloch, C. E. (1992). *Variance components*. Wiley."
+  },
+  "ui.gtheory.3056b45aca46": {
+    "tr": "ANOVA (beklenen çarpım ortalamaları, dengeli veri)",
+    "en": "ANOVA (expected mean products, balanced data)"
+  },
+  "ui.gtheory.ff1fa66fc375": {
+    "tr": "REML (yalnız kovaryans matrisleri, p × i, eksik hücreye izin verir)",
+    "en": "REML (covariance matrices only, p × i, allows missing cells)"
+  },
+  "ui.gtheory.852fac5364d5": {
+    "tr": "Sabit yüzeyler (sonuçlar yalnız bu düzeylere genellenir)",
+    "en": "Fixed facets (results generalize only to these levels)"
+  },
+  "ui.gtheory.020190f2fe95": {
+    "tr": "Varyans bileşeni kestiricileri",
+    "en": "Variance component estimators"
+  },
+  "ui.gtheory.29553f03c734": {
+    "tr": "Dengesiz veride ANOVA yöntemi",
+    "en": "ANOVA method for unbalanced data"
+  },
+  "ui.gtheory.7979ad9e8a51": {
+    "tr": "Güven düzeyi",
+    "en": "Confidence level"
+  },
+  "ui.gtheory.1a8f9e1c19e8": {
+    "tr": "REML bileşenleri için profil olabilirlik aralıkları (daha yavaş)",
+    "en": "Profile likelihood intervals for the REML components (slower)"
+  },
+  "ui.gtheory.416fd8570eed": {
+    "tr": "Veri yapısı",
+    "en": "Data structure"
+  },
+  "ui.gtheory.3491c4d25e37": {
+    "tr": "Kestirim tanılaması",
+    "en": "Estimation diagnostics"
+  },
+  "ui.gtheory.2e960b680ddd": {
+    "tr": "Ölçme hataları ve güvenirlik katsayıları",
+    "en": "Measurement errors and reliability coefficients"
+  },
+  "ui.gtheory.1ac49f4d4ce4": {
+    "tr": "Kesme puanları (isteğe bağlı, virgülle ayırın)",
+    "en": "Cut scores (optional, separate with commas)"
+  },
+  "ui.gtheory.8a6d4a0fd61f": {
+    "tr": "Hedefin uygulanacağı katsayı",
+    "en": "Coefficient the target applies to"
+  },
+  "ui.gtheory.e2e740ea81c2": {
+    "tr": "Her satırda yalnız o yüzeyin düzey sayısı değiştirilir. \"Ulaşılamaz\", diğer yüzeylerin hatası hedefe izin vermiyor demektir.",
+    "en": "Each row changes the number of levels of that facet only. \"Not attainable\" means that the error from the other facets rules out the target."
+  },
+  "ui.gtheory.75d81c61e490": {
+    "tr": "Varyans bileşenlerinin payı",
+    "en": "Shares of the variance components"
+  },
+  "ui.gtheory.f15d69644428": {
+    "tr": "Excel (bütün tablolar)",
+    "en": "Excel (all tables)"
+  },
+  "ui.gtheory.286001fb6326": {
+    "tr": "ZIP (tablolar, grafikler, veri, R kodu)",
+    "en": "ZIP (tables, figures, data, R code)"
+  },
+  "ui.gtheory.bff4f34659d9": {
+    "tr": "R çözümleme kodu",
+    "en": "R analysis script"
+  },
+  "ui.gtheory.68960f27d7cb": {
+    "tr": "Tabloyu CSV olarak indir",
+    "en": "Download the table as CSV"
+  },
+  "ui.gtheory.6308b137c742": {
+    "tr": "Grafiği PNG olarak indir",
+    "en": "Download the figure as PNG"
+  },
+  "ui.gtheory.0ccf03f1bd91": {
+    "tr": "Katsayılar ve karar çalışması için kullanılacak bileşenler",
+    "en": "Components used for the coefficients and the decision study"
+  },
+  "ui.gtheory.735d5604ceda": {
+    "tr": "Evren puanı kovaryans matrisi",
+    "en": "Universe-score covariance matrix"
+  },
+  "ui.gtheory.d739212bff88": {
+    "tr": "Yüzey kovaryans matrisi",
+    "en": "Facet covariance matrix"
+  },
+  "ui.gtheory.2394a0646846": {
+    "tr": "Artık kovaryans matrisi",
+    "en": "Residual covariance matrix"
+  },
+  "ui.gtheory.55d0a2d0301f": {
+    "tr": "Bu yöntem deneyseldir: eksik hücreli veride yalnız kovaryans matrisleri verilir; katsayı ve güven aralığı sunulmaz.",
+    "en": "This method is experimental: with missing cells it gives covariance matrices only; coefficients and confidence intervals are not reported."
+  },
+  "ui.gtheory.f333b879efdf": {
+    "tr": "ZIP (tablolar ve ayarlar)",
+    "en": "ZIP (tables and settings)"
+  },
+  "ui.gtheory.c39980f2af70": {
+    "tr": "Düzey sayılarını virgülle ayrılmış pozitif tam sayılar olarak yazın (örneğin 2, 4, 6).",
+    "en": "Enter the numbers of levels as positive whole numbers separated by commas (for example 2, 4, 6)."
+  },
+  "ui.gtheory.c00633c08b49": {
+    "tr": "En az iki madde sütunu seçin.",
+    "en": "Select at least two item columns."
+  },
+  "ui.gtheory.a453c0b636ff": {
+    "tr": "Birey dışında en az bir yüzey seçin.",
+    "en": "Select at least one facet besides the person."
+  },
+  "ui.gtheory.cc4fa92343e7": {
+    "tr": "Geniş veri **p × i** desenini oluşturur: her satır bir birey, her sütun bir madde.",
+    "en": "Wide data form the **p × i** design: each row is a person and each column an item."
+  },
+  "ui.gtheory.836460c08739": {
+    "tr": "Ölçme deseni",
+    "en": "Measurement design"
+  },
+  "ui.gtheory.cbaf4e30e448": {
+    "tr": "Karşılaştırılan bireyler",
+    "en": "Persons being compared"
+  },
+  "ui.gtheory.1bcdccdfd78e": {
+    "tr": "REML kareler toplamı üretmez. ANOVA tablosu için kestirici olarak ANOVA da seçilmelidir.",
+    "en": "REML does not produce sums of squares. For an ANOVA table, also select ANOVA as an estimator."
+  },
+  "ui.gtheory.7a391780a42d": {
+    "tr": "ANOVA varyans bileşenleri",
+    "en": "ANOVA variance components"
+  },
+  "ui.gtheory.09fc55abf197": {
+    "tr": "REML varyans bileşenleri",
+    "en": "REML variance components"
+  },
+  "ui.gtheory.b92994dbf283": {
+    "tr": "ANOVA aralıkları: artık varyans için tam χ², diğer bileşenler için Satterthwaite yaklaşımı.",
+    "en": "ANOVA intervals: exact χ² for the residual variance, Satterthwaite approximation for the other components."
+  },
+  "ui.gtheory.98e89450f15b": {
+    "tr": "REML aralıkları profil olabilirlikten elde edildi.",
+    "en": "REML intervals come from the profile likelihood."
+  },
+  "ui.gtheory.2ad6b8244ead": {
+    "tr": "Varyans kaynağı",
+    "en": "Source of variation"
+  },
+  "ui.gtheory.791afe9ac1d9": {
+    "tr": "ANOVA aralıkları: bütün bileşenler için Satterthwaite yaklaşımı.",
+    "en": "ANOVA intervals: Satterthwaite approximation for all components."
+  },
+  "ui.gtheory.c48cedb96c8e": {
+    "tr": "Standart hatalar ve aralıklar normal dağılım varsayar; düzey sayısı azken kapsama oranları nominal düzeyden sapabilir.",
+    "en": "Standard errors and intervals assume a normal distribution; with few levels, coverage can differ from the nominal level."
+  },
+  "ui.gtheory.d953ef40f9c2": {
+    "tr": "Bütün yüzeyler sabit olduğundan değiştirilebilecek bir düzey sayısı yoktur.",
+    "en": "All facets are fixed, so there is no number of levels to change."
+  },
+  "ui.gtheory.6b8314e7bcad": {
+    "tr": "**Maliyet ve en iyi desen**",
+    "en": "**Cost and optimal design**"
+  },
+  "ui.gtheory.20f7b7f53442": {
+    "tr": "Gözlem başına maliyet",
+    "en": "Cost per observation"
+  },
+  "ui.gtheory.6d96ac6dc940": {
+    "tr": "Toplam bütçe (0: sınır yok)",
+    "en": "Total budget (0: no limit)"
+  },
+  "ui.gtheory.48c45365fe8b": {
+    "tr": "Arama yalnız yukarıda yazılan düzey sayılarının bütün birleşimlerini kapsar. Yuvalanmış yüzeylerde her üst düzey için ayrı düzeyler sayılır.",
+    "en": "The search covers all combinations of the numbers of levels entered above and nothing else. For nested facets, separate levels are counted for each parent level."
+  },
+  "ui.gtheory.be2f79f9154b": {
+    "tr": "Hedef güvenirlik",
+    "en": "Target reliability"
+  },
+  "ui.gtheory.dc1804eedc82": {
+    "tr": "5. G çalışması ve ANOVA",
+    "en": "5. G study and ANOVA"
+  },
+  "ui.gtheory.071bba925635": {
+    "tr": "6. Varyans bileşenleri",
+    "en": "6. Variance components"
+  },
+  "ui.gtheory.2d3e5ff28bc4": {
+    "tr": "7. Hatalar ve katsayılar",
+    "en": "7. Errors and coefficients"
+  },
+  "ui.gtheory.46b8dd2f72bc": {
+    "tr": "9. Grafikler",
+    "en": "9. Figures"
+  },
+  "ui.gtheory.0e46d4fa7259": {
+    "tr": "#### 1. Veri hazırlama",
+    "en": "#### 1. Data preparation"
+  },
+  "ui.gtheory.eb335a596146": {
+    "tr": "#### 2. Desen seçimi",
+    "en": "#### 2. Design selection"
+  },
+  "ui.gtheory.90d163ef62d8": {
+    "tr": "#### 3. Yüzeylerin tanımlanması",
+    "en": "#### 3. Facet definition"
+  },
+  "ui.gtheory.c89deaa828af": {
+    "tr": "#### 4. Kestirim yöntemi",
+    "en": "#### 4. Estimation method"
+  },
+  "ui.gtheory.03ff4f5021a9": {
+    "tr": "Her boyuttaki ölçme deseni",
+    "en": "Measurement design within each dimension"
+  },
+  "ui.gtheory.70a866b97308": {
+    "tr": "6. Varyans ve kovaryans bileşenleri",
+    "en": "6. Variance and covariance components"
+  },
+  "ui.gtheory.43c351b9060f": {
+    "tr": "7. Boyutlar ve bileşik puan",
+    "en": "7. Dimensions and composite score"
+  },
+  "ui.gtheory.9ac88be9709b": {
+    "tr": "Düzey sayılarını değiştirdiğinizde boyut ve bileşik puan katsayıları yeniden hesaplanır.",
+    "en": "When you change the numbers of levels, the coefficients of the dimensions and the composite score are recalculated."
+  },
+  "ui.gtheory.b13392b3224f": {
+    "tr": "Karar çalışması",
+    "en": "Decision study"
+  },
+  "ui.gtheory.8c1af6987fc1": {
+    "tr": "G çalışması",
+    "en": "G study"
+  },
+  "ui.gtheory.26c070dc0d84": {
+    "tr": "Ağırlık",
+    "en": "Weight"
+  },
+  "ui.gtheory.a2e0e7f97001": {
+    "tr": "Bileşik puan",
+    "en": "Composite score"
+  },
+  "ui.gtheory.c58ce7e129e6": {
+    "tr": "G çalışmasını çalıştır",
+    "en": "Run the G study"
+  },
+  "ui.gtheory.690245b9a27f": {
+    "tr": "Yüzeyler",
+    "en": "Facets"
+  },
+  "ui.gtheory.2f223920ad21": {
+    "tr": "Hücrelerde birden çok gözlem var (tekrar ölçümü)",
+    "en": "Cells contain more than one observation (replication)"
+  },
+  "ui.gtheory.fb5cc9b3d6da": {
+    "tr": "Düzey sayısı",
+    "en": "Number of levels"
+  },
+  "ui.gtheory.d74be50d9f48": {
+    "tr": "Birey başına düzey",
+    "en": "Levels per person"
+  },
+  "ui.gtheory.a846b5ee99b3": {
+    "tr": "Henderson I kareler toplamları hücre toplamlarından hesaplanır; dengesiz veride negatif olabilir ve F testi oluşturmaz.",
+    "en": "Henderson I sums of squares are computed from cell totals; with unbalanced data they can be negative and do not form an F test."
+  },
+  "ui.gtheory.3799d87c1a73": {
+    "tr": "Henderson III kareler toplamları ardışıktır: her etki, tabloda kendinden önce gelen etkilerden arındırılmıştır.",
+    "en": "Henderson III sums of squares are sequential: each effect is adjusted for the effects above it in the table."
+  },
+  "ui.gtheory.1f5c1e3a1f51": {
+    "tr": "Kesme puanı (λ)",
+    "en": "Cut score (λ)"
+  },
+  "ui.gtheory.8e50314f9e1f": {
+    "tr": "Güvenirlik katsayıları ve düzey sayısı",
+    "en": "Reliability coefficients and number of levels"
+  },
+  "ui.gtheory.37fa37e05118": {
+    "tr": "Ölçmenin standart hatası ve düzey sayısı",
+    "en": "Standard error of measurement and number of levels"
+  },
+  "ui.gtheory.50705401b869": {
+    "tr": "Güvenirlik katsayıları tanımlı olmadığından karar çalışması yapılamaz.",
+    "en": "The reliability coefficients are undefined, so no decision study can be run."
+  },
+  "ui.gtheory.137b5b965b78": {
+    "tr": "Bileşik puan ağırlıkları",
+    "en": "Composite score weights"
+  },
+  "ui.gtheory.3392d71f79a2": {
+    "tr": "Evren puanları arasındaki korelasyonlar",
+    "en": "Correlations between universe scores"
+  },
+  "ui.gtheory.e026d7c9be53": {
+    "tr": "Evren puanı kovaryans matrisi pozitif yarı tanımlı değil; bileşik puan katsayıları hesaplanmadı.",
+    "en": "The universe-score covariance matrix is not positive semidefinite; composite coefficients were not computed."
+  },
+  "ui.gtheory.ecb96d7d4447": {
+    "tr": "Hata kovaryans matrislerinden biri pozitif yarı tanımlı değil; ona dayanan katsayı hesaplanmadı.",
+    "en": "One of the error covariance matrices is not positive semidefinite; the coefficient based on it was not computed."
+  },
+  "ui.gtheory.6f030e0ffb0c": {
+    "tr": "Serbestlik derecesi (sd)",
+    "en": "Degrees of freedom (df)"
+  },
+  "ui.gtheory.1d0780de6a7d": {
+    "tr": "Kareler toplamı",
+    "en": "Sum of squares"
+  },
+  "ui.gtheory.763294ee025e": {
+    "tr": "Kareler ortalaması",
+    "en": "Mean square"
+  },
+  "ui.gtheory.4721c9f5a86c": {
+    "tr": "Toplam varyans (%)",
+    "en": "Total variance (%)"
+  },
+  "ui.gtheory.25fbbc2283b7": {
+    "tr": "Bağıl SEM",
+    "en": "Relative SEM"
+  },
+  "ui.gtheory.5368e7b39648": {
+    "tr": "Mutlak SEM",
+    "en": "Absolute SEM"
+  },
+  "ui.gtheory.8a68cb9cbbdd": {
+    "tr": "Bölen",
+    "en": "Divisor"
+  },
+  "ui.gtheory.99793334a971": {
+    "tr": "Ortalama puana katkı",
+    "en": "Contribution to the mean score"
+  },
+  "ui.gtheory.3f32e56d8803": {
+    "tr": "Bağıl hatadaki pay (%)",
+    "en": "Share of relative error (%)"
+  },
+  "ui.gtheory.4f630c3e1dbd": {
+    "tr": "Mutlak hatadaki pay (%)",
+    "en": "Share of absolute error (%)"
+  },
+  "ui.gtheory.43883c9e0874": {
+    "tr": "Yatay eksendeki yüzey",
+    "en": "Facet on the horizontal axis"
+  },
+  "ui.gtheory.9b5f23ecedee": {
+    "tr": "Her boyutta farklı düzeyleri olan yüzeyler",
+    "en": "Facets with different levels in each dimension"
+  },
+  "ui.gtheory.6d3cf14112c1": {
+    "tr": "Varyans ve kovaryans bileşenleri kestiriliyor…",
+    "en": "Estimating variance and covariance components…"
+  },
+  "ui.gtheory.3e9642698f67": {
+    "tr": "Her satır tek bir puandır; birey ve yüzey kimlikleri ayrı sütunlardadır. Puanı boş satırlar eksik hücre sayılır.",
+    "en": "Each row is a single score; person and facet identifiers are in separate columns. Rows without a score count as missing cells."
+  },
+  "ui.gtheory.99164111ba7e": {
+    "tr": "Her satır bir birey, her madde ayrı bir sütundur.",
+    "en": "Each row is a person and each item is a separate column."
+  },
+  "ui.gtheory.0d93dba93673": {
+    "tr": "Her satır tek bir puandır; puanın ait olduğu alt test veya boyut ayrı bir sütundadır.",
+    "en": "Each row is a single score; the subtest or dimension of the score is in a separate column."
+  },
+  "ui.gtheory.7682fb91abb2": {
+    "tr": "Ölçme deseninin etkileri",
+    "en": "Effects in the measurement design"
+  },
+  "ui.gtheory.86f46431f185": {
+    "tr": "Kesme puanlarını sayı olarak yazın.",
+    "en": "Enter the cut scores as numbers."
+  },
+  "ui.gtheory.17ffda08cc22": {
+    "tr": ". İki nokta yuvalanmayı, `e` artık hatayı gösterir.",
+    "en": ". A colon marks nesting and `e` the residual error."
+  },
+  "ui.gtheory.96ccbad613ba": {
+    "tr": "Modeldeki etkiler: ",
+    "en": "Effects in the model: "
+  },
+  "ui.gtheory.6b8db1e9f6bf": {
+    "tr": "Ölçüm zamanı",
+    "en": "Occasion"
+  },
+  "ui.gtheory.a66031aca5b0": {
+    "tr": "Ek yüzey",
+    "en": "Additional facet"
+  },
+  "ui.gtheory.d221ceb2d300": {
+    "tr": "Henderson III, ardışık (dengesiz desen)",
+    "en": "Henderson III, sequential (unbalanced design)"
+  },
+  "ui.gtheory.8c40392adb93": {
+    "tr": "Henderson I (dengesiz desen)",
+    "en": "Henderson I (unbalanced design)"
+  },
+  "ui.gtheory.e6a63e505c85": {
+    "tr": "Klasik ANOVA (dengeli desen)",
+    "en": "Classical ANOVA (balanced design)"
+  },
+  "ui.gtheory.8c274195ab0e": {
+    "tr": "Evren puanı",
+    "en": "Universe score"
+  },
+  "ui.gtheory.e98c8662e994": {
+    "tr": "Bağıl ve mutlak hata",
+    "en": "Relative and absolute error"
+  },
+  "ui.gtheory.dbed02763c6e": {
+    "tr": "Yalnız mutlak hata",
+    "en": "Absolute error only"
+  },
+  "ui.gtheory.18b2ee7beee7": {
+    "tr": "Katman farkı (hata değil)",
+    "en": "Stratum difference (not error)"
+  },
+  "ui.gtheory.04781352f97e": {
+    "tr": "Evren puanı varyansı",
+    "en": "Universe-score variance"
+  },
+  "ui.gtheory.9f89bf72f97e": {
+    "tr": "Bağıl hata varyansı",
+    "en": "Relative error variance"
+  },
+  "ui.gtheory.9dabb9082bcb": {
+    "tr": "Mutlak hata varyansı",
+    "en": "Absolute error variance"
+  },
+  "ui.gtheory.2f51c56c201b": {
+    "tr": "Bağıl ölçmenin standart hatası",
+    "en": "Relative standard error of measurement"
+  },
+  "ui.gtheory.e39415a1cd88": {
+    "tr": "Mutlak ölçmenin standart hatası",
+    "en": "Absolute standard error of measurement"
+  },
+  "ui.gtheory.1e05654f0b4b": {
+    "tr": "Genellenebilirlik katsayısı (Eρ²)",
+    "en": "Generalizability coefficient (Eρ²)"
+  },
+  "ui.gtheory.75451b0a3e0f": {
+    "tr": "Güvenirlik katsayısı (Φ)",
+    "en": "Dependability coefficient (Φ)"
+  },
+  "ui.gtheory.b295ac11e06d": {
+    "tr": "Puan birimi",
+    "en": "Score units"
+  },
+  "ui.gtheory.37c04d968f05": {
+    "tr": "Beklenen kareler ortalaması",
+    "en": "Expected mean square"
+  },
+  "ui.gtheory.39a0aacc5a84": {
+    "tr": "Eρ² standart hatası (delta yöntemi)",
+    "en": "Standard error of Eρ² (delta method)"
+  },
+  "ui.gtheory.77767adb256e": {
+    "tr": "Φ standart hatası (delta yöntemi)",
+    "en": "Standard error of Φ (delta method)"
+  },
+  "ui.gtheory.55580aa67ac5": {
+    "tr": "Toplam gözlem",
+    "en": "Total observations"
+  },
+  "ui.gtheory.a985056bb811": {
+    "tr": "Toplam maliyet",
+    "en": "Total cost"
+  },
+  "ui.gtheory.1cc8fe86a65e": {
+    "tr": "Gözlem sayısı",
+    "en": "Number of observations"
+  },
+  "ui.gtheory.37057ef4999f": {
+    "tr": "Puanı eksik satır",
+    "en": "Rows without a score"
+  },
+  "ui.gtheory.7be9c0f5aa94": {
+    "tr": "Yaklaşık sd",
+    "en": "Approximate df"
+  },
+  "ui.gtheory.a8006c002c01": {
+    "tr": "Varyans kestirimi",
+    "en": "Variance estimate"
+  },
+  "ui.gtheory.fa8f2d1fb9ef": {
+    "tr": "Genellenebilirlik kuramı çözümlemesi: R ile yeniden üretim",
+    "en": "Generalizability analysis: reproduction in R"
+  },
+  "ui.gtheory.ac61d3ce3946": {
+    "tr": "Uygulamadaki veri, desen, kestirici ve ayarların aynısını kullanır.",
+    "en": "Uses the same data, design, estimator and settings as the application."
+  },
+  "ui.gtheory.9e199d3b1471": {
+    "tr": "Temel R yeterlidir; REML için lme4 paketi gerekir.",
+    "en": "Base R is sufficient; REML needs the lme4 package."
+  },
+  "ui.gtheory.71bbef5a464c": {
+    "tr": "Desen ve etkiler",
+    "en": "Design and effects"
+  },
+  "ui.gtheory.88549c6fcb5e": {
+    "tr": "ANOVA ve beklenen kareler ortalaması",
+    "en": "ANOVA and expected mean squares"
+  },
+  "ui.gtheory.c0199ade942f": {
+    "tr": "Hata varyansları ve katsayılar",
+    "en": "Error variances and coefficients"
+  },
+  "ui.gtheory.f95ddc207c64": {
+    "tr": "Karar (D) çalışması",
+    "en": "Decision (D) study"
+  },
+  "ui.gtheory.b2915c02aebc": {
+    "tr": "Uygulamadaki varyans bileşenlerinden en büyük bağıl fark",
+    "en": "Largest relative difference from the variance components in the application"
+  },
+  "ui.gtheory.e909aee63610": {
+    "tr": "REML için lme4 paketi gerekir",
+    "en": "REML needs the lme4 package"
+  },
+  "ui.gtheory.ec7eb3211ca1": {
+    "tr": "Sütun",
+    "en": "Column"
+  },
+  "ui.gtheory.234c64ee9cd4": {
+    "tr": "Yuvalandığı yüzey",
+    "en": "Nested in"
+  },
+  "ui.gtheory.55411e05c221": {
+    "tr": "Sabit",
+    "en": "Fixed"
+  },
+  "ui.gtheory.cc90a52c6f6a": {
+    "tr": "Rastgele",
+    "en": "Random"
+  },
+  "ui.gtheory.c14a6272bf92": {
+    "tr": "Rolü",
+    "en": "Role"
+  },
+  "ui.gtheory.b39e823a512d": {
+    "tr": "Mevcut düzey",
+    "en": "Current levels"
+  },
+  "ui.gtheory.ae20b04cb35f": {
+    "tr": "Gerekli en az düzey",
+    "en": "Minimum levels needed"
+  },
+  "ui.gtheory.f442ec8ef390": {
+    "tr": "ANOVA yöntemi",
+    "en": "ANOVA method"
+  },
+  "ui.gtheory.b1a3fada3473": {
+    "tr": "ANOVA: negatif bileşenler",
+    "en": "ANOVA: negative components"
+  },
+  "ui.gtheory.ca3453f3e896": {
+    "tr": "REML: sıfır sınırındaki bileşenler",
+    "en": "REML: components at the zero boundary"
+  },
+  "ui.gtheory.4ce496092815": {
+    "tr": "REML: optimuma uzaklık (standart hata birimi)",
+    "en": "REML: distance to the optimum (standard error units)"
+  },
+  "ui.gtheory.805d41a49227": {
+    "tr": "REML: kısıtlı log-olabilirlik",
+    "en": "REML: restricted log-likelihood"
+  },
+  "ui.gtheory.80eefe3d4916": {
+    "tr": "Desen dengesi",
+    "en": "Balance of the design"
+  },
+  "ui.gtheory.04eb32d1dad7": {
+    "tr": "Dengeli",
+    "en": "Balanced"
+  },
+  "ui.gtheory.42011e586998": {
+    "tr": "Dengesiz",
+    "en": "Unbalanced"
+  },
+  "ui.gtheory.a856a308a492": {
+    "tr": "Ölçme nesnesi",
+    "en": "Object of measurement"
+  },
+  "ui.gtheory.f2f4b0fc56a8": {
+    "tr": "Ulaşılamaz",
+    "en": "Not attainable"
+  },
+  "ui.gtheory.480b196cf00e": {
+    "tr": "CSV tablosu",
+    "en": "CSV table"
+  },
+  "ui.gtheory.01caea1b9518": {
+    "tr": "Boyut (alt test)",
+    "en": "Dimension (subtest)"
+  },
+  "ui.gtheory.983d544e867b": {
+    "tr": "Boyut",
+    "en": "Dimension"
+  },
+  "ui.gtheory.82a1c287bfc5": {
+    "tr": "dengeli veri",
+    "en": "balanced data"
+  },
+  "ui.gtheory.6b832c2271fb": {
+    "tr": "dengesiz veri ve eksik hücreler",
+    "en": "unbalanced data with missing cells"
+  },
+  "ui.gtheory.d93d48dc3785": {
+    "tr": "sabit yüzey",
+    "en": "fixed facet"
+  },
+  "ui.gtheory.732d753e80c0": {
+    "tr": "geniş veri",
+    "en": "wide data"
+  },
+  "ui.gtheory.874afa531e7a": {
+    "tr": "çok değişkenli veri",
+    "en": "multivariate data"
+  },
+  "ui.gtheory.720033b684fd": {
+    "tr": "Bireyler bir yüzeyin içinde yuvalanmadıkça katmanlar arası karşılaştırma tanımlı değildir.",
+    "en": "Comparison across strata is undefined unless persons are nested in a facet."
+  },
+  "ui.gtheory.12a0c0273d35": {
+    "tr": "Katman yüzeyi sabitken katmanlar arası evren puanı varyansı tanımlı değildir.",
+    "en": "The universe-score variance across strata is undefined when the stratum facet is fixed."
+  },
+  "ui.gtheory.c92e5508142e": {
+    "tr": "Evren puanı varyansı hatadan ayrılamıyor: tekrar ölçümü yok ve genellenecek rastgele yüzey bulunmuyor. En az bir rastgele yüzey tanımlayın veya hücre başına birden çok gözlem kullanın.",
+    "en": "The universe-score variance cannot be separated from error: there is no replication and no random facet to generalize over. Define at least one random facet or use more than one observation per cell."
+  },
+  "ui.gtheory.3090d8cdf32b": {
+    "tr": "Her yüzey için bir sütun seçin.",
+    "en": "Select a column for each facet."
+  },
+  "ui.gtheory.e04e8273148b": {
+    "tr": "Aynı sütun iki rolde kullanılamaz.",
+    "en": "The same column cannot be used in two roles."
+  },
+  "ui.gtheory.042d3aebdf5e": {
+    "tr": "Seçilen sütunlar veri kümesinde bulunamadı.",
+    "en": "The selected columns were not found in the data set."
+  },
+  "ui.gtheory.519803913f2c": {
+    "tr": "En çok 200000 satır çözümlenebilir.",
+    "en": "At most 200000 rows can be analyzed."
+  },
+  "ui.gtheory.3e5fc0697b82": {
+    "tr": "Yüzey sütunlarında boş kimlik var; önce veriyi düzeltin.",
+    "en": "The facet columns contain empty identifiers; correct the data first."
+  },
+  "ui.gtheory.b92f2094f974": {
+    "tr": "Puan sütunu sonlu sayılardan oluşmalıdır.",
+    "en": "The score column must contain finite numbers."
+  },
+  "ui.gtheory.37b00e8a1b89": {
+    "tr": "Puanlar değişkenlik göstermiyor veya gözlem sayısı yetersiz.",
+    "en": "The scores do not vary or there are too few observations."
+  },
+  "ui.gtheory.05f7d62e060e": {
+    "tr": "Aynı hücrede birden çok gözlem var. Veri tekrar ölçümü içeriyorsa bunu belirtin; değilse yinelenen satırları düzeltin.",
+    "en": "Some cells contain more than one observation. If the data include replications, say so; otherwise correct the duplicate rows."
+  },
+  "ui.gtheory.ed6e916d9f13": {
+    "tr": "Tekrar ölçümü seçildi ancak hiçbir hücrede birden çok gözlem yok.",
+    "en": "Replication is selected, but no cell contains more than one observation."
+  },
+  "ui.gtheory.6d25c522b560": {
+    "tr": "Ardışık ANOVA (Henderson III) bu büyüklükteki dengesiz veri için bellek sınırını aşıyor. Henderson I veya REML seçin.",
+    "en": "Sequential ANOVA (Henderson III) exceeds the memory limit for unbalanced data of this size. Select Henderson I or REML."
+  },
+  "ui.gtheory.3ad46f74b241": {
+    "tr": "Henderson I yalnız rastgele yüzeyli modeller içindir. Sabit yüzeyli dengesiz veride Henderson III veya REML seçin.",
+    "en": "Henderson I is only for models with random facets. For unbalanced data with a fixed facet, select Henderson III or REML."
+  },
+  "ui.gtheory.722a0491874e": {
+    "tr": "Beklenen kareler ortalaması denklemleri tekil: varyans bileşenleri bu verilerle ayrıştırılamaz.",
+    "en": "The expected mean square equations are singular: these data cannot separate the variance components."
+  },
+  "ui.gtheory.76d340dedd2f": {
+    "tr": "REML çalıştırılamadı: sunucuda R bulunamadı. Başka bir kestirici onun yerine kullanılmadı.",
+    "en": "REML could not be run: R was not found on the server. No other estimator was used in its place."
+  },
+  "ui.gtheory.b31b1f46fa06": {
+    "tr": "REML geçerli varyans bileşeni üretmedi.",
+    "en": "REML did not produce valid variance components."
+  },
+  "ui.gtheory.bf795b7dbaa8": {
+    "tr": "Her yüzey için karar çalışması büyüklüğü gerekir.",
+    "en": "A decision study size is needed for each facet."
+  },
+  "ui.gtheory.2a38bc9fb928": {
+    "tr": "Yüzey büyüklükleri pozitif olmalıdır.",
+    "en": "Facet sizes must be positive."
+  },
+  "ui.gtheory.5c5a2211b720": {
+    "tr": "Varyans bileşenleri negatif veya geçersiz.",
+    "en": "The variance components are negative or invalid."
+  },
+  "ui.gtheory.e64575f4c068": {
+    "tr": "Evren puanı varyansı sıfır kestirildi; güvenirlik katsayıları tanımsızdır.",
+    "en": "The universe-score variance was estimated as zero; the reliability coefficients are undefined."
+  },
+  "ui.gtheory.5f305b7bc9ee": {
+    "tr": "Geçersiz kestirim yöntemi.",
+    "en": "Invalid estimation method."
+  },
+  "ui.gtheory.137f3d2f5567": {
+    "tr": "Güven düzeyi 0.50 ile 1 arasında olmalıdır.",
+    "en": "The confidence level must be between 0.50 and 1."
+  },
+  "ui.gtheory.0ea286b7a057": {
+    "tr": "Yalnız rastgele yüzeylerin büyüklüğü değiştirilebilir.",
+    "en": "Only the size of random facets can be changed."
+  },
+  "ui.gtheory.623ff8f3c7fa": {
+    "tr": "Senaryo sayısı sınırı aşıyor; daha az değer girin.",
+    "en": "There are too many scenarios; enter fewer values."
+  },
+  "ui.gtheory.50d57ce54f82": {
+    "tr": "Hedef katsayı 0 ile 1 arasında olmalıdır.",
+    "en": "The target coefficient must be between 0 and 1."
+  },
+  "ui.gtheory.b586ce71b1e4": {
+    "tr": "Maliyet ve bütçe değerleri negatif olamaz.",
+    "en": "Costs and budget cannot be negative."
+  },
+  "ui.gtheory.5dd60b6a0362": {
+    "tr": "Kesme puanı katsayısı için geçerli hata varyansları gerekir.",
+    "en": "The cut-score coefficient requires valid error variances."
+  },
+  "ui.gtheory.10210b9c64ab": {
+    "tr": "Kesme puanı katsayısı yalnız bireylerin yuvalanmadığı ve bütün yüzeylerin rastgele olduğu desenlerde sunulur.",
+    "en": "The cut-score coefficient is available only for designs in which persons are not nested and all facets are random."
+  },
+  "ui.gtheory.1a3a97210d85": {
+    "tr": "Çok değişkenli çözümlemede bütün yüzeyler rastgele olmalıdır.",
+    "en": "All facets must be random in a multivariate analysis."
+  },
+  "ui.gtheory.648d269faf17": {
+    "tr": "Çok değişkenli çözümlemede bireyler başka bir yüzeyin içinde yuvalanamaz.",
+    "en": "Persons cannot be nested in another facet in a multivariate analysis."
+  },
+  "ui.gtheory.a76bd65bc2c9": {
+    "tr": "Bağımsız yüzey tanımı geçersiz.",
+    "en": "The definition of the independent facets is invalid."
+  },
+  "ui.gtheory.87dfaac674ca": {
+    "tr": "Çok değişkenli çözümlemede hücre başına tek gözlem gerekir.",
+    "en": "A multivariate analysis requires one observation per cell."
+  },
+  "ui.gtheory.308edd2cfa69": {
+    "tr": "Boyut sütunu ayrı bir sütun olmalıdır.",
+    "en": "The dimension must be in a separate column."
+  },
+  "ui.gtheory.f9f7c15098cc": {
+    "tr": "Boyut sütununda boş değer var.",
+    "en": "The dimension column contains empty values."
+  },
+  "ui.gtheory.ce6b51cfb571": {
+    "tr": "İki ile on arasında boyut gerekir.",
+    "en": "Between two and ten dimensions are required."
+  },
+  "ui.gtheory.2636fce1f3b4": {
+    "tr": "Ortak yüzeylerin düzeyleri boyutlar arasında eşleşmiyor.",
+    "en": "The levels of the shared facets do not match across dimensions."
+  },
+  "ui.gtheory.124c6178fac8": {
+    "tr": "Bileşik puan ağırlıkları sonlu olmalı ve tümü sıfır olmamalıdır.",
+    "en": "The composite weights must be finite and not all zero."
+  },
+  "ui.gtheory.286e4d0556eb": {
+    "tr": "Tanımsız ölçme deseni.",
+    "en": "Undefined measurement design."
+  },
+  "ui.gtheory.a7265b918f0e": {
+    "tr": "Varyans bileşenleri bu verilerle tekil bilgi matrisi veriyor; REML sonuçları tanımlanamaz.",
+    "en": "These data give a singular information matrix for the variance components; the REML results are not identified."
+  },
+  "ui.gtheory.6b90d0ff98c1": {
+    "tr": "REML çözümü bağımsız optimumluk denetimini geçmedi; bileşenler ve katsayılar sunulmadı.",
+    "en": "The REML solution did not pass the independent optimality check; components and coefficients are not reported."
+  },
+  "ui.gtheory.b0ec1669ec41": {
+    "tr": "REML çözümü yakınsama ölçütünü karşılamadı; bu büyüklükte bağımsız denetim yapılamadı.",
+    "en": "The REML solution did not meet the convergence criterion; an independent check was not possible at this size."
+  },
+  "ui.gtheory.f1a7730d888e": {
+    "tr": "Senaryo değerleri 1 ile 10000 arasında tam sayı olmalıdır.",
+    "en": "Scenario values must be whole numbers between 1 and 10000."
+  },
+  "ui.gtheory.ed94b657382c": {
+    "tr": "Maliyet tanımlanan yüzey desende yok.",
+    "en": "A cost is given for a facet that is not in the design."
+  },
+  "ui.gtheory.35face77aef0": {
+    "tr": "Bu veri büyüklüğünde ortalamanın örnekleme varyansı hesaplanmadı.",
+    "en": "The sampling variance of the mean was not computed for data of this size."
+  },
+  "ui.gtheory.cf54c6b57b19": {
+    "tr": "Dengesiz veride kesme puanı katsayısı için REML kestirimini kullanın.",
+    "en": "For unbalanced data, use the REML estimates for the cut-score coefficient."
+  },
+  "ui.gtheory.32bb14b41c81": {
+    "tr": "Kesme puanı sonlu bir sayı olmalıdır.",
+    "en": "The cut score must be a finite number."
+  },
+  "ui.gtheory.694c93d71452": {
+    "tr": "Çok değişkenli ANOVA kestirimi her boyutta dengeli ve eksiksiz veri gerektirir.",
+    "en": "Multivariate ANOVA estimation requires balanced and complete data in every dimension."
+  },
+  "ui.gtheory.7f4d6fc64e42": {
+    "tr": "Ortak yüzeylerin büyüklüğü bütün boyutlarda aynı olmalıdır.",
+    "en": "The size of the shared facets must be the same in all dimensions."
+  },
+  "ui.gtheory.21961526dd42": {
+    "tr": "Serbestlik derecesi kalmadığı için şu etkiler ANOVA ile kestirilemez: ",
+    "en": "No degrees of freedom remain, so ANOVA cannot estimate these effects: "
+  },
+  "ui.gtheory.01b1306d15b6": {
+    "tr": "REML kestirimi 180 saniyede tamamlanmadı.",
+    "en": "REML estimation did not finish within 180 seconds."
+  },
+  "ui.gtheory.8f88285c1619": {
+    "tr": "REML kestirimi başarısız oldu: ",
+    "en": "REML estimation failed: "
+  },
+  "ui.gtheory.29203711e7ec": {
+    "tr": "Sabit bir yüzey, rastgele bir yüzeyin içinde yuvalanamaz; önce üst yüzeyi sabit tanımlayın.",
+    "en": "A fixed facet cannot be nested in a random facet; define the parent facet as fixed first."
+  },
+  "ui.gtheory.5b1b70363db3": {
+    "tr": "Yuvalanma ilişkisi döngüsel olamaz.",
+    "en": "Nesting cannot be circular."
+  },
+  "ui.gtheory.09b8af82d1f3": {
+    "tr": "EMS katsayıları",
+    "en": "EMS coefficients"
+  },
+  "ui.gtheory.039ce2d26569": {
+    "tr": "ANOVA bileşenleri",
+    "en": "ANOVA components"
+  },
+  "ui.gtheory.f7362acdb030": {
+    "tr": "REML bileşenleri",
+    "en": "REML components"
+  },
+  "ui.gtheory.41caba4b461f": {
+    "tr": "Katsayılar",
+    "en": "Coefficients"
+  },
+  "ui.gtheory.36935b299fa9": {
+    "tr": "Tanılama",
+    "en": "Diagnostics"
+  },
+  "ui.gtheory.922bb3c91d0e": {
+    "tr": "Maliyet",
+    "en": "Cost"
+  },
+  "ui.gtheory.9613b3fb4413": {
+    "tr": "En küçük desenler",
+    "en": "Smallest designs"
+  },
+  "ui.gtheory.a44acc16c075": {
+    "tr": "Kesme puanı",
+    "en": "Cut score"
+  },
+  "ui.gtheory.59224f959db3": {
+    "tr": "Güvenirlik katsayıları",
+    "en": "Reliability coefficients"
+  },
+  "ui.gtheory.296ddb7b1bf3": {
+    "tr": "Ölçmenin standart hataları",
+    "en": "Standard errors of measurement"
+  },
+  "ui.gtheory.abd508e5d9ec": {
+    "tr": "Kestirici seçin",
+    "en": "Select estimators"
+  },
+  "ui.gtheory.58cdf3396352": {
+    "tr": "Yüzey seçin",
+    "en": "Select facets"
+  },
+  "ui.gtheory.d4e232040b89": {
+    "tr": "Hiçbiri",
+    "en": "None"
+  },
+  "ui.gtheory.8cf1c561b2c4": {
+    "tr": "8. D çalışması",
+    "en": "8. D study"
+  },
+  "ui.gtheory.c3de04d08c46": {
+    "tr": "10. Raporlar",
+    "en": "10. Reports"
+  },
+  "ui.gtheory.04537a45067e": {
+    "tr": "9. Raporlar",
+    "en": "9. Reports"
+  },
+  "ui.gtheory.6f1d475f252f": {
+    "tr": "Evren puanı korelasyonları",
+    "en": "Universe-score correlations"
+  },
+  "ui.gtheory.766ac65f4e9d": {
+    "tr": "Evren puanı kovaryansları",
+    "en": "Universe-score covariances"
+  },
+  "ui.gtheory.a745ebd4db9c": {
+    "tr": "Bağıl hata kovaryansları",
+    "en": "Relative error covariances"
+  },
+  "ui.gtheory.1200847566b8": {
+    "tr": "Mutlak hata kovaryansları",
+    "en": "Absolute error covariances"
+  },
+  "ui.gtheory.828369760457": {
+    "tr": "Eρ² ve Φ hedefi karşılıyor.",
+    "en": "Eρ² and Φ meet the target."
+  },
+  "ui.gtheory.f5e9faea7116": {
+    "tr": "Eρ² hedefi karşılıyor, Φ karşılamıyor.",
+    "en": "Eρ² meets the target, Φ does not."
+  },
+  "ui.gtheory.9481f66f0928": {
+    "tr": "Eρ² ve Φ hedefin altında.",
+    "en": "Eρ² and Φ are below the target."
+  },
+  "ui.gtheory.70ffbc404ede": {
+    "tr": "**Kaynaklar**",
+    "en": "**References**"
+  },
+  "ui.gtheory.493b1ada1846": {
+    "tr": "Klasik ANOVA",
+    "en": "Classical ANOVA"
+  },
+  "fmt.8bedbe4d7eb9": {
+    "tr": "Not. {0} satır belge boyutu nedeniyle gösterilmedi; tamamı Excel dosyasındadır.",
+    "en": "Note. {0} rows not shown due to document size; all rows are in the Excel file."
+  },
+  "fmt.4297de7c0ed9": {
+    "tr": "Ölçme deseni: {0}",
+    "en": "Measurement design: {0}"
+  },
+  "fmt.526664548379": {
+    "tr": "Birey sayısı: {0}",
+    "en": "Number of persons: {0}"
+  },
+  "fmt.589409806b67": {
+    "tr": "Gözlem sayısı: {0}",
+    "en": "Number of observations: {0}"
+  },
+  "fmt.e8ff5a32ec8a": {
+    "tr": "Yüzeyler: {0}",
+    "en": "Facets: {0}"
+  },
+  "fmt.a71e953ac554": {
+    "tr": "Varyans bileşeni kestirimi: {0}",
+    "en": "Variance component estimation: {0}"
+  },
+  "fmt.0eb6a7034d8e": {
+    "tr": "Karar çalışması bileşenleri: {0}",
+    "en": "Decision study components: {0}"
+  },
+  "fmt.c2603dea3eb7": {
+    "tr": "Güven düzeyi: {0} / 100",
+    "en": "Confidence level: {0} / 100"
+  },
+  "fmt.a486dd4a83a2": {
+    "tr": "Boyut sayısı: {0}",
+    "en": "Number of dimensions: {0}"
+  },
+  "fmt.53a05ef87473": {
+    "tr": "{0} (sabit)",
+    "en": "{0} (fixed)"
+  },
+  "fmt.faff160f2ab5": {
+    "tr": "%{0} güven aralığı",
+    "en": "{0}% confidence interval"
+  },
+  "fmt.3d3de2ea9843": {
+    "tr": "Bileşen {0}",
+    "en": "Component {0}"
+  },
+  "fmt.a081fd61708c": {
+    "tr": "Kesme puanına göre güvenirlik Φ(λ) ({0})",
+    "en": "Dependability at a cut score Φ(λ) ({0})"
+  },
+  "fmt.b12aae73e022": {
+    "tr": "Karar çalışması senaryoları ({0})",
+    "en": "Decision study scenarios ({0})"
+  },
+  "fmt.9d9306bc5519": {
+    "tr": "Hedef güvenirlik için gerekli düzey sayısı ({0})",
+    "en": "Levels needed for the target reliability ({0})"
+  },
+  "fmt.7a2ff5ef78f0": {
+    "tr": "Boyutların hata varyansları ve katsayıları ({0})",
+    "en": "Error variances and coefficients of the dimensions ({0})"
+  },
+  "fmt.eef25c3fcc3c": {
+    "tr": "Bileşik puanın hata varyansları ve katsayıları ({0})",
+    "en": "Error variances and coefficients of the composite score ({0})"
+  },
+  "fmt.4eaa4da53b83": {
+    "tr": "{0} hangi yüzeyin içinde?",
+    "en": "Which facet is {0} nested in?"
+  },
+  "fmt.18f9cfceaf18": {
+    "tr": "Puanı eksik {0} satır çözümleme dışında bırakıldı; bu hücreler boş kabul edildi.",
+    "en": "{0} rows without a score were left out; these cells are treated as empty."
+  },
+  "fmt.08c8cb44a4b6": {
+    "tr": "Veri dengesiz. Katsayılar, birey başına şu düzey sayılarına sahip dengeli bir desen için hesaplandı: {0}.",
+    "en": "The data are unbalanced. The coefficients are computed for a balanced design with these numbers of levels per person: {0}."
+  },
+  "fmt.cf06640c7da6": {
+    "tr": "{0} etiketleri farklı {1} düzeylerinde yineleniyor; seçilen desene göre bunlar farklı düzeyler sayıldı.",
+    "en": "Labels of {0} are repeated across levels of {1}; the selected design treats them as different levels."
+  },
+  "fmt.538ebaaf8a20": {
+    "tr": "Sabit yüzey: {0}. Sonuçlar yalnız çözümlenen düzeylere genellenir.",
+    "en": "Fixed facet: {0}. The results generalize only to the analyzed levels."
+  },
+  "fmt.dcdc307af04a": {
+    "tr": "Hata varyansının kaynakları ({0})",
+    "en": "Sources of error variance ({0})"
+  },
+  "fmt.febf3e362b48": {
+    "tr": "{0} — {1}: denenecek düzey sayıları",
+    "en": "{0} — {1}: numbers of levels to try"
+  },
+  "fmt.60dbfa215f24": {
+    "tr": "Tabloda ilk 500 senaryo gösteriliyor; {0} senaryonun tamamı Excel ve CSV dosyalarındadır.",
+    "en": "The table shows the first 500 scenarios; all {0} scenarios are in the Excel and CSV files."
+  },
+  "fmt.e517d474250a": {
+    "tr": "Negatif ANOVA kestirimi: {0}. Ham değer korunur; katsayılarda 0 kullanılır.",
+    "en": "Negative ANOVA estimate: {0}. The raw value is kept; 0 is used in the coefficients."
+  },
+  "fmt.2891a03b990a": {
+    "tr": "REML sınır çözümü: {0} bileşeni 0 olarak kestirildi.",
+    "en": "REML boundary solution: {0} estimated as 0."
+  },
+  "fmt.546651373139": {
+    "tr": "{0} — {1}: düzey başına maliyet",
+    "en": "{0} — {1}: cost per level"
+  },
+  "fmt.cdd62ba7bdbf": {
+    "tr": "Hedefi karşılayan en küçük desenler ({0})",
+    "en": "Smallest designs that meet the target ({0})"
+  },
+  "fmt.ca8b2679c14f": {
+    "tr": "Hedefi karşılayan en düşük maliyetli desen ({0})",
+    "en": "Lowest-cost design that meets the target ({0})"
+  },
+  "fmt.102961785ae4": {
+    "tr": "Denenen {0} senaryonun hiçbiri {1} hedefini karşılamıyor.",
+    "en": "None of the {0} scenarios tried meets the target of {1}."
+  },
+  "fmt.490b115f27e3": {
+    "tr": "Denenen {0} senaryonun hiçbiri bütçeye sığmıyor.",
+    "en": "None of the {0} scenarios tried fits the budget."
+  },
+  "fmt.c02933cf3ce9": {
+    "tr": "Bütçe içindeki en güvenilir desen ({0})",
+    "en": "Most reliable design within the budget ({0})"
+  },
+  "fmt.c9d0f003871b": {
+    "tr": "σ² ve kovaryans bileşenleri: {0}",
+    "en": "σ² and covariance components: {0}"
+  },
+  "fmt.3071c1f292f4": {
+    "tr": "Negatif varyans kestirimi: {0}. Ham matris korunur; katsayılarda ilgili varyans ve kovaryanslar 0 alınır.",
+    "en": "Negative variance estimate: {0}. The raw matrix is kept; the variances and covariances concerned are set to 0 in the coefficients."
+  },
+  "fmt.06b3e146d4c5": {
+    "tr": "Grafiklerde {0} düzey sayısı {1} olarak sabit tutuldu.",
+    "en": "In the figures, the number of levels of {0} is held at {1}."
+  },
+  "fmt.963477d1f715": {
+    "tr": "{0} — {1}: bütün boyutlar",
+    "en": "{0} — {1}: all dimensions"
+  },
+  "fmt.b6f26f2ff89a": {
+    "tr": "Eρ² %{0} GA alt (tam F)",
+    "en": "Eρ² {0}% CI lower (exact F)"
+  },
+  "fmt.fceee5683450": {
+    "tr": "Eρ² %{0} GA üst (tam F)",
+    "en": "Eρ² {0}% CI upper (exact F)"
+  },
+  "fmt.ffbf59620a03": {
+    "tr": "Eρ² %{0} güven aralığı (tam F)",
+    "en": "{0}% confidence interval of Eρ² (exact F)"
+  },
+  "fmt.31a4c8313f36": {
+    "tr": "Bireyler arasındaki evren puanı farkları toplam değişkenliğin %{0} kadarını açıklıyor.",
+    "en": "Universe-score differences between persons account for {0}% of the total variance."
+  },
+  "fmt.172b6787eb7b": {
+    "tr": "Bireyleri birbirine göre sıralayan kararlar için Eρ²: {0}, bağıl SEM: {1} puan.",
+    "en": "For decisions that rank persons, Eρ²: {0}, relative SEM: {1} points."
+  },
+  "fmt.064342e81682": {
+    "tr": "Mutlak düzeye veya ölçüte dayalı kararlar için Φ: {0}, mutlak SEM: {1} puan.",
+    "en": "For decisions based on the absolute level or a criterion, Φ: {0}, absolute SEM: {1} points."
+  },
+  "fmt.0d4efb94b625": {
+    "tr": "Mutlak hatanın en büyük kaynağı {0}: hata varyansının %{1} kadarı.",
+    "en": "The largest source of absolute error is {0}: {1}% of the error variance."
+  },
+  "fmt.3d336e44c42f": {
+    "tr": "Bu düzeyde {0}",
+    "en": "{0} at this number"
+  },
+  "fmt.e5e4c1a9fee3": {
+    "tr": "1000 düzeyde {0}",
+    "en": "{0} at 1000 levels"
+  },
+  "fmt.a4579ab6124b": {
+    "tr": "Hedef {0}: Eρ² ve Φ hedefi karşılıyor.",
+    "en": "Target {0}: Eρ² and Φ meet the target."
+  },
+  "fmt.ccd947fc0e4a": {
+    "tr": "Hedef {0}: Eρ² hedefi karşılıyor, Φ karşılamıyor.",
+    "en": "Target {0}: Eρ² meets the target, Φ does not."
+  },
+  "fmt.c438cf573ccf": {
+    "tr": "Hedef {0}: Eρ² ve Φ hedefin altında.",
+    "en": "Target {0}: Eρ² and Φ are below the target."
+  },
+  "fmt.7bf4cd5e06eb": {
+    "tr": "Hedef = {0}",
+    "en": "Target = {0}"
+  },
+  "fmt.ed0d9d59ba11": {
+    "tr": "{0} GA üst",
+    "en": "{0} CI upper"
+  },
+  "fmt.4de38739234e": {
+    "tr": "{0} GA alt",
+    "en": "{0} CI lower"
+  },
+  "fmt.1fdada833b4c": {
+    "tr": "Eρ² {0} GA alt (tam F)",
+    "en": "Eρ² {0} CI lower (exact F)"
+  },
+  "fmt.9859e2917d8a": {
+    "tr": "Eρ² {0} GA üst (tam F)",
+    "en": "Eρ² {0} CI upper (exact F)"
+  },
+  "fmt.62a4c7acfcba": {
+    "tr": "{0} yüzeyinde en az iki düzey gereklidir.",
+    "en": "Facet {0} needs at least two levels."
+  },
+  "fmt.45714b9406c5": {
+    "tr": "{0} yüzeyinin her üst düzeyinde tek düzey var; bu yüzeyin etkisi ayrıştırılamaz.",
+    "en": "Facet {0} has a single level within each parent level; its effect cannot be separated."
+  },
+  "fmt.734ca3bc6a3c": {
+    "tr": "{0} etkisi artık varyansla ({1}) tamamen karışıktır; bu verilerle ayrı kestirilemez.",
+    "en": "The effect {0} is completely confounded with the residual variance ({1}); these data cannot estimate it separately."
+  },
+  "fmt.bac5cc46cc28": {
+    "tr": "{0} ve {1} etkileri bu verilerde birbirinden ayrılamıyor. Yuvalanma tanımını ve eksik hücreleri denetleyin.",
+    "en": "The effects {0} and {1} cannot be separated in these data. Check the nesting definition and the missing cells."
+  },
+  "fmt.1be455ff1a7f": {
+    "tr": "Veride her {0} düzeyi tek bir {1} düzeyinde görülüyor: {2}, {3} içinde yuvalanmıştır. Bu ilişkiyi içeren bir desen seçin.",
+    "en": "In the data, each level of {0} appears within a single level of {1}: {2} is nested in {3}. Select a design that includes this relation."
+  },
+  "fmt.6db8f85395d6": {
+    "tr": "Serbestlik derecesi kalmadığı için şu etkiler ANOVA ile kestirilemez: {0}",
+    "en": "No degrees of freedom remain, so ANOVA cannot estimate these effects: {0}"
+  },
+  "fmt.1fdcf70765a6": {
+    "tr": "REML kestirimi başarısız oldu: {0}",
+    "en": "REML estimation failed: {0}"
+  },
+  "fmt.b41f40ad58be": {
+    "tr": "Modeldeki etkiler: {0}. İki nokta yuvalanmayı, `e` artık hatayı gösterir.",
+    "en": "Effects in the model: {0}. A colon marks nesting and `e` the residual error."
+  },
+  "fmt.22919c5540b8": {
+    "tr": "{0} — dengeli veri (N={1}, k={2})",
+    "en": "{0} — balanced data (N={1}, k={2})"
+  },
+  "fmt.94cb3939ee03": {
+    "tr": "{0} — dengesiz veri ve eksik hücreler (N={1}, k={2})",
+    "en": "{0} — unbalanced data with missing cells (N={1}, k={2})"
+  },
+  "fmt.574e9be0b080": {
+    "tr": "{0} — sabit yüzey (N={1}, k={2})",
+    "en": "{0} — fixed facet (N={1}, k={2})"
+  },
+  "fmt.e3dcf5105b18": {
+    "tr": "{0} — geniş veri (N={1}, k={2})",
+    "en": "{0} — wide data (N={1}, k={2})"
+  },
+  "fmt.2bdc13c4f3a1": {
+    "tr": "{0} — çok değişkenli veri (N={1}, k={2})",
+    "en": "{0} — multivariate data (N={1}, k={2})"
+  },
+  "fmt.9b6c96223b1a": {
+    "tr": "ANOVA tablosu: {0}",
+    "en": "ANOVA table: {0}"
+  },
+  "ui.gtheory.c60356289c6c": {
+    "tr": "Profil aralıkları ayrı en çok olabilirlik (ML) kestirimlerine aittir. REML katsayıları değişmez.",
+    "en": "Profile intervals refer to a separate maximum likelihood (ML) fit. REML coefficients are unchanged."
+  },
+  "ui.gtheory.9cb3b5fa9bf4": {
+    "tr": "REML sınır veya yakınsama denetimi nedeniyle profil aralıkları verilmedi.",
+    "en": "The REML fit was on a boundary or failed a convergence check. Profile intervals are unavailable."
+  },
+  "ui.gtheory.ed41e6b706bb": {
+    "tr": "ML çözümü veya profil sınırları doğrulanamadığı için aralık verilmedi.",
+    "en": "The ML fit or profile limits could not be verified. No interval is reported."
+  },
+  "ui.gtheory.f8eba1aac50a": {
+    "tr": "REML çözümü iyileştirildi. İlk uyumdan profil aralığı aktarılmadı.",
+    "en": "The REML solution was refined. Intervals from the initial fit were omitted."
+  },
+  "ui.gtheory.f71bc68d0f43": {
+    "tr": "ML varyans kestirimi",
+    "en": "ML variance estimate"
+  },
+  "ui.gtheory.87a10056b5a6": {
+    "tr": "ML profil aralıkları",
+    "en": "ML profile intervals"
+  },
+  "ui.gtheory.4d4f5e0b6875": {
+    "tr": "İstenen güven düzeyi",
+    "en": "Requested confidence level"
+  },
+  "ui.gtheory.4cff92e33c0f": {
+    "tr": "Hesaplanan güven düzeyi",
+    "en": "Computed confidence level"
+  },
+  "ui.gtheory.5b9e4c791468": {
+    "tr": "Arama sınırında bulunamadı",
+    "en": "Not found within search range"
+  },
+  "ui.gtheory.0520b19d01db": {
+    "tr": "Ayrı ML profil aralıkları (daha yavaş)",
+    "en": "Separate ML profile intervals (slower)"
+  },
+  "ui.gtheory.54a81492bda3": {
+    "tr": "ANOVA Tablosu",
+    "en": "ANOVA Table"
+  },
+  "ui.gtheory.196cdeda9831": {
+    "tr": "Beklenen Kareler Ortalamaları",
+    "en": "Expected Mean Squares"
+  },
+  "ui.gtheory.a0b22923fa18": {
+    "tr": "G Çalışması Sonuçları",
+    "en": "G Study Results"
+  },
+  "fmt.7c5eaa09d5e3": {
+    "tr": "Evren Puanı Varyansı ve Hata Varyansları ({0})",
+    "en": "Universe Score Variance and Error Variances ({0})"
+  },
+  "fmt.c6b59aca71ff": {
+    "tr": "Karar Çalışması Sonuçları ({0})",
+    "en": "Decision Study Results ({0})"
+  },
+  "ui.gtheory.e9c27278cef5": {
+    "tr": "Her satırda tek yüzey değiştirilir. Arama 1000 düzeyle sınırlıdır.",
+    "en": "Each row varies just one facet. The search covers up to 1000 levels."
+  },
+  "ui.gtheory.5a2fc0b0ff6c": {
+    "tr": "Güvenirlik ve Maliyet Senaryoları",
+    "en": "Reliability and Cost Scenarios"
+  },
+  "ui.gtheory.f00542709690": {
+    "tr": "Gerekli düzeyler",
+    "en": "Required levels"
+  },
+  "ui.gtheory.6413044261bb": {
+    "tr": "En düşük maliyet",
+    "en": "Lowest cost"
+  },
+  "ui.gtheory.c572bba7ba6b": {
+    "tr": "Bütçe içindeki en iyi desen",
+    "en": "Best design within budget"
+  },
+  "ui.gtheory.157a2d59156e": {
+    "tr": "Evren puanı matrisi geçersiz veya bileşik varyans pozitif değil. Bileşik puan katsayıları hesaplanmadı.",
+    "en": "The universe score matrix is invalid or the composite variance is nonpositive. Composite coefficients are unavailable."
+  },
+  "ui.gtheory.cef1d349bd24": {
+    "tr": "Düzeltilmiş pay pozitif olmayan kesme puanlarında Φ(λ) tanımsızdır.",
+    "en": "Φ(λ) is undefined at cuts with a nonpositive adjusted numerator."
+  },
+  "ui.gtheory.d2e2ac739bdf": {
+    "tr": "Aynı metne dönüşen farklı düzey kimlikleri var.",
+    "en": "Different level identifiers have identical text representations."
+  },
+  "ui.gtheory.d46ecfdd2737": {
+    "tr": "Düzey ve birey sayıları pozitif tam sayı olmalıdır.",
+    "en": "Level and person counts must be positive integers."
+  },
+  "ui.gtheory.b1a51108ddaf": {
+    "tr": "Puan ölçeği sayısal hesaplama aralığının dışında.",
+    "en": "The score scale is outside the numerical range."
+  },
+  "ui.gtheory.aad817f37558": {
+    "tr": "Karşılaştırma kapsamı geçersiz.",
+    "en": "Invalid comparison scope."
+  },
+  "ui.gtheory.7ab868d5b7ee": {
+    "tr": "Boyut adları, yüzeyler veya ağırlıklar desenle uyuşmuyor.",
+    "en": "Dimensions, facets or weights do not match the design."
+  },
+  "ui.gtheory.035976253d1c": {
+    "tr": "1000 düzeyde katsayı",
+    "en": "Coefficient at 1000 levels"
+  },
+  "ui.gtheory.d371e32eb721": {
+    "tr": "G — Bileşik puan",
+    "en": "G — Composite score"
+  },
+  "ui.gtheory.430001b81d6d": {
+    "tr": "D — Bileşik puan",
+    "en": "D — Composite score"
+  },
+  "ui.gtheory.546f34b1290b": {
+    "tr": "G — Matris denetimi",
+    "en": "G — Matrix checks"
+  },
+  "ui.gtheory.2aa2680cd015": {
+    "tr": "D — Matris denetimi",
+    "en": "D — Matrix checks"
+  },
+  "ui.gtheory.audit_rel": {
+    "tr": "Bağıl hata",
+    "en": "Relative error"
+  },
+  "ui.gtheory.audit_abs": {
+    "tr": "Mutlak hata",
+    "en": "Absolute error"
+  },
+  "ui.gtheory.audit_bd": {
+    "tr": "Pozitif bileşenlerin standart hataları, sıfır bileşenler sabit tutularak hesaplanır. Sınırda güven aralığı verilmez.",
+    "en": "Standard errors of positive components hold zero components fixed. No confidence intervals are reported on the boundary."
+  },
+  "ui.gtheory.audit_ord": {
+    "tr": "Sıralı kareler toplamları etki sırasına bağlıdır.",
+    "en": "Sequential sums of squares depend on the order of effects."
+  },
+  "ui.equating.chained_mean": {
+    "tr": "Farklı puan aralıkları: zincirleme ortalama eşitlemede eğim 1'dir (R equate kuralı).",
+    "en": "Different score ranges: chained mean equating keeps a slope of 1 (R equate rule)."
+  },
+  "ui.equating.uniform_tail": {
+    "tr": "Tekdüze çekirdekte gözlenen aralığın dışındaki puanların tek bir eşdeğeri yoktur; Gauss veya lojistik çekirdek seçin",
+    "en": "With the uniform kernel, scores outside the observed range have no unique equivalent. Choose the Gaussian or logistic kernel"
+  },
+  "ui.equating.in_csv": {
+    "tr": "CSV dosyasının başlık satırı veya satır uzunlukları geçersiz.",
+    "en": "The CSV header or the row lengths are invalid."
+  },
+  "fmt.equating.in_column": {
+    "tr": "“{0}” sütunu eksik ya da yinelenmiş, veya boş değer içeriyor.",
+    "en": "Column “{0}” is missing or duplicated, or contains empty values."
+  },
+  "fmt.equating.in_padded": {
+    "tr": "“{0}” sütununda boş ya da başında veya sonunda boşluk olan bir değer var.",
+    "en": "Column “{0}” contains a value that is empty or has leading or trailing spaces."
+  },
+  "fmt.equating.in_values": {
+    "tr": "“{0}” sütunu tam olarak şu değerleri içermelidir: {1}",
+    "en": "Column “{0}” must contain exactly these values: {1}"
+  },
+  "fmt.equating.in_design": {
+    "tr": "{0} deseni için gerekli sütunlar: {1}",
+    "en": "Columns required for the {0} design: {1}"
+  },
+  "ui.equating.in_numeric": {
+    "tr": "Puanlar sayısal olmalıdır.",
+    "en": "Scores must be numeric."
+  },
+  "ui.equating.in_integer": {
+    "tr": "Puanlar 0 ile 500 arasında tam sayı olmalıdır.",
+    "en": "Scores must be integers from 0 to 500."
+  },
+  "fmt.equating.in_series": {
+    "tr": "“{0}” sütunlarının numaraları kesintisiz ve yinelenmesiz olmalıdır.",
+    "en": "The numbers of the “{0}” columns must run without gaps or repeats."
+  },
+  "fmt.equating.in_field": {
+    "tr": "{0} modeli için “{1}” sütunu eksik, boş veya sayısal değil.",
+    "en": "For the {0} model, column “{1}” is missing, empty or not numeric."
+  },
+  "ui.equating.in_nrm": {
+    "tr": "NRM modelinde her kategori için bir a ve bir c değeri gerekir.",
+    "en": "The NRM needs one a and one c value for every category."
+  },
+  "fmt.equating.in_fixed": {
+    "tr": "{0} modelinde “{1}” değeri {2} olmalıdır.",
+    "en": "In the {0} model, “{1}” must be {2}."
+  },
+  "fmt.equating.in_ncat": {
+    "tr": "{0} modelinde “ncat” değeri, verilen eşik veya adım sayısına uymuyor.",
+    "en": "In the {0} model, “ncat” does not match the number of thresholds or steps given."
+  },
+  "ui.equating.in_tau": {
+    "tr": "RSM modelinde ilk adım (tau1) 0 olmalıdır.",
+    "en": "In the RSM, the first step (tau1) must be 0."
+  },
+  "fmt.equating.in_model": {
+    "tr": "Dosyadaki “model” sütunu yalnız {0} içermelidir.",
+    "en": "The “model” column of the file may contain only {0}."
+  },
+  "ui.equating.in_duplicate": {
+    "tr": "Bir formda aynı madde kimliği birden çok kez geçiyor.",
+    "en": "An item ID occurs more than once in one form."
+  },
+  "ui.equating.in_shared": {
+    "tr": "RSM modelinde bir formdaki bütün maddeler aynı adım değerlerini paylaşmalıdır.",
+    "en": "In the RSM, all items of a form must share the same step values."
+  },
+  "ui.equating.in_anchor": {
+    "tr": "Ortak maddelerin modeli veya kategori sayısı formlar arasında farklı.",
+    "en": "Anchor items differ in model or number of categories between the forms."
+  },
+  "display.equating.01": {
+    "tr": "NRM: kategori olasılıkları düz; ölçek belirlenemez",
+    "en": "NRM: flat category probabilities"
+  },
+  "display.equating.02": {
+    "tr": "Ortak maddelerin olasılıkları hesap noktalarında değişmiyor; ölçek belirlenemez",
+    "en": "Constant anchor response on the integration grid"
+  },
+  "display.equating.03": {
+    "tr": "Dönüştürülen ortak madde olasılıkları değişmiyor; bağlama reddedildi",
+    "en": "Constant transformed anchor response"
+  },
+  "display.equating.04": {
+    "tr": "Geçersiz ölçek dönüşümü",
+    "en": "Invalid scale"
+  },
+  "display.equating.05": {
+    "tr": "A pozitif, A ve B sonlu olmalıdır",
+    "en": "A > 0, A/B finite"
+  },
+  "display.equating.06": {
+    "tr": "Bu puan için sonlu bir θ değeri hesaplanamadı",
+    "en": "No representable finite true-score root"
+  },
+  "display.equating.07": {
+    "tr": "Bulunan θ değeri puanı yeniden üretmedi; sonuç reddedildi",
+    "en": "True-score inverse failed the score round trip"
+  },
+  "display.equating.08": {
+    "tr": "4PL maddeleri içeren karma formlarda gerçek puan dönüşümü desteklenmez",
+    "en": "Mixed 4PL true-score conversion is unsupported"
+  },
+  "display.equating.09": {
+    "tr": "RSM: her formda tek bir ortak adım vektörü gerekir",
+    "en": "RSM: each form requires one shared step vector"
+  },
+  "display.equating.10": {
+    "tr": "Eşzamanlı moment yöntemi yakınsamadı",
+    "en": "IPF did not converge"
+  },
+  "display.equating.11": {
+    "tr": "Eşzamanlı bağlama yakınsamadı",
+    "en": "Simultaneous linking did not converge"
+  },
+  "display.equating.12": {
+    "tr": "Eşzamanlı bağlamada geçersiz ölçek",
+    "en": "Invalid simultaneous scale"
+  },
+  "display.equating.13": {
+    "tr": "Bazı eşdeğer puanlar sonlu değil",
+    "en": "Nonfinite score"
+  },
+  "display.equating.14": {
+    "tr": "Bazı dönüşüm değerleri sonlu değil",
+    "en": "Nonfinite conversion"
+  },
+  "display.equating.15": {
+    "tr": "Sonlu θ ile ulaşılabilen tam gerçek puan yoktur",
+    "en": "No attainable integer true score"
+  },
+  "display.equating.16": {
+    "tr": "Formlar ortak maddelerle birbirine bağlı değil",
+    "en": "Disconnected anchor network"
+  },
+  "display.equating.17": {
+    "tr": "Sonuç tablosu boş",
+    "en": "Empty result"
+  },
+  "display.equating.18": {
+    "tr": "Bu veri için analitik eşitleme standart hatası hesaplanamadı.",
+    "en": "Matched analytical EG SEE unavailable."
+  },
+  "ui.equating.cb_mean": {
+    "tr": "Farklı puan aralıkları: ortalama eşitlemede eğim puan aralıkları oranıdır.",
+    "en": "Different score ranges: in mean equating the slope is the ratio of the score ranges."
   }
 }

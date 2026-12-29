@@ -61,7 +61,7 @@ def test_first_click_SG_bootstrap_exports_and_numerical_replay(tmp_path):
  from docx import Document
  import ui.equating_view as V
  app=AppTest.from_file(str(ROOT/"app.py"),default_timeout=120);page="Test Eşitleme: KTK"
- for k,v in dict(nav_page=page,eq_ctt_design="Tek grup (SG)",eq_ctt_type_SG="linear").items():app.session_state[k]=v
+ for k,v in dict(nav_page=page,eq_source_ctt="example",eq_ctt_design="Tek grup (SG)",eq_ctt_type_SG="linear").items():app.session_state[k]=v
  app.run();app.button(key="eq_ctt_run").click().run();assert not app.exception,[e.value for e in app.exception]
  entry=app.session_state[V.KEY][page];tab=entry["result"]["tables"]["Puan dönüşüm tablosu"];col="SEE (bootstrap, 64)";assert col in tab and np.isfinite(tab[col]).all()
  b=entry["bundle"];np.testing.assert_allclose(pd.read_excel(io.BytesIO(b["xlsx"]),sheet_name="Puan dönüşüm tablosu")[col],tab[col],atol=1e-12,rtol=0)

@@ -1,0 +1,7656 @@
+{
+ "protocol": "PROTOCOL.json",
+ "engine_sha256": "029268412de553a38ed60d7403346f8dba5024d15c6fceba939fb05fcc17cc5d",
+ "cases": 206,
+ "comparisons": 33343,
+ "failures": 1,
+ "unexplained": 0,
+ "explained": [
+  {
+   "case": [
+    152,
+    "p x i x r x o",
+    "replicated",
+    "REML",
+    "components vs lme4",
+    9.728990285814518,
+    9.72623271440932,
+    0.00016881158530778915
+   ],
+   "engine_loglik": -558.8454707274389,
+   "lme4_loglik": -558.845470763014,
+   "base_r_newton": 9.7289843373892,
+   "cause": "the separate lme4 fit stopped below the restricted maximum; the engine and the base R Newton solver agree"
+  }
+ ],
+ "versions": [
+  "R version 4.3.3 (2024-02-29)",
+  "lme4 2.1.0",
+  "VCA 1.5.2"
+ ],
+ "summary": {
+  "ANOVA | SS": {
+   "comparisons": 1226,
+   "failures": 0,
+   "max_scaled": 2.4872345411141563e-15
+  },
+  "ANOVA | df": {
+   "comparisons": 1226,
+   "failures": 0,
+   "max_scaled": 1.3957089452430559e-15
+  },
+  "ANOVA | MS": {
+   "comparisons": 1226,
+   "failures": 0,
+   "max_scaled": 4.429367692037241e-15
+  },
+  "ANOVA | SS vs anova(lm)": {
+   "comparisons": 751,
+   "failures": 0,
+   "max_scaled": 2.4872345411141563e-15
+  },
+  "ANOVA | df vs anova(lm)": {
+   "comparisons": 751,
+   "failures": 0,
+   "max_scaled": 0.0
+  },
+  "ANOVA | EMS": {
+   "comparisons": 9128,
+   "failures": 0,
+   "max_scaled": 2.19824158875781e-14
+  },
+  "ANOVA | components": {
+   "comparisons": 1190,
+   "failures": 0,
+   "max_scaled": 7.505555961745996e-15
+  },
+  "ANOVA | SE": {
+   "comparisons": 1190,
+   "failures": 0,
+   "max_scaled": 2.4006426688298357e-12
+  },
+  "ANOVA | CI": {
+   "comparisons": 1966,
+   "failures": 0,
+   "max_scaled": 1.8298140299608298e-11
+  },
+  "ANOVA | components vs VCA": {
+   "comparisons": 603,
+   "failures": 0,
+   "max_scaled": 3.478991856961799e-12
+  },
+  "ANOVA | percent": {
+   "comparisons": 1190,
+   "failures": 0,
+   "max_scaled": 6.661338147750939e-16
+  },
+  "ANOVA | universe": {
+   "comparisons": 410,
+   "failures": 0,
+   "max_scaled": 2.4130597030094332e-15
+  },
+  "ANOVA | relative_error": {
+   "comparisons": 410,
+   "failures": 0,
+   "max_scaled": 1.2343634284072279e-15
+  },
+  "ANOVA | absolute_error": {
+   "comparisons": 410,
+   "failures": 0,
+   "max_scaled": 1.2343634284072279e-15
+  },
+  "ANOVA | relative_sem": {
+   "comparisons": 410,
+   "failures": 0,
+   "max_scaled": 3.785217707109462e-15
+  },
+  "ANOVA | absolute_sem": {
+   "comparisons": 410,
+   "failures": 0,
+   "max_scaled": 2.9500100352336e-15
+  },
+  "ANOVA | g": {
+   "comparisons": 410,
+   "failures": 0,
+   "max_scaled": 4.773959005888173e-15
+  },
+  "ANOVA | phi": {
+   "comparisons": 410,
+   "failures": 0,
+   "max_scaled": 4.107825191113079e-15
+  },
+  "ANOVA | optimum": {
+   "comparisons": 615,
+   "failures": 0,
+   "max_scaled": 0.0
+  },
+  "REML | components": {
+   "comparisons": 1190,
+   "failures": 0,
+   "max_scaled": 1.11049966142669e-06
+  },
+  "REML | components vs lme4": {
+   "comparisons": 1190,
+   "failures": 1,
+   "max_scaled": 0.00016881158530778915
+  },
+  "REML | SE": {
+   "comparisons": 1093,
+   "failures": 0,
+   "max_scaled": 2.3127492971307527e-05
+  },
+  "REML | log-likelihood vs lme4": {
+   "comparisons": 206,
+   "failures": 0,
+   "max_scaled": 4.2708904857136076e-08
+  },
+  "REML | mean": {
+   "comparisons": 170,
+   "failures": 0,
+   "max_scaled": 2.5827012311298214e-08
+  },
+  "REML | mean variance": {
+   "comparisons": 170,
+   "failures": 0,
+   "max_scaled": 3.1664687635312645e-06
+  },
+  "REML | REML = ANOVA (balanced)": {
+   "comparisons": 648,
+   "failures": 0,
+   "max_scaled": 7.467393583834887e-07
+  },
+  "REML | percent": {
+   "comparisons": 1190,
+   "failures": 0,
+   "max_scaled": 5.551115123125783e-16
+  },
+  "REML | universe": {
+   "comparisons": 410,
+   "failures": 0,
+   "max_scaled": 3.992510948122079e-15
+  },
+  "REML | relative_error": {
+   "comparisons": 410,
+   "failures": 0,
+   "max_scaled": 2.0072642358665233e-15
+  },
+  "REML | absolute_error": {
+   "comparisons": 410,
+   "failures": 0,
+   "max_scaled": 1.4155621757300599e-15
+  },
+  "REML | relative_sem": {
+   "comparisons": 410,
+   "failures": 0,
+   "max_scaled": 6.479160786211375e-15
+  },
+  "REML | absolute_sem": {
+   "comparisons": 410,
+   "failures": 0,
+   "max_scaled": 3.4786528043046035e-15
+  },
+  "REML | g": {
+   "comparisons": 410,
+   "failures": 0,
+   "max_scaled": 5.773159728050814e-15
+  },
+  "REML | phi": {
+   "comparisons": 410,
+   "failures": 0,
+   "max_scaled": 2.220446049250313e-15
+  },
+  "REML | optimum": {
+   "comparisons": 615,
+   "failures": 0,
+   "max_scaled": 0.0
+  },
+  "ANOVA | SE vs VCA": {
+   "comparisons": 67,
+   "failures": 0,
+   "max_scaled": 5.1673214653407143e-14
+  },
+  "ANOVA | undefined coefficients": {
+   "comparisons": 1,
+   "failures": 0,
+   "max_scaled": 0.0
+  },
+  "REML | undefined coefficients": {
+   "comparisons": 1,
+   "failures": 0,
+   "max_scaled": 0.0
+  }
+ },
+ "problems": [],
+ "matrix": [
+  {
+   "design": "p x i",
+   "estimator": "ANOVA",
+   "output": "SS",
+   "comparisons": 33,
+   "failures": 0,
+   "max_scaled": 2.4872345411141563e-15,
+   "max_absolute": 0.234375,
+   "worst_case": "7:shift"
+  },
+  {
+   "design": "p x i",
+   "estimator": "ANOVA",
+   "output": "df",
+   "comparisons": 33,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "p x i",
+   "estimator": "ANOVA",
+   "output": "MS",
+   "comparisons": 33,
+   "failures": 0,
+   "max_scaled": 1.7554554340605804e-15,
+   "max_absolute": 0.025390625,
+   "worst_case": "6:scale-small"
+  },
+  {
+   "design": "p x i",
+   "estimator": "ANOVA",
+   "output": "SS vs anova(lm)",
+   "comparisons": 30,
+   "failures": 0,
+   "max_scaled": 2.4872345411141563e-15,
+   "max_absolute": 0.234375,
+   "worst_case": "7:shift"
+  },
+  {
+   "design": "p x i",
+   "estimator": "ANOVA",
+   "output": "df vs anova(lm)",
+   "comparisons": 30,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "p x i",
+   "estimator": "ANOVA",
+   "output": "EMS",
+   "comparisons": 103,
+   "failures": 0,
+   "max_scaled": 2.623077197475706e-15,
+   "max_absolute": 5.329070518200751e-15,
+   "worst_case": "203:fixed-unbalanced"
+  },
+  {
+   "design": "p x i",
+   "estimator": "ANOVA",
+   "output": "components",
+   "comparisons": 31,
+   "failures": 0,
+   "max_scaled": 1.5114277768287527e-15,
+   "max_absolute": 0.001953125,
+   "worst_case": "1:negative"
+  },
+  {
+   "design": "p x i",
+   "estimator": "ANOVA",
+   "output": "SE",
+   "comparisons": 31,
+   "failures": 0,
+   "max_scaled": 1.4597681726383197e-14,
+   "max_absolute": 0.00341796875,
+   "worst_case": "2:unbalanced"
+  },
+  {
+   "design": "p x i",
+   "estimator": "ANOVA",
+   "output": "CI",
+   "comparisons": 54,
+   "failures": 0,
+   "max_scaled": 1.4901133079222006e-14,
+   "max_absolute": 0.015625,
+   "worst_case": "202:fixed"
+  },
+  {
+   "design": "p x i",
+   "estimator": "ANOVA",
+   "output": "components vs VCA",
+   "comparisons": 22,
+   "failures": 0,
+   "max_scaled": 2.267141665243129e-15,
+   "max_absolute": 0.0078125,
+   "worst_case": "1:negative"
+  },
+  {
+   "design": "p x i",
+   "estimator": "ANOVA",
+   "output": "percent",
+   "comparisons": 31,
+   "failures": 0,
+   "max_scaled": 5.551115123125783e-16,
+   "max_absolute": 5.551115123125783e-16,
+   "worst_case": "4:replicated"
+  },
+  {
+   "design": "p x i",
+   "estimator": "ANOVA",
+   "output": "universe",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.5114277768287527e-15,
+   "max_absolute": 0.001953125,
+   "worst_case": "1:negative"
+  },
+  {
+   "design": "p x i",
+   "estimator": "ANOVA",
+   "output": "relative_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 2.309125770155039e-16,
+   "max_absolute": 0.000396728515625,
+   "worst_case": "1:negative"
+  },
+  {
+   "design": "p x i",
+   "estimator": "ANOVA",
+   "output": "absolute_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 2.309125770155039e-16,
+   "max_absolute": 0.000244140625,
+   "worst_case": "1:negative"
+  },
+  {
+   "design": "p x i",
+   "estimator": "ANOVA",
+   "output": "relative_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 4.506128370055096e-16,
+   "max_absolute": 5.238689482212067e-10,
+   "worst_case": "3:unbalanced"
+  },
+  {
+   "design": "p x i",
+   "estimator": "ANOVA",
+   "output": "absolute_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 3.504766510042852e-16,
+   "max_absolute": 2.3283064365386963e-10,
+   "worst_case": "3:unbalanced"
+  },
+  {
+   "design": "p x i",
+   "estimator": "ANOVA",
+   "output": "g",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 5.551115123125783e-16,
+   "max_absolute": 5.551115123125783e-16,
+   "worst_case": "4:replicated"
+  },
+  {
+   "design": "p x i",
+   "estimator": "ANOVA",
+   "output": "phi",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 4.440892098500626e-16,
+   "max_absolute": 4.440892098500626e-16,
+   "worst_case": "0:regular"
+  },
+  {
+   "design": "p x i",
+   "estimator": "ANOVA",
+   "output": "optimum",
+   "comparisons": 30,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "p x i",
+   "estimator": "REML",
+   "output": "components",
+   "comparisons": 31,
+   "failures": 0,
+   "max_scaled": 8.251152210836555e-08,
+   "max_absolute": 26646.109130859375,
+   "worst_case": "4:replicated"
+  },
+  {
+   "design": "p x i",
+   "estimator": "REML",
+   "output": "components vs lme4",
+   "comparisons": 31,
+   "failures": 0,
+   "max_scaled": 2.8670027301019275e-06,
+   "max_absolute": 14687017.666015625,
+   "worst_case": "6:scale-small"
+  },
+  {
+   "design": "p x i",
+   "estimator": "REML",
+   "output": "SE",
+   "comparisons": 29,
+   "failures": 0,
+   "max_scaled": 2.967718957175841e-07,
+   "max_absolute": 21560.323120117188,
+   "worst_case": "4:replicated"
+  },
+  {
+   "design": "p x i",
+   "estimator": "REML",
+   "output": "log-likelihood vs lme4",
+   "comparisons": 10,
+   "failures": 0,
+   "max_scaled": 1.07775122160092e-10,
+   "max_absolute": 1.07775122160092e-10,
+   "worst_case": "4:replicated"
+  },
+  {
+   "design": "p x i",
+   "estimator": "REML",
+   "output": "mean",
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 5.639653519251818e-10,
+   "max_absolute": 2.9802322387695312e-08,
+   "worst_case": "7:shift"
+  },
+  {
+   "design": "p x i",
+   "estimator": "REML",
+   "output": "mean variance",
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 1.433484560894527e-07,
+   "max_absolute": 6347.2581787109375,
+   "worst_case": "4:replicated"
+  },
+  {
+   "design": "p x i",
+   "estimator": "REML",
+   "output": "REML = ANOVA (balanced)",
+   "comparisons": 19,
+   "failures": 0,
+   "max_scaled": 8.251152154506787e-08,
+   "max_absolute": 26646.110595703125,
+   "worst_case": "4:replicated"
+  },
+  {
+   "design": "p x i",
+   "estimator": "REML",
+   "output": "percent",
+   "comparisons": 31,
+   "failures": 0,
+   "max_scaled": 4.996003610813204e-16,
+   "max_absolute": 4.996003610813204e-16,
+   "worst_case": "2:unbalanced"
+  },
+  {
+   "design": "p x i",
+   "estimator": "REML",
+   "output": "universe",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.7371686731400317e-15,
+   "max_absolute": 0.00390625,
+   "worst_case": "1:negative"
+  },
+  {
+   "design": "p x i",
+   "estimator": "REML",
+   "output": "relative_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 2.6057530097100474e-16,
+   "max_absolute": 0.00030517578125,
+   "worst_case": "1:negative"
+  },
+  {
+   "design": "p x i",
+   "estimator": "REML",
+   "output": "absolute_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 2.6057530097100474e-16,
+   "max_absolute": 0.0006103515625,
+   "worst_case": "1:negative"
+  },
+  {
+   "design": "p x i",
+   "estimator": "REML",
+   "output": "relative_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 4.101566170981231e-16,
+   "max_absolute": 9.313225746154785e-10,
+   "worst_case": "5:scale-large"
+  },
+  {
+   "design": "p x i",
+   "estimator": "REML",
+   "output": "absolute_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 3.0884565777009643e-16,
+   "max_absolute": 6.984919309616089e-10,
+   "worst_case": "203:fixed-unbalanced"
+  },
+  {
+   "design": "p x i",
+   "estimator": "REML",
+   "output": "g",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 4.440892098500626e-16,
+   "max_absolute": 4.440892098500626e-16,
+   "worst_case": "0:regular"
+  },
+  {
+   "design": "p x i",
+   "estimator": "REML",
+   "output": "phi",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 5.551115123125783e-16,
+   "max_absolute": 5.551115123125783e-16,
+   "worst_case": "2:unbalanced"
+  },
+  {
+   "design": "p x i",
+   "estimator": "REML",
+   "output": "optimum",
+   "comparisons": 30,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "p x i",
+   "estimator": "ANOVA",
+   "output": "SE vs VCA",
+   "comparisons": 3,
+   "failures": 0,
+   "max_scaled": 3.2549882551188462e-15,
+   "max_absolute": 3.552713678800501e-15,
+   "worst_case": "3:unbalanced"
+  },
+  {
+   "design": "p x r",
+   "estimator": "ANOVA",
+   "output": "SS",
+   "comparisons": 33,
+   "failures": 0,
+   "max_scaled": 2.1322530400374174e-15,
+   "max_absolute": 0.01953125,
+   "worst_case": "205:fixed-unbalanced"
+  },
+  {
+   "design": "p x r",
+   "estimator": "ANOVA",
+   "output": "df",
+   "comparisons": 33,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "p x r",
+   "estimator": "ANOVA",
+   "output": "MS",
+   "comparisons": 33,
+   "failures": 0,
+   "max_scaled": 1.898843265231434e-15,
+   "max_absolute": 0.00341796875,
+   "worst_case": "205:fixed-unbalanced"
+  },
+  {
+   "design": "p x r",
+   "estimator": "ANOVA",
+   "output": "SS vs anova(lm)",
+   "comparisons": 30,
+   "failures": 0,
+   "max_scaled": 2.248533295314859e-15,
+   "max_absolute": 0.01953125,
+   "worst_case": "12:replicated"
+  },
+  {
+   "design": "p x r",
+   "estimator": "ANOVA",
+   "output": "df vs anova(lm)",
+   "comparisons": 30,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "p x r",
+   "estimator": "ANOVA",
+   "output": "EMS",
+   "comparisons": 103,
+   "failures": 0,
+   "max_scaled": 2.1626610623692488e-15,
+   "max_absolute": 5.329070518200751e-15,
+   "worst_case": "205:fixed-unbalanced"
+  },
+  {
+   "design": "p x r",
+   "estimator": "ANOVA",
+   "output": "components",
+   "comparisons": 31,
+   "failures": 0,
+   "max_scaled": 1.6140238335168431e-15,
+   "max_absolute": 0.003662109375,
+   "worst_case": "9:negative"
+  },
+  {
+   "design": "p x r",
+   "estimator": "ANOVA",
+   "output": "SE",
+   "comparisons": 31,
+   "failures": 0,
+   "max_scaled": 1.4773347865354835e-14,
+   "max_absolute": 0.002685546875,
+   "worst_case": "10:unbalanced"
+  },
+  {
+   "design": "p x r",
+   "estimator": "ANOVA",
+   "output": "CI",
+   "comparisons": 60,
+   "failures": 0,
+   "max_scaled": 2.2420578766244882e-14,
+   "max_absolute": 2.1875,
+   "worst_case": "10:unbalanced"
+  },
+  {
+   "design": "p x r",
+   "estimator": "ANOVA",
+   "output": "components vs VCA",
+   "comparisons": 22,
+   "failures": 0,
+   "max_scaled": 3.478991856961799e-12,
+   "max_absolute": 0.003662109375,
+   "worst_case": "15:shift"
+  },
+  {
+   "design": "p x r",
+   "estimator": "ANOVA",
+   "output": "percent",
+   "comparisons": 31,
+   "failures": 0,
+   "max_scaled": 6.661338147750939e-16,
+   "max_absolute": 6.661338147750939e-16,
+   "worst_case": "15:shift"
+  },
+  {
+   "design": "p x r",
+   "estimator": "ANOVA",
+   "output": "universe",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.2065759081075007e-15,
+   "max_absolute": 0.003662109375,
+   "worst_case": "14:scale-small"
+  },
+  {
+   "design": "p x r",
+   "estimator": "ANOVA",
+   "output": "relative_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 2.262329827701564e-16,
+   "max_absolute": 0.00042724609375,
+   "worst_case": "14:scale-small"
+  },
+  {
+   "design": "p x r",
+   "estimator": "ANOVA",
+   "output": "absolute_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 2.018665817706249e-16,
+   "max_absolute": 0.0003662109375,
+   "worst_case": "205:fixed-unbalanced"
+  },
+  {
+   "design": "p x r",
+   "estimator": "ANOVA",
+   "output": "relative_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 4.372874365364372e-16,
+   "max_absolute": 4.656612873077393e-10,
+   "worst_case": "12:replicated"
+  },
+  {
+   "design": "p x r",
+   "estimator": "ANOVA",
+   "output": "absolute_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 2.6843283505770344e-16,
+   "max_absolute": 4.656612873077393e-10,
+   "worst_case": "204:fixed"
+  },
+  {
+   "design": "p x r",
+   "estimator": "ANOVA",
+   "output": "g",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 4.440892098500626e-16,
+   "max_absolute": 4.440892098500626e-16,
+   "worst_case": "9:negative"
+  },
+  {
+   "design": "p x r",
+   "estimator": "ANOVA",
+   "output": "phi",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 5.551115123125783e-16,
+   "max_absolute": 5.551115123125783e-16,
+   "worst_case": "11:unbalanced"
+  },
+  {
+   "design": "p x r",
+   "estimator": "ANOVA",
+   "output": "optimum",
+   "comparisons": 30,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "p x r",
+   "estimator": "REML",
+   "output": "components",
+   "comparisons": 31,
+   "failures": 0,
+   "max_scaled": 2.3490638625870797e-08,
+   "max_absolute": 75364.06079101562,
+   "worst_case": "205:fixed-unbalanced"
+  },
+  {
+   "design": "p x r",
+   "estimator": "REML",
+   "output": "components vs lme4",
+   "comparisons": 31,
+   "failures": 0,
+   "max_scaled": 5.312993532890723e-06,
+   "max_absolute": 101739.0107421875,
+   "worst_case": "10:unbalanced"
+  },
+  {
+   "design": "p x r",
+   "estimator": "REML",
+   "output": "SE",
+   "comparisons": 30,
+   "failures": 0,
+   "max_scaled": 9.818143483165366e-08,
+   "max_absolute": 34194.61474609375,
+   "worst_case": "11:unbalanced"
+  },
+  {
+   "design": "p x r",
+   "estimator": "REML",
+   "output": "log-likelihood vs lme4",
+   "comparisons": 10,
+   "failures": 0,
+   "max_scaled": 1.7633539073358406e-10,
+   "max_absolute": 1.7633539073358406e-10,
+   "worst_case": "10:unbalanced"
+  },
+  {
+   "design": "p x r",
+   "estimator": "REML",
+   "output": "mean",
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 1.2725717042529487e-09,
+   "max_absolute": 2.9802322387695312e-08,
+   "worst_case": "15:shift"
+  },
+  {
+   "design": "p x r",
+   "estimator": "REML",
+   "output": "mean variance",
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 2.6453836699736572e-08,
+   "max_absolute": 913.859130859375,
+   "worst_case": "11:unbalanced"
+  },
+  {
+   "design": "p x r",
+   "estimator": "REML",
+   "output": "REML = ANOVA (balanced)",
+   "comparisons": 19,
+   "failures": 0,
+   "max_scaled": 2.2818963689742425e-08,
+   "max_absolute": 75364.05444335938,
+   "worst_case": "8:regular"
+  },
+  {
+   "design": "p x r",
+   "estimator": "REML",
+   "output": "percent",
+   "comparisons": 31,
+   "failures": 0,
+   "max_scaled": 4.718447854656915e-16,
+   "max_absolute": 4.718447854656915e-16,
+   "worst_case": "10:unbalanced"
+  },
+  {
+   "design": "p x r",
+   "estimator": "REML",
+   "output": "universe",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.373448477111603e-15,
+   "max_absolute": 0.000732421875,
+   "worst_case": "10:unbalanced"
+  },
+  {
+   "design": "p x r",
+   "estimator": "REML",
+   "output": "relative_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 2.5566271561557075e-16,
+   "max_absolute": 0.00018310546875,
+   "worst_case": "12:replicated"
+  },
+  {
+   "design": "p x r",
+   "estimator": "REML",
+   "output": "absolute_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 2.289080795186005e-16,
+   "max_absolute": 0.0003662109375,
+   "worst_case": "10:unbalanced"
+  },
+  {
+   "design": "p x r",
+   "estimator": "REML",
+   "output": "relative_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 4.45404297777646e-16,
+   "max_absolute": 3.4924596548080444e-10,
+   "worst_case": "205:fixed-unbalanced"
+  },
+  {
+   "design": "p x r",
+   "estimator": "REML",
+   "output": "absolute_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 4.45404297777646e-16,
+   "max_absolute": 3.4924596548080444e-10,
+   "worst_case": "205:fixed-unbalanced"
+  },
+  {
+   "design": "p x r",
+   "estimator": "REML",
+   "output": "g",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 5.551115123125783e-16,
+   "max_absolute": 5.551115123125783e-16,
+   "worst_case": "14:scale-small"
+  },
+  {
+   "design": "p x r",
+   "estimator": "REML",
+   "output": "phi",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 4.440892098500626e-16,
+   "max_absolute": 4.440892098500626e-16,
+   "worst_case": "8:regular"
+  },
+  {
+   "design": "p x r",
+   "estimator": "REML",
+   "output": "optimum",
+   "comparisons": 30,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "p x r",
+   "estimator": "ANOVA",
+   "output": "SE vs VCA",
+   "comparisons": 3,
+   "failures": 0,
+   "max_scaled": 1.4855467127451607e-14,
+   "max_absolute": 5.329070518200751e-15,
+   "worst_case": "11:unbalanced"
+  },
+  {
+   "design": "i:p",
+   "estimator": "ANOVA",
+   "output": "SS",
+   "comparisons": 17,
+   "failures": 0,
+   "max_scaled": 5.151259850630669e-16,
+   "max_absolute": 0.0234375,
+   "worst_case": "18:unbalanced"
+  },
+  {
+   "design": "i:p",
+   "estimator": "ANOVA",
+   "output": "df",
+   "comparisons": 17,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "i:p",
+   "estimator": "ANOVA",
+   "output": "MS",
+   "comparisons": 17,
+   "failures": 0,
+   "max_scaled": 1.3890125277110305e-15,
+   "max_absolute": 0.0009765625,
+   "worst_case": "17:negative"
+  },
+  {
+   "design": "i:p",
+   "estimator": "ANOVA",
+   "output": "SS vs anova(lm)",
+   "comparisons": 15,
+   "failures": 0,
+   "max_scaled": 8.729421308367579e-16,
+   "max_absolute": 0.0234375,
+   "worst_case": "22:scale-small"
+  },
+  {
+   "design": "i:p",
+   "estimator": "ANOVA",
+   "output": "df vs anova(lm)",
+   "comparisons": 15,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "i:p",
+   "estimator": "ANOVA",
+   "output": "EMS",
+   "comparisons": 37,
+   "failures": 0,
+   "max_scaled": 6.545823613396872e-16,
+   "max_absolute": 2.220446049250313e-15,
+   "worst_case": "19:unbalanced"
+  },
+  {
+   "design": "i:p",
+   "estimator": "ANOVA",
+   "output": "components",
+   "comparisons": 17,
+   "failures": 0,
+   "max_scaled": 2.2244326348914583e-15,
+   "max_absolute": 0.001708984375,
+   "worst_case": "23:shift"
+  },
+  {
+   "design": "i:p",
+   "estimator": "ANOVA",
+   "output": "SE",
+   "comparisons": 17,
+   "failures": 0,
+   "max_scaled": 9.09453059701184e-15,
+   "max_absolute": 0.00030517578125,
+   "worst_case": "18:unbalanced"
+  },
+  {
+   "design": "i:p",
+   "estimator": "ANOVA",
+   "output": "CI",
+   "comparisons": 32,
+   "failures": 0,
+   "max_scaled": 6.163156441046663e-15,
+   "max_absolute": 0.005859375,
+   "worst_case": "18:unbalanced"
+  },
+  {
+   "design": "i:p",
+   "estimator": "ANOVA",
+   "output": "components vs VCA",
+   "comparisons": 15,
+   "failures": 0,
+   "max_scaled": 4.157842230338902e-15,
+   "max_absolute": 0.00830078125,
+   "worst_case": "21:scale-large"
+  },
+  {
+   "design": "i:p",
+   "estimator": "ANOVA",
+   "output": "percent",
+   "comparisons": 17,
+   "failures": 0,
+   "max_scaled": 4.996003610813204e-16,
+   "max_absolute": 4.996003610813204e-16,
+   "worst_case": "19:unbalanced"
+  },
+  {
+   "design": "i:p",
+   "estimator": "ANOVA",
+   "output": "universe",
+   "comparisons": 14,
+   "failures": 0,
+   "max_scaled": 2.2244326348914583e-15,
+   "max_absolute": 0.001708984375,
+   "worst_case": "23:shift"
+  },
+  {
+   "design": "i:p",
+   "estimator": "ANOVA",
+   "output": "relative_error",
+   "comparisons": 14,
+   "failures": 0,
+   "max_scaled": 3.210098780776358e-16,
+   "max_absolute": 0.000640869140625,
+   "worst_case": "21:scale-large"
+  },
+  {
+   "design": "i:p",
+   "estimator": "ANOVA",
+   "output": "absolute_error",
+   "comparisons": 14,
+   "failures": 0,
+   "max_scaled": 3.210098780776358e-16,
+   "max_absolute": 0.000640869140625,
+   "worst_case": "21:scale-large"
+  },
+  {
+   "design": "i:p",
+   "estimator": "ANOVA",
+   "output": "relative_sem",
+   "comparisons": 14,
+   "failures": 0,
+   "max_scaled": 3.928753243694669e-16,
+   "max_absolute": 5.238689482212067e-10,
+   "worst_case": "16:regular"
+  },
+  {
+   "design": "i:p",
+   "estimator": "ANOVA",
+   "output": "absolute_sem",
+   "comparisons": 14,
+   "failures": 0,
+   "max_scaled": 3.928753243694669e-16,
+   "max_absolute": 5.238689482212067e-10,
+   "worst_case": "16:regular"
+  },
+  {
+   "design": "i:p",
+   "estimator": "ANOVA",
+   "output": "g",
+   "comparisons": 14,
+   "failures": 0,
+   "max_scaled": 4.440892098500626e-16,
+   "max_absolute": 4.440892098500626e-16,
+   "worst_case": "16:regular"
+  },
+  {
+   "design": "i:p",
+   "estimator": "ANOVA",
+   "output": "phi",
+   "comparisons": 14,
+   "failures": 0,
+   "max_scaled": 4.440892098500626e-16,
+   "max_absolute": 4.440892098500626e-16,
+   "worst_case": "16:regular"
+  },
+  {
+   "design": "i:p",
+   "estimator": "ANOVA",
+   "output": "optimum",
+   "comparisons": 21,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "i:p",
+   "estimator": "REML",
+   "output": "components",
+   "comparisons": 17,
+   "failures": 0,
+   "max_scaled": 4.7144047384282517e-08,
+   "max_absolute": 404.370849609375,
+   "worst_case": "18:unbalanced"
+  },
+  {
+   "design": "i:p",
+   "estimator": "REML",
+   "output": "components vs lme4",
+   "comparisons": 17,
+   "failures": 0,
+   "max_scaled": 9.523157381464338e-06,
+   "max_absolute": 7447.38916015625,
+   "worst_case": "20:replicated"
+  },
+  {
+   "design": "i:p",
+   "estimator": "REML",
+   "output": "SE",
+   "comparisons": 16,
+   "failures": 0,
+   "max_scaled": 5.5062065083133304e-08,
+   "max_absolute": 183.142578125,
+   "worst_case": "18:unbalanced"
+  },
+  {
+   "design": "i:p",
+   "estimator": "REML",
+   "output": "log-likelihood vs lme4",
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 1.4111094515101286e-09,
+   "max_absolute": 1.4111094515101286e-09,
+   "worst_case": "20:replicated"
+  },
+  {
+   "design": "i:p",
+   "estimator": "REML",
+   "output": "mean",
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 1.3182708384685254e-09,
+   "max_absolute": 1.862645149230957e-09,
+   "worst_case": "23:shift"
+  },
+  {
+   "design": "i:p",
+   "estimator": "REML",
+   "output": "mean variance",
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 5.528725456619767e-08,
+   "max_absolute": 38.99261474609375,
+   "worst_case": "18:unbalanced"
+  },
+  {
+   "design": "i:p",
+   "estimator": "REML",
+   "output": "REML = ANOVA (balanced)",
+   "comparisons": 11,
+   "failures": 0,
+   "max_scaled": 7.086019765150849e-09,
+   "max_absolute": 404.37255859375,
+   "worst_case": "20:replicated"
+  },
+  {
+   "design": "i:p",
+   "estimator": "REML",
+   "output": "percent",
+   "comparisons": 17,
+   "failures": 0,
+   "max_scaled": 4.718447854656915e-16,
+   "max_absolute": 4.718447854656915e-16,
+   "worst_case": "20:replicated"
+  },
+  {
+   "design": "i:p",
+   "estimator": "REML",
+   "output": "universe",
+   "comparisons": 14,
+   "failures": 0,
+   "max_scaled": 1.8907677392964605e-15,
+   "max_absolute": 0.0009765625,
+   "worst_case": "16:regular"
+  },
+  {
+   "design": "i:p",
+   "estimator": "REML",
+   "output": "relative_error",
+   "comparisons": 14,
+   "failures": 0,
+   "max_scaled": 4.1272698602816423e-16,
+   "max_absolute": 0.000823974609375,
+   "worst_case": "21:scale-large"
+  },
+  {
+   "design": "i:p",
+   "estimator": "REML",
+   "output": "absolute_error",
+   "comparisons": 14,
+   "failures": 0,
+   "max_scaled": 4.1272698602816423e-16,
+   "max_absolute": 0.000823974609375,
+   "worst_case": "21:scale-large"
+  },
+  {
+   "design": "i:p",
+   "estimator": "REML",
+   "output": "relative_sem",
+   "comparisons": 14,
+   "failures": 0,
+   "max_scaled": 7.003313813534731e-16,
+   "max_absolute": 9.89530235528946e-10,
+   "worst_case": "21:scale-large"
+  },
+  {
+   "design": "i:p",
+   "estimator": "REML",
+   "output": "absolute_sem",
+   "comparisons": 14,
+   "failures": 0,
+   "max_scaled": 7.003313813534731e-16,
+   "max_absolute": 9.89530235528946e-10,
+   "worst_case": "21:scale-large"
+  },
+  {
+   "design": "i:p",
+   "estimator": "REML",
+   "output": "g",
+   "comparisons": 14,
+   "failures": 0,
+   "max_scaled": 5.551115123125783e-16,
+   "max_absolute": 5.551115123125783e-16,
+   "worst_case": "20:replicated"
+  },
+  {
+   "design": "i:p",
+   "estimator": "REML",
+   "output": "phi",
+   "comparisons": 14,
+   "failures": 0,
+   "max_scaled": 5.551115123125783e-16,
+   "max_absolute": 5.551115123125783e-16,
+   "worst_case": "20:replicated"
+  },
+  {
+   "design": "i:p",
+   "estimator": "REML",
+   "output": "optimum",
+   "comparisons": 21,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "i:p",
+   "estimator": "ANOVA",
+   "output": "undefined coefficients",
+   "comparisons": 1,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "i:p",
+   "estimator": "REML",
+   "output": "undefined coefficients",
+   "comparisons": 1,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "i:p",
+   "estimator": "ANOVA",
+   "output": "SE vs VCA",
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 1.904580866035297e-15,
+   "max_absolute": 2.6645352591003757e-15,
+   "worst_case": "19:unbalanced"
+  },
+  {
+   "design": "p x i x r",
+   "estimator": "ANOVA",
+   "output": "SS",
+   "comparisons": 71,
+   "failures": 0,
+   "max_scaled": 1.3612206326510132e-15,
+   "max_absolute": 0.390625,
+   "worst_case": "27:unbalanced"
+  },
+  {
+   "design": "p x i x r",
+   "estimator": "ANOVA",
+   "output": "df",
+   "comparisons": 71,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "p x i x r",
+   "estimator": "ANOVA",
+   "output": "MS",
+   "comparisons": 71,
+   "failures": 0,
+   "max_scaled": 2.8442504252449543e-15,
+   "max_absolute": 0.0078125,
+   "worst_case": "27:unbalanced"
+  },
+  {
+   "design": "p x i x r",
+   "estimator": "ANOVA",
+   "output": "SS vs anova(lm)",
+   "comparisons": 64,
+   "failures": 0,
+   "max_scaled": 1.363142790236145e-15,
+   "max_absolute": 0.390625,
+   "worst_case": "30:fixed-unbalanced"
+  },
+  {
+   "design": "p x i x r",
+   "estimator": "ANOVA",
+   "output": "df vs anova(lm)",
+   "comparisons": 64,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "p x i x r",
+   "estimator": "ANOVA",
+   "output": "EMS",
+   "comparisons": 491,
+   "failures": 0,
+   "max_scaled": 4.16333634234434e-15,
+   "max_absolute": 4.973799150320701e-14,
+   "worst_case": "28:replicated"
+  },
+  {
+   "design": "p x i x r",
+   "estimator": "ANOVA",
+   "output": "components",
+   "comparisons": 69,
+   "failures": 0,
+   "max_scaled": 2.2414212522275328e-15,
+   "max_absolute": 0.00341796875,
+   "worst_case": "27:unbalanced"
+  },
+  {
+   "design": "p x i x r",
+   "estimator": "ANOVA",
+   "output": "SE",
+   "comparisons": 69,
+   "failures": 0,
+   "max_scaled": 8.491763763411433e-13,
+   "max_absolute": 0.000946044921875,
+   "worst_case": "26:unbalanced"
+  },
+  {
+   "design": "p x i x r",
+   "estimator": "ANOVA",
+   "output": "CI",
+   "comparisons": 124,
+   "failures": 0,
+   "max_scaled": 1.101292028513381e-12,
+   "max_absolute": 1.1875,
+   "worst_case": "26:unbalanced"
+  },
+  {
+   "design": "p x i x r",
+   "estimator": "ANOVA",
+   "output": "components vs VCA",
+   "comparisons": 50,
+   "failures": 0,
+   "max_scaled": 7.211898171018084e-15,
+   "max_absolute": 0.007568359375,
+   "worst_case": "25:negative"
+  },
+  {
+   "design": "p x i x r",
+   "estimator": "ANOVA",
+   "output": "percent",
+   "comparisons": 69,
+   "failures": 0,
+   "max_scaled": 5.273559366969494e-16,
+   "max_absolute": 5.273559366969494e-16,
+   "worst_case": "29:fixed"
+  },
+  {
+   "design": "p x i x r",
+   "estimator": "ANOVA",
+   "output": "universe",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.4444810805434906e-15,
+   "max_absolute": 0.00244140625,
+   "worst_case": "28:replicated"
+  },
+  {
+   "design": "p x i x r",
+   "estimator": "ANOVA",
+   "output": "relative_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 2.7357596222414593e-16,
+   "max_absolute": 0.00048828125,
+   "worst_case": "28:replicated"
+  },
+  {
+   "design": "p x i x r",
+   "estimator": "ANOVA",
+   "output": "absolute_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 6.855791979531851e-16,
+   "max_absolute": 0.00439453125,
+   "worst_case": "33:shift"
+  },
+  {
+   "design": "p x i x r",
+   "estimator": "ANOVA",
+   "output": "relative_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 8.379883818711148e-16,
+   "max_absolute": 8.149072527885437e-10,
+   "worst_case": "28:replicated"
+  },
+  {
+   "design": "p x i x r",
+   "estimator": "ANOVA",
+   "output": "absolute_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 9.59680379623147e-16,
+   "max_absolute": 2.3283064365386963e-09,
+   "worst_case": "24:regular"
+  },
+  {
+   "design": "p x i x r",
+   "estimator": "ANOVA",
+   "output": "g",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 6.661338147750939e-16,
+   "max_absolute": 6.661338147750939e-16,
+   "worst_case": "27:unbalanced"
+  },
+  {
+   "design": "p x i x r",
+   "estimator": "ANOVA",
+   "output": "phi",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 6.661338147750939e-16,
+   "max_absolute": 6.661338147750939e-16,
+   "worst_case": "28:replicated"
+  },
+  {
+   "design": "p x i x r",
+   "estimator": "ANOVA",
+   "output": "optimum",
+   "comparisons": 30,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "p x i x r",
+   "estimator": "REML",
+   "output": "components",
+   "comparisons": 69,
+   "failures": 0,
+   "max_scaled": 5.566351518712843e-07,
+   "max_absolute": 1802934.5495605469,
+   "worst_case": "33:shift"
+  },
+  {
+   "design": "p x i x r",
+   "estimator": "REML",
+   "output": "components vs lme4",
+   "comparisons": 69,
+   "failures": 0,
+   "max_scaled": 1.4073282550871396e-05,
+   "max_absolute": 27690644.22821045,
+   "worst_case": "28:replicated"
+  },
+  {
+   "design": "p x i x r",
+   "estimator": "REML",
+   "output": "SE",
+   "comparisons": 66,
+   "failures": 0,
+   "max_scaled": 2.213926966807709e-06,
+   "max_absolute": 1768107.8461914062,
+   "worst_case": "33:shift"
+  },
+  {
+   "design": "p x i x r",
+   "estimator": "REML",
+   "output": "log-likelihood vs lme4",
+   "comparisons": 10,
+   "failures": 0,
+   "max_scaled": 4.677673359765322e-09,
+   "max_absolute": 4.677673359765322e-09,
+   "worst_case": "30:fixed-unbalanced"
+  },
+  {
+   "design": "p x i x r",
+   "estimator": "REML",
+   "output": "mean",
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 2.1029483714283121e-10,
+   "max_absolute": 7.450580596923828e-09,
+   "worst_case": "26:unbalanced"
+  },
+  {
+   "design": "p x i x r",
+   "estimator": "REML",
+   "output": "mean variance",
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 1.511346384498337e-06,
+   "max_absolute": 602550.7989501953,
+   "worst_case": "33:shift"
+  },
+  {
+   "design": "p x i x r",
+   "estimator": "REML",
+   "output": "REML = ANOVA (balanced)",
+   "comparisons": 34,
+   "failures": 0,
+   "max_scaled": 5.566351535509543e-07,
+   "max_absolute": 1802934.54296875,
+   "worst_case": "33:shift"
+  },
+  {
+   "design": "p x i x r",
+   "estimator": "REML",
+   "output": "percent",
+   "comparisons": 69,
+   "failures": 0,
+   "max_scaled": 4.996003610813204e-16,
+   "max_absolute": 4.996003610813204e-16,
+   "worst_case": "29:fixed"
+  },
+  {
+   "design": "p x i x r",
+   "estimator": "REML",
+   "output": "universe",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.3288169571379767e-15,
+   "max_absolute": 0.00244140625,
+   "worst_case": "28:replicated"
+  },
+  {
+   "design": "p x i x r",
+   "estimator": "REML",
+   "output": "relative_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 4.263287737484342e-16,
+   "max_absolute": 0.0008544921875,
+   "worst_case": "28:replicated"
+  },
+  {
+   "design": "p x i x r",
+   "estimator": "REML",
+   "output": "absolute_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 7.170602525971253e-16,
+   "max_absolute": 0.0013427734375,
+   "worst_case": "32:scale-small"
+  },
+  {
+   "design": "p x i x r",
+   "estimator": "REML",
+   "output": "relative_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 9.17347324998497e-16,
+   "max_absolute": 4.656612873077393e-10,
+   "worst_case": "28:replicated"
+  },
+  {
+   "design": "p x i x r",
+   "estimator": "REML",
+   "output": "absolute_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.5703865457040636e-15,
+   "max_absolute": 3.841705620288849e-09,
+   "worst_case": "33:shift"
+  },
+  {
+   "design": "p x i x r",
+   "estimator": "REML",
+   "output": "g",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.1102230246251565e-15,
+   "max_absolute": 1.1102230246251565e-15,
+   "worst_case": "28:replicated"
+  },
+  {
+   "design": "p x i x r",
+   "estimator": "REML",
+   "output": "phi",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.3322676295501878e-15,
+   "max_absolute": 1.3322676295501878e-15,
+   "worst_case": "28:replicated"
+  },
+  {
+   "design": "p x i x r",
+   "estimator": "REML",
+   "output": "optimum",
+   "comparisons": 30,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "p x i x r",
+   "estimator": "ANOVA",
+   "output": "SE vs VCA",
+   "comparisons": 7,
+   "failures": 0,
+   "max_scaled": 1.122612251821991e-14,
+   "max_absolute": 2.1094237467877974e-15,
+   "worst_case": "27:unbalanced"
+  },
+  {
+   "design": "p x (r:i)",
+   "estimator": "ANOVA",
+   "output": "SS",
+   "comparisons": 51,
+   "failures": 0,
+   "max_scaled": 1.35615836791533e-15,
+   "max_absolute": 0.5625,
+   "worst_case": "35:negative"
+  },
+  {
+   "design": "p x (r:i)",
+   "estimator": "ANOVA",
+   "output": "df",
+   "comparisons": 51,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "p x (r:i)",
+   "estimator": "ANOVA",
+   "output": "MS",
+   "comparisons": 51,
+   "failures": 0,
+   "max_scaled": 3.0543126055418867e-15,
+   "max_absolute": 0.0546875,
+   "worst_case": "40:fixed-unbalanced"
+  },
+  {
+   "design": "p x (r:i)",
+   "estimator": "ANOVA",
+   "output": "SS vs anova(lm)",
+   "comparisons": 46,
+   "failures": 0,
+   "max_scaled": 2.486514080400869e-15,
+   "max_absolute": 1.4375,
+   "worst_case": "41:scale-large"
+  },
+  {
+   "design": "p x (r:i)",
+   "estimator": "ANOVA",
+   "output": "df vs anova(lm)",
+   "comparisons": 46,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "p x (r:i)",
+   "estimator": "ANOVA",
+   "output": "EMS",
+   "comparisons": 251,
+   "failures": 0,
+   "max_scaled": 4.16333634234434e-15,
+   "max_absolute": 2.842170943040401e-14,
+   "worst_case": "38:replicated"
+  },
+  {
+   "design": "p x (r:i)",
+   "estimator": "ANOVA",
+   "output": "components",
+   "comparisons": 49,
+   "failures": 0,
+   "max_scaled": 1.8753427884420298e-15,
+   "max_absolute": 0.000732421875,
+   "worst_case": "40:fixed-unbalanced"
+  },
+  {
+   "design": "p x (r:i)",
+   "estimator": "ANOVA",
+   "output": "SE",
+   "comparisons": 49,
+   "failures": 0,
+   "max_scaled": 9.085318493175417e-14,
+   "max_absolute": 0.004150390625,
+   "worst_case": "36:unbalanced"
+  },
+  {
+   "design": "p x (r:i)",
+   "estimator": "ANOVA",
+   "output": "CI",
+   "comparisons": 82,
+   "failures": 0,
+   "max_scaled": 1.4870482155802883e-12,
+   "max_absolute": 0.01953125,
+   "worst_case": "36:unbalanced"
+  },
+  {
+   "design": "p x (r:i)",
+   "estimator": "ANOVA",
+   "output": "components vs VCA",
+   "comparisons": 36,
+   "failures": 0,
+   "max_scaled": 1.7010690938363917e-15,
+   "max_absolute": 0.000732421875,
+   "worst_case": "34:regular"
+  },
+  {
+   "design": "p x (r:i)",
+   "estimator": "ANOVA",
+   "output": "percent",
+   "comparisons": 49,
+   "failures": 0,
+   "max_scaled": 4.996003610813204e-16,
+   "max_absolute": 4.996003610813204e-16,
+   "worst_case": "40:fixed-unbalanced"
+  },
+  {
+   "design": "p x (r:i)",
+   "estimator": "ANOVA",
+   "output": "universe",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.198135670393519e-15,
+   "max_absolute": 0.00048828125,
+   "worst_case": "40:fixed-unbalanced"
+  },
+  {
+   "design": "p x (r:i)",
+   "estimator": "ANOVA",
+   "output": "relative_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 4.346564025395121e-16,
+   "max_absolute": 0.000701904296875,
+   "worst_case": "38:replicated"
+  },
+  {
+   "design": "p x (r:i)",
+   "estimator": "ANOVA",
+   "output": "absolute_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.54159386628923e-16,
+   "max_absolute": 0.00054931640625,
+   "worst_case": "34:regular"
+  },
+  {
+   "design": "p x (r:i)",
+   "estimator": "ANOVA",
+   "output": "relative_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.4992736394880432e-15,
+   "max_absolute": 1.3387762010097504e-09,
+   "worst_case": "38:replicated"
+  },
+  {
+   "design": "p x (r:i)",
+   "estimator": "ANOVA",
+   "output": "absolute_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 7.773938151450217e-16,
+   "max_absolute": 6.984919309616089e-10,
+   "worst_case": "34:regular"
+  },
+  {
+   "design": "p x (r:i)",
+   "estimator": "ANOVA",
+   "output": "g",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 5.551115123125783e-16,
+   "max_absolute": 5.551115123125783e-16,
+   "worst_case": "38:replicated"
+  },
+  {
+   "design": "p x (r:i)",
+   "estimator": "ANOVA",
+   "output": "phi",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 5.551115123125783e-16,
+   "max_absolute": 5.551115123125783e-16,
+   "worst_case": "38:replicated"
+  },
+  {
+   "design": "p x (r:i)",
+   "estimator": "ANOVA",
+   "output": "optimum",
+   "comparisons": 30,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "p x (r:i)",
+   "estimator": "REML",
+   "output": "components",
+   "comparisons": 49,
+   "failures": 0,
+   "max_scaled": 1.5632405458506657e-07,
+   "max_absolute": 746763.6767578125,
+   "worst_case": "34:regular"
+  },
+  {
+   "design": "p x (r:i)",
+   "estimator": "REML",
+   "output": "components vs lme4",
+   "comparisons": 49,
+   "failures": 0,
+   "max_scaled": 3.540520271925905e-05,
+   "max_absolute": 38456149.34326172,
+   "worst_case": "38:replicated"
+  },
+  {
+   "design": "p x (r:i)",
+   "estimator": "REML",
+   "output": "SE",
+   "comparisons": 46,
+   "failures": 0,
+   "max_scaled": 4.22080207123202e-07,
+   "max_absolute": 353856.39599609375,
+   "worst_case": "34:regular"
+  },
+  {
+   "design": "p x (r:i)",
+   "estimator": "REML",
+   "output": "log-likelihood vs lme4",
+   "comparisons": 10,
+   "failures": 0,
+   "max_scaled": 9.899508768285159e-09,
+   "max_absolute": 9.899508768285159e-09,
+   "worst_case": "38:replicated"
+  },
+  {
+   "design": "p x (r:i)",
+   "estimator": "REML",
+   "output": "mean",
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 2.1397857047815196e-09,
+   "max_absolute": 7.450580596923828e-09,
+   "worst_case": "43:shift"
+  },
+  {
+   "design": "p x (r:i)",
+   "estimator": "REML",
+   "output": "mean variance",
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 1.1280832131543286e-07,
+   "max_absolute": 23090.781982421875,
+   "worst_case": "38:replicated"
+  },
+  {
+   "design": "p x (r:i)",
+   "estimator": "REML",
+   "output": "REML = ANOVA (balanced)",
+   "comparisons": 30,
+   "failures": 0,
+   "max_scaled": 1.563240550103338e-07,
+   "max_absolute": 746763.6772460938,
+   "worst_case": "34:regular"
+  },
+  {
+   "design": "p x (r:i)",
+   "estimator": "REML",
+   "output": "percent",
+   "comparisons": 49,
+   "failures": 0,
+   "max_scaled": 4.440892098500626e-16,
+   "max_absolute": 4.440892098500626e-16,
+   "worst_case": "38:replicated"
+  },
+  {
+   "design": "p x (r:i)",
+   "estimator": "REML",
+   "output": "universe",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.1907482542437184e-15,
+   "max_absolute": 0.0029296875,
+   "worst_case": "43:shift"
+  },
+  {
+   "design": "p x (r:i)",
+   "estimator": "REML",
+   "output": "relative_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.3821185093900304e-16,
+   "max_absolute": 0.00067138671875,
+   "worst_case": "43:shift"
+  },
+  {
+   "design": "p x (r:i)",
+   "estimator": "REML",
+   "output": "absolute_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.8371970016281286e-16,
+   "max_absolute": 0.000701904296875,
+   "worst_case": "42:scale-small"
+  },
+  {
+   "design": "p x (r:i)",
+   "estimator": "REML",
+   "output": "relative_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 5.129093693933312e-16,
+   "max_absolute": 7.566995918750763e-10,
+   "worst_case": "38:replicated"
+  },
+  {
+   "design": "p x (r:i)",
+   "estimator": "REML",
+   "output": "absolute_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 3.754860883429768e-16,
+   "max_absolute": 6.984919309616089e-10,
+   "worst_case": "36:unbalanced"
+  },
+  {
+   "design": "p x (r:i)",
+   "estimator": "REML",
+   "output": "g",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 5.551115123125783e-16,
+   "max_absolute": 5.551115123125783e-16,
+   "worst_case": "40:fixed-unbalanced"
+  },
+  {
+   "design": "p x (r:i)",
+   "estimator": "REML",
+   "output": "phi",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 6.661338147750939e-16,
+   "max_absolute": 6.661338147750939e-16,
+   "worst_case": "39:fixed"
+  },
+  {
+   "design": "p x (r:i)",
+   "estimator": "REML",
+   "output": "optimum",
+   "comparisons": 30,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "p x (r:i)",
+   "estimator": "ANOVA",
+   "output": "SE vs VCA",
+   "comparisons": 5,
+   "failures": 0,
+   "max_scaled": 9.74072562483902e-15,
+   "max_absolute": 6.8833827526759706e-15,
+   "worst_case": "37:unbalanced"
+  },
+  {
+   "design": "p x (i:r)",
+   "estimator": "ANOVA",
+   "output": "SS",
+   "comparisons": 51,
+   "failures": 0,
+   "max_scaled": 1.4120361630214912e-15,
+   "max_absolute": 0.1875,
+   "worst_case": "47:unbalanced"
+  },
+  {
+   "design": "p x (i:r)",
+   "estimator": "ANOVA",
+   "output": "df",
+   "comparisons": 51,
+   "failures": 0,
+   "max_scaled": 1.1842378929335016e-15,
+   "max_absolute": 1.0658141036401503e-14,
+   "worst_case": "47:unbalanced"
+  },
+  {
+   "design": "p x (i:r)",
+   "estimator": "ANOVA",
+   "output": "MS",
+   "comparisons": 51,
+   "failures": 0,
+   "max_scaled": 1.2894755887088156e-15,
+   "max_absolute": 0.03515625,
+   "worst_case": "45:negative"
+  },
+  {
+   "design": "p x (i:r)",
+   "estimator": "ANOVA",
+   "output": "SS vs anova(lm)",
+   "comparisons": 46,
+   "failures": 0,
+   "max_scaled": 1.7100859698915293e-15,
+   "max_absolute": 1.1875,
+   "worst_case": "44:regular"
+  },
+  {
+   "design": "p x (i:r)",
+   "estimator": "ANOVA",
+   "output": "df vs anova(lm)",
+   "comparisons": 46,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "p x (i:r)",
+   "estimator": "ANOVA",
+   "output": "EMS",
+   "comparisons": 251,
+   "failures": 0,
+   "max_scaled": 4.5403685599189646e-15,
+   "max_absolute": 4.618527782440651e-14,
+   "worst_case": "50:fixed-unbalanced"
+  },
+  {
+   "design": "p x (i:r)",
+   "estimator": "ANOVA",
+   "output": "components",
+   "comparisons": 49,
+   "failures": 0,
+   "max_scaled": 7.432627603668738e-16,
+   "max_absolute": 0.005859375,
+   "worst_case": "51:scale-large"
+  },
+  {
+   "design": "p x (i:r)",
+   "estimator": "ANOVA",
+   "output": "SE",
+   "comparisons": 49,
+   "failures": 0,
+   "max_scaled": 5.358021020544417e-14,
+   "max_absolute": 0.003662109375,
+   "worst_case": "46:unbalanced"
+  },
+  {
+   "design": "p x (i:r)",
+   "estimator": "ANOVA",
+   "output": "CI",
+   "comparisons": 82,
+   "failures": 0,
+   "max_scaled": 5.414132946491068e-14,
+   "max_absolute": 2712.0,
+   "worst_case": "51:scale-large"
+  },
+  {
+   "design": "p x (i:r)",
+   "estimator": "ANOVA",
+   "output": "components vs VCA",
+   "comparisons": 36,
+   "failures": 0,
+   "max_scaled": 3.2375475659568484e-15,
+   "max_absolute": 0.008544921875,
+   "worst_case": "48:replicated"
+  },
+  {
+   "design": "p x (i:r)",
+   "estimator": "ANOVA",
+   "output": "percent",
+   "comparisons": 49,
+   "failures": 0,
+   "max_scaled": 4.996003610813204e-16,
+   "max_absolute": 4.996003610813204e-16,
+   "worst_case": "48:replicated"
+  },
+  {
+   "design": "p x (i:r)",
+   "estimator": "ANOVA",
+   "output": "universe",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 5.486647056771724e-16,
+   "max_absolute": 0.0009765625,
+   "worst_case": "46:unbalanced"
+  },
+  {
+   "design": "p x (i:r)",
+   "estimator": "ANOVA",
+   "output": "relative_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 3.5000514226560525e-16,
+   "max_absolute": 0.00079345703125,
+   "worst_case": "48:replicated"
+  },
+  {
+   "design": "p x (i:r)",
+   "estimator": "ANOVA",
+   "output": "absolute_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 2.8437917809080426e-16,
+   "max_absolute": 0.0003662109375,
+   "worst_case": "48:replicated"
+  },
+  {
+   "design": "p x (i:r)",
+   "estimator": "ANOVA",
+   "output": "relative_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 8.624231083557049e-16,
+   "max_absolute": 3.4924596548080444e-10,
+   "worst_case": "48:replicated"
+  },
+  {
+   "design": "p x (i:r)",
+   "estimator": "ANOVA",
+   "output": "absolute_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 8.932470987831268e-16,
+   "max_absolute": 6.984919309616089e-10,
+   "worst_case": "47:unbalanced"
+  },
+  {
+   "design": "p x (i:r)",
+   "estimator": "ANOVA",
+   "output": "g",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 8.881784197001252e-16,
+   "max_absolute": 8.881784197001252e-16,
+   "worst_case": "48:replicated"
+  },
+  {
+   "design": "p x (i:r)",
+   "estimator": "ANOVA",
+   "output": "phi",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 6.661338147750939e-16,
+   "max_absolute": 6.661338147750939e-16,
+   "worst_case": "44:regular"
+  },
+  {
+   "design": "p x (i:r)",
+   "estimator": "ANOVA",
+   "output": "optimum",
+   "comparisons": 30,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "p x (i:r)",
+   "estimator": "REML",
+   "output": "components",
+   "comparisons": 49,
+   "failures": 0,
+   "max_scaled": 1.9348404484670513e-07,
+   "max_absolute": 199747.048828125,
+   "worst_case": "46:unbalanced"
+  },
+  {
+   "design": "p x (i:r)",
+   "estimator": "REML",
+   "output": "components vs lme4",
+   "comparisons": 49,
+   "failures": 0,
+   "max_scaled": 8.485811321010059e-06,
+   "max_absolute": 7505551.798828125,
+   "worst_case": "48:replicated"
+  },
+  {
+   "design": "p x (i:r)",
+   "estimator": "REML",
+   "output": "SE",
+   "comparisons": 45,
+   "failures": 0,
+   "max_scaled": 3.576901339069672e-07,
+   "max_absolute": 130211.02282714844,
+   "worst_case": "48:replicated"
+  },
+  {
+   "design": "p x (i:r)",
+   "estimator": "REML",
+   "output": "log-likelihood vs lme4",
+   "comparisons": 10,
+   "failures": 0,
+   "max_scaled": 3.532818482199218e-09,
+   "max_absolute": 3.532818482199218e-09,
+   "worst_case": "48:replicated"
+  },
+  {
+   "design": "p x (i:r)",
+   "estimator": "REML",
+   "output": "mean",
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 1.0780255466656958e-09,
+   "max_absolute": 3.026798367500305e-09,
+   "worst_case": "53:shift"
+  },
+  {
+   "design": "p x (i:r)",
+   "estimator": "REML",
+   "output": "mean variance",
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 2.0680845340897208e-07,
+   "max_absolute": 23527.127319335938,
+   "worst_case": "46:unbalanced"
+  },
+  {
+   "design": "p x (i:r)",
+   "estimator": "REML",
+   "output": "REML = ANOVA (balanced)",
+   "comparisons": 30,
+   "failures": 0,
+   "max_scaled": 7.215479628537795e-08,
+   "max_absolute": 199747.080078125,
+   "worst_case": "53:shift"
+  },
+  {
+   "design": "p x (i:r)",
+   "estimator": "REML",
+   "output": "percent",
+   "comparisons": 49,
+   "failures": 0,
+   "max_scaled": 4.718447854656915e-16,
+   "max_absolute": 4.718447854656915e-16,
+   "worst_case": "53:shift"
+  },
+  {
+   "design": "p x (i:r)",
+   "estimator": "REML",
+   "output": "universe",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.4000205601601809e-15,
+   "max_absolute": 0.0009765625,
+   "worst_case": "48:replicated"
+  },
+  {
+   "design": "p x (i:r)",
+   "estimator": "REML",
+   "output": "relative_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.9687789127252545e-16,
+   "max_absolute": 0.001220703125,
+   "worst_case": "48:replicated"
+  },
+  {
+   "design": "p x (i:r)",
+   "estimator": "REML",
+   "output": "absolute_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.640649093937712e-16,
+   "max_absolute": 0.0009765625,
+   "worst_case": "48:replicated"
+  },
+  {
+   "design": "p x (i:r)",
+   "estimator": "REML",
+   "output": "relative_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 7.323973490382447e-16,
+   "max_absolute": 1.1641532182693481e-09,
+   "worst_case": "50:fixed-unbalanced"
+  },
+  {
+   "design": "p x (i:r)",
+   "estimator": "REML",
+   "output": "absolute_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 7.323973490382447e-16,
+   "max_absolute": 1.0477378964424133e-09,
+   "worst_case": "50:fixed-unbalanced"
+  },
+  {
+   "design": "p x (i:r)",
+   "estimator": "REML",
+   "output": "g",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 6.661338147750939e-16,
+   "max_absolute": 6.661338147750939e-16,
+   "worst_case": "45:negative"
+  },
+  {
+   "design": "p x (i:r)",
+   "estimator": "REML",
+   "output": "phi",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 3.3306690738754696e-16,
+   "max_absolute": 3.3306690738754696e-16,
+   "worst_case": "44:regular"
+  },
+  {
+   "design": "p x (i:r)",
+   "estimator": "REML",
+   "output": "optimum",
+   "comparisons": 30,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "(r:p) x i",
+   "estimator": "ANOVA",
+   "output": "SS",
+   "comparisons": 51,
+   "failures": 0,
+   "max_scaled": 1.1533431718776033e-15,
+   "max_absolute": 0.4375,
+   "worst_case": "62:scale-small"
+  },
+  {
+   "design": "(r:p) x i",
+   "estimator": "ANOVA",
+   "output": "df",
+   "comparisons": 51,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "(r:p) x i",
+   "estimator": "ANOVA",
+   "output": "MS",
+   "comparisons": 51,
+   "failures": 0,
+   "max_scaled": 2.87012131312531e-15,
+   "max_absolute": 0.029296875,
+   "worst_case": "62:scale-small"
+  },
+  {
+   "design": "(r:p) x i",
+   "estimator": "ANOVA",
+   "output": "SS vs anova(lm)",
+   "comparisons": 46,
+   "failures": 0,
+   "max_scaled": 1.1533431718776033e-15,
+   "max_absolute": 0.4375,
+   "worst_case": "62:scale-small"
+  },
+  {
+   "design": "(r:p) x i",
+   "estimator": "ANOVA",
+   "output": "df vs anova(lm)",
+   "comparisons": 46,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "(r:p) x i",
+   "estimator": "ANOVA",
+   "output": "EMS",
+   "comparisons": 251,
+   "failures": 0,
+   "max_scaled": 2.1165645025191624e-15,
+   "max_absolute": 4.618527782440651e-14,
+   "worst_case": "56:unbalanced"
+  },
+  {
+   "design": "(r:p) x i",
+   "estimator": "ANOVA",
+   "output": "components",
+   "comparisons": 49,
+   "failures": 0,
+   "max_scaled": 1.3881830147036572e-15,
+   "max_absolute": 0.0050048828125,
+   "worst_case": "61:scale-large"
+  },
+  {
+   "design": "(r:p) x i",
+   "estimator": "ANOVA",
+   "output": "SE",
+   "comparisons": 49,
+   "failures": 0,
+   "max_scaled": 1.2761562761398657e-13,
+   "max_absolute": 0.00048828125,
+   "worst_case": "56:unbalanced"
+  },
+  {
+   "design": "(r:p) x i",
+   "estimator": "ANOVA",
+   "output": "CI",
+   "comparisons": 86,
+   "failures": 0,
+   "max_scaled": 1.5859380831595394e-13,
+   "max_absolute": 0.01953125,
+   "worst_case": "56:unbalanced"
+  },
+  {
+   "design": "(r:p) x i",
+   "estimator": "ANOVA",
+   "output": "components vs VCA",
+   "comparisons": 36,
+   "failures": 0,
+   "max_scaled": 8.022607524041473e-15,
+   "max_absolute": 0.0150146484375,
+   "worst_case": "57:unbalanced"
+  },
+  {
+   "design": "(r:p) x i",
+   "estimator": "ANOVA",
+   "output": "percent",
+   "comparisons": 49,
+   "failures": 0,
+   "max_scaled": 4.996003610813204e-16,
+   "max_absolute": 4.996003610813204e-16,
+   "worst_case": "61:scale-large"
+  },
+  {
+   "design": "(r:p) x i",
+   "estimator": "ANOVA",
+   "output": "universe",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 9.021406051130972e-16,
+   "max_absolute": 0.0003662109375,
+   "worst_case": "57:unbalanced"
+  },
+  {
+   "design": "(r:p) x i",
+   "estimator": "ANOVA",
+   "output": "relative_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 3.9250348349462416e-16,
+   "max_absolute": 0.000732421875,
+   "worst_case": "58:replicated"
+  },
+  {
+   "design": "(r:p) x i",
+   "estimator": "ANOVA",
+   "output": "absolute_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 5.687974209964469e-16,
+   "max_absolute": 0.0003662109375,
+   "worst_case": "58:replicated"
+  },
+  {
+   "design": "(r:p) x i",
+   "estimator": "ANOVA",
+   "output": "relative_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.4604929377662177e-15,
+   "max_absolute": 5.820766091346741e-10,
+   "worst_case": "58:replicated"
+  },
+  {
+   "design": "(r:p) x i",
+   "estimator": "ANOVA",
+   "output": "absolute_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 2.094654344954181e-15,
+   "max_absolute": 5.820766091346741e-10,
+   "worst_case": "58:replicated"
+  },
+  {
+   "design": "(r:p) x i",
+   "estimator": "ANOVA",
+   "output": "g",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 6.661338147750939e-16,
+   "max_absolute": 6.661338147750939e-16,
+   "worst_case": "54:regular"
+  },
+  {
+   "design": "(r:p) x i",
+   "estimator": "ANOVA",
+   "output": "phi",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 7.771561172376096e-16,
+   "max_absolute": 7.771561172376096e-16,
+   "worst_case": "58:replicated"
+  },
+  {
+   "design": "(r:p) x i",
+   "estimator": "ANOVA",
+   "output": "optimum",
+   "comparisons": 30,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "(r:p) x i",
+   "estimator": "REML",
+   "output": "components",
+   "comparisons": 49,
+   "failures": 0,
+   "max_scaled": 6.645715066291576e-07,
+   "max_absolute": 41626.123046875,
+   "worst_case": "58:replicated"
+  },
+  {
+   "design": "(r:p) x i",
+   "estimator": "REML",
+   "output": "components vs lme4",
+   "comparisons": 49,
+   "failures": 0,
+   "max_scaled": 3.6728106398532154e-05,
+   "max_absolute": 6712442.846435547,
+   "worst_case": "58:replicated"
+  },
+  {
+   "design": "(r:p) x i",
+   "estimator": "REML",
+   "output": "SE",
+   "comparisons": 47,
+   "failures": 0,
+   "max_scaled": 1.0727911284730037e-06,
+   "max_absolute": 31227.414916992188,
+   "worst_case": "58:replicated"
+  },
+  {
+   "design": "(r:p) x i",
+   "estimator": "REML",
+   "output": "log-likelihood vs lme4",
+   "comparisons": 10,
+   "failures": 0,
+   "max_scaled": 6.968775778659619e-09,
+   "max_absolute": 6.968775778659619e-09,
+   "worst_case": "58:replicated"
+  },
+  {
+   "design": "(r:p) x i",
+   "estimator": "REML",
+   "output": "mean",
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 2.636361791322099e-09,
+   "max_absolute": 2.2351741790771484e-08,
+   "worst_case": "63:shift"
+  },
+  {
+   "design": "(r:p) x i",
+   "estimator": "REML",
+   "output": "mean variance",
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 8.024997023118935e-07,
+   "max_absolute": 11773.808013916016,
+   "worst_case": "55:negative"
+  },
+  {
+   "design": "(r:p) x i",
+   "estimator": "REML",
+   "output": "REML = ANOVA (balanced)",
+   "comparisons": 30,
+   "failures": 0,
+   "max_scaled": 6.645714855537294e-07,
+   "max_absolute": 41626.11932373047,
+   "worst_case": "58:replicated"
+  },
+  {
+   "design": "(r:p) x i",
+   "estimator": "REML",
+   "output": "percent",
+   "comparisons": 49,
+   "failures": 0,
+   "max_scaled": 4.996003610813204e-16,
+   "max_absolute": 4.996003610813204e-16,
+   "worst_case": "61:scale-large"
+  },
+  {
+   "design": "(r:p) x i",
+   "estimator": "REML",
+   "output": "universe",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.8095064582297195e-15,
+   "max_absolute": 0.0003662109375,
+   "worst_case": "58:replicated"
+  },
+  {
+   "design": "(r:p) x i",
+   "estimator": "REML",
+   "output": "relative_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 5.920811572884008e-16,
+   "max_absolute": 0.00042724609375,
+   "worst_case": "58:replicated"
+  },
+  {
+   "design": "(r:p) x i",
+   "estimator": "REML",
+   "output": "absolute_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 4.623555104667849e-16,
+   "max_absolute": 0.0003662109375,
+   "worst_case": "58:replicated"
+  },
+  {
+   "design": "(r:p) x i",
+   "estimator": "REML",
+   "output": "relative_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 2.1330877055455984e-15,
+   "max_absolute": 4.656612873077393e-10,
+   "worst_case": "58:replicated"
+  },
+  {
+   "design": "(r:p) x i",
+   "estimator": "REML",
+   "output": "absolute_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.6718795529951987e-15,
+   "max_absolute": 2.3283064365386963e-10,
+   "worst_case": "58:replicated"
+  },
+  {
+   "design": "(r:p) x i",
+   "estimator": "REML",
+   "output": "g",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 7.771561172376096e-16,
+   "max_absolute": 7.771561172376096e-16,
+   "worst_case": "54:regular"
+  },
+  {
+   "design": "(r:p) x i",
+   "estimator": "REML",
+   "output": "phi",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 6.661338147750939e-16,
+   "max_absolute": 6.661338147750939e-16,
+   "worst_case": "58:replicated"
+  },
+  {
+   "design": "(r:p) x i",
+   "estimator": "REML",
+   "output": "optimum",
+   "comparisons": 30,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "(r:p) x i",
+   "estimator": "ANOVA",
+   "output": "SE vs VCA",
+   "comparisons": 5,
+   "failures": 0,
+   "max_scaled": 5.1673214653407143e-14,
+   "max_absolute": 1.2739809207573671e-14,
+   "worst_case": "57:unbalanced"
+  },
+  {
+   "design": "(i:p) x r",
+   "estimator": "ANOVA",
+   "output": "SS",
+   "comparisons": 51,
+   "failures": 0,
+   "max_scaled": 1.081343529394876e-15,
+   "max_absolute": 0.375,
+   "worst_case": "65:negative"
+  },
+  {
+   "design": "(i:p) x r",
+   "estimator": "ANOVA",
+   "output": "df",
+   "comparisons": 51,
+   "failures": 0,
+   "max_scaled": 1.1842378929335016e-15,
+   "max_absolute": 1.0658141036401503e-14,
+   "worst_case": "67:unbalanced"
+  },
+  {
+   "design": "(i:p) x r",
+   "estimator": "ANOVA",
+   "output": "MS",
+   "comparisons": 51,
+   "failures": 0,
+   "max_scaled": 1.1823672771973736e-15,
+   "max_absolute": 0.046875,
+   "worst_case": "65:negative"
+  },
+  {
+   "design": "(i:p) x r",
+   "estimator": "ANOVA",
+   "output": "SS vs anova(lm)",
+   "comparisons": 46,
+   "failures": 0,
+   "max_scaled": 2.0616401339881763e-15,
+   "max_absolute": 0.625,
+   "worst_case": "73:shift"
+  },
+  {
+   "design": "(i:p) x r",
+   "estimator": "ANOVA",
+   "output": "df vs anova(lm)",
+   "comparisons": 46,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "(i:p) x r",
+   "estimator": "ANOVA",
+   "output": "EMS",
+   "comparisons": 251,
+   "failures": 0,
+   "max_scaled": 1.66533453693773e-15,
+   "max_absolute": 2.842170943040401e-14,
+   "worst_case": "68:replicated"
+  },
+  {
+   "design": "(i:p) x r",
+   "estimator": "ANOVA",
+   "output": "components",
+   "comparisons": 49,
+   "failures": 0,
+   "max_scaled": 1.1453689432740882e-15,
+   "max_absolute": 0.005615234375,
+   "worst_case": "65:negative"
+  },
+  {
+   "design": "(i:p) x r",
+   "estimator": "ANOVA",
+   "output": "SE",
+   "comparisons": 49,
+   "failures": 0,
+   "max_scaled": 6.50229638489325e-14,
+   "max_absolute": 0.00244140625,
+   "worst_case": "66:unbalanced"
+  },
+  {
+   "design": "(i:p) x r",
+   "estimator": "ANOVA",
+   "output": "CI",
+   "comparisons": 88,
+   "failures": 0,
+   "max_scaled": 3.268284185127421e-13,
+   "max_absolute": 0.125,
+   "worst_case": "66:unbalanced"
+  },
+  {
+   "design": "(i:p) x r",
+   "estimator": "ANOVA",
+   "output": "components vs VCA",
+   "comparisons": 36,
+   "failures": 0,
+   "max_scaled": 2.41680440669571e-15,
+   "max_absolute": 0.015625,
+   "worst_case": "64:regular"
+  },
+  {
+   "design": "(i:p) x r",
+   "estimator": "ANOVA",
+   "output": "percent",
+   "comparisons": 49,
+   "failures": 0,
+   "max_scaled": 4.996003610813204e-16,
+   "max_absolute": 4.996003610813204e-16,
+   "worst_case": "68:replicated"
+  },
+  {
+   "design": "(i:p) x r",
+   "estimator": "ANOVA",
+   "output": "universe",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.1216184288191282e-15,
+   "max_absolute": 0.001953125,
+   "worst_case": "68:replicated"
+  },
+  {
+   "design": "(i:p) x r",
+   "estimator": "ANOVA",
+   "output": "relative_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 3.052876115432241e-16,
+   "max_absolute": 0.001953125,
+   "worst_case": "72:scale-small"
+  },
+  {
+   "design": "(i:p) x r",
+   "estimator": "ANOVA",
+   "output": "absolute_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 3.019741923743807e-16,
+   "max_absolute": 0.00164794921875,
+   "worst_case": "68:replicated"
+  },
+  {
+   "design": "(i:p) x r",
+   "estimator": "ANOVA",
+   "output": "relative_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 8.080956544156833e-16,
+   "max_absolute": 1.0477378964424133e-09,
+   "worst_case": "69:fixed"
+  },
+  {
+   "design": "(i:p) x r",
+   "estimator": "ANOVA",
+   "output": "absolute_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 8.080956544156833e-16,
+   "max_absolute": 1.0477378964424133e-09,
+   "worst_case": "69:fixed"
+  },
+  {
+   "design": "(i:p) x r",
+   "estimator": "ANOVA",
+   "output": "g",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 8.881784197001252e-16,
+   "max_absolute": 8.881784197001252e-16,
+   "worst_case": "68:replicated"
+  },
+  {
+   "design": "(i:p) x r",
+   "estimator": "ANOVA",
+   "output": "phi",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 8.881784197001252e-16,
+   "max_absolute": 8.881784197001252e-16,
+   "worst_case": "68:replicated"
+  },
+  {
+   "design": "(i:p) x r",
+   "estimator": "ANOVA",
+   "output": "optimum",
+   "comparisons": 30,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "(i:p) x r",
+   "estimator": "REML",
+   "output": "components",
+   "comparisons": 49,
+   "failures": 0,
+   "max_scaled": 2.4079304323973314e-07,
+   "max_absolute": 1332414.5322265625,
+   "worst_case": "69:fixed"
+  },
+  {
+   "design": "(i:p) x r",
+   "estimator": "REML",
+   "output": "components vs lme4",
+   "comparisons": 49,
+   "failures": 0,
+   "max_scaled": 5.900011163283779e-06,
+   "max_absolute": 18236988.947265625,
+   "worst_case": "69:fixed"
+  },
+  {
+   "design": "(i:p) x r",
+   "estimator": "REML",
+   "output": "SE",
+   "comparisons": 45,
+   "failures": 0,
+   "max_scaled": 4.325424310610953e-07,
+   "max_absolute": 643161.697265625,
+   "worst_case": "64:regular"
+  },
+  {
+   "design": "(i:p) x r",
+   "estimator": "REML",
+   "output": "log-likelihood vs lme4",
+   "comparisons": 10,
+   "failures": 0,
+   "max_scaled": 9.783889254322276e-10,
+   "max_absolute": 9.783889254322276e-10,
+   "worst_case": "71:scale-large"
+  },
+  {
+   "design": "(i:p) x r",
+   "estimator": "REML",
+   "output": "mean",
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 3.474047019037522e-10,
+   "max_absolute": 2.2351741790771484e-08,
+   "worst_case": "73:shift"
+  },
+  {
+   "design": "(i:p) x r",
+   "estimator": "REML",
+   "output": "mean variance",
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 2.2656349663941944e-07,
+   "max_absolute": 186704.53466796875,
+   "worst_case": "71:scale-large"
+  },
+  {
+   "design": "(i:p) x r",
+   "estimator": "REML",
+   "output": "REML = ANOVA (balanced)",
+   "comparisons": 24,
+   "failures": 0,
+   "max_scaled": 2.407930465989823e-07,
+   "max_absolute": 1332414.740234375,
+   "worst_case": "69:fixed"
+  },
+  {
+   "design": "(i:p) x r",
+   "estimator": "REML",
+   "output": "percent",
+   "comparisons": 49,
+   "failures": 0,
+   "max_scaled": 4.579669976578771e-16,
+   "max_absolute": 4.579669976578771e-16,
+   "worst_case": "72:scale-small"
+  },
+  {
+   "design": "(i:p) x r",
+   "estimator": "REML",
+   "output": "universe",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 9.672539764030072e-16,
+   "max_absolute": 0.0029296875,
+   "worst_case": "70:fixed-unbalanced"
+  },
+  {
+   "design": "(i:p) x r",
+   "estimator": "REML",
+   "output": "relative_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 2.814516931933569e-16,
+   "max_absolute": 0.00091552734375,
+   "worst_case": "68:replicated"
+  },
+  {
+   "design": "(i:p) x r",
+   "estimator": "REML",
+   "output": "absolute_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 2.814516931933569e-16,
+   "max_absolute": 0.00201416015625,
+   "worst_case": "68:replicated"
+  },
+  {
+   "design": "(i:p) x r",
+   "estimator": "REML",
+   "output": "relative_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 7.567405942338972e-16,
+   "max_absolute": 1.0477378964424133e-09,
+   "worst_case": "66:unbalanced"
+  },
+  {
+   "design": "(i:p) x r",
+   "estimator": "REML",
+   "output": "absolute_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 8.713982600269118e-16,
+   "max_absolute": 1.5133991837501526e-09,
+   "worst_case": "66:unbalanced"
+  },
+  {
+   "design": "(i:p) x r",
+   "estimator": "REML",
+   "output": "g",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 6.661338147750939e-16,
+   "max_absolute": 6.661338147750939e-16,
+   "worst_case": "66:unbalanced"
+  },
+  {
+   "design": "(i:p) x r",
+   "estimator": "REML",
+   "output": "phi",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 5.551115123125783e-16,
+   "max_absolute": 5.551115123125783e-16,
+   "worst_case": "68:replicated"
+  },
+  {
+   "design": "(i:p) x r",
+   "estimator": "REML",
+   "output": "optimum",
+   "comparisons": 30,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "(i:p) x r",
+   "estimator": "ANOVA",
+   "output": "SE vs VCA",
+   "comparisons": 5,
+   "failures": 0,
+   "max_scaled": 5.9321711365630104e-15,
+   "max_absolute": 2.6645352591003757e-15,
+   "worst_case": "67:unbalanced"
+  },
+  {
+   "design": "r:(p x i)",
+   "estimator": "ANOVA",
+   "output": "SS",
+   "comparisons": 41,
+   "failures": 0,
+   "max_scaled": 1.0690149466843777e-15,
+   "max_absolute": 0.0625,
+   "worst_case": "76:unbalanced"
+  },
+  {
+   "design": "r:(p x i)",
+   "estimator": "ANOVA",
+   "output": "df",
+   "comparisons": 41,
+   "failures": 0,
+   "max_scaled": 1.1842378929335016e-15,
+   "max_absolute": 1.0658141036401503e-14,
+   "worst_case": "199:fixed-unbalanced"
+  },
+  {
+   "design": "r:(p x i)",
+   "estimator": "ANOVA",
+   "output": "MS",
+   "comparisons": 41,
+   "failures": 0,
+   "max_scaled": 9.727375849952175e-16,
+   "max_absolute": 0.0390625,
+   "worst_case": "80:scale-small"
+  },
+  {
+   "design": "r:(p x i)",
+   "estimator": "ANOVA",
+   "output": "SS vs anova(lm)",
+   "comparisons": 37,
+   "failures": 0,
+   "max_scaled": 2.313713059705286e-15,
+   "max_absolute": 1.0,
+   "worst_case": "74:regular"
+  },
+  {
+   "design": "r:(p x i)",
+   "estimator": "ANOVA",
+   "output": "df vs anova(lm)",
+   "comparisons": 37,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "r:(p x i)",
+   "estimator": "ANOVA",
+   "output": "EMS",
+   "comparisons": 161,
+   "failures": 0,
+   "max_scaled": 1.9122499123418747e-15,
+   "max_absolute": 2.1316282072803006e-14,
+   "worst_case": "77:unbalanced"
+  },
+  {
+   "design": "r:(p x i)",
+   "estimator": "ANOVA",
+   "output": "components",
+   "comparisons": 39,
+   "failures": 0,
+   "max_scaled": 9.391339040382772e-16,
+   "max_absolute": 0.0048828125,
+   "worst_case": "75:negative"
+  },
+  {
+   "design": "r:(p x i)",
+   "estimator": "ANOVA",
+   "output": "SE",
+   "comparisons": 39,
+   "failures": 0,
+   "max_scaled": 2.802818498122402e-14,
+   "max_absolute": 0.00439453125,
+   "worst_case": "76:unbalanced"
+  },
+  {
+   "design": "r:(p x i)",
+   "estimator": "ANOVA",
+   "output": "CI",
+   "comparisons": 74,
+   "failures": 0,
+   "max_scaled": 1.2216562163221384e-14,
+   "max_absolute": 0.1015625,
+   "worst_case": "76:unbalanced"
+  },
+  {
+   "design": "r:(p x i)",
+   "estimator": "ANOVA",
+   "output": "components vs VCA",
+   "comparisons": 29,
+   "failures": 0,
+   "max_scaled": 1.683158638919667e-15,
+   "max_absolute": 0.0048828125,
+   "worst_case": "74:regular"
+  },
+  {
+   "design": "r:(p x i)",
+   "estimator": "ANOVA",
+   "output": "percent",
+   "comparisons": 39,
+   "failures": 0,
+   "max_scaled": 4.85722573273506e-16,
+   "max_absolute": 4.85722573273506e-16,
+   "worst_case": "78:replicated"
+  },
+  {
+   "design": "r:(p x i)",
+   "estimator": "ANOVA",
+   "output": "universe",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 2.4130597030094332e-15,
+   "max_absolute": 0.0048828125,
+   "worst_case": "78:replicated"
+  },
+  {
+   "design": "r:(p x i)",
+   "estimator": "ANOVA",
+   "output": "relative_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 9.635481452989057e-16,
+   "max_absolute": 0.00048828125,
+   "worst_case": "78:replicated"
+  },
+  {
+   "design": "r:(p x i)",
+   "estimator": "ANOVA",
+   "output": "absolute_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 6.032649257523583e-16,
+   "max_absolute": 0.0006103515625,
+   "worst_case": "78:replicated"
+  },
+  {
+   "design": "r:(p x i)",
+   "estimator": "ANOVA",
+   "output": "relative_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 3.785217707109462e-15,
+   "max_absolute": 9.313225746154785e-10,
+   "worst_case": "78:replicated"
+  },
+  {
+   "design": "r:(p x i)",
+   "estimator": "ANOVA",
+   "output": "absolute_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.4692621363122255e-15,
+   "max_absolute": 9.313225746154785e-10,
+   "worst_case": "78:replicated"
+  },
+  {
+   "design": "r:(p x i)",
+   "estimator": "ANOVA",
+   "output": "g",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.887379141862766e-15,
+   "max_absolute": 1.887379141862766e-15,
+   "worst_case": "78:replicated"
+  },
+  {
+   "design": "r:(p x i)",
+   "estimator": "ANOVA",
+   "output": "phi",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.3322676295501878e-15,
+   "max_absolute": 1.3322676295501878e-15,
+   "worst_case": "78:replicated"
+  },
+  {
+   "design": "r:(p x i)",
+   "estimator": "ANOVA",
+   "output": "optimum",
+   "comparisons": 30,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "r:(p x i)",
+   "estimator": "REML",
+   "output": "components",
+   "comparisons": 39,
+   "failures": 0,
+   "max_scaled": 4.7685305136796874e-08,
+   "max_absolute": 91515.986328125,
+   "worst_case": "78:replicated"
+  },
+  {
+   "design": "r:(p x i)",
+   "estimator": "REML",
+   "output": "components vs lme4",
+   "comparisons": 39,
+   "failures": 0,
+   "max_scaled": 9.713068547730368e-06,
+   "max_absolute": 26894753.176757812,
+   "worst_case": "78:replicated"
+  },
+  {
+   "design": "r:(p x i)",
+   "estimator": "REML",
+   "output": "SE",
+   "comparisons": 37,
+   "failures": 0,
+   "max_scaled": 9.370211679548038e-08,
+   "max_absolute": 41777.982421875,
+   "worst_case": "78:replicated"
+  },
+  {
+   "design": "r:(p x i)",
+   "estimator": "REML",
+   "output": "log-likelihood vs lme4",
+   "comparisons": 10,
+   "failures": 0,
+   "max_scaled": 1.3109797691868152e-09,
+   "max_absolute": 1.3109797691868152e-09,
+   "worst_case": "78:replicated"
+  },
+  {
+   "design": "r:(p x i)",
+   "estimator": "REML",
+   "output": "mean",
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 1.2625826361357613e-10,
+   "max_absolute": 2.9802322387695312e-08,
+   "worst_case": "81:shift"
+  },
+  {
+   "design": "r:(p x i)",
+   "estimator": "REML",
+   "output": "mean variance",
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 6.75410379259139e-08,
+   "max_absolute": 4416.7510986328125,
+   "worst_case": "78:replicated"
+  },
+  {
+   "design": "r:(p x i)",
+   "estimator": "REML",
+   "output": "REML = ANOVA (balanced)",
+   "comparisons": 24,
+   "failures": 0,
+   "max_scaled": 4.7685289407223156e-08,
+   "max_absolute": 91515.94140625,
+   "worst_case": "78:replicated"
+  },
+  {
+   "design": "r:(p x i)",
+   "estimator": "REML",
+   "output": "percent",
+   "comparisons": 39,
+   "failures": 0,
+   "max_scaled": 5.551115123125783e-16,
+   "max_absolute": 5.551115123125783e-16,
+   "worst_case": "78:replicated"
+  },
+  {
+   "design": "r:(p x i)",
+   "estimator": "REML",
+   "output": "universe",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 9.667844871876127e-16,
+   "max_absolute": 0.0068359375,
+   "worst_case": "198:fixed"
+  },
+  {
+   "design": "r:(p x i)",
+   "estimator": "REML",
+   "output": "relative_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 6.172293664192056e-16,
+   "max_absolute": 0.00042724609375,
+   "worst_case": "78:replicated"
+  },
+  {
+   "design": "r:(p x i)",
+   "estimator": "REML",
+   "output": "absolute_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 3.2397559504356494e-16,
+   "max_absolute": 0.00067138671875,
+   "worst_case": "78:replicated"
+  },
+  {
+   "design": "r:(p x i)",
+   "estimator": "REML",
+   "output": "relative_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 2.639691241846171e-15,
+   "max_absolute": 9.313225746154785e-10,
+   "worst_case": "78:replicated"
+  },
+  {
+   "design": "r:(p x i)",
+   "estimator": "REML",
+   "output": "absolute_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 8.446022173683535e-16,
+   "max_absolute": 6.984919309616089e-10,
+   "worst_case": "199:fixed-unbalanced"
+  },
+  {
+   "design": "r:(p x i)",
+   "estimator": "REML",
+   "output": "g",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 5.551115123125783e-16,
+   "max_absolute": 5.551115123125783e-16,
+   "worst_case": "78:replicated"
+  },
+  {
+   "design": "r:(p x i)",
+   "estimator": "REML",
+   "output": "phi",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 7.771561172376096e-16,
+   "max_absolute": 7.771561172376096e-16,
+   "worst_case": "78:replicated"
+  },
+  {
+   "design": "r:(p x i)",
+   "estimator": "REML",
+   "output": "optimum",
+   "comparisons": 30,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "r:(p x i)",
+   "estimator": "ANOVA",
+   "output": "SE vs VCA",
+   "comparisons": 4,
+   "failures": 0,
+   "max_scaled": 6.6043424381045486e-15,
+   "max_absolute": 3.774758283725532e-15,
+   "worst_case": "77:unbalanced"
+  },
+  {
+   "design": "r:i:p",
+   "estimator": "ANOVA",
+   "output": "SS",
+   "comparisons": 25,
+   "failures": 0,
+   "max_scaled": 1.3177746662994889e-15,
+   "max_absolute": 0.34375,
+   "worst_case": "83:negative"
+  },
+  {
+   "design": "r:i:p",
+   "estimator": "ANOVA",
+   "output": "df",
+   "comparisons": 25,
+   "failures": 0,
+   "max_scaled": 1.1842378929334989e-15,
+   "max_absolute": 1.0658141036401503e-14,
+   "worst_case": "85:unbalanced"
+  },
+  {
+   "design": "r:i:p",
+   "estimator": "ANOVA",
+   "output": "MS",
+   "comparisons": 25,
+   "failures": 0,
+   "max_scaled": 4.2129735158054306e-15,
+   "max_absolute": 0.015625,
+   "worst_case": "84:unbalanced"
+  },
+  {
+   "design": "r:i:p",
+   "estimator": "ANOVA",
+   "output": "SS vs anova(lm)",
+   "comparisons": 22,
+   "failures": 0,
+   "max_scaled": 1.6031154184844132e-15,
+   "max_absolute": 0.34375,
+   "worst_case": "86:replicated"
+  },
+  {
+   "design": "r:i:p",
+   "estimator": "ANOVA",
+   "output": "df vs anova(lm)",
+   "comparisons": 22,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "r:i:p",
+   "estimator": "ANOVA",
+   "output": "EMS",
+   "comparisons": 79,
+   "failures": 0,
+   "max_scaled": 1.060427803684926e-15,
+   "max_absolute": 8.881784197001252e-15,
+   "worst_case": "85:unbalanced"
+  },
+  {
+   "design": "r:i:p",
+   "estimator": "ANOVA",
+   "output": "components",
+   "comparisons": 25,
+   "failures": 0,
+   "max_scaled": 8.579102943926133e-16,
+   "max_absolute": 0.001708984375,
+   "worst_case": "83:negative"
+  },
+  {
+   "design": "r:i:p",
+   "estimator": "ANOVA",
+   "output": "SE",
+   "comparisons": 25,
+   "failures": 0,
+   "max_scaled": 8.34825113826228e-15,
+   "max_absolute": 6.103515625e-05,
+   "worst_case": "84:unbalanced"
+  },
+  {
+   "design": "r:i:p",
+   "estimator": "ANOVA",
+   "output": "CI",
+   "comparisons": 48,
+   "failures": 0,
+   "max_scaled": 6.516804134995853e-15,
+   "max_absolute": 0.005859375,
+   "worst_case": "84:unbalanced"
+  },
+  {
+   "design": "r:i:p",
+   "estimator": "ANOVA",
+   "output": "components vs VCA",
+   "comparisons": 22,
+   "failures": 0,
+   "max_scaled": 2.638018787982214e-15,
+   "max_absolute": 0.00830078125,
+   "worst_case": "87:scale-large"
+  },
+  {
+   "design": "r:i:p",
+   "estimator": "ANOVA",
+   "output": "percent",
+   "comparisons": 25,
+   "failures": 0,
+   "max_scaled": 4.996003610813204e-16,
+   "max_absolute": 4.996003610813204e-16,
+   "worst_case": "87:scale-large"
+  },
+  {
+   "design": "r:i:p",
+   "estimator": "ANOVA",
+   "output": "universe",
+   "comparisons": 16,
+   "failures": 0,
+   "max_scaled": 8.579102943926133e-16,
+   "max_absolute": 0.001708984375,
+   "worst_case": "83:negative"
+  },
+  {
+   "design": "r:i:p",
+   "estimator": "ANOVA",
+   "output": "relative_error",
+   "comparisons": 16,
+   "failures": 0,
+   "max_scaled": 2.1169977448616575e-16,
+   "max_absolute": 0.000457763671875,
+   "worst_case": "89:shift"
+  },
+  {
+   "design": "r:i:p",
+   "estimator": "ANOVA",
+   "output": "absolute_error",
+   "comparisons": 16,
+   "failures": 0,
+   "max_scaled": 2.1169977448616575e-16,
+   "max_absolute": 0.000457763671875,
+   "worst_case": "89:shift"
+  },
+  {
+   "design": "r:i:p",
+   "estimator": "ANOVA",
+   "output": "relative_sem",
+   "comparisons": 16,
+   "failures": 0,
+   "max_scaled": 8.01179132156531e-16,
+   "max_absolute": 4.656612873077393e-10,
+   "worst_case": "86:replicated"
+  },
+  {
+   "design": "r:i:p",
+   "estimator": "ANOVA",
+   "output": "absolute_sem",
+   "comparisons": 16,
+   "failures": 0,
+   "max_scaled": 8.01179132156531e-16,
+   "max_absolute": 4.656612873077393e-10,
+   "worst_case": "86:replicated"
+  },
+  {
+   "design": "r:i:p",
+   "estimator": "ANOVA",
+   "output": "g",
+   "comparisons": 16,
+   "failures": 0,
+   "max_scaled": 9.992007221626409e-16,
+   "max_absolute": 9.992007221626409e-16,
+   "worst_case": "86:replicated"
+  },
+  {
+   "design": "r:i:p",
+   "estimator": "ANOVA",
+   "output": "phi",
+   "comparisons": 16,
+   "failures": 0,
+   "max_scaled": 9.992007221626409e-16,
+   "max_absolute": 9.992007221626409e-16,
+   "worst_case": "86:replicated"
+  },
+  {
+   "design": "r:i:p",
+   "estimator": "ANOVA",
+   "output": "optimum",
+   "comparisons": 24,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "r:i:p",
+   "estimator": "REML",
+   "output": "components",
+   "comparisons": 25,
+   "failures": 0,
+   "max_scaled": 4.9912096780208296e-08,
+   "max_absolute": 47715.32373046875,
+   "worst_case": "89:shift"
+  },
+  {
+   "design": "r:i:p",
+   "estimator": "REML",
+   "output": "components vs lme4",
+   "comparisons": 25,
+   "failures": 0,
+   "max_scaled": 6.496484196877792e-06,
+   "max_absolute": 19441246.436279297,
+   "worst_case": "83:negative"
+  },
+  {
+   "design": "r:i:p",
+   "estimator": "REML",
+   "output": "SE",
+   "comparisons": 24,
+   "failures": 0,
+   "max_scaled": 1.0434428387143714e-07,
+   "max_absolute": 22507.17138671875,
+   "worst_case": "86:replicated"
+  },
+  {
+   "design": "r:i:p",
+   "estimator": "REML",
+   "output": "log-likelihood vs lme4",
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 4.828848432225641e-10,
+   "max_absolute": 4.828848432225641e-10,
+   "worst_case": "83:negative"
+  },
+  {
+   "design": "r:i:p",
+   "estimator": "REML",
+   "output": "mean",
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 1.3125613431973545e-10,
+   "max_absolute": 2.3283064365386963e-10,
+   "worst_case": "89:shift"
+  },
+  {
+   "design": "r:i:p",
+   "estimator": "REML",
+   "output": "mean variance",
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 1.0525768329123015e-07,
+   "max_absolute": 4789.5335693359375,
+   "worst_case": "86:replicated"
+  },
+  {
+   "design": "r:i:p",
+   "estimator": "REML",
+   "output": "REML = ANOVA (balanced)",
+   "comparisons": 16,
+   "failures": 0,
+   "max_scaled": 4.991209755644085e-08,
+   "max_absolute": 47715.325439453125,
+   "worst_case": "89:shift"
+  },
+  {
+   "design": "r:i:p",
+   "estimator": "REML",
+   "output": "percent",
+   "comparisons": 25,
+   "failures": 0,
+   "max_scaled": 4.996003610813204e-16,
+   "max_absolute": 4.996003610813204e-16,
+   "worst_case": "84:unbalanced"
+  },
+  {
+   "design": "r:i:p",
+   "estimator": "REML",
+   "output": "universe",
+   "comparisons": 16,
+   "failures": 0,
+   "max_scaled": 1.5736935801134051e-15,
+   "max_absolute": 0.003662109375,
+   "worst_case": "86:replicated"
+  },
+  {
+   "design": "r:i:p",
+   "estimator": "REML",
+   "output": "relative_error",
+   "comparisons": 16,
+   "failures": 0,
+   "max_scaled": 2.116997873241346e-16,
+   "max_absolute": 6.103515625e-05,
+   "worst_case": "89:shift"
+  },
+  {
+   "design": "r:i:p",
+   "estimator": "REML",
+   "output": "absolute_error",
+   "comparisons": 16,
+   "failures": 0,
+   "max_scaled": 2.116997873241346e-16,
+   "max_absolute": 6.103515625e-05,
+   "worst_case": "89:shift"
+  },
+  {
+   "design": "r:i:p",
+   "estimator": "REML",
+   "output": "relative_sem",
+   "comparisons": 16,
+   "failures": 0,
+   "max_scaled": 3.7552680613673465e-16,
+   "max_absolute": 2.9103830456733704e-10,
+   "worst_case": "82:regular"
+  },
+  {
+   "design": "r:i:p",
+   "estimator": "REML",
+   "output": "absolute_sem",
+   "comparisons": 16,
+   "failures": 0,
+   "max_scaled": 3.7552680613673465e-16,
+   "max_absolute": 2.9103830456733704e-10,
+   "worst_case": "82:regular"
+  },
+  {
+   "design": "r:i:p",
+   "estimator": "REML",
+   "output": "g",
+   "comparisons": 16,
+   "failures": 0,
+   "max_scaled": 5.551115123125783e-16,
+   "max_absolute": 5.551115123125783e-16,
+   "worst_case": "89:shift"
+  },
+  {
+   "design": "r:i:p",
+   "estimator": "REML",
+   "output": "phi",
+   "comparisons": 16,
+   "failures": 0,
+   "max_scaled": 5.551115123125783e-16,
+   "max_absolute": 5.551115123125783e-16,
+   "worst_case": "89:shift"
+  },
+  {
+   "design": "r:i:p",
+   "estimator": "REML",
+   "output": "optimum",
+   "comparisons": 24,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "r:i:p",
+   "estimator": "ANOVA",
+   "output": "SE vs VCA",
+   "comparisons": 3,
+   "failures": 0,
+   "max_scaled": 4.816298733612826e-15,
+   "max_absolute": 1.7763568394002505e-15,
+   "worst_case": "85:unbalanced"
+  },
+  {
+   "design": "i:r:p",
+   "estimator": "ANOVA",
+   "output": "SS",
+   "comparisons": 25,
+   "failures": 0,
+   "max_scaled": 1.6163544329672073e-15,
+   "max_absolute": 0.1875,
+   "worst_case": "92:unbalanced"
+  },
+  {
+   "design": "i:r:p",
+   "estimator": "ANOVA",
+   "output": "df",
+   "comparisons": 25,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "i:r:p",
+   "estimator": "ANOVA",
+   "output": "MS",
+   "comparisons": 25,
+   "failures": 0,
+   "max_scaled": 2.5310241738557737e-15,
+   "max_absolute": 0.046875,
+   "worst_case": "93:unbalanced"
+  },
+  {
+   "design": "i:r:p",
+   "estimator": "ANOVA",
+   "output": "SS vs anova(lm)",
+   "comparisons": 22,
+   "failures": 0,
+   "max_scaled": 1.6163544329672073e-15,
+   "max_absolute": 0.1875,
+   "worst_case": "93:unbalanced"
+  },
+  {
+   "design": "i:r:p",
+   "estimator": "ANOVA",
+   "output": "df vs anova(lm)",
+   "comparisons": 22,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "i:r:p",
+   "estimator": "ANOVA",
+   "output": "EMS",
+   "comparisons": 79,
+   "failures": 0,
+   "max_scaled": 1.33226762955019e-15,
+   "max_absolute": 3.552713678800501e-15,
+   "worst_case": "94:replicated"
+  },
+  {
+   "design": "i:r:p",
+   "estimator": "ANOVA",
+   "output": "components",
+   "comparisons": 25,
+   "failures": 0,
+   "max_scaled": 1.635134694873383e-15,
+   "max_absolute": 0.00439453125,
+   "worst_case": "92:unbalanced"
+  },
+  {
+   "design": "i:r:p",
+   "estimator": "ANOVA",
+   "output": "SE",
+   "comparisons": 25,
+   "failures": 0,
+   "max_scaled": 1.8871663915489684e-14,
+   "max_absolute": 0.0009765625,
+   "worst_case": "92:unbalanced"
+  },
+  {
+   "design": "i:r:p",
+   "estimator": "ANOVA",
+   "output": "CI",
+   "comparisons": 48,
+   "failures": 0,
+   "max_scaled": 9.503961433717944e-14,
+   "max_absolute": 0.0390625,
+   "worst_case": "92:unbalanced"
+  },
+  {
+   "design": "i:r:p",
+   "estimator": "ANOVA",
+   "output": "components vs VCA",
+   "comparisons": 22,
+   "failures": 0,
+   "max_scaled": 2.1382530625267316e-15,
+   "max_absolute": 0.00537109375,
+   "worst_case": "93:unbalanced"
+  },
+  {
+   "design": "i:r:p",
+   "estimator": "ANOVA",
+   "output": "percent",
+   "comparisons": 25,
+   "failures": 0,
+   "max_scaled": 4.996003610813204e-16,
+   "max_absolute": 4.996003610813204e-16,
+   "worst_case": "91:negative"
+  },
+  {
+   "design": "i:r:p",
+   "estimator": "ANOVA",
+   "output": "universe",
+   "comparisons": 16,
+   "failures": 0,
+   "max_scaled": 1.5468347030694624e-15,
+   "max_absolute": 0.00439453125,
+   "worst_case": "94:replicated"
+  },
+  {
+   "design": "i:r:p",
+   "estimator": "ANOVA",
+   "output": "relative_error",
+   "comparisons": 16,
+   "failures": 0,
+   "max_scaled": 1.764629966697349e-16,
+   "max_absolute": 0.0006256103515625,
+   "worst_case": "96:scale-small"
+  },
+  {
+   "design": "i:r:p",
+   "estimator": "ANOVA",
+   "output": "absolute_error",
+   "comparisons": 16,
+   "failures": 0,
+   "max_scaled": 1.764629966697349e-16,
+   "max_absolute": 0.0006256103515625,
+   "worst_case": "96:scale-small"
+  },
+  {
+   "design": "i:r:p",
+   "estimator": "ANOVA",
+   "output": "relative_sem",
+   "comparisons": 16,
+   "failures": 0,
+   "max_scaled": 3.945034258348883e-16,
+   "max_absolute": 6.402842700481415e-10,
+   "worst_case": "90:regular"
+  },
+  {
+   "design": "i:r:p",
+   "estimator": "ANOVA",
+   "output": "absolute_sem",
+   "comparisons": 16,
+   "failures": 0,
+   "max_scaled": 3.945034258348883e-16,
+   "max_absolute": 6.402842700481415e-10,
+   "worst_case": "90:regular"
+  },
+  {
+   "design": "i:r:p",
+   "estimator": "ANOVA",
+   "output": "g",
+   "comparisons": 16,
+   "failures": 0,
+   "max_scaled": 6.661338147750939e-16,
+   "max_absolute": 6.661338147750939e-16,
+   "worst_case": "90:regular"
+  },
+  {
+   "design": "i:r:p",
+   "estimator": "ANOVA",
+   "output": "phi",
+   "comparisons": 16,
+   "failures": 0,
+   "max_scaled": 6.661338147750939e-16,
+   "max_absolute": 6.661338147750939e-16,
+   "worst_case": "90:regular"
+  },
+  {
+   "design": "i:r:p",
+   "estimator": "ANOVA",
+   "output": "optimum",
+   "comparisons": 24,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "i:r:p",
+   "estimator": "REML",
+   "output": "components",
+   "comparisons": 25,
+   "failures": 0,
+   "max_scaled": 4.609829245619959e-08,
+   "max_absolute": 44620.56591796875,
+   "worst_case": "92:unbalanced"
+  },
+  {
+   "design": "i:r:p",
+   "estimator": "REML",
+   "output": "components vs lme4",
+   "comparisons": 25,
+   "failures": 0,
+   "max_scaled": 1.8494457646748385e-05,
+   "max_absolute": 105733776.0859375,
+   "worst_case": "90:regular"
+  },
+  {
+   "design": "i:r:p",
+   "estimator": "REML",
+   "output": "SE",
+   "comparisons": 24,
+   "failures": 0,
+   "max_scaled": 6.487154020802143e-08,
+   "max_absolute": 18754.01171875,
+   "worst_case": "92:unbalanced"
+  },
+  {
+   "design": "i:r:p",
+   "estimator": "REML",
+   "output": "log-likelihood vs lme4",
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 3.5404355003265664e-09,
+   "max_absolute": 3.5404355003265664e-09,
+   "worst_case": "95:scale-large"
+  },
+  {
+   "design": "i:r:p",
+   "estimator": "REML",
+   "output": "mean",
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 2.0926674592718245e-09,
+   "max_absolute": 3.725290298461914e-08,
+   "worst_case": "97:shift"
+  },
+  {
+   "design": "i:r:p",
+   "estimator": "REML",
+   "output": "mean variance",
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 6.508174134229079e-08,
+   "max_absolute": 3991.283203125,
+   "worst_case": "92:unbalanced"
+  },
+  {
+   "design": "i:r:p",
+   "estimator": "REML",
+   "output": "REML = ANOVA (balanced)",
+   "comparisons": 16,
+   "failures": 0,
+   "max_scaled": 2.9356487655841085e-08,
+   "max_absolute": 44620.59033203125,
+   "worst_case": "94:replicated"
+  },
+  {
+   "design": "i:r:p",
+   "estimator": "REML",
+   "output": "percent",
+   "comparisons": 25,
+   "failures": 0,
+   "max_scaled": 4.996003610813204e-16,
+   "max_absolute": 4.996003610813204e-16,
+   "worst_case": "92:unbalanced"
+  },
+  {
+   "design": "i:r:p",
+   "estimator": "REML",
+   "output": "universe",
+   "comparisons": 16,
+   "failures": 0,
+   "max_scaled": 1.9037964963381887e-15,
+   "max_absolute": 0.00439453125,
+   "worst_case": "94:replicated"
+  },
+  {
+   "design": "i:r:p",
+   "estimator": "REML",
+   "output": "relative_error",
+   "comparisons": 16,
+   "failures": 0,
+   "max_scaled": 2.453302723812398e-16,
+   "max_absolute": 0.00140380859375,
+   "worst_case": "95:scale-large"
+  },
+  {
+   "design": "i:r:p",
+   "estimator": "REML",
+   "output": "absolute_error",
+   "comparisons": 16,
+   "failures": 0,
+   "max_scaled": 2.453302723812398e-16,
+   "max_absolute": 0.00140380859375,
+   "worst_case": "95:scale-large"
+  },
+  {
+   "design": "i:r:p",
+   "estimator": "REML",
+   "output": "relative_sem",
+   "comparisons": 16,
+   "failures": 0,
+   "max_scaled": 5.456826392947098e-16,
+   "max_absolute": 7.566995918750763e-10,
+   "worst_case": "92:unbalanced"
+  },
+  {
+   "design": "i:r:p",
+   "estimator": "REML",
+   "output": "absolute_sem",
+   "comparisons": 16,
+   "failures": 0,
+   "max_scaled": 5.456826392947098e-16,
+   "max_absolute": 7.566995918750763e-10,
+   "worst_case": "92:unbalanced"
+  },
+  {
+   "design": "i:r:p",
+   "estimator": "REML",
+   "output": "g",
+   "comparisons": 16,
+   "failures": 0,
+   "max_scaled": 4.440892098500626e-16,
+   "max_absolute": 4.440892098500626e-16,
+   "worst_case": "90:regular"
+  },
+  {
+   "design": "i:r:p",
+   "estimator": "REML",
+   "output": "phi",
+   "comparisons": 16,
+   "failures": 0,
+   "max_scaled": 4.440892098500626e-16,
+   "max_absolute": 4.440892098500626e-16,
+   "worst_case": "90:regular"
+  },
+  {
+   "design": "i:r:p",
+   "estimator": "REML",
+   "output": "optimum",
+   "comparisons": 24,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "i:r:p",
+   "estimator": "ANOVA",
+   "output": "SE vs VCA",
+   "comparisons": 3,
+   "failures": 0,
+   "max_scaled": 6.806646874572744e-15,
+   "max_absolute": 1.9984014443252818e-15,
+   "worst_case": "93:unbalanced"
+  },
+  {
+   "design": "(p:i) x r",
+   "estimator": "ANOVA",
+   "output": "SS",
+   "comparisons": 56,
+   "failures": 0,
+   "max_scaled": 1.3227306764291665e-15,
+   "max_absolute": 0.125,
+   "worst_case": "104:fixed-unbalanced"
+  },
+  {
+   "design": "(p:i) x r",
+   "estimator": "ANOVA",
+   "output": "df",
+   "comparisons": 56,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "(p:i) x r",
+   "estimator": "ANOVA",
+   "output": "MS",
+   "comparisons": 56,
+   "failures": 0,
+   "max_scaled": 2.7868003761834584e-15,
+   "max_absolute": 0.03125,
+   "worst_case": "101:unbalanced"
+  },
+  {
+   "design": "(p:i) x r",
+   "estimator": "ANOVA",
+   "output": "SS vs anova(lm)",
+   "comparisons": 51,
+   "failures": 0,
+   "max_scaled": 1.3227306764291665e-15,
+   "max_absolute": 0.125,
+   "worst_case": "104:fixed-unbalanced"
+  },
+  {
+   "design": "(p:i) x r",
+   "estimator": "ANOVA",
+   "output": "df vs anova(lm)",
+   "comparisons": 51,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "(p:i) x r",
+   "estimator": "ANOVA",
+   "output": "EMS",
+   "comparisons": 276,
+   "failures": 0,
+   "max_scaled": 2.6515193855388305e-15,
+   "max_absolute": 4.085620730620576e-14,
+   "worst_case": "101:unbalanced"
+  },
+  {
+   "design": "(p:i) x r",
+   "estimator": "ANOVA",
+   "output": "components",
+   "comparisons": 54,
+   "failures": 0,
+   "max_scaled": 8.200052207516462e-16,
+   "max_absolute": 0.00067138671875,
+   "worst_case": "100:unbalanced"
+  },
+  {
+   "design": "(p:i) x r",
+   "estimator": "ANOVA",
+   "output": "SE",
+   "comparisons": 54,
+   "failures": 0,
+   "max_scaled": 7.518518114798105e-15,
+   "max_absolute": 0.00048828125,
+   "worst_case": "100:unbalanced"
+  },
+  {
+   "design": "(p:i) x r",
+   "estimator": "ANOVA",
+   "output": "CI",
+   "comparisons": 86,
+   "failures": 0,
+   "max_scaled": 5.981248215299212e-14,
+   "max_absolute": 1.0625,
+   "worst_case": "100:unbalanced"
+  },
+  {
+   "design": "(p:i) x r",
+   "estimator": "ANOVA",
+   "output": "components vs VCA",
+   "comparisons": 41,
+   "failures": 0,
+   "max_scaled": 8.339990857967886e-15,
+   "max_absolute": 0.001953125,
+   "worst_case": "101:unbalanced"
+  },
+  {
+   "design": "(p:i) x r",
+   "estimator": "ANOVA",
+   "output": "percent",
+   "comparisons": 54,
+   "failures": 0,
+   "max_scaled": 4.718447854656915e-16,
+   "max_absolute": 4.718447854656915e-16,
+   "worst_case": "103:fixed"
+  },
+  {
+   "design": "(p:i) x r",
+   "estimator": "ANOVA",
+   "output": "universe",
+   "comparisons": 22,
+   "failures": 0,
+   "max_scaled": 8.200052207516462e-16,
+   "max_absolute": 3.1086244689504383e-15,
+   "worst_case": "100:unbalanced"
+  },
+  {
+   "design": "(p:i) x r",
+   "estimator": "ANOVA",
+   "output": "relative_error",
+   "comparisons": 22,
+   "failures": 0,
+   "max_scaled": 2.0500130518791154e-16,
+   "max_absolute": 0.00067138671875,
+   "worst_case": "100:unbalanced"
+  },
+  {
+   "design": "(p:i) x r",
+   "estimator": "ANOVA",
+   "output": "absolute_error",
+   "comparisons": 22,
+   "failures": 0,
+   "max_scaled": 1.621522969740461e-16,
+   "max_absolute": 0.00048828125,
+   "worst_case": "108:shift"
+  },
+  {
+   "design": "(p:i) x r",
+   "estimator": "ANOVA",
+   "output": "relative_sem",
+   "comparisons": 22,
+   "failures": 0,
+   "max_scaled": 4.2210753100996473e-16,
+   "max_absolute": 4.656612873077393e-10,
+   "worst_case": "103:fixed"
+  },
+  {
+   "design": "(p:i) x r",
+   "estimator": "ANOVA",
+   "output": "absolute_sem",
+   "comparisons": 22,
+   "failures": 0,
+   "max_scaled": 4.561675572835207e-16,
+   "max_absolute": 3.4924596548080444e-10,
+   "worst_case": "100:unbalanced"
+  },
+  {
+   "design": "(p:i) x r",
+   "estimator": "ANOVA",
+   "output": "g",
+   "comparisons": 22,
+   "failures": 0,
+   "max_scaled": 5.551115123125783e-16,
+   "max_absolute": 5.551115123125783e-16,
+   "worst_case": "102:replicated"
+  },
+  {
+   "design": "(p:i) x r",
+   "estimator": "ANOVA",
+   "output": "phi",
+   "comparisons": 22,
+   "failures": 0,
+   "max_scaled": 5.551115123125783e-16,
+   "max_absolute": 5.551115123125783e-16,
+   "worst_case": "100:unbalanced"
+  },
+  {
+   "design": "(p:i) x r",
+   "estimator": "ANOVA",
+   "output": "optimum",
+   "comparisons": 33,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "(p:i) x r",
+   "estimator": "REML",
+   "output": "components",
+   "comparisons": 54,
+   "failures": 0,
+   "max_scaled": 1.7329584361786046e-07,
+   "max_absolute": 228751.04083251953,
+   "worst_case": "102:replicated"
+  },
+  {
+   "design": "(p:i) x r",
+   "estimator": "REML",
+   "output": "components vs lme4",
+   "comparisons": 54,
+   "failures": 0,
+   "max_scaled": 2.449752152543012e-06,
+   "max_absolute": 6381710.875488281,
+   "worst_case": "102:replicated"
+  },
+  {
+   "design": "(p:i) x r",
+   "estimator": "REML",
+   "output": "SE",
+   "comparisons": 51,
+   "failures": 0,
+   "max_scaled": 5.995159101000451e-07,
+   "max_absolute": 174474.44763183594,
+   "worst_case": "100:unbalanced"
+  },
+  {
+   "design": "(p:i) x r",
+   "estimator": "REML",
+   "output": "log-likelihood vs lme4",
+   "comparisons": 11,
+   "failures": 0,
+   "max_scaled": 2.682156718947226e-10,
+   "max_absolute": 2.682156718947226e-10,
+   "worst_case": "102:replicated"
+  },
+  {
+   "design": "(p:i) x r",
+   "estimator": "REML",
+   "output": "mean",
+   "comparisons": 9,
+   "failures": 0,
+   "max_scaled": 8.486536485610252e-09,
+   "max_absolute": 2.2351741790771484e-08,
+   "worst_case": "100:unbalanced"
+  },
+  {
+   "design": "(p:i) x r",
+   "estimator": "REML",
+   "output": "mean variance",
+   "comparisons": 9,
+   "failures": 0,
+   "max_scaled": 3.351315515650187e-07,
+   "max_absolute": 110517.6314086914,
+   "worst_case": "102:replicated"
+  },
+  {
+   "design": "(p:i) x r",
+   "estimator": "REML",
+   "output": "REML = ANOVA (balanced)",
+   "comparisons": 35,
+   "failures": 0,
+   "max_scaled": 1.7329584280213962e-07,
+   "max_absolute": 228751.0421142578,
+   "worst_case": "102:replicated"
+  },
+  {
+   "design": "(p:i) x r",
+   "estimator": "REML",
+   "output": "percent",
+   "comparisons": 54,
+   "failures": 0,
+   "max_scaled": 4.996003610813204e-16,
+   "max_absolute": 4.996003610813204e-16,
+   "worst_case": "108:shift"
+  },
+  {
+   "design": "(p:i) x r",
+   "estimator": "REML",
+   "output": "universe",
+   "comparisons": 22,
+   "failures": 0,
+   "max_scaled": 9.26584607732709e-16,
+   "max_absolute": 0.00390625,
+   "worst_case": "105:across"
+  },
+  {
+   "design": "(p:i) x r",
+   "estimator": "REML",
+   "output": "relative_error",
+   "comparisons": 22,
+   "failures": 0,
+   "max_scaled": 2.498145071183544e-16,
+   "max_absolute": 0.00030517578125,
+   "worst_case": "102:replicated"
+  },
+  {
+   "design": "(p:i) x r",
+   "estimator": "REML",
+   "output": "absolute_error",
+   "comparisons": 22,
+   "failures": 0,
+   "max_scaled": 2.7816693019541086e-16,
+   "max_absolute": 0.0006103515625,
+   "worst_case": "100:unbalanced"
+  },
+  {
+   "design": "(p:i) x r",
+   "estimator": "REML",
+   "output": "relative_sem",
+   "comparisons": 22,
+   "failures": 0,
+   "max_scaled": 1.165767604058413e-15,
+   "max_absolute": 3.4924596548080444e-10,
+   "worst_case": "102:replicated"
+  },
+  {
+   "design": "(p:i) x r",
+   "estimator": "REML",
+   "output": "absolute_sem",
+   "comparisons": 22,
+   "failures": 0,
+   "max_scaled": 6.185705654187497e-16,
+   "max_absolute": 4.656612873077393e-10,
+   "worst_case": "102:replicated"
+  },
+  {
+   "design": "(p:i) x r",
+   "estimator": "REML",
+   "output": "g",
+   "comparisons": 22,
+   "failures": 0,
+   "max_scaled": 5.551115123125783e-16,
+   "max_absolute": 5.551115123125783e-16,
+   "worst_case": "98:regular"
+  },
+  {
+   "design": "(p:i) x r",
+   "estimator": "REML",
+   "output": "phi",
+   "comparisons": 22,
+   "failures": 0,
+   "max_scaled": 5.551115123125783e-16,
+   "max_absolute": 5.551115123125783e-16,
+   "worst_case": "100:unbalanced"
+  },
+  {
+   "design": "(p:i) x r",
+   "estimator": "REML",
+   "output": "optimum",
+   "comparisons": 33,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "(p:i) x r",
+   "estimator": "ANOVA",
+   "output": "SE vs VCA",
+   "comparisons": 5,
+   "failures": 0,
+   "max_scaled": 3.1655544496687874e-14,
+   "max_absolute": 7.494005416219807e-15,
+   "worst_case": "101:unbalanced"
+  },
+  {
+   "design": "(p:r) x i",
+   "estimator": "ANOVA",
+   "output": "SS",
+   "comparisons": 56,
+   "failures": 0,
+   "max_scaled": 9.318379846253383e-16,
+   "max_absolute": 0.34375,
+   "worst_case": "117:scale-large"
+  },
+  {
+   "design": "(p:r) x i",
+   "estimator": "ANOVA",
+   "output": "df",
+   "comparisons": 56,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "(p:r) x i",
+   "estimator": "ANOVA",
+   "output": "MS",
+   "comparisons": 56,
+   "failures": 0,
+   "max_scaled": 2.3609442296262587e-15,
+   "max_absolute": 0.044921875,
+   "worst_case": "119:shift"
+  },
+  {
+   "design": "(p:r) x i",
+   "estimator": "ANOVA",
+   "output": "SS vs anova(lm)",
+   "comparisons": 51,
+   "failures": 0,
+   "max_scaled": 9.318379846253383e-16,
+   "max_absolute": 0.34375,
+   "worst_case": "117:scale-large"
+  },
+  {
+   "design": "(p:r) x i",
+   "estimator": "ANOVA",
+   "output": "df vs anova(lm)",
+   "comparisons": 51,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "(p:r) x i",
+   "estimator": "ANOVA",
+   "output": "EMS",
+   "comparisons": 276,
+   "failures": 0,
+   "max_scaled": 2.8936655421654523e-15,
+   "max_absolute": 4.973799150320701e-14,
+   "worst_case": "115:fixed-unbalanced"
+  },
+  {
+   "design": "(p:r) x i",
+   "estimator": "ANOVA",
+   "output": "components",
+   "comparisons": 54,
+   "failures": 0,
+   "max_scaled": 1.201148101283286e-15,
+   "max_absolute": 0.00634765625,
+   "worst_case": "114:fixed"
+  },
+  {
+   "design": "(p:r) x i",
+   "estimator": "ANOVA",
+   "output": "SE",
+   "comparisons": 54,
+   "failures": 0,
+   "max_scaled": 3.641181223981781e-14,
+   "max_absolute": 0.000732421875,
+   "worst_case": "111:unbalanced"
+  },
+  {
+   "design": "(p:r) x i",
+   "estimator": "ANOVA",
+   "output": "CI",
+   "comparisons": 68,
+   "failures": 0,
+   "max_scaled": 2.785454478058264e-14,
+   "max_absolute": 0.005859375,
+   "worst_case": "111:unbalanced"
+  },
+  {
+   "design": "(p:r) x i",
+   "estimator": "ANOVA",
+   "output": "components vs VCA",
+   "comparisons": 41,
+   "failures": 0,
+   "max_scaled": 1.6753056517074525e-15,
+   "max_absolute": 0.0068359375,
+   "worst_case": "113:replicated"
+  },
+  {
+   "design": "(p:r) x i",
+   "estimator": "ANOVA",
+   "output": "percent",
+   "comparisons": 54,
+   "failures": 0,
+   "max_scaled": 5.551115123125783e-16,
+   "max_absolute": 5.551115123125783e-16,
+   "worst_case": "112:unbalanced"
+  },
+  {
+   "design": "(p:r) x i",
+   "estimator": "ANOVA",
+   "output": "universe",
+   "comparisons": 22,
+   "failures": 0,
+   "max_scaled": 9.727581203462628e-16,
+   "max_absolute": 0.0029296875,
+   "worst_case": "113:replicated"
+  },
+  {
+   "design": "(p:r) x i",
+   "estimator": "ANOVA",
+   "output": "relative_error",
+   "comparisons": 22,
+   "failures": 0,
+   "max_scaled": 1.857697799272377e-16,
+   "max_absolute": 0.0003662109375,
+   "worst_case": "113:replicated"
+  },
+  {
+   "design": "(p:r) x i",
+   "estimator": "ANOVA",
+   "output": "absolute_error",
+   "comparisons": 22,
+   "failures": 0,
+   "max_scaled": 1.5394418811448806e-16,
+   "max_absolute": 0.0008544921875,
+   "worst_case": "117:scale-large"
+  },
+  {
+   "design": "(p:r) x i",
+   "estimator": "ANOVA",
+   "output": "relative_sem",
+   "comparisons": 22,
+   "failures": 0,
+   "max_scaled": 8.326831166114483e-16,
+   "max_absolute": 1.1641532182693481e-10,
+   "worst_case": "113:replicated"
+  },
+  {
+   "design": "(p:r) x i",
+   "estimator": "ANOVA",
+   "output": "absolute_sem",
+   "comparisons": 22,
+   "failures": 0,
+   "max_scaled": 3.8729447284253407e-16,
+   "max_absolute": 4.656612873077393e-10,
+   "worst_case": "113:replicated"
+  },
+  {
+   "design": "(p:r) x i",
+   "estimator": "ANOVA",
+   "output": "g",
+   "comparisons": 22,
+   "failures": 0,
+   "max_scaled": 5.551115123125783e-16,
+   "max_absolute": 5.551115123125783e-16,
+   "worst_case": "109:regular"
+  },
+  {
+   "design": "(p:r) x i",
+   "estimator": "ANOVA",
+   "output": "phi",
+   "comparisons": 22,
+   "failures": 0,
+   "max_scaled": 5.551115123125783e-16,
+   "max_absolute": 5.551115123125783e-16,
+   "worst_case": "109:regular"
+  },
+  {
+   "design": "(p:r) x i",
+   "estimator": "ANOVA",
+   "output": "optimum",
+   "comparisons": 33,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "(p:r) x i",
+   "estimator": "REML",
+   "output": "components",
+   "comparisons": 54,
+   "failures": 0,
+   "max_scaled": 1.4431006975335485e-07,
+   "max_absolute": 130127.8701171875,
+   "worst_case": "109:regular"
+  },
+  {
+   "design": "(p:r) x i",
+   "estimator": "REML",
+   "output": "components vs lme4",
+   "comparisons": 54,
+   "failures": 0,
+   "max_scaled": 9.422628205497508e-06,
+   "max_absolute": 8834168.272567749,
+   "worst_case": "111:unbalanced"
+  },
+  {
+   "design": "(p:r) x i",
+   "estimator": "REML",
+   "output": "SE",
+   "comparisons": 51,
+   "failures": 0,
+   "max_scaled": 6.742028518444331e-07,
+   "max_absolute": 46138.169921875,
+   "worst_case": "109:regular"
+  },
+  {
+   "design": "(p:r) x i",
+   "estimator": "REML",
+   "output": "log-likelihood vs lme4",
+   "comparisons": 11,
+   "failures": 0,
+   "max_scaled": 1.1661938970064512e-08,
+   "max_absolute": 1.1661938970064512e-08,
+   "worst_case": "113:replicated"
+  },
+  {
+   "design": "(p:r) x i",
+   "estimator": "REML",
+   "output": "mean",
+   "comparisons": 9,
+   "failures": 0,
+   "max_scaled": 3.34090164658397e-09,
+   "max_absolute": 1.4901161193847656e-08,
+   "worst_case": "111:unbalanced"
+  },
+  {
+   "design": "(p:r) x i",
+   "estimator": "REML",
+   "output": "mean variance",
+   "comparisons": 9,
+   "failures": 0,
+   "max_scaled": 5.668996320202252e-07,
+   "max_absolute": 8650.021484375,
+   "worst_case": "112:unbalanced"
+  },
+  {
+   "design": "(p:r) x i",
+   "estimator": "REML",
+   "output": "REML = ANOVA (balanced)",
+   "comparisons": 29,
+   "failures": 0,
+   "max_scaled": 1.4431006982336056e-07,
+   "max_absolute": 130127.8671875,
+   "worst_case": "109:regular"
+  },
+  {
+   "design": "(p:r) x i",
+   "estimator": "REML",
+   "output": "percent",
+   "comparisons": 54,
+   "failures": 0,
+   "max_scaled": 4.996003610813204e-16,
+   "max_absolute": 4.996003610813204e-16,
+   "worst_case": "113:replicated"
+  },
+  {
+   "design": "(p:r) x i",
+   "estimator": "REML",
+   "output": "universe",
+   "comparisons": 22,
+   "failures": 0,
+   "max_scaled": 7.276551142454224e-16,
+   "max_absolute": 5.329070518200751e-15,
+   "worst_case": "118:scale-small"
+  },
+  {
+   "design": "(p:r) x i",
+   "estimator": "REML",
+   "output": "relative_error",
+   "comparisons": 22,
+   "failures": 0,
+   "max_scaled": 2.273922232016945e-16,
+   "max_absolute": 0.00042724609375,
+   "worst_case": "118:scale-small"
+  },
+  {
+   "design": "(p:r) x i",
+   "estimator": "REML",
+   "output": "absolute_error",
+   "comparisons": 22,
+   "failures": 0,
+   "max_scaled": 2.0001631287770174e-16,
+   "max_absolute": 0.0006103515625,
+   "worst_case": "119:shift"
+  },
+  {
+   "design": "(p:r) x i",
+   "estimator": "REML",
+   "output": "relative_sem",
+   "comparisons": 22,
+   "failures": 0,
+   "max_scaled": 3.145835089020653e-16,
+   "max_absolute": 3.4924596548080444e-10,
+   "worst_case": "118:scale-small"
+  },
+  {
+   "design": "(p:r) x i",
+   "estimator": "REML",
+   "output": "absolute_sem",
+   "comparisons": 22,
+   "failures": 0,
+   "max_scaled": 3.8520970882010045e-16,
+   "max_absolute": 4.656612873077393e-10,
+   "worst_case": "110:negative"
+  },
+  {
+   "design": "(p:r) x i",
+   "estimator": "REML",
+   "output": "g",
+   "comparisons": 22,
+   "failures": 0,
+   "max_scaled": 4.440892098500626e-16,
+   "max_absolute": 4.440892098500626e-16,
+   "worst_case": "114:fixed"
+  },
+  {
+   "design": "(p:r) x i",
+   "estimator": "REML",
+   "output": "phi",
+   "comparisons": 22,
+   "failures": 0,
+   "max_scaled": 5.551115123125783e-16,
+   "max_absolute": 5.551115123125783e-16,
+   "worst_case": "119:shift"
+  },
+  {
+   "design": "(p:r) x i",
+   "estimator": "REML",
+   "output": "optimum",
+   "comparisons": 33,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "(p:r) x i",
+   "estimator": "ANOVA",
+   "output": "SE vs VCA",
+   "comparisons": 5,
+   "failures": 0,
+   "max_scaled": 3.908140597798231e-15,
+   "max_absolute": 3.774758283725532e-15,
+   "worst_case": "112:unbalanced"
+  },
+  {
+   "design": "p:i:r",
+   "estimator": "ANOVA",
+   "output": "SS",
+   "comparisons": 40,
+   "failures": 0,
+   "max_scaled": 8.638382514258508e-16,
+   "max_absolute": 0.3125,
+   "worst_case": "125:fixed-unbalanced"
+  },
+  {
+   "design": "p:i:r",
+   "estimator": "ANOVA",
+   "output": "df",
+   "comparisons": 40,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "p:i:r",
+   "estimator": "ANOVA",
+   "output": "MS",
+   "comparisons": 40,
+   "failures": 0,
+   "max_scaled": 1.8291534620705626e-15,
+   "max_absolute": 0.029296875,
+   "worst_case": "123:unbalanced"
+  },
+  {
+   "design": "p:i:r",
+   "estimator": "ANOVA",
+   "output": "SS vs anova(lm)",
+   "comparisons": 36,
+   "failures": 0,
+   "max_scaled": 7.274427380428216e-16,
+   "max_absolute": 0.3125,
+   "worst_case": "125:fixed-unbalanced"
+  },
+  {
+   "design": "p:i:r",
+   "estimator": "ANOVA",
+   "output": "df vs anova(lm)",
+   "comparisons": 36,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "p:i:r",
+   "estimator": "ANOVA",
+   "output": "EMS",
+   "comparisons": 152,
+   "failures": 0,
+   "max_scaled": 2.1208346034545577e-15,
+   "max_absolute": 4.263256414560601e-14,
+   "worst_case": "122:unbalanced"
+  },
+  {
+   "design": "p:i:r",
+   "estimator": "ANOVA",
+   "output": "components",
+   "comparisons": 38,
+   "failures": 0,
+   "max_scaled": 9.784181241236013e-16,
+   "max_absolute": 0.00146484375,
+   "worst_case": "121:negative"
+  },
+  {
+   "design": "p:i:r",
+   "estimator": "ANOVA",
+   "output": "SE",
+   "comparisons": 38,
+   "failures": 0,
+   "max_scaled": 1.7369115164486625e-14,
+   "max_absolute": 0.00048828125,
+   "worst_case": "122:unbalanced"
+  },
+  {
+   "design": "p:i:r",
+   "estimator": "ANOVA",
+   "output": "CI",
+   "comparisons": 58,
+   "failures": 0,
+   "max_scaled": 9.379655054974204e-15,
+   "max_absolute": 4.75,
+   "worst_case": "120:regular"
+  },
+  {
+   "design": "p:i:r",
+   "estimator": "ANOVA",
+   "output": "components vs VCA",
+   "comparisons": 28,
+   "failures": 0,
+   "max_scaled": 2.140289646520378e-15,
+   "max_absolute": 0.0032958984375,
+   "worst_case": "121:negative"
+  },
+  {
+   "design": "p:i:r",
+   "estimator": "ANOVA",
+   "output": "percent",
+   "comparisons": 38,
+   "failures": 0,
+   "max_scaled": 5.273559366969494e-16,
+   "max_absolute": 5.273559366969494e-16,
+   "worst_case": "122:unbalanced"
+  },
+  {
+   "design": "p:i:r",
+   "estimator": "ANOVA",
+   "output": "universe",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 8.492394516927003e-16,
+   "max_absolute": 0.00146484375,
+   "worst_case": "126:across"
+  },
+  {
+   "design": "p:i:r",
+   "estimator": "ANOVA",
+   "output": "relative_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 4.892090620618007e-16,
+   "max_absolute": 0.00079345703125,
+   "worst_case": "121:negative"
+  },
+  {
+   "design": "p:i:r",
+   "estimator": "ANOVA",
+   "output": "absolute_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 4.892090620618007e-16,
+   "max_absolute": 0.00030517578125,
+   "worst_case": "121:negative"
+  },
+  {
+   "design": "p:i:r",
+   "estimator": "ANOVA",
+   "output": "relative_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.5148363509799724e-15,
+   "max_absolute": 9.313225746154785e-10,
+   "worst_case": "121:negative"
+  },
+  {
+   "design": "p:i:r",
+   "estimator": "ANOVA",
+   "output": "absolute_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.5148363509799724e-15,
+   "max_absolute": 5.820766091346741e-10,
+   "worst_case": "121:negative"
+  },
+  {
+   "design": "p:i:r",
+   "estimator": "ANOVA",
+   "output": "g",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 5.551115123125783e-16,
+   "max_absolute": 5.551115123125783e-16,
+   "worst_case": "122:unbalanced"
+  },
+  {
+   "design": "p:i:r",
+   "estimator": "ANOVA",
+   "output": "phi",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 5.551115123125783e-16,
+   "max_absolute": 5.551115123125783e-16,
+   "worst_case": "122:unbalanced"
+  },
+  {
+   "design": "p:i:r",
+   "estimator": "ANOVA",
+   "output": "optimum",
+   "comparisons": 30,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "p:i:r",
+   "estimator": "REML",
+   "output": "components",
+   "comparisons": 38,
+   "failures": 0,
+   "max_scaled": 5.688960467065491e-08,
+   "max_absolute": 42997.025329589844,
+   "worst_case": "122:unbalanced"
+  },
+  {
+   "design": "p:i:r",
+   "estimator": "REML",
+   "output": "components vs lme4",
+   "comparisons": 38,
+   "failures": 0,
+   "max_scaled": 3.969167602414446e-06,
+   "max_absolute": 1900263.177734375,
+   "worst_case": "124:fixed"
+  },
+  {
+   "design": "p:i:r",
+   "estimator": "REML",
+   "output": "SE",
+   "comparisons": 37,
+   "failures": 0,
+   "max_scaled": 2.2427574652432424e-07,
+   "max_absolute": 46383.23974609375,
+   "worst_case": "121:negative"
+  },
+  {
+   "design": "p:i:r",
+   "estimator": "REML",
+   "output": "log-likelihood vs lme4",
+   "comparisons": 10,
+   "failures": 0,
+   "max_scaled": 4.893649929726962e-10,
+   "max_absolute": 4.893649929726962e-10,
+   "worst_case": "124:fixed"
+  },
+  {
+   "design": "p:i:r",
+   "estimator": "REML",
+   "output": "mean",
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 2.497667020942317e-09,
+   "max_absolute": 1.4901161193847656e-08,
+   "worst_case": "122:unbalanced"
+  },
+  {
+   "design": "p:i:r",
+   "estimator": "REML",
+   "output": "mean variance",
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 2.2674406746007935e-07,
+   "max_absolute": 15558.495971679688,
+   "worst_case": "121:negative"
+  },
+  {
+   "design": "p:i:r",
+   "estimator": "REML",
+   "output": "REML = ANOVA (balanced)",
+   "comparisons": 23,
+   "failures": 0,
+   "max_scaled": 3.7865231448427275e-08,
+   "max_absolute": 42997.030029296875,
+   "worst_case": "124:fixed"
+  },
+  {
+   "design": "p:i:r",
+   "estimator": "REML",
+   "output": "percent",
+   "comparisons": 38,
+   "failures": 0,
+   "max_scaled": 4.440892098500626e-16,
+   "max_absolute": 4.440892098500626e-16,
+   "worst_case": "121:negative"
+  },
+  {
+   "design": "p:i:r",
+   "estimator": "REML",
+   "output": "universe",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.2946902379496425e-15,
+   "max_absolute": 0.00244140625,
+   "worst_case": "121:negative"
+  },
+  {
+   "design": "p:i:r",
+   "estimator": "REML",
+   "output": "relative_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.2946902379496425e-15,
+   "max_absolute": 0.00079345703125,
+   "worst_case": "121:negative"
+  },
+  {
+   "design": "p:i:r",
+   "estimator": "REML",
+   "output": "absolute_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.2946902379496425e-15,
+   "max_absolute": 0.00079345703125,
+   "worst_case": "121:negative"
+  },
+  {
+   "design": "p:i:r",
+   "estimator": "REML",
+   "output": "relative_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 9.591312442177212e-16,
+   "max_absolute": 2.3283064365386963e-10,
+   "worst_case": "121:negative"
+  },
+  {
+   "design": "p:i:r",
+   "estimator": "REML",
+   "output": "absolute_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 9.591312442177212e-16,
+   "max_absolute": 2.3283064365386963e-10,
+   "worst_case": "121:negative"
+  },
+  {
+   "design": "p:i:r",
+   "estimator": "REML",
+   "output": "g",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 5.551115123125783e-16,
+   "max_absolute": 5.551115123125783e-16,
+   "worst_case": "128:scale-small"
+  },
+  {
+   "design": "p:i:r",
+   "estimator": "REML",
+   "output": "phi",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 4.440892098500626e-16,
+   "max_absolute": 4.440892098500626e-16,
+   "worst_case": "120:regular"
+  },
+  {
+   "design": "p:i:r",
+   "estimator": "REML",
+   "output": "optimum",
+   "comparisons": 30,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "p:i:r",
+   "estimator": "ANOVA",
+   "output": "SE vs VCA",
+   "comparisons": 4,
+   "failures": 0,
+   "max_scaled": 1.4496028445549195e-14,
+   "max_absolute": 3.0808688933348094e-15,
+   "worst_case": "123:unbalanced"
+  },
+  {
+   "design": "p:r:i",
+   "estimator": "ANOVA",
+   "output": "SS",
+   "comparisons": 40,
+   "failures": 0,
+   "max_scaled": 1.3094148550167637e-15,
+   "max_absolute": 0.5,
+   "worst_case": "135:fixed-unbalanced"
+  },
+  {
+   "design": "p:r:i",
+   "estimator": "ANOVA",
+   "output": "df",
+   "comparisons": 40,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "p:r:i",
+   "estimator": "ANOVA",
+   "output": "MS",
+   "comparisons": 40,
+   "failures": 0,
+   "max_scaled": 3.01373337562571e-15,
+   "max_absolute": 0.01171875,
+   "worst_case": "135:fixed-unbalanced"
+  },
+  {
+   "design": "p:r:i",
+   "estimator": "ANOVA",
+   "output": "SS vs anova(lm)",
+   "comparisons": 36,
+   "failures": 0,
+   "max_scaled": 1.3094148550167637e-15,
+   "max_absolute": 0.5,
+   "worst_case": "135:fixed-unbalanced"
+  },
+  {
+   "design": "p:r:i",
+   "estimator": "ANOVA",
+   "output": "df vs anova(lm)",
+   "comparisons": 36,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "p:r:i",
+   "estimator": "ANOVA",
+   "output": "EMS",
+   "comparisons": 152,
+   "failures": 0,
+   "max_scaled": 5.1031030663250495e-15,
+   "max_absolute": 5.1514348342607263e-14,
+   "worst_case": "132:unbalanced"
+  },
+  {
+   "design": "p:r:i",
+   "estimator": "ANOVA",
+   "output": "components",
+   "comparisons": 38,
+   "failures": 0,
+   "max_scaled": 1.2295515429470898e-15,
+   "max_absolute": 0.00244140625,
+   "worst_case": "131:negative"
+  },
+  {
+   "design": "p:r:i",
+   "estimator": "ANOVA",
+   "output": "SE",
+   "comparisons": 38,
+   "failures": 0,
+   "max_scaled": 3.4492315415953083e-14,
+   "max_absolute": 0.00018310546875,
+   "worst_case": "132:unbalanced"
+  },
+  {
+   "design": "p:r:i",
+   "estimator": "ANOVA",
+   "output": "CI",
+   "comparisons": 60,
+   "failures": 0,
+   "max_scaled": 1.6512991700098208e-14,
+   "max_absolute": 0.009765625,
+   "worst_case": "132:unbalanced"
+  },
+  {
+   "design": "p:r:i",
+   "estimator": "ANOVA",
+   "output": "components vs VCA",
+   "comparisons": 28,
+   "failures": 0,
+   "max_scaled": 4.20629789429091e-15,
+   "max_absolute": 0.01904296875,
+   "worst_case": "138:scale-small"
+  },
+  {
+   "design": "p:r:i",
+   "estimator": "ANOVA",
+   "output": "percent",
+   "comparisons": 38,
+   "failures": 0,
+   "max_scaled": 4.996003610813204e-16,
+   "max_absolute": 4.996003610813204e-16,
+   "worst_case": "132:unbalanced"
+  },
+  {
+   "design": "p:r:i",
+   "estimator": "ANOVA",
+   "output": "universe",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 8.717038953290685e-16,
+   "max_absolute": 0.0009765625,
+   "worst_case": "136:across"
+  },
+  {
+   "design": "p:r:i",
+   "estimator": "ANOVA",
+   "output": "relative_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 9.563178667366255e-16,
+   "max_absolute": 0.000244140625,
+   "worst_case": "131:negative"
+  },
+  {
+   "design": "p:r:i",
+   "estimator": "ANOVA",
+   "output": "absolute_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 9.563178667366255e-16,
+   "max_absolute": 0.000244140625,
+   "worst_case": "131:negative"
+  },
+  {
+   "design": "p:r:i",
+   "estimator": "ANOVA",
+   "output": "relative_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 2.0936599774891766e-15,
+   "max_absolute": 4.656612873077393e-10,
+   "worst_case": "131:negative"
+  },
+  {
+   "design": "p:r:i",
+   "estimator": "ANOVA",
+   "output": "absolute_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 2.0936599774891766e-15,
+   "max_absolute": 4.656612873077393e-10,
+   "worst_case": "131:negative"
+  },
+  {
+   "design": "p:r:i",
+   "estimator": "ANOVA",
+   "output": "g",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 7.771561172376096e-16,
+   "max_absolute": 7.771561172376096e-16,
+   "worst_case": "134:fixed"
+  },
+  {
+   "design": "p:r:i",
+   "estimator": "ANOVA",
+   "output": "phi",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 7.771561172376096e-16,
+   "max_absolute": 7.771561172376096e-16,
+   "worst_case": "134:fixed"
+  },
+  {
+   "design": "p:r:i",
+   "estimator": "ANOVA",
+   "output": "optimum",
+   "comparisons": 30,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "p:r:i",
+   "estimator": "REML",
+   "output": "components",
+   "comparisons": 38,
+   "failures": 0,
+   "max_scaled": 8.458306761334531e-08,
+   "max_absolute": 323731.8076171875,
+   "worst_case": "130:regular"
+  },
+  {
+   "design": "p:r:i",
+   "estimator": "REML",
+   "output": "components vs lme4",
+   "comparisons": 38,
+   "failures": 0,
+   "max_scaled": 2.513988866986416e-06,
+   "max_absolute": 11526755.607635498,
+   "worst_case": "137:scale-large"
+  },
+  {
+   "design": "p:r:i",
+   "estimator": "REML",
+   "output": "SE",
+   "comparisons": 35,
+   "failures": 0,
+   "max_scaled": 2.802155728015441e-07,
+   "max_absolute": 163437.0772705078,
+   "worst_case": "138:scale-small"
+  },
+  {
+   "design": "p:r:i",
+   "estimator": "REML",
+   "output": "log-likelihood vs lme4",
+   "comparisons": 10,
+   "failures": 0,
+   "max_scaled": 3.092281986027956e-10,
+   "max_absolute": 3.092281986027956e-10,
+   "worst_case": "137:scale-large"
+  },
+  {
+   "design": "p:r:i",
+   "estimator": "REML",
+   "output": "mean",
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 2.0659597715033803e-09,
+   "max_absolute": 4.470348358154297e-08,
+   "worst_case": "139:shift"
+  },
+  {
+   "design": "p:r:i",
+   "estimator": "REML",
+   "output": "mean variance",
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 3.318060669999096e-07,
+   "max_absolute": 60680.28302001953,
+   "worst_case": "138:scale-small"
+  },
+  {
+   "design": "p:r:i",
+   "estimator": "REML",
+   "output": "REML = ANOVA (balanced)",
+   "comparisons": 23,
+   "failures": 0,
+   "max_scaled": 8.458306804919724e-08,
+   "max_absolute": 323731.80767822266,
+   "worst_case": "130:regular"
+  },
+  {
+   "design": "p:r:i",
+   "estimator": "REML",
+   "output": "percent",
+   "comparisons": 38,
+   "failures": 0,
+   "max_scaled": 4.440892098500626e-16,
+   "max_absolute": 4.440892098500626e-16,
+   "worst_case": "134:fixed"
+  },
+  {
+   "design": "p:r:i",
+   "estimator": "REML",
+   "output": "universe",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 9.542106646425985e-16,
+   "max_absolute": 0.001953125,
+   "worst_case": "135:fixed-unbalanced"
+  },
+  {
+   "design": "p:r:i",
+   "estimator": "REML",
+   "output": "relative_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.4155621757300599e-15,
+   "max_absolute": 0.001007080078125,
+   "worst_case": "131:negative"
+  },
+  {
+   "design": "p:r:i",
+   "estimator": "REML",
+   "output": "absolute_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.4155621757300599e-15,
+   "max_absolute": 0.00054931640625,
+   "worst_case": "131:negative"
+  },
+  {
+   "design": "p:r:i",
+   "estimator": "REML",
+   "output": "relative_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.6297198002355959e-15,
+   "max_absolute": 1.2223608791828156e-09,
+   "worst_case": "131:negative"
+  },
+  {
+   "design": "p:r:i",
+   "estimator": "REML",
+   "output": "absolute_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.6297198002355959e-15,
+   "max_absolute": 6.984919309616089e-10,
+   "worst_case": "131:negative"
+  },
+  {
+   "design": "p:r:i",
+   "estimator": "REML",
+   "output": "g",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 7.771561172376096e-16,
+   "max_absolute": 7.771561172376096e-16,
+   "worst_case": "130:regular"
+  },
+  {
+   "design": "p:r:i",
+   "estimator": "REML",
+   "output": "phi",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 7.771561172376096e-16,
+   "max_absolute": 7.771561172376096e-16,
+   "worst_case": "130:regular"
+  },
+  {
+   "design": "p:r:i",
+   "estimator": "REML",
+   "output": "optimum",
+   "comparisons": 30,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "p:r:i",
+   "estimator": "ANOVA",
+   "output": "SE vs VCA",
+   "comparisons": 4,
+   "failures": 0,
+   "max_scaled": 5.6441970680650924e-15,
+   "max_absolute": 1.9984014443252818e-15,
+   "worst_case": "133:unbalanced"
+  },
+  {
+   "design": "p:(i x r)",
+   "estimator": "ANOVA",
+   "output": "SS",
+   "comparisons": 50,
+   "failures": 0,
+   "max_scaled": 1.3398632750642768e-15,
+   "max_absolute": 0.5,
+   "worst_case": "201:fixed-unbalanced"
+  },
+  {
+   "design": "p:(i x r)",
+   "estimator": "ANOVA",
+   "output": "df",
+   "comparisons": 50,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "p:(i x r)",
+   "estimator": "ANOVA",
+   "output": "MS",
+   "comparisons": 50,
+   "failures": 0,
+   "max_scaled": 2.1200416362000812e-15,
+   "max_absolute": 0.03125,
+   "worst_case": "201:fixed-unbalanced"
+  },
+  {
+   "design": "p:(i x r)",
+   "estimator": "ANOVA",
+   "output": "SS vs anova(lm)",
+   "comparisons": 45,
+   "failures": 0,
+   "max_scaled": 8.918600222690383e-16,
+   "max_absolute": 0.5,
+   "worst_case": "145:scale-large"
+  },
+  {
+   "design": "p:(i x r)",
+   "estimator": "ANOVA",
+   "output": "df vs anova(lm)",
+   "comparisons": 45,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "p:(i x r)",
+   "estimator": "ANOVA",
+   "output": "EMS",
+   "comparisons": 240,
+   "failures": 0,
+   "max_scaled": 3.83026943495679e-15,
+   "max_absolute": 3.907985046680551e-14,
+   "worst_case": "142:unbalanced"
+  },
+  {
+   "design": "p:(i x r)",
+   "estimator": "ANOVA",
+   "output": "components",
+   "comparisons": 48,
+   "failures": 0,
+   "max_scaled": 1.2900409484280682e-15,
+   "max_absolute": 0.00439453125,
+   "worst_case": "200:fixed"
+  },
+  {
+   "design": "p:(i x r)",
+   "estimator": "ANOVA",
+   "output": "SE",
+   "comparisons": 48,
+   "failures": 0,
+   "max_scaled": 1.2426666686833695e-14,
+   "max_absolute": 0.0006103515625,
+   "worst_case": "142:unbalanced"
+  },
+  {
+   "design": "p:(i x r)",
+   "estimator": "ANOVA",
+   "output": "CI",
+   "comparisons": 80,
+   "failures": 0,
+   "max_scaled": 4.7131708274141684e-14,
+   "max_absolute": 1584.0,
+   "worst_case": "147:shift"
+  },
+  {
+   "design": "p:(i x r)",
+   "estimator": "ANOVA",
+   "output": "components vs VCA",
+   "comparisons": 35,
+   "failures": 0,
+   "max_scaled": 5.63926980160264e-15,
+   "max_absolute": 0.023681640625,
+   "worst_case": "145:scale-large"
+  },
+  {
+   "design": "p:(i x r)",
+   "estimator": "ANOVA",
+   "output": "percent",
+   "comparisons": 48,
+   "failures": 0,
+   "max_scaled": 5.551115123125783e-16,
+   "max_absolute": 5.551115123125783e-16,
+   "worst_case": "140:regular"
+  },
+  {
+   "design": "p:(i x r)",
+   "estimator": "ANOVA",
+   "output": "universe",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.0464624374107992e-15,
+   "max_absolute": 0.00439453125,
+   "worst_case": "145:scale-large"
+  },
+  {
+   "design": "p:(i x r)",
+   "estimator": "ANOVA",
+   "output": "relative_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.2343634284072279e-15,
+   "max_absolute": 0.00030517578125,
+   "worst_case": "141:negative"
+  },
+  {
+   "design": "p:(i x r)",
+   "estimator": "ANOVA",
+   "output": "absolute_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.2343634284072279e-15,
+   "max_absolute": 0.00030517578125,
+   "worst_case": "141:negative"
+  },
+  {
+   "design": "p:(i x r)",
+   "estimator": "ANOVA",
+   "output": "relative_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 2.399116198871241e-15,
+   "max_absolute": 2.3283064365386963e-10,
+   "worst_case": "141:negative"
+  },
+  {
+   "design": "p:(i x r)",
+   "estimator": "ANOVA",
+   "output": "absolute_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 2.399116198871241e-15,
+   "max_absolute": 2.3283064365386963e-10,
+   "worst_case": "141:negative"
+  },
+  {
+   "design": "p:(i x r)",
+   "estimator": "ANOVA",
+   "output": "g",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 6.661338147750939e-16,
+   "max_absolute": 6.661338147750939e-16,
+   "worst_case": "146:scale-small"
+  },
+  {
+   "design": "p:(i x r)",
+   "estimator": "ANOVA",
+   "output": "phi",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 6.661338147750939e-16,
+   "max_absolute": 6.661338147750939e-16,
+   "worst_case": "143:unbalanced"
+  },
+  {
+   "design": "p:(i x r)",
+   "estimator": "ANOVA",
+   "output": "optimum",
+   "comparisons": 30,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "p:(i x r)",
+   "estimator": "REML",
+   "output": "components",
+   "comparisons": 48,
+   "failures": 0,
+   "max_scaled": 5.126117991742135e-08,
+   "max_absolute": 215267.0185546875,
+   "worst_case": "145:scale-large"
+  },
+  {
+   "design": "p:(i x r)",
+   "estimator": "REML",
+   "output": "components vs lme4",
+   "comparisons": 48,
+   "failures": 0,
+   "max_scaled": 4.343654784895636e-06,
+   "max_absolute": 12657382.475585938,
+   "worst_case": "141:negative"
+  },
+  {
+   "design": "p:(i x r)",
+   "estimator": "REML",
+   "output": "SE",
+   "comparisons": 40,
+   "failures": 0,
+   "max_scaled": 2.790173328834883e-07,
+   "max_absolute": 217046.50219726562,
+   "worst_case": "145:scale-large"
+  },
+  {
+   "design": "p:(i x r)",
+   "estimator": "REML",
+   "output": "log-likelihood vs lme4",
+   "comparisons": 10,
+   "failures": 0,
+   "max_scaled": 8.117808647511993e-10,
+   "max_absolute": 8.117808647511993e-10,
+   "worst_case": "141:negative"
+  },
+  {
+   "design": "p:(i x r)",
+   "estimator": "REML",
+   "output": "mean",
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 1.761073123079774e-09,
+   "max_absolute": 4.470348358154297e-08,
+   "worst_case": "147:shift"
+  },
+  {
+   "design": "p:(i x r)",
+   "estimator": "REML",
+   "output": "mean variance",
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 2.066454211215162e-07,
+   "max_absolute": 52949.2119140625,
+   "worst_case": "141:negative"
+  },
+  {
+   "design": "p:(i x r)",
+   "estimator": "REML",
+   "output": "REML = ANOVA (balanced)",
+   "comparisons": 25,
+   "failures": 0,
+   "max_scaled": 5.1261180615063e-08,
+   "max_absolute": 215267.021484375,
+   "worst_case": "145:scale-large"
+  },
+  {
+   "design": "p:(i x r)",
+   "estimator": "REML",
+   "output": "percent",
+   "comparisons": 48,
+   "failures": 0,
+   "max_scaled": 4.718447854656915e-16,
+   "max_absolute": 4.718447854656915e-16,
+   "worst_case": "145:scale-large"
+  },
+  {
+   "design": "p:(i x r)",
+   "estimator": "REML",
+   "output": "universe",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.3407423872058627e-15,
+   "max_absolute": 0.00439453125,
+   "worst_case": "141:negative"
+  },
+  {
+   "design": "p:(i x r)",
+   "estimator": "REML",
+   "output": "relative_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 9.1414253673127e-16,
+   "max_absolute": 0.00030517578125,
+   "worst_case": "141:negative"
+  },
+  {
+   "design": "p:(i x r)",
+   "estimator": "REML",
+   "output": "absolute_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 9.1414253673127e-16,
+   "max_absolute": 0.00030517578125,
+   "worst_case": "141:negative"
+  },
+  {
+   "design": "p:(i x r)",
+   "estimator": "REML",
+   "output": "relative_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.628581427891106e-15,
+   "max_absolute": 2.3283064365386963e-10,
+   "worst_case": "141:negative"
+  },
+  {
+   "design": "p:(i x r)",
+   "estimator": "REML",
+   "output": "absolute_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.628581427891106e-15,
+   "max_absolute": 2.3283064365386963e-10,
+   "worst_case": "141:negative"
+  },
+  {
+   "design": "p:(i x r)",
+   "estimator": "REML",
+   "output": "g",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 4.440892098500626e-16,
+   "max_absolute": 4.440892098500626e-16,
+   "worst_case": "140:regular"
+  },
+  {
+   "design": "p:(i x r)",
+   "estimator": "REML",
+   "output": "phi",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 4.440892098500626e-16,
+   "max_absolute": 4.440892098500626e-16,
+   "worst_case": "140:regular"
+  },
+  {
+   "design": "p:(i x r)",
+   "estimator": "REML",
+   "output": "optimum",
+   "comparisons": 30,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "p x i x r x o",
+   "estimator": "ANOVA",
+   "output": "SS",
+   "comparisons": 151,
+   "failures": 0,
+   "max_scaled": 9.440792013508362e-16,
+   "max_absolute": 0.3515625,
+   "worst_case": "151:unbalanced"
+  },
+  {
+   "design": "p x i x r x o",
+   "estimator": "ANOVA",
+   "output": "df",
+   "comparisons": 151,
+   "failures": 0,
+   "max_scaled": 1.3957089452430559e-15,
+   "max_absolute": 9.769962616701378e-15,
+   "worst_case": "151:unbalanced"
+  },
+  {
+   "design": "p x i x r x o",
+   "estimator": "ANOVA",
+   "output": "MS",
+   "comparisons": 151,
+   "failures": 0,
+   "max_scaled": 2.327474172199749e-15,
+   "max_absolute": 0.087890625,
+   "worst_case": "151:unbalanced"
+  },
+  {
+   "design": "p x i x r x o",
+   "estimator": "ANOVA",
+   "output": "EMS",
+   "comparisons": 2251,
+   "failures": 0,
+   "max_scaled": 2.19824158875781e-14,
+   "max_absolute": 6.394884621840902e-14,
+   "worst_case": "152:replicated"
+  },
+  {
+   "design": "p x i x r x o",
+   "estimator": "ANOVA",
+   "output": "components",
+   "comparisons": 149,
+   "failures": 0,
+   "max_scaled": 2.4943197966587385e-15,
+   "max_absolute": 0.0125732421875,
+   "worst_case": "151:unbalanced"
+  },
+  {
+   "design": "p x i x r x o",
+   "estimator": "ANOVA",
+   "output": "SE",
+   "comparisons": 149,
+   "failures": 0,
+   "max_scaled": 5.543355567654782e-13,
+   "max_absolute": 0.00457763671875,
+   "worst_case": "150:unbalanced"
+  },
+  {
+   "design": "p x i x r x o",
+   "estimator": "ANOVA",
+   "output": "CI",
+   "comparisons": 220,
+   "failures": 0,
+   "max_scaled": 1.3156414663209405e-11,
+   "max_absolute": 476928.0,
+   "worst_case": "150:unbalanced"
+  },
+  {
+   "design": "p x i x r x o",
+   "estimator": "ANOVA",
+   "output": "percent",
+   "comparisons": 149,
+   "failures": 0,
+   "max_scaled": 4.440892098500626e-16,
+   "max_absolute": 4.440892098500626e-16,
+   "worst_case": "155:scale-large"
+  },
+  {
+   "design": "p x i x r x o",
+   "estimator": "ANOVA",
+   "output": "universe",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 5.7125375917645e-16,
+   "max_absolute": 0.0029296875,
+   "worst_case": "148:regular"
+  },
+  {
+   "design": "p x i x r x o",
+   "estimator": "ANOVA",
+   "output": "relative_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 2.783625667543754e-16,
+   "max_absolute": 0.00238037109375,
+   "worst_case": "155:scale-large"
+  },
+  {
+   "design": "p x i x r x o",
+   "estimator": "ANOVA",
+   "output": "absolute_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 5.972198391390159e-16,
+   "max_absolute": 0.003662109375,
+   "worst_case": "148:regular"
+  },
+  {
+   "design": "p x i x r x o",
+   "estimator": "ANOVA",
+   "output": "relative_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 8.689697144853078e-16,
+   "max_absolute": 2.444721758365631e-09,
+   "worst_case": "156:scale-small"
+  },
+  {
+   "design": "p x i x r x o",
+   "estimator": "ANOVA",
+   "output": "absolute_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.1389759841696966e-15,
+   "max_absolute": 1.3969838619232178e-09,
+   "worst_case": "157:shift"
+  },
+  {
+   "design": "p x i x r x o",
+   "estimator": "ANOVA",
+   "output": "g",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 4.218847493575595e-15,
+   "max_absolute": 4.218847493575595e-15,
+   "worst_case": "152:replicated"
+  },
+  {
+   "design": "p x i x r x o",
+   "estimator": "ANOVA",
+   "output": "phi",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.9984014443252818e-15,
+   "max_absolute": 1.9984014443252818e-15,
+   "worst_case": "152:replicated"
+  },
+  {
+   "design": "p x i x r x o",
+   "estimator": "ANOVA",
+   "output": "optimum",
+   "comparisons": 30,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "p x i x r x o",
+   "estimator": "REML",
+   "output": "components",
+   "comparisons": 149,
+   "failures": 0,
+   "max_scaled": 1.026598759122276e-06,
+   "max_absolute": 4455358.430053711,
+   "worst_case": "152:replicated"
+  },
+  {
+   "design": "p x i x r x o",
+   "estimator": "REML",
+   "output": "components vs lme4",
+   "comparisons": 149,
+   "failures": 1,
+   "max_scaled": 0.00016881158530778915,
+   "max_absolute": 107991497.55908203,
+   "worst_case": "152:replicated"
+  },
+  {
+   "design": "p x i x r x o",
+   "estimator": "REML",
+   "output": "SE",
+   "comparisons": 130,
+   "failures": 0,
+   "max_scaled": 2.3127492971307527e-05,
+   "max_absolute": 3353848.887939453,
+   "worst_case": "152:replicated"
+  },
+  {
+   "design": "p x i x r x o",
+   "estimator": "REML",
+   "output": "log-likelihood vs lme4",
+   "comparisons": 10,
+   "failures": 0,
+   "max_scaled": 3.557511263352353e-08,
+   "max_absolute": 3.557511263352353e-08,
+   "worst_case": "152:replicated"
+  },
+  {
+   "design": "p x i x r x o",
+   "estimator": "REML",
+   "output": "mean",
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 1.4331629829622937e-09,
+   "max_absolute": 7.450580596923828e-09,
+   "worst_case": "157:shift"
+  },
+  {
+   "design": "p x i x r x o",
+   "estimator": "REML",
+   "output": "mean variance",
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 3.1664687635312645e-06,
+   "max_absolute": 2976846.1834716797,
+   "worst_case": "157:shift"
+  },
+  {
+   "design": "p x i x r x o",
+   "estimator": "REML",
+   "output": "REML = ANOVA (balanced)",
+   "comparisons": 74,
+   "failures": 0,
+   "max_scaled": 6.978763061912593e-07,
+   "max_absolute": 4455358.460693359,
+   "worst_case": "156:scale-small"
+  },
+  {
+   "design": "p x i x r x o",
+   "estimator": "REML",
+   "output": "percent",
+   "comparisons": 149,
+   "failures": 0,
+   "max_scaled": 4.718447854656915e-16,
+   "max_absolute": 4.718447854656915e-16,
+   "worst_case": "157:shift"
+  },
+  {
+   "design": "p x i x r x o",
+   "estimator": "REML",
+   "output": "universe",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 7.793281563381063e-16,
+   "max_absolute": 0.00341796875,
+   "worst_case": "156:scale-small"
+  },
+  {
+   "design": "p x i x r x o",
+   "estimator": "REML",
+   "output": "relative_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 3.365280675096368e-16,
+   "max_absolute": 0.00128173828125,
+   "worst_case": "156:scale-small"
+  },
+  {
+   "design": "p x i x r x o",
+   "estimator": "REML",
+   "output": "absolute_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 5.862979467290447e-16,
+   "max_absolute": 0.004638671875,
+   "worst_case": "153:fixed"
+  },
+  {
+   "design": "p x i x r x o",
+   "estimator": "REML",
+   "output": "relative_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 8.088244725156982e-16,
+   "max_absolute": 1.0477378964424133e-09,
+   "worst_case": "150:unbalanced"
+  },
+  {
+   "design": "p x i x r x o",
+   "estimator": "REML",
+   "output": "absolute_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.6154266888329764e-15,
+   "max_absolute": 2.7939677238464355e-09,
+   "worst_case": "153:fixed"
+  },
+  {
+   "design": "p x i x r x o",
+   "estimator": "REML",
+   "output": "g",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.2212453270876722e-15,
+   "max_absolute": 1.2212453270876722e-15,
+   "worst_case": "148:regular"
+  },
+  {
+   "design": "p x i x r x o",
+   "estimator": "REML",
+   "output": "phi",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.8596235662471372e-15,
+   "max_absolute": 1.8596235662471372e-15,
+   "worst_case": "152:replicated"
+  },
+  {
+   "design": "p x i x r x o",
+   "estimator": "REML",
+   "output": "optimum",
+   "comparisons": 30,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "p x (r:i) x o",
+   "estimator": "ANOVA",
+   "output": "SS",
+   "comparisons": 111,
+   "failures": 0,
+   "max_scaled": 1.3177643299856786e-15,
+   "max_absolute": 0.5625,
+   "worst_case": "161:unbalanced"
+  },
+  {
+   "design": "p x (r:i) x o",
+   "estimator": "ANOVA",
+   "output": "df",
+   "comparisons": 111,
+   "failures": 0,
+   "max_scaled": 1.3957089452430559e-15,
+   "max_absolute": 9.769962616701378e-15,
+   "worst_case": "161:unbalanced"
+  },
+  {
+   "design": "p x (r:i) x o",
+   "estimator": "ANOVA",
+   "output": "MS",
+   "comparisons": 111,
+   "failures": 0,
+   "max_scaled": 4.429367692037241e-15,
+   "max_absolute": 0.328125,
+   "worst_case": "164:fixed-unbalanced"
+  },
+  {
+   "design": "p x (r:i) x o",
+   "estimator": "ANOVA",
+   "output": "EMS",
+   "comparisons": 1211,
+   "failures": 0,
+   "max_scaled": 1.19904086659517e-14,
+   "max_absolute": 4.973799150320701e-14,
+   "worst_case": "162:replicated"
+  },
+  {
+   "design": "p x (r:i) x o",
+   "estimator": "ANOVA",
+   "output": "components",
+   "comparisons": 109,
+   "failures": 0,
+   "max_scaled": 7.505555961745996e-15,
+   "max_absolute": 0.006103515625,
+   "worst_case": "161:unbalanced"
+  },
+  {
+   "design": "p x (r:i) x o",
+   "estimator": "ANOVA",
+   "output": "SE",
+   "comparisons": 109,
+   "failures": 0,
+   "max_scaled": 1.8137974157540069e-12,
+   "max_absolute": 0.003662109375,
+   "worst_case": "160:unbalanced"
+  },
+  {
+   "design": "p x (r:i) x o",
+   "estimator": "ANOVA",
+   "output": "CI",
+   "comparisons": 184,
+   "failures": 0,
+   "max_scaled": 8.611958377165735e-12,
+   "max_absolute": 16512.0,
+   "worst_case": "160:unbalanced"
+  },
+  {
+   "design": "p x (r:i) x o",
+   "estimator": "ANOVA",
+   "output": "percent",
+   "comparisons": 109,
+   "failures": 0,
+   "max_scaled": 4.440892098500626e-16,
+   "max_absolute": 4.440892098500626e-16,
+   "worst_case": "159:negative"
+  },
+  {
+   "design": "p x (r:i) x o",
+   "estimator": "ANOVA",
+   "output": "universe",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.4317603026877609e-15,
+   "max_absolute": 0.00390625,
+   "worst_case": "161:unbalanced"
+  },
+  {
+   "design": "p x (r:i) x o",
+   "estimator": "ANOVA",
+   "output": "relative_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 8.086345092164169e-16,
+   "max_absolute": 0.00115966796875,
+   "worst_case": "162:replicated"
+  },
+  {
+   "design": "p x (r:i) x o",
+   "estimator": "ANOVA",
+   "output": "absolute_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.0485590339289801e-15,
+   "max_absolute": 0.0018310546875,
+   "worst_case": "162:replicated"
+  },
+  {
+   "design": "p x (r:i) x o",
+   "estimator": "ANOVA",
+   "output": "relative_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.3325907886722892e-15,
+   "max_absolute": 1.5133991837501526e-09,
+   "worst_case": "162:replicated"
+  },
+  {
+   "design": "p x (r:i) x o",
+   "estimator": "ANOVA",
+   "output": "absolute_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.6435286393624901e-15,
+   "max_absolute": 1.1641532182693481e-09,
+   "worst_case": "162:replicated"
+  },
+  {
+   "design": "p x (r:i) x o",
+   "estimator": "ANOVA",
+   "output": "g",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 4.773959005888173e-15,
+   "max_absolute": 4.773959005888173e-15,
+   "worst_case": "162:replicated"
+  },
+  {
+   "design": "p x (r:i) x o",
+   "estimator": "ANOVA",
+   "output": "phi",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 4.107825191113079e-15,
+   "max_absolute": 4.107825191113079e-15,
+   "worst_case": "162:replicated"
+  },
+  {
+   "design": "p x (r:i) x o",
+   "estimator": "ANOVA",
+   "output": "optimum",
+   "comparisons": 30,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "p x (r:i) x o",
+   "estimator": "REML",
+   "output": "components",
+   "comparisons": 109,
+   "failures": 0,
+   "max_scaled": 5.149410694004276e-07,
+   "max_absolute": 1290550.7432861328,
+   "worst_case": "167:shift"
+  },
+  {
+   "design": "p x (r:i) x o",
+   "estimator": "REML",
+   "output": "components vs lme4",
+   "comparisons": 109,
+   "failures": 0,
+   "max_scaled": 1.011567772881971e-05,
+   "max_absolute": 91137922.00317383,
+   "worst_case": "162:replicated"
+  },
+  {
+   "design": "p x (r:i) x o",
+   "estimator": "REML",
+   "output": "SE",
+   "comparisons": 97,
+   "failures": 0,
+   "max_scaled": 2.0683480600785467e-06,
+   "max_absolute": 1657697.0705566406,
+   "worst_case": "162:replicated"
+  },
+  {
+   "design": "p x (r:i) x o",
+   "estimator": "REML",
+   "output": "log-likelihood vs lme4",
+   "comparisons": 10,
+   "failures": 0,
+   "max_scaled": 1.659407189436024e-08,
+   "max_absolute": 1.659407189436024e-08,
+   "worst_case": "162:replicated"
+  },
+  {
+   "design": "p x (r:i) x o",
+   "estimator": "REML",
+   "output": "mean",
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 1.4737102301632263e-10,
+   "max_absolute": 2.2351741790771484e-08,
+   "worst_case": "167:shift"
+  },
+  {
+   "design": "p x (r:i) x o",
+   "estimator": "REML",
+   "output": "mean variance",
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 1.2594603703518837e-06,
+   "max_absolute": 393158.6052246094,
+   "worst_case": "162:replicated"
+  },
+  {
+   "design": "p x (r:i) x o",
+   "estimator": "REML",
+   "output": "REML = ANOVA (balanced)",
+   "comparisons": 54,
+   "failures": 0,
+   "max_scaled": 5.14941060882716e-07,
+   "max_absolute": 1290550.7299804688,
+   "worst_case": "167:shift"
+  },
+  {
+   "design": "p x (r:i) x o",
+   "estimator": "REML",
+   "output": "percent",
+   "comparisons": 109,
+   "failures": 0,
+   "max_scaled": 5.551115123125783e-16,
+   "max_absolute": 5.551115123125783e-16,
+   "worst_case": "163:fixed"
+  },
+  {
+   "design": "p x (r:i) x o",
+   "estimator": "REML",
+   "output": "universe",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 5.768772306918013e-16,
+   "max_absolute": 0.00537109375,
+   "worst_case": "163:fixed"
+  },
+  {
+   "design": "p x (r:i) x o",
+   "estimator": "REML",
+   "output": "relative_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.1853740865984568e-15,
+   "max_absolute": 0.0010986328125,
+   "worst_case": "162:replicated"
+  },
+  {
+   "design": "p x (r:i) x o",
+   "estimator": "REML",
+   "output": "absolute_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 3.843064460774793e-16,
+   "max_absolute": 0.0029296875,
+   "worst_case": "166:scale-small"
+  },
+  {
+   "design": "p x (r:i) x o",
+   "estimator": "REML",
+   "output": "relative_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 2.2133446851894e-15,
+   "max_absolute": 4.656612873077393e-10,
+   "worst_case": "162:replicated"
+  },
+  {
+   "design": "p x (r:i) x o",
+   "estimator": "REML",
+   "output": "absolute_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.534177063059519e-15,
+   "max_absolute": 2.561137080192566e-09,
+   "worst_case": "163:fixed"
+  },
+  {
+   "design": "p x (r:i) x o",
+   "estimator": "REML",
+   "output": "g",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 5.218048215738236e-15,
+   "max_absolute": 5.218048215738236e-15,
+   "worst_case": "162:replicated"
+  },
+  {
+   "design": "p x (r:i) x o",
+   "estimator": "REML",
+   "output": "phi",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 2.1094237467877974e-15,
+   "max_absolute": 2.1094237467877974e-15,
+   "worst_case": "162:replicated"
+  },
+  {
+   "design": "p x (r:i) x o",
+   "estimator": "REML",
+   "output": "optimum",
+   "comparisons": 30,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "p x (i:r) x o",
+   "estimator": "ANOVA",
+   "output": "SS",
+   "comparisons": 111,
+   "failures": 0,
+   "max_scaled": 4.99033542503055e-16,
+   "max_absolute": 0.5,
+   "worst_case": "175:scale-large"
+  },
+  {
+   "design": "p x (i:r) x o",
+   "estimator": "ANOVA",
+   "output": "df",
+   "comparisons": 111,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "p x (i:r) x o",
+   "estimator": "ANOVA",
+   "output": "MS",
+   "comparisons": 111,
+   "failures": 0,
+   "max_scaled": 3.624811377459802e-15,
+   "max_absolute": 0.046875,
+   "worst_case": "169:negative"
+  },
+  {
+   "design": "p x (i:r) x o",
+   "estimator": "ANOVA",
+   "output": "EMS",
+   "comparisons": 1211,
+   "failures": 0,
+   "max_scaled": 1.19904086659517e-14,
+   "max_absolute": 4.973799150320701e-14,
+   "worst_case": "172:replicated"
+  },
+  {
+   "design": "p x (i:r) x o",
+   "estimator": "ANOVA",
+   "output": "components",
+   "comparisons": 109,
+   "failures": 0,
+   "max_scaled": 1.589995805144296e-15,
+   "max_absolute": 0.002685546875,
+   "worst_case": "171:unbalanced"
+  },
+  {
+   "design": "p x (i:r) x o",
+   "estimator": "ANOVA",
+   "output": "SE",
+   "comparisons": 109,
+   "failures": 0,
+   "max_scaled": 2.4006426688298357e-12,
+   "max_absolute": 0.003662109375,
+   "worst_case": "170:unbalanced"
+  },
+  {
+   "design": "p x (i:r) x o",
+   "estimator": "ANOVA",
+   "output": "CI",
+   "comparisons": 180,
+   "failures": 0,
+   "max_scaled": 1.8298140299608298e-11,
+   "max_absolute": 1566720.0,
+   "worst_case": "170:unbalanced"
+  },
+  {
+   "design": "p x (i:r) x o",
+   "estimator": "ANOVA",
+   "output": "percent",
+   "comparisons": 109,
+   "failures": 0,
+   "max_scaled": 5.412337245047638e-16,
+   "max_absolute": 5.412337245047638e-16,
+   "worst_case": "177:shift"
+  },
+  {
+   "design": "p x (i:r) x o",
+   "estimator": "ANOVA",
+   "output": "universe",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 8.539873023902672e-16,
+   "max_absolute": 0.00244140625,
+   "worst_case": "172:replicated"
+  },
+  {
+   "design": "p x (i:r) x o",
+   "estimator": "ANOVA",
+   "output": "relative_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.1244166148138518e-15,
+   "max_absolute": 0.0009765625,
+   "worst_case": "172:replicated"
+  },
+  {
+   "design": "p x (i:r) x o",
+   "estimator": "ANOVA",
+   "output": "absolute_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 6.855133904689542e-16,
+   "max_absolute": 0.00439453125,
+   "worst_case": "177:shift"
+  },
+  {
+   "design": "p x (i:r) x o",
+   "estimator": "ANOVA",
+   "output": "relative_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 3.7167795870804294e-15,
+   "max_absolute": 2.3283064365386963e-09,
+   "worst_case": "172:replicated"
+  },
+  {
+   "design": "p x (i:r) x o",
+   "estimator": "ANOVA",
+   "output": "absolute_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.5866311533411714e-15,
+   "max_absolute": 4.423782229423523e-09,
+   "worst_case": "175:scale-large"
+  },
+  {
+   "design": "p x (i:r) x o",
+   "estimator": "ANOVA",
+   "output": "g",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 2.6645352591003757e-15,
+   "max_absolute": 2.6645352591003757e-15,
+   "worst_case": "172:replicated"
+  },
+  {
+   "design": "p x (i:r) x o",
+   "estimator": "ANOVA",
+   "output": "phi",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.6653345369377348e-15,
+   "max_absolute": 1.6653345369377348e-15,
+   "worst_case": "172:replicated"
+  },
+  {
+   "design": "p x (i:r) x o",
+   "estimator": "ANOVA",
+   "output": "optimum",
+   "comparisons": 30,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "p x (i:r) x o",
+   "estimator": "REML",
+   "output": "components",
+   "comparisons": 109,
+   "failures": 0,
+   "max_scaled": 1.11049966142669e-06,
+   "max_absolute": 951080.2215576172,
+   "worst_case": "170:unbalanced"
+  },
+  {
+   "design": "p x (i:r) x o",
+   "estimator": "REML",
+   "output": "components vs lme4",
+   "comparisons": 109,
+   "failures": 0,
+   "max_scaled": 1.4267473398581934e-05,
+   "max_absolute": 72171345.01757812,
+   "worst_case": "170:unbalanced"
+  },
+  {
+   "design": "p x (i:r) x o",
+   "estimator": "REML",
+   "output": "SE",
+   "comparisons": 97,
+   "failures": 0,
+   "max_scaled": 3.73200142410748e-06,
+   "max_absolute": 889209.2189941406,
+   "worst_case": "170:unbalanced"
+  },
+  {
+   "design": "p x (i:r) x o",
+   "estimator": "REML",
+   "output": "log-likelihood vs lme4",
+   "comparisons": 10,
+   "failures": 0,
+   "max_scaled": 9.450985771763953e-09,
+   "max_absolute": 9.450985771763953e-09,
+   "worst_case": "170:unbalanced"
+  },
+  {
+   "design": "p x (i:r) x o",
+   "estimator": "REML",
+   "output": "mean",
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 2.5827012311298214e-08,
+   "max_absolute": 8.864093814509033e-08,
+   "worst_case": "170:unbalanced"
+  },
+  {
+   "design": "p x (i:r) x o",
+   "estimator": "REML",
+   "output": "mean variance",
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 2.9044577407221425e-06,
+   "max_absolute": 615180.1416015625,
+   "worst_case": "170:unbalanced"
+  },
+  {
+   "design": "p x (i:r) x o",
+   "estimator": "REML",
+   "output": "REML = ANOVA (balanced)",
+   "comparisons": 54,
+   "failures": 0,
+   "max_scaled": 1.7120635184960656e-07,
+   "max_absolute": 951080.2028808594,
+   "worst_case": "176:scale-small"
+  },
+  {
+   "design": "p x (i:r) x o",
+   "estimator": "REML",
+   "output": "percent",
+   "comparisons": 109,
+   "failures": 0,
+   "max_scaled": 5.551115123125783e-16,
+   "max_absolute": 5.551115123125783e-16,
+   "worst_case": "169:negative"
+  },
+  {
+   "design": "p x (i:r) x o",
+   "estimator": "REML",
+   "output": "universe",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 3.992510948122079e-15,
+   "max_absolute": 0.00244140625,
+   "worst_case": "172:replicated"
+  },
+  {
+   "design": "p x (i:r) x o",
+   "estimator": "REML",
+   "output": "relative_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 2.0072642358665233e-15,
+   "max_absolute": 0.0035400390625,
+   "worst_case": "172:replicated"
+  },
+  {
+   "design": "p x (i:r) x o",
+   "estimator": "REML",
+   "output": "absolute_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 8.880401189756832e-16,
+   "max_absolute": 0.000244140625,
+   "worst_case": "172:replicated"
+  },
+  {
+   "design": "p x (i:r) x o",
+   "estimator": "REML",
+   "output": "relative_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 6.479160786211375e-15,
+   "max_absolute": 1.5133991837501526e-09,
+   "worst_case": "172:replicated"
+  },
+  {
+   "design": "p x (i:r) x o",
+   "estimator": "REML",
+   "output": "absolute_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 2.2606417696438444e-15,
+   "max_absolute": 4.889443516731262e-09,
+   "worst_case": "172:replicated"
+  },
+  {
+   "design": "p x (i:r) x o",
+   "estimator": "REML",
+   "output": "g",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 5.440092820663267e-15,
+   "max_absolute": 5.440092820663267e-15,
+   "worst_case": "172:replicated"
+  },
+  {
+   "design": "p x (i:r) x o",
+   "estimator": "REML",
+   "output": "phi",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 2.220446049250313e-15,
+   "max_absolute": 2.220446049250313e-15,
+   "worst_case": "172:replicated"
+  },
+  {
+   "design": "p x (i:r) x o",
+   "estimator": "REML",
+   "output": "optimum",
+   "comparisons": 30,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "p x (r:(i x o))",
+   "estimator": "ANOVA",
+   "output": "SS",
+   "comparisons": 91,
+   "failures": 0,
+   "max_scaled": 1.6326584886400993e-15,
+   "max_absolute": 0.59375,
+   "worst_case": "179:negative"
+  },
+  {
+   "design": "p x (r:(i x o))",
+   "estimator": "ANOVA",
+   "output": "df",
+   "comparisons": 91,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "p x (r:(i x o))",
+   "estimator": "ANOVA",
+   "output": "MS",
+   "comparisons": 91,
+   "failures": 0,
+   "max_scaled": 3.996972623641673e-15,
+   "max_absolute": 0.296875,
+   "worst_case": "187:shift"
+  },
+  {
+   "design": "p x (r:(i x o))",
+   "estimator": "ANOVA",
+   "output": "SS vs anova(lm)",
+   "comparisons": 72,
+   "failures": 0,
+   "max_scaled": 1.6326584886400993e-15,
+   "max_absolute": 0.59375,
+   "worst_case": "179:negative"
+  },
+  {
+   "design": "p x (r:(i x o))",
+   "estimator": "ANOVA",
+   "output": "df vs anova(lm)",
+   "comparisons": 72,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "p x (r:(i x o))",
+   "estimator": "ANOVA",
+   "output": "EMS",
+   "comparisons": 811,
+   "failures": 0,
+   "max_scaled": 1.19904086659517e-14,
+   "max_absolute": 7.815970093361102e-14,
+   "worst_case": "182:replicated"
+  },
+  {
+   "design": "p x (r:(i x o))",
+   "estimator": "ANOVA",
+   "output": "components",
+   "comparisons": 89,
+   "failures": 0,
+   "max_scaled": 1.1705914378974402e-15,
+   "max_absolute": 0.0064697265625,
+   "worst_case": "179:negative"
+  },
+  {
+   "design": "p x (r:(i x o))",
+   "estimator": "ANOVA",
+   "output": "SE",
+   "comparisons": 89,
+   "failures": 0,
+   "max_scaled": 3.938256560439702e-13,
+   "max_absolute": 0.0042724609375,
+   "worst_case": "180:unbalanced"
+  },
+  {
+   "design": "p x (r:(i x o))",
+   "estimator": "ANOVA",
+   "output": "CI",
+   "comparisons": 142,
+   "failures": 0,
+   "max_scaled": 1.5099843627385488e-12,
+   "max_absolute": 1036.0,
+   "worst_case": "180:unbalanced"
+  },
+  {
+   "design": "p x (r:(i x o))",
+   "estimator": "ANOVA",
+   "output": "components vs VCA",
+   "comparisons": 54,
+   "failures": 0,
+   "max_scaled": 1.535384383256862e-15,
+   "max_absolute": 0.009521484375,
+   "worst_case": "181:unbalanced"
+  },
+  {
+   "design": "p x (r:(i x o))",
+   "estimator": "ANOVA",
+   "output": "percent",
+   "comparisons": 89,
+   "failures": 0,
+   "max_scaled": 4.996003610813204e-16,
+   "max_absolute": 4.996003610813204e-16,
+   "worst_case": "182:replicated"
+  },
+  {
+   "design": "p x (r:(i x o))",
+   "estimator": "ANOVA",
+   "output": "universe",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 6.482245758150951e-16,
+   "max_absolute": 0.0018310546875,
+   "worst_case": "183:fixed"
+  },
+  {
+   "design": "p x (r:(i x o))",
+   "estimator": "ANOVA",
+   "output": "relative_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.0076935405348396e-15,
+   "max_absolute": 0.0006103515625,
+   "worst_case": "182:replicated"
+  },
+  {
+   "design": "p x (r:(i x o))",
+   "estimator": "ANOVA",
+   "output": "absolute_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 6.5985129118570175e-16,
+   "max_absolute": 0.00537109375,
+   "worst_case": "185:scale-large"
+  },
+  {
+   "design": "p x (r:(i x o))",
+   "estimator": "ANOVA",
+   "output": "relative_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.9160022860225313e-15,
+   "max_absolute": 6.984919309616089e-10,
+   "worst_case": "182:replicated"
+  },
+  {
+   "design": "p x (r:(i x o))",
+   "estimator": "ANOVA",
+   "output": "absolute_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.6666750501611156e-15,
+   "max_absolute": 1.3969838619232178e-09,
+   "worst_case": "180:unbalanced"
+  },
+  {
+   "design": "p x (r:(i x o))",
+   "estimator": "ANOVA",
+   "output": "g",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 2.886579864025407e-15,
+   "max_absolute": 2.886579864025407e-15,
+   "worst_case": "182:replicated"
+  },
+  {
+   "design": "p x (r:(i x o))",
+   "estimator": "ANOVA",
+   "output": "phi",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.3877787807814457e-15,
+   "max_absolute": 1.3877787807814457e-15,
+   "worst_case": "178:regular"
+  },
+  {
+   "design": "p x (r:(i x o))",
+   "estimator": "ANOVA",
+   "output": "optimum",
+   "comparisons": 30,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "p x (r:(i x o))",
+   "estimator": "REML",
+   "output": "components",
+   "comparisons": 89,
+   "failures": 0,
+   "max_scaled": 7.467393618816765e-07,
+   "max_absolute": 1690400.2373046875,
+   "worst_case": "186:scale-small"
+  },
+  {
+   "design": "p x (r:(i x o))",
+   "estimator": "REML",
+   "output": "components vs lme4",
+   "comparisons": 89,
+   "failures": 0,
+   "max_scaled": 3.8542636288264595e-05,
+   "max_absolute": 68455852.78271484,
+   "worst_case": "182:replicated"
+  },
+  {
+   "design": "p x (r:(i x o))",
+   "estimator": "REML",
+   "output": "SE",
+   "comparisons": 83,
+   "failures": 0,
+   "max_scaled": 2.949817520875889e-06,
+   "max_absolute": 1880530.8852539062,
+   "worst_case": "182:replicated"
+  },
+  {
+   "design": "p x (r:(i x o))",
+   "estimator": "REML",
+   "output": "log-likelihood vs lme4",
+   "comparisons": 10,
+   "failures": 0,
+   "max_scaled": 4.2708904857136076e-08,
+   "max_absolute": 4.2708904857136076e-08,
+   "worst_case": "179:negative"
+  },
+  {
+   "design": "p x (r:(i x o))",
+   "estimator": "REML",
+   "output": "mean",
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 2.1788832540621583e-09,
+   "max_absolute": 1.4901161193847656e-08,
+   "worst_case": "180:unbalanced"
+  },
+  {
+   "design": "p x (r:(i x o))",
+   "estimator": "REML",
+   "output": "mean variance",
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 1.6302273157922108e-06,
+   "max_absolute": 166718.1748046875,
+   "worst_case": "186:scale-small"
+  },
+  {
+   "design": "p x (r:(i x o))",
+   "estimator": "REML",
+   "output": "REML = ANOVA (balanced)",
+   "comparisons": 44,
+   "failures": 0,
+   "max_scaled": 7.467393583834887e-07,
+   "max_absolute": 1690400.2514648438,
+   "worst_case": "186:scale-small"
+  },
+  {
+   "design": "p x (r:(i x o))",
+   "estimator": "REML",
+   "output": "percent",
+   "comparisons": 89,
+   "failures": 0,
+   "max_scaled": 4.996003610813204e-16,
+   "max_absolute": 4.996003610813204e-16,
+   "worst_case": "187:shift"
+  },
+  {
+   "design": "p x (r:(i x o))",
+   "estimator": "REML",
+   "output": "universe",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 7.865264979774769e-16,
+   "max_absolute": 0.0025634765625,
+   "worst_case": "180:unbalanced"
+  },
+  {
+   "design": "p x (r:(i x o))",
+   "estimator": "REML",
+   "output": "relative_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.79318128619384e-15,
+   "max_absolute": 0.00146484375,
+   "worst_case": "182:replicated"
+  },
+  {
+   "design": "p x (r:(i x o))",
+   "estimator": "REML",
+   "output": "absolute_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 8.187248160769618e-16,
+   "max_absolute": 0.0045166015625,
+   "worst_case": "186:scale-small"
+  },
+  {
+   "design": "p x (r:(i x o))",
+   "estimator": "REML",
+   "output": "relative_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 3.1426177927820803e-15,
+   "max_absolute": 1.0477378964424133e-09,
+   "worst_case": "182:replicated"
+  },
+  {
+   "design": "p x (r:(i x o))",
+   "estimator": "REML",
+   "output": "absolute_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.556545789256119e-15,
+   "max_absolute": 9.313225746154785e-10,
+   "worst_case": "187:shift"
+  },
+  {
+   "design": "p x (r:(i x o))",
+   "estimator": "REML",
+   "output": "g",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 5.773159728050814e-15,
+   "max_absolute": 5.773159728050814e-15,
+   "worst_case": "182:replicated"
+  },
+  {
+   "design": "p x (r:(i x o))",
+   "estimator": "REML",
+   "output": "phi",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.7208456881689926e-15,
+   "max_absolute": 1.7208456881689926e-15,
+   "worst_case": "187:shift"
+  },
+  {
+   "design": "p x (r:(i x o))",
+   "estimator": "REML",
+   "output": "optimum",
+   "comparisons": 30,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "p x (r:(i x o))",
+   "estimator": "ANOVA",
+   "output": "SE vs VCA",
+   "comparisons": 9,
+   "failures": 0,
+   "max_scaled": 8.264584628052947e-15,
+   "max_absolute": 4.884981308350689e-15,
+   "worst_case": "181:unbalanced"
+  },
+  {
+   "design": "p x (r:i:o)",
+   "estimator": "ANOVA",
+   "output": "SS",
+   "comparisons": 71,
+   "failures": 0,
+   "max_scaled": 1.9245407709004873e-15,
+   "max_absolute": 0.53125,
+   "worst_case": "192:replicated"
+  },
+  {
+   "design": "p x (r:i:o)",
+   "estimator": "ANOVA",
+   "output": "df",
+   "comparisons": 71,
+   "failures": 0,
+   "max_scaled": 9.992007221626409e-16,
+   "max_absolute": 9.992007221626409e-16,
+   "worst_case": "194:fixed-unbalanced"
+  },
+  {
+   "design": "p x (r:i:o)",
+   "estimator": "ANOVA",
+   "output": "MS",
+   "comparisons": 71,
+   "failures": 0,
+   "max_scaled": 1.7313308178291306e-15,
+   "max_absolute": 0.03515625,
+   "worst_case": "196:scale-small"
+  },
+  {
+   "design": "p x (r:i:o)",
+   "estimator": "ANOVA",
+   "output": "SS vs anova(lm)",
+   "comparisons": 56,
+   "failures": 0,
+   "max_scaled": 1.051442751775052e-15,
+   "max_absolute": 0.46875,
+   "worst_case": "188:regular"
+  },
+  {
+   "design": "p x (r:i:o)",
+   "estimator": "ANOVA",
+   "output": "df vs anova(lm)",
+   "comparisons": 56,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "p x (r:i:o)",
+   "estimator": "ANOVA",
+   "output": "EMS",
+   "comparisons": 491,
+   "failures": 0,
+   "max_scaled": 5.99520433297585e-15,
+   "max_absolute": 4.263256414560601e-14,
+   "worst_case": "192:replicated"
+  },
+  {
+   "design": "p x (r:i:o)",
+   "estimator": "ANOVA",
+   "output": "components",
+   "comparisons": 69,
+   "failures": 0,
+   "max_scaled": 1.3286776369592825e-15,
+   "max_absolute": 0.00390625,
+   "worst_case": "193:fixed"
+  },
+  {
+   "design": "p x (r:i:o)",
+   "estimator": "ANOVA",
+   "output": "SE",
+   "comparisons": 69,
+   "failures": 0,
+   "max_scaled": 2.620483961530492e-14,
+   "max_absolute": 0.0010986328125,
+   "worst_case": "190:unbalanced"
+  },
+  {
+   "design": "p x (r:i:o)",
+   "estimator": "ANOVA",
+   "output": "CI",
+   "comparisons": 110,
+   "failures": 0,
+   "max_scaled": 5.719358512578064e-13,
+   "max_absolute": 402176.0,
+   "worst_case": "195:scale-large"
+  },
+  {
+   "design": "p x (r:i:o)",
+   "estimator": "ANOVA",
+   "output": "components vs VCA",
+   "comparisons": 50,
+   "failures": 0,
+   "max_scaled": 3.278072218231842e-15,
+   "max_absolute": 0.006103515625,
+   "worst_case": "192:replicated"
+  },
+  {
+   "design": "p x (r:i:o)",
+   "estimator": "ANOVA",
+   "output": "percent",
+   "comparisons": 69,
+   "failures": 0,
+   "max_scaled": 4.440892098500626e-16,
+   "max_absolute": 4.440892098500626e-16,
+   "worst_case": "192:replicated"
+  },
+  {
+   "design": "p x (r:i:o)",
+   "estimator": "ANOVA",
+   "output": "universe",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.3905329453910362e-15,
+   "max_absolute": 0.00634765625,
+   "worst_case": "195:scale-large"
+  },
+  {
+   "design": "p x (r:i:o)",
+   "estimator": "ANOVA",
+   "output": "relative_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 3.921731314786704e-16,
+   "max_absolute": 0.00067138671875,
+   "worst_case": "188:regular"
+  },
+  {
+   "design": "p x (r:i:o)",
+   "estimator": "ANOVA",
+   "output": "absolute_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 6.511517215670923e-16,
+   "max_absolute": 0.000701904296875,
+   "worst_case": "192:replicated"
+  },
+  {
+   "design": "p x (r:i:o)",
+   "estimator": "ANOVA",
+   "output": "relative_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.9419130807472977e-15,
+   "max_absolute": 6.984919309616089e-10,
+   "worst_case": "192:replicated"
+  },
+  {
+   "design": "p x (r:i:o)",
+   "estimator": "ANOVA",
+   "output": "absolute_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 2.9500100352336e-15,
+   "max_absolute": 6.402842700481415e-10,
+   "worst_case": "192:replicated"
+  },
+  {
+   "design": "p x (r:i:o)",
+   "estimator": "ANOVA",
+   "output": "g",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 7.771561172376096e-16,
+   "max_absolute": 7.771561172376096e-16,
+   "worst_case": "192:replicated"
+  },
+  {
+   "design": "p x (r:i:o)",
+   "estimator": "ANOVA",
+   "output": "phi",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 6.661338147750939e-16,
+   "max_absolute": 6.661338147750939e-16,
+   "worst_case": "188:regular"
+  },
+  {
+   "design": "p x (r:i:o)",
+   "estimator": "ANOVA",
+   "output": "optimum",
+   "comparisons": 30,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  },
+  {
+   "design": "p x (r:i:o)",
+   "estimator": "REML",
+   "output": "components",
+   "comparisons": 69,
+   "failures": 0,
+   "max_scaled": 4.86302111425711e-07,
+   "max_absolute": 447197.47607421875,
+   "worst_case": "194:fixed-unbalanced"
+  },
+  {
+   "design": "p x (r:i:o)",
+   "estimator": "REML",
+   "output": "components vs lme4",
+   "comparisons": 69,
+   "failures": 0,
+   "max_scaled": 1.720684180652205e-05,
+   "max_absolute": 78547673.44604492,
+   "worst_case": "195:scale-large"
+  },
+  {
+   "design": "p x (r:i:o)",
+   "estimator": "REML",
+   "output": "SE",
+   "comparisons": 63,
+   "failures": 0,
+   "max_scaled": 1.971826035445993e-06,
+   "max_absolute": 227259.41735839844,
+   "worst_case": "196:scale-small"
+  },
+  {
+   "design": "p x (r:i:o)",
+   "estimator": "REML",
+   "output": "log-likelihood vs lme4",
+   "comparisons": 10,
+   "failures": 0,
+   "max_scaled": 1.677767613728065e-08,
+   "max_absolute": 1.677767613728065e-08,
+   "worst_case": "196:scale-small"
+  },
+  {
+   "design": "p x (r:i:o)",
+   "estimator": "REML",
+   "output": "mean",
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 7.267017316616306e-09,
+   "max_absolute": 2.2351741790771484e-08,
+   "worst_case": "190:unbalanced"
+  },
+  {
+   "design": "p x (r:i:o)",
+   "estimator": "REML",
+   "output": "mean variance",
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 1.0570549551939134e-06,
+   "max_absolute": 93295.78662109375,
+   "worst_case": "196:scale-small"
+  },
+  {
+   "design": "p x (r:i:o)",
+   "estimator": "REML",
+   "output": "REML = ANOVA (balanced)",
+   "comparisons": 34,
+   "failures": 0,
+   "max_scaled": 2.0366936080269896e-07,
+   "max_absolute": 447197.482421875,
+   "worst_case": "196:scale-small"
+  },
+  {
+   "design": "p x (r:i:o)",
+   "estimator": "REML",
+   "output": "percent",
+   "comparisons": 69,
+   "failures": 0,
+   "max_scaled": 5.551115123125783e-16,
+   "max_absolute": 5.551115123125783e-16,
+   "worst_case": "189:negative"
+  },
+  {
+   "design": "p x (r:i:o)",
+   "estimator": "REML",
+   "output": "universe",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.681093224033437e-15,
+   "max_absolute": 0.00390625,
+   "worst_case": "196:scale-small"
+  },
+  {
+   "design": "p x (r:i:o)",
+   "estimator": "REML",
+   "output": "relative_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 8.368871488371152e-16,
+   "max_absolute": 0.000732421875,
+   "worst_case": "192:replicated"
+  },
+  {
+   "design": "p x (r:i:o)",
+   "estimator": "REML",
+   "output": "absolute_error",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 7.589417771316975e-16,
+   "max_absolute": 0.000579833984375,
+   "worst_case": "192:replicated"
+  },
+  {
+   "design": "p x (r:i:o)",
+   "estimator": "REML",
+   "output": "relative_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 4.812492069758822e-15,
+   "max_absolute": 1.3096723705530167e-09,
+   "worst_case": "192:replicated"
+  },
+  {
+   "design": "p x (r:i:o)",
+   "estimator": "REML",
+   "output": "absolute_sem",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 3.4786528043046035e-15,
+   "max_absolute": 4.656612873077393e-10,
+   "worst_case": "192:replicated"
+  },
+  {
+   "design": "p x (r:i:o)",
+   "estimator": "REML",
+   "output": "g",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 1.6653345369377348e-15,
+   "max_absolute": 1.6653345369377348e-15,
+   "worst_case": "192:replicated"
+  },
+  {
+   "design": "p x (r:i:o)",
+   "estimator": "REML",
+   "output": "phi",
+   "comparisons": 20,
+   "failures": 0,
+   "max_scaled": 9.992007221626409e-16,
+   "max_absolute": 9.992007221626409e-16,
+   "worst_case": "192:replicated"
+  },
+  {
+   "design": "p x (r:i:o)",
+   "estimator": "REML",
+   "output": "optimum",
+   "comparisons": 30,
+   "failures": 0,
+   "max_scaled": 0.0,
+   "max_absolute": 0.0,
+   "worst_case": ""
+  }
+ ]
+}

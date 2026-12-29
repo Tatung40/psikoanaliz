@@ -1,7 +1,9 @@
 # Original validation/application bridge; no facet/GPL implementation copied.
 # Rscript gtheory_reml.R data.csv '<whitelisted design>' output-dir [none|profile]
 args <- commandArgs(trailingOnly=TRUE)
-stopifnot(length(args)==4L, args[4] %in% c('none','profile'))
+stopifnot(length(args) %in% 4:5, args[4] %in% c('none','profile'))
+level <- if (length(args)==5L) as.numeric(args[5]) else .95
+stopifnot(is.finite(level), level > .5, level < 1)
 if (!requireNamespace('lme4', quietly=TRUE) || !requireNamespace('jsonlite', quietly=TRUE))
   stop('R lme4 2.1-0 ve jsonlite gereklidir; otomatik paket kurulmaz.')
 if (utils::packageVersion('lme4') != package_version('2.1-0')) stop('Unvalidated lme4 version')
@@ -98,19 +100,41 @@ rr <- do.call(rbind,lapply(names(re),function(g) {
 }))
 write.csv(rr,file.path(args[3],'random_effects.csv'),row.names=FALSE)
 ci <- data.frame(source=character(),lower=numeric(),upper=numeric())
+diag$profile_status <- if (args[4]=='profile') 'REML_gate' else 'off'
+if (args[4]=='profile') diag$profile_requested <- level
 if (args[4]=='profile' && converged && !diag$singular && hessian_pd) {
-  intervals <- stats::confint(fit,parm='theta_',method='profile',oldNames=FALSE)
-  labels <- rownames(intervals)
-  mapped <- vapply(labels,function(label) {
-    if (label=='sigma') return(residual_name)
-    bits <- strsplit(label,'|',fixed=TRUE)[[1]]
-    if(length(bits)!=2L) stop('Unsupported profile CI label: ',label)
-    component_name(bits[2])
-  },'')
-  stopifnot(all(is.finite(intervals)),all(intervals >= 0),!anyDuplicated(mapped),
-            setequal(mapped,variance$source),all(intervals[,1] <= intervals[,2]))
-  ci <- data.frame(source=mapped,lower=intervals[,1]^2,upper=intervals[,2]^2)
+  # profile.merMod profiles an ML refit, even when given a REML object.
+  # Keep its centre separate. An unusable profile cannot erase the point analysis.
+  checked_profile <- function() {
+    ml <- lme4::refitML(fit)
+    opt <- ml@optinfo
+    e <- eigen(opt$derivs$Hessian,symmetric=TRUE,only.values=TRUE)$values
+    stopifnot(!lme4::isREML(ml), !lme4::isSingular(ml,tol=1e-4),
+              length(opt$conv$opt)==1L, opt$conv$opt==0, !length(opt$conv$lme4$messages),
+              all(is.finite(e)), min(e)>0, is.finite(logLik(ml)))
+    point <- as.data.frame(lme4::VarCorr(ml))
+    centre <- setNames(point$vcov,vapply(as.character(point$grp),component_name,''))
+    intervals <- stats::confint(stats::profile(ml,which='theta_',signames=FALSE),level=level)
+    mapped <- vapply(rownames(intervals),function(label) {
+      if (label=='sigma') return(residual_name)
+      bits <- strsplit(label,'|',fixed=TRUE)[[1]]
+      if(length(bits)!=2L) stop('Unsupported profile CI label: ',label)
+      component_name(bits[2])
+    },'')
+    stopifnot(all(is.finite(intervals)),all(intervals >= 0),!anyDuplicated(mapped),
+              setequal(mapped,variance$source),all(centre > 0),
+              all(intervals[,1]^2 <= centre[mapped]),all(centre[mapped] <= intervals[,2]^2))
+    list(ci=data.frame(source=mapped,lower=intervals[,1]^2,upper=intervals[,2]^2),ml=as.list(centre))
+  }
+  checked <- tryCatch(checked_profile(),error=function(e) NULL,warning=function(w) NULL)
+  if (is.null(checked)) diag$profile_status <- 'ML_gate' else {
+    ci <- checked$ci
+    diag$profile_status <- 'ML'
+    diag$profile_level <- level
+    diag$profile_variance <- checked$ml
+  }
 }
+jsonlite::write_json(diag,file.path(args[3],'diagnostics.json'),auto_unbox=TRUE,pretty=TRUE,na='null',digits=16)
 write.csv(ci,file.path(args[3],'profile_ci.csv'),row.names=FALSE)
 capture.output(sessionInfo(),file=file.path(args[3],'sessionInfo.txt'))
 cat('R lme4 REML executed; converged=',converged,' singular=',diag$singular,'\n')

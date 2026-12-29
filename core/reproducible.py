@@ -538,7 +538,7 @@ _MODULE_ASSETS = (
 
 def _runtime_assets(calls):
     path = ROOT / 'scripts' / 'gtheory_reml.R'
-    needed = any(c.get('module')=='core.generalizability_advanced' and c.get('function')=='analyze' for c in calls)
+    needed = any(c.get('module') in ('core.generalizability_advanced','core.gtheory') and c.get('function')=='analyze' for c in calls)
     assets=[path] if needed and path.is_file() else []
     modules={str(c.get('module','')) for c in calls}
     for prefix, files in _MODULE_ASSETS:

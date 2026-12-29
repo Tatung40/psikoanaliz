@@ -1,0 +1,949 @@
+{
+ "protocol": "PROTOCOL.json",
+ "comparisons": 1829,
+ "failures": 0,
+ "versions": [
+  "R version 4.3.3 (2024-02-29)",
+  "lme4 2.1.0",
+  "gtheory 0.1.2",
+  "gtheoryr 0.2.0"
+ ],
+ "explained": {
+  "cause": "gtheory 0.1.2 matches facet names inside the word Residual (grepl), so a facet column named i divides the residual twice",
+  "engine": {
+   "pi": [
+    0.8272812891713479,
+    0.7059086372635053
+   ],
+   "pir": [
+    0.7046760368046311,
+    0.3931772508365022
+   ],
+   "pri": [
+    0.8433557621704901,
+    0.7875615932344331
+   ],
+   "ip": [
+    0.8121744136334189,
+    0.8121744136334189
+   ]
+  },
+  "package_with_colliding_names": {
+   "pi": {
+    "g": 0.950394474782289,
+    "phi": 0.793631971882423
+   },
+   "pir": {
+    "g": 0.743577647204849,
+    "phi": 0.405009944508155
+   },
+   "pri": {
+    "g": 0.881415783819009,
+    "phi": 0.820659480119323
+   }
+  }
+ },
+ "summary": {
+  "multivariate p x i [linked] | covariance components": {
+   "comparisons": 24,
+   "failures": 0,
+   "max_scaled": 9.681386877469903e-15
+  },
+  "multivariate p x i [linked] | mean products": {
+   "comparisons": 24,
+   "failures": 0,
+   "max_scaled": 6.737445848244886e-14
+  },
+  "multivariate p x i [linked] | universe matrix": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 9.681386877469903e-15
+  },
+  "multivariate p x i [linked] | relative matrix": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 6.623220328173931e-16
+  },
+  "multivariate p x i [linked] | absolute matrix": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 1.081517731985521e-15
+  },
+  "multivariate p x i [linked] | universe-score correlations": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 2.907674101493285e-13
+  },
+  "multivariate p x i [linked] | dimension coefficients": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 7.482903185973555e-14
+  },
+  "multivariate p x i [linked] | composite universe": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 3.0198821452658415e-15
+  },
+  "multivariate p x i [linked] | composite relative_error": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 3.1412782931674946e-16
+  },
+  "multivariate p x i [linked] | composite absolute_error": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 5.966994383368391e-16
+  },
+  "multivariate p x i [linked] | composite g": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 3.774758283725532e-15
+  },
+  "multivariate p x i [linked] | composite phi": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 2.55351295663786e-15
+  },
+  "multivariate p x i [linked] | composite = univariate analysis of the composite score": {
+   "comparisons": 4,
+   "failures": 0,
+   "max_scaled": 4.551914400963142e-15
+  },
+  "multivariate p x i [i] | covariance components": {
+   "comparisons": 54,
+   "failures": 0,
+   "max_scaled": 1.857648508781963e-14
+  },
+  "multivariate p x i [i] | mean products": {
+   "comparisons": 18,
+   "failures": 0,
+   "max_scaled": 2.5649623988516305e-15
+  },
+  "multivariate p x i [i] | universe matrix": {
+   "comparisons": 18,
+   "failures": 0,
+   "max_scaled": 1.857648508781963e-14
+  },
+  "multivariate p x i [i] | relative matrix": {
+   "comparisons": 18,
+   "failures": 0,
+   "max_scaled": 4.763910114287078e-15
+  },
+  "multivariate p x i [i] | absolute matrix": {
+   "comparisons": 18,
+   "failures": 0,
+   "max_scaled": 4.4966888506230056e-15
+  },
+  "multivariate p x i [i] | universe-score correlations": {
+   "comparisons": 18,
+   "failures": 0,
+   "max_scaled": 4.218847493575595e-14
+  },
+  "multivariate p x i [i] | dimension coefficients": {
+   "comparisons": 12,
+   "failures": 0,
+   "max_scaled": 3.552713678800501e-14
+  },
+  "multivariate p x i [i] | composite universe": {
+   "comparisons": 1,
+   "failures": 0,
+   "max_scaled": 1.1794593706552146e-15
+  },
+  "multivariate p x i [i] | composite relative_error": {
+   "comparisons": 1,
+   "failures": 0,
+   "max_scaled": 3.754919480796875e-16
+  },
+  "multivariate p x i [i] | composite absolute_error": {
+   "comparisons": 1,
+   "failures": 0,
+   "max_scaled": 5.620861063278757e-16
+  },
+  "multivariate p x i [i] | composite g": {
+   "comparisons": 1,
+   "failures": 0,
+   "max_scaled": 1.5543122344752192e-15
+  },
+  "multivariate p x i [i] | composite phi": {
+   "comparisons": 1,
+   "failures": 0,
+   "max_scaled": 2.1094237467877974e-15
+  },
+  "multivariate p x i x r [i] | covariance components": {
+   "comparisons": 56,
+   "failures": 0,
+   "max_scaled": 6.807586270290783e-15
+  },
+  "multivariate p x i x r [i] | mean products": {
+   "comparisons": 24,
+   "failures": 0,
+   "max_scaled": 2.621329648534402e-14
+  },
+  "multivariate p x i x r [i] | universe matrix": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 6.807586270290783e-15
+  },
+  "multivariate p x i x r [i] | relative matrix": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 1.5847370212542856e-15
+  },
+  "multivariate p x i x r [i] | absolute matrix": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 1.5785707293427903e-15
+  },
+  "multivariate p x i x r [i] | universe-score correlations": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 1.9206858326015208e-14
+  },
+  "multivariate p x i x r [i] | dimension coefficients": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 5.773159728050814e-15
+  },
+  "multivariate p x i x r [i] | composite universe": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 2.3925212616601667e-15
+  },
+  "multivariate p x i x r [i] | composite relative_error": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 7.24311766311264e-16
+  },
+  "multivariate p x i x r [i] | composite absolute_error": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 7.461213212909282e-16
+  },
+  "multivariate p x i x r [i] | composite g": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 1.27675647831893e-14
+  },
+  "multivariate p x i x r [i] | composite phi": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 1.3100631690576847e-14
+  },
+  "multivariate p x i x r [linked] | covariance components": {
+   "comparisons": 126,
+   "failures": 0,
+   "max_scaled": 1.1530731465430452e-14
+  },
+  "multivariate p x i x r [linked] | mean products": {
+   "comparisons": 126,
+   "failures": 0,
+   "max_scaled": 5.326984911268096e-14
+  },
+  "multivariate p x i x r [linked] | universe matrix": {
+   "comparisons": 18,
+   "failures": 0,
+   "max_scaled": 1.1530731465430452e-14
+  },
+  "multivariate p x i x r [linked] | relative matrix": {
+   "comparisons": 18,
+   "failures": 0,
+   "max_scaled": 2.112773777827319e-15
+  },
+  "multivariate p x i x r [linked] | absolute matrix": {
+   "comparisons": 18,
+   "failures": 0,
+   "max_scaled": 2.4458484120995162e-15
+  },
+  "multivariate p x i x r [linked] | universe-score correlations": {
+   "comparisons": 18,
+   "failures": 0,
+   "max_scaled": 6.38378239159465e-14
+  },
+  "multivariate p x i x r [linked] | dimension coefficients": {
+   "comparisons": 12,
+   "failures": 0,
+   "max_scaled": 1.7985612998927536e-14
+  },
+  "multivariate p x i x r [linked] | composite universe": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 5.845577704917844e-15
+  },
+  "multivariate p x i x r [linked] | composite relative_error": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 1.8262334810343054e-15
+  },
+  "multivariate p x i x r [linked] | composite absolute_error": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 1.7569344426914859e-15
+  },
+  "multivariate p x i x r [linked] | composite g": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 3.086420008457935e-14
+  },
+  "multivariate p x i x r [linked] | composite phi": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 3.108624468950438e-14
+  },
+  "multivariate p x i x r [linked] | composite = univariate analysis of the composite score": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 2.609024107869118e-14
+  },
+  "multivariate p x i x r [i, r] | covariance components": {
+   "comparisons": 56,
+   "failures": 0,
+   "max_scaled": 4.4136347703116486e-14
+  },
+  "multivariate p x i x r [i, r] | mean products": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 1.1512867941743837e-15
+  },
+  "multivariate p x i x r [i, r] | universe matrix": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 4.4136347703116486e-14
+  },
+  "multivariate p x i x r [i, r] | relative matrix": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 1.106133158485512e-14
+  },
+  "multivariate p x i x r [i, r] | absolute matrix": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 1.2641521811262994e-14
+  },
+  "multivariate p x i x r [i, r] | universe-score correlations": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 3.5887959271008185e-14
+  },
+  "multivariate p x i x r [i, r] | dimension coefficients": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 6.372680161348399e-14
+  },
+  "multivariate p x i x r [i, r] | composite universe": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 1.3200037322320948e-14
+  },
+  "multivariate p x i x r [i, r] | composite relative_error": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 2.2408732090008216e-15
+  },
+  "multivariate p x i x r [i, r] | composite absolute_error": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 2.1931950556178255e-15
+  },
+  "multivariate p x i x r [i, r] | composite g": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 3.9968028886505635e-14
+  },
+  "multivariate p x i x r [i, r] | composite phi": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 3.8968828164342995e-14
+  },
+  "multivariate p x (r:i) [linked] | covariance components": {
+   "comparisons": 40,
+   "failures": 0,
+   "max_scaled": 5.0453083096975955e-14
+  },
+  "multivariate p x (r:i) [linked] | mean products": {
+   "comparisons": 40,
+   "failures": 0,
+   "max_scaled": 1.3767834141974048e-13
+  },
+  "multivariate p x (r:i) [linked] | universe matrix": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 3.6163789250983525e-14
+  },
+  "multivariate p x (r:i) [linked] | relative matrix": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 5.2267976651812125e-15
+  },
+  "multivariate p x (r:i) [linked] | absolute matrix": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 5.026872055908362e-15
+  },
+  "multivariate p x (r:i) [linked] | universe-score correlations": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 5.490052856771399e-14
+  },
+  "multivariate p x (r:i) [linked] | dimension coefficients": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 1.0658141036401503e-14
+  },
+  "multivariate p x (r:i) [linked] | composite universe": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 1.926947668775923e-14
+  },
+  "multivariate p x (r:i) [linked] | composite relative_error": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 2.9689551556686686e-15
+  },
+  "multivariate p x (r:i) [linked] | composite absolute_error": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 2.8252960352330878e-15
+  },
+  "multivariate p x (r:i) [linked] | composite g": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 3.4416913763379853e-15
+  },
+  "multivariate p x (r:i) [linked] | composite phi": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 6.772360450213455e-15
+  },
+  "multivariate p x (r:i) [i, r] | covariance components": {
+   "comparisons": 40,
+   "failures": 0,
+   "max_scaled": 1.2399689435834338e-14
+  },
+  "multivariate p x (r:i) [i, r] | mean products": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 1.1559433932152635e-15
+  },
+  "multivariate p x (r:i) [i, r] | universe matrix": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 1.2399689435834338e-14
+  },
+  "multivariate p x (r:i) [i, r] | relative matrix": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 6.781080160221903e-16
+  },
+  "multivariate p x (r:i) [i, r] | absolute matrix": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 1.0432431015726005e-15
+  },
+  "multivariate p x (r:i) [i, r] | universe-score correlations": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 2.886579864025407e-15
+  },
+  "multivariate p x (r:i) [i, r] | dimension coefficients": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 4.107825191113079e-15
+  },
+  "multivariate p x (r:i) [i, r] | composite universe": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 3.368184870791539e-15
+  },
+  "multivariate p x (r:i) [i, r] | composite relative_error": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 1.9001927921500938e-16
+  },
+  "multivariate p x (r:i) [i, r] | composite absolute_error": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 2.347296978538351e-16
+  },
+  "multivariate p x (r:i) [i, r] | composite g": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 1.4432899320127035e-15
+  },
+  "multivariate p x (r:i) [i, r] | composite phi": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 1.4432899320127035e-15
+  },
+  "multivariate r:(p x i) [linked] | covariance components": {
+   "comparisons": 32,
+   "failures": 0,
+   "max_scaled": 8.456678622530256e-14
+  },
+  "multivariate r:(p x i) [linked] | mean products": {
+   "comparisons": 32,
+   "failures": 0,
+   "max_scaled": 1.4800003803792208e-13
+  },
+  "multivariate r:(p x i) [linked] | universe matrix": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 8.456678622530256e-14
+  },
+  "multivariate r:(p x i) [linked] | relative matrix": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 2.7611529466069548e-15
+  },
+  "multivariate r:(p x i) [linked] | absolute matrix": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 3.4051752156546898e-15
+  },
+  "multivariate r:(p x i) [linked] | universe-score correlations": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 1.7791323969618134e-13
+  },
+  "multivariate r:(p x i) [linked] | dimension coefficients": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 2.2870594307278225e-14
+  },
+  "multivariate r:(p x i) [linked] | composite universe": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 2.795204698763502e-14
+  },
+  "multivariate r:(p x i) [linked] | composite relative_error": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 1.2954470929121103e-15
+  },
+  "multivariate r:(p x i) [linked] | composite absolute_error": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 1.539731401861251e-15
+  },
+  "multivariate r:(p x i) [linked] | composite g": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 4.529709940470639e-14
+  },
+  "multivariate r:(p x i) [linked] | composite phi": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 5.295763827461997e-14
+  },
+  "multivariate r:(p x i) [linked] | composite = univariate analysis of the composite score": {
+   "comparisons": 4,
+   "failures": 0,
+   "max_scaled": 6.994405055138486e-15
+  },
+  "multivariate i:p [linked] | covariance components": {
+   "comparisons": 16,
+   "failures": 0,
+   "max_scaled": 5.6149160238546475e-14
+  },
+  "multivariate i:p [linked] | mean products": {
+   "comparisons": 16,
+   "failures": 0,
+   "max_scaled": 2.015867504255882e-14
+  },
+  "multivariate i:p [linked] | universe matrix": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 5.6149160238546475e-14
+  },
+  "multivariate i:p [linked] | relative matrix": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 1.2781799677147567e-15
+  },
+  "multivariate i:p [linked] | absolute matrix": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 1.2781799677147567e-15
+  },
+  "multivariate i:p [linked] | universe-score correlations": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 3.2029934260435766e-14
+  },
+  "multivariate i:p [linked] | dimension coefficients": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 6.106226635438361e-15
+  },
+  "multivariate i:p [linked] | composite universe": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 4.416196835670848e-15
+  },
+  "multivariate i:p [linked] | composite relative_error": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 4.008493389874681e-16
+  },
+  "multivariate i:p [linked] | composite absolute_error": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 4.008493389874681e-16
+  },
+  "multivariate i:p [linked] | composite g": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 2.1094237467877974e-15
+  },
+  "multivariate i:p [linked] | composite phi": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 2.1094237467877974e-15
+  },
+  "multivariate i:p [linked] | composite = univariate analysis of the composite score": {
+   "comparisons": 4,
+   "failures": 0,
+   "max_scaled": 4.107825191113079e-15
+  },
+  "multivariate i:p [i] | covariance components": {
+   "comparisons": 16,
+   "failures": 0,
+   "max_scaled": 3.5802382476537314e-14
+  },
+  "multivariate i:p [i] | mean products": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 9.306245698631438e-16
+  },
+  "multivariate i:p [i] | universe matrix": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 2.0957492181387698e-14
+  },
+  "multivariate i:p [i] | relative matrix": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 1.176130095075273e-14
+  },
+  "multivariate i:p [i] | absolute matrix": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 1.176130095075273e-14
+  },
+  "multivariate i:p [i] | universe-score correlations": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 8.326672684688674e-15
+  },
+  "multivariate i:p [i] | dimension coefficients": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 3.9968028886505635e-15
+  },
+  "multivariate i:p [i] | composite universe": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 2.0739184971164908e-15
+  },
+  "multivariate i:p [i] | composite relative_error": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 1.057425549516632e-15
+  },
+  "multivariate i:p [i] | composite absolute_error": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 1.057425549516632e-15
+  },
+  "multivariate i:p [i] | composite g": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 1.4432899320127035e-15
+  },
+  "multivariate i:p [i] | composite phi": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 1.4432899320127035e-15
+  },
+  "multivariate p x i x r x o [i] | covariance components": {
+   "comparisons": 120,
+   "failures": 0,
+   "max_scaled": 1.2470296769544825e-14
+  },
+  "multivariate p x i x r x o [i] | mean products": {
+   "comparisons": 56,
+   "failures": 0,
+   "max_scaled": 6.787505241668537e-14
+  },
+  "multivariate p x i x r x o [i] | universe matrix": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 6.020649278093833e-15
+  },
+  "multivariate p x i x r x o [i] | relative matrix": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 1.7424231021672725e-15
+  },
+  "multivariate p x i x r x o [i] | absolute matrix": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 2.6094785996633033e-15
+  },
+  "multivariate p x i x r x o [i] | universe-score correlations": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 1.0413891970983968e-13
+  },
+  "multivariate p x i x r x o [i] | dimension coefficients": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 4.068967385251199e-14
+  },
+  "multivariate p x i x r x o [i] | composite universe": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 1.7664162828490054e-15
+  },
+  "multivariate p x i x r x o [i] | composite relative_error": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 7.155483921003929e-16
+  },
+  "multivariate p x i x r x o [i] | composite absolute_error": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 9.038506005478647e-16
+  },
+  "multivariate p x i x r x o [i] | composite g": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 9.769962616701378e-15
+  },
+  "multivariate p x i x r x o [i] | composite phi": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 1.0658141036401503e-14
+  },
+  "multivariate p x (r:i) [r] | covariance components": {
+   "comparisons": 40,
+   "failures": 0,
+   "max_scaled": 2.203622843325313e-14
+  },
+  "multivariate p x (r:i) [r] | mean products": {
+   "comparisons": 24,
+   "failures": 0,
+   "max_scaled": 2.8459053786557033e-14
+  },
+  "multivariate p x (r:i) [r] | universe matrix": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 2.203622843325313e-14
+  },
+  "multivariate p x (r:i) [r] | relative matrix": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 1.155124877549559e-15
+  },
+  "multivariate p x (r:i) [r] | absolute matrix": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 1.0396123897946032e-15
+  },
+  "multivariate p x (r:i) [r] | universe-score correlations": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 4.929390229335695e-14
+  },
+  "multivariate p x (r:i) [r] | dimension coefficients": {
+   "comparisons": 8,
+   "failures": 0,
+   "max_scaled": 1.9206858326015208e-14
+  },
+  "multivariate p x (r:i) [r] | composite universe": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 7.286172304543373e-15
+  },
+  "multivariate p x (r:i) [r] | composite relative_error": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 2.599030974486508e-16
+  },
+  "multivariate p x (r:i) [r] | composite absolute_error": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 2.995305723145324e-16
+  },
+  "multivariate p x (r:i) [r] | composite g": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 8.215650382226158e-15
+  },
+  "multivariate p x (r:i) [r] | composite phi": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 9.769962616701378e-15
+  },
+  "interval p x i | exact limits for the G coefficient": {
+   "comparisons": 4,
+   "failures": 0,
+   "max_scaled": 5.551115123125783e-16
+  },
+  "interval p x r | exact limits for the G coefficient": {
+   "comparisons": 4,
+   "failures": 0,
+   "max_scaled": 3.3306690738754696e-16
+  },
+  "interval i:p | exact limits for the G coefficient": {
+   "comparisons": 4,
+   "failures": 0,
+   "max_scaled": 5.551115123125783e-16
+  },
+  "interval p x (r:i) | exact limits for the G coefficient": {
+   "comparisons": 4,
+   "failures": 0,
+   "max_scaled": 4.440892098500626e-16
+  },
+  "interval p x (i:r) | exact limits for the G coefficient": {
+   "comparisons": 4,
+   "failures": 0,
+   "max_scaled": 4.440892098500626e-16
+  },
+  "interval r:i:p | exact limits for the G coefficient": {
+   "comparisons": 4,
+   "failures": 0,
+   "max_scaled": 6.661338147750939e-16
+  },
+  "interval i:r:p | exact limits for the G coefficient": {
+   "comparisons": 4,
+   "failures": 0,
+   "max_scaled": 3.9968028886505635e-15
+  },
+  "interval (p:i) x r | exact limits for the G coefficient": {
+   "comparisons": 4,
+   "failures": 0,
+   "max_scaled": 3.3306690738754696e-16
+  },
+  "phi(lambda) p x i ANOVA | cut-score coefficient": {
+   "comparisons": 6,
+   "failures": 0,
+   "max_scaled": 4.440892098500626e-16
+  },
+  "phi(lambda) p x i REML | cut-score coefficient": {
+   "comparisons": 6,
+   "failures": 0,
+   "max_scaled": 4.440892098500626e-16
+  },
+  "phi(lambda) i:p ANOVA | cut-score coefficient": {
+   "comparisons": 6,
+   "failures": 0,
+   "max_scaled": 4.440892098500626e-16
+  },
+  "phi(lambda) i:p REML | cut-score coefficient": {
+   "comparisons": 6,
+   "failures": 0,
+   "max_scaled": 5.551115123125783e-16
+  },
+  "phi(lambda) p x (r:i) ANOVA | cut-score coefficient": {
+   "comparisons": 6,
+   "failures": 0,
+   "max_scaled": 3.3306690738754696e-16
+  },
+  "phi(lambda) p x (r:i) REML | cut-score coefficient": {
+   "comparisons": 6,
+   "failures": 0,
+   "max_scaled": 1.3322676295501878e-15
+  },
+  "R gtheory pi | components": {
+   "comparisons": 3,
+   "failures": 0,
+   "max_scaled": 2.9561795566961137e-08
+  },
+  "R gtheory pi | coefficients": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 1.4845321083534202e-08
+  },
+  "R gtheoryr pi | components": {
+   "comparisons": 3,
+   "failures": 0,
+   "max_scaled": 8.379638301210847e-16
+  },
+  "R gtheoryr pi | coefficients": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 3.3306690738754696e-16
+  },
+  "Python GeneralizIT pi | components (4 decimals)": {
+   "comparisons": 3,
+   "failures": 0,
+   "max_scaled": 3.4017233474514796e-13
+  },
+  "Python GeneralizIT pi | coefficients (4 decimals)": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 1.8689295760987434e-05
+  },
+  "R gtheory pir | components": {
+   "comparisons": 7,
+   "failures": 0,
+   "max_scaled": 2.8670068698241165e-05
+  },
+  "R gtheory pir | coefficients": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 1.7628232432898017e-05
+  },
+  "R gtheoryr pir | components": {
+   "comparisons": 7,
+   "failures": 0,
+   "max_scaled": 6.337869891621148e-16
+  },
+  "R gtheoryr pir | coefficients": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 4.440892098500626e-16
+  },
+  "Python GeneralizIT pir | components (4 decimals)": {
+   "comparisons": 7,
+   "failures": 0,
+   "max_scaled": 4.177769241664464e-13
+  },
+  "Python GeneralizIT pir | coefficients (4 decimals)": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 2.4058293558448796e-05
+  },
+  "R gtheory pri | components": {
+   "comparisons": 5,
+   "failures": 0,
+   "max_scaled": 1.6088141695228287e-05
+  },
+  "R gtheory pri | coefficients": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 3.6058608519073942e-06
+  },
+  "Python GeneralizIT pri | components (4 decimals)": {
+   "comparisons": 5,
+   "failures": 0,
+   "max_scaled": 3.7181369094696493e-13
+  },
+  "Python GeneralizIT pri | coefficients (4 decimals)": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 4.423901784711415e-05
+  },
+  "R gtheoryr ip | components": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 8.728822393092729e-16
+  },
+  "R gtheoryr ip | coefficients": {
+   "comparisons": 2,
+   "failures": 0,
+   "max_scaled": 4.440892098500626e-16
+  }
+ },
+ "problems": []
+}

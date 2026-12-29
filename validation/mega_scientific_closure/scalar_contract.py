@@ -105,17 +105,19 @@ def test_link_first_click_real_downloads_and_offline_replay(tmp_path,monkeypatch
  from streamlit.testing.v1 import AppTest
  from tests.test_equating_replay_lifecycle import replay
  import ui.equating_view as V
- packets=[link_packet("2PL",f)for f in("R","F")];uploads={k:io.BytesIO(json.dumps(p).encode())for k,p in zip(("eq_sampling_x","eq_sampling_y"),packets)}
+ packets=[link_packet("2PL",f)for f in("R","F")];uploads={k:io.BytesIO(json.dumps(p).encode())for k,p in zip(("eq_sampling_2PLX","eq_sampling_2PLY"),packets)}
+ for k,obj in uploads.items():obj.name=k+".json"
  original=st.file_uploader
  def uploader(*a,**kw):return uploads[kw["key"]]if kw.get("key")in uploads else original(*a,**kw)
  monkeypatch.setattr(st,"file_uploader",uploader)
  def forbidden(*a,**kw):raise AssertionError("Link route must not fit items")
  monkeypatch.setattr(mirt,"fit_mirt",forbidden)
  app=AppTest.from_file(str(ROOT/"app.py"),default_timeout=120);page="Test Eşitleme: MTK Bağlantılama";result_page=page+" (ML belirsizliği)"
- for k,v in dict(nav_page=page,eq_link_input="ML kalibrasyon paketleri",eq_sampling_independent=True).items():app.session_state[k]=v
- app.run();app.button(key="eq_sampling_run").click().run();assert not app.exception,[e.value for e in app.exception]
+ for k,v in dict(nav_page=page,eq_model_False="2PL",eq_sampling_2PL=True,eq_source_ml_2PL="upload").items():app.session_state[k]=v
+ app.run();next(c for c in app.checkbox if c.key and c.key.startswith("eq_sampling_independent_")).check().run()
+ app.button(key="eq_sampling_run").click().run();assert not app.exception,[e.value for e in app.exception]
  entry=app.session_state[V.KEY][result_page];table=entry["result"]["tables"]["Bağlantılama belirsizliği"];b=entry["bundle"]
- np.testing.assert_allclose(pd.read_excel(io.BytesIO(b["xlsx"]),sheet_name="Bağlantılama belirsizliği"),table,atol=1e-12,rtol=0)
+ np.testing.assert_allclose(pd.read_excel(io.BytesIO(b["xlsx"]),sheet_name="Bağlama belirsizliği"),table,atol=1e-12,rtol=0)
  assert {"eq_dl_"+result_page+"_docx","repro_py","repro_zip"}<={d.key for d in app.get("download_button")}
  rec=app.session_state["_repro_pages"][page];assert not rec.errors,rec.errors
  names=[c["function"]for c in rec.calls];assert names.count("link")==1;idx=names.index("link")

@@ -34,7 +34,7 @@ def test_actual_full_ML_link_producer_exports_replay_no_refit(model,method,key,t
  assert not any("CI"in c or c.startswith("p_")or"SEE"in c for c in table)
  entry=dict(key=model+method,result=result,bundle=None);UI._exports(model+key,model+" bağlantılama",entry,"tcc");b=entry["bundle"];UI._exports(model+key,model+" bağlantılama",entry,"tcc");assert entry["bundle"]is b
  cols=["A","B","SE_A","SE_B","Cov_AB"]
- np.testing.assert_allclose(pd.read_excel(io.BytesIO(b["xlsx"]),sheet_name="Bağlantılama belirsizliği")[cols],table[cols],rtol=0,atol=1e-12)
+ np.testing.assert_allclose(pd.read_excel(io.BytesIO(b["xlsx"]),sheet_name="Bağlama belirsizliği")[cols],table[cols],rtol=0,atol=1e-12)
  assert b"SE_A"in b["csv"]
  with zipfile.ZipFile(io.BytesIO(b["docx"]))as z:assert "SE_A"in z.read("word/document.xml").decode()
  with zipfile.ZipFile(io.BytesIO(b["zip"]))as z:assert {"sonuclar.csv","sonuclar.xlsx","akademik_rapor.docx","grafik.png","manifest.json"}<=set(z.namelist())

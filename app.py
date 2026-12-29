@@ -231,9 +231,10 @@ NAV_GROUPS = {
               ("Çok Kategorili MTK DIF", [("GRM DIF", "MTK: GRM Formel DIF"),
                                           ("PCM/GPCM/RSM/NRM DIF", "MTK: Çok Kategorili Formel DIF")])],
     "Çok Boyutlu Madde Tepki Kuramı": [("Çok Boyutlu MTK", [("Çok Boyutlu MTK", "Çok Boyutlu MTK (MIRT)")])],
-    "Test Eşitleme": [("KTK Eşitleme", [("KTK Eşitleme", "Test Eşitleme: KTK")]),
-                        ("MTK Bağlantılama ve Eşitleme", [("Bağlantılama", "Test Eşitleme: MTK Bağlantılama"),
-                                                          ("Puan Eşitleme", "Test Eşitleme: MTK Puan Eşitleme")])],
+    "Test Eşitleme": [("Test Bağlama",
+                         [("Test Bağlama", "Test Eşitleme: MTK Bağlantılama")]),
+                        ("Test Eşitleme",
+                         [("KTK Eşitleme", "Test Eşitleme: KTK"), ("MTK Puan Eşitleme", "Test Eşitleme: MTK Puan Eşitleme")])],
     "Genellenebilirlik Kuramı": [("G ve D Çalışmaları", [("G ve D Çalışmaları", "Genellenebilirlik Kuramı (G ve D Çalışmaları)")])],
     "Puanlayıcı Güvenirliği": [("Puanlayıcı Güvenirliği ve Uyum", [("Puanlayıcı Güvenirliği ve Uyum", "Puanlayıcı Güvenirliği ve Uyum")])],
     "Raporlar ve Dışa Aktarma": [("Raporlama", [("Raporlama", "10. Raporlama")])],
@@ -1637,7 +1638,7 @@ elif selected_page == "MTK: 3PL/4PL Bootstrap DIF":
     if src is None: st.warning("Önce 0/1 puanlanmış yanıt verisi yükleyin.")
     else: render_dif34_boot(src, list(st.session_state.item_cols), st.session_state.id_col, st.session_state.group_col)
 elif selected_page == "Genellenebilirlik Kuramı (G ve D Çalışmaları)":
-    from ui.generalizability_view import render as render_generalizability
+    from ui.gtheory_view import render as render_generalizability
     instrument_code_capture(globals())
     src = st.session_state.raw_df
     if src is None: st.warning("Önce CSV/XLSX verisini Veri Yükleme ekranından yükleyin.")

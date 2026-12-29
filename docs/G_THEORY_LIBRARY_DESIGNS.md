@@ -18,7 +18,9 @@ The existing UI, cached results, academic text, CSV/XLSX/ZIP exports and standal
 
 See validation/gtheory_designs/PROTOCOL.json for the prospective minimum comparison cases, independent exact-R and glmmTMB gates, and withheld combinations. Actual coverage and discrepancies are determined by CI artifacts, not by the presence of a formula mapping.
 
-## Canonical production routing
+## Canonical production routing (superseded)
+
+The page now uses `core/gtheory.py`, which reports ANOVA and REML separately; see GENERALIZABILITY_THEORY.md. The text below describes the earlier page and the recorded evidence of `core/generalizability_advanced.py`, which are kept unchanged.
 
 The application has one estimator per analysis: univariate calls always use R lme4 REML (including balanced data); multivariate calls always use core.multivariate_reml. There is no UI estimator selector, automatic ANOVA switch, ML fallback or multivariate MoM option. Missing R causes explicit refusal. The existing multivariate covariance-only admission limits remain; switching estimators cannot bypass them.
 

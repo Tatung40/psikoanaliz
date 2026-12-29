@@ -14,6 +14,9 @@ from core.data_processing import load_dataset
 from reports.excel_export import sanitize_excel_cell
 
 LEVELS = ('Temel', 'Gerçekçi', 'İleri')
+# Generalizability examples: one balanced data set per design, then the special cases.
+G_KINDS = ('dengeli veri', 'dengesiz veri ve eksik hücreler', 'sabit yüzey', 'geniş veri', 'çok değişkenli veri')
+G_SPECIAL = ((1, 'p x i x r'), (1, 'p x (r:i)'), (1, '(p:i) x r'), (2, 'p x i x r'), (3, 'p x i'), (4, 'p x i'), (4, 'p x i x r'))
 IRT_MODELS = ('Rasch','1PL','2PL','3PL','4PL','GRM','PCM','GPCM','NRM','RSM')
 G_PAGE = 'Genellenebilirlik Kuramı (G ve D Çalışmaları)'
 M_PAGE = 'Çok Boyutlu MTK (MIRT)'
@@ -39,6 +42,8 @@ class Dataset:
     @property
     def title(self):
         name = self.design or self.model
+        if self.family == 'gt':
+            return f'{name} — {G_KINDS[self.level]} (N={self.n}, k={self.k})'
         return f'{name} — {LEVELS[self.level]} (N={self.n}, k={self.k})'
 
 
@@ -77,7 +82,19 @@ def registry():
         add('missing','MCAR öğretim verisi',level,(100,200,300)[level],8)
     for level,(n,k) in enumerate(((30,2),(60,3),(120,5))):add('rater','Sıralı puanlayıcı verisi',level,n,k)
     for level,(n,k) in enumerate(((3600,3),(3200,5),(3600,3))):add('mfrm','Çok yüzeyli Rasch puanlama verisi',level,n,k)
+    from core.gtheory import DESIGNS as G_DESIGNS
+    for level,design in (*((0,design) for design in G_DESIGNS),*G_SPECIAL):
+        facets,sizes,copies=_g_layout(design,level)
+        n=int(np.prod([sizes[f] for f in facets]))*copies
+        add('gt','Genellenebilirlik',level,n-n//12 if level==1 else sizes['p'] if level==3 else n,sizes['i'] if level==3 else len(facets),design=design)
     return {d.id:d for d in entries}
+
+
+def _g_layout(design,level):
+    from core.gtheory import DESIGNS as G_DESIGNS
+    spec=G_DESIGNS[design]
+    sizes={'p':8 if 'p' in spec['parents'] else 20,'i':4,'r':3,'o':2} if len(spec['facets'])>2 else {'p':30,'i':6,'r':4}
+    return spec['facets'],{f:sizes[f] for f in spec['facets']},3 if level==4 else 2 if spec['replicated'] else 1
 
 
 def analysis_catalog():
@@ -98,7 +115,7 @@ def analysis_catalog():
 def available(page):
     datasets=list(registry().values())
     if page in ('2. Veri Yükleme','1. Ana Sayfa'):return datasets
-    if page==G_PAGE:return [d for d in datasets if d.family=='g']
+    if page==G_PAGE:return sorted((d for d in datasets if d.family in ('g','gt')),key=lambda d:d.family=='g')
     if page==M_PAGE:return [d for d in datasets if d.family=='mirt']
     if page==MISSING_PAGE:return [d for d in datasets if d.family=='missing']
     if page==RATER_PAGE:return [d for d in datasets if d.family=='rater']
@@ -148,6 +165,55 @@ def _parameters(spec,k,dims=1):
     return model,params
 
 
+def _g_example(spec,rng):
+    """Scores built from the effects of the design itself, so every component has a known generating variance."""
+    from core.gtheory import _design_plan
+    facets,sizes,copies=_g_layout(spec.design,spec.level)
+    plan=_design_plan(spec.design); multivariate=spec.level==4
+    index=np.indices([sizes[f] for f in facets]+[1 if multivariate else copies]).reshape(len(facets)+1,-1)
+    code=dict(zip(facets,index)); names={}
+    def label(f):
+        if f not in names:
+            own=[f'{f.upper()}{c+1:02d}' for c in code[f]]
+            parents=[label(g) for g in plan['parents'].get(f,()) if not any(g in plan['closure'][h] for h in plan['parents'][f] if h!=g)]
+            names[f]=['_'.join(x) for x in zip(*parents,own)]
+        return names[f]
+    variances={t:{1:.36,2:.49,3:.25}.get(len(t.split(':')),.2) for t in plan['random_terms']}
+    variances['p' if 'p' not in plan['parents'] else ':'.join(f for f in facets if f in plan['closure']['p'])]=4.
+    n=index.shape[1]
+    def scores():
+        total=np.full(n,20.)
+        for t in plan['random_terms']:
+            shape=[sizes[f] for f in t.split(':')]
+            effect=rng.normal(0,np.sqrt(variances[t]),shape)
+            total+=effect[tuple(code[f] for f in t.split(':'))] if t!='p' or not multivariate else 0
+        return total
+    frame=pd.DataFrame({f:label(f) for f in facets})
+    if multivariate:
+        common=rng.normal(0,np.sqrt(2.4),sizes['p']); parts=[]
+        for name in ('Okuma','Yazma','Dinleme'):
+            own=rng.normal(0,np.sqrt(1.6),sizes['p'])
+            parts.append(frame.assign(boyut=name,score=scores()+(common+own)[code['p']]+rng.normal(0,1.,n)))
+        frame=pd.concat(parts,ignore_index=True)
+    else:
+        frame['score']=scores()+rng.normal(0,1.,n)
+    frame['score']=frame.score.round(2)
+    if spec.level==1:
+        frame=frame.drop(index=rng.choice(n,n-spec.n,replace=False)).reset_index(drop=True)
+    form={3:'Geniş (birey × madde)',4:'Çok değişkenli (uzun)'}.get(spec.level,'Uzun')
+    if multivariate:
+        settings={'gt_format':form,'gt_mv_estimator':'mv_anova','gt_mv_design_mv_anova':spec.design,'gt_mv_dimension':'boyut','gt_mv_score':'score',
+                  **{'gt_mv_col_'+f:f for f in facets}}
+    elif spec.level==3:
+        frame=frame.pivot(index='p',columns='i',values='score').rename_axis(columns=None).reset_index()
+        settings={'gt_format':form,'gt_wide_person':'p','gt_wide_items':[c for c in frame.columns if c!='p']}
+    else:
+        settings={'gt_format':form,'gt_design':spec.design,'gt_score':'score',**{'gt_col_'+f:f for f in facets}}
+        if spec.level==2:settings['gt_fixed']=['i']
+    items=settings.get('gt_wide_items') or ['score']
+    return frame,items,settings,{'counts':sizes,'columns':{f:f for f in facets},'generating_variances':{**variances,'residual':1.},'mean':20.}
+
+
 def materialize(dataset_id):
     """Return fresh frames: edits never mutate a cached/shared dataset."""
     return _generate(dataset_id)
@@ -189,6 +255,9 @@ def _generate(dataset_id):
                         counts=counts,scenarios=scenarios,columns={f:f for f in facets},
                         realized_effects={'p':vp.tolist(),'i':vi.tolist(),'r':vr.tolist()},
                         status='LIBRARY TESTED — all 15 G/D examples exercised by regression; NOT CERTIFIED')
+    elif spec.family=='gt':
+        df,items,settings,details=_g_example(spec,rng);group=None;person='p'
+        metadata.update(details)
     elif spec.family=='mfrm':
         # Shipped deterministic fixtures with known generating parameters (examples/mfrm/fixtures.json); long format.
         name=('balanced_3facet','unbalanced_linked','interaction_bias')[spec.level]
@@ -272,7 +341,7 @@ def _generate(dataset_id):
             df=df.astype(float).mask(mask);metadata.update(mechanism='MCAR by independent Bernoulli mask',missing_rate=(.03,.10,.20)[spec.level])
         if model=='NRM':
             settings.update(python_mirt_nominal_labels='A,B,C,D',pmd_labels='A,B,C,D',md_labels='A,B,C,D')
-    if spec.family not in ('g','rater','mfrm'):
+    if spec.family not in ('g','gt','rater','mfrm'):
         df.insert(0,person,[f'O{i+1:04d}' for i in range(len(df))])
         df[group]=np.where(np.arange(len(df))<len(df)//2,'Referans','Odak')
     return {'data':df,'items':items,'id':person,'group':group,'key':key,
@@ -302,7 +371,7 @@ def downloads(bundle):
     if bundle['key']:
         frames['cevap_anahtari']=pd.DataFrame({'madde':list(bundle['key']),'dogru_cevap':list(bundle['key'].values())})
         frames['puanlanmis']=scored(bundle)
-    if bundle['spec'].design=='p x i':
+    if bundle['spec'].design=='p x i' and {'i','score'}<=set(bundle['data']) and not bundle['data'].duplicated(['p','i']).any():
         frames['genis']=bundle['data'].pivot(index='p',columns='i',values='score').reset_index()
     files={}
     for name,frame in frames.items():

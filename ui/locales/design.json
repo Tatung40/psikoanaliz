@@ -140,7 +140,7 @@
     "en": "Item and person parameters for more than one latent dimension."
   },
   "home.equating": {
-    "tr": "Gözlenen puan eşitleme, MTK bağlantılama ve puan eşitleme.",
+    "tr": "Gözlenen puan eşitleme, MTK ile test bağlama ve puan eşitleme.",
     "en": "Observed-score equating, IRT linking and IRT score equating."
   },
   "home.gt": {

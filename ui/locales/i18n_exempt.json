@@ -19,5 +19,6 @@
  "Türkçe": "language name shown in its own language",
  "equateIRT2.5.2 modIRT(var=)/direc/varAB": "R function signature",
  "sınırl": "internal match/join fragment",
- "Σ_{j≤k} λ_{r,i,j}; λ, ω_madde, ω_eşik": "mathematical notation"
+ "Σ_{j≤k} λ_{r,i,j}; λ, ω_madde, ω_eşik": "mathematical notation",
+ "çğıöşüÇĞİÖŞÜ :,": "character map for portable file names"
 }

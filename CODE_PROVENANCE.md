@@ -6,6 +6,7 @@ Baseline: 8d12ff5271dcd248951933308128af29fb05dc7d. Classification describes obs
 | core/generalizability.py | GeneralizIT adapter; centering/scaling, input preparation, output contracts | Compare copied/adapted fragments against exact upstream |
 | scripts/gtheory_reml.R | lme4::lmer API bridge; existing file states no facet implementation copied | Validate source history and external fragments |
 | core/generalizability_advanced.py | G/D calculations, REML bridge and matrix MoM | Trace formulas, citations and source similarity |
+| core/gtheory.py | Linear model for all designs: ANOVA, Henderson I and III, D study, matrix MoM; REML through scripts/gtheory_reml.R (lme4) with a likelihood check and Fisher scoring. Written from the published equations (Brennan, 2001; Searle, Casella & McCulloch, 1992); no upstream source used | Trace formulas, citations and source similarity |
 | core/mfrm.py, scripts/mfrm_tam.R | TAM backend adapter | File-level review and R package notices |
 | core/mirt_r_backend.py and R backend script | R mirt external process | File-level review and R package notices |
 | Python mirt wrappers | External package API plus project analysis logic | Audit all adaptations against tagged source |

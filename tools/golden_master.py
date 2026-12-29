@@ -217,6 +217,8 @@ def generalizability():
     from core import generalizability as g
     out = {}
     for d in ex.available(ex.G_PAGE):
+        if d.family != 'g':  # family 'gt' belongs to core/gtheory.py, which the reference commit does not have
+            continue
         b = ex.materialize(d.id)
         facets = g.DESIGNS[d.design]
         df, counts = g.prepare(b['data'], d.design, {f: f for f in facets}, 'score')

@@ -73,6 +73,7 @@ def test_actual_first_click_kernel_exports_and_numerical_replay(tmp_path):
  import ui.equating_view as V
  at=AppTest.from_file(str(ROOT/"app.py"),default_timeout=180);page="Test Eşitleme: KTK"
  at.session_state["nav_page"]=page;at.run()
+ at.radio(key="eq_source_ctt").set_value("example").run()
  at.selectbox(key="eq_ctt_type_EG").set_value("kernel").run();at.button(key="eq_ctt_run").click().run()
  assert not at.exception,[x.value for x in at.exception]
  entry=at.session_state[V.KEY][page];tab=entry["result"]["tables"]["Puan dönüşüm tablosu"];column="SEE (kernel, analitik EG)"

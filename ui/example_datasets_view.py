@@ -42,7 +42,7 @@ def activate(dataset_id,page):
     state.update(raw_df=E.input_frame(bundle),scored_df=None,item_cols=bundle['items'],
                  id_col=bundle['id'],group_col=bundle['group'],answer_key=bundle['key'],
                  privacy_upload_nonce=nonce,_example_active=dataset_id,_example_metadata=bundle['metadata'])
-    if bundle['spec'].family!='g':
+    if bundle['spec'].family not in ('g','gt'):
         state['scored_df']=E.scored(bundle) if bundle['key'] else bundle['data'].copy()
     observed=set(pd.Series(bundle['data'][bundle['items']].to_numpy().ravel()).dropna().unique())
     state['is_dichotomous']=bool(bundle['key']) or bool(observed) and observed <= {0,1}
@@ -53,7 +53,7 @@ def activate(dataset_id,page):
     destination=page
     if page in ('1. Ana Sayfa','2. Veri Yükleme'):
         family=bundle['spec'].family
-        destination=E.G_PAGE if family=='g' else E.M_PAGE if family=='mirt' else E.MISSING_PAGE if family=='missing' else '3. Puanlama & Veri Hazırlama' if family=='abc' else 'Boyutluluk ve Faktör Analizi' if family=='factor' else 'MTK: Python mirt '+bundle['spec'].model if bundle['spec'].model!='RSM' else 'MTK: RSM'
+        destination=E.G_PAGE if family in ('g','gt') else E.M_PAGE if family=='mirt' else E.MISSING_PAGE if family=='missing' else '3. Puanlama & Veri Hazırlama' if family=='abc' else 'Boyutluluk ve Faktör Analizi' if family=='factor' else 'MTK: Python mirt '+bundle['spec'].model if bundle['spec'].model!='RSM' else 'MTK: RSM'
     if page=='6. Çeldirici Analizi':destination=page
     state['nav_page']=destination
     model=bundle['spec'].model
@@ -73,13 +73,11 @@ def _files(dataset_id):return E.downloads(E.materialize(dataset_id))
 
 def guide(page,bundle=None):
     spec=bundle['spec'] if bundle else E.available(page)[0]
-    if spec.family=='g':
-        text=('Her satır tek birey × madde/puanlayıcı hücresidir; sütunlar seçilen desene göre p, i, r ve sayısal score. '
-              'Her yüzeyde en az iki düzey, tüm hücrelerde tek gözlem ve tam denge gerekir. '
-              'p × (r:i): r maddelere yuvalı; r kimlikleri I1_R1, I2_R1 gibi ebeveynler arasında benzersizdir. '
-              'p × (i:r): i puanlayıcılara yuvalı; I kimlikleri ebeveynle birlikte yazılır. '
-              'Eksik/dengesiz/sabit yüzeyli veri kabul edilmez. Yalnız p × i geniş dosyası güvenli dönüşüm için sunulur. '
-              'D sayıları yuvalı yüzeylerde ebeveyn başınadır; birey sayısı sabittir.')
+    if spec.family in ('g','gt'):
+        text=('Her satır tek bir puandır: birey (p), madde (i), puanlayıcı (r) ve varsa zaman (o) kimlikleri ayrı sütunlarda, puan sayısal bir sütundadır. '
+              'Yuvalanmış düzeylere benzersiz kimlik verin: puanlayıcılar maddelerin içindeyse I01_R01 ve I02_R01 farklı puanlayıcılardır. '
+              'Eksik hücreler için satırı silin veya puanı boş bırakın. Birey × madde verisi geniş biçimde de yüklenebilir: her madde bir sütun. '
+              'Çok değişkenli çözümlemede puanın boyutu ayrı bir sütunda yer alır.')
     elif spec.family=='mirt':
         text=('Her satır benzersiz katılımcı, her M sütunu madde; ogrenci_id kimliktir, grup sütunu madde değildir. '
               'Örnekteki boyut ve modeli otomatik eşlenir; madde-boyut matrisi ekranda düzenlenebilir. '

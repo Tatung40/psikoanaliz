@@ -146,7 +146,7 @@ def test_ui_refusals_and_scope():
     assert any("SEE" in warning and "WITHHELD" in warning for warning in neat["warnings"])
     net = pd.read_csv(EQ / "fixtures/irt_multi.csv")
     r = V.network_compute(net, "İki kategorili 3PL", "stocking-lord", "A", "C", "B")
-    tab = r["tables"]["Bağlantılama ağı"]
+    tab = r["tables"]["Bağlama ağı"]
     assert {"doğrudan", "zincir", "ters zincir"} <= set(tab["Tür"]) and tab["Tür"].str.startswith("ağırlıksız bisektör").any()
     t = r["tables"]["Ters dönüşüm ve yön bağımlılığı"]
     fwd = tab[tab["Tür"] == "zincir"].iloc[0]
@@ -162,6 +162,8 @@ def _app(page):
     at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=300)
     at.session_state["nav_page"] = page
     at.run()
+    key = "ctt" if page.endswith("KTK") else "irt_"+str(page.endswith("Puan Eşitleme"))
+    at.radio(key="eq_source_"+key).set_value("example").run()
     return at
 
 
@@ -182,13 +184,15 @@ def test_actual_ui_exports_cache_and_session_isolation(monkeypatch):
     assert calls == {"fig": 1, "compute": 1} and at.session_state[V.KEY]["Test Eşitleme: KTK"]["bundle"] is b
     text = "\n".join(p.text for p in Document(io.BytesIO(b["docx"])).paragraphs)
     status = entry["result"]["meta"]["Bilimsel durum"]
-    assert status in text and "WITHHELD" in text
+    assert "güven aralığı" in text and "WITHHELD" not in text
     sheets = pd.read_excel(io.BytesIO(b["xlsx"]), sheet_name=None)
-    assert "Kapsam" in sheets and status in sheets["Kapsam"].to_string()
+    assert "Kapsam" in sheets and "NEAT" in sheets["Kapsam"].to_string()
     assert status.encode() in b["manifest"] and b"Puan d" in b["csv"]
     with zipfile.ZipFile(io.BytesIO(b["zip"])) as z:
         assert {"sonuclar.csv", "sonuclar.xlsx", "akademik_rapor.docx", "grafik.png", "manifest.json"} <= set(z.namelist())
     at.slider(key="eq_ctt_w1").set_value(.3).run()  # result-affecting input invalidates
+    assert calls == {"fig": 1, "compute": 1} and V.KEY not in at.session_state
+    at.button(key="eq_ctt_run").click().run()
     assert calls == {"fig": 2, "compute": 2}
     other = _app("Test Eşitleme: KTK")
     assert V.KEY not in other.session_state  # independent session sees nothing
@@ -214,7 +218,8 @@ def _statuses(at):
 @pytest.mark.parametrize("family", ["GRM", "GPCM", "PCM (A=1)", "Karma format (3PL + GPCM)"])
 def test_actual_irt_equating_ui(family):
     at = _app("Test Eşitleme: MTK Puan Eşitleme")
-    at.selectbox(key="eq_irt_family_True").set_value(family).run()
+    from ui.equating_view import FAMILIES
+    at.button(key="eq_model_True_"+FAMILIES[family][1]).click().run()
     at.button(key="eq_irt_run_True").click().run()
     assert not at.exception and not at.error
     assert _statuses(at).startswith("NUMERICALLY CERTIFIED")
@@ -235,13 +240,12 @@ def test_actual_network_and_nrm_ui():
     at.button(key="eq_net_run").click().run()
     assert not at.exception and not at.error and "equateIRT" in _statuses(at)
     at = _app("Test Eşitleme: MTK Bağlantılama")
-    at.selectbox(key="eq_irt_family_False").set_value("NRM (yalnız Haebara bağlantılama)").run()
+    at.button(key="eq_model_False_NRM").click().run()
     at.button(key="eq_irt_run_False").click().run()
     assert not at.exception and not at.error and "EXPERIMENTAL" in _statuses(at)
     assert any("betimsel olarak yorumlanmalıdır" in c.value for c in at.caption)   # uncertified result keeps a short label
     at = _app("Test Eşitleme: MTK Puan Eşitleme")
-    at.selectbox(key="eq_irt_family_True").set_value("NRM (yalnız Haebara bağlantılama)").run()
-    assert any("reddedilir" in e.value for e in at.error)
+    assert "eq_model_True_NRM" not in {b.key for b in at.button}
 
 
 def test_final_cycle_matches_archived_r_reference():
@@ -296,7 +300,7 @@ def test_final_cycle_ui_flows():
     from ui import equating_view as V
     net = pd.read_csv(EQ / "fixtures/irt_multi.csv")
     assert V.simultaneous_compute(net, "İki kategorili 3PL", "irf", "A")["meta"]["Bilimsel durum"].startswith("NUMERICALLY CERTIFIED")
-    assert V.simultaneous_compute(net, "İki kategorili 1PL/Rasch (A=1)", "trf", "B")["meta"]["Bilimsel durum"].startswith("LIMITED")
+    assert V.simultaneous_compute(net.assign(a=1.,c=0.), "İki kategorili 1PL/Rasch (A=1)", "trf", "B")["meta"]["Bilimsel durum"].startswith("LIMITED")
     ne = pd.read_csv(EQ / "fixtures/ctt_neat.csv")
     r = V.ctt_compute(ne, "NEAT", "kernel", "NEAT_CE", .5, None, 20, 20, 8, kernel="logistic")
     assert r["meta"]["Bilimsel durum"].startswith("NUMERICALLY CERTIFIED") and len(r["tables"]["Bant genişlikleri"]) == 4
@@ -306,7 +310,7 @@ def test_final_cycle_ui_flows():
     with pytest.raises(ValueError, match="üç form"): V.poly_chain_compute(g[g.form != "Z"], "GPCM")
     at = _app("Test Eşitleme: MTK Bağlantılama")
     at.checkbox(key="eq_irt_network").check().run()
-    at.radio(key="eq_net_kind").set_value("Eşzamanlı çoklu form (equateMultiple)").run()
+    at.radio(key="eq_net_kind").set_value("all").run()
     at.button(key="eq_sim_run").click().run()
     assert not at.exception and not at.error and "equateMultiple" in _statuses(at)
     assert len(at.get("download_button")) >= 6
@@ -315,7 +319,7 @@ def test_final_cycle_ui_flows():
     at.button(key="eq_ctt_run").click().run()
     assert not at.exception and not at.error and "kequate" in _statuses(at)
     at = _app("Test Eşitleme: MTK Puan Eşitleme")
-    at.selectbox(key="eq_irt_family_True").set_value("GRM").run()
+    at.button(key="eq_model_True_GRM").click().run()
     at.checkbox(key="eq_irt_chain").check().run()
     at.button(key="eq_chain_run").click().run()
     assert not at.exception and not at.error and "zincir" in _statuses(at)
