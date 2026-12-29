@@ -139,6 +139,12 @@ def compare(folder, target=None):
             go(name, key + ' matrix', a[key], b[key], total, tol)
         if a['correlation'] is not None:
             go(name, 'universe-score correlations', a['correlation'], b['correlation'], 1, tol)
+        elif b.get('correlation') is not None:
+            # Keep the frozen numerical comparison, including inadmissible mv3.
+            # The standardised entries are diagnostic only, never correlations for users.
+            u = np.array(a['universe'])
+            assert a['composite'] is None and not a['valid']['universe'] and np.linalg.eigvalsh(u)[0] < 0
+            go(name, 'standardised entries (inadmissible)', u / np.sqrt(np.outer(u.diagonal(), u.diagonal())), b['correlation'], 1, tol)
         go(name, 'dimension coefficients', [v for v in a['g'] + a['phi'] if v is not None], [v for v in b['g'] + b['phi'] if v is not None], 1, tol)
         for key in ('universe', 'relative_error', 'absolute_error', 'g', 'phi'):
             if a['composite'] and key in a['composite']:

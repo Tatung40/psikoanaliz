@@ -1,4 +1,8 @@
 {
+  "ui.gtheory.cost_strata": {
+    "tr": "İç içe katmanlarda farklı düzeylerin toplam maliyeti belirlenemedi.",
+    "en": "The total cost of distinct levels in nested strata could not be determined."
+  },
   "presentation.engine_version": {
     "tr": "Motor sürümü",
     "en": "Engine version"
@@ -18158,5 +18162,133 @@
   "fmt.9b6c96223b1a": {
     "tr": "ANOVA tablosu: {0}",
     "en": "ANOVA table: {0}"
+  },
+  "ui.gtheory.c60356289c6c": {
+    "tr": "Profil aralıkları ayrı en çok olabilirlik (ML) kestirimlerine aittir. REML katsayıları değişmez.",
+    "en": "Profile intervals refer to a separate maximum likelihood (ML) fit. REML coefficients are unchanged."
+  },
+  "ui.gtheory.9cb3b5fa9bf4": {
+    "tr": "REML sınır veya yakınsama denetimi nedeniyle profil aralıkları verilmedi.",
+    "en": "The REML fit was on a boundary or failed a convergence check. Profile intervals are unavailable."
+  },
+  "ui.gtheory.ed41e6b706bb": {
+    "tr": "ML çözümü veya profil sınırları doğrulanamadığı için aralık verilmedi.",
+    "en": "The ML fit or profile limits could not be verified. No interval is reported."
+  },
+  "ui.gtheory.f8eba1aac50a": {
+    "tr": "REML çözümü iyileştirildi. İlk uyumdan profil aralığı aktarılmadı.",
+    "en": "The REML solution was refined. Intervals from the initial fit were omitted."
+  },
+  "ui.gtheory.f71bc68d0f43": {
+    "tr": "ML varyans kestirimi",
+    "en": "ML variance estimate"
+  },
+  "ui.gtheory.87a10056b5a6": {
+    "tr": "ML profil aralıkları",
+    "en": "ML profile intervals"
+  },
+  "ui.gtheory.4d4f5e0b6875": {
+    "tr": "İstenen güven düzeyi",
+    "en": "Requested confidence level"
+  },
+  "ui.gtheory.4cff92e33c0f": {
+    "tr": "Hesaplanan güven düzeyi",
+    "en": "Computed confidence level"
+  },
+  "ui.gtheory.5b9e4c791468": {
+    "tr": "Arama sınırında bulunamadı",
+    "en": "Not found within search range"
+  },
+  "ui.gtheory.0520b19d01db": {
+    "tr": "Ayrı ML profil aralıkları (daha yavaş)",
+    "en": "Separate ML profile intervals (slower)"
+  },
+  "ui.gtheory.54a81492bda3": {
+    "tr": "ANOVA Tablosu",
+    "en": "ANOVA Table"
+  },
+  "ui.gtheory.196cdeda9831": {
+    "tr": "Beklenen Kareler Ortalamaları",
+    "en": "Expected Mean Squares"
+  },
+  "ui.gtheory.a0b22923fa18": {
+    "tr": "G Çalışması Sonuçları",
+    "en": "G Study Results"
+  },
+  "fmt.7c5eaa09d5e3": {
+    "tr": "Evren Puanı Varyansı ve Hata Varyansları ({0})",
+    "en": "Universe Score Variance and Error Variances ({0})"
+  },
+  "fmt.c6b59aca71ff": {
+    "tr": "Karar Çalışması Sonuçları ({0})",
+    "en": "Decision Study Results ({0})"
+  },
+  "ui.gtheory.e9c27278cef5": {
+    "tr": "Her satırda tek yüzey değiştirilir. Arama 1000 düzeyle sınırlıdır.",
+    "en": "Each row varies just one facet. The search covers up to 1000 levels."
+  },
+  "ui.gtheory.5a2fc0b0ff6c": {
+    "tr": "Güvenirlik ve Maliyet Senaryoları",
+    "en": "Reliability and Cost Scenarios"
+  },
+  "ui.gtheory.f00542709690": {
+    "tr": "Gerekli düzeyler",
+    "en": "Required levels"
+  },
+  "ui.gtheory.6413044261bb": {
+    "tr": "En düşük maliyet",
+    "en": "Lowest cost"
+  },
+  "ui.gtheory.c572bba7ba6b": {
+    "tr": "Bütçe içindeki en iyi desen",
+    "en": "Best design within budget"
+  },
+  "ui.gtheory.157a2d59156e": {
+    "tr": "Evren puanı matrisi geçersiz veya bileşik varyans pozitif değil. Bileşik puan katsayıları hesaplanmadı.",
+    "en": "The universe score matrix is invalid or the composite variance is nonpositive. Composite coefficients are unavailable."
+  },
+  "ui.gtheory.cef1d349bd24": {
+    "tr": "Düzeltilmiş pay pozitif olmayan kesme puanlarında Φ(λ) tanımsızdır.",
+    "en": "Φ(λ) is undefined at cuts with a nonpositive adjusted numerator."
+  },
+  "ui.gtheory.d2e2ac739bdf": {
+    "tr": "Aynı metne dönüşen farklı düzey kimlikleri var.",
+    "en": "Different level identifiers have identical text representations."
+  },
+  "ui.gtheory.d46ecfdd2737": {
+    "tr": "Düzey ve birey sayıları pozitif tam sayı olmalıdır.",
+    "en": "Level and person counts must be positive integers."
+  },
+  "ui.gtheory.b1a51108ddaf": {
+    "tr": "Puan ölçeği sayısal hesaplama aralığının dışında.",
+    "en": "The score scale is outside the numerical range."
+  },
+  "ui.gtheory.aad817f37558": {
+    "tr": "Karşılaştırma kapsamı geçersiz.",
+    "en": "Invalid comparison scope."
+  },
+  "ui.gtheory.7ab868d5b7ee": {
+    "tr": "Boyut adları, yüzeyler veya ağırlıklar desenle uyuşmuyor.",
+    "en": "Dimensions, facets or weights do not match the design."
+  },
+  "ui.gtheory.035976253d1c": {
+    "tr": "1000 düzeyde katsayı",
+    "en": "Coefficient at 1000 levels"
+  },
+  "ui.gtheory.d371e32eb721": {
+    "tr": "G — Bileşik puan",
+    "en": "G — Composite score"
+  },
+  "ui.gtheory.430001b81d6d": {
+    "tr": "D — Bileşik puan",
+    "en": "D — Composite score"
+  },
+  "ui.gtheory.546f34b1290b": {
+    "tr": "G — Matris denetimi",
+    "en": "G — Matrix checks"
+  },
+  "ui.gtheory.2aa2680cd015": {
+    "tr": "D — Matris denetimi",
+    "en": "D — Matrix checks"
   }
 }

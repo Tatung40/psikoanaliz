@@ -1,7 +1,7 @@
 name: Library-first structured G-theory design validation
 on:
   pull_request:
-    paths: ['core/generalizability*','scripts/gtheory_reml.R','scripts/install_gtheory_runtime.R','.github/actions/setup-gtheory-runtime/**','ui/generalizability_advanced_view.py','validation/gtheory_designs/**','tests/test_gtheory_designs.py','core/gtheory.py','ui/gtheory_view.py','reports/gtheory_outputs.py','validation/gtheory_rebuild/**','tests/test_gtheory_engine.py','tests/test_generalizability_ui.py','.github/workflows/gtheory-designs.yml']
+    paths: ['core/generalizability*','scripts/gtheory_reml.R','scripts/install_gtheory_runtime.R','.github/actions/setup-gtheory-runtime/**','ui/generalizability_advanced_view.py','validation/gtheory_designs/**','tests/test_gtheory_designs.py','core/gtheory.py','ui/gtheory_view.py','reports/gtheory_outputs.py','validation/gtheory_rebuild/**','validation/gtheory_audit/**','tests/test_gtheory_engine.py','tests/test_generalizability_ui.py','.github/workflows/gtheory-designs.yml']
 permissions: {contents: read}
 env: {PYTHONPATH: '.', OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', MKL_NUM_THREADS: '1'}
 jobs:
@@ -21,12 +21,26 @@ jobs:
           pytest -q tests/test_gtheory_designs.py tests/test_gtheory_advanced_evidence.py tests/test_master_gt_source_amendment.py tests/test_generalizability_ui.py tests/test_gtheory_advanced_ui.py
       - uses: ./.github/actions/setup-gtheory-runtime
         with: {mode: validation}
+      - name: Require both additional registered reference engines
+        env:
+          GITHUB_PAT: ${{ github.token }}
+        run: |
+          Rscript - <<'RS'
+          for (ref in c("cran/VCA@59e700c78df15ca2cd63f741a35378961d53ba0a",
+                        "cran/gtheoryr@3b53991557bfe2046119d37bf028a4647faedc18")) {
+            remotes::install_github(ref, dependencies=NA, upgrade="never")
+            pkg <- sub("@.*", "", sub("^cran/", "", ref))
+            stopifnot(requireNamespace(pkg, quietly=TRUE),
+                      identical(packageDescription(pkg)$RemoteSha, sub(".*@", "", ref)))
+          }
+          stopifnot(packageVersion("VCA")=="1.5.2", packageVersion("gtheoryr")=="0.2.0")
+          RS
       - name: Registered library comparisons, exports and one fresh replay
         run: timeout 600 python validation/gtheory_designs/run.py
       - name: Engine and page with the pinned lme4
         env: {REQUIRE_GT_UI_R: '1'}
         run: |
-          pytest -q tests/test_gtheory_engine.py validation/gtheory_rebuild/reml_checks.py &
+          pytest -q tests/test_gtheory_engine.py validation/gtheory_rebuild/reml_checks.py validation/gtheory_audit/profile_checks.py &
           pytest -q tests/test_generalizability_ui.py tests/test_gtheory_advanced_ui.py -k 'not example' &
           pytest -q tests/test_generalizability_ui.py -k example &
           for job in $(jobs -p); do wait "$job" || failed=1; done; test -z "$failed"
@@ -41,6 +55,7 @@ jobs:
           python validation/gtheory_rebuild/extra.py $out/extra
           Rscript validation/gtheory_rebuild/extra.R $out/extra
           python validation/gtheory_rebuild/extra.py --compare $out/extra $out/EVIDENCE_EXTRA.json
+          python validation/gtheory_audit/check_replay.py "$out"
       - name: Preserve every actual outcome including failures
         if: always()
         uses: actions/upload-artifact@v4
@@ -48,6 +63,8 @@ jobs:
           name: gtheory-designs-evidence
           path: |
             validation-output/gtheory-rebuild/EVIDENCE*.json
+            validation-output/gtheory-rebuild/cases/
+            validation-output/gtheory-rebuild/extra/
             validation-output/gtheory-designs/REPORT.json
             validation-output/gtheory-designs/*/R_RAW.json
             validation-output/gtheory-designs/*/R.log

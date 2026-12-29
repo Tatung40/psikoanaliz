@@ -322,8 +322,76 @@ def test_recorded_evidence_belongs_to_this_engine_and_covers_the_protocol():
     root = Path(__file__).resolve().parents[1]
     folder = root / 'validation/gtheory_rebuild'
     protocol, evidence, extra = (json.loads((folder / f).read_text()) for f in ('PROTOCOL.json', 'EVIDENCE.json', 'EVIDENCE_EXTRA.json'))
-    assert evidence['engine_sha256'] == hashlib.sha256((root / 'core/gtheory.py').read_bytes()).hexdigest(), 'engine changed: repeat the validation'
+    audit = json.loads((root/'validation/gtheory_audit/engine.json').read_text(encoding='utf8'))
+    engine = (root/'core/gtheory.py').read_bytes()
+    assert hashlib.sha256(engine).hexdigest() == audit['current'], 'engine changed: repeat the validation'
+    lines = engine.decode().splitlines(True)
+    for edit in reversed(audit['reverse']):
+        i = edit['at']
+        after = edit['new'].splitlines(True)
+        assert lines[i:i+len(after)] == after
+        lines[i:i+len(after)] = edit['old'].splitlines(True)
+    assert evidence['engine_sha256'] == audit['parent'] == hashlib.sha256(''.join(lines).encode()).hexdigest()
     assert evidence['unexplained'] == 0 and extra['failures'] == 0
     assert {(r['design'], r['estimator']) for r in evidence['matrix']} == {(d, e) for d in protocol['designs'] for e in (G.ANOVA, G.REML)}
     assert set(protocol['designs']) == set(G.DESIGNS)
     assert all(p['engine_loglik'] > p['lme4_loglik'] for p in evidence['explained'])
+
+@pytest.mark.parametrize("level",[0., .5, 1., np.nan, np.inf, True, "90"])
+def test_unsupported_level(level):
+    with pytest.raises(G.GTheoryError):
+        fit(data("p x i"),"p x i",level=level)
+
+
+def test_profile_identity_and_level():
+    plan = G.design_plan("p x i")
+    c = plan["components"]
+    d = dict(profile_level=.90, profile_variance=dict.fromkeys(c,2.))
+    limits = pd.DataFrame(dict(source=c, lower=[1.,.8,.5], upper=[3.,3.,4.]))
+    assert G._checked_profile(d, limits, plan, .95, 4.) is None
+    assert G._checked_profile(d, limits.iloc[1:], plan, .9, 4.) is None
+    assert G._checked_profile(d, limits.assign(lower=2.1), plan, .9, 4.) is None
+    good = G._checked_profile(d, limits.iloc[::-1], plan, .9, 4.)
+    np.testing.assert_allclose(good.lower, [4.,3.2,2.])
+
+
+def test_inadmissible_correlation_and_zero_weight_contrast():
+    x = data("p x i")
+    z = .75*(x.i-1.5)*(x.p-2)
+    def pair(sign):
+        return pd.concat([x.assign(score=x.p+z,dim="A"),x.assign(score=x.p+sign*z,dim="B")])
+    def mv(sign,**kw):
+        return G.multivariate(pair(sign),"p x i",dict(p="p",i="i"),"score","dim",**kw)
+    r=mv(-1)
+    assert np.linalg.det(r["universe"])<0
+    assert r["correlation"] is None and r["composite"] is None
+    s=mv(1,weights={"A":1,"B":-1})
+    assert s["valid"]["universe"] and s["composite"] is None
+    with pytest.raises(G.GTheoryError):
+        mv(1,sizes={"A":{"i":1.7},"B":{"i":1.7}})
+
+
+def test_no_truncation_of_d_study_counts_or_nonfinite_costs():
+    r=fit(data("p x i"),"p x i")
+    for v in [True, -1., 0., np.nan, 1.7]:
+        with pytest.raises(G.GTheoryError):
+            G.d_study(r,"ANOVA",{"i":[v]})
+        with pytest.raises(G.GTheoryError):
+            G.optimize(r,"ANOVA",{"i":[2]},persons=v)
+
+
+def test_costs_across_strata_and_nested_person_ids():
+    d = data("(p:i) x r", 3)
+    r = fit(d,"(p:i) x r")
+    cost = G.optimize(r,"ANOVA",{"r":[2]},persons=20,level_costs={"p":3,"i":4,"r":5})["candidates"]
+    assert cost.cost.iloc[0] == 40+20*3+4*4+2*5
+
+
+def test_same_terms_and_estimates_after_equivalent_ordering():
+    design = "p x i x r x o"
+    d = data(design, 7)
+    new = {**G.DESIGNS[design], "facets":list("roip")}
+    a = fit(d,design)
+    b = G.analyze(d.iloc[::-1],new,{f:f for f in "roip"},"score",estimators=("ANOVA",))
+    assert a["plan"]["components"]==b["plan"]["components"]
+    np.testing.assert_allclose(a["estimates"]["ANOVA"]["table"].raw, b["estimates"]["ANOVA"]["table"].raw,atol=1e-9)

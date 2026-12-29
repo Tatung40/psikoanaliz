@@ -133,6 +133,8 @@ def error_structure(plan, scope='within'):
 
 def _error_structure(plan, scope='within'):
     person, fixed = set(plan['closure']['p']), set(plan['fixed'])
+    if scope not in ('within', 'across'):
+        raise GTheoryError('Karşılaştırma kapsamı geçersiz.')
     if scope == 'across' and not plan['strata']:
         raise GTheoryError('Bireyler bir yüzeyin içinde yuvalanmadıkça katmanlar arası karşılaştırma tanımlı değildir.')
     if scope == 'across' and set(plan['strata']) & fixed:
@@ -195,6 +197,8 @@ def prepare(data, plan, columns, score):
     for f in facets:
         frame[f], levels = pd.factorize(raw[f], sort=False)
         labels[f] = [str(x) for x in levels]
+        if len(set(labels[f])) != len(levels):
+            raise GTheoryError('Aynı metne dönüşen farklı düzey kimlikleri var.')
         if len(levels) < 2:
             raise GTheoryError(f'{f} yüzeyinde en az iki düzey gereklidir.')
     # A nested level is identified inside its parents, so labels may repeat between parents.
@@ -238,6 +242,8 @@ def prepare(data, plan, columns, score):
     balanced = bool(equal and len(set(size)) == 1 and round(expected) == len(size)
                     and all(abs(sizes[f] - round(sizes[f])) < 1e-12 for f in facets))
     centre, scale = float(raw.score.mean()), float(raw.score.std(ddof=0))
+    if not np.isfinite(scale) or scale <= 0 or not np.isfinite(centre):
+        raise GTheoryError('Puan ölçeği sayısal hesaplama aralığının dışında.')
     y = (raw.score.to_numpy(float) - centre) / scale
     return dict(frame=frame, y=y, cells=cells, full=full, centre=centre, scale=scale, sizes=sizes, levels=levels,
                 balanced=balanced, missing=missing, notes=notes, labels=labels, observations=len(raw))
@@ -464,8 +470,6 @@ def _moments(prep, plan, method, level):
     coefficients = pd.DataFrame([[*(k[t] / df[t]), 1.] if df[t] > 0 else [np.nan] * len(rows) for t in display],
                                 index=anova.index, columns=names)
     coefficients = coefficients.mask(np.abs(coefficients) < 1e-10, 0.)
-    if prep['balanced']:
-        coefficients = coefficients.round(6)
     anova['ems'] = [_ems_text(plan, t, coefficients.loc[t]) for t in anova.index]
     anova.loc['total'] = ['Toplam', int(prep['observations'] - 1), float(prep['y'] @ prep['y']) * scale, np.nan, '']
     anova['df'] = anova['df'].astype(int)
@@ -598,7 +602,7 @@ def _reml(prep, plan, level, profile):
         frame.assign(score=prep['y']).to_csv(folder / 'data.csv', index=False)
         try:
             run = subprocess.run([rscript, str(ROOT / 'scripts/gtheory_reml.R'), str(folder / 'data.csv'),
-                                  'json:' + json.dumps(bridge), str(folder), 'profile' if profile else 'none'],
+                                  'json:' + json.dumps(bridge), str(folder), 'profile' if profile else 'none', repr(float(level))],
                                  capture_output=True, text=True, timeout=180)
         except subprocess.TimeoutExpired as exc:
             raise GTheoryError('REML kestirimi 180 saniyede tamamlanmadı.') from exc
@@ -611,8 +615,11 @@ def _reml(prep, plan, level, profile):
     values = variance.to_numpy(float)
     if not np.isfinite(values).all() or values.min() < 0 or values[-1] <= 0:
         raise GTheoryError('REML geçerli varyans bileşeni üretmedi.')
+    # Preserve the likelihood offset of lme4's original fixed-effect coding.
+    original = _restricted_state(prep, plan, values) if ((values > 0) & (values < 1e-10)).any() else None
     values = np.where(values < 1e-10, 0., values)
     state = _restricted_state(prep, plan, values)
+    first = (original or state or {}).get('loglik')
     if state is not None:                   # a numerically zero component with a negative score lies on the boundary
         tiny = (values > 0) & (values < 1e-6) & (state['score'] < 0)
         if tiny.any():
@@ -620,12 +627,11 @@ def _reml(prep, plan, level, profile):
             state = _restricted_state(prep, plan, values)
     steps = 0
     if state is not None:
-        first = state['loglik']
         decrement, blocked, curvature = _optimum(state, values)
         if decrement > NEWTON_LIMIT or blocked.any() or not curvature:
             values, state, steps = _finish(prep, plan, values)
             decrement, blocked, curvature = _optimum(state, values)
-            info['logLik'] += state['loglik'] - first
+        info['logLik'] += state['loglik'] - first
     zero = values == 0
     scale = prep['scale'] ** 2
     table = pd.DataFrame(dict(raw=values * scale, used=values * scale), index=plan['components'])
@@ -646,16 +652,42 @@ def _reml(prep, plan, level, profile):
         raise GTheoryError('REML çözümü yakınsama ölçütünü karşılamadı; bu büyüklükte bağımsız denetim yapılamadı.')
     else:
         covariance, mean = None, None
-    if len(limits):
-        limits = limits.set_index('source').reindex(table.index)
-        table['lower'], table['upper'] = limits.lower * scale, limits.upper * scale
-        table['interval'] = 'profile'
+    profile_table, profile_status = None, 'off'
+    if profile:
+        profile_status = info.get('profile_status', 'ML_gate')
+        if not info['converged'] or info['singular'] or not info['hessian_pd'] or zero.any():
+            profile_status = 'REML_gate'
+        elif steps or not np.array_equal(values, variance.to_numpy(float)):
+            profile_status = 'refined'
+        elif profile_status == 'ML':
+            profile_table = _checked_profile(info, limits, plan, level, scale)
+            if profile_table is None:
+                profile_status = 'ML_gate'
     shift = -(prep['observations'] - (state or info).get('rank', info['fixed_rank'])) * np.log(prep['scale'])
-    diagnostics = dict(converged=True, optimizer_messages=[str(m) for m in info.get('messages') or []], **check,
+    diagnostics = dict(converged=True, r_converged=info['converged'], r_singular=info['singular'], optimizer_messages=[str(m) for m in info.get('messages') or []], **check,
                        loglik=info['logLik'] + shift, mean=None if plan['fixed_terms'] or mean is None else mean[0],
                        mean_variance=None if plan['fixed_terms'] or mean is None else mean[1],
                        formula=info['formula'], versions={k: v for k, v in info['versions'].items() if isinstance(v, str)})
-    return dict(table=table, covariance=covariance, diagnostics=diagnostics)
+    diagnostics.update(profile_requested=float(level) if profile else None, profile_status=profile_status,
+                       profile_level=info.get('profile_level') if profile_table is not None else None)
+    return dict(table=table, covariance=covariance, diagnostics=diagnostics, ml_profile=profile_table)
+
+
+def _checked_profile(info, limits, plan, level, scale):
+    # Verify the actual level, component identities and ML centres before displaying any limits.
+    terms = plan['components']
+    centres = info.get('profile_variance', {})
+    if (info.get('profile_level') != level or set(centres) != set(terms) or
+            len(limits) != len(terms) or set(limits.source) != set(terms)):
+        return None
+    out = limits.set_index('source').loc[terms, ['lower', 'upper']].copy()
+    out.insert(0, 'ml', pd.Series(centres))
+    out *= scale
+    if (not np.isfinite(out.to_numpy()).all() or (out.lower < 0).any() or (out.ml <= 0).any()
+            or (out.lower > out.ml).any() or (out.ml > out.upper).any()):
+        return None
+    out.insert(0, 'source', [plan['labels'][t] for t in terms])
+    return out
 
 
 # ------------------------------------------------------------------ coefficients
@@ -665,8 +697,8 @@ def coefficients(components, plan, sizes, scope='within'):
     needed = {f for t in role for f in _facets(plan, t)} - set(plan['closure']['p'])
     if needed - set(sizes):
         raise GTheoryError('Her yüzey için karar çalışması büyüklüğü gerekir.')
-    if any(not np.isfinite(sizes[f]) or sizes[f] <= 0 for f in needed):
-        raise GTheoryError('Yüzey büyüklükleri pozitif olmalıdır.')
+    for f in needed:
+        _count(sizes[f])
     share = {t: float(components[t]) / _divisor(plan, t, sizes) for t in role}
     if any(not np.isfinite(v) or v < 0 for v in share.values()):
         raise GTheoryError('Varyans bileşenleri negatif veya geçersiz.')
@@ -692,12 +724,18 @@ def _gradient(plan, sizes, scope, values):
     return np.array(g), np.array(phi)
 
 
+def _check_level(level):
+    if not isinstance(level, (int, float, np.floating)) or not .5 < level < 1:
+        raise GTheoryError('Güven düzeyi 0.50 ile 1 arasında olmalıdır.')
+
+
 def exact_g_interval(moments, plan, sizes, scope='within', level=.95):
     """F-based interval for the generalizability coefficient, or None.
 
     Exact under normality when E(MS_1) = E(MS_2) + c * universe variance and the relative error variance is
     d * E(MS_2): the ratio of the two mean squares then determines the coefficient.
     """
+    _check_level(level)
     if moments['method'] != CLASSICAL:
         return None
     role = error_structure(plan, scope)
@@ -760,13 +798,12 @@ def analyze(data, design, columns, score, estimators=(ANOVA, REML), moment_metho
     """G study. Each estimator is computed and reported separately; none replaces another."""
     if not estimators or set(estimators) - {ANOVA, REML} or moment_method not in (HENDERSON1, HENDERSON3):
         raise GTheoryError('Geçersiz kestirim yöntemi.')
-    if not .5 < level < 1:
-        raise GTheoryError('Güven düzeyi 0.50 ile 1 arasında olmalıdır.')
+    _check_level(level)
     plan = design_plan(design, fixed, replicated)
     try:
         error_structure(plan, scope)
     except GTheoryError as exc:
-        if scope == 'across':
+        if scope != 'within':
             raise
         plan['coefficient_reason'] = str(exc)
     prep = prepare(data, plan, columns, score)
@@ -788,7 +825,8 @@ def analyze(data, design, columns, score, estimators=(ANOVA, REML), moment_metho
                 observations=prep['observations'], missing=prep['missing'], notes=prep['notes'], mean=prep['centre'],
                 cells=int(prep['full'].max()) + 1, scope=scope, level=level,
                 settings=dict(design=plan['name'], columns=dict(columns), score=score, estimators=list(estimates),
-                              moment_method=moment_method, fixed=plan['fixed'], replicated=plan['replicated']))
+                              moment_method=moment_method, fixed=plan['fixed'], replicated=plan['replicated'],
+                              profile=bool(profile), level=float(level), scope=scope))
 
 
 # ------------------------------------------------------------------ D studies
@@ -808,13 +846,19 @@ def _decision_facets(plan):
     return [f for f in plan['facets'] if f not in person and f not in plan['fixed']] + (['rep'] if plan['replicated'] else [])
 
 
+def _count(v):
+    if isinstance(v, (bool, np.bool_)) or not isinstance(v, (int, float, np.integer, np.floating)) or not np.isfinite(v) or v < 1 or int(v) != v:
+        raise GTheoryError('Düzey ve birey sayıları pozitif tam sayı olmalıdır.')
+    return int(v)
+
+
 def _grid(result, scenarios):
     free = decision_facets(result['plan'])
     if set(scenarios) - set(free):
         raise GTheoryError('Yalnız rastgele yüzeylerin büyüklüğü değiştirilebilir.')
     choices = []
     for f in free:
-        values = [int(v) for v in scenarios.get(f, [result['sizes'][f]])]
+        values = [_count(v) for v in scenarios.get(f, [result['sizes'][f]])]
         if not values or min(values) < 1 or max(values) > 10_000:
             raise GTheoryError('Senaryo değerleri 1 ile 10000 arasında tam sayı olmalıdır.')
         choices.append(sorted(set(values)))
@@ -848,11 +892,23 @@ def d_study(result, estimator, scenarios):
     return _evaluate(result, estimator, _grid(result, scenarios))
 
 
-def _distinct(plan, facet, grid, persons):
+def _distinct(plan, facet, grid, persons, counts):
     """Distinct levels of a facet in the whole study (nested levels are counted in every parent)."""
-    total = np.ones(len(grid))
-    for f in plan['closure'][facet]:
-        total = total * (persons if f == 'p' else grid[f].to_numpy(float) if f in grid else 1.)
+    closure = set(plan['closure'][facet])
+    # Persons are the total across strata. A separate facet nested only
+    # in strata must instead be charged once inside each observed stratum.
+    shared = closure & set(plan['strata'])
+    if 'p' in closure:
+        total = np.full(len(grid), persons, dtype=float)
+    elif shared:
+        parents = [f for f in shared if not any(f != g and f in plan['closure'][g] for g in shared)]
+        if len(parents) != 1:
+            raise GTheoryError('İç içe katmanlarda farklı düzeylerin toplam maliyeti belirlenemedi.')
+        total = np.full(len(grid), counts[parents[0]], dtype=float)
+    else:
+        total = np.ones(len(grid))
+    for f in closure - set(plan['closure']['p']):
+        total *= grid[f].to_numpy(float)
     return total
 
 
@@ -863,6 +919,7 @@ def optimize(result, estimator, scenarios, target=.80, criterion='g', budget=Non
     """
     if criterion not in ('g', 'phi') or not 0 < target < 1:
         raise GTheoryError('Hedef katsayı 0 ile 1 arasında olmalıdır.')
+    persons = _count(persons)
     plan, level_costs = result['plan'], dict(level_costs or {})
     numbers = [observation_cost, *level_costs.values(), *([budget] if budget is not None else [])]
     if any(not np.isfinite(v) or v < 0 for v in numbers) or persons < 1:
@@ -876,7 +933,7 @@ def optimize(result, estimator, scenarios, target=.80, criterion='g', budget=Non
     for f, value in level_costs.items():
         if f not in plan['facets']:
             raise GTheoryError('Maliyet tanımlanan yüzey desende yok.')
-        cost = cost + value * _distinct(plan, f, table, float(persons))
+        cost = cost + value * _distinct(plan, f, table, float(persons), result['counts'].set_index('facet').levels)
     table = table.assign(observations=persons * per_person, cost=cost)
     free = decision_facets(plan)
     met = table[table[criterion] >= target - 1e-12]
@@ -914,7 +971,9 @@ def phi_lambda(result, estimator, cuts, sizes=None):
     if plan['strata'] or plan['fixed']:
         raise GTheoryError('Kesme puanı katsayısı yalnız bireylerin yuvalanmadığı ve bütün yüzeylerin rastgele olduğu '
                            'desenlerde sunulur.')
-    values = coefficients(estimate['table'].used, plan, {**result['sizes'], **(sizes or {})}, result['scope'])
+    if set(sizes or {}) - set(decision_facets(plan)):
+        raise GTheoryError('Yalnız rastgele yüzeylerin büyüklüğü değiştirilebilir.')
+    values = coefficients(estimate['table'].used, plan, {**result['sizes'], **{k: _count(v) for k, v in (sizes or {}).items()}}, result['scope'])
     if estimator == REML:
         mean, variance = estimate['diagnostics']['mean'], estimate['diagnostics']['mean_variance']
         if mean is None:
@@ -966,6 +1025,8 @@ def multivariate(data, design, columns, score, dimension, independent=(), weight
     if data[dimension].isna().any():
         raise GTheoryError('Boyut sütununda boş değer var.')
     names = list(dict.fromkeys(data[dimension].astype(str)))
+    if data[dimension].nunique() != len(names):
+        raise GTheoryError('Aynı metne dönüşen farklı düzey kimlikleri var.')
     if not 2 <= len(names) <= 10:
         raise GTheoryError('İki ile on arasında boyut gerekir.')
     linked = [f for f in plan['facets'] if f not in independent]
@@ -1026,8 +1087,11 @@ def multivariate(data, design, columns, score, dimension, independent=(), weight
             matrix[negative, :] = matrix[:, negative] = 0.
         used[t] = matrix
     base = {n: _baseline(prepared[n], plan) for n in names}
+    if (set(sizes or {}) - set(names) or (weights is not None and set(weights) != set(names))
+            or any(set(v) - set(base[n]) for n,v in (sizes or {}).items())):
+        raise GTheoryError('Boyut adları, yüzeyler veya ağırlıklar desenle uyuşmuyor.')
     for n in names:
-        base[n].update({f: int(v) for f, v in ((sizes or {}).get(n) or {}).items()})
+        base[n].update({f: _count(v) for f, v in ((sizes or {}).get(n) or {}).items()})
     for f in linked:
         if f != 'p' and len({base[n][f] for n in names}) > 1:
             raise GTheoryError('Ortak yüzeylerin büyüklüğü bütün boyutlarda aynı olmalıdır.')
@@ -1056,16 +1120,22 @@ def multivariate(data, design, columns, score, dimension, independent=(), weight
     valid = {k: _psd(m) or not np.any(m) for k, m in (('universe', universe), ('relative', relative), ('absolute', absolute))}
     valid['universe'] = valid['universe'] and bool(np.all(np.diag(universe) > 0))
     correlation = None
-    if np.all(np.diag(universe) > 0):
-        correlation = universe / np.sqrt(np.outer(np.diag(universe), np.diag(universe)))
+    if valid['universe']:
+        candidate = universe / np.sqrt(np.outer(np.diag(universe), np.diag(universe)))
+        if np.isfinite(candidate).all() and (np.abs(candidate) <= 1).all():
+            correlation = candidate
     composite = None
-    if valid['universe'] and w @ universe @ w > 0:
-        u = float(w @ universe @ w)
+    u = float(w @ universe @ w)
+    # Two length-k dot products. A positive floating-point remainder smaller
+    # than their forward roundoff bound cannot identify a nonzero composite.
+    steps = 2 * len(w) * np.finfo(float).eps
+    error = (steps / (1 - steps)) * (abs(w) @ abs(universe) @ abs(w))
+    if valid['universe'] and np.isfinite(u) and u > error:
         composite = dict(universe=u, share=(w * (universe @ w) / u).tolist())
-        if valid['relative']:
+        if valid['relative'] and np.isfinite(w @ relative @ w) and w @ relative @ w >= 0:
             r = float(w @ relative @ w)
             composite.update(relative_error=r, relative_sem=float(np.sqrt(r)), g=u / (u + r))
-        if valid['absolute']:
+        if valid['absolute'] and np.isfinite(w @ absolute @ w) and w @ absolute @ w >= 0:
             a = float(w @ absolute @ w)
             composite.update(absolute_error=a, absolute_sem=float(np.sqrt(a)), phi=u / (u + a))
     frame = lambda m: pd.DataFrame(m, index=names, columns=names)

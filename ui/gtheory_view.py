@@ -234,7 +234,7 @@ def _estimation_step():
     left, right = st.columns([1, 2])
     moment = right.radio('Dengesiz veride ANOVA yöntemi', list(MOMENTS), format_func=MOMENTS.__getitem__, key='gt_moment', horizontal=True)
     level = left.selectbox('Güven düzeyi (%)', [.90, .95, .99], index=1, format_func=lambda v: f'{100 * v:g}', key='gt_level')
-    profile = right.checkbox('REML bileşenleri için profil olabilirlik aralıkları (daha yavaş)', key='gt_profile')
+    profile = G.REML in estimators and right.checkbox('Ayrı ML profil aralıkları (daha yavaş)', key='gt_profile')
     return tuple(estimators), moment, float(level), bool(profile)
 
 
@@ -250,7 +250,7 @@ def _notes(result):
         _note(f'{note["facet"]} etiketleri farklı {", ".join(note["parents"])} düzeylerinde yineleniyor; '
              'seçilen desene göre bunlar farklı düzeyler sayıldı.')
     for name, reason in result['refused'].items():
-        st.warning(essential(f'{name}: {reason}'))
+        _note(f'{name}: {reason}')
     if plan['fixed']:
         _note(f'Sabit yüzey: {", ".join(plan["fixed"])}. Sonuçlar yalnız çözümlenen düzeylere genellenir.')
 
@@ -259,7 +259,9 @@ def _g_study(result, columns):
     _table('Veri yapısı', O.structure_table(result, columns), numeric=('Düzey sayısı', 'Birey başına düzey'))
     a = result['estimates'].get(G.ANOVA)
     if a:
-        _table('ANOVA tablosu', O.anova_table(a), numeric=('Kareler toplamı', O.DF, 'Kareler ortalaması'))
+        _table('ANOVA Tablosu', O.anova_table(a), numeric=('Kareler toplamı', O.DF, 'Kareler ortalaması'))
+        ems = a['ems'].rename(columns=result['plan']['labels'], index=result['plan']['labels'])
+        _table('Beklenen Kareler Ortalamaları', ems.add_prefix('σ²(').rename(columns=lambda c: c + ')').rename_axis(O.SOURCE).reset_index())
         if a['method'] == G.HENDERSON1:
             _say('Henderson I kareler toplamları hücre toplamlarından hesaplanır; dengesiz veride negatif olabilir ve F testi oluşturmaz.')
         elif a['method'] == G.HENDERSON3:
@@ -289,15 +291,17 @@ def _components(result):
             _say('ANOVA aralıkları: bütün bileşenler için Satterthwaite yaklaşımı.')
         _say('Standart hatalar ve aralıklar normal dağılım varsayar; düzey sayısı azken kapsama oranları nominal düzeyden sapabilir.')
     r = result['estimates'].get(G.REML)
-    if r is not None and 'lower' in r['table']:
-        _say('REML aralıkları profil olabilirlikten elde edildi.')
+    if r and r['diagnostics']['profile_requested'] is not None:
+        _note(O.PROFILE_MESSAGES[r['diagnostics']['profile_status']])
+        if r['ml_profile'] is not None:
+            _table('ML profil aralıkları', O.profile_table(r))
     _table('Kestirim tanılaması', O.diagnostics_table(result), numeric=())
 
 
 def _coefficients(result, estimator, role, target):
     table = O.coefficient_table(result)
     if table is None:
-        st.warning(essential(result['plan'].get('coefficient_reason') or next(iter(result['estimates'].values()))['reason']))
+        _note(result['plan'].get('coefficient_reason') or next(iter(result['estimates'].values()))['reason'])
         return False
     estimate = result['estimates'][estimator]
     if estimate['coefficients']:
@@ -305,9 +309,11 @@ def _coefficients(result, estimator, role, target):
         for slot, (label, value) in zip(st.columns(4), (('Eρ²', f'{c["g"]:.3f}'), ('Φ', f'{c["phi"]:.3f}'),
                                                         ('Bağıl SEM', O.number(c['relative_sem'], 3)), ('Mutlak SEM', O.number(c['absolute_sem'], 3)))):
             slot.metric(f'{label} · {estimator}', value)
-    _table('Ölçme hataları ve güvenirlik katsayıları', table)
+    _table('G Çalışması Sonuçları', table)
+    if not estimate['coefficients']:
+        _note(estimate['reason'])
     if role:
-        _table(f'Hata varyansının kaynakları ({estimator})', O.budget_table(result, estimator, role),
+        _table(f'Evren Puanı Varyansı ve Hata Varyansları ({estimator})', O.budget_table(result, estimator, role),
                numeric=('Bölen', 'Ortalama puana katkı', 'Bağıl hatadaki pay (%)', 'Mutlak hatadaki pay (%)'))
         for line in O.interpretation(result, estimator, target, role):
             _note(line, result=True)
@@ -325,6 +331,8 @@ def _cut_scores(result, estimator):
     except ValueError as exc:
         st.warning(essential(str(exc) if isinstance(exc, G.GTheoryError) else 'Kesme puanlarını sayı olarak yazın.'))
         return None
+    if frame.phi_lambda.isna().any():
+        _note('Düzeltilmiş pay pozitif olmayan kesme puanlarında Φ(λ) tanımsızdır.')
     _table(f'Kesme puanına göre güvenirlik Φ(λ) ({estimator})', pd.DataFrame({
         'Kesme puanı (λ)': O._column(frame.cut), 'Ortalama': O._column(frame['mean']), 'Φ(λ)': O._column(frame.phi_lambda, 4)}))
     return frame
@@ -344,15 +352,15 @@ def _decision(result, estimator, design, target):
     shown = O.decision_table(frame, free)
     if len(shown) > 500:
         _say(f'Tabloda ilk 500 senaryo gösteriliyor; {len(shown)} senaryonun tamamı Excel ve CSV dosyalarındadır.')
-    _table(f'Karar çalışması senaryoları ({estimator})', shown.head(500))
+    _table(f'Karar Çalışması Sonuçları ({estimator})', shown.head(500))
     criterion = st.radio('Hedefin uygulanacağı katsayı', ['g', 'phi'], format_func={'g': 'Eρ²', 'phi': 'Φ'}.__getitem__, horizontal=True, key='gt_criterion')
     needed = G.required_sizes(result, estimator, target, criterion)
     _table(f'Hedef güvenirlik için gerekli düzey sayısı ({estimator})', O.required_table(needed, criterion),
            numeric=[c for c in O.required_table(needed, criterion).columns[1:]])
-    _say('Her satırda yalnız o yüzeyin düzey sayısı değiştirilir. "Ulaşılamaz", diğer yüzeylerin hatası hedefe izin vermiyor demektir.')
+    _say('Her satırda tek yüzey değiştirilir. Arama 1000 düzeyle sınırlıdır.')
     persons = int(result['counts'].set_index('facet').levels['p'])
     with st.container(border=True):
-        st.markdown('**Maliyet ve en iyi desen**')
+        st.markdown('**Güvenirlik ve Maliyet Senaryoları**')
         cells = st.columns(3)
         people = cells[0].number_input('Birey sayısı', 1, 1_000_000, persons, key='gt_cost_persons')
         each = cells[1].number_input('Gözlem başına maliyet', 0., value=1., key='gt_cost_observation')
@@ -375,7 +383,14 @@ def _decision(result, estimator, design, target):
             else:
                 _say(f'Denenen {len(frame)} senaryonun hiçbiri bütçeye sığmıyor.')
     tables = {'D çalışması': frame, 'Maliyet': best['candidates'], 'En küçük desenler': best['minimal'].reset_index(drop=True)}
-    return tables, dict(frame=frame, free=free, scenarios=scenarios)
+    tables['Gerekli düzeyler'] = needed.rename(columns={'facet':'Yüzey','current':'Mevcut düzey','required':'Gerekli en az düzey',
+                                                        'coefficient':'Eρ²' if criterion=='g' else 'Φ','largest':'1000 düzeyde katsayı'})
+    tables['En düşük maliyet'] = best['cheapest']
+    if best['within_budget'] is not None:
+        tables['Bütçe içindeki en iyi desen'] = best['within_budget']
+    return tables, dict(frame=frame, free=free, scenarios=scenarios,
+                        search=dict(target=target, criterion=criterion, persons=people, observation_cost=each,
+                                    level_costs=costs, budget=budget or None))
 
 
 def _figures(result, decision, target):
@@ -403,7 +418,7 @@ def _figures(result, decision, target):
     return figures
 
 
-def _reports(result, source, columns, score, tables, figures, scenarios, estimator):
+def _reports(result, source, columns, score, tables, figures, scenarios, estimator, search=None):
     english = locale() == 'en'
     base, code = ('generalizability', 'analysis.R') if english else ('genellenebilirlik', 'cozumleme.R')
     counts = result['counts'].set_index('facet')
@@ -416,7 +431,9 @@ def _reports(result, source, columns, score, tables, figures, scenarios, estimat
     pictures = {name: _png(build()) for name, build in figures.items()}
     workbook = _xlsx(tables)
     csv = {name: _safe(frame).to_csv(index=False).encode('utf-8-sig') for name, frame in tables.items()}
-    settings = dict(result['settings'], scope=result['scope'], level=result['level'], sizes=result['sizes'], scenarios=scenarios,
+    diag = result['estimates'].get(G.REML, {}).get('diagnostics', {})
+    settings = dict(result['settings'], profile_status=diag.get('profile_status'), profile_level=diag.get('profile_level'),
+                    search=search, refused=result['refused'], scope=result['scope'], level=result['level'], sizes=result['sizes'], scenarios=scenarios,
                     decision_estimator=estimator, versions=result['estimates'].get(G.REML, {}).get('diagnostics', {}).get('versions'))
     bundle = {**_localized({(k, '.csv'): v for k, v in csv.items()} | {(k, '.png'): v for k, v in pictures.items()}),
               base + '.xlsx': export_bytes(workbook, base + '.xlsx'), code: script.encode('utf-8'),
@@ -477,7 +494,7 @@ def _show(result, source, columns, score, design):
         figures = _figures(result, decision, target)
     with tabs[5]:
         scenarios = decision['scenarios'] if decision else {f: [result['sizes'][f]] for f in G._decision_facets(result['plan'])}
-        _reports(result, source, columns, score, O.full_tables(result, columns, decisions), figures, scenarios, estimator)
+        _reports(result, source, columns, score, O.full_tables(result, columns, decisions), figures, scenarios, estimator, decision and decision['search'])
 
 
 # ------------------------------------------------------------------ multivariate
@@ -514,7 +531,7 @@ def _multivariate(data, run=False):
         if method == MV_ANOVA and 2 <= len(names):
             st.markdown('Bileşik puan ağırlıkları')
             for slot, name in zip(st.columns(len(names)), names):
-                weights[name] = slot.number_input(name, value=round(1 / len(names), 4), key='gt_mv_w_' + name, format='%.4f')
+                weights[name] = slot.number_input(name, value=1 / len(names), key='gt_mv_w_' + name, format='%.4f')
     _reset(fingerprint(data, (method, design, columns, dimension, score, independent, weights)), 'gt_mv_result')
     if st.button('Çok değişkenli G çalışmasını çalıştır', type='primary', key='gt_mv_run') or run:
         st.session_state.pop('gt_mv_result', None)
@@ -588,7 +605,8 @@ def _multivariate_results(result, data, columns, score, dimension):
     with tabs[0]:
         for n in names:
             _table(f'ANOVA tablosu: {n}', O.anova_table({'anova': result['anova'][n]}), numeric=('Kareler toplamı', O.DF, 'Kareler ortalaması'))
-            tables[f'ANOVA {n}'] = result['anova'][n].drop(columns='source').set_axis([O.DF, 'Kareler toplamı', 'Kareler ortalaması', 'Beklenen kareler ortalaması'], axis=1).rename_axis('Kaynak').reset_index()
+            tables[f'ANOVA {n}'] = result['anova'][n].rename(columns={'source': O.SOURCE, 'df': O.DF, 'ss': 'Kareler toplamı',
+                                                                      'ms': 'Kareler ortalaması', 'ems': 'Beklenen kareler ortalaması'}).reset_index(drop=True)
     with tabs[1]:
         for t in order:
             label = plan['labels'][t]
@@ -605,10 +623,13 @@ def _multivariate_results(result, data, columns, score, dimension):
     with tabs[4]:
         for k, name in (('universe', 'Evren puanı kovaryansları'), ('relative', 'Bağıl hata kovaryansları'), ('absolute', 'Mutlak hata kovaryansları')):
             tables[name] = result[k].rename_axis('Boyut').reset_index()
-        tables['Boyut katsayıları'] = result['profile']
-        tables['D çalışması'] = planned['profile']
-        if planned['composite']:
-            tables['Bileşik puan'] = pd.DataFrame([{k: v for k, v in planned['composite'].items() if k != 'share'}])
+        labels = {**O.SHORT, 'dimension':'Boyut', 'weight':'Ağırlık'}
+        tables['Boyut katsayıları'] = result['profile'].rename(columns=labels)
+        tables['D çalışması'] = planned['profile'].rename(columns=labels)
+        for title, analysis in [('G', result), ('D', planned)]:
+            if analysis['composite']:
+                tables[title + ' — Bileşik puan'] = pd.DataFrame([{O.SHORT.get(k,k): v for k, v in analysis['composite'].items() if k != 'share'}])
+            tables[title + ' — Matris denetimi'] = pd.DataFrame([analysis['valid']]).rename(columns={'universe':'Evren puanı','relative':'Bağıl hata','absolute':'Mutlak hata'})
         _mv_downloads(tables, {**result['settings'], 'sizes': sizes}, [
             f'Ölçme deseni: {result["settings"]["design"].replace(" x ", " × ")}', f'Boyut sayısı: {len(names)}', f'Gözlem sayısı: {result["observations"]}',
             'Kestirim: ANOVA ve beklenen çarpım ortalamaları'])
@@ -622,7 +643,7 @@ def _mv_coefficients(result, stage):
     _table(f'Boyutların hata varyansları ve katsayıları ({stage})', frame)
     c = result['composite']
     if c is None:
-        st.warning(essential('Evren puanı kovaryans matrisi pozitif yarı tanımlı değil; bileşik puan katsayıları hesaplanmadı.'))
+        _note('Evren puanı matrisi geçersiz veya bileşik varyans pozitif değil. Bileşik puan katsayıları hesaplanmadı.')
         return
     rows = [{'Ölçüt': name, 'Bileşik puan': O.number(c[key], 4)} for key, name in O.QUANTITIES if key in c]
     _table(f'Bileşik puanın hata varyansları ve katsayıları ({stage})', pd.DataFrame(rows))
@@ -681,6 +702,7 @@ def render(data, item_cols=()):
         st.warning(essential(str(exc)))
         return
     options = dict(estimators=estimators, moment_method=moment, fixed=fixed, replicated=replicated, scope=scope, level=level, profile=profile)
+    st.caption(f'{len(data)} × {len(data.columns)} · {score} · ' + ', '.join(f'{f} = {c}' for f,c in columns.items()))
     _reset(fingerprint(data, (form, spec, columns, score, options, st.session_state.get('gt_wide_items') if wide else ())))
     if st.button('G çalışmasını çalıştır', type='primary', key='gt_run', disabled=not estimators) or example:
         st.session_state.pop('gt_result', None)

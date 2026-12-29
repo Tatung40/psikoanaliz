@@ -138,9 +138,24 @@ size_label = lambda f: f'n′({f})'
 def required_table(frame, criterion):
     name = 'Eρ²' if criterion == 'g' else 'Φ'
     return pd.DataFrame([{'Yüzey': f'{r.facet} — {FACETS.get(r.facet, r.facet)}', 'Mevcut düzey': str(int(r.current)),
-                          'Gerekli en az düzey': str(int(r.required)) if pd.notna(r.required) else 'Ulaşılamaz',
+                          'Gerekli en az düzey': str(int(r.required)) if pd.notna(r.required) else 'Arama sınırında bulunamadı',
                           f'Bu düzeyde {name}': number(r.coefficient, 4), f'1000 düzeyde {name}': number(r.largest, 4)}
                          for r in frame.itertuples()])
+
+
+PROFILE_MESSAGES = {
+    'ML': 'Profil aralıkları ayrı en çok olabilirlik (ML) kestirimlerine aittir. REML katsayıları değişmez.',
+    'REML_gate': 'REML sınır veya yakınsama denetimi nedeniyle profil aralıkları verilmedi.',
+    'ML_gate': 'ML çözümü veya profil sınırları doğrulanamadığı için aralık verilmedi.',
+    'refined': 'REML çözümü iyileştirildi. İlk uyumdan profil aralığı aktarılmadı.',
+}
+
+
+def profile_table(estimate):
+    level = estimate['diagnostics']['profile_level']
+    return estimate['ml_profile'].rename(columns={
+        'source': SOURCE, 'ml': 'ML varyans kestirimi', 'lower': f'%{level*100:g} GA alt',
+        'upper': f'%{level*100:g} GA üst'}).reset_index(drop=True)
 
 
 def diagnostics_table(result):
@@ -155,6 +170,11 @@ def diagnostics_table(result):
         rows += [('REML: sıfır sınırındaki bileşenler', ', '.join(d['boundary']) or 'Yok'),
                  ('REML: optimuma uzaklık (standart hata birimi)', number(d['newton_decrement'], 6)),
                  ('REML: kısıtlı log-olabilirlik', number(d['loglik'], 3))]
+        if d.get('profile_requested') is not None:
+            rows += [('İstenen güven düzeyi', f"{100*d['profile_requested']:g}%"),
+                     ('ML profil aralıkları', PROFILE_MESSAGES[d['profile_status']])]
+            if d['profile_level'] is not None:
+                rows.append(('Hesaplanan güven düzeyi', f"{100*d['profile_level']:g}%"))
         if d.get('scoring_steps'):
             rows.append(('REML: lme4 çözümünden sonra ek Fisher puanlama adımı', str(d['scoring_steps'])))
     return pd.DataFrame(rows, columns=['Ölçüt', 'Değer'])
@@ -172,6 +192,8 @@ def full_tables(result, columns, decisions=None):
                                          'Beklenen kareler ortalaması': a.ems}).reset_index(drop=True)
             ems = e['ems'].rename(columns=result['plan']['labels'], index=result['plan']['labels'])
             out['EMS katsayıları'] = ems.add_prefix('σ²(').rename(columns=lambda c: c + ')').rename_axis(SOURCE).reset_index()
+        if e.get('ml_profile') is not None:
+            out['ML profil aralıkları'] = profile_table(e)
         names = {'source': SOURCE, 'raw': 'Varyans kestirimi', 'used': 'Katsayılarda kullanılan', 'percent': 'Toplam varyans (%)',
                  'se': 'Standart hata', 'df_approx': 'Yaklaşık sd', 'lower': f'{level} GA alt', 'upper': f'{level} GA üst'}
         out['ANOVA bileşenleri' if m == ANOVA else 'REML bileşenleri'] = t[[c for c in names if c in t]].rename(columns=names).reset_index(drop=True)
@@ -183,6 +205,8 @@ def full_tables(result, columns, decisions=None):
                                           if any(k in c for c in ready.values())])
     out['Tanılama'] = diagnostics_table(result)
     for name, frame in (decisions or {}).items():
+        if frame.empty:
+            continue
         facets = [c for c in frame.columns if c in ('i', 'r', 'o', 't', 'rep', 'p')]
         out[name] = frame.rename(columns={**{f: size_label(f) for f in facets}, **SHORT, 'observations': 'Toplam gözlem', 'cost': 'Toplam maliyet'})
     return out
@@ -417,6 +441,8 @@ R_TEMPLATE = r'''# {title}
 # {needs}
 
 settings <- {settings}
+options(digits=16)
+print(settings[c("level","profile","profile_status","profile_level")])
 {data}
 
 # ---- {s_model}
@@ -435,6 +461,8 @@ code <- lapply(setNames(fitted, vapply(fitted, key, "")), function(s) as.integer
 random <- names(code)[!is_fixed]; components <- c(random, residual)
 
 # ---- {s_anova}
+variance <- list()
+if (settings$anova) {{
 if (settings$moment_method == "henderson3") {{
   basis <- matrix(1 / sqrt(n), n, 1); ss <- df <- numeric(); E <- NULL
   for (t in c(names(code)[is_fixed], random)) {{
@@ -456,18 +484,35 @@ if (settings$moment_method == "henderson3") {{
 E <- cbind(E, df); dimnames(E) <- list(names(ss), components)
 anova_table <- data.frame(SS = ss * unit, df = df, MS = ss / df * unit)
 variance <- list(ANOVA = solve(E[components, components], ss[components]) * unit)
-cat("\n{s_anova}\n"); print(anova_table, digits = 8); cat("\nE(MS)\n"); print(round(E / df, 6))
+cat("\n{s_anova}\n"); print(rbind(anova_table, Total=c(sum(y^2)*unit,n-1,NA)))
+cat("\nE(MS)\n"); print(E / df)
+}}
 
 # ---- {s_reml}
 if (settings$reml) {{
   if (!requireNamespace("lme4", quietly = TRUE)) stop("{need_lme4}")
-  if (packageVersion("lme4") != "{lme4}") message("lme4 ", packageVersion("lme4"), " / {lme4}")
+  if (packageVersion("lme4") != "{lme4}") stop("lme4 ", packageVersion("lme4"), " / {lme4}")
   g <- as.data.frame(code); names(g) <- paste0("g", seq_along(code)); g$y <- y
   term <- ifelse(is_fixed, paste0("factor(", names(g)[seq_along(code)], ")"), paste0("(1 | ", names(g)[seq_along(code)], ")"))
   fit <- suppressMessages(lme4::lmer(as.formula(paste("y ~ 1 +", paste(term, collapse = " + "))), g, REML = TRUE,
     control = lme4::lmerControl(optimizer = "bobyqa", optCtrl = list(maxfun = 100000))))
   v <- as.data.frame(lme4::VarCorr(fit)); from <- c(setNames(names(code), names(g)[seq_along(code)]), Residual = residual)
-  variance$REML <- setNames(v$vcov, from[v$grp])[components] * unit
+  variance$REML <- setNames(v$vcov, from[as.character(v$grp)])[components] * unit
+  if (settings$profile_status=="ML") {{
+    stopifnot(!lme4::isSingular(fit), !length(fit@optinfo$conv$lme4$messages),
+              settings$profile_level == settings$level)
+    ml <- lme4::refitML(fit)
+    stopifnot(!lme4::isSingular(ml), !length(ml@optinfo$conv$lme4$messages),
+              ml@optinfo$conv$opt==0, min(eigen(ml@optinfo$derivs$Hessian, symmetric=TRUE)$values)>0)
+    ci <- withCallingHandlers(confint(profile(ml,which="theta_",signames=FALSE),level=settings$level),
+                              warning=function(w) stop(conditionMessage(w)))
+    id <- from[ifelse(rownames(ci)=="sigma","Residual",sub("^.*[|]","",rownames(ci)))]
+    point <- as.data.frame(lme4::VarCorr(ml))
+    centre <- setNames(point$vcov,from[as.character(point$grp)])[id]
+    stopifnot(all(is.finite(ci)),setequal(id,components),all(ci>=0),
+              all(ci[,1]^2<=centre), all(ci[,2]^2>=centre))
+    print(data.frame(ML=centre*unit,lower=ci[,1]^2*unit,upper=ci[,2]^2*unit,row.names=id))
+  }}
 }}
 
 # ---- {s_coef}
@@ -480,11 +525,11 @@ decision <- function(v, sizes) {{ v <- pmax(v, 0) / vapply(components, function(
   c(universe = u, relative_error = r, absolute_error = a, relative_SEM = sqrt(r), absolute_SEM = sqrt(a), G = u / (u + r), Phi = u / (u + a)) }}
 for (m in names(variance)) {{
   cat("\n", m, "\n"); print(data.frame(variance = variance[[m]], percent = 100 * pmax(variance[[m]], 0) / sum(pmax(variance[[m]], 0))), digits = 8)
-  if (settings$coefficients) print(decision(variance[[m]], settings$sizes), digits = 8)
+  if (m %in% unlist(settings$coefficients)) print(decision(variance[[m]], settings$sizes), digits = 8)
 }}
 
 # ---- {s_dstudy}
-if (settings$coefficients && length(settings$scenarios)) for (m in names(variance)) {{
+if (length(settings$scenarios)) for (m in settings$coefficients) {{
   grid <- do.call(expand.grid, settings$scenarios); fixed_sizes <- settings$sizes[setdiff(names(settings$sizes), names(grid))]
   cat("\n{s_dstudy} (", m, ")\n", sep = "")
   print(cbind(grid, t(apply(grid, 1, function(z) decision(variance[[m]], c(as.list(z), fixed_sizes))))), digits = 6)
@@ -547,9 +592,11 @@ def r_script(result, data, columns, score, scenarios, locale='tr', data_file='da
     else:
         loaded = f'd <- read.csv("{data_file}", colClasses = c({", ".join(chr(39) + "character" + chr(39) for _ in columns)}, "numeric"))'
     moments = result['estimates'].get(ANOVA)
-    settings = dict(facets=plan['facets'], parents=plan['parents'], fixed=plan['fixed'], replicated=plan['replicated'], scope=result['scope'],
+    diag = result['estimates'].get(REML, {}).get('diagnostics', {})
+    settings = dict(level=result['level'], profile=result['settings']['profile'], profile_status=diag.get('profile_status','off'),
+                    profile_level=diag.get('profile_level') or 'NA', anova=moments is not None, facets=plan['facets'], parents=plan['parents'], fixed=plan['fixed'], replicated=plan['replicated'], scope=result['scope'],
                     moment_method=moments['method'] if moments else 'henderson3' if plan['fixed'] and not result['balanced'] else 'classical',
-                    reml=REML in result['estimates'], coefficients=any(e['coefficients'] for e in result['estimates'].values()),
+                    reml=REML in result['estimates'], coefficients=[m for m,e in result['estimates'].items() if e['coefficients']],
                     sizes=result['sizes'], scenarios={f: [int(x) for x in scenarios.get(f, [result['sizes'][f]])] for f in _decision_facets(plan)})
     reported = {m: {k: float(v) for k, v in e['table'].raw.items()} for m, e in result['estimates'].items()}
     version = result['estimates'][REML]['diagnostics']['versions'].get('lme4_DESCRIPTION', '2.1-0') if REML in result['estimates'] else '2.1-0'
