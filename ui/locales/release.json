@@ -1,4 +1,8 @@
 {
+  "ui.linking.equating": {
+    "tr": "Test Eşitleme",
+    "en": "Test Equating"
+  },
   "ui.linking.ml_tag": {
     "tr": " (ML belirsizliği)",
     "en": " (ML uncertainty)"
