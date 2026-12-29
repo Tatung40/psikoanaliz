@@ -45,7 +45,7 @@ for c,(design,kind,d,k) in enumerate(C.cases()):
     worst['component']=max(worst['component'],abs(raw-v).max()/scale); n+=1
     if abs(raw-v).max()>1e-8*scale: bad.append((design,kind,m,list(zip(e['table'].iloc[:,0],np.round(raw,4),np.round(v,4)))))
     if kind=='regular' and not fx:                       # balanced: classical decomposition
-        v3,ss,df=components(d,terms,y,'henderson3'); t=e.get('anova'); 
+        v3,ss,df=components(d,terms,y,'henderson3'); t=e.get('anova');
         if t is not None:
             worst['ss']=max(worst['ss'],abs(t.ss.to_numpy(float)[:len(ss)]-ss).max()/ss.max()); worst['df']=max(worst['df'],abs(t.df.to_numpy(float)[:len(df)]-df).max())
         worst['component']=max(worst['component'],abs(raw-v3).max()/scale)

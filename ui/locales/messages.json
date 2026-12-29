@@ -18314,5 +18314,145 @@
   "ui.equating.uniform_tail": {
     "tr": "Tekdüze çekirdekte gözlenen aralığın dışındaki puanların tek bir eşdeğeri yoktur; Gauss veya lojistik çekirdek seçin",
     "en": "With the uniform kernel, scores outside the observed range have no unique equivalent. Choose the Gaussian or logistic kernel"
+  },
+  "ui.equating.in_csv": {
+    "tr": "CSV dosyasının başlık satırı veya satır uzunlukları geçersiz.",
+    "en": "The CSV header or the row lengths are invalid."
+  },
+  "fmt.equating.in_column": {
+    "tr": "“{0}” sütunu eksik ya da yinelenmiş, veya boş değer içeriyor.",
+    "en": "Column “{0}” is missing or duplicated, or contains empty values."
+  },
+  "fmt.equating.in_padded": {
+    "tr": "“{0}” sütununda boş ya da başında veya sonunda boşluk olan bir değer var.",
+    "en": "Column “{0}” contains a value that is empty or has leading or trailing spaces."
+  },
+  "fmt.equating.in_values": {
+    "tr": "“{0}” sütunu tam olarak şu değerleri içermelidir: {1}",
+    "en": "Column “{0}” must contain exactly these values: {1}"
+  },
+  "fmt.equating.in_design": {
+    "tr": "{0} deseni için gerekli sütunlar: {1}",
+    "en": "Columns required for the {0} design: {1}"
+  },
+  "ui.equating.in_numeric": {
+    "tr": "Puanlar sayısal olmalıdır.",
+    "en": "Scores must be numeric."
+  },
+  "ui.equating.in_integer": {
+    "tr": "Puanlar 0 ile 500 arasında tam sayı olmalıdır.",
+    "en": "Scores must be integers from 0 to 500."
+  },
+  "fmt.equating.in_series": {
+    "tr": "“{0}” sütunlarının numaraları kesintisiz ve yinelenmesiz olmalıdır.",
+    "en": "The numbers of the “{0}” columns must run without gaps or repeats."
+  },
+  "fmt.equating.in_field": {
+    "tr": "{0} modeli için “{1}” sütunu eksik, boş veya sayısal değil.",
+    "en": "For the {0} model, column “{1}” is missing, empty or not numeric."
+  },
+  "ui.equating.in_nrm": {
+    "tr": "NRM modelinde her kategori için bir a ve bir c değeri gerekir.",
+    "en": "The NRM needs one a and one c value for every category."
+  },
+  "fmt.equating.in_fixed": {
+    "tr": "{0} modelinde “{1}” değeri {2} olmalıdır.",
+    "en": "In the {0} model, “{1}” must be {2}."
+  },
+  "fmt.equating.in_ncat": {
+    "tr": "{0} modelinde “ncat” değeri, verilen eşik veya adım sayısına uymuyor.",
+    "en": "In the {0} model, “ncat” does not match the number of thresholds or steps given."
+  },
+  "ui.equating.in_tau": {
+    "tr": "RSM modelinde ilk adım (tau1) 0 olmalıdır.",
+    "en": "In the RSM, the first step (tau1) must be 0."
+  },
+  "fmt.equating.in_model": {
+    "tr": "Dosyadaki “model” sütunu yalnız {0} içermelidir.",
+    "en": "The “model” column of the file may contain only {0}."
+  },
+  "ui.equating.in_duplicate": {
+    "tr": "Bir formda aynı madde kimliği birden çok kez geçiyor.",
+    "en": "An item ID occurs more than once in one form."
+  },
+  "ui.equating.in_shared": {
+    "tr": "RSM modelinde bir formdaki bütün maddeler aynı adım değerlerini paylaşmalıdır.",
+    "en": "In the RSM, all items of a form must share the same step values."
+  },
+  "ui.equating.in_anchor": {
+    "tr": "Ortak maddelerin modeli veya kategori sayısı formlar arasında farklı.",
+    "en": "Anchor items differ in model or number of categories between the forms."
+  },
+  "display.equating.01": {
+    "tr": "NRM: kategori olasılıkları düz; ölçek belirlenemez",
+    "en": "NRM: flat category probabilities"
+  },
+  "display.equating.02": {
+    "tr": "Ortak maddelerin olasılıkları hesap noktalarında değişmiyor; ölçek belirlenemez",
+    "en": "Constant anchor response on the integration grid"
+  },
+  "display.equating.03": {
+    "tr": "Dönüştürülen ortak madde olasılıkları değişmiyor; bağlama reddedildi",
+    "en": "Constant transformed anchor response"
+  },
+  "display.equating.04": {
+    "tr": "Geçersiz ölçek dönüşümü",
+    "en": "Invalid scale"
+  },
+  "display.equating.05": {
+    "tr": "A pozitif, A ve B sonlu olmalıdır",
+    "en": "A > 0, A/B finite"
+  },
+  "display.equating.06": {
+    "tr": "Bu puan için sonlu bir θ değeri hesaplanamadı",
+    "en": "No representable finite true-score root"
+  },
+  "display.equating.07": {
+    "tr": "Bulunan θ değeri puanı yeniden üretmedi; sonuç reddedildi",
+    "en": "True-score inverse failed the score round trip"
+  },
+  "display.equating.08": {
+    "tr": "4PL maddeleri içeren karma formlarda gerçek puan dönüşümü desteklenmez",
+    "en": "Mixed 4PL true-score conversion is unsupported"
+  },
+  "display.equating.09": {
+    "tr": "RSM: her formda tek bir ortak adım vektörü gerekir",
+    "en": "RSM: each form requires one shared step vector"
+  },
+  "display.equating.10": {
+    "tr": "Eşzamanlı moment yöntemi yakınsamadı",
+    "en": "IPF did not converge"
+  },
+  "display.equating.11": {
+    "tr": "Eşzamanlı bağlama yakınsamadı",
+    "en": "Simultaneous linking did not converge"
+  },
+  "display.equating.12": {
+    "tr": "Eşzamanlı bağlamada geçersiz ölçek",
+    "en": "Invalid simultaneous scale"
+  },
+  "display.equating.13": {
+    "tr": "Bazı eşdeğer puanlar sonlu değil",
+    "en": "Nonfinite score"
+  },
+  "display.equating.14": {
+    "tr": "Bazı dönüşüm değerleri sonlu değil",
+    "en": "Nonfinite conversion"
+  },
+  "display.equating.15": {
+    "tr": "Sonlu θ ile ulaşılabilen tam gerçek puan yoktur",
+    "en": "No attainable integer true score"
+  },
+  "display.equating.16": {
+    "tr": "Formlar ortak maddelerle birbirine bağlı değil",
+    "en": "Disconnected anchor network"
+  },
+  "display.equating.17": {
+    "tr": "Sonuç tablosu boş",
+    "en": "Empty result"
+  },
+  "display.equating.18": {
+    "tr": "Bu veri için analitik eşitleme standart hatası hesaplanamadı.",
+    "en": "Matched analytical EG SEE unavailable."
   }
 }

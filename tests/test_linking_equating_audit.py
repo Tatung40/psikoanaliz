@@ -85,3 +85,31 @@ def test_refusals_keep_their_english_text_and_the_turkish_term():
     text = "Bağlantılama durağanlık/pozitif bilgi/kararlılık kapısı geçmedi."
     assert "Bağlantılama" not in report.terms(translate(text, "tr"))
     assert not set("çğışÇĞİŞ") & set(report.terms(translate(text, "en")))
+
+
+FORM = "form,item,a,b,c\nX,1,1,0,.2\nX,2,1.2,.5,.2\nY,1,1,0,.2\nY,2,1.1,.4,.2\n"
+GRM = "form,item,ncat,a,b1,b2\nX,1,3,1,-1,1\nX,2,3,1.2,0,1\nY,1,3,1,-1,1\nY,2,3,1.1,0,1\n"
+
+
+@pytest.mark.parametrize("model,table,turkish,english", [
+    ("3PL", FORM.replace(".2\nX,2", "\nX,2"), "3PL modeli için “c” sütunu eksik", "For the 3PL model, column “c” is missing"),
+    ("3PL", FORM.replace("X,2", "X,1"), "aynı madde kimliği birden çok kez", "occurs more than once"),
+    ("3PL", FORM.replace("form,", "group,"), "“form” sütunu eksik", "Column “form” is missing"),
+    ("3PL", FORM.replace("Y,", "Z,"), "tam olarak şu değerleri", "must contain exactly these values: X, Y"),
+    ("3PL", "form,item,a,b,c\nX,1,1\n", "satır uzunlukları geçersiz", "row lengths are invalid"),
+    ("2PL", FORM, "2PL modelinde “c” değeri 0", "In the 2PL model, “c” must be 0"),
+    ("GRM", GRM.replace("X,1,3", "X,1,4"), "“ncat” değeri", "does not match the number of thresholds"),
+    ("GRM", GRM.replace("b2", "b3"), "kesintisiz", "without gaps"),
+])
+def test_upload_refusals_are_sentences_in_both_languages(model, table, turkish, english):
+    from core import equating_inputs as inputs
+    from ui.i18n import translate
+    with pytest.raises(ValueError) as error:
+        inputs._forms(inputs._csv(table.encode()), model)
+    assert turkish in translate(str(error.value), "tr") and english in translate(str(error.value), "en")
+
+
+def test_engine_refusals_have_a_turkish_text():
+    from ui.i18n import translate
+    assert translate("Disconnected anchor network", "tr") == "Formlar ortak maddelerle birbirine bağlı değil"
+    assert translate("Disconnected anchor network", "en") == "Disconnected anchor network"

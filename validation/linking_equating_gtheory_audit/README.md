@@ -11,6 +11,7 @@ Independent recalculation of the combined state of PR 340, 342 and 341. The scri
 | Uniform kernel has bounded support, so scores outside it have no unique equivalent | same data | −1000 | refused with an explanation |
 | NEAT mean equating used slope 1 while EG and CB use the ratio of score ranges | X 0–40, Y 0–25, target group P | up to 8.05 points from R equate | 1.8e-12 |
 | Eight refusals of the ML linking page lost their English text; one home-page card kept the former Turkish term | | Turkish text on the English page | corrected |
+| Upload refusals of the linking and equating pages were English in both languages and often named only a column | 3PL table without c | “3PL: c” | full sentence in the selected language; the acceptance rules are unchanged |
 
 Frequency of the first defect: 55 of 264 GPCM Haebara cases with 3 to 6 anchors and B of 3 or more. After the correction 0 of 150. The registered start is kept. Another start is used only when a moment solution already has a smaller criterion, which proves that the first minimum is not the smallest. The 24 archived links stay bit-identical. A global optimum is not claimed.
 
@@ -41,10 +42,16 @@ Frequency of the first defect: 55 of 264 GPCM Haebara cases with 3 to 6 anchors 
 
 Random forms, 60-digit bisection, slopes from 0.05: relative error of θ at most 2.6e-15, of the equivalent score at most 6.4e-15, for 3PL, 4PL, GRM, GPCM, RSM and mixed forms. The set of attainable scores is exact. Identical forms return the same score to 1.3e-14. The two 4PL roots are 75.8987636827 and −75.8987636830.
 
+## Observed scores and standard errors
+
+* Observed-score equating of five forms (3PL, 4PL, GRM, GPCM, mixed), written from the definition: score distributions agree to 1.4e-16, equivalents to 1.6e-9. The difference comes from percentile ranks rounded to 10 decimals, as in R equate.
+* `link_se.py`: delta-method standard errors of A and B for the 2PL, 3PL, GRM and GPCM example packets, Haebara and Stocking–Lord. All eight pairs agree to 1.7e-4 relative.
+
 ## Generalizability theory
 
 * `projections.py`: 185 cases over all 21 designs, balanced and unbalanced, fixed, replicated, relabelled and shifted. Components, sums of squares, degrees of freedom, universe-score and error variances, Eρ² and Φ agree to 1.7e-14.
 * `profile.R`: the 90, 95 and 99 percent limits of a p × i study agree between dense base R, direct lme4 and the application to 1e-4 relative. The centres are the ML estimates, not the REML estimates.
+* The G-theory CI job of PR 342 (job 162509894060) installs VCA 1.5.2 and gtheoryr 0.2.0 and reports 603 component and 67 standard-error comparisons with VCA, none failed.
 * Costs: 258 of 258 equal a full listing of the planned study. Fractional, zero, negative and missing counts are refused.
 * `case152.R`: occasion variance 9.728984359, scores of r and i:o −2.658 and −1.068 at zero, smallest free curvature 0.00506. The original lme4 value 9.726232714 has a score of −1.4e-5 and a log-likelihood loss of 1.9e-8. The difference is a stopping limitation on a flat likelihood. The original failed comparison stays recorded. This is a local constrained maximum; a global maximum is not claimed.
 
