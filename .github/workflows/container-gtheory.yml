@@ -10,7 +10,9 @@ on:
       - scripts/install_gtheory_runtime.R
       - scripts/gtheory_reml.R
       - core/generalizability*.py
-      - ui/generalizability*.py
+      - core/gtheory.py
+      - ui/gtheory_view.py
+      - reports/gtheory_outputs.py
       - validation/container_gtheory_workflow.py
       - .github/workflows/container-gtheory.yml
 permissions: {contents: read}

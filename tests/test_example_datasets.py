@@ -32,6 +32,8 @@ def test_registry_covers_actual_routes_and_has_three_distinct_levels():
             assert sorted(d.level for d in group)==[0,1,2]
             assert len({(d.n,d.k,d.seed) for d in group})==3
     assert len([d for d in r if d.family=='g'])==15
+    from core.gtheory import DESIGNS
+    assert {d.design for d in r if d.family=='gt'}>=set(DESIGNS)
     assert not E.available('unsupported') and not E.available('11. Formüller ve Yöntemler')
 
 
@@ -60,7 +62,7 @@ def test_deterministic_schema_real_loader_and_no_shared_mutation(dataset_id):
         assert np.linalg.matrix_rank(np.asarray(first['metadata']['loadings']))==d.dimensions
     actual=E.input_frame(first)
     pd.testing.assert_frame_equal(actual,frame,check_dtype=False,rtol=1e-14,atol=1e-14)
-    if d.family not in ('g','rater','mfrm'):assert frame[first['id']].is_unique and frame[first['group']].nunique()==2
+    if d.family not in ('g','gt','rater','mfrm'):assert frame[first['id']].is_unique and frame[first['group']].nunique()==2
     if d.family=='rater':assert frame[first['id']].is_unique and first['group'] is None
     if d.family not in ('missing',):assert not frame.isna().any().any()
     first['data'].loc[0,first['id']]='MUTATED'

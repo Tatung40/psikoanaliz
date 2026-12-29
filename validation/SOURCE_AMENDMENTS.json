@@ -542,6 +542,20 @@
           "bundle(): copy LICENSE, COPYRIGHT_NOTICE.md, THIRD_PARTY_LICENSES.md, REFERENCES.md, CITATION.cff and licenses/upstream/* into the export ZIP and prefix README.txt with a notice line (licence compliance, commit b447f7d). No calculation, input, output value or export of results changes."
         ],
         "evidence_impact": "Exact reversal in SOURCE_REVERSALS.json and validation/targeted_fable/replay_amendment.py restores the pinned bytes; any other edit still changes the digest."
+      },
+      {
+        "from_sha256": "addef424146fb09e1ea0ad39e712104e9b1ec6c0747716f3ee4b860ba262ff9a",
+        "to_sha256": "defc4a8d198ed3514adeeea53044b24a87c42d2d75992793d8984534ae051327",
+        "digest": "sha256 bytes",
+        "branch": "claude/gallant-ptolemy-oktvrl",
+        "changes": [
+          "The offline bundle also conveys scripts/gtheory_reml.R when a recorded call is core.gtheory.analyze."
+        ],
+        "evidence_impact": {
+          "evidence": "None: no recorded call, output, tolerance or status changes; bundles of all other modules are byte-identical.",
+          "reversal": "validation/SOURCE_REVERSALS.json and validation/targeted_fable/replay_amendment.py restore the previous bytes exactly.",
+          "scope": "Transport of one existing R script. No 699 status changes."
+        }
       }
     ],
     "validation/binary_global_fit/audit.py": [

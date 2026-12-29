@@ -1637,7 +1637,7 @@ elif selected_page == "MTK: 3PL/4PL Bootstrap DIF":
     if src is None: st.warning("Önce 0/1 puanlanmış yanıt verisi yükleyin.")
     else: render_dif34_boot(src, list(st.session_state.item_cols), st.session_state.id_col, st.session_state.group_col)
 elif selected_page == "Genellenebilirlik Kuramı (G ve D Çalışmaları)":
-    from ui.generalizability_view import render as render_generalizability
+    from ui.gtheory_view import render as render_generalizability
     instrument_code_capture(globals())
     src = st.session_state.raw_df
     if src is None: st.warning("Önce CSV/XLSX verisini Veri Yükleme ekranından yükleyin.")

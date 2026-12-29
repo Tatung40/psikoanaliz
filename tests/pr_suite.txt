@@ -92,6 +92,7 @@ tests/test_reproducible_result_fields.py
 tests/test_reproducible_page_reruns.py
 tests/test_generalizability.py
 tests/test_generalizability_ui.py
+tests/test_gtheory_engine.py
 tests/test_gtheory_advanced.py
 tests/test_gtheory_advanced_ui.py
 tests/test_gtheory_advanced_evidence.py

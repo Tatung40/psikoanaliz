@@ -86,7 +86,7 @@ def _observe(name,args,kwargs,original):
         out=io.BytesIO()
         with matplotlib_text(fig):
             fig.savefig(out,format='png',dpi=130)
-        prepared=(ctx['heading'] or 'Ekrandaki grafik',out.getvalue())
+        prepared=(fig.get_label() or ctx['heading'] or 'Ekrandaki grafik',out.getvalue())
     token=BUSY.set(True)
     try:
         if name in OUTPUTS:result=render_output(ctx,name,values,original,args,kwargs)
@@ -102,7 +102,7 @@ def _observe(name,args,kwargs,original):
             ctx['tables'].append((ctx['heading']+' — düzenlenen model yapısı',result.copy(deep=True)))
     elif name in ('dataframe','table'):
         frame=_frame(values.get('data'),values)
-        if frame is not None:ctx['tables'].append((ctx['heading'],frame))
+        if frame is not None:ctx['tables'].append((frame.attrs.get('title') or ctx['heading'],frame))
     elif name=='metric':ctx['metrics'][str(values.get('label','İstatistik'))]=_digest(values.get('value'))
     elif name=='pyplot':ctx['figures'].append(prepared)
     elif name=='plotly_chart':

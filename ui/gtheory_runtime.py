@@ -17,6 +17,10 @@ def render(group="lme4"):
     except (OSError, ValueError, KeyError, subprocess.SubprocessError):
         return  # unusable R: the analysis itself refuses and explains
     if state == "failed":
-        st.error(essential("Sunucudaki sabitlenmiş R paketleri hazırlanamadı. Analiz, yönetici sorunu giderene kadar kapalıdır."))
+        st.error(essential("Sunucudaki sabitlenmiş R paketleri hazırlanamadı. REML kestirimi, yönetici sorunu giderene kadar kapalıdır; ANOVA kestirimi kullanılabilir."
+                           if group == "lme4" else
+                           "Sunucudaki sabitlenmiş R paketleri hazırlanamadı. Analiz, yönetici sorunu giderene kadar kapalıdır."))
     elif state != "ready":
-        st.warning(essential("Sunucu, sabitlenmiş R paketlerini hazırlıyor. Bu analiz birkaç dakika sonra kullanılabilir; sayfayı daha sonra yenileyin."))
+        st.warning(essential("Sunucu, sabitlenmiş R paketlerini hazırlıyor. REML kestirimi birkaç dakika sonra kullanılabilir; ANOVA kestirimi şimdi kullanılabilir."
+                             if group == "lme4" else
+                             "Sunucu, sabitlenmiş R paketlerini hazırlıyor. Bu analiz birkaç dakika sonra kullanılabilir; sayfayı daha sonra yenileyin."))

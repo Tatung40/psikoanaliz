@@ -186,7 +186,6 @@
   {
     "screen": "ui/generalizability_advanced_view.py",
     "core_imports": [
-      "core.generalizability_advanced",
       "core.multivariate_reml",
       "core.python_mirt_dif.fingerprint"
     ],
@@ -197,8 +196,7 @@
     "core_imports": [
       "core.generalizability",
       "core.generalizability_advanced",
-      "core.generalizability_boundary.fingerprint",
-      "core.python_mirt_dif.fingerprint"
+      "core.generalizability_boundary.fingerprint"
     ],
     "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
   },
@@ -212,6 +210,15 @@
   {
     "screen": "ui/gtheory_runtime.py",
     "core_imports": [],
+    "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
+  },
+  {
+    "screen": "ui/gtheory_view.py",
+    "core_imports": [
+      "core.gtheory",
+      "core.multivariate_reml",
+      "core.python_mirt_dif.fingerprint"
+    ],
     "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
   },
   {

@@ -15,11 +15,14 @@ def test_every_formatted_example_title_and_both_locale_aliases_keep_ids():
     canonicalize=i18n._choice_canonicalizer(ids,labels.__getitem__,frozenset())
     for dataset_id,spec in registry.items():
         tr=labels[dataset_id]
-        expected_tr=("Temel","Gerçekçi","İleri")[spec.level]
-        expected_en=("Basic","Realistic","Advanced")[spec.level]
-        assert tr.endswith(f" — {expected_tr} (N={spec.n}, k={spec.k})")
         en=i18n.translate(tr,"en")
-        assert en.endswith(f" — {expected_en} (N={spec.n}, k={spec.k})")
+        if spec.family=="gt":   # one data set per design, named by its data structure instead of a level
+            assert tr.endswith(f" (N={spec.n}, k={spec.k})") and en.endswith(f" (N={spec.n}, k={spec.k})")
+        else:
+            expected_tr=("Temel","Gerçekçi","İleri")[spec.level]
+            expected_en=("Basic","Realistic","Advanced")[spec.level]
+            assert tr.endswith(f" — {expected_tr} (N={spec.n}, k={spec.k})")
+            assert en.endswith(f" — {expected_en} (N={spec.n}, k={spec.k})")
         assert not has_turkish(en),en
         assert i18n.translate(tr,"tr")==tr
         assert i18n.translate(tr,"en",keep={tr})==tr  # a user-provided value remains verbatim

@@ -76,19 +76,6 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 - Kendi Veri Setimi Nasıl Hazırlamalıyım?
 - Üretici parametreler ve veri sözlüğü
 
-## ui/generalizability_advanced_view.py
-
-- Deterministik örnekler ve bilimsel kapsam
-- Yerel R yoksa REML NOT EXECUTED. facet doğrudan kurulmaz: zorunlu dışlanan bağımlılıkları vardır. Sabit yüzeyler, genel çok değişkenli REML ve keyfi evren/hata tanımları UNSUPPORTED. PRMSE/VAR: bağımsız yöntem tanımı doğrulanmadı; hesap ve sertifikasyon kapalı.
-- Yeni REML G/D sayısal kanıtı: p×i, p×r, p×i×r ve p×(r:i) kayıtlı örnekleri. p×(i:r) sıfır-sınırında yalnız tanımlanmış kovaryans yapısı ve varyans-KKT kapıları geçerse nokta G/Phi/SEM/D açıktır. Diğer veriler için genel geçerlilik iddiası yoktur.
-- evrensel tasarım sertifikası değildir.
-
-## ui/generalizability_view.py
-
-- Tek değişkenli: R lme4 REML · Çok değişkenli: deneysel MV-REML · Genel sertifika değildir
-- Eski GeneralizIT kayıtları yeniden üretim için korunur.
-- Çalıştırılan veri ve ayarları taşıyan .py/ZIP: ortak </> Python Kodları sekmesinde.
-
 ## ui/grm_dif_view.py
 
 - R mirt karşılaştırması yoktur.

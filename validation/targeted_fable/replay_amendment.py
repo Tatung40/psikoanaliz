@@ -3,7 +3,12 @@ OLD="    if modules.intersection({'core.irt_global_fit', 'core.irt_python_mirt_a
 NEW="    if modules.intersection({'core.irt_global_fit', 'core.irt_python_mirt_adapter', 'core.frequency_qualified_intervals', 'core.equating_shared_uncertainty', 'core.equating_ctt', 'ui.equating_view'}):".encode()
 NOTICE_NEW="        # Licence, attribution and citation notices conveyed with the project sources (no licence is inferred).\n        for notice in ['LICENSE', 'COPYRIGHT_NOTICE.md', 'THIRD_PARTY_LICENSES.md', 'REFERENCES.md', 'CITATION.cff',\n                       *sorted(str(p.relative_to(ROOT)) for p in (ROOT / 'licenses' / 'upstream').glob('*'))]:\n            if (ROOT / notice).is_file() and notice not in present:\n                archive.write(ROOT / notice, notice)\n                present.add(notice)\n        archive.writestr('README.txt', 'Licence, copyright and citation notices: see COPYRIGHT_NOTICE.md and THIRD_PARTY_LICENSES.md.\\n'\n                         'Exact prepared inputs are embedded in analysis.py and analysis-input.json.\\n'\n".encode()
 NOTICE_OLD="        archive.writestr('README.txt', 'Exact prepared inputs are embedded in analysis.py and analysis-input.json.\\n'\n".encode()
+# R script conveyed for core.gtheory as well (validation/SOURCE_AMENDMENTS.json): exact reversal.
+GTHEORY_NEW="    needed = any(c.get('module') in ('core.generalizability_advanced','core.gtheory') and c.get('function')=='analyze' for c in calls)".encode()
+GTHEORY_OLD="    needed = any(c.get('module')=='core.generalizability_advanced' and c.get('function')=='analyze' for c in calls)".encode()
 def restore(data):
+    if data.count(GTHEORY_NEW)==1:
+        data=data.replace(GTHEORY_NEW,GTHEORY_OLD)
     # F7 transport only. Verify both complete files before applying the earlier amendments.
     import hashlib
     if hashlib.sha256(data).hexdigest() == "addef424146fb09e1ea0ad39e712104e9b1ec6c0747716f3ee4b860ba262ff9a":
