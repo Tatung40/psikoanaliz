@@ -164,6 +164,19 @@ def _criterion(coef, ax, ay, theta_y, w_y, theta_x, w_x, method, symmetric, D):
     return total
 
 
+def _moment_starts(ax, ay, fix_A):
+    """Moment solutions (B, A) for the same anchors, used only to test the optimum that was found."""
+    if ax[0].model == "nrm":  # aY = aX/A and cY = cX - aX B/A; centred over categories, which do not identify a constant
+        half = [(i.p.reshape(2, -1) - i.p.reshape(2, -1).mean(1, keepdims=True)) for i in ax + ay]
+        (sx, cx), (sy, cy) = np.hstack(half[:len(ax)]), np.hstack(half[len(ax):])
+        slope = float(sx @ sy / (sx @ sx))
+        return [(float((cx - cy) @ sy / (sy @ sy)), 1 / slope)] if slope > 0 else []
+    bx, by = _locations(ax), _locations(ay)
+    scales = [fix_A] if fix_A is not None else [np.mean([i.p[0] for i in ax]) / np.mean([i.p[0] for i in ay]),
+                                               *([by.std() / bx.std()] if min(bx.std(), by.std()) > 0 else [])]
+    return [(float(by.mean() - A * bx.mean()), float(A)) for A in scales]
+
+
 def characteristic_curve(ax, ay, theta_y, w_y, theta_x=None, w_x=None, *, method="stocking-lord",
                          symmetric=False, D=1.7, start=(0., 1.), fix_A=None):
     if method not in ("stocking-lord", "haebara"):
@@ -191,17 +204,30 @@ def characteristic_curve(ax, ay, theta_y, w_y, theta_x=None, w_x=None, *, method
         raise ValueError("Constant anchor response on the integration grid")
     args = (ax, ay, np.asarray(theta_y, float), np.asarray(w_y, float), np.asarray(theta_x, float),
             np.asarray(w_x, float), method, symmetric, D)
+    # The criterion can have several local minima. The registered start is kept; it is left only when a moment
+    # solution already has a smaller criterion, which proves that the minimum found is not the smallest one.
+    moments = [(value, s) for s in _moment_starts(ax, ay, fix_A) for value in [_criterion(s, *args)] if np.isfinite(value)]
+    better = lambda fun: [s for value, s in sorted(moments) if value < fun - 1e-9 * (1 + abs(fun))]
     if fix_A is not None:  # Rasch/PCM identification: optimize B only (R equateIRT itmp = 1)
         from scipy.optimize import minimize_scalar
-        r = minimize_scalar(lambda B: _criterion((B, fix_A), *args), bracket=(-1., 1.), tol=1e-14)
+        solve = lambda B0: minimize_scalar(lambda B: _criterion((B, fix_A), *args), bracket=(B0 - 1., B0 + 1.), tol=1e-14)
+        r = solve(0.)
+        for s in better(r.fun):
+            r = min(r, solve(s[0]), key=lambda z: z.fun)
         if not r.success or not np.isfinite([r.fun, r.x]).all() or not varying([i.to_base(fix_A,r.x) for i in ax], theta_y, w_y):
             raise RuntimeError("Bağlama ölçütü yakınsamadı")
         return dict(A=float(fix_A), B=float(r.x), criterion=float(r.fun), method=method, symmetric=symmetric, converged=True)
     f = lambda c: _criterion(c, *args)
-    a = minimize(f, np.asarray(start, float), method="Nelder-Mead",
-                 options=dict(xatol=1e-12, fatol=1e-16, maxiter=20000, maxfev=40000))
-    b = minimize(f, a.x, method="BFGS", options=dict(gtol=1e-12))
-    best = b if b.success and b.fun <= a.fun else a
+
+    def solve(point):
+        a = minimize(f, np.asarray(point, float), method="Nelder-Mead",
+                     options=dict(xatol=1e-12, fatol=1e-16, maxiter=20000, maxfev=40000))
+        b = minimize(f, a.x, method="BFGS", options=dict(gtol=1e-12))
+        return b if b.success and b.fun <= a.fun else a
+
+    best = solve(start)
+    for s in better(best.fun):
+        best = min(best, solve(s), key=lambda z: z.fun)
     if not best.success or not np.isfinite(best.fun) or not np.isfinite(best.x).all() or best.x[1] <= 0:
         raise RuntimeError("Bağlama ölçütü yakınsamadı")
     if not varying([i.to_base(best.x[1],best.x[0]) for i in ax], theta_y, w_y):

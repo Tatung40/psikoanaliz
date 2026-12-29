@@ -153,6 +153,19 @@ def kernel_compute(df, design, method, kernel, kx, ky, kv):
                 tables={"Puan dönüşüm tablosu": tab, "Bant genişlikleri": htab}, warnings=warnings)
 
 
+@recorded
+def neat_mean(tx, ty, method, w1, internal):
+    """Mean equating with the slope rule of the EG and CB designs: the ratio of the score ranges (R equate).
+
+    The chained method keeps slope 1, also as in R equate. Equal ranges leave the engine's result unchanged.
+    """
+    r = C.neat(tx, ty, "mean", method, w1=w1, internal=internal)
+    if tx.shape[0] == ty.shape[0] or "synthetic" not in r:
+        return r
+    slope, mean = (ty.shape[0] - 1) / (tx.shape[0] - 1), r["synthetic"]
+    return dict(r, yx=slope * (r["scale"] - mean["mean_x"]) + mean["mean_y"])
+
+
 def ctt_compute(df, design, type_, method, w1, degree, kx, ky, kv, internal=True, kernel=None, ci_profile=None, independent_population=False, frequency_profile=False, frequency_population=False, frequency_seed=None, conditional_eg=False):
     inputs._scores(df, design)
     if type_ == "kernel":
@@ -189,8 +202,14 @@ def ctt_compute(df, design, type_, method, w1, degree, kx, ky, kv, internal=True
         if not {"group", "total", "anchor"} <= set(df.columns):
             raise ValueError("NEAT verisi 'group' (P/Q), 'total' ve 'anchor' sütunları gerektirir")
         P, Q = df[df.group == "P"], df[df.group == "Q"]
-        r = C.neat(C.bifreq(P.total, P.anchor, kx, kv), C.bifreq(Q.total, Q.anchor, ky, kv), type_,
-                   "levine" if method == "levine true" else method, w1=w1, lts=method == "levine true", internal=internal)
+        tx, ty = C.bifreq(P.total, P.anchor, kx, kv), C.bifreq(Q.total, Q.anchor, ky, kv)
+        if type_ == "mean":
+            r = neat_mean(tx, ty, method, w1, internal)
+            if kx != ky:
+                warnings.append("Farklı puan aralıkları: zincirleme ortalama eşitlemede eğim 1'dir (R equate kuralı)." if method == "chained" else
+                                "Farklı puan aralıkları: ortalama eşitlemede eğim puan aralıkları oranıdır (R equate genel doğrusal kuralı).")
+        else:
+            r = C.neat(tx, ty, type_, "levine" if method == "levine true" else method, w1=w1, lts=method == "levine true", internal=internal)
         warnings.append("NEAT: ortak test her iki grupta aynı yapıyı ölçmeli; yöntem varsayımları (ör. Tucker/Levine) farklıdır.")
     if degree:
         warnings.append("Loglinear ön düzgünleştirme: R equate ile sayısal fark glm yakınsama toleransı düzeyindedir (bkz. kapsam).")

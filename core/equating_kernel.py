@@ -30,7 +30,7 @@ from __future__ import annotations
 
 import numpy as np
 from scipy.optimize import brentq, fminbound
-from scipy.special import expit
+from scipy.special import expit, log_expit, log_ndtr, logsumexp
 from scipy.stats import norm
 
 KERNELS = ("gaussian", "logistic", "uniform")
@@ -93,6 +93,35 @@ def invert(u, r, x, h, mean, var, kernel):
                      for ui in u])
 
 
+def _log_tail(points, r, x, h, mean, var, kernel, sign):
+    """log F (sign = 1) or log(1 - F) (sign = -1) of a continuized distribution, free of underflow and cancellation."""
+    a, keep = _shrink(var, h, kernel), r > 0
+    z = sign * (np.asarray(points, float)[:, None] - a * x[None, keep] - (1 - a) * mean) / (a * h)
+    return logsumexp(log_ndtr(z) if kernel == "gaussian" else log_expit(z / SLOG), b=r[keep], axis=1)
+
+
+def _equivalent(points, source, target, kernel):
+    """G^-1(F(points)). The probability scale loses the tails: F underflows to 0 or rounds to 1 and the inverse would then
+    return the edge of its search interval. There the same equation is solved on the log scale of the smaller tail."""
+    points = np.asarray(points, float); u = cdf_at(points, *source, kernel)
+    lower, upper = u < 1e-300, u > 1 - 1e-12
+    if kernel == "uniform":  # bounded support: probability 0 or 1 is exact, and no single equivalent score exists
+        r, x, h, mean, var = source; a = _shrink(var, h, kernel)
+        empty = _K((a * x[None, :] + (1 - a) * mean - points[:, None]) / (a * h), kernel) @ r == 0
+        if np.any(u == 0) or np.any(empty):
+            raise ValueError("Tekdüze çekirdekte gözlenen aralığın dışındaki puanların tek bir eşdeğeri yoktur; "
+                             "Gauss veya lojistik çekirdek seçin")
+        lower = upper = np.zeros(len(u), bool)
+    out = np.empty(len(u)); middle = ~(lower | upper); out[middle] = invert(u[middle], *target, kernel)
+    for part, sign in ((lower, 1), (upper, -1)):
+        if part.any():
+            goal = _log_tail(points[part], *source, kernel, sign)
+            lo, hi = target[1].min() - 1000, target[1].max() + 1000
+            out[part] = [brentq(lambda t: _log_tail([t], *target, kernel, sign)[0] - g, lo, hi, xtol=1e-14,
+                                rtol=4 * np.finfo(float).eps) for g in goal]
+    return out
+
+
 def _prob(m, name):
     m = np.asarray(m, float)
     if np.any(m < 0) or not np.isclose(m.sum(), 1, atol=1e-9):
@@ -141,8 +170,8 @@ def kernel_equate(design, *, kernel="gaussian", x=None, y=None, a=None, r=None, 
             haP, haQ = bandwidth(tP, av, N, kernel, 10.), bandwidth(tQ, av, M, kernel, 10.)
             (mx, vx), (my, vy) = moments(rP, x, N), moments(sQ, y, M)
             (maP, vaP), (maQ, vaQ) = moments(tP, av, N), moments(tQ, av, M)
-            eAx = invert(cdf_at(x, rP, x, hxP, mx, vx, kernel), tP, av, haP, maP, vaP, kernel)
-            eqYx = invert(cdf_at(eAx, tQ, av, haQ, maQ, vaQ, kernel), sQ, y, hyQ, my, vy, kernel)
+            eAx = _equivalent(x, (rP, x, hxP, mx, vx), (tP, av, haP, maP, vaP), kernel)
+            eqYx = _equivalent(eAx, (tQ, av, haQ, maQ, vaQ), (sQ, y, hyQ, my, vy), kernel)
             return dict(design=design, kernel=kernel, eqYx=eqYx, h=dict(hxP=hxP, hyQ=hyQ, haP=haP, haQ=haQ), eAx=eAx)
-    eqYx = invert(cdf_at(x, r, x, h["hx"], mx, vx, kernel), s, y, h["hy"], my, vy, kernel)
+    eqYx = _equivalent(x, (r, x, h["hx"], mx, vx), (s, y, h["hy"], my, vy), kernel)
     return dict(design=design, kernel=kernel, eqYx=eqYx, h=h, r=r, s=s)

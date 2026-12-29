@@ -209,7 +209,7 @@ def _run(page, button_key, action, summary, key, compute, kind, title, notes):
                 )
             )
         else:
-            notes.append(translate(w.replace("bağlantılama", "bağlama")))
+            notes.append(report.terms(translate(w)))
     tabs = report.tables(r, current())
     for j, (name, frame) in enumerate(tabs.items()):
         # Explicit panels take precedence over the generic theta/person heuristic.
@@ -912,7 +912,7 @@ def render_page(page):
         st.error(
             L("Analiz reddedildi", "Analysis refused")
             + " · "
-            + translate(str(exc).replace("bağlantılama", "bağlama").replace("Bağlantılama", "Bağlama"))
+            + report.terms(translate(str(exc)))
         )
     finally:
         if done is None:

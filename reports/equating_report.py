@@ -221,6 +221,15 @@ def _word(title, summary, tabs, notes, png, en):
     return buf.getvalue()
 
 
+def terms(value):
+    """One term for linking in every export; the archived engine labels themselves stay unchanged."""
+    if isinstance(value, str):
+        return value.replace("Bağlantılama", "Bağlama").replace("bağlantılama", "bağlama")
+    if isinstance(value, dict):
+        return {terms(k): terms(v) for k, v in value.items()}
+    return [terms(v) for v in value] if isinstance(value, (list, tuple)) else value
+
+
 def bundle(entry, title, summary, notes, tabs, png, locale):
     result = entry["result"]
     en = locale == "en"
@@ -230,8 +239,8 @@ def bundle(entry, title, summary, notes, tabs, png, locale):
         language=locale,
         summary=summary,
         notes=notes,
-        diagnostics=result["meta"],
-        warnings=result["warnings"],
+        diagnostics=terms(result["meta"]),
+        warnings=terms(result["warnings"]),
     )
     encode = lambda obj: json.dumps(
         obj,

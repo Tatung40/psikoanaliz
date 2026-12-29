@@ -18306,5 +18306,13 @@
   "ui.gtheory.audit_ord": {
     "tr": "Sıralı kareler toplamları etki sırasına bağlıdır.",
     "en": "Sequential sums of squares depend on the order of effects."
+  },
+  "ui.equating.chained_mean": {
+    "tr": "Farklı puan aralıkları: zincirleme ortalama eşitlemede eğim 1'dir (R equate kuralı).",
+    "en": "Different score ranges: chained mean equating keeps a slope of 1 (R equate rule)."
+  },
+  "ui.equating.uniform_tail": {
+    "tr": "Tekdüze çekirdekte gözlenen aralığın dışındaki puanların tek bir eşdeğeri yoktur; Gauss veya lojistik çekirdek seçin",
+    "en": "With the uniform kernel, scores outside the observed range have no unique equivalent. Choose the Gaussian or logistic kernel"
   }
 }
