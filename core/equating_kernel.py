@@ -23,6 +23,8 @@ Score probabilities are supplied directly; presmoothed probabilities can be pass
   N/(N-1).
 - Bandwidths minimize PEN1 (KPEN = 0) with Brent's method over [0, 4] (EG, via bandwidth.select) or [0, 10]
   (SG, CB, NEAT), or over [0, 1/(2 bunif (1 - 0.61803))] for the uniform kernel.
+- The uniform kernel needs a unique inverse: scores outside the observed range, or at the level of a gap between observed
+  scores, are refused. kequate returns a point that depends on its search interval there.
 - Designs: EG, SG, CB (wcb = 1/2), NEAT post-stratification (PSE, w = 1/2) and NEAT chained (CE).
 SEE, standard errors and the NEC (covariate) design are not produced.
 """
@@ -100,6 +102,18 @@ def _log_tail(points, r, x, h, mean, var, kernel, sign):
     return logsumexp(log_ndtr(z) if kernel == "gaussian" else log_expit(z / SLOG), b=r[keep], axis=1)
 
 
+def _plateaus(s, y, h, mean, var):
+    """Levels at which the uniform-kernel distribution G stays constant between two observed scores.
+
+    G rises only on intervals of width a h around a y + (1 - a) mean with s > 0. At the level of a gap every point of the
+    gap solves G(t) = u. No inverse depending on u alone can repair this: it sends the whole gap to one point, so identical
+    forms would not map to themselves. Such scores are refused. Rounding of at most 501 sums stays below 1.2e-13, and
+    observed levels k/N and l/M differ by at least 1/(N M), so levels are compared at 1e-12.
+    """
+    a = _shrink(var, h, "uniform"); c = a * y[s > 0] + (1 - a) * mean
+    return cdf_at((c[1:] + c[:-1])[np.diff(c) - 2 * BUNIF * a * h > 1e-9] / 2, s, y, h, mean, var, "uniform")
+
+
 def _equivalent(points, source, target, kernel):
     """G^-1(F(points)). The probability scale loses the tails: F underflows to 0 or rounds to 1 and the inverse would then
     return the edge of its search interval. There the same equation is solved on the log scale of the smaller tail."""
@@ -111,6 +125,9 @@ def _equivalent(points, source, target, kernel):
         if np.any(u == 0) or np.any(empty):
             raise ValueError("Tekdüze çekirdekte gözlenen aralığın dışındaki puanların tek bir eşdeğeri yoktur; "
                              "Gauss veya lojistik çekirdek seçin")
+        if np.any(abs(u[:, None] - _plateaus(*target)) <= 1e-12):
+            raise ValueError("Tekdüze çekirdekte bazı puanların tek bir eşdeğeri yoktur: birikimli dağılım, gözlenmeyen "
+                             "puanlar boyunca sabit kalıyor")
         lower = upper = np.zeros(len(u), bool)
     out = np.empty(len(u)); middle = ~(lower | upper); out[middle] = invert(u[middle], *target, kernel)
     for part, sign in ((lower, 1), (upper, -1)):

@@ -134,3 +134,68 @@ def test_counterbalanced_mean_with_unequal_ranges_states_its_slope():
     result = view.ctt_compute(d, "CB", "mean", None, None, None, 25, 18, None)
     np.testing.assert_allclose(np.diff(result["tables"]["Puan dönüşüm tablosu"]["y_eşdeğeri"]), 18 / 25, rtol=1e-12)
     assert any("puan aralıkları oranıdır" in w for w in result["warnings"])
+
+
+def _mass(size, **cells):
+    r = np.zeros(size); r[[int(k[1:]) for k in cells]] = list(cells.values())
+    return r / r.sum()
+
+
+def _exact_inverse(u, target):
+    """Piecewise-linear inverse of the uniform-kernel distribution, from its definition."""
+    s, y, h, mean, var = target; a = np.sqrt(var / (var + h ** 2 / 12)); c = a * y + (1 - a) * mean
+    knots = np.sort(np.r_[c[s > 0] - a * h / 2, c[s > 0] + a * h / 2])  # neighbouring intervals may overlap
+    level = np.array([sum(s * np.clip((t - c) / (a * h) + .5, 0, 1)) for t in knots]); j = np.searchsorted(level, u)
+    return knots[j - 1] + (knots[j] - knots[j - 1]) * (u - level[j - 1]) / (level[j] - level[j - 1])
+
+
+def _uniform(r, n):
+    x = np.arange(len(r) * 1.); return r, x, K.bandwidth(r, x, n, "uniform", 4.), *K.moments(r, x, n)
+
+
+TWO = _mass(11, s0=1, s10=1)
+
+
+@pytest.mark.parametrize("r,s", [
+    (TWO, TWO),                                                                                  # F(5) = 0.5
+    (_mass(21, s0=1, s5=4, s15=4, s20=1), _mass(21, s0=1, s5=4, s15=4, s20=1)),                  # several gaps
+    (_mass(11, s0=1, s4=2, s10=3), _mass(11, s0=1, s1=2, s6=1, s10=2)),                          # unequal, common level 0.5
+    (np.array([.1, .2, 0, 0, .7]), np.array([.3, 0, 0, 0, .7])),                                 # 0.1 + 0.2 != 0.3 in binary
+])
+def test_uniform_kernel_refuses_interior_plateaus(r, s):
+    with pytest.raises(ValueError, match="gözlenmeyen puanlar boyunca sabit"):
+        K.kernel_equate("EG", kernel="uniform", r=r, s=s, N=100, M=100)
+
+
+def test_uniform_kernel_refuses_interior_plateaus_in_every_design_and_language():
+    from ui.i18n import translate
+    P = np.outer(TWO, [.5, .5])
+    for design, data in (("SG", dict(P=np.diag(TWO))), ("CB", dict(P12=np.diag(TWO), P21=np.diag(TWO), M=100)),
+                         ("NEAT_PSE", dict(P=P, Q=P, M=100)), ("NEAT_CE", dict(P=P, Q=P, M=100))):
+        with pytest.raises(ValueError, match="gözlenmeyen puanlar boyunca sabit"):
+            K.kernel_equate(design, kernel="uniform", N=100, **data)
+    with pytest.raises(ValueError) as error:
+        view.kernel_compute(pd.DataFrame(dict(form=["X"] * 20 + ["Y"] * 20, score=[0, 10] * 20)), "EG", None, "uniform", 10, 10, None)
+    assert "no unique equivalent" in translate(str(error.value), "en")
+
+
+@pytest.mark.parametrize("r,s,n,m", [
+    (_mass(11, s0=1, s4=1, s10=2), np.ones(11) / 11, 100, 110),                       # gap only in X
+    (np.ones(11) / 11, _mass(11, s0=1, s3=1, s10=1), 110, 99),                        # gaps in Y at other levels
+    (_mass(11, s0=500, s10=500), _mass(11, s0=500, s10=501), 1000, 1001),             # levels differ by 1/(N M) order
+    (_mass(9, s0=2, s1=3, s2=4, s3=5, s4=6, s5=5, s6=4, s7=3, s8=2), _mass(9, s0=1, s1=2, s2=3, s3=6, s4=8, s5=6, s6=3, s7=2, s8=1), 34, 32),
+])
+def test_uniform_kernel_keeps_every_unique_equivalent(r, s, n, m):
+    source, target = _uniform(r, n), _uniform(s, m)
+    expected = _exact_inverse(K.cdf_at(source[1], *source, "uniform"), target)
+    np.testing.assert_allclose(K.kernel_equate("EG", kernel="uniform", r=r, s=s, N=n, M=m)["eqYx"], expected, rtol=0, atol=1e-9)
+
+
+def test_uniform_kernel_at_the_edges_of_a_plateau():
+    source = _uniform(TWO, 100); _, x, h, mean, var = source; a = K._shrink(var, h, "uniform")
+    edge = np.array([(1 - a) * mean + a * h / 2, 10 * a + (1 - a) * mean - a * h / 2])
+    for point in (*edge, *(edge + [1e-6, -1e-6])):
+        with pytest.raises(ValueError, match="gözlenmeyen puanlar boyunca sabit"):
+            K._equivalent([point], source, source, "uniform")
+    inside = edge + [-1e-6, 1e-6]
+    np.testing.assert_allclose(K._equivalent(inside, source, source, "uniform"), inside, rtol=0, atol=1e-12)

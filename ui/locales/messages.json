@@ -18458,5 +18458,9 @@
   "ui.equating.cb_mean": {
     "tr": "Farklı puan aralıkları: ortalama eşitlemede eğim puan aralıkları oranıdır.",
     "en": "Different score ranges: in mean equating the slope is the ratio of the score ranges."
+  },
+  "ui.equating.uniform_gap": {
+    "tr": "Tekdüze çekirdekte bazı puanların tek bir eşdeğeri yoktur: birikimli dağılım, gözlenmeyen puanlar boyunca sabit kalıyor",
+    "en": "With the uniform kernel, some scores have no unique equivalent: the cumulative distribution stays constant across scores that were not observed"
   }
 }
