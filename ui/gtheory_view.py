@@ -45,6 +45,8 @@ DESIGN_NAMES = {
 ESTIMATORS = {G.ANOVA: 'ANOVA (beklenen kareler ortalaması)', G.REML: 'REML (kısıtlı en çok olabilirlik)'}
 MOMENTS = {G.HENDERSON1: 'Henderson I', G.HENDERSON3: 'Henderson III (ardışık)'}
 SCOPES = {'within': 'Aynı katmandaki bireyler', 'across': 'Bütün bireyler (katman, bireyin özelliği sayılır)'}
+TRANSLATED_CHOICES = ('gt_design', 'gt_fixed', 'gt_custom_facets', 'gt_estimators', 'gt_axis', 'gt_csv_table', 'gt_png_name',
+                      'gt_mv_design_', 'gt_mv_independent')
 REFERENCES = (
     'Brennan, R. L. (2001). *Generalizability theory*. Springer.',
     'Cronbach, L. J., Gleser, G. C., Nanda, H. ve Rajaratnam, N. (1972). *The dependability of behavioral measurements*. Wiley.',
@@ -135,6 +137,25 @@ def _choose(label, options, role, key, taken=()):
     return st.selectbox(label, options, index=options.index(default), key=key)
 
 
+def _relabel():
+    """Streamlit keeps the labels displayed before a language change as the selection.
+    Setting the selected values again shows them in the new language."""
+    state, language = st.session_state, locale()
+    if state.get('_gt_language', language) != language:
+        for key in [k for k in state if str(k).startswith(TRANSLATED_CHOICES)]:
+            state[key] = state[key]
+    state['_gt_language'] = language
+
+
+def _several(label, names, key, default=(), **options):
+    st.session_state.setdefault(key, list(default))
+    return st.multiselect(label, list(names), format_func=names.__getitem__, key=key, **options)
+
+
+def _facet_names(facets):
+    return {f: f'{f} — {O.FACETS[f]}' for f in facets if f != 'p'}
+
+
 def _levels(text):
     try:
         values = sorted({int(v) for v in text.replace(';', ',').split(',') if v.strip()})
@@ -167,8 +188,7 @@ def _wide(data, item_cols):
 
 
 def _custom():
-    facets = ['p', *st.multiselect('Yüzeyler', ['i', 'r', 'o', 't'], default=['i', 'r'], key='gt_custom_facets',
-                                   format_func=lambda f: f'{f} — {O.FACETS[f]}')]
+    facets = ['p', *_several('Yüzeyler', _facet_names('irot'), 'gt_custom_facets', ['i', 'r'])]
     if len(facets) < 2:
         raise G.GTheoryError('Birey dışında en az bir yüzey seçin.')
     parents, slots = {}, st.columns(len(facets))
@@ -184,7 +204,7 @@ def _design_step(wide):
         design = 'p x i'
         _say('Geniş veri **p × i** desenini oluşturur: her satır bir birey, her sütun bir madde.')
     else:
-        design = st.selectbox('Ölçme deseni', list(DESIGN_NAMES), format_func=DESIGN_NAMES.get, key='gt_design')
+        design = st.selectbox('Ölçme deseni', list(DESIGN_NAMES), format_func=DESIGN_NAMES.__getitem__, key='gt_design')
     spec = _custom() if design == CUSTOM else design
     needs = not isinstance(spec, dict) and G.DESIGNS[spec]['replicated']
     replicated = needs or (not wide and st.checkbox('Hücrelerde birden çok gözlem var (tekrar ölçümü)', key='gt_replicated'))
@@ -202,19 +222,17 @@ def _facet_step(source, plan, wide):
                 columns[f] = _choose(f'{f} — {O.FACETS[f]}', source.columns, f, 'gt_col_' + f, tuple(columns.values()))
         with slots[len(facets)]:
             score = _choose('Puan', source.columns, 'score', 'gt_score', tuple(columns.values()))
-    fixed = st.multiselect('Sabit yüzeyler (sonuçlar yalnız bu düzeylere genellenir)', [f for f in facets if f != 'p'], key='gt_fixed', placeholder='Yüzey seçin',
-                           format_func=lambda f: f'{f} — {O.FACETS[f]}')
+    fixed = _several('Sabit yüzeyler (sonuçlar yalnız bu düzeylere genellenir)', _facet_names(facets), 'gt_fixed', placeholder='Yüzey seçin')
     scope = 'within'
     if plan['strata']:
-        scope = st.radio('Karşılaştırılan bireyler', list(SCOPES), format_func=SCOPES.get, key='gt_scope', horizontal=True)
+        scope = st.radio('Karşılaştırılan bireyler', list(SCOPES), format_func=SCOPES.__getitem__, key='gt_scope', horizontal=True)
     return columns, score, tuple(fixed), scope
 
 
 def _estimation_step():
-    estimators = st.multiselect('Varyans bileşeni kestiricileri', list(ESTIMATORS), default=list(ESTIMATORS), format_func=ESTIMATORS.get,
-                                key='gt_estimators', placeholder='Kestirici seçin')
+    estimators = _several('Varyans bileşeni kestiricileri', ESTIMATORS, 'gt_estimators', ESTIMATORS, placeholder='Kestirici seçin')
     left, right = st.columns([1, 2])
-    moment = right.radio('Dengesiz veride ANOVA yöntemi', list(MOMENTS), format_func=MOMENTS.get, key='gt_moment', horizontal=True)
+    moment = right.radio('Dengesiz veride ANOVA yöntemi', list(MOMENTS), format_func=MOMENTS.__getitem__, key='gt_moment', horizontal=True)
     level = left.selectbox('Güven düzeyi (%)', [.90, .95, .99], index=1, format_func=lambda v: f'{100 * v:g}', key='gt_level')
     profile = right.checkbox('REML bileşenleri için profil olabilirlik aralıkları (daha yavaş)', key='gt_profile')
     return tuple(estimators), moment, float(level), bool(profile)
@@ -327,7 +345,7 @@ def _decision(result, estimator, design, target):
     if len(shown) > 500:
         _say(f'Tabloda ilk 500 senaryo gösteriliyor; {len(shown)} senaryonun tamamı Excel ve CSV dosyalarındadır.')
     _table(f'Karar çalışması senaryoları ({estimator})', shown.head(500))
-    criterion = st.radio('Hedefin uygulanacağı katsayı', ['g', 'phi'], format_func={'g': 'Eρ²', 'phi': 'Φ'}.get, horizontal=True, key='gt_criterion')
+    criterion = st.radio('Hedefin uygulanacağı katsayı', ['g', 'phi'], format_func={'g': 'Eρ²', 'phi': 'Φ'}.__getitem__, horizontal=True, key='gt_criterion')
     needed = G.required_sizes(result, estimator, target, criterion)
     _table(f'Hedef güvenirlik için gerekli düzey sayısı ({estimator})', O.required_table(needed, criterion),
            numeric=[c for c in O.required_table(needed, criterion).columns[1:]])
@@ -356,7 +374,7 @@ def _decision(result, estimator, design, target):
                 _table(f'Bütçe içindeki en güvenilir desen ({estimator})', O.decision_table(best['within_budget'], free, brief))
             else:
                 _say(f'Denenen {len(frame)} senaryonun hiçbiri bütçeye sığmıyor.')
-    tables = {'D çalışması': frame, 'Maliyet': best['candidates'], 'En küçük desenler': best['minimal']}
+    tables = {'D çalışması': frame, 'Maliyet': best['candidates'], 'En küçük desenler': best['minimal'].reset_index(drop=True)}
     return tables, dict(frame=frame, free=free, scenarios=scenarios)
 
 
@@ -431,7 +449,7 @@ def _show(result, source, columns, score, design):
     top = st.columns([2, 1])
     default = G.REML if not result['balanced'] and G.REML in names else names[0]
     estimator = top[0].radio('Katsayılar ve karar çalışması için kullanılacak bileşenler', names, index=names.index(default),
-                             format_func=ESTIMATORS.get, horizontal=True, key='gt_estimator')
+                             format_func=ESTIMATORS.__getitem__, horizontal=True, key='gt_estimator')
     target = float(top[1].number_input('Hedef güvenirlik', .01, .99, .80, .01, key='gt_target'))
     role = None if result['plan'].get('coefficient_reason') else G._error_structure(result['plan'], result['scope'])
     tabs = st.tabs(['5. G çalışması ve ANOVA', '6. Varyans bileşenleri', '7. Hatalar ve katsayılar', '8. D çalışması', '9. Grafikler', '10. Raporlar'])
@@ -475,9 +493,9 @@ def _matrix(frame, decimals=None):
 def _multivariate(data, run=False):
     with st.container(border=True):
         st.markdown('#### 2. Desen seçimi')
-        method = st.radio('Kestirim yöntemi', list(MV_NAMES), format_func=MV_NAMES.get, key='gt_mv_estimator')
+        method = st.radio('Kestirim yöntemi', list(MV_NAMES), format_func=MV_NAMES.__getitem__, key='gt_mv_estimator')
         options = ['p x i'] if method == MV_REML else [k for k, v in G.DESIGNS.items() if 'p' not in v['parents'] and not v['replicated']]
-        design = st.selectbox('Her boyuttaki ölçme deseni', options, format_func=DESIGN_NAMES.get, key='gt_mv_design_' + method)
+        design = st.selectbox('Her boyuttaki ölçme deseni', options, format_func=DESIGN_NAMES.__getitem__, key='gt_mv_design_' + method)
     facets = G.DESIGNS[design]['facets']
     with st.container(border=True):
         st.markdown('#### 3. Yüzeylerin tanımlanması')
@@ -489,9 +507,8 @@ def _multivariate(data, run=False):
             dimension = _choose('Boyut (alt test)', data.columns, 'dimension', 'gt_mv_dimension', tuple(columns.values()))
         with slots[len(facets) + 1]:
             score = _choose('Puan', data.columns, 'score', 'gt_mv_score', (*columns.values(), dimension))
-        independent = () if method == MV_REML else tuple(st.multiselect(
-            'Her boyutta farklı düzeyleri olan yüzeyler', [f for f in facets if f != 'p'], key='gt_mv_independent', placeholder='Yüzey seçin',
-            format_func=lambda f: f'{f} — {O.FACETS[f]}'))
+        independent = () if method == MV_REML else tuple(_several(
+            'Her boyutta farklı düzeyleri olan yüzeyler', _facet_names(facets), 'gt_mv_independent', placeholder='Yüzey seçin'))
         names = [str(v) for v in pd.unique(data[dimension].dropna())][:10]
         weights = {}
         if method == MV_ANOVA and 2 <= len(names):
@@ -616,6 +633,7 @@ def _mv_coefficients(result, stage):
 # ------------------------------------------------------------------ page
 @capture_view
 def render(data, item_cols=()):
+    _relabel()
     st.header(PAGE)
     gtheory_runtime.render()
     page = CTX.get()

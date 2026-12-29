@@ -585,7 +585,6 @@ PROGRESS = {
     "Gerçek Python mirt çok gruplu ML kestirimi": _GROUPS,
     "GRM ortak çok gruplu modelleri kestiriliyor": _GROUPS,
     "Kişi puanları hesaplanıyor": "Birey yetenek düzeyleri kestiriliyor…",
-    "G/D çalışmaları hesaplanıyor…": "Varyans bileşenleri kestiriliyor…",
     "DIF hesaplanıyor…": "DIF istatistikleri hesaplanıyor…",
     "Bootstrap yeniden kestirimleri...": "Standart hatalar bootstrap ile kestiriliyor…",
     "Hesaplanıyor...": "Özdeğerler ve faktör yükleri hesaplanıyor…",

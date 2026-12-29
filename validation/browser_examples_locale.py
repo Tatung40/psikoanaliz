@@ -76,8 +76,8 @@ def run(out):
         before=snapshot(page)
         combo=box.get_by_role("combobox")
         combo.click()
-        if opens_missing_page:
-            # The upload route virtualizes the cross-family catalog; use its search.
+        if opens_missing_page or spec.family in ("g","gt"):
+            # The upload and G-theory routes virtualize their long catalogs; use the search.
             combo.fill(translate(spec.title,locale))
         menu=page.get_by_role("listbox")
         menu.wait_for(state="visible")
@@ -88,7 +88,8 @@ def run(out):
                 assert menu.get_by_role("option",name=f"2PL — {level} (N={n}, k={k})",exact=True).is_visible()
             report.setdefault("open_2pl_dropdowns",{})[locale]="PASS"
         expected=translate(spec.title,locale)
-        assert expected.endswith(f" — {levels[spec.level]} (N={spec.n}, k={spec.k})"),expected
+        # G-theory data sets with one example per design are named by their data structure, not by a level.
+        assert expected.endswith(("" if spec.family=="gt" else f" — {levels[spec.level]}")+f" (N={spec.n}, k={spec.k})"),expected
         option=menu.get_by_role("option",name=expected,exact=True)
         option.click()
         if opens_missing_page:
@@ -216,7 +217,7 @@ def run(out):
         with sync_playwright() as p:
             browser=p.chromium.launch(args=["--no-sandbox"])
             cases=[
-                ("abc","3. Puanlama & Veri Hazırlama"),("g",E.G_PAGE),("mirt",E.M_PAGE),
+                ("abc","3. Puanlama & Veri Hazırlama"),("g",E.G_PAGE),("gt",E.G_PAGE),("mirt",E.M_PAGE),
                 ("dif","MTK: Python mirt DIF"),("factor","Boyutluluk ve Faktör Analizi"),
                 ("missing",E.MISSING_PAGE),("rater",E.RATER_PAGE),("mfrm",E.MFRM_PAGE)]
             cases += [("irt","MTK: Python mirt "+m) for m in E.IRT_MODELS if m!="RSM"]

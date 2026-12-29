@@ -71,6 +71,25 @@ def test_results_survive_reruns_navigation_and_language():
         assert not at.exception and not at.error and at.session_state['gt_result'] is before
 
 
+def test_selections_follow_the_language():
+    at = app()
+    before = at.session_state['gt_result']
+    for language, estimator, design in (('en', 'ANOVA (expected mean squares)', 'p × i — persons crossed with items'),
+                                        ('tr', 'ANOVA (beklenen kareler ortalaması)', 'p × i — bireyler maddelerle çaprazlanmış')):
+        at.radio(key='_presentation_locale_control').set_value(language).run()
+        chosen, selected = at.multiselect(key='gt_estimators').proto, at.selectbox(key='gt_design').proto
+        assert chosen.set_value and list(chosen.raw_values) == [estimator]
+        assert selected.set_value and selected.raw_value == design
+        assert not at.exception and at.session_state['gt_result'] is before
+
+
+def test_a_label_of_the_other_language_does_not_stop_the_page():
+    """Streamlit can return the labels it displayed before a language change."""
+    at = app()
+    at.session_state['gt_estimators'] = ['ANOVA (expected mean squares)']
+    assert not at.run().exception and not at.error
+
+
 def test_target_and_scenarios_update_the_decision_study_without_a_new_g_study():
     at = app()
     before = at.session_state['gt_result']
@@ -166,6 +185,17 @@ def test_downloaded_r_code_reproduces_the_results(reml, design, fixed, tmp_path)
     assert done.returncode == 0, done.stderr[-800:]
     difference = float(re.findall(r'[-+.\de]+', done.stdout.strip().splitlines()[-1])[-1])
     assert difference < 1e-4
+
+
+def test_no_table_brings_an_unnamed_row_number_into_the_workbook(monkeypatch):
+    import ui.gtheory_view as V
+    original, books = V._xlsx, []
+    monkeypatch.setattr(V, '_xlsx', lambda tables: books.append(dict(tables)) or original(tables))
+    at = app(data('p x i x r', 5, {'p': 12}).drop(columns='k'), 'p x i x r')
+    at.number_input(key='gt_target').set_value(.9).run()      # the smallest design is not the first candidate
+    assert not at.exception and len(books[-1]['En küçük desenler'])
+    for name, sheet in pd.read_excel(io.BytesIO(original(books[-1])), sheet_name=None).items():
+        assert not [c for c in sheet.columns if str(c).startswith('Unnamed')], name
 
 
 def test_workbook_and_bundle_hold_unrounded_results():

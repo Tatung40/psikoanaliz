@@ -2943,10 +2943,6 @@
     "tr": "G ve D çalışmalarını çalıştır",
     "en": "Run G and D studies"
   },
-  "ui.cef2bc4f6830": {
-    "tr": "G/D çalışmaları hesaplanıyor…",
-    "en": "Computing G/D studies…"
-  },
   "ui.84d21c59b06d": {
     "tr": "Geçersiz Fisher bilgi matrisi",
     "en": "Invalid Fisher information matrix"
