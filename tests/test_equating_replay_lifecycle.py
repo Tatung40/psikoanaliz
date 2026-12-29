@@ -18,14 +18,20 @@ def replay(rec,tmp_path,tail,*,timeout=60,diagnostic=False):
     if diagnostic:
         code="import faulthandler\nfaulthandler.enable()\nfaulthandler.dump_traceback_later(50, repeat=False)\n"+code+"\nfaulthandler.cancel_dump_traceback_later()\n"
     script=tmp_path/"analysis.py";script.write_text(code+"\n"+tail,encoding="utf-8")
-    import time,resource
-    started=time.monotonic();cpu=resource.getrusage(resource.RUSAGE_CHILDREN)
+    import time
+    def children_cpu():
+        if os.name == 'nt':
+            return None  # Unix-only child CPU counter, diagnostic only
+        import resource
+        usage=resource.getrusage(resource.RUSAGE_CHILDREN)
+        return usage.ru_utime+usage.ru_stime
+    started=time.monotonic();cpu=children_cpu()
     try:
         run=subprocess.run([sys.executable,str(script)],cwd=tmp_path,env=dict(os.environ,PYTHONPATH=""),capture_output=True,text=True,timeout=timeout)
     except subprocess.TimeoutExpired as exc:
         if diagnostic:
-            used=resource.getrusage(resource.RUSAGE_CHILDREN)
-            print("REPLAY_TIMEOUT_DIAGNOSTIC="+json.dumps(dict(wall=time.monotonic()-started,child_CPU=used.ru_utime+used.ru_stime-cpu.ru_utime-cpu.ru_stime,timeout=timeout)),flush=True)
+            used=children_cpu()
+            print("REPLAY_TIMEOUT_DIAGNOSTIC="+json.dumps(dict(wall=time.monotonic()-started,child_CPU=None if cpu is None else used-cpu,timeout=timeout)),flush=True)
             print((exc.stderr or b"").decode(errors="replace") if isinstance(exc.stderr,bytes) else exc.stderr,flush=True)
         raise
     assert run.returncode==0,run.stderr
@@ -46,7 +52,7 @@ def test_real_item_constructor_and_transform_replay(tmp_path):
 @pytest.mark.parametrize("restore",["network","simultaneous"])
 def test_cached_network_simultaneous_restores_real_producers(restore,tmp_path,monkeypatch):
     monkeypatch.setattr(view.st,"session_state",{})
-    df=pd.read_csv(ROOT/"validation/equating/fixtures/irt_multi.csv")
+    df=pd.read_csv(ROOT/"validation/equating/fixtures/irt_multi.csv").assign(c=0.)
     names=sorted(df.form.astype(str).unique());family="İki kategorili 2PL"
     def compute(kind):
         if kind=="network":return view.network_compute(df,family,"mean/mean",names[0],names[-1],names[1])

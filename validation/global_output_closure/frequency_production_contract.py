@@ -35,11 +35,13 @@ def test_firstclick_exports_and_no_duplicate_bootstrap(monkeypatch):
  import ui.equating_view as V
  import core.equating_shared_uncertainty as S
  from streamlit.testing.v1 import AppTest
- d=data(300);calls=[];original=S.bootstrap_frequency_see;source=V._source
+ from ui import equating_screen as screen
+ d=data(300);calls=[];original=S.bootstrap_frequency_see;source=screen._example
  def counted(*a,**kw):calls.append(1);return original(*a,**kw)
- def selected(*a,**kw):return(d,"registered_frequency.csv")if a[1]=="ctt_sg.csv"else source(*a,**kw)
- monkeypatch.setattr(S,"bootstrap_frequency_see",counted);monkeypatch.setattr(V,"_source",selected)
+ def selected(*a,**kw):return d.to_csv(index=False).encode() if a[0]=="ctt_sg.csv"else source(*a,**kw)
+ monkeypatch.setattr(S,"bootstrap_frequency_see",counted);monkeypatch.setattr(screen,"_example",selected)
  at=AppTest.from_file(str(ROOT/"app.py"),default_timeout=120);at.session_state["nav_page"]="Test Eşitleme: KTK";at.run()
+ at.radio(key="eq_source_ctt").set_value("example").run()
  at.selectbox(key="eq_ctt_design").set_value("Tek grup (SG)").run()
  at.selectbox(key="eq_ctt_type_SG").set_value("linear").run()
  at.checkbox(key="eq_frequency_profile").check().run();at.checkbox(key="eq_frequency_population").check().run()

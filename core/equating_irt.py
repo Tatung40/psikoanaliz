@@ -2,6 +2,8 @@
 
 Parameterizations follow the R package ``plink`` (Weeks, 2010), the independent numerical reference:
   drm  : P = c + (1-c) / (1 + exp(-D a (theta - b)))
+  4pl  : P = c + (d-c) logistic(D a (theta-b)), c < d
+  rsm  : unit slope, p=(1,location,tau2,...), first step zero, shared steps within form
   grm  : P*_k = 1 / (1 + exp(-D a (theta - b_k))), ordered boundaries b_1 < ... < b_{m-1}
   gpcm : P_k proportional to exp(sum_{v<=k} D a (theta - b_v)); PCM is gpcm with a = 1
   nrm  : P_k proportional to exp(a_k theta + c_k)  (linking only; no score equating)
@@ -16,7 +18,7 @@ import numpy as np
 from scipy.optimize import brentq, minimize
 
 STATUS = "NUMERICAL REFERENCE: R plink (see validation/equating); inferential outputs WITHHELD"
-MODELS = ("drm", "grm", "gpcm", "nrm")
+MODELS = ("drm", "4pl", "rsm", "grm", "gpcm", "nrm")
 
 
 class Item:
@@ -30,6 +32,12 @@ class Item:
             p = np.r_[p, np.zeros(3 - len(p))] if len(p) < 3 else p
             if len(p) != 3 or p[0] <= 0 or not 0 <= p[2] < 1:
                 raise ValueError(f"{item_id}: 2 kategorili madde için a > 0 ve 0 <= c < 1 gerekli")
+        elif model == "4pl":
+            if len(p) != 4 or p[0] <= 0 or not 0 <= p[2] < p[3] <= 1:
+                raise ValueError("4PL: a > 0, 0 ≤ c < d ≤ 1")
+        elif model == "rsm":
+            if len(p) < 3 or p[0] != 1:
+                raise ValueError("RSM: a = 1, τ₁ = 0, K ≥ 3")
         elif model in ("grm", "gpcm"):
             if len(p) < 2 or p[0] <= 0:
                 raise ValueError(f"{item_id}: a > 0 ve en az bir eşik gerekli")
@@ -42,7 +50,7 @@ class Item:
 
     @property
     def ncat(self):
-        return 2 if self.model == "drm" else len(self.p) // 2 if self.model == "nrm" else len(self.p)
+        return 2 if self.model in ("drm", "4pl") else len(self.p) // 2 if self.model == "nrm" else len(self.p)
 
     def probs(self, theta, D=1.7):
         t = np.atleast_1d(np.asarray(theta, float))[:, None]
@@ -50,11 +58,18 @@ class Item:
         if self.model == "drm":
             q = p[2] + (1 - p[2]) / (1 + np.exp(-D * p[0] * (t - p[1])))
             return np.hstack([1 - q, q])
+        if self.model == "4pl":
+            from scipy.special import expit
+            z = D * p[0] * (t - p[1])
+            return np.hstack([(1-p[3]) + (p[3]-p[2])*expit(-z), p[2] + (p[3]-p[2])*expit(z)])
         if self.model == "grm":
             s = 1 / (1 + np.exp(-D * p[0] * (t - p[1:])))
             s = np.hstack([np.ones_like(t), s, np.zeros_like(t)])
             return s[:, :-1] - s[:, 1:]
-        if self.model == "gpcm":
+        if self.model == "rsm":
+            steps = p[1] + np.r_[0., p[2:]]
+            z = np.column_stack([np.zeros(len(t)), np.cumsum(D * (t - steps), axis=1)])
+        elif self.model == "gpcm":
             z = np.hstack([np.zeros_like(t), np.cumsum(D * p[0] * (t - p[1:]), axis=1)])
         else:
             k = len(p) // 2
@@ -70,11 +85,17 @@ class Item:
 
     def to_base(self, A, B):
         """Item on the base (Y) scale for theta_Y = A theta_X + B."""
+        if not np.isfinite([A, B]).all() or A <= 0:
+            raise ValueError("A > 0, A/B finite")
         p = self.p.copy()
         if self.model == "nrm":
             k = len(p) // 2
             p[:k], p[k:] = p[:k] / A, p[k:] - p[:k] / A * B
-        elif self.model == "drm":
+        elif self.model == "rsm":
+            if A != 1:
+                raise ValueError("RSM: A = 1")
+            p[1] += B
+        elif self.model in ("drm", "4pl"):
             p[0], p[1] = p[0] / A, A * p[1] + B
         else:
             p[0], p[1:] = p[0] / A, A * p[1:] + B
@@ -83,6 +104,10 @@ class Item:
 
 def anchors(form_x, form_y):
     """Common items matched by identifier; models and category counts must agree."""
+    for form in (form_x, form_y):
+        steps = [it.p[2:] for it in form if it.model == "rsm"]
+        if steps and (len(steps) != len(form) or any(not np.array_equal(v, steps[0]) for v in steps[1:])):
+            raise ValueError("RSM: each form requires one shared step vector")
     ix, iy = {i.id: i for i in form_x}, {i.id: i for i in form_y}
     if len(ix) != len(form_x) or len(iy) != len(form_y):
         raise ValueError("Madde kimlikleri form içinde benzersiz olmalı")
@@ -100,14 +125,17 @@ def _locations(items):
     for it in items:
         if it.model == "nrm":
             raise ValueError("Ortalama/ortalama ve ortalama/sigma NRM için tanımlı değil")
-        out += [it.p[1]] if it.model == "drm" else list(it.p[1:])
+        if it.model == "rsm":
+            out.extend(it.p[1] + np.r_[0., it.p[2:]])
+        else:
+            out += [it.p[1]] if it.model in ("drm", "4pl") else list(it.p[1:])
     return np.asarray(out)
 
 
 def moment_methods(ax, ay):
     """Mean/mean (slopes and all location parameters) and mean/sigma (location parameters)."""
     bx, by = _locations(ax), _locations(ay)
-    if bx.std() <= 0:
+    if bx.std() <= 0 or by.std() <= 0:
         raise ValueError("Çapa konum parametrelerinin yayılımı sıfır")
     A_ms = by.std() / bx.std()
     A_mm = np.mean([i.p[0] for i in ax]) / np.mean([i.p[0] for i in ay])
@@ -130,7 +158,7 @@ def _criterion(coef, ax, ay, theta_y, w_y, theta_x, w_x, method, symmetric, D):
             d = sum(i.expected(t, D) for i in target) - sum(i.expected(t, D) for i in moved)
             loss = d ** 2
         else:  # Haebara: correct-response probability for dichotomous items, all categories for polytomous
-            loss = sum(((i.probs(t, D)[:, 1:] - j.probs(t, D)[:, 1:]) ** 2).sum(1) if i.model == "drm"
+            loss = sum(((i.probs(t, D)[:, 1:] - j.probs(t, D)[:, 1:]) ** 2).sum(1) if i.model in ("drm", "4pl")
                        else ((i.probs(t, D) - j.probs(t, D)) ** 2).sum(1) for i, j in zip(target, moved))
         total += float(w @ loss)
     return total
@@ -144,41 +172,82 @@ def characteristic_curve(ax, ay, theta_y, w_y, theta_x=None, w_x=None, *, method
         raise ValueError("Stocking-Lord beklenen puan gerektirir; NRM için yalnız Haebara")
     theta_x = theta_y if theta_x is None else theta_x
     w_x = w_y if w_x is None else w_x
+    for t, w in ((theta_y, w_y), (theta_x, w_x)):
+        t, w = np.asarray(t, float), np.asarray(w, float)
+        if (t.ndim != 1 or t.shape != w.shape or not np.isfinite([t,w]).all()
+                or np.any(w < 0) or np.unique(t[w > 0]).size < 2 or not np.isfinite(D) or D <= 0):
+            raise ValueError("Invalid linking grid, weights or D")
+    if any(i.model == "nrm" and not np.ptp(i.p[:i.ncat]) for i in ax + ay):
+        raise ValueError("NRM: flat category probabilities")
+    # A numerically constant curve cannot identify a link on this grid.
+    # Check the actual response coordinates used by the loss, without
+    # perturbing asymptotes, changing the objective or selecting a new grid.
+    def varying(items, nodes, weights):
+        x = np.asarray(nodes)[np.asarray(weights) > 0]
+        if method == "stocking-lord":
+            return np.ptp(sum(i.expected(x, D) for i in items)) > 0
+        return any(np.any(np.ptp(i.probs(x, D), axis=0) > 0) for i in items)
+    if not varying(ax, theta_x, w_x) or not varying(ay, theta_y, w_y):
+        raise ValueError("Constant anchor response on the integration grid")
     args = (ax, ay, np.asarray(theta_y, float), np.asarray(w_y, float), np.asarray(theta_x, float),
             np.asarray(w_x, float), method, symmetric, D)
     if fix_A is not None:  # Rasch/PCM identification: optimize B only (R equateIRT itmp = 1)
         from scipy.optimize import minimize_scalar
         r = minimize_scalar(lambda B: _criterion((B, fix_A), *args), bracket=(-1., 1.), tol=1e-14)
-        if not np.isfinite(r.fun):
-            raise RuntimeError("Bağlantılama ölçütü yakınsamadı")
+        if not r.success or not np.isfinite([r.fun, r.x]).all() or not varying([i.to_base(fix_A,r.x) for i in ax], theta_y, w_y):
+            raise RuntimeError("Bağlama ölçütü yakınsamadı")
         return dict(A=float(fix_A), B=float(r.x), criterion=float(r.fun), method=method, symmetric=symmetric, converged=True)
     f = lambda c: _criterion(c, *args)
     a = minimize(f, np.asarray(start, float), method="Nelder-Mead",
                  options=dict(xatol=1e-12, fatol=1e-16, maxiter=20000, maxfev=40000))
     b = minimize(f, a.x, method="BFGS", options=dict(gtol=1e-12))
     best = b if b.success and b.fun <= a.fun else a
-    if not (a.success or b.success) or best.x[1] <= 0:
-        raise RuntimeError("Bağlantılama ölçütü yakınsamadı")
+    if not best.success or not np.isfinite(best.fun) or not np.isfinite(best.x).all() or best.x[1] <= 0:
+        raise RuntimeError("Bağlama ölçütü yakınsamadı")
+    if not varying([i.to_base(best.x[1],best.x[0]) for i in ax], theta_y, w_y):
+        raise ValueError("Constant transformed anchor response")
     return dict(A=float(best.x[1]), B=float(best.x[0]), criterion=float(best.fun), method=method,
                 symmetric=symmetric, converged=True)
 
 
-def link(form_x, form_y, theta, weights, *, D=1.7, symmetric=False, rasch=False):
-    """All linking methods on the common items. ``rasch`` fixes A = 1 (Rasch/PCM identification)."""
+def selected_link(form_x, form_y, method, theta, weights, *, D=1.7, symmetric=False, rasch=False):
+    """One requested estimand only. A degenerate spread need not prevent a mean shift."""
     ax, ay = anchors(form_x, form_y)
-    out = {}
-    if not any(i.model == "nrm" for i in ax):
-        out.update(moment_methods(ax, ay))
-    for m in ("haebara", "stocking-lord"):
-        if m == "stocking-lord" and any(i.model == "nrm" for i in ax):
-            continue
-        out[m] = characteristic_curve(ax, ay, theta, weights, method=m, symmetric=symmetric, D=D)
-    if rasch:
-        bx, by = _locations(ax), _locations(ay)
-        out = {"mean (A=1)": dict(A=1., B=float(by.mean() - bx.mean()))}
-        for m in ("haebara", "stocking-lord"):
-            out[m + " (A=1)"] = characteristic_curve(ax, ay, theta, weights, method=m, symmetric=symmetric, D=D, fix_A=1.)
-    return out
+    if any(it.model == "rsm" for it in ax) and not rasch:
+        raise ValueError("RSM: A = 1")
+    if rasch and any(it.p[0] != 1 or it.model not in ("drm", "gpcm", "rsm")
+                     or (it.model == "drm" and it.p[2] != 0) for it in form_x + form_y):
+        raise ValueError("Rasch: a = 1, c = 0")
+    curve = method.removesuffix(" (A=1)")
+    if curve in ("haebara", "stocking-lord") and (method != curve) == rasch:
+        return characteristic_curve(ax, ay, theta, weights, method=curve, symmetric=symmetric, D=D,
+                                    fix_A=1. if rasch else None)
+    bx, by = _locations(ax), _locations(ay)
+    if rasch and method == "mean (A=1)":
+        A = 1.
+    elif not rasch and method == "mean/mean":
+        A = np.mean([i.p[0] for i in ax]) / np.mean([i.p[0] for i in ay])
+    elif not rasch and method == "mean/gmean":
+        A = float(np.exp(np.mean(np.log([i.p[0] / j.p[0] for i, j in zip(ax, ay)]))))
+    elif not rasch and method == "mean/sigma":
+        if min(bx.std(), by.std()) <= 0:
+            raise ValueError("Çapa konum parametrelerinin yayılımı sıfır")
+        A = by.std()/bx.std()
+    else:
+        raise ValueError("Invalid method or scale constraint")
+    B = by.mean() - A * bx.mean()
+    if not np.isfinite([A, B]).all() or A <= 0:
+        raise ValueError("Invalid scale")
+    return dict(A=A, B=B)
+
+
+def link(form_x, form_y, theta, weights, *, D=1.7, symmetric=False, rasch=False):
+    """All applicable methods for the registered model."""
+    methods = (["mean (A=1)", "haebara (A=1)", "stocking-lord (A=1)"] if rasch else
+               ["haebara"] if any(i.model == "nrm" for i in form_x + form_y) else
+               ["mean/mean", "mean/sigma", "mean/gmean", "haebara", "stocking-lord"])
+    return {m: selected_link(form_x, form_y, m, theta, weights, D=D, symmetric=symmetric, rasch=rasch)
+            for m in methods}
 
 
 # ---------------------------------------------------------------- multiple forms (R equateIRT conventions)
@@ -201,11 +270,9 @@ def network(forms, method, theta, weights, *, D=1.7, rasch=False):
         for j in names:
             if i == j:
                 continue
-            try:
-                ax, ay = anchors(forms[i], forms[j])
-            except ValueError:
+            if len({k.id for k in forms[i]} & {k.id for k in forms[j]}) < 2:
                 continue
-            out[(i, j)] = link(forms[i], forms[j], theta, weights, D=D, rasch=rasch)[method]
+            out[(i, j)] = selected_link(forms[i], forms[j], method, theta, weights, D=D, rasch=rasch)
     if not out:
         raise ValueError("Formlar arasında ortak madde ağı yok")
     return out
@@ -233,6 +300,8 @@ def paths(direct, start, end, length=None):
 
 
 def chain(direct, path):
+    if len(path) < 2 or len(set(path)) != len(path) or any(pair not in direct for pair in zip(path, path[1:])):
+        raise ValueError("Geçersiz yol veya yetersiz ortak madde")
     return compose(*[direct[(a, b)] for a, b in zip(path, path[1:])])
 
 
@@ -253,6 +322,17 @@ def true_score(form_x, form_y, D=1.7):
     """IRT true-score equating; X items must already be on the Y scale."""
     if any(i.model == "nrm" for i in list(form_x) + list(form_y)):
         raise ValueError("NRM için puan eşitleme reddedildi (sıralı olmayan kategoriler)")
+    if any(i.model == "4pl" for i in list(form_x) + list(form_y)):
+        # Never map scores outside the range of the true-score function.
+        if not all(i.model == "4pl" for i in list(form_x) + list(form_y)):
+            raise ValueError("Mixed 4PL true-score conversion is unsupported")
+        lo, hi = (sum(i.p[j] for i in form_x) for j in (2, 3))
+        s = np.arange(len(form_x)+1)
+        th, eq = np.full(len(s), np.nan), np.full(len(s), np.nan)
+        for k in s[(lo < s) & (s < hi)]:
+            th[k] = brentq(lambda t: tcc(form_x, t, D)[0] - k, -60, 60, xtol=1e-14, rtol=1e-15, maxiter=500)
+            eq[k] = tcc(form_y, th[k], D)[0]
+        return dict(score=s, theta=th, y_equivalent=eq)
     lo_x = sum(i.p[2] for i in form_x if i.model == "drm"); hi_x = sum(i.ncat - 1 for i in form_x)
     lo_y = sum(i.p[2] for i in form_y if i.model == "drm"); hi_y = sum(i.ncat - 1 for i in form_y)
     rows = []
@@ -272,7 +352,8 @@ def true_score(form_x, form_y, D=1.7):
 def score_distribution(items, theta, weights, D=1.7):
     """Generalized Lord-Wingersky recursion (category convolution) marginalized over the quadrature."""
     w = np.asarray(weights, float)
-    if w.ndim != 1 or np.any(w < 0) or w.sum() <= 0:
+    if (w.ndim != 1 or w.shape != np.shape(theta) or not np.isfinite([theta,w]).all()
+            or np.any(w < 0) or not 0 < w.sum() < np.inf):
         raise ValueError("Geçersiz latent ağırlıklar")
     dist = np.ones((len(w), 1))
     for it in items:
@@ -327,17 +408,19 @@ def _ipf(aT, base, eps=1e-7):
     a = np.where(delta, aT, 0.)
     hpi, hpj, cd = a.sum(1), a.sum(0), delta.sum(0)
     bj1 = hpj / cd
-    while True:
+    for _ in range(20000):
         ai = hpi / (delta * bj1).sum(1)
         bj2 = hpj / (delta.T * ai).sum(1)
         value = np.max(np.abs(bj2 - bj1))
         bj1 = bj2
         if not value > eps:
             break
+    else:
+        raise RuntimeError("IPF did not converge")
     return bj2 / bj2[base]
 
 
-def simultaneous(forms, base=0, method="mean-mean", *, nq=30, D=1.7, at=None):
+def simultaneous(forms, base=0, method="mean-mean", *, nq=30, D=1.7, at=None, rasch=None):
     """Simultaneous A/B constants placing every form on the base form's scale (theta_base = A theta_t + B).
 
     forms: list of lists of dichotomous Items (identifier = common item). All forms are linked at once by
@@ -373,7 +456,13 @@ def simultaneous(forms, base=0, method="mean-mean", *, nq=30, D=1.7, at=None):
                 seen.add(v); stack.append(v)
     if len(seen) < T:
         raise ValueError("Formlar ortak maddelerle tek bir bağlantılı ağ oluşturmuyor")
-    rasch = bool(np.allclose(a[~np.isnan(a)], np.nanmean(a)) and np.all(np.nan_to_num(c) == 0))
+    # The R 1PL reference uses a common 1/D slope. An explicitly free
+    # model must never become Rasch merely because slopes nearly agree.
+    unit = bool(np.ptp(a[~np.isnan(a)]) == 0 and np.all(np.nan_to_num(c) == 0))
+    if rasch is None:
+        rasch = unit and a[~np.isnan(a)][0] in (1., 1. / D)
+    if rasch and not unit:
+        raise ValueError("Rasch: a = 1, c = 0")
     if method in ("mean-mean", "mean-gmean"):
         m = ~np.isnan(b)
         ii, tt = np.nonzero(m)
@@ -419,7 +508,11 @@ def simultaneous(forms, base=0, method="mean-mean", *, nq=30, D=1.7, at=None):
             x0 = np.r_[[A0[t] for t in others], [B0[t] for t in others]] if not rasch else np.r_[np.ones(T - 1), [B0[t] for t in others]]
             return float(np.sum(resid(x0) ** 2))
         res = least_squares(resid, np.r_[np.ones(T - 1), np.zeros(T - 1)], xtol=1e-15, ftol=1e-15, gtol=1e-15, max_nfev=20000)
+        if not res.success or not np.isfinite(res.fun).all():
+            raise RuntimeError("Simultaneous linking did not converge")
         A, B = unpack(res.x)
         objective = float(np.sum(res.fun ** 2))
+    if not np.isfinite([A, B]).all() or (A <= 0).any():
+        raise ValueError("Invalid simultaneous scale")
     return dict(method=method, base=base, A=A, B=B, rasch=rasch, objective=objective,
                 n_common=int(shared.sum()), D=D)

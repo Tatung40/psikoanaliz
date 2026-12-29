@@ -31,7 +31,7 @@ def test_actual_PCM_fullcov_link_exports_and_replay_no_refit(tmp_path,monkeypatc
  assert abs(table.SE_B[0]-reference["SE_B"])<=1e-5+.001*reference["SE_B"]
  entry=dict(key="actual-completed-PCM-pair",result=result,bundle=None)
  V._exports("actualPCM","PCM bağlantılama",entry,"tcc");b=entry["bundle"];V._exports("actualPCM","PCM bağlantılama",entry,"tcc");assert entry["bundle"]is b
- q=pd.read_excel(io.BytesIO(b["xlsx"]),sheet_name="Bağlantılama belirsizliği")
+ q=pd.read_excel(io.BytesIO(b["xlsx"]),sheet_name="Bağlama belirsizliği")
  np.testing.assert_allclose(q[["A","B","SE_A","SE_B","Cov_AB"]],table[["A","B","SE_A","SE_B","Cov_AB"]],rtol=0,atol=1e-12)
  with zipfile.ZipFile(io.BytesIO(b["docx"]))as z:assert "SE_B"in z.read("word/document.xml").decode()
  with zipfile.ZipFile(io.BytesIO(b["zip"]))as z:assert {"sonuclar.csv","sonuclar.xlsx","akademik_rapor.docx","grafik.png","manifest.json"}<=set(z.namelist())
