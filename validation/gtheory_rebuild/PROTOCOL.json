@@ -1,0 +1,51 @@
+{
+ "schema": 1,
+ "title": "Generalizability Theory engine: prospective numerical acceptance protocol",
+ "frozen_before_results": true,
+ "base": "e7b44f4c",
+ "scope": "core/gtheory.py. The historical inventory of 699 records, earlier G-theory protocols, their tolerances, evidence and recorded failures are not changed by this protocol.",
+ "references": {
+  "classical": "Base R: aov() and sequential anova(lm()) sums of squares; expected mean squares from explicit projection matrices, tr(A Z Z')",
+  "henderson1": "Base R: explicit quadratic forms and explicit traces; no shared code with the engine",
+  "henderson3": "Base R sequential anova(lm()); R VCA 1.5.2 anovaVCA (sequential ANOVA) where the design has only random terms",
+  "reml": "R lme4 2.1-0 called directly with a design-specific formula, and a dense restricted-likelihood Newton solver written in base R",
+  "packages": "R gtheory 0.1.2, R gtheoryr 0.2.0, R VCA 1.5.2, Python GeneralizIT 0.1.2. No package is treated as ground truth. Every disagreement above tolerance must be traced to its mathematical cause and recorded.",
+  "multivariate": "Base R cov() and crossproducts of effect deviations for mean products; explicit linear systems for covariance components"
+ },
+ "designs": ["p x i", "p x r", "i:p", "p x i x r", "p x (r:i)", "p x (i:r)", "(r:p) x i", "(i:p) x r", "r:(p x i)", "r:i:p", "i:r:p", "(p:i) x r", "(p:r) x i", "p:i:r", "p:r:i", "p:(i x r)", "p x i x r x o", "p x (r:i) x o", "p x (i:r) x o", "p x (r:(i x o))", "p x (r:i:o)"],
+ "datasets_per_design": {
+  "regular": "balanced, positive components",
+  "negative": "balanced, at least one negative ANOVA component or REML boundary point",
+  "unbalanced": "missing cells and, for nested facets, unequal numbers of levels",
+  "replicated": "repeated observations in every cell (balanced)",
+  "fixed": "a fixed facet where the design allows one",
+  "scale": "regular data multiplied by 1e6 and 1e-6 and shifted by 1e6 times the standard deviation"
+ },
+ "discrepancy": "absolute error divided by the natural scale of the quantity: total sum of squares for SS, largest mean square for MS, total variance for components, error variances and universe variance, square root of total variance for SEM, 1 for coefficients and proportions, the reference value for counts, EMS multipliers, standard errors and interval limits",
+ "tolerances": {
+  "ss_ms_df": 1e-9,
+  "ems": 1e-9,
+  "anova_components": 1e-9,
+  "derived_from_components": 1e-9,
+  "anova_standard_errors": 1e-8,
+  "intervals": 1e-8,
+  "reml_components": 1e-4,
+  "reml_derived": 1e-4,
+  "reml_standard_errors_relative": 1e-3,
+  "multivariate": 1e-9,
+  "balanced_anova_equals_reml_when_all_components_positive": 1e-4,
+  "invariance": 1e-7,
+  "package_comparison_anova": 1e-8,
+  "package_comparison_reml": 1e-4
+ },
+ "reml_acceptance": {
+  "newton_decrement": 0.01,
+  "meaning": "At the returned point, an independent evaluation of the restricted score g and information I (not lme4's own derivatives) must give sqrt(g' I^-1 g) <= 0.01 over the positive components, i.e. the estimate lies within one hundredth of a standard error of the stationary point. A zero component is accepted only when its score is not positive (tolerance 0.01 sqrt(I_jj)). Observed information over the positive components must be positive definite."
+ },
+ "optimization": "Selected minimum and cost-constrained configurations must be identical to exhaustive enumeration in R over the same candidate set.",
+ "claims_not_made": [
+  "Numerical agreement is not evidence of interval coverage or of correct inference under non-normality.",
+  "Satterthwaite intervals and large-sample standard errors are approximations and are labelled as such.",
+  "Missing cells are assumed ignorable; no claim is made for selective missingness."
+ ]
+}
