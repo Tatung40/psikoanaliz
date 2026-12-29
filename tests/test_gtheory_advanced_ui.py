@@ -19,8 +19,12 @@ def test_missing_r_keeps_the_anova_results_and_says_why(monkeypatch):
 
 
 def test_multivariate_reml_is_covariance_only_and_exports_are_invalidated():
-    from validation.recovery42_reml.readiness.integration_support import inputs
-    frame, _, _ = inputs('sparse')
+    # Same 62 rows as inputs('sparse'), without importing a Unix-only CPU meter.
+    import pandas as pd
+    frame = pd.read_csv(ROOT / 'validation/gtheory_advanced/examples/multivariate.csv')
+    keys_to_remove = {(0, 0, 'A'), (1, 3, 'B')}
+    frame = frame[[tuple(row) not in keys_to_remove for row in frame[['Person','Item','Dimension']].values]].copy()
+    assert len(frame) == 62
     at = AppTest.from_file(str(ROOT / 'app.py'), default_timeout=120)
     for key, value in dict(raw_df=frame, nav_page=PAGE, gt_mv_estimator='mv_reml').items():
         at.session_state[key] = value

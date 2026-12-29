@@ -104,12 +104,15 @@ def _say(text):
     st.markdown(essential(text))
 
 
-def _note(text, result=False):
+def _note(text, result=False, warning=False):
     """A statement about this analysis: shown here and carried into the Word report."""
     page = CTX.get()
     if page is not None:
         page.setdefault('gt_notes', []).append(text)
-    st.markdown('- ' + text if result else essential(text))
+    if warning:
+        st.warning(essential(text))
+    else:
+        st.markdown('- ' + text if result else essential(text))
 
 
 def _word(slot, method):
@@ -250,7 +253,7 @@ def _notes(result):
         _note(f'{note["facet"]} etiketleri farklı {", ".join(note["parents"])} düzeylerinde yineleniyor; '
              'seçilen desene göre bunlar farklı düzeyler sayıldı.')
     for name, reason in result['refused'].items():
-        _note(f'{name}: {reason}')
+        _note(f'{name}: {reason}', warning=True)
     if plan['fixed']:
         _note(f'Sabit yüzey: {", ".join(plan["fixed"])}. Sonuçlar yalnız çözümlenen düzeylere genellenir.')
 
@@ -263,9 +266,9 @@ def _g_study(result, columns):
         ems = a['ems'].rename(columns=result['plan']['labels'], index=result['plan']['labels'])
         _table('Beklenen Kareler Ortalamaları', ems.add_prefix('σ²(').rename(columns=lambda c: c + ')').rename_axis(O.SOURCE).reset_index())
         if a['method'] == G.HENDERSON1:
-            _say('Henderson I kareler toplamları hücre toplamlarından hesaplanır; dengesiz veride negatif olabilir ve F testi oluşturmaz.')
+            _note('Henderson I kareler toplamları hücre toplamlarından hesaplanır; dengesiz veride negatif olabilir ve F testi oluşturmaz.')
         elif a['method'] == G.HENDERSON3:
-            _say('Henderson III kareler toplamları ardışıktır: her etki, tabloda kendinden önce gelen etkilerden arındırılmıştır.')
+            _note('Henderson III kareler toplamları ardışıktır: her etki, tabloda kendinden önce gelen etkilerden arındırılmıştır.')
     r = result['estimates'].get(G.REML)
     if r and not a:
         _say('REML kareler toplamı üretmez. ANOVA tablosu için kestirici olarak ANOVA da seçilmelidir.')
@@ -283,6 +286,8 @@ def _components(result):
         if name == G.REML and estimate['diagnostics']['boundary']:
             _note(f'REML sınır çözümü: {", ".join(estimate["diagnostics"]["boundary"])} bileşeni 0 olarak kestirildi.')
             _say('Sıfır sınırındaki bileşenler için standart hata verilmez.')
+            if 'se' in table:
+                _note('Pozitif bileşenlerin standart hataları, sıfır bileşenler sabit tutularak hesaplanır. Sınırda güven aralığı verilmez.')
     a = result['estimates'].get(G.ANOVA)
     if a is not None and 'se' in a['table']:
         if 'exact' in set(a['table'].get('interval', [])):
@@ -385,9 +390,9 @@ def _decision(result, estimator, design, target):
     tables = {'D çalışması': frame, 'Maliyet': best['candidates'], 'En küçük desenler': best['minimal'].reset_index(drop=True)}
     tables['Gerekli düzeyler'] = needed.rename(columns={'facet':'Yüzey','current':'Mevcut düzey','required':'Gerekli en az düzey',
                                                         'coefficient':'Eρ²' if criterion=='g' else 'Φ','largest':'1000 düzeyde katsayı'})
-    tables['En düşük maliyet'] = best['cheapest']
+    tables['En düşük maliyet'] = best['cheapest'].reset_index(drop=True)
     if best['within_budget'] is not None:
-        tables['Bütçe içindeki en iyi desen'] = best['within_budget']
+        tables['Bütçe içindeki en iyi desen'] = best['within_budget'].reset_index(drop=True)
     return tables, dict(frame=frame, free=free, scenarios=scenarios,
                         search=dict(target=target, criterion=criterion, persons=people, observation_cost=each,
                                     level_costs=costs, budget=budget or None))

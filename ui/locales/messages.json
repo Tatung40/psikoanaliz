@@ -18290,5 +18290,21 @@
   "ui.gtheory.2aa2680cd015": {
     "tr": "D — Matris denetimi",
     "en": "D — Matrix checks"
+  },
+  "ui.gtheory.audit_rel": {
+    "tr": "Bağıl hata",
+    "en": "Relative error"
+  },
+  "ui.gtheory.audit_abs": {
+    "tr": "Mutlak hata",
+    "en": "Absolute error"
+  },
+  "ui.gtheory.audit_bd": {
+    "tr": "Pozitif bileşenlerin standart hataları, sıfır bileşenler sabit tutularak hesaplanır. Sınırda güven aralığı verilmez.",
+    "en": "Standard errors of positive components hold zero components fixed. No confidence intervals are reported on the boundary."
+  },
+  "ui.gtheory.audit_ord": {
+    "tr": "Sıralı kareler toplamları etki sırasına bağlıdır.",
+    "en": "Sequential sums of squares depend on the order of effects."
   }
 }
