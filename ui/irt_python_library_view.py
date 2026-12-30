@@ -124,7 +124,7 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
             'curves':'Madde/kategori tepki eğrileri',
             'information':'Madde ve test bilgisi, koşullu SEM',
             'comparison':'Aynı veri üzerinde model karşılaştırması (ML AIC/BIC)',
-            'itemfit':'Madde uyumu: Infit, Outfit, S-X² (kütüphane API)',
+            'itemfit':'Madde uyumu: Infit, Outfit, S-X²',
         }
         outputs={name:st.checkbox(('Nominal G² (betimsel)' if model=='NRM' and name=='itemfit' else label),value=st.session_state.get(f'python_mirt_output_{model}_{name}',not(model=='NRM' and name=='itemfit' and (len(data),len(cols))!=(300,8))),disabled=model=='NRM' and name=='itemfit' and (len(data),len(cols))!=(300,8),key=f'python_mirt_output_{model}_{name}')
                  for name,label in output_names.items()}
@@ -488,7 +488,7 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
                 # Same fit + same scoring version -> reuse the scored table so a plain rerun keeps the Word cache.
                 people=_display_scores(saved,x,model,ids,person_method,score_weights=score_weights)
             else:people=person_abilities(x.to_numpy(),report.curves,model=model,identifiers=ids)
-            st.dataframe(safe_frame(people).round(4),hide_index=True,use_container_width=True)
+            st.dataframe(safe_frame(people),hide_index=True,use_container_width=True)
             replaced_note(people)
             st.download_button('Birey yetenekleri — CSV',_csv(people),
                                f'{model}_person_theta.csv','text/csv',
@@ -599,12 +599,14 @@ def _polytomous_inference(saved,report,cols,model,x):
             table,reason,covariance,code=(value[k] for k in ("table","reason","covariance","code"))
         files=export_bundle(safe_frame(table),report,covariance=safe_frame(covariance) if covariance is not None else None) if table is not None else None
         entry=store[model]={'key':key,'table':table,'reason':reason,'files':files,'covariance':covariance,'code':code}
-    st.markdown('#### Madde parametresi SH ve %95 Wald güven aralığı')
     if entry['table'] is None:st.info(entry['reason']);return
+    st.markdown('#### Madde parametreleri ve standart hatalar' if entry.get('covariance') is not None
+                else '#### Madde parametresi SH ve %95 Wald güven aralığı')
     record_displayed(entry['table'])
     st.dataframe(safe_frame(entry['table']),hide_index=True,use_container_width=True)
     if entry.get('covariance') is not None:
         st.caption('Güven aralıkları bu analiz kapsamında raporlanmaz.')
+        st.markdown('#### Madde parametrelerinin kovaryans matrisi')
         record_displayed(entry['covariance'])
         st.dataframe(safe_frame(entry['covariance']),hide_index=True,use_container_width=True)
     elif entry['reason']:
@@ -688,7 +690,7 @@ def _binary_extras(saved,report,data,x,cols,id_col,model,rasch_tables,*,people=N
             st.markdown('#### Madde posterior eğrilik SS' if _additional_map(saved['outcome']) else '#### Madde parametresi SH ve %95 Wald güven aralığı')
             if inference is None:st.info(reason)
             else:
-                st.dataframe(apa_p_frame(safe_frame(inference)).round(4),hide_index=True,use_container_width=True)
+                st.dataframe(apa_p_frame(safe_frame(inference)),hide_index=True,use_container_width=True)
                 st.download_button('Parametre SH/GA — CSV',_csv(inference),f'{model}_parameter_se_ci.csv','text/csv',
                                    key=f'python_mirt_se_csv_{model}',on_click='ignore')
             st.caption(reason if _additional_map(saved['outcome']) else STATUS)
@@ -697,7 +699,7 @@ def _binary_extras(saved,report,data,x,cols,id_col,model,rasch_tables,*,people=N
                 st.markdown('#### Frekansçı %95 GA — tek adımlı önsel-yanlılık düzeltmesi (MAP kestirimi değişmez)')
                 if onestep is None:st.info(onestep_reason or 'Tek adımlı GA üretilmedi.')
                 else:
-                    st.dataframe(safe_frame(onestep.drop(columns=['Yöntem','Kapsam','Bilimsel durum'])).round(4),hide_index=True,use_container_width=True)
+                    st.dataframe(safe_frame(onestep.drop(columns=['Yöntem','Kapsam','Bilimsel durum'])),hide_index=True,use_container_width=True)
                     st.download_button('Tek adımlı GA — CSV',_csv(onestep),f'{model}_parameter_onestep_ci.csv','text/csv',
                                        key=f'python_mirt_onestep_csv_{model}',on_click='ignore')
                 if model=='4PL' and onestep is not None:

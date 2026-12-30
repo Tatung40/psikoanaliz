@@ -149,7 +149,14 @@ def test_library_screen_exposes_extras_and_invalidates_bundle_on_data_change():
     at.button(key="python_mirt_start_2PL").click().run()
     assert not at.exception
     assert any("SH ve %95 Wald" in m.value for m in at.markdown)      # single click: no opt-in checkbox
-    shown = at.dataframe[-1].value
+    panels = [e for e in at.expander if e.label.casefold() == "madde parametreleri"]
+    assert len(panels) == 1
+    tables = [e.value for e in panels[0].dataframe if {"Parametre", "Kestirim", "SH"} <= set(e.value)]
+    assert len(tables) == 1
+    shown = tables[0]
+    source = at.session_state["python_mirt_bundle"]["2PL"]["inference"]
+    for field in ("Kestirim", "SH"):
+        np.testing.assert_array_equal(shown[field].to_numpy(), source[field].to_numpy())
     assert list(shown.columns)[:4] == ["Madde", "Parametre", "Kestirim", "SH"] and len(shown) == 2 * x.shape[1]
     assert at.session_state["python_mirt_bundle"]["2PL"]["files"][1][:2] == b"PK"   # bundle built with the click
     assert {"python_mirt_bundle_xlsx_2PL", "python_mirt_bundle_zip_2PL"} <= {b.key for b in at.get("download_button")}

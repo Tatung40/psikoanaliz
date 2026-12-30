@@ -166,6 +166,7 @@ def run(out):
         assert page.evaluate("document.documentElement.scrollWidth - window.innerWidth")<=1
     def check_expanded_2pl(page,locale):
         labels=(
+            ("Madde parametreleri","Item parameters",'[data-testid="stDataFrame"]'),
             ("Birey Parametreleri","Person Parameters",'[data-testid="stDataFrame"]'),
             ("Model Uyum İstatistikleri","Model Fit Statistics",'[data-testid="stDataFrame"]'),
             ("Test bilgi fonksiyonu","Test Information Function",'[data-testid="stImage"], [data-testid="stPlotlyChart"]'),
@@ -294,6 +295,7 @@ def run(out):
             assert turkish_fit["locale"]=="tr",turkish_fit
             unchanged(english_fit,turkish_fit)
             check_fitted_labels(page,"tr")
+            check_expanded_2pl(page,"tr")
             check_docx(page,"tr",out)
             language(page,"en");unchanged(turkish_fit,snapshot(page))
             check_fitted_labels(page,"en")

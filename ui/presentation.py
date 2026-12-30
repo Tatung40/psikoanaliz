@@ -92,6 +92,16 @@ def _constant_public_column(values):
     return len(seen) <= 1
 
 
+def _repeated_method(field, values):
+    # "Kestirim" also labels the actual numeric estimate, including in
+    # one-row tables and in Word/CSV where the values are already text.
+    values = list(values)
+    if not _generalizability_page() and _base_field(field) in _fields("Kestirim", "Estimation"):
+        return bool(values) and all(re.fullmatch(r"(?:ML|MML|MAP|EM|MLE|WLE|EAP|REML)", str(v).strip())
+                                    for v in values) and _constant_public_column(values)
+    return _constant_public_column(values)
+
+
 def _export_method(header, field):
     if field in ("Kestirim", "Estimation") and ("Klasik ML model seçimi" in header or "Model" in header):
         return True
@@ -120,7 +130,7 @@ _COMPUTED = re.compile(r"(?:Hesaplandı|Computed)\b")
 # Routine execution metadata, never substantive categories or statistical decisions.
 _ROUTINE_STATE = re.compile(r"(?i)^(?:hesaplandı|computed|çalıştı|başarılı|success(?:ful)?|completed|tamamlandı|analiz edildi)"
                             r"(?:\s*[;—-]?\s*(?:madde kestirimlerine koşullu|maddelere koşullu|gözlenen form toplamına koşullu|conditional on item estimates|conditional on items|conditional on the observed form total)"
-                            r"(?:\s*\([^)]*\))?)?$")
+                            r"(?:\s*\((?:kesin olabilirlikle|exact likelihood)\))?)?$")
 _CONDITIONAL_STATE = re.compile(r"(?i)madde kestirimlerine koşullu|maddelere koşullu|conditional on item estimates|conditional on items")
 _FORM_STATE = re.compile(r"(?i)gözlenen form toplamına koşullu|conditional on the observed form total")
 
@@ -135,7 +145,8 @@ def _generalizability_page():
 
 def _routine_state(values):
     values = [str(v).strip() for v in values]
-    return bool(values) and all(_ROUTINE_STATE.fullmatch(v) for v in values)
+    return bool(values) and all(_ROUTINE_STATE.fullmatch(v) or _CONDITIONAL_STATE.fullmatch(v)
+                                or _FORM_STATE.fullmatch(v) for v in values)
 
 
 def _status_note(values):
@@ -158,8 +169,8 @@ def _repeated_text(values):
 def _descriptive_indices(header, column, *, export=False, word=False):
     """Repeated descriptive columns. ``column(i)`` returns the values of one column.
 
-    Data files keep the model and the scoring state, which identify a file on its own. Developer states and the
-    code that duplicates a written limitation are not public result content anywhere."""
+    Standalone person-score files keep the model and scoring rule. A failure or
+    row-specific qualification is never inferred from a success prefix."""
     names = [_base_field(x) for x in header]
     present, drop = set(names), []
     rows = bool(present & _ROW_FIELDS)      # never judge a user's own table by the names of its columns
@@ -170,8 +181,12 @@ def _descriptive_indices(header, column, *, export=False, word=False):
             values = [str(v).strip() for v in column(i)]
             old_state = rows and key in _fields("Durum", "Status")
             hide = old_state and bool(values) and all(_DEVELOPER_STATE.fullmatch(v) for v in values)
-            hide = hide or (old_state and not export and bool(_COMPUTED.match(_repeated_text(values) or "")))
-            if not _generalizability_page() and present & _RESULT_FIELDS:
+            if _generalizability_page():
+                hide = hide or (old_state and not export and bool(_COMPUTED.match(_repeated_text(values) or "")))
+            elif present & _RESULT_FIELDS:
+                if not export and present & _NOTE_FIELDS and _repeated_text(values) in (
+                        "Hesaplandı; koşullu", "Computed; conditional"):
+                    hide = True
                 # Public CSV, Excel, Word and screen use the same rule for routine metadata.
                 # Canonical scoring state remains in reproducibility records. Display
                 # the common conditioning statement below the screen table.
@@ -182,7 +197,8 @@ def _descriptive_indices(header, column, *, export=False, word=False):
             hide = ((word or not export) and rows and not present & _MODEL_SUBJECT
                     and _repeated_text(column(i)) is not None)
             if not _generalizability_page() and rows and not present & _MODEL_SUBJECT:
-                hide = hide or _repeated_text(column(i)) is not None
+                if not any(f in ("Yöntem", "Method") and _export_method(header, f) for f in header):
+                    hide = hide or _repeated_text(column(i)) is not None
         else:
             hide = not export and key in _REPEATED_SUMMARY and _constant_public_column(column(i))
         if hide:
@@ -196,8 +212,11 @@ def _drop_indices(header, rows=(), *, export=False, word=False):
     for i, field in enumerate(header):
         key = _base_field(field)
         if key in _ALWAYS_DROP:
+            if key in _fields("Yakınsama", "Converged") and not _generalizability_page():
+                if len({str(row[i]) for row in rows if i < len(row)}) > 1:
+                    continue
             drop.append(i)
-        elif key in _METHOD_FIELDS and not (export and _export_method(header, field)) and _constant_public_column(row[i] for row in rows if i < len(row)):
+        elif key in _METHOD_FIELDS and not (export and _export_method(header, field)) and _repeated_method(field, (row[i] for row in rows if i < len(row))):
             drop.append(i)
     return sorted(set(drop))
 
@@ -376,6 +395,15 @@ def results_only(markdown):
 
 def heading(text):
     s = str(text)
+    if not _generalizability_page():
+        # Match complete labels only. Composite titles have their own
+        # translations and may contain a parameter, method or scale.
+        labels = {"politomöz": "Çok kategorili", "dikotomöz": "İki kategorili",
+                  "bağlantılama": "Test Bağlama", "standart hata": "Standart Hata (SH)",
+                  "güven aralığı": "Güven Aralığı (GA)"}
+        label = s.lstrip("# ").strip()
+        if label.casefold() in labels:
+            s = s.replace(label, labels[label.casefold()], 1)
     for pat, rep in HEADINGS:
         s = pat.sub(rep, s)
     return re.sub(r"^(\s*#*\s*(?:[^\w\s]\s*)?)([a-zçğıöşü])", lambda m: m.group(1) + m.group(2).upper(), s)
@@ -509,7 +537,8 @@ def clean_frame(data):
         for i in drop:
             if _base_field(data.columns[i]) in _STATE_FIELDS:
                 note = _status_note(data.iloc[:, i])
-                if note:
+                if note and not any(note == text or (_CONDITIONAL_STATE.search(text) and
+                                                      _CONDITIONAL_STATE.search(note)) for _, text in notes):
                     notes.append(("", note))
     keep = [i for i, c in enumerate(data.columns) if i not in drop and str(c) not in dict(notes)]
     df = data.iloc[:, keep]
@@ -635,6 +664,11 @@ def _clean_csv(data):
         return data
     header, body = rows[0], rows[1:]
     drop = _drop_indices(header, body, export=True)
+    # A standalone CSV cannot carry a caption or cell comment. Retain the
+    # conditioning of an uncertainty column if it would otherwise be lost.
+    if not _generalizability_page() and any(_base_field(h) in {"sh", "se", "ss", "sd"} for h in header):
+        drop = [i for i in drop if _base_field(header[i]) not in _STATE_FIELDS or
+                not _status_note(row[i] for row in body if i < len(row))]
     cleaned = [_export_record(row, header) for row in body]
     if not drop and cleaned == body:
         return data
@@ -664,6 +698,11 @@ def clean_export(data, mime):
             import io
             from openpyxl import load_workbook
             wb = load_workbook(io.BytesIO(data))
+            # Cross-sheet references also depend on the layout of plain sheets.
+            if not _generalizability_page() and any(
+                    sheet._charts or sheet.tables or any(c.data_type == "f" for c in sheet._cells.values())
+                    for sheet in wb.worksheets):
+                return data
             changed = False
             for ws in wb.worksheets:
                 # Only plain result matrices are projected. Formula/chart/table/merged-cell
@@ -680,10 +719,13 @@ def clean_export(data, mime):
                 for i, field in enumerate(header):
                     key = _base_field(field)
                     if key in _ALWAYS_DROP:
+                        if key in _fields("Yakınsama", "Converged") and not _generalizability_page():
+                            if len({ws.cell(ri, i + 1).value for ri in range(2, ws.max_row + 1)}) > 1:
+                                continue
                         drop.append(i)
                     elif key in _METHOD_FIELDS and not _export_method(header, field):
                         values = (ws.cell(ri, i + 1).value for ri in range(2, ws.max_row + 1))
-                        if _constant_public_column(values):
+                        if _repeated_method(field, values):
                             drop.append(i)
                 # Delete adjacent columns as one block, right-to-left, to avoid repeatedly
                 # shifting every populated cell in large result workbooks.

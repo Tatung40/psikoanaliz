@@ -2258,5 +2258,77 @@
   "ui.presentation.conditional_uncertainty_note": {
     "tr": "Birey puanı belirsizliği madde kestirimlerine koşulludur.",
     "en": "Person-score uncertainty is conditional on the item estimates."
+  },
+  "ui.presentation.execution_state": {
+    "tr": "İşlem durumu",
+    "en": "Execution status"
+  },
+  "ui.presentation.calculation_state": {
+    "tr": "Hesaplama durumu",
+    "en": "Calculation status"
+  },
+  "ui.presentation.item_se": {
+    "tr": "#### Madde parametreleri ve standart hatalar",
+    "en": "#### Item estimates and standard errors"
+  },
+  "ui.presentation.item_covariance": {
+    "tr": "#### Madde parametrelerinin kovaryans matrisi",
+    "en": "#### Covariance matrix of item parameters"
+  },
+  "ui.presentation.factor": {
+    "tr": "Faktör yükü",
+    "en": "Factor loading"
+  },
+  "ui.presentation.loadings": {
+    "tr": "Faktör Yükleri",
+    "en": "Factor Loadings"
+  },
+  "ui.presentation.reliability": {
+    "tr": "Güvenirlik Katsayıları",
+    "en": "Reliability Coefficients"
+  },
+  "ui.presentation.no_rows": {
+    "tr": "Bu tabloda raporlanacak sonuç bulunamadı.",
+    "en": "There are no results to report in this table."
+  },
+  "ui.presentation.category2": {
+    "tr": "İki kategorili",
+    "en": "Dichotomous"
+  },
+  "ui.presentation.categoryk": {
+    "tr": "Çok kategorili",
+    "en": "Polytomous"
+  },
+  "ui.presentation.se": {
+    "tr": "Standart Hata (SH)",
+    "en": "Standard Error (SE)"
+  },
+  "ui.presentation.ci": {
+    "tr": "Güven Aralığı (GA)",
+    "en": "Confidence Interval (CI)"
+  },
+  "ui.presentation.category2_alias": {
+    "tr": "dikotomöz",
+    "en": "dichotomous"
+  },
+  "ui.presentation.categoryk_alias": {
+    "tr": "politomöz",
+    "en": "polytomous"
+  },
+  "ui.presentation.link_alias": {
+    "tr": "bağlantılama",
+    "en": "linking"
+  },
+  "ui.presentation.se_alias": {
+    "tr": "standart hata",
+    "en": "standard error"
+  },
+  "ui.presentation.ci_alias": {
+    "tr": "güven aralığı",
+    "en": "confidence interval"
+  },
+  "ui.presentation.fit_outputs": {
+    "tr": "Madde uyumu: Infit, Outfit, S-X²",
+    "en": "Item fit: Infit, Outfit, S-X²"
   }
 }
