@@ -91,6 +91,8 @@ def render(data=None,item_cols=(),id_col=None):
   supported=support_matrix().copy()
   ready={v['model'] for v in profiles().values()}
   supported.loc[supported.Model.isin(ready),'Status']='SCOPED NUMERICAL PROFILES AVAILABLE / inference WITHHELD'
+  # This hidden API matrix describes available models, not the fitted sample.
+  supported.attrs['mirt_support_matrix']=True
   st.dataframe(supported,hide_index=True)
   st.caption('Kayıtlı 2D/3D 2PL/GRM karşılaştırmaları kayıtlı kapsamda sayısal uygulama doğrulamasıdır; çıkarımsal sertifikasyon değildir. Native profiller validation/mirt_stage1; ayrı SciPy profil/kısıt/engel matrisi validation/mirt_phase3 raporundadır.')
  upload=st.file_uploader('MIRT verisi (CSV/XLSX)',type=['csv','xlsx'],key='md_file')

@@ -101,6 +101,9 @@ def _observe(name,args,kwargs,original):
         if name=='data_editor' and isinstance(result,pd.DataFrame):
             ctx['tables'].append((ctx['heading']+' — düzenlenen model yapısı',result.copy(deep=True)))
     elif name in ('dataframe','table'):
+        if (ctx['page']=='Çok Boyutlu MTK (MIRT)' and
+                getattr(values.get('data'),'attrs',{}).get('mirt_support_matrix') is True):
+            return result
         frame=_frame(values.get('data'),values)
         if frame is not None:ctx['tables'].append((frame.attrs.get('title') or ctx['heading'],frame))
     elif name=='metric':ctx['metrics'][str(values.get('label','İstatistik'))]=_digest(values.get('value'))

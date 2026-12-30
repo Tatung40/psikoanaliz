@@ -170,3 +170,17 @@ def test_academic_report_keeps_row_ids_and_refusal_text(monkeypatch):
             cell.text = value
     standardize_document(doc)
     assert [tuple(c.text for c in r.cells) for r in doc.tables[0].rows] == rows
+
+
+def test_uniform_nonconvergence_survives_table_and_standalone_files():
+    frame = pd.DataFrame({"Item": ["A", "B"], "Converged": [False, False]})
+    view = P.clean_frame(frame)
+    assert list(view["Item"]) == ["A", "B"]
+    assert ("", "Tablodaki kestirimler yakınsamadı.") in view.attrs["presentation_notes"]
+    assert P.clean_export(frame.to_csv(index=False), "text/csv") == frame.to_csv(index=False)
+    assert P.clean_export("Converged: False", "text/plain") == "Converged: False"
+    buf = io.BytesIO()
+    frame.to_excel(buf, index=False)
+    mime = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    pd.testing.assert_frame_equal(pd.read_excel(io.BytesIO(P.clean_export(buf.getvalue(), mime))), frame,
+                                  check_exact=True, check_dtype=False)

@@ -2506,5 +2506,9 @@
   "ui.result.rsm_technical_reason": {
     "tr": "RSM, Python mirt fit_mirt API'sinde bulunmadığı için bu pilot sayfada kestirilmez.",
     "en": "This page cannot estimate RSM because the Python mirt fit_mirt API does not provide it."
+  },
+  "ui.result.nonconvergence": {
+    "tr": "Tablodaki kestirimler yakınsamadı.",
+    "en": "The estimates in this table did not converge."
   }
 }

@@ -208,15 +208,27 @@ def _descriptive_indices(header, column, *, export=False, word=False):
     return drop
 
 
+_CONVERGENCE = _fields("Yakınsama", "Converged")
+_POSITIVE = {"true", "evet", "yes", "yakınsadı", "converged"}
+
+
+def _retain_diagnostic(field, values, *, export):
+    if _base_field(field) not in _CONVERGENCE or _generalizability_page():
+        return False
+    states = {str(value).strip().casefold() for value in values}
+    # A uniform failure is a single note on screen. Standalone files must
+    # carry the flag. Unknown diagnostics (including numeric codes) stay intact.
+    return bool(states - _POSITIVE) and (export or states != {"false"})
+
+
 def _drop_indices(header, rows=(), *, export=False, word=False):
     """Columns hidden in ordinary results. Varying scientific methods remain visible."""
     drop = _descriptive_indices(header, lambda i: [row[i] for row in rows if i < len(row)], export=export, word=word)
     for i, field in enumerate(header):
         key = _base_field(field)
         if key in _ALWAYS_DROP:
-            if key in _fields("Yakınsama", "Converged") and not _generalizability_page():
-                if len({str(row[i]) for row in rows if i < len(row)}) > 1:
-                    continue
+            if _retain_diagnostic(field, (row[i] for row in rows if i < len(row)), export=export):
+                continue
             drop.append(i)
         elif key in _METHOD_FIELDS and not (export and _export_method(header, field)) and _repeated_method(field, (row[i] for row in rows if i < len(row))):
             drop.append(i)
@@ -537,6 +549,9 @@ def clean_frame(data):
              for text in [_repeated_text(data.iloc[:, i])] if text and len(text) > 40]
     if not _generalizability_page():
         for i in drop:
+            if _base_field(data.columns[i]) in _CONVERGENCE and not data.empty:
+                if str(data.iloc[0, i]).strip().casefold() == "false":
+                    notes.append(("", "Tablodaki kestirimler yakınsamadı."))
             if _base_field(data.columns[i]) in _STATE_FIELDS:
                 note = _status_note(data.iloc[:, i])
                 if note and not any(note == text or (_CONDITIONAL_STATE.search(text) and
@@ -716,9 +731,8 @@ def clean_export(data, mime):
                 for i, field in enumerate(header):
                     key = _base_field(field)
                     if key in _ALWAYS_DROP:
-                        if key in _fields("Yakınsama", "Converged") and not _generalizability_page():
-                            if len({ws.cell(ri, i + 1).value for ri in range(2, ws.max_row + 1)}) > 1:
-                                continue
+                        if _retain_diagnostic(field, (ws.cell(ri, i + 1).value for ri in range(2, ws.max_row + 1)), export=True):
+                            continue
                         drop.append(i)
                     elif key in _METHOD_FIELDS and not _export_method(header, field):
                         values = (ws.cell(ri, i + 1).value for ri in range(2, ws.max_row + 1))
@@ -835,7 +849,8 @@ def _clean_docx(data):
     body = doc._element.body
     for par in list(doc.paragraphs):
         label = par.text.split(":", 1)[0] if ":" in par.text else ""
-        if par._p.getparent() is body and _base_field(label) in _ALWAYS_DROP:
+        if (par._p.getparent() is body and _base_field(label) in _ALWAYS_DROP and
+                not _retain_diagnostic(label, [par.text.partition(":")[2]], export=True)):
             body.remove(par._p); changed = True
     for table in doc.tables:
         if not table.rows:
@@ -920,7 +935,7 @@ def _clean_text_export(data):
     for line in lines:
         bare = line.strip()
         label = bare.lstrip("#*- ").split(":", 1)[0] if ":" in bare else ""
-        if _base_field(label) in _ALWAYS_DROP:
+        if _base_field(label) in _ALWAYS_DROP and not _retain_diagnostic(label, [bare.partition(":")[2]], export=True):
             continue
         cleaned = STATUS_INLINE.sub("", line)
         cleaned = re.sub(r"(?i)^([#*\s-]*)(?:Bilimsel durum|Sertifika durumu|Kullanım durumu|Usage status)\s*:\s*[.;—/-]*\s*", r"\1", cleaned)
