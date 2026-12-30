@@ -1,0 +1,13 @@
+300 seeds; tables and moves between them: ('8000 below 10 items, else 4000', 2)
+rsm: mean p [0.449  0.2808 0.0565 0.6977] standard deviation over the seeds [0.00708 0.00661 0.00306 0.00629]
+pcm: mean p [0.2701 0.3899 0.9844 0.5894 0.6881] standard deviation over the seeds [0.00672 0.00751 0.00173 0.00712 0.00726]
+mixed: mean p [0.6916 0.0026 0.0432 0.0535] standard deviation over the seeds [0.00735 0.00079 0.00354 0.00405]
+short: mean p [0.4373 0.8313 0.9506] standard deviation over the seeds [0.00934 0.00614 0.00309]
+middle: mean p [0.8838 0.5789 0.395  0.0469 0.683  0.5333] standard deviation over the seeds [0.00499 0.00812 0.00723 0.00321 0.00689 0.00754]
+large: mean p [0.0201 0.5388 0.6268 0.3705 0.9701 0.47   0.0973 0.2005] standard deviation over the seeds [0.00175 0.00635 0.00637 0.00668 0.00212 0.00682 0.00405 0.0056 ]
+long: mean p [0.96   0.7898 0.2471 0.1286 0.669  0.7418 0.35   0.3484 0.1804 0.5453
+ 0.4035 0.9341] standard deviation over the seeds [0.00406 0.00777 0.00942 0.0072  0.0108  0.00993 0.01064 0.01032 0.00904
+ 0.01042 0.0108  0.00497]
+largest standard deviation 0.01080 (holds: limit .012)
+PCM, 40 items, 5 categories, 5000 persons: 4.6 s (holds: limit 30 s)
+RSM, 40 items, 5 categories, 5000 persons: 17.0 s (holds: limit 30 s)

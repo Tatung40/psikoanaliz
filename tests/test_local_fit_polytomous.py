@@ -253,7 +253,9 @@ def test_sx2_table_shows_the_reference_of_its_model(model):
         for column, key in (("Serbestlik derecesi", "df"), ("p", "p"), ("RMSEA", "rmsea")):
             np.testing.assert_array_equal(table[column], [r[key] for r in rows])
         return
-    assert list(table) == ["Madde", "S-X²", "Beklenen S-X²"]                                 # no df, p or RMSEA
+    assert list(table) == ["Madde", "S-X²", "Beklenen S-X²", "p", "p (BH-FDR)"]              # no df and no RMSEA
+    p = conditional.test(x.dropna().to_numpy(), model, [4] * 5, [r["groups"] for r in rows], L.SEED)[0]
+    np.testing.assert_array_equal(table["p"], p)
     cells = np.array([r["df"] + 4 for r in rows])
     assert (table["Beklenen S-X²"] < cells).all() and (table["Beklenen S-X²"] > cells - 4).all()
 
@@ -305,6 +307,28 @@ def test_chain_keeps_the_sufficient_statistics_the_estimates_and_the_cells(model
     statistic = conditional.Statistic(x.sum(1), K, [r["groups"] for r in a])
     np.testing.assert_allclose(statistic(x.T), [r["stat"] for r in a], rtol=1e-12)
     np.testing.assert_allclose(statistic(y.T), [r["stat"] for r in b], rtol=1e-9)
+
+
+def test_conditional_p_is_given_only_in_the_validated_range(monkeypatch):
+    make = lambda n, K: responses("PCM", (n, K, (1., 1.), 0., 0., 0.), 241)
+    inside = conditional.outside
+    assert inside(make(100, (2, 5, 3)), (2, 5, 3), "PCM") is None
+    for x, K in ((make(99, (3, 3, 3)), (3, 3, 3)), (make(200, (3,) * 61), (3,) * 61), (make(200, (3, 3, 8)), (3, 3, 8))):
+        assert "aralığın dışında" in inside(x, K, "PCM")
+    x = make(300, (3, 3, 3, 3))
+    x[x[:, 1] == 2, 1] = 1
+    assert "hiç gözlenmedi" in inside(x, (3,) * 4, "RSM") and inside(x, (3,) * 4, "PCM") is None
+    few = L.run(pd.DataFrame(make(90, (3, 3, 3, 3)), columns=list("abcd")), "PCM")["sx2"]
+    assert list(few["items"]) == ["Madde", "S-X²", "Beklenen S-X²"] and "aralığın dışında" in few["withheld"]
+
+
+def test_conditional_p_finds_the_misfitting_item():
+    rng = np.random.default_rng(251)
+    x = responses("PCM", (800, (4,) * 7, (1., 1.), 0., 0., 0.), 251)
+    x[:, 3] = np.where(rng.random(800) < .6, rng.integers(0, 4, 800), x[:, 3])
+    for model in ("PCM", "RSM"):
+        p = L.run(pd.DataFrame(x, columns=list("abcdefg")), model)["sx2"]["items"]["p"]
+        assert p[3] <= .005                                # a neighbour in the chain can keep the value of an item
 
 
 # ------------------------------------------------------------------ dependence, misfit

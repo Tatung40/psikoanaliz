@@ -1,6 +1,6 @@
 # S-X² for the PCM and the RSM: null distribution with jointly estimated parameters
 
-Code: `core/local_fit_sx2_reference.py`. The statistic and its cells are unchanged; only its reference distribution is treated here.
+Code: `core/local_fit_sx2_reference.py`. The statistic and its cells are unchanged; only its reference distribution is treated here. The p-value of the application comes from another test, which was registered later: `SX2_CONDITIONAL_TEST.md`. The record below is unchanged.
 
 ## 1. Setting
 

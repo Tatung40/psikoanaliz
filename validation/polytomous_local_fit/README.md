@@ -18,7 +18,7 @@ The refusal of S-X² for the NRM is not a missing feature. When two category cod
 
 - **LD-X², LD-G²** (Chen & Thissen, 1997): observed against model-implied two-way table over the persons who answered both items, df = (K1 − 1)(K2 − 1). Their chi-square distribution is an approximation, because the parameters come from all items.
 - **V** = sqrt(X² / (N min(K1 − 1, K2 − 1))). For ordered categories it has the sign of the difference between the observed and the expected Goodman–Kruskal gamma.
-- **S-X²** (Orlando & Thissen, 2000; Kang & Chen, 2008, 2011): GRM and GPCM: df = cells − score groups − K, the slope and the K − 1 intercepts of the item. PCM and RSM: no df, no p-value and no RMSEA; the table gives the mean of S-X² under the model (section *S-X² of the PCM and the RSM*). Cells are pooled in the order of R mirt, minimum expected frequency 1.
+- **S-X²** (Orlando & Thissen, 2000; Kang & Chen, 2008, 2011): GRM and GPCM: df = cells − score groups − K, the slope and the K − 1 intercepts of the item. PCM and RSM: no df and no RMSEA; p comes from a conditional test and the table also gives the mean of S-X² under the model (section *S-X² of the PCM and the RSM*). Cells are pooled in the order of R mirt, minimum expected frequency 1.
 - **LD p-value**: given only when no expected frequency is below 1 and at most 20 % are below 5 (Cochran, 1954).
 - **PCM, RSM**: slope 1 and free latent variance (R mirt `Rasch` and `rsm`). The PCM page of the application fixes the variance and is a different parameterization.
 - **Missing responses**: they are left out of the likelihood (missing at random). Q3 and LD use the persons who answered both items. S-X² needs complete responses; the user can ask for the persons without missing responses, which assumes that responses are missing completely at random.
@@ -67,16 +67,18 @@ Base R without any package: LD-X², LD-G², df, p, V, EAP, Q3 and the expected S
 
 ## S-X² of the PCM and the RSM
 
-`SX2_NULL_DISTRIBUTION.md` holds the derivation, the protocol that was fixed before the confirmation runs, and the results.
+`SX2_NULL_DISTRIBUTION.md` holds the derivation of the large-sample distribution, its protocol and its failed criterion; `SX2_CONDITIONAL_TEST.md` holds the test that the application uses, with both registrations and their results.
 
 - With jointly estimated parameters the limit of S-X² is a weighted sum of chi-square variables. The covariance of the residuals keeps its full rank and the weights that estimation changes lie strictly between 0 and 1, so no whole-number df is exact. The latent variance has no effect on the expected table.
 - Over random parameters the exact error rate of the nominal 5 % test is .025 to .170 with m = K and .007 to .065 with m = 1.
 - Base R, without code of the application, gives the same weights within 1e-8.
-- In the confirmation runs the mean error rate of the weighted sum was .049 to .052 in every stage (51 designs) and .050 in a simulation in base R, but one registered criterion failed: in 4 of the 18 designs to which it applies, the upper limit for a single item was above .07. The p-value is therefore withheld.
+- In the confirmation runs the mean error rate of the weighted sum was .049 to .052 in every stage (51 designs) and .050 in a simulation in base R, but one registered criterion failed: in 4 of the 18 designs to which it applies, the upper limit for a single item was above .07. This p-value was therefore never shown.
+- **The p-value of the application** compares S-X² with its values in random response tables that have the same sufficient statistics (total scores and category frequencies). Given these, the estimates and the cells are constants and all tables are equally probable, so the error rate is bounded for every sample size and every latent distribution. It is given for 3 to 60 items, 2 to 7 categories and 100 to 20 000 persons with complete responses, and withheld outside. If responses are missing, they must be missing completely at random.
+- In the confirmation runs the error rate was .046 to .053 in 69 designs, and no upper limit of an item was above .07 in the 30 designs with that criterion. The first registration failed a criterion on the numerical precision of p; the second one, with a longer chain and unchanged limits, passed.
 
 ## Limits
 
-- The chi-square distributions of LD-X², LD-G² and S-X² are approximations. S-X² of the PCM and the RSM has no p-value. The page gives no verdict and no cut-off.
+- The chi-square distributions of LD-X², LD-G² and S-X² are approximations. For S-X² of the PCM and the RSM p comes from a conditional test and is not an approximation, but it is a Monte Carlo value: another seed changes it by about .01 for p near .5 and by less for small p. The page gives no verdict and no cut-off.
 - The analysis is refused, with the reason, when a category between the lowest and the highest was never chosen, when an item has no variation, when the RSM gets unequal numbers of categories, or when the maximum likelihood solution does not exist or is not unique.
 
 ## Run
@@ -96,6 +98,11 @@ PYTHONPATH=.:validation/polytomous_local_fit python validation/polytomous_local_
 PYTHONPATH=.:validation/polytomous_local_fit python validation/polytomous_local_fit/sx2_limit_cases.py OUT/limit
 Rscript validation/polytomous_local_fit/sx2_limit.R OUT/limit compare
 Rscript validation/polytomous_local_fit/sx2_limit.R - simulate SEED SAMPLES
+Rscript validation/polytomous_local_fit/sx2_conditional_exact.R
+Rscript validation/polytomous_local_fit/sx2_conditional.R OUT/limit compare 20000
+Rscript validation/polytomous_local_fit/sx2_conditional.R - simulate SEED SAMPLES
 ```
+
+The scripts `sx2_conditional_*.py` need `PYTHONPATH=.:validation/polytomous_local_fit`; their usage is in the first lines of each file. `python validation/polytomous_local_fit/sx2_conditional_simulation.py check validation/polytomous_local_fit/sx2_conditional_confirmation` applies the registered criteria to the archived results.
 
 Run from the repository root with `PYTHONPATH=.`. LIBRARY is the R library with the version of mirt to test. `nrm_calibration.R` and `rsm_df.R` also run without LIBRARY (or with `-`) in base R alone. `reference_values.json` holds the R values that `tests/test_local_fit_polytomous.py` reads.

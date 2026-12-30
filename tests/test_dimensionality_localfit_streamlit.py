@@ -111,7 +111,7 @@ def test_local_fit_supports_polytomous_data_without_dichotomizing():
     assert at.session_state["_repro_history"].manifest()["status"] == "GENERATED / UNVERIFIED"
 
 
-def test_rating_scale_item_fit_shows_no_df_p_or_rmsea():
+def test_rating_scale_item_fit_shows_the_conditional_p_without_df_and_rmsea():
     from core import local_fit_polytomous as L
     from validation.polytomous_local_fit.fixtures import responses
     df = pd.DataFrame(responses("RSM", (400, (4,) * 6, (1., 1.), 0., 0., 0.), 17), columns=[f"M{j + 1}" for j in range(6)])
@@ -120,10 +120,12 @@ def test_rating_scale_item_fit_shows_no_df_p_or_rmsea():
     at.button(key="lf_run").click().run()
     assert not at.exception and not at.error
     table, expected = next(d.value for d in at.dataframe if "S-X²" in d.value), L.run(df, "RSM", "WLE")["sx2"]["items"]
-    assert list(table) == ["Madde", "S-X²", "Beklenen S-X²"]
-    np.testing.assert_allclose(table.iloc[:, 1:], expected.iloc[:, 1:], atol=1e-8)
+    assert list(table) == ["Madde", "S-X²", "Beklenen S-X²", "p", "p (BH-FDR)"]
+    np.testing.assert_allclose(table[["S-X²", "Beklenen S-X²"]], expected[["S-X²", "Beklenen S-X²"]], atol=1e-8)
+    for shown, p in zip(table["p"], expected["p"]):                # the page writes p as text
+        assert p < .001 if "<" in shown else float(shown) == pytest.approx(p, abs=.00005001)
     text = " ".join(_shown(at))
-    assert "p değeri ve RMSEA verilmez" in text and "Chernoff" in text and "madde parametresi sayısı" not in text
+    assert "koşullu testten" in text and "Besag" in text and "LD p değerleri yaklaşık" in text and "madde parametresi sayısı" not in text
 
 
 def test_missing_responses_stop_only_sx2_on_the_page():

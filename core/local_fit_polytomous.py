@@ -7,8 +7,9 @@ does not stop the others:
   Q3     ordered categories (GRM, PCM, GPCM, RSM); missing responses allowed
   LD     all models; missing responses allowed
   S-X2   ordered categories; complete responses, or the persons with complete responses when the user asks for it
-P-values use the published chi-square reference distributions. S-X2 for the PCM and the RSM has none: with jointly estimated
-parameters no whole-number df is right (core.local_fit_sx2_reference), so the table gives the mean under the model instead.
+P-values use the published chi-square reference distributions, except S-X2 for the PCM and the RSM: with jointly estimated
+parameters no whole-number df is right (core.local_fit_sx2_reference), and p comes from a conditional test that is exact for
+every sample size (core.local_fit_sx2_conditional). It is given within the range of its validation.
 All p-values are approximate, no decision is derived from them, and an LD p-value is given only when the expected frequencies meet the rule of Cochran (1954): none below 1 and at most
 20 % below 5.
 """
@@ -17,11 +18,13 @@ import pandas as pd
 
 from core import local_fit_models as models
 from core import local_fit_statistics as S
+from core import local_fit_sx2_conditional as conditional
 from core.local_fit_sx2_reference import MODELS as RASCH, Reference
 
 MODELS, ORDERED = models.MODELS, models.ORDERED
 PERSON_METHODS = ("EAP", "WLE")
 MAX_BOOTSTRAP = 200
+SEED = 2026                                # of the conditional S-X2 test
 NO_Q3 = "Q3 kategori puanlarına dayanır; sırasız kategorilerde tanımlı değildir."
 NO_SX2 = "S-X² toplam puana dayanır; sırasız kategorilerde toplam puan, kategorilere verilen kodlara göre değişir."
 MISSING = "S-X² eksiksiz yanıt gerektirir: toplam puan, bütün maddeleri yanıtlayan kişiler için karşılaştırılabilir."
@@ -194,9 +197,10 @@ def _sx2_items(records, names):
 
 
 def _sx2_items_rasch(records, names, fit, x):
-    """PCM and RSM: S-X2 and its mean under the model. No df, p or RMSEA: no whole-number df is right, and the weighted
-    chi-square limit did not meet every registered criterion (validation/polytomous_local_fit/SX2_NULL_DISTRIBUTION.md)."""
-    whole, mean = np.isfinite(x).all(1), np.full(len(records), np.nan)
+    """PCM and RSM: S-X2, its mean under the model and the p-value of the conditional test. No df and no RMSEA: no whole-number
+    df is right (validation/polytomous_local_fit/SX2_NULL_DISTRIBUTION.md, SX2_CONDITIONAL_TEST.md)."""
+    from core.local_fit import bh_fdr
+    whole, mean, p = np.isfinite(x).all(1), np.full(len(records), np.nan), np.full(len(records), np.nan)
     try:
         reference = Reference(fit, records[0]["observed"].sum(1), x[~whole & np.isfinite(x).any(1)])
         for i, r in enumerate(records):
@@ -204,17 +208,21 @@ def _sx2_items_rasch(records, names, fit, x):
                 mean[i] = reference.weights(i, r["groups"]).sum()
     except S.Unavailable:
         mean[:] = np.nan
-    return pd.DataFrame({"Madde": names, "S-X²": [r["stat"] for r in records], "Beklenen S-X²": mean})
+    reason = conditional.outside(x[whole], fit["curves"].K, fit["model"])
+    if reason is None and any(r["groups"] for r in records):
+        p = conditional.test(x[whole], fit["model"], fit["curves"].K, [r["groups"] for r in records], SEED)[0]
+    table = pd.DataFrame({"Madde": names, "S-X²": [r["stat"] for r in records], "Beklenen S-X²": mean, "p": p, "p (BH-FDR)": bh_fdr(p)})
+    return (table if reason is None else table.drop(columns=["p", "p (BH-FDR)"])), reason
 
 
 def sx2_table(fit, x, P, w, names, labels):
     """S-X2 of every item for the persons with complete responses, and the pooled and unpooled frequencies.
 
     x: all responses of the calibration."""
-    whole = np.isfinite(x).all(1)
+    whole, withheld = np.isfinite(x).all(1), None
     if fit["model"] in RASCH:
         records = S.sx2(x[whole], P, w, [0] * len(names))
-        table = _sx2_items_rasch(records, names, fit, x)
+        table, withheld = _sx2_items_rasch(records, names, fit, x)
     else:
         records = S.sx2(x[whole], P, w, [len(v) for v in labels])
         table = _sx2_items(records, names)
@@ -237,7 +245,7 @@ def sx2_table(fit, x, P, w, names, labels):
                 rows.append({"Toplam puan": span, "Kategori": _span({int(own[k]) for _, k in members}),
                              "Gözlenen": int(o), "Beklenen": e, "Standart artık": (o - e) / np.sqrt(e)})
         cells[name] = pd.DataFrame(rows)
-    return dict(items=table, cells=cells, scores=scores, n=int(whole.sum()),
+    return dict(items=table, cells=cells, scores=scores, n=int(whole.sum()), withheld=withheld,
                 reasons={name: r["reason"] for name, r in zip(names, records) if r["reason"]})
 
 

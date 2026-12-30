@@ -20,3 +20,13 @@ stage F: all criteria hold
   PCM 8 4 800 centred 1.2 0.0 skewed latent noise: item 4 rejected in 300 of 300, lower limit 0.988; limit distribution 1.000
   RSM 8 4 800 centred 1.2 0.0 normal steps: item 4 rejected in 300 of 300, lower limit 0.988; limit distribution 1.000
 stage power: all criteria hold
+stage F2: 2 designs, mean rate 0.0496, 95% interval 0.0465 to 0.0528, largest upper limit of an item 0.0719, refused 2 of 3000
+stage F2: all criteria hold
+  RSM 10 4 1000 centred 1.0 0.0 normal slope 2: item 4 rejected in 300 of 300, lower limit 0.988; limit distribution 1.000
+  PCM 10 4 1000 centred 1.0 0.0 normal slope 2: item 4 rejected in 282 of 300, lower limit 0.907; limit distribution 0.947
+  RSM 8 4 800 centred 1.2 0.0 skewed latent slope 0.5: item 4 rejected in 300 of 300, lower limit 0.988; limit distribution 1.000
+  RSM 8 4 800 centred 1.2 0.0 skewed latent noise: item 4 rejected in 299 of 300, lower limit 0.982; limit distribution 1.000
+  PCM 8 4 800 centred 1.2 0.0 skewed latent slope 0.5: item 4 rejected in 292 of 300, lower limit 0.948; limit distribution 0.977
+  PCM 8 4 800 centred 1.2 0.0 skewed latent noise: item 4 rejected in 300 of 300, lower limit 0.988; limit distribution 1.000
+  RSM 8 4 800 centred 1.2 0.0 normal steps: item 4 rejected in 300 of 300, lower limit 0.988; limit distribution 1.000
+stage power2: all criteria hold

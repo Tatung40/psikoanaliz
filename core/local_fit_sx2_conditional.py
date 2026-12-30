@@ -23,8 +23,20 @@ from zlib import crc32
 import numpy as np
 
 MODELS = ("PCM", "RSM")
+ITEMS, CATEGORIES, PERSONS = (3, 60), (2, 7), (100, 20000)          # range of the validation (SX2_CONDITIONAL_TEST.md)
 STEPS = 2                                  # moves between two tables of the chain
 
+
+
+
+def outside(x, categories, model):
+    """Reason why no p-value is given for the complete responses x (persons x items), or None."""
+    N, J = x.shape
+    if not (ITEMS[0] <= J <= ITEMS[1] and CATEGORIES[0] <= min(categories) and max(categories) <= CATEGORIES[1] and PERSONS[0] <= N <= PERSONS[1]):
+        return "S-X² p değeri yalnız 3–60 madde, 2–7 kategori ve 100–20 000 eksiksiz yanıtlı birey için doğrulandı; bu veri bu aralığın dışında."
+    if model == "RSM" and any(len(np.unique(row)) < K for row, K in zip(x.T, categories)):
+        return "S-X² p değeri verilmedi: eksiksiz yanıtlayan bireylerde bir maddenin bir kategorisi hiç gözlenmedi."
+    return None
 
 
 def length(items):

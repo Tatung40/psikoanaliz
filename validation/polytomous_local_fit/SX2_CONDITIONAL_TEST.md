@@ -117,6 +117,27 @@ The rule was chosen from the precision on the development data, without looking 
 
 **Decision.** If all criteria hold, p is shown within the range of section 7. If one fails, p stays withheld and no third registration follows in this work.
 
+## 10. Results of the second registration
+
+Frozen commit 5b018e07. Raw results: `sx2_conditional_confirmation/F2.json` and `power2.json`, `EVIDENCE_sx2_conditional_check.txt` (all stages of both registrations), `EVIDENCE_sx2_conditional_practical_second.txt`.
+
+| Criterion | Result | Limit |
+|---|---|---|
+| Largest standard deviation of p over 300 seeds, 42 items | .0108 (PCM, 12 items); .0093 below 10 items | .012 |
+| Running time, 40 items, 5 categories, 5000 persons | PCM 4.6 s, RSM 17.0 s | 30 s |
+| F2, chain of the application, mean rate (95 % interval) | .0496 (.0465 to .0528); RSM .0494, PCM .0499 | .04 to .06 |
+| power2, changed item, seven designs | rejected in .940 to 1.000 of 300 samples, smallest lower limit .907 | > .10 |
+
+**Decision: all criteria hold. p is shown for the PCM and the RSM within the range of section 7** and withheld outside, and for the RSM also when an item lacks a category among the persons with complete responses. No df and no RMSEA.
+
+## 11. Limits
+
+- The hypothesis is the model for the whole table, not for one item. When one item does not fit, the others are rejected more often as well: on average .040 to .100 with one changed slope or random responses, and .237 (up to .333) when one item of an RSM has other steps, because the steps are shared.
+- Persons with missing responses enter the calibration but not S-X². The bound of section 3 then needs responses that are missing completely at random; it was checked with 5 % missing responses (stage C).
+- p is a Monte Carlo value. The seed is fixed, so the same data give the same p; another seed changes it by about .01 for p near .5 and by about .004 for p near .05 (standard deviations).
+- Running time grows with items and persons; it was measured for 40 items and 5000 persons.
+- The range is the range of the designs, not of the proof. The bound of section 3 itself needs neither a minimum sample nor a normal latent distribution.
+
 ## Sources
 
 Andersen, E. B. (1973), *Psychometrika, 38*, 123–140. Besag, J., & Clifford, P. (1989), *Biometrika, 76*, 633–642. Diaconis, P., & Sturmfels, B. (1998), *Annals of Statistics, 26*, 363–397. Ponocny, I. (2001), *Psychometrika, 66*, 437–459. Verhelst, N. D. (2008), *Psychometrika, 73*, 705–728.

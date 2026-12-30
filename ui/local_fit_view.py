@@ -31,8 +31,9 @@ NAMES = {"GRM": "Aşamalı tepki modeli (GRM)", "PCM": "Kısmi puan modeli (PCM)
 Q3_NOTE = "Q3 için evrensel bir kesme değeri yoktur. Pozitif düzeltilmiş Q3, iki maddenin modelin açıkladığından daha çok birlikte değiştiğini gösterir."
 LD_NOTE = ("Cramér V etki büyüklüğüdür; p değeri örneklem büyüklüğüne de bağlıdır. LD-X² ve LD-G² için ki-kare dağılımı yaklaşıktır.")
 SX2_NOTE = "S-X² için ki-kare dağılımı yaklaşıktır. RMSEA uyumsuzluğun büyüklüğünü, p değeri yalnız istatistiksel anlamlılığı gösterir."
-SX2_NOTE_RASCH = ("PCM ve RSM için S-X² serbestlik derecesi, p değeri ve RMSEA verilmez: parametreler birlikte kestirildiğinden istatistiğin dağılımı "
-                  "tam sayılı bir serbestlik derecesine karşılık gelmez. Beklenen S-X², model geçerliyken istatistiğin ortalamasıdır; bir kesme değeri değildir.")
+SX2_NOTE_RASCH = ("PCM ve RSM için p değeri koşullu testten gelir: toplam puanları ve kategori sıklıkları aynı olan rastgele yanıt tablolarıyla karşılaştırma. "
+                  "Test büyük örneklem ya da normal dağılım varsaymaz. Beklenen S-X², model geçerliyken istatistiğin ortalamasıdır. "
+                  "Serbestlik derecesi ve RMSEA verilmez; dağılımın tam sayılı bir serbestlik derecesi yoktur.")
 CLOSED = "3PL ve 4PL modellerinde ve yakınsamayan kestirimlerde p değeri sunulmaz; ki-kare yaklaşımı bu koşullarda doğrulanmamıştır."
 OBSERVED = "Kestirim, Q3 ve LD hesapları gözlenen yanıtlarla yapılır; eksiklik için rastgele kayıp (MAR) varsayılır."
 METHODS = {
@@ -45,7 +46,11 @@ METHODS = {
     "SX2_RASCH": "S-X²: aynı toplam puanı alan bireylerde gözlenen ve beklenen kategori sıklıkları; beklenen sıklığı 1'in altında kalan "
                  "komşu hücreler birleştirilir. Beklenen S-X²: model geçerliyken büyük örneklemdeki ortalama; parametrelerin birlikte kestirilmesi "
                  "hesaba katılır.",
+    "SX2_TEST": "S-X² p değeri: yeterli istatistikleri aynı olan 4000 yanıt tablosu (10 maddeden kısa testte 8000; gözlenen tablo dahil) içinde S-X² "
+                "değeri gözlenenden küçük olmayanların oranı; Markov zinciri, Besag–Clifford yöntemi. "
+                "Sınanan, modelin bütün tablo için geçerliliğidir; ağır uyumsuz bir madde diğerlerinin p değerini de küçültebilir.",
     "limits": "p değerleri yaklaşık ki-kare dağılımına dayanır; kesme değeri ve karar verilmez.",
+    "limits_test": "LD p değerleri yaklaşık ki-kare dağılımına dayanır; kesme değeri ve karar verilmez.",
     "ML": "Madde parametreleri marjinal en çok olabilirlik ile kestirilir; eksik yanıtlar olabilirliğe katılmaz.",
 }
 REFERENCES = {
@@ -66,6 +71,10 @@ REFERENCES = {
 REFERENCES["SX2_RASCH"] = REFERENCES["SX2"] + (
     "Chernoff, H. ve Lehmann, E. L. (1954). The use of maximum likelihood estimates in χ² tests for goodness of fit. "
     "*The Annals of Mathematical Statistics, 25*(3), 579–586.",)
+REFERENCES["SX2_TEST"] = (
+    "Besag, J. ve Clifford, P. (1989). Generalized Monte Carlo significance tests. *Biometrika, 76*(4), 633–642.",
+    "Ponocny, I. (2001). Nonparametric goodness-of-fit tests for the Rasch model. *Psychometrika, 66*(3), 437–459.",
+    "Verhelst, N. D. (2008). An efficient MCMC algorithm to sample binary matrices with fixed marginals. *Psychometrika, 73*(4), 705–728.")
 # diverging: blue - neutral gray - red; sequential: one hue from the neutral gray
 DIVERGING = [[0, "#184f95"], [.25, "#6da7ec"], [.5, "#efefef"], [.75, "#ec835a"], [1, "#b3321f"]]
 SEQUENTIAL = [[0, "#efefef"], [.5, "#6da7ec"], [1, "#184f95"]]
@@ -251,7 +260,7 @@ def _dependence(frame, view, tables, pictures):
 
 
 def _rasch(view):
-    """S-X2 of the PCM and the RSM: mean under the model in place of df, p and RMSEA."""
+    """S-X2 of the PCM and the RSM: mean under the model in place of df and RMSEA."""
     return bool(view["sx2"]) and "Beklenen S-X²" in view["sx2"]["items"]
 
 
@@ -267,7 +276,12 @@ def _item_fit(view, tables, pictures):
         _note(f"- {name}: {reason}")
     if view["closed"]:
         _note(CLOSED)
-    _note(SX2_NOTE_RASCH if _rasch(view) else SX2_NOTE)
+    if not _rasch(view):
+        _note(SX2_NOTE)
+    elif fit["withheld"]:
+        _note(fit["withheld"])
+    else:
+        _note(SX2_NOTE_RASCH)
     if fit["n"] < view["n"]:
         _note(f"S-X² yalnız bütün maddeleri yanıtlayan {fit['n']} bireyle hesaplandı. Bu sonuç, eksik yanıtların tümüyle rastgele olduğu varsayımına dayanır.")
     name = st.selectbox("Madde", list(fit["scores"]), key="lf_item")
@@ -332,7 +346,8 @@ def _software(fit, sort):
 
 
 def _method(view, model, software):
-    used = [k for k, on in (("ML", True), ("Q3", view["q3"]), ("LD", True), ("p", not view["closed"]), ("SX2_RASCH" if _rasch(view) else "SX2", view["sx2"]), ("limits", not view["closed"])) if on]
+    test = _rasch(view) and "p" in view["sx2"]["items"]
+    used = [k for k, on in (("ML", True), ("Q3", view["q3"]), ("LD", True), ("p", not view["closed"]), ("SX2_RASCH" if _rasch(view) else "SX2", view["sx2"]), ("SX2_TEST", test), ("limits_test" if test else "limits", not view["closed"])) if on]
     packages = ", ".join(f"{name} {number}" for name, number in software["packages"].items())
     lines = [f"Model: {NAMES.get(model, model)}", f"Yazılım: {software['engine']}; {packages}"] + [METHODS[k] for k in used]
     return lines, [r for k in used for r in REFERENCES.get(k, ())]
