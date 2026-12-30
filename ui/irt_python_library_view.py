@@ -461,10 +461,15 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
     if outputs['summary']:
         st.markdown('### Model özeti');st.dataframe(summary,hide_index=True)
     if outputs['summary']:st.download_button('Model özeti — CSV',_csv(summary),f'{model}_summary.csv','text/csv',key=f'python_mirt_summary_csv_{model}',on_click='ignore')
-    if outputs['parameters'] and not report.parameters.empty:
-        st.markdown('### Madde parametreleri');st.dataframe(safe_frame(report.parameters),hide_index=True)
-        st.download_button('Madde parametreleri — CSV',_csv(report.parameters),f'{model}_parameters.csv','text/csv',key=f'python_mirt_parameters_csv_{model}',on_click='ignore')
-        st.caption('a: ayırt edicilik; b: güçlük/eşik/adım. c/d: alt/üst asimptot. NRM A/D: kategori eğimi/kesişimi; kategori0 referans. SH/GA bu ortak tabloda üretilmez.')
+    item_panel=None
+    uncertainty_ready=not partial and model in (*BINARY, 'GRM','PCM','GPCM','NRM') and report.metadata.get('Yakınsama') is True and not report.errors
+    if (outputs['parameters'] and not report.parameters.empty) or uncertainty_ready:
+        item_panel=st.expander('Madde parametreleri',expanded=False)
+        if outputs['parameters'] and not report.parameters.empty:
+            with item_panel:
+                st.dataframe(safe_frame(report.parameters),hide_index=True)
+                st.download_button('Madde parametreleri — CSV',_csv(report.parameters),f'{model}_parameters.csv','text/csv',key=f'python_mirt_parameters_csv_{model}',on_click='ignore')
+                st.caption('a: ayırt edicilik; b: güçlük/eşik/adım. c/d: alt/üst asimptot. NRM A/D: kategori eğimi/kesişimi; kategori0 referans. SH/GA bu ortak tabloda üretilmez.')
     if outputs['persons']:st.markdown('### Birey Yetenek Kestirimleri (θ)'+(' — '+person_method if person_method!='EAP' else ''))
     if outputs['persons'] and person_method=='EAP':st.caption('N(0,1) EAP; SH(θ) posterior SS’dir, bilgi SEM’i değildir. '+('mirt.fscores GH61 değerleri, kanıtlanmış hata sınırlı integralle denetlenir; 1e-6’dan fazla sapan değer değiştirilir.' if model=='Rasch' else 'GH241 koşullu posterior, kanıtlanmış hata sınırlı integralle denetlenir; 1e-6’dan fazla sapan değer değiştirilir. Kişi kapsaması NOT CERTIFIED.' if model in ('1PL','2PL','3PL','4PL','GRM','PCM','GPCM','NRM') else '161 noktalı [-4,4] ızgara.'))
     if outputs['persons'] and (report.metadata.get('Yakınsama') is not True or report.errors):
@@ -516,9 +521,10 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
     elif model!='Rasch':
         st.caption('Wright Map: bu model için bağımsız bilimsel doğrulama kapısı henüz açılmadı.')
     if not partial and model in BINARY and report.metadata.get('Yakınsama') is True and not report.errors:
-        _binary_extras(saved,report,data,x,cols,id_col,model,rasch_tables,people=people,person_method=person_method)
+        _binary_extras(saved,report,data,x,cols,id_col,model,rasch_tables,people=people,person_method=person_method,item_panel=item_panel)
     elif not partial and model in ('GRM','PCM','GPCM','NRM') and report.metadata.get('Yakınsama') is True and not report.errors:
-        _polytomous_inference(saved,report,cols,model,x)
+        with item_panel:
+            _polytomous_inference(saved,report,cols,model,x)
     if not partial:
         from core.equating_link_uncertainty import eligible_packet,fingerprint as linking_fingerprint
         if eligible_packet(saved['outcome']):
@@ -591,34 +597,34 @@ def _polytomous_inference(saved,report,cols,model,x):
             table,reason,covariance,code=(value[k] for k in ("table","reason","covariance","code"))
         files=export_bundle(safe_frame(table),report,covariance=safe_frame(covariance) if covariance is not None else None) if table is not None else None
         entry=store[model]={'key':key,'table':table,'reason':reason,'files':files,'covariance':covariance,'code':code}
-    with st.expander('Madde parametresi SH ve %95 Wald GA (politomöz)',expanded=False):
-        if entry['table'] is None:st.info(entry['reason']);return
-        record_displayed(entry['table'])
-        st.dataframe(safe_frame(entry['table']),hide_index=True,use_container_width=True)
-        if entry.get('covariance') is not None:
-            st.caption('Güven aralıkları bu analiz kapsamında raporlanmaz.')
-            record_displayed(entry['covariance'])
-            st.dataframe(safe_frame(entry['covariance']),hide_index=True,use_container_width=True)
-        elif entry['reason']:
-            st.info(entry['reason'])
-        else:
-            st.caption('Güven aralıkları yalnız kayıtlı tasarım için geçerlidir.')
-        st.download_button('Parametre SH/GA — CSV',_csv(entry['table']),f'{model}_parameter_se_ci.csv','text/csv',key=f'python_mirt_poly_ci_csv_{model}',on_click='ignore')
-        excel,archive=entry['files']
-        locale=current()
-        if entry.get('locale')!=locale:
-            entry['zip']=localized(archive,locale,scope(locale,entry['code']))
-            entry['locale']=locale
-        archive=entry['zip']
-        st.download_button('Parametre SH/GA — Excel',excel,f'{model}_parameter_se_ci.xlsx',key=f'python_mirt_poly_ci_xlsx_{model}',on_click='ignore')
-        st.download_button('Parametre SH/GA — ZIP',archive,f'{model}_parameter_se_ci.zip',key=f'python_mirt_poly_ci_zip_{model}',on_click='ignore')
+    st.markdown('#### Madde parametresi SH ve %95 Wald güven aralığı')
+    if entry['table'] is None:st.info(entry['reason']);return
+    record_displayed(entry['table'])
+    st.dataframe(safe_frame(entry['table']),hide_index=True,use_container_width=True)
+    if entry.get('covariance') is not None:
+        st.caption('Güven aralıkları bu analiz kapsamında raporlanmaz.')
+        record_displayed(entry['covariance'])
+        st.dataframe(safe_frame(entry['covariance']),hide_index=True,use_container_width=True)
+    elif entry['reason']:
+        st.info(entry['reason'])
+    else:
+        st.caption('Güven aralıkları yalnız kayıtlı tasarım için geçerlidir.')
+    st.download_button('Parametre SH/GA — CSV',_csv(entry['table']),f'{model}_parameter_se_ci.csv','text/csv',key=f'python_mirt_poly_ci_csv_{model}',on_click='ignore')
+    excel,archive=entry['files']
+    locale=current()
+    if entry.get('locale')!=locale:
+        entry['zip']=localized(archive,locale,scope(locale,entry['code']))
+        entry['locale']=locale
+    archive=entry['zip']
+    st.download_button('Parametre SH/GA — Excel',excel,f'{model}_parameter_se_ci.xlsx',key=f'python_mirt_poly_ci_xlsx_{model}',on_click='ignore')
+    st.download_button('Parametre SH/GA — ZIP',archive,f'{model}_parameter_se_ci.zip',key=f'python_mirt_poly_ci_zip_{model}',on_click='ignore')
 
 
-def _binary_extras(saved,report,data,x,cols,id_col,model,rasch_tables,*,people=None,person_method='EAP'):
+def _binary_extras(saved,report,data,x,cols,id_col,model,rasch_tables,*,people=None,person_method='EAP',item_panel=None):
     """B13 output types on the library route: parameter SE/CI, eight charts as 300 dpi PNG, report bundle."""
     from core.irt_binary_inference import parameter_inference,STATUS
     from reports.irt_binary_report import kinds,png_bytes,bundle
-    with st.expander('Ek bilimsel çıktılar — parametre SH/GA, grafikler (300 dpi PNG) ve rapor paketi',expanded=False):
+    with st.expander('Grafikler ve rapor paketi',expanded=False):
         store=st.session_state.setdefault('python_mirt_bundle',{})
         entry=store.get(model)
         bundle_key=(saved['key'],SCORING_VERSION,person_method) if model in ('1PL','2PL','3PL','4PL','GRM','PCM','GPCM','NRM') else saved['key']
@@ -675,44 +681,46 @@ def _binary_extras(saved,report,data,x,cols,id_col,model,rasch_tables,*,people=N
                                 'files':bundle(report,persons,inference,reason,itemfit,onestep=onestep)}
         except (AttributeError,ValueError,TypeError,KeyError,ImportError,RuntimeError) as exc:
             st.warning(f'Ek çıktılar üretilemedi: {exc}');return
-        st.markdown('#### Madde posterior eğrilik SS' if _additional_map(saved['outcome']) else '#### Madde parametresi SH ve %95 Wald güven aralığı')
-        if inference is None:st.info(reason)
-        else:
-            st.dataframe(apa_p_frame(safe_frame(inference)).round(4),hide_index=True,use_container_width=True)
-            st.download_button('Parametre SH/GA — CSV',_csv(inference),f'{model}_parameter_se_ci.csv','text/csv',
-                               key=f'python_mirt_se_csv_{model}',on_click='ignore')
-        st.caption(reason if _additional_map(saved['outcome']) else STATUS)
-        if model in ('3PL','4PL'):
-            from core.irt_binary_onestep import METHOD,SCOPE
-            st.markdown('#### Frekansçı %95 GA — tek adımlı önsel-yanlılık düzeltmesi (MAP kestirimi değişmez)')
-            if onestep is None:st.info(onestep_reason or 'Tek adımlı GA üretilmedi.')
+        from contextlib import nullcontext
+        with item_panel if item_panel is not None else nullcontext():
+            st.markdown('#### Madde posterior eğrilik SS' if _additional_map(saved['outcome']) else '#### Madde parametresi SH ve %95 Wald güven aralığı')
+            if inference is None:st.info(reason)
             else:
-                st.dataframe(safe_frame(onestep.drop(columns=['Yöntem','Kapsam','Bilimsel durum'])).round(4),hide_index=True,use_container_width=True)
-                st.download_button('Tek adımlı GA — CSV',_csv(onestep),f'{model}_parameter_onestep_ci.csv','text/csv',
-                                   key=f'python_mirt_onestep_csv_{model}',on_click='ignore')
-            if model=='4PL' and onestep is not None:
-                skey=('score_sets',bundle_key,fit_identity)
-                cache=st.session_state.setdefault('python_mirt_4pl_score_sets',{})
-                if skey not in cache and st.button('4PL c/d güven kümeleri — C(α) skor ters çevirme (gelişmiş, ~25 sn)',key='python_mirt_4pl_score_sets_btn'):
-                    from core.irt_4pl_score_sets import score_set_table
-                    with st.spinner('C(α) güven kümeleri hesaplanıyor...'):
-                        cache[skey]=score_set_table(saved['outcome'],x.to_numpy(dtype=int),cols)
-                if skey in cache:
-                    sets_table,sets_reason=cache[skey]
-                    if sets_table is None:st.info(sets_reason)
-                    else:
-                        sets_key=_data_fingerprint(sets_table)
-                        if entry.get('score_sets_fingerprint')!=sets_key:
-                            entry['files']=bundle(report,persons,inference,reason,entry.get('itemfit'),onestep=onestep,score_sets=sets_table)
-                            entry['score_sets_fingerprint']=sets_key
-                        record_displayed(sets_table)
-                        st.dataframe(safe_frame(sets_table.drop(columns=['Yöntem','Kapsam'])),hide_index=True,use_container_width=True)
-                        st.download_button('4PL c/d güven kümeleri — CSV',_csv(sets_table),'4PL_cd_score_sets.csv','text/csv',
-                                           key='python_mirt_4pl_score_sets_csv',on_click='ignore')
-                        st.caption('Küme boş, parçalı veya tüm kutu olabilir; tüm-kutu kümeler bilgi vermez. MAP kestirimi değişmez.')
-            st.caption(f'{METHOD}. {SCOPE} Aralık gerçek parametreyi hedefler; merkezi MAP değildir. Gösterilen SH tek-adım '
-                       'kestiricisinindir, MAP örnekleme SH’si değildir. 4PL a/b aralıkları geçerli fakat çok geniştir; 4PL c/d için tek-adım Wald GA '
-                       'NOT CERTIFIED; doğrulanmış C(α) güven kümeleri ayrı düğmeyle üretilir.')
+                st.dataframe(apa_p_frame(safe_frame(inference)).round(4),hide_index=True,use_container_width=True)
+                st.download_button('Parametre SH/GA — CSV',_csv(inference),f'{model}_parameter_se_ci.csv','text/csv',
+                                   key=f'python_mirt_se_csv_{model}',on_click='ignore')
+            st.caption(reason if _additional_map(saved['outcome']) else STATUS)
+            if model in ('3PL','4PL'):
+                from core.irt_binary_onestep import METHOD,SCOPE
+                st.markdown('#### Frekansçı %95 GA — tek adımlı önsel-yanlılık düzeltmesi (MAP kestirimi değişmez)')
+                if onestep is None:st.info(onestep_reason or 'Tek adımlı GA üretilmedi.')
+                else:
+                    st.dataframe(safe_frame(onestep.drop(columns=['Yöntem','Kapsam','Bilimsel durum'])).round(4),hide_index=True,use_container_width=True)
+                    st.download_button('Tek adımlı GA — CSV',_csv(onestep),f'{model}_parameter_onestep_ci.csv','text/csv',
+                                       key=f'python_mirt_onestep_csv_{model}',on_click='ignore')
+                if model=='4PL' and onestep is not None:
+                    skey=('score_sets',bundle_key,fit_identity)
+                    cache=st.session_state.setdefault('python_mirt_4pl_score_sets',{})
+                    if skey not in cache and st.button('4PL c/d güven kümeleri — C(α) skor ters çevirme (gelişmiş, ~25 sn)',key='python_mirt_4pl_score_sets_btn'):
+                        from core.irt_4pl_score_sets import score_set_table
+                        with st.spinner('C(α) güven kümeleri hesaplanıyor...'):
+                            cache[skey]=score_set_table(saved['outcome'],x.to_numpy(dtype=int),cols)
+                    if skey in cache:
+                        sets_table,sets_reason=cache[skey]
+                        if sets_table is None:st.info(sets_reason)
+                        else:
+                            sets_key=_data_fingerprint(sets_table)
+                            if entry.get('score_sets_fingerprint')!=sets_key:
+                                entry['files']=bundle(report,persons,inference,reason,entry.get('itemfit'),onestep=onestep,score_sets=sets_table)
+                                entry['score_sets_fingerprint']=sets_key
+                            record_displayed(sets_table)
+                            st.dataframe(safe_frame(sets_table.drop(columns=['Yöntem','Kapsam'])),hide_index=True,use_container_width=True)
+                            st.download_button('4PL c/d güven kümeleri — CSV',_csv(sets_table),'4PL_cd_score_sets.csv','text/csv',
+                                               key='python_mirt_4pl_score_sets_csv',on_click='ignore')
+                            st.caption('Küme boş, parçalı veya tüm kutu olabilir; tüm-kutu kümeler bilgi vermez. MAP kestirimi değişmez.')
+                st.caption(f'{METHOD}. {SCOPE} Aralık gerçek parametreyi hedefler; merkezi MAP değildir. Gösterilen SH tek-adım '
+                           'kestiricisinindir, MAP örnekleme SH’si değildir. 4PL a/b aralıkları geçerli fakat çok geniştir; 4PL c/d için tek-adım Wald GA '
+                           'NOT CERTIFIED; doğrulanmış C(α) güven kümeleri ayrı düğmeyle üretilir.')
         kind=st.selectbox('Grafik',kinds(model,global_fit=bool(report.global_fit)),key=f'python_mirt_extra_kind_{model}')
         chosen=None
         if kind in ('ICC','IIC'):
