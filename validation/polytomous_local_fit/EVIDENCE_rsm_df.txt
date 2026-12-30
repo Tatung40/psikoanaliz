@@ -1,0 +1,42 @@
+Response function of one RSM item: parameters counted by mirt 5  rank 4
+Direction without any effect (location, steps, sd): 1.000 -1.000 -1.000 -1.000 0.000
+
+Parameters used up in the large-sample mean of S-X2 (the application subtracts K = 4 for every item)
+     item 1 item 2 item 3 item 4 item 5
+RSM  1.4761 1.4490 1.4726 1.4688 1.4242
+PCM  3.2448 3.1426 3.2332 3.2415 3.1183
+GPCM 4.1114 3.9776 4.0568 4.0218 3.9421
+
+Large-sample probability of p < .05 for a true model, m = K
+     item 1 item 2 item 3 item 4 item 5
+RSM  0.0875 0.0881 0.0876 0.0876 0.0886
+PCM  0.0593 0.0607 0.0594 0.0593 0.0611
+GPCM 0.0483 0.0500 0.0490 0.0495 0.0504
+
+Large-sample probability of p < .05 for a true model, m = K + 1 (mirt's count for RSM items 2 to J)
+     item 1 item 2 item 3 item 4 item 5
+RSM  0.1085 0.1091 0.1085 0.1086 0.1097
+PCM  0.0748 0.0766 0.0750 0.0749 0.0770
+GPCM 0.0616 0.0636 0.0624 0.0630 0.0641
+
+
+mirt 1.48 - same data, same response functions
+ item      S_X2 S_X2_reversed S_X2_as_PCM df df_reversed df_as_PCM
+    1 1.4240367     1.4240367   1.4240367 24          23        24
+    2 8.2099160     8.2099160   8.2099160 22          22        23
+    3 2.0184678     2.0184678   2.0184678 23          23        24
+    4 1.6615162     1.6615162   1.6615162 23          23        24
+    5 9.7077742     9.7077742   9.7077742 22          23        23
+
+mirt 1.49 - same data, same response functions
+ item      S_X2 S_X2_reversed S_X2_as_PCM df df_reversed df_as_PCM
+    1 1.4240367     1.4240367   1.4240367 24          23        24
+    2 8.2099160     8.2099160   8.2099160 22          22        23
+    3 2.0184678     2.0184678   2.0184678 23          23        24
+    4 1.6615162     1.6615162   1.6615162 23          23        24
+    5 9.7077742     9.7077742   9.7077742 22          23        23
+
+Simulation of the RSM, 3000 samples of 1,000,000 persons, average over the items (standard error)
+used 1.4980 (0.0709)
+P(p < .05), m = K 0.0876 (0.0024)
+P(p < .05), m = K + 1 0.1069 (0.0026)

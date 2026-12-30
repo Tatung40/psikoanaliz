@@ -18463,6 +18463,18 @@
     "tr": "Tekdüze çekirdekte bazı puanların tek bir eşdeğeri yoktur: birikimli dağılım, gözlenmeyen puanlar boyunca sabit kalıyor",
     "en": "With the uniform kernel, some scores have no unique equivalent: the cumulative distribution stays constant across scores that were not observed"
   },
+  "ui.local_fit.b7ad2062e196": {
+    "tr": "Çok kategorili yerel uyum motoru (core.local_fit_polytomous)",
+    "en": "The polytomous local fit engine (core.local_fit_polytomous)"
+  },
+  "ui.local_fit.e96b6327d8c0": {
+    "tr": "Model kestirimi, Q3 ve LD yalnız gözlenen yanıtlarla hesaplanır (MAR varsayımı). S-X² ise eksiksiz yanıt gerektirir: eksik yanıt varken verilmez; yalnız bu sayfadaki tam kayıt seçeneği açılırsa bütün maddeleri yanıtlayan kişilerle hesaplanır (MCAR varsayımı).",
+    "en": "The model estimation, Q3 and LD use only the observed responses (assumes MAR). S-X² needs complete responses: it is not given while responses are missing; only when the complete-case option on this page is switched on is it computed from the persons who answered every item (assumes MCAR)."
+  },
+  "ui.local_fit.32c2d9c3ac56": {
+    "tr": "Sırasız kategorilerde NRM kestirimi ve LD yalnız gözlenen yanıtlarla hesaplanır (MAR varsayımı). Q3 ve S-X² sıralı puan gerektirdiği için eksiklikten bağımsız olarak verilmez.",
+    "en": "For unordered categories, the NRM estimation and LD use only the observed responses (assumes MAR). Q3 and S-X² need ordered scores, so they are not given, whether or not responses are missing."
+  },
   "ui.local_fit.6579890ccaad": {
     "tr": "2–5 kategorili maddeler, yerel bağımlı bir çift",
     "en": "items with 2–5 categories, one locally dependent pair"

@@ -200,6 +200,16 @@
           "Correct only the generic MIRT support descriptor; retain profile-specific evidence gates and all unsupported-engine refusals."
         ],
         "evidence_impact": "Only the generic multidimensional route descriptor changes native=False to native=None with a conditional-scope note. No statistical method, input processing, recommendation algorithm, thresholds or R reference changes. Original deterministic R imputation/EM/regression evidence is unchanged; archived source digest remains recorded. This does not certify missing-data calibration outside the registered M2PL fixture."
+      },
+      {
+        "from_sha256": "0ffffb42a2f0baa066cbd8adc416c165a38c74977ac6b43f2e13e8ab4a043b3f",
+        "to_sha256": "6f98c6dcc0b01f9cabd70a6ead96536f8d4d622dc6724766da087b998457ea3d",
+        "digest": "sha256 bytes",
+        "branch": "fix/polytomous-local-fit",
+        "changes": [
+          "Local independence and item fit page: data with more than two categories get the record of the polytomous engine, which uses the observed responses for calibration, Q3 and LD (NRM: LD only); S-X2 is stated to need complete responses. The record for 0/1 data, a refusal, is unchanged."
+        ],
+        "evidence_impact": "Advice text for one page and data type only. No statistical method, input processing, imputation, threshold, recommendation for another page or R reference changes. The archived deterministic R imputation/EM/regression evidence does not depend on this text; its source digest remains recorded."
       }
     ],
     "validation/missing_data_completion/compare.py": [

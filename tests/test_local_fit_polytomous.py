@@ -140,6 +140,22 @@ def test_number_of_parameters(model, parameters):
 
 
 # ------------------------------------------------------------------ invariance
+def test_nominal_calibration_reaches_the_maximum_of_the_minimal_example():
+    """validation/polytomous_local_fit/nrm_calibration.R: three identified forms in base R; R mirt stops 0.59 below this maximum."""
+    slope = {"separated": [[0, .6, 1.4], [0, .9, 1.8], [0, .4, 1.2], [0, .8, 1.6]],
+             "nearly_equal": [[0, 1.2, .02], [0, .9, 1.8], [0, 1.4, -.02], [0, .8, 1.6]]}
+    intercept = np.array([[0, .5, -.2], [0, .3, .1], [0, -.2, .2], [0, .4, -.3]])
+    z = np.linspace(-6, 6, 61); w = np.exp(-z * z / 2); w /= w.sum()
+    pattern = np.stack(np.meshgrid(*[range(3)] * 4, indexing="ij"), -1).reshape(-1, 4)
+    text = (Path(multiprecision.__file__).parent / "EVIDENCE_nrm_calibration.txt").read_text(encoding="utf-8")
+    for name, a in slope.items():
+        P = softmax(np.array(a)[:, None] * z[None, :, None] + intercept[:, None], axis=2)
+        n = np.round(1000 * np.prod([P[j][:, pattern[:, j]] for j in range(4)], axis=0).T @ w).astype(int)
+        reference = float(text.split(name + ":")[1].split("log-likelihood")[1].split()[0])
+        fit = L.run(pd.DataFrame(np.repeat(pattern, n, axis=0), columns=list("abcd")), "NRM")["fit"]
+        assert fit["loglik"] == pytest.approx(reference, abs=1e-8)
+
+
 def test_nominal_results_do_not_depend_on_the_labels():
     x = pd.DataFrame(responses("NRM", (700, (4, 3, 4, 5), (1., 1.), 0., .05, 0.), 31), columns=list("PQRS"))
     rng = np.random.default_rng(1)

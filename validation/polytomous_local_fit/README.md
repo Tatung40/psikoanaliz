@@ -2,7 +2,7 @@
 
 Code: `core/local_fit_statistics.py` (statistics), `core/local_fit_models.py` (calibration), `core/local_fit_polytomous.py` (tables and refusals), `ui/local_fit_view.py` (page).
 
-This record covers numerical equivalence only. It says nothing about Type I error, power or the validity of an inference. No certification status changes.
+This record covers numerical equivalence only. It says nothing about Type I error, power or the validity of an inference; the one calculation that touches the error rate, item 2 under *Discrepancies*, shows a limit and certifies nothing. No certification status changes.
 
 ## Applicability
 
@@ -49,8 +49,15 @@ Base R without any package: LD-X², LD-G², df, p, V, EAP, Q3 and the expected S
 
 ## Discrepancies and their causes
 
-1. **NRM, calibrated by R mirt.** Its log-likelihood is lower than that of the application by up to 39.9, and the EM often stops without convergence. R mirt writes the category slopes as `a1 * ak` with `ak = 0` for the first and `K − 1` for the last category; this has no finite solution when these two slopes are nearly equal. R mirt itself finds the higher log-likelihood at the parameters of the application. `nominal.R` calibrates the model in base R with the unrestricted form: log-likelihood within 1.8e-12, LD statistics within 7.1e-13 for all six data sets. The application is not changed.
-2. **RSM, df.** For the items after the first, R mirt counts K − 1 shared steps, the item location and the latent variance, K + 1 in all. The steps and the location enter the response function only through K − 1 sums, so one is counted twice, and the result depends on which item has the fixed location. The application subtracts K for every item; its df is one higher there. S-X² itself is equal.
+1. **NRM, calibrated by R mirt.** Its log-likelihood is lower than that of the application by up to 39.9, and the EM often stops without convergence. R mirt writes the category slopes as `a1 * ak` with `ak = 0` for the first and `K − 1` for the last category; this has no finite solution when these two slopes are equal and is badly scaled when they are close. R mirt itself finds the higher log-likelihood at the parameters of the application. `nominal.R` calibrates the model in base R with the unrestricted form: log-likelihood within 1.8e-12, LD statistics within 7.1e-13 for all six data sets. The application is not changed.
+
+   *Minimal example* (`nrm_calibration.R`, `EVIDENCE_nrm_calibration.txt`): four items with three categories, data without random numbers. Three equivalent, identified forms in base R (first category as reference, last category as reference, sum to zero) and ten random starting points reach the same maximum, −4178.698578137; the gradient is below 1e-13 and the curvature is positive in every direction. R mirt 1.48 and 1.49 stop at −4179.284844719 with a gradient of 7.7 and report convergence; with tolerance 1e-9 and 20000 cycles they stop at −4179.280995281 without convergence. At the base R estimates R mirt gives −4178.698578137. When the last slopes are well above the first, all programs agree. In the form `a1 * ak` the maximum of the first data set needs ak = 48.8 and −96.9 for the middle category of two items.
+2. **RSM, df of S-X².** S-X² itself is equal. For the items after the first, R mirt counts K − 1 shared steps, the item location and the latent variance, K + 1 in all; the application subtracts K. `rsm_df.R` and `EVIDENCE_rsm_df.txt` (five items with four categories) show:
+   - *K + 1 is one too many.* The steps and the location enter the response function only through the K − 1 sums δ + τ. The derivative of the response function in the K + 1 parameters has rank K; raising the location and lowering all steps by the same amount changes nothing. In R mirt the df of an item changes from 24 to 23 when another item becomes the reference, and it is lower than for the PCM with identical response functions, although the RSM is the more restricted model.
+   - *K is itself an upper limit when parameters are shared.* With maximum likelihood estimates, the large-sample mean of S-X² is cells − score groups − used, where `used` can be calculated exactly from the information matrices. It is 3.9 to 4.1 for the GPCM, 3.1 to 3.2 for the PCM and 1.4 to 1.5 for the RSM; the count is 4 in all three. The steps of the RSM and the latent variance are estimated from all items, and one item pays only a part of them. A simulation with very large samples gives 1.50 (standard error 0.07) for the RSM.
+   - *Consequence.* The p-values of S-X² are close to nominal for the GPCM but too small for the RSM and slightly too small for the PCM: in this example p < .05 occurs for a true model with probability .048 to .050 (GPCM), .059 to .061 (PCM) and .088 to .089 (RSM). With the count of R mirt it is .109 to .110 for the RSM. The size depends on the test: with three categories `used` for the RSM falls from 1.34 (four items) to 1.17 (seven items), and for the PCM from 2.22 to 2.08.
+   - *Literature.* The published rule subtracts the number of item parameters m (Orlando & Thissen, 2000; Kang & Chen, 2007, 2008). The documentation of the R package irtQ 1.4.0 counts K for GRM and GPCM and K − 1 for the PCM, so the latent variance is not counted there. No source found so far supports K + 1. The full texts could not be opened from the test environment; what Kang and Chen count for the RSM is open for the reviewer.
+   - The application keeps K. A change of the df would change reported p-values and needs a separate decision.
 3. **RSM_skewed, calibrated.** One item is pooled differently because one expected frequency is 0.99999985 in the application and 1.000002 in R mirt; the limit is 1. At equal parameters the cells are identical.
 4. **R mirt 1.49, log-likelihood of PCM and RSM.** At equal parameters 1.49 reports a log-likelihood that differs by up to 6.8e-4 from 1.48. An integral with 2001 nodes agrees with the application and 1.48 within 4.8e-7. The statistics of both versions are equal.
 5. **Found in the application during this work.** When two score groups with one person each followed each other, the first person was lost in the pooling. The comparison of `GRM_skewed` showed it; it is corrected, and a permanent test counts the persons.
@@ -68,7 +75,9 @@ python validation/polytomous_local_fit/fixtures.py OUT/cases
 Rscript validation/polytomous_local_fit/reference.R LIBRARY OUT/cases/NAME.json OUT/r/NAME.json
 python validation/polytomous_local_fit/compare.py OUT/cases OUT/r REPORT.json
 Rscript validation/polytomous_local_fit/nominal.R OUT/cases OUT/nominal.json
+Rscript validation/polytomous_local_fit/nrm_calibration.R LIBRARY
+Rscript validation/polytomous_local_fit/rsm_df.R LIBRARY 3000
 python validation/polytomous_local_fit/multiprecision.py
 ```
 
-Run from the repository root with `PYTHONPATH=.`. LIBRARY is the R library with the version of mirt to test. `reference_values.json` holds the R values that `tests/test_local_fit_polytomous.py` reads.
+Run from the repository root with `PYTHONPATH=.`. LIBRARY is the R library with the version of mirt to test. `nrm_calibration.R` and `rsm_df.R` also run without LIBRARY (or with `-`) in base R alone. `reference_values.json` holds the R values that `tests/test_local_fit_polytomous.py` reads.

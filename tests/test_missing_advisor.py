@@ -84,6 +84,32 @@ def test_registered_engine_probes():
         assert A.engine(page)["native"] is False
 
 
+def test_local_fit_notice_follows_the_engine_that_the_page_uses():
+    """0/1 data: the engine refuses missing responses. More categories: calibration, Q3 and LD use the observed ones, S-X2 does not."""
+    from core import local_fit, local_fit_polytomous as L
+    page, r = "Yerel Bağımsızlık ve Madde Uyumu", np.random.default_rng(3)
+    score = pd.DataFrame(np.clip(np.round(1 + r.normal(size=(400, 1)) + r.normal(size=(400, 5))), 0, 2), columns=list("abcde"))
+    ordered = score.mask(r.random(score.shape) < .08)
+    zero_one, letters = (ordered > 0).astype(float).where(ordered.notna()), ordered.replace({0.: "A", 1.: "B", 2.: "C"})
+
+    a = A.advise(zero_one, list("abcde"), page)
+    assert a["status"] == "action" and "Motor eksik yanıtı reddeder" in a["reason"] and "keep" in a["excluded"]
+    with pytest.raises(ValueError, match="Missing"):
+        local_fit.run(zero_one, "2PL")
+
+    a = A.advise(ordered, list("abcde"), page); f = L.run(ordered, "GRM")
+    assert a["status"] == "native" and a["recommended"] == "keep" and set(a["allowed"]) == {"keep"}
+    assert "reddeder" not in a["reason"] and "Q3 ve LD yalnız gözlenen yanıtlarla" in a["reason"]
+    assert "S-X² ise eksiksiz yanıt gerektirir" in a["reason"] and "MCAR" in a["reason"]
+    assert f["q3"] is not None and f["ld"] is not None and f["sx2"] is None
+    assert L.run(ordered, "GRM", complete_cases=True)["sx2"] is not None
+
+    a = A.advise(letters, list("abcde"), page); f = L.run(letters, "NRM")
+    assert a["status"] == "native" and "LD yalnız gözlenen yanıtlarla" in a["reason"] and "Q3 ve S-X² sıralı puan gerektirdiği" in a["reason"]
+    assert f["ld"] is not None and f["q3"] is None and f["sx2"] is None
+    assert A.advise(letters, list("abcde"), "Bilinmeyen analiz")["status"] == "action"                          # other pages: unchanged
+
+
 def test_export_provenance_stamping():
     import io, zipfile
     from docx import Document
