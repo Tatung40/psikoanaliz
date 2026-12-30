@@ -467,7 +467,9 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
         item_panel=st.expander('Madde parametreleri',expanded=False)
         if outputs['parameters'] and not report.parameters.empty:
             with item_panel:
-                st.dataframe(safe_frame(report.parameters),hide_index=True)
+                item_frame=safe_frame(report.parameters)
+                item_frame.attrs['title']='Madde parametreleri'
+                st.dataframe(item_frame,hide_index=True)
                 st.download_button('Madde parametreleri — CSV',_csv(report.parameters),f'{model}_parameters.csv','text/csv',key=f'python_mirt_parameters_csv_{model}',on_click='ignore')
                 st.caption('a: ayırt edicilik; b: güçlük/eşik/adım. c/d: alt/üst asimptot. NRM A/D: kategori eğimi/kesişimi; kategori0 referans. SH/GA bu ortak tabloda üretilmez.')
     if outputs['persons']:st.markdown('### Birey Yetenek Kestirimleri (θ)'+(' — '+person_method if person_method!='EAP' else ''))
