@@ -34,7 +34,7 @@ The chain moves between tables with the same T:
 
 Both draw uniformly from the orbit of a permutation group, so they are symmetric and keep the uniform distribution. The RSM needs the second one: with the first alone the category frequencies of single items stay fixed, and a violation of the shared steps would remain invisible. The analysis is refused when an item lacks a category. For the PCM this event is a function of T; for the RSM a turn that would lose a category is not made, which restricts the uniform distribution to the tables that are analysed.
 
-The observed table gets a uniformly random place in a chain of M = 2000 tables, four moves apart, and the chain is run from it in both directions. If the model holds, the sequence is a stationary chain in which the observed table has a random place. Hence for p = #{tables with S-X² ≥ observed} / M
+The observed table gets a uniformly random place in a chain of M = 2000 tables (section 9 changes the length), four moves apart, and the chain is run from it in both directions. If the model holds, the sequence is a stationary chain in which the observed table has a random place. Hence for p = #{tables with S-X² ≥ observed} / M
 
 **P(p ≤ α | T) ≤ α for every N, every number of cells and every speed of mixing** (Besag & Clifford, 1989). Slow mixing would cost power only.
 
@@ -78,6 +78,44 @@ Base R (`sx2_conditional.R`: own estimation, own chain with other moves): p-valu
 Practical criteria: standard deviation of p over chains with different seeds ≤ .012; at most 30 s for 40 items with five categories and 5000 persons.
 
 **Decision.** If all criteria hold, p-values are shown for the PCM and the RSM within the range of the designs: 3 to 60 items, 2 to 7 categories, 100 to 20 000 persons with complete responses. Outside it p is withheld. If any criterion fails, p stays withheld for both models. No df and no RMSEA in either case: the reference distribution has no df.
+
+## 8. Results of the first registration
+
+Frozen commit 90011901; practical criteria fixed in a3f8681d before their first run. Raw results: `sx2_conditional_confirmation/`, `EVIDENCE_sx2_conditional_check.txt`, `EVIDENCE_sx2_conditional_R.txt`, `EVIDENCE_sx2_conditional_practical.txt`.
+
+| Stage | Designs | Mean rate (95 % interval) | Rates of the designs | Largest upper limit of an item | Refused samples |
+|---|---|---|---|---|---|
+| A, original, 6000 samples | 18 | .0495 (.0490 to .0501) | .0473 to .0515 | **.0666** (limit .07) | 1 of 108 000 |
+| H, held out, 6000 samples | 12 | .0501 (.0494 to .0508) | .0487 to .0518 | **.0648** (limit .07) | 866 of 72 000 |
+| B, original, 1000 samples | 16 | .0490 (.0482 to .0499) | .0463 to .0519 | .0911 (no criterion) | 11 of 16 000 |
+| C, original, 1500 samples | 15 | .0497 (.0487 to .0507) | .0460 to .0521 | .0792 (no criterion) | 628 of 22 500 |
+| D, original, 400 samples | 2 | .0481 (.0457 to .0505) | .0475, .0488 | .1201 (no criterion) | 0 of 800 |
+| L, large tables, 400 samples | 4 | .0506 (.0470 to .0542) | .0474 to .0530 | .1306 (no criterion) | 16 of 1600 |
+| F, 2000 tables, 1500 samples | 2 | .0496 (.0465 to .0528) | .0477, .0516 | .0748 (no criterion) | 1 of 3000 |
+
+- Every criterion on the error rate holds. The item criterion was registered for A and H only; with 400 to 1500 samples the upper limit exceeds .07 even for a test with an error rate of exactly .05. A sample is refused when a category of an item is never observed or the calibration fails; 734 of the 866 in H belong to the RSM with seven categories.
+- **Power**: the changed item is rejected in .94 to 1.00 of the samples in all seven designs (lower limits .907 or more), .013 or less below the weighted limit.
+- **The weighted limit in the same samples of H**: mean rate up to .065 in a design and .111 for a single item, where the latent distribution is not normal.
+- **Base R**: rejected at .05 in .0493 (standard error .0025) and at .10 in .1010 (.0035) of 2000 samples without any pooling. The 13 p-values agree within 3.4 standard errors (limit 3.5). The value 3.4 was examined (`sx2_conditional_chains.py`, `EVIDENCE_sx2_conditional_chains.txt`): 50 chains of the application and 24 chains with the moves of the R script give .0523 and .0536 for this p-value; the single chain used in the comparison (.0457) lies 3.0 standard deviations below the mean of the 50. The autocorrelation is below .01 from the fifth table on. No systematic difference was found.
+- **Practical criterion on the seeds: failed.** Largest standard deviation of p over 1000 seeds **.01214, limit .012** (RSM, 4 items; .01206 in the PCM with 5 items). The running time holds: 5.4 s (PCM) and 20.8 s (RSM) for 40 items, limit 30 s.
+
+**Decision of the first registration: p stays withheld for both models.** The criterion was not changed.
+
+*Cause.* The failure concerns the numerical precision of p, not the error rate, which is bounded for every length of the chain. An exchange leaves the value of an item unchanged when the item is not in the random set. In short tests neighbouring tables are therefore still correlated (lags 1, 2, 3: .16, .05, .02 in the data set examined above), and 2000 tables carry less information than 2000 independent ones. For p = .5 the standard deviation is .012 to .015 (`sx2_conditional_spacing.py`, `EVIDENCE_sx2_conditional_spacing.txt`, eight development data sets).
+
+## 9. Second registration
+
+Fixed before its first run. Moves, statistic, cells, range and all limits stay as they are. Only the recording of the chain changes, by a rule that uses nothing but the number of items:
+
+**two moves between tables instead of four; 4000 tables, and 8000 for tests with fewer than 10 items.**
+
+The rule was chosen from the precision on the development data, without looking at error rates. At an equal number of moves, recording after two moves is more precise than after four (.0104 to .0130 against .0123 to .0150 for tests with fewer than 10 items; 8000 tables divide this by √2). Expected standard deviation: at most .0092 below 10 items and about .010 to .011 above. A longer chain for all tests would exceed the time limit.
+
+- Stages A, B, C, D, H and L and the runs in base R use chains of 100 tables or their own code and do not depend on the rule. The code of the moves is unchanged. They stay valid as recorded and are not repeated.
+- Repeated with new seeds, because they use the chain of the application: F2 (seed 20280307, 1500 samples, 2 designs) and power2 (seed 20280308, 300 samples, 7 designs), with the criteria of F and power.
+- Practical criteria with the same limits, .012 and 30 s: the three data sets of section 8 and four new ones (RSM 3 items, 5 categories, N = 400; PCM 6 items, 4 categories, N = 1000; RSM 8 items, 3 categories, N = 3000; PCM 12 items, 4 categories, N = 1500), 300 new seeds, largest standard deviation of the 42 items; running time for 40 items, five categories and 5000 persons.
+
+**Decision.** If all criteria hold, p is shown within the range of section 7. If one fails, p stays withheld and no third registration follows in this work.
 
 ## Sources
 

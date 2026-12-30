@@ -27,7 +27,7 @@ if __name__ == "__main__":
         z, w = models.grid(fit["nodes"])
         rows = statistics.sx2(x.astype(float), fit["curves"].probabilities(fit["v"], z), w, np.zeros(items))
         reference = Reference(fit, np.bincount(x.sum(1), minlength=int(curves.K.sum()) - items + 1))
-        p, values = test(x, model, curves.K, [r["groups"] for r in rows], 1, 20000)
+        p, values = test(x, model, curves.K, [r["groups"] for r in rows], 1, 20000, 4)
         hit = values >= np.array([r["stat"] for r in rows]) - 1e-9 * (1 + np.array([r["stat"] for r in rows]))
         se = hit.reshape(50, 400, -1).mean(1).std(0, ddof=1) / 50 ** .5
         with open(folder / f"{name}_x.csv", "w", newline="") as file:

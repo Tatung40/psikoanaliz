@@ -23,7 +23,13 @@ from zlib import crc32
 import numpy as np
 
 MODELS = ("PCM", "RSM")
-TABLES, STEPS = 2000, 4                    # tables of the chain with the observed one, moves between two of them
+STEPS = 2                                  # moves between two tables of the chain
+
+
+
+def length(items):
+    """Tables of the chain with the observed one. Consecutive tables are more alike in short tests (SX2_CONDITIONAL_TEST.md, section 9)."""
+    return 8000 if items < 10 else 4000
 
 
 class Tables:
@@ -107,12 +113,13 @@ class Statistic:
         return np.add.reduceat((O - self.E) ** 2 / self.E, self.first)
 
 
-def test(x, model, categories, pools, seed, tables=TABLES, steps=STEPS):
+def test(x, model, categories, pools, seed, tables=None, steps=STEPS):
     """p-values of S-X2 (NaN for items without cells) and the values in the chain, tables x items with cells.
 
     x: persons x items, complete. pools: cells of the observed calibration; they are the same for every table of the chain.
     The random numbers depend on seed and data: a fixed seed must not give the observed table the same place in every study."""
     x = np.asarray(x).astype(int)
+    tables = tables or length(x.shape[1])
     rng = np.random.default_rng([seed, crc32(x.astype(np.int8).tobytes())])
     statistic = Statistic(x.sum(1), categories, pools)
     values = np.empty((tables, len(statistic.item)))

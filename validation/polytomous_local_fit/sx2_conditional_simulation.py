@@ -1,7 +1,7 @@
 """Error rate and power of the conditional S-X2 test with the engine of the application.
 
 Every sample runs the complete procedure: responses, calibration, pooling, S-X2, chain. The stages, seeds and criteria are fixed
-in SX2_CONDITIONAL_TEST.md, section 7. A result counts as a rejection when p <= .05.
+in SX2_CONDITIONAL_TEST.md, sections 7 and 9. A result counts as a rejection when p <= .05.
 Usage, from the repository root, with PYTHONPATH=.:validation/polytomous_local_fit
   python validation/polytomous_local_fit/sx2_conditional_simulation.py STAGE OUTPUT.json [SAMPLES]
   python validation/polytomous_local_fit/sx2_conditional_simulation.py check FOLDER
@@ -18,10 +18,11 @@ from scipy.stats import beta
 import sx2_simulation as original
 from core import local_fit_models as models
 from core import local_fit_statistics as statistics
-from core.local_fit_sx2_conditional import TABLES, test
+from core.local_fit_sx2_conditional import length, test
 from core.local_fit_sx2_reference import Reference, tail
 
-SHORT = 100                                                # tables per sample in the stages on the error rate
+SHORT, FIRST = (100, 4), (2000, 4)                         # tables and moves between them: error rate; application, first registration
+SECOND = (None, 2)                                         # application, second registration: core.local_fit_sx2_conditional.length
 BOTH = ("RSM", "PCM")
 
 
@@ -56,7 +57,7 @@ def change(P, z, sd, misfit):
 
 
 def sample(task):
-    design, seed, number, tables, limit = task
+    design, seed, number, (tables, steps), limit = task
     model, items, k, persons, shape, sd, gap = design[:7]
     kind, misfit = design[7] if len(design) > 7 else "normal", design[8] if len(design) > 8 else ""
     g = np.random.default_rng([seed, number, items, k, persons, int(10 * sd), int(model == "RSM"), len(shape), len(kind), len(misfit)])
@@ -78,7 +79,7 @@ def sample(task):
         rows = statistics.sx2(x[whole], fit["curves"].probabilities(fit["v"], z), w, [0] * items)
     except ValueError:
         return out
-    out[:, 0] = test(x[whole], model, curves.K, [r["groups"] for r in rows], number, tables)[0]
+    out[:, 0] = test(x[whole], model, curves.K, [r["groups"] for r in rows], number, tables, steps)[0]
     if limit:
         try:
             reference = Reference(fit, rows[0]["observed"].sum(1), x[~whole & np.isfinite(x).any(1)])
@@ -104,7 +105,7 @@ def summary(design, r):
 
 
 def designs(stage):
-    """(samples, tables, limit, designs)"""
+    """(samples, (tables, moves between them), limit, designs)"""
     if stage in ("A", "B", "C", "D"):                      # the original designs of SX2_NULL_DISTRIBUTION.md
         return dict(A=6000, B=1000, C=1500, D=400)[stage], SHORT, False, original.designs(stage)
     if stage == "H":                                       # held out: new lengths, categories, parameters and latent distributions
@@ -118,10 +119,10 @@ def designs(stage):
     if stage == "L":                                       # held out: large tables
         return 400, SHORT, False, [("RSM", 60, 3, 3000, "centred", 1., 0.), ("PCM", 60, 4, 800, "centred", 1., 0.),
                                    ("RSM", 5, 4, 20000, "centred", 1., 0.), ("PCM", 5, 4, 20000, "centred", 1., 0.)]
-    if stage == "F":                                       # chain of the application at full length
-        return 1500, TABLES, False, [(m, 6, 4, 500, "random", 1., 0.) for m in BOTH]
-    if stage == "power":
-        return 300, TABLES, True, [(m, 10, 4, 1000, "centred", 1., 0., "normal", "slope 2") for m in BOTH] + \
+    if stage in ("F", "F2"):                               # chain of the application at full length
+        return 1500, FIRST if stage == "F" else SECOND, False, [(m, 6, 4, 500, "random", 1., 0.) for m in BOTH]
+    if stage in ("power", "power2"):
+        return 300, FIRST if stage == "power" else SECOND, True, [(m, 10, 4, 1000, "centred", 1., 0., "normal", "slope 2") for m in BOTH] + \
             [(m, 8, 4, 800, "centred", 1.2, 0., "skewed latent", e) for m in BOTH for e in ("slope 0.5", "noise")] + \
             [("RSM", 8, 4, 800, "centred", 1.2, 0., "normal", "steps")]
     raise ValueError(stage)
@@ -131,6 +132,10 @@ def check(folder):
     """Applies the criteria of the protocol to the recorded results; prints every violation and returns their number."""
     failures = 0
     for stage in SEEDS:
+        if not (Path(folder) / f"{stage}.json").exists():
+            print(f"stage {stage}: not run")
+            failures += 1
+            continue
         tables, found = json.loads((Path(folder) / f"{stage}.json").read_text(encoding="utf-8")), []
         if [t["design"] for t in tables] != [list(d) for d in designs(stage)[3]] or any(t["samples"] != designs(stage)[0] for t in tables):
             found.append("designs or numbers of samples differ from the protocol")
@@ -138,7 +143,7 @@ def check(folder):
             q, name = t["0.05"], " ".join(map(str, t["design"]))
             low, high = q["rate"] - 1.96 * q["se"], q["rate"] + 1.96 * q["se"]
             found += [f"{name}: {t['not_evaluable']:.4f} without a result"] * (t["not_evaluable"] > .01)
-            if stage == "power":                           # refused samples count as not rejected
+            if stage.startswith("power"):                  # refused samples count as not rejected
                 hits = round(q["items"][3] * (t["samples"] - t["not_calibrated"]))
                 bound = beta.ppf(.025, hits, t["samples"] - hits + 1) if hits else 0.
                 print(f"  {name}: item 4 rejected in {hits} of {t['samples']}, lower limit {bound:.3f}; limit distribution {t['limit']['items'][3]:.3f}")
@@ -149,7 +154,7 @@ def check(folder):
                 found += [f"{name}: standard error {q['se']:.4f}"] * (q["se"] > .004)
             found += [f"{name}: lower limit {low:.4f}"] * (low < .03)
             found += [f"{name}: interval {low:.4f} to {high:.4f} outside .04 to .06"] * (low > .06 or high < .04)
-        if stage != "power":
+        if not stage.startswith("power"):
             rate, se = np.mean([t["0.05"]["rate"] for t in tables]), np.sum([t["0.05"]["se"] ** 2 for t in tables]) ** .5 / len(tables)
             print(f"stage {stage}: {len(tables)} designs, mean rate {rate:.4f}, 95% interval {rate - 1.96 * se:.4f} to {rate + 1.96 * se:.4f}, "
                   f"largest upper limit of an item {max(t['0.05']['item_upper'] for t in tables):.4f}, refused {sum(t['not_calibrated'] for t in tables)} of {sum(t['samples'] for t in tables)}")
@@ -161,7 +166,7 @@ def check(folder):
     return failures
 
 
-SEEDS = dict(A=20280101, B=20280102, C=20280103, D=20280104, H=20280105, L=20280106, F=20280107, power=20280108)
+SEEDS = dict(A=20280101, B=20280102, C=20280103, D=20280104, H=20280105, L=20280106, F=20280107, power=20280108, F2=20280307, power2=20280308)   # F2, power2: second registration
 
 
 if __name__ == "__main__":
@@ -178,7 +183,7 @@ if __name__ == "__main__":
         for design in which:
             start = time.time()
             r = np.array(pool.map(sample, [(design, seed, s, tables, limit) for s in range(n)], chunksize=2))
-            t = dict(summary(design, r), tables=tables)
+            t = dict(summary(design, r), tables=tables[0] or length(design[1]), steps=tables[1])
             out.append(t)
             q = t["0.05"]
             print(*design, f"| {q['rate']:.4f} ({q['se']:.4f}) items {min(q['items']):.3f}-{max(q['items']):.3f} upper {q['item_upper']:.4f} item4 {q['items'][min(3, len(q['items']) - 1)]:.3f}"

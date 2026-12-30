@@ -281,6 +281,13 @@ def test_conditional_p_equals_the_complete_enumeration_in_base_r(model, exact):
     assert (abs(p - exact) < 4 * se).all() and (se < .006).all()
 
 
+def test_length_of_the_chain_depends_only_on_the_number_of_items():
+    assert [conditional.length(n) for n in (3, 9, 10, 60)] == [8000, 8000, 4000, 4000] and conditional.STEPS == 2
+    pools = [[[[0, 1., frozenset({(s, k)})] for k in range(3) if 0 <= s - k <= 4] for s in range(1, 6)]] * 3
+    first, second = (conditional.test(SMALL, "PCM", [3] * 3, pools, 5) for _ in range(2))
+    assert first[1].shape == (8000, 3) and np.array_equal(first[1], second[1])                 # same seed, same chain
+
+
 @pytest.mark.parametrize("model,K", [("PCM", (3, 5, 2, 4, 4)), ("RSM", (4,) * 5)])
 def test_chain_keeps_the_sufficient_statistics_the_estimates_and_the_cells(model, K):
     x = responses(model, (500, K, (1., 1.), 0., 0., 0.), 231).astype(int)
