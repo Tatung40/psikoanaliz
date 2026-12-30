@@ -5,6 +5,7 @@ Python mirt are reported as experimental, never mixed with native B13.
 """
 import io
 from ui.p_display import truncation_note
+from ui.result_panels import titled
 import pandas as pd
 import streamlit as st
 from core.irt_b14 import MODELS,ORDINAL,prepare_polytomous,fit_b14
@@ -44,9 +45,8 @@ def render(data,existing_item_cols=(),id_col=None,group_col=None):
                        f"{len(category_labels)} kategori.")
             counts=numeric.stack().value_counts().sort_index().rename_axis("Kategori kodu").reset_index(name="Frekans")
             counts["Etiket"]=counts["Kategori kodu"].map(dict(enumerate(category_labels)))
-            st.dataframe(counts,hide_index=True,use_container_width=True)
-            st.markdown("**Madde × kategori frekansları**")
-            st.dataframe(category_frequencies(numeric,category_labels),hide_index=True,use_container_width=True)
+            st.dataframe(titled(counts, "Kategori frekansları"),hide_index=True,use_container_width=True)
+            st.dataframe(titled(category_frequencies(numeric,category_labels), "Madde × kategori frekansları"),hide_index=True,use_container_width=True)
             st.markdown("**Gözlenen kategori profilleri (betimsel)**")
             st.caption("Bunlar MTK modeliyle kestirilmiş kategori tepki eğrileri değildir. "
                        "Sıralı modellerde diğer maddelerin toplamına göre oluşan grupları; "
@@ -64,17 +64,14 @@ def render(data,existing_item_cols=(),id_col=None,group_col=None):
                     profile.to_csv(index=False).encode("utf-8-sig"),
                     "B14_betimsel_kategori_profilleri.csv",mime="text/csv",key="b14_empirical_csv")
             quality=quality_report(numeric,category_labels,model)
-            st.markdown("**Kategori seyrekliği ve kalite denetimleri**")
-            st.dataframe(quality,hide_index=True,use_container_width=True)
+            st.dataframe(titled(quality, "Kategori seyrekliği ve kalite denetimleri"),hide_index=True,use_container_width=True)
             if (quality["Uyarı"]!="—").any():
                 st.warning("Bazı maddelerde kategoriler seyrek (<5). Parametre tahminleri kararsız olabilir.")
         except ValueError as e:
             numeric=None
             st.error(f"Veri denetimi: {e}")
         if model=="RSM":
-            st.info("RSM, Python mirt fit_mirt API'sinde bulunmadığı için bu pilot sayfada kestirilmez. "
-                    "Tam RSM analizi (ortak adımlar, SH, bilgi, kişi kestirimleri, uyum, RSM–PCM testi) için "
-                    "kenar çubuğundaki 'RSM — Derecelendirme Ölçeği Modeli' sayfasını kullanın.")
+            st.warning("RSM bu sayfada kullanılamıyor. Derecelendirme Ölçeği Modeli (RSM) sayfasını seçin.")
         if st.button("Python mirt ile B14 pilot analizi",key="b14_run",type="primary",disabled=numeric is None or model=="RSM"):
             try:
                 with st.spinner("Çok kategorili model kalibre ediliyor"):
@@ -93,11 +90,11 @@ def render(data,existing_item_cols=(),id_col=None,group_col=None):
         token=saved["token"] if saved and saved.get("result") is result else None
         st.info(result["status"])
         fit=result["result"]
-        st.write("Model:",model,"| Motor:",result["engine"],"| N:",result["N"],"| Madde:",result["k"])
+        st.write(model,"| N:",result["N"],"| Madde:",result["k"])
         try:
             from core.irt_python_mirt_parameters import coef_with_se_table
             summary=coef_with_se_table(fit)
-            st.dataframe(summary,hide_index=False,use_container_width=True)
+            st.dataframe(titled(summary, "Madde Parametreleri"),hide_index=False,use_container_width=True)
             st.caption("Sabit/tanımlama kısıtlı parametrelerin (ör. PCM a = 1, NRM ilk kategori) SH'si kestirilmediği için boş gösterilir.")
             st.download_button("Madde parametrelerini CSV indir",safe_frame(summary.reset_index()).to_csv(index=False).encode("utf-8-sig"),
                                "B14_pilot_parametreler.csv",mime="text/csv",key="b14_csv",on_click="ignore")
@@ -111,8 +108,7 @@ def render(data,existing_item_cols=(),id_col=None,group_col=None):
         if diagnostic and diagnostic.get("token")==token:
             st.dataframe(diagnostic["status"],hide_index=True,use_container_width=True)
             for diagnostic_name,diagnostic_table in diagnostic["tables"].items():
-                st.markdown("**"+diagnostic_name+"**")
-                st.dataframe(diagnostic_table,hide_index=True,use_container_width=True)
+                st.dataframe(titled(diagnostic_table, diagnostic_name),hide_index=True,use_container_width=True)
                 st.download_button(diagnostic_name+" CSV indir",
                     safe_frame(diagnostic_table).to_csv(index=False).encode("utf-8-sig"),
                     "B14_"+diagnostic_name.replace(" ","_")+".csv",
@@ -145,7 +141,7 @@ def render(data,existing_item_cols=(),id_col=None,group_col=None):
                 from core.reproducible import public_call
                 ids=data[id_col].tolist() if id_col in data.columns else None
                 persons=public_call("core.irt_polytomous_methods","b14_person_scores",result,method=person_method,identifiers=ids)
-            st.dataframe(persons.head(200).round(4),hide_index=True,use_container_width=True)
+            st.dataframe(titled(persons.head(200), "Birey Parametreleri"),hide_index=True,use_container_width=True)
             from ui.irt_person_options import replaced_note
             replaced_note(persons)
             if truncation_note(min(len(persons),200),len(persons)):st.caption(truncation_note(min(len(persons),200),len(persons),export="CSV"))
@@ -204,8 +200,7 @@ def render(data,existing_item_cols=(),id_col=None,group_col=None):
         if cmp and cmp[0]==token:
             extras["Model Karşılaştırması"]=cmp[1][0]
         tables=report_tables(result,extras)
-        st.markdown("**Model ve kestirim bilgileri**")
-        st.dataframe(tables["Meta"],hide_index=True,use_container_width=True)
+        st.dataframe(titled(tables["Meta"], "Model ve kestirim bilgileri"),hide_index=True,use_container_width=True)
         left,right=st.columns(2)
         # Downloads must not rerun the page and replace the generated XLSX media URL.
         left.download_button("B14 tüm tablolar Excel",export_xlsx(tables),

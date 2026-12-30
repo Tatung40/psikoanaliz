@@ -6,6 +6,7 @@ import pandas as pd
 import streamlit as st
 from core.reproducible import displayed
 from ui.presentation import essential
+from ui.result_panels import titled
 from core.irt_multidim import BIFACTOR_RECOVERY,MODELS,LIMITATION,fit,report,structure,support_matrix
 from core.python_mirt_dif import fingerprint
 from core import irt_multidim_factorized as factorized
@@ -19,6 +20,55 @@ from core import mirt_advanced_report as advr
 from core.mirt_r_backend import engine_available
 
 KEY='mirt_multidim_result'
+
+# Stable output keys belong to the original result and reproducibility bundle.
+_TABLE_TITLES={
+ 'Summary':'Model özeti',
+ 'Fit':'Model Uyum İstatistikleri',
+ 'Output_scope':'Sonuçların yorumlanma koşulları',
+ 'Parameters':'Madde Parametreleri',
+ 'SharedSteps':'Ortak adım parametreleri',
+ 'Pattern':'Madde ve boyut yapısı',
+ 'Covariance':'Örtük boyutların kovaryans matrisi',
+ 'Correlation':'Örtük boyutların korelasyon matrisi',
+ 'Boundaries':'Parametre sınırları',
+ 'LoadingMatrix':'Madde ayırt edicilik vektörleri',
+ 'Joint_parameter_SD':'Ortak olabilirlik eğriliğine dayalı standart sapmalar',
+ 'Joint_parameter_covariance':'Ortak parametre kovaryans matrisi',
+ 'Conditional_item_Wald':'Madde parametreleri ve koşullu Wald güven aralıkları',
+ 'WLE':'Ağırlıklı olabilirlik puanları (WLE)',
+ 'WLEWeightedCovariance':'Ağırlıklı amaç fonksiyonunun ters eğriliği',
+ 'EAP':'Sonsal ortalama puanları (EAP)',
+ 'EAP_fixed_grid':'Sabit ızgarada EAP puanları',
+ 'MAP':'Sonsal mod puanları (MAP)',
+ 'PosteriorCovariance':'Kişi puanlarının sonsal kovaryansı',
+ 'SEM':'Koşullu ölçme hatası',
+ 'IIF':'Madde bilgi matrisleri',
+ 'TIF':'Test bilgi matrisleri',
+ 'Directional_TIF':'Yönlü test bilgisi',
+ 'Directional_IIF':'Yönlü madde bilgisi',
+ 'DerivedDiagnostics':'Türetilmiş sonuçların sınırlılıkları',
+}
+
+
+def _result_view(name, frame):
+ """Localize known metadata only. Keep source frames and user labels intact."""
+ if name=='Summary' and 'Setting' in frame:
+  frame=frame.loc[~frame['Setting'].isin(['Engine','Python','Input_fingerprint','Joint_information_fingerprint'])]
+ if name in ('DerivedDiagnostics','Output_scope'):
+  frame=frame.copy()
+  if 'Output' in frame:
+   frame['Output']=frame['Output'].replace(_TABLE_TITLES)
+  if 'Qualification' in frame:
+   frame['Qualification']=frame['Qualification'].replace({
+    'R comparison first16 fixture persons; conditional posterior, not frequentist coverage':
+     'Sonsal belirsizlik madde kestirimlerine koşulludur. 16 kişilik sayısal karşılaştırma, güven aralığı kapsamını göstermez.',
+    'Not supplied as p/SE/CI':'Bu sonuç için p değeri, SH veya GA raporlanmadı.'})
+  if 'Status' in frame:
+   frame['Status']=frame['Status'].replace({'WITHHELD':'Raporlanmadı','DESCRIPTIVE IDENTITY':'Betimsel'})
+  frame=frame.rename(columns={'Output':'Çıktı','Scope':'Açıklama','Status':'Durum',
+                             'Conditions':'Koşullar','Qualification':'Yorumlama sınırları'})
+ return titled(frame,_TABLE_TITLES[name])
 
 
 def _selected_weighted(saved,identifiers):
@@ -137,7 +187,7 @@ def render(data=None,item_cols=(),id_col=None):
   st.session_state.pop(KEY,None);saved=None
   try:
    started=perf_counter();outcome=None
-   with st.spinner('Deneysel SciPy genel CFA marjinal ML kestirimi' if advanced else 'Gerçek Python mirt marjinal ML kestirimi'):
+   with st.spinner('Deneysel doğrulayıcı model kestiriliyor' if advanced else 'Çok boyutlu model kestiriliyor'):
     if polybf:result=advr.bifactor_report(data[items],chosen,model,high_precision=high_precision,n_quadpts=nodes,max_iter=int(iterations),tol=tolerance,person_ids=ids)
     elif advanced and engine_choice!=advr.ENGINES[0]:result=advr.native_r_report(data[items],model,chosen,c=c,u=u,n_quadpts=nodes,max_iter=int(iterations),tol=max(tolerance,1e-12),person_ids=ids)
     elif model=='GRM' and high_precision:result=advr.grm_high_precision_report(data[items],chosen,exploratory=efa,n_quadpts=nodes,person_ids=ids)
@@ -183,13 +233,14 @@ def render(data=None,item_cols=(),id_col=None):
  if result['metadata'].get('Missing_cells',0):st.caption('Eksik yanıtlar atanmadan kullanıldı. Tamamen yanıtsız kişilere puan verilmez; kişi tablosunda yanıt sayısı gösterilir.')
  st.info(str(result['metadata'].get('Status','EXPERIMENTAL / NOT CERTIFIED')))
  st.caption(str(result['metadata'].get('Limitations','')))
- if not result['metadata']['Converged']:st.error('NOT CONVERGED — yalnız geçici parametreler; puanlar ve eğriler kapalı.')
- if result['metadata'].get('At_box_bound'):st.warning('Kutu sınırında parametre var (Boundaries tablosu): ilgili yük/eşik ve standart hata yorumlanmamalı; örneklemi büyütün veya yapıyı gözden geçirin.')
+ if not result['metadata']['Converged']:st.error('Kestirim yakınsamadı. Madde parametreleri geçicidir. Kişi puanları ve eğriler raporlanmadı.')
+ if result['metadata'].get('At_box_bound'):st.warning(essential('Bazı parametreler sınıra ulaştı. Parametre sınırları tablosunda belirtilen yükleri, eşikleri ve standart hataları yorumlamayın. Örneklemi ve model yapısını gözden geçirin.'))
  tabs=st.tabs(['Özet / yakınsama','Parametreler / yapı','Kişi puanları','Bilgi / SEM','Eğriler','Raporlar'])
  for tab,names in zip(tabs[:4],[['Summary','Fit','Output_scope'],['Parameters','SharedSteps','Pattern','Covariance','Correlation','Boundaries','LoadingMatrix','Joint_parameter_SD','Joint_parameter_covariance','Conditional_item_Wald'],(['WLE','WLEWeightedCovariance'] if person_method=='WLE' else ['EAP','EAP_fixed_grid','MAP','PosteriorCovariance']),['SEM','IIF','TIF','Directional_TIF','Directional_IIF','DerivedDiagnostics']]):
   with tab:
    for name in names:
-    if name in tables:st.write(name);st.dataframe(tables[name],hide_index=True)
+    if name in tables:
+     st.dataframe(_result_view(name,tables[name]),hide_index=True)
  with tabs[1]:
   if 'LoadingMatrix' in tables:
    import plotly.graph_objects as go

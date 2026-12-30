@@ -464,11 +464,11 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
     item_panel=None
     uncertainty_ready=not partial and model in (*BINARY, 'GRM','PCM','GPCM','NRM') and report.metadata.get('Yakınsama') is True and not report.errors
     if (outputs['parameters'] and not report.parameters.empty) or uncertainty_ready:
-        item_panel=st.expander('Madde parametreleri',expanded=False)
+        item_panel=st.expander('Madde Parametreleri',expanded=False)
         if outputs['parameters'] and not report.parameters.empty:
             with item_panel:
                 item_frame=safe_frame(report.parameters)
-                item_frame.attrs['title']='Madde parametreleri'
+                item_frame.attrs['title']='Madde Parametreleri'
                 st.dataframe(item_frame,hide_index=True)
                 st.download_button('Madde parametreleri — CSV',_csv(report.parameters),f'{model}_parameters.csv','text/csv',key=f'python_mirt_parameters_csv_{model}',on_click='ignore')
                 st.caption('a: ayırt edicilik; b: güçlük/eşik/adım. c/d: alt/üst asimptot. NRM A/D: kategori eğimi/kesişimi; kategori0 referans. SH/GA bu ortak tabloda üretilmez.')

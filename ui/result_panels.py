@@ -55,6 +55,13 @@ def call_in(original,args,kwargs,target):
     with target:return original(*args,**kwargs)
 
 
+def titled(frame, title):
+    """Give the panel and Word capture one title without changing the source table."""
+    view=frame.copy(deep=False)
+    view.attrs['title']=title
+    return view
+
+
 def panel_title(kind,values,heading):
     title=''
     if kind=='pyplot':

@@ -2330,5 +2330,185 @@
   "ui.presentation.fit_outputs": {
     "tr": "Madde uyumu: Infit, Outfit, S-X²",
     "en": "Item fit: Infit, Outfit, S-X²"
+  },
+  "ui.result.Output_scope": {
+    "tr": "Sonuçların yorumlanma koşulları",
+    "en": "Conditions for interpreting the results"
+  },
+  "ui.result.SharedSteps": {
+    "tr": "Ortak adım parametreleri",
+    "en": "Shared step parameters"
+  },
+  "ui.result.Pattern": {
+    "tr": "Madde ve boyut yapısı",
+    "en": "Item–dimension structure"
+  },
+  "ui.result.Covariance": {
+    "tr": "Örtük boyutların kovaryans matrisi",
+    "en": "Latent covariance matrix"
+  },
+  "ui.result.Correlation": {
+    "tr": "Örtük boyutların korelasyon matrisi",
+    "en": "Latent correlation matrix"
+  },
+  "ui.result.LoadingMatrix": {
+    "tr": "Madde ayırt edicilik vektörleri",
+    "en": "Item discrimination vectors"
+  },
+  "ui.result.Joint_parameter_SD": {
+    "tr": "Ortak olabilirlik eğriliğine dayalı standart sapmalar",
+    "en": "Standard deviations from joint likelihood curvature"
+  },
+  "ui.result.Joint_parameter_covariance": {
+    "tr": "Ortak parametre kovaryans matrisi",
+    "en": "Joint parameter covariance matrix"
+  },
+  "ui.result.Conditional_item_Wald": {
+    "tr": "Madde parametreleri ve koşullu Wald güven aralıkları",
+    "en": "Item estimates and conditional Wald confidence intervals"
+  },
+  "ui.result.WLE": {
+    "tr": "Ağırlıklı olabilirlik puanları (WLE)",
+    "en": "Weighted likelihood estimates (WLE)"
+  },
+  "ui.result.WLEWeightedCovariance": {
+    "tr": "Ağırlıklı amaç fonksiyonunun ters eğriliği",
+    "en": "Inverse curvature of the weighted objective"
+  },
+  "ui.result.EAP": {
+    "tr": "Sonsal ortalama puanları (EAP)",
+    "en": "Posterior mean scores (EAP)"
+  },
+  "ui.result.EAP_fixed_grid": {
+    "tr": "Sabit ızgarada EAP puanları",
+    "en": "Fixed-grid EAP scores"
+  },
+  "ui.result.MAP": {
+    "tr": "Sonsal mod puanları (MAP)",
+    "en": "Posterior mode scores (MAP)"
+  },
+  "ui.result.PosteriorCovariance": {
+    "tr": "Kişi puanlarının sonsal kovaryansı",
+    "en": "Posterior covariance of person scores"
+  },
+  "ui.result.SEM": {
+    "tr": "Koşullu ölçme hatası",
+    "en": "Conditional measurement error"
+  },
+  "ui.result.IIF": {
+    "tr": "Madde bilgi matrisleri",
+    "en": "Item information matrices"
+  },
+  "ui.result.TIF": {
+    "tr": "Test bilgi matrisleri",
+    "en": "Test information matrices"
+  },
+  "ui.result.Directional_TIF": {
+    "tr": "Yönlü test bilgisi",
+    "en": "Directional test information"
+  },
+  "ui.result.Directional_IIF": {
+    "tr": "Yönlü madde bilgisi",
+    "en": "Directional item information"
+  },
+  "ui.result.DerivedDiagnostics": {
+    "tr": "Türetilmiş sonuçların sınırlılıkları",
+    "en": "Limitations of derived results"
+  },
+  "ui.result.estimating_cfa": {
+    "tr": "Deneysel doğrulayıcı model kestiriliyor",
+    "en": "Estimating the experimental confirmatory model"
+  },
+  "ui.result.estimating_md": {
+    "tr": "Çok boyutlu model kestiriliyor",
+    "en": "Estimating the multidimensional model"
+  },
+  "ui.result.failed_md": {
+    "tr": "Kestirim yakınsamadı. Madde parametreleri geçicidir. Kişi puanları ve eğriler raporlanmadı.",
+    "en": "Estimation did not converge. Item estimates are provisional. Person scores and curves were withheld."
+  },
+  "ui.result.boundary_md": {
+    "tr": "Bazı parametreler sınıra ulaştı. Parametre sınırları tablosunda belirtilen yükleri, eşikleri ve standart hataları yorumlamayın. Örneklemi ve model yapısını gözden geçirin.",
+    "en": "Some parameters reached a boundary. Do not interpret the affected loadings, thresholds or standard errors listed in the parameter boundaries table. Review the sample and the model structure."
+  },
+  "ui.result.rsm_page": {
+    "tr": "RSM bu sayfada kullanılamıyor. Derecelendirme Ölçeği Modeli (RSM) sayfasını seçin.",
+    "en": "RSM is unavailable on this page. Select the Rating Scale Model (RSM) page."
+  },
+  "ui.result.item_by_cat": {
+    "tr": "Madde × kategori frekansları",
+    "en": "Item-by-category frequencies"
+  },
+  "ui.result.sparse": {
+    "tr": "Kategori seyrekliği ve kalite denetimleri",
+    "en": "Sparse categories and data quality checks"
+  },
+  "ui.result.methods": {
+    "tr": "Model ve kestirim bilgileri",
+    "en": "Model and estimation details"
+  },
+  "ui.result.rsm_cov": {
+    "tr": "Madde konumları ve ortak adımların kovaryans matrisi",
+    "en": "Covariance matrix of item locations and shared steps"
+  },
+  "ui.result.rsm_lr": {
+    "tr": "RSM – PCM iç içe model karşılaştırması",
+    "en": "Nested model comparison of RSM and PCM"
+  },
+  "ui.result.rsm_delta": {
+    "tr": "Madde konumları (δ)",
+    "en": "Item locations (δ)"
+  },
+  "ui.result.rsm_tau": {
+    "tr": "Ortak adım parametreleri (τ, Στ = 0)",
+    "en": "Shared step parameters (τ, Στ = 0)"
+  },
+  "ui.result.rsm_latent": {
+    "tr": "Örtük dağılım parametreleri",
+    "en": "Latent distribution parameters"
+  },
+  "ui.result.fc": {
+    "tr": "Faktörler arası korelasyonlar",
+    "en": "Factor correlations"
+  },
+  "ui.result.uni": {
+    "tr": "Tek boyutluluk göstergeleri",
+    "en": "Unidimensionality indices"
+  },
+  "ui.result.kmo": {
+    "tr": "Madde bazında örneklem yeterliği (KMO)",
+    "en": "Item-level sampling adequacy (KMO)"
+  },
+  "ui.result.local": {
+    "tr": "Madde çiftlerinin yerel bağımlılığı",
+    "en": "Local dependence between item pairs"
+  },
+  "ui.result.fit": {
+    "tr": "Madde uyumu (S-X²)",
+    "en": "Item fit (S-X²)"
+  },
+  "ui.result.oe": {
+    "tr": "Gözlenen ve beklenen oranlar",
+    "en": "Observed and expected proportions"
+  },
+  "ui.result.posterior_note": {
+    "tr": "Sonsal belirsizlik madde kestirimlerine koşulludur. 16 kişilik sayısal karşılaştırma, güven aralığı kapsamını göstermez.",
+    "en": "Posterior uncertainty is conditional on the item estimates. The numerical comparison for 16 people does not establish confidence interval coverage."
+  },
+  "ui.result.unavailable": {
+    "tr": "Bu sonuç için p değeri, SH veya GA raporlanmadı.",
+    "en": "No p-value, SE or CI was reported for this result."
+  },
+  "ui.result.descriptive": {
+    "tr": "Betimsel",
+    "en": "Descriptive"
+  },
+  "ui.result.condition": {
+    "tr": "Koşullar",
+    "en": "Conditions"
+  },
+  "ui.result.limit": {
+    "tr": "Yorumlama sınırları",
+    "en": "Interpretive limitations"
   }
 }

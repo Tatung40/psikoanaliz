@@ -129,3 +129,44 @@ def test_heading_terminology_is_bilingual_and_gt_is_isolated(monkeypatch):
         assert translate(P.heading(source), "en") == en
     monkeypatch.setattr(P, "_generalizability_page", lambda: True)
     assert P.heading("Standart hata") == "Standart hata"
+
+
+def test_standalone_uncertainty_qualification_matches_across_data_formats():
+    raw = pd.DataFrame({"Birey": [1, 2], "Yetenek (θ)": [.25, -.125], "SH (θ)": [.5, .25],
+                        "Durum": ["Hesaplandı; madde kestirimlerine koşullu"] * 2})
+    book = io.BytesIO()
+    raw.to_excel(book, index=False)
+    xlsx = P.clean_export(book.getvalue(), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+    csv = P.clean_export(raw.to_csv(index=False), "text/csv")
+    for parsed in (pd.read_csv(io.StringIO(csv)), pd.read_excel(io.BytesIO(xlsx))):
+        pd.testing.assert_frame_equal(parsed, raw, check_exact=True)
+    shown = P.clean_frame(raw)
+    assert len(shown.attrs["presentation_notes"]) == 1
+    pd.testing.assert_frame_equal(shown, raw.iloc[:, :3], check_exact=True)
+
+
+def test_titled_views_preserve_values_and_do_not_relabel_the_source():
+    from ui.result_panels import titled
+    from ui.i18n import translate
+    raw = pd.DataFrame({"a": [1 / 3, -1e-15]}, index=["M1", "M2"])
+    raw.attrs["title"] = "LoadingMatrix"
+    view = titled(raw, "Madde ayırt edicilik vektörleri")
+    assert raw.attrs["title"] == "LoadingMatrix"
+    assert translate(view.attrs["title"], "en") == "Item discrimination vectors"
+    pd.testing.assert_frame_equal(view, raw, check_exact=True)
+
+
+def test_academic_report_keeps_row_ids_and_refusal_text(monkeypatch):
+    from docx import Document
+    from reports.academic_docx import standardize_document
+    monkeypatch.setattr(P, "_generalizability_page", lambda: False)
+    doc = Document()
+    doc.add_heading("Tablolar", level=1)
+    table = doc.add_table(3, 3)
+    rows = [("Item", "Estimate", "Status"), ("Engine", "0.125", "Computed"),
+            ("PARTIAL", "", "Not estimated because the information matrix was singular.")]
+    for row, values in zip(table.rows, rows):
+        for cell, value in zip(row.cells, values):
+            cell.text = value
+    standardize_document(doc)
+    assert [tuple(c.text for c in r.cells) for r in doc.tables[0].rows] == rows

@@ -187,12 +187,14 @@ def _descriptive_indices(header, column, *, export=False, word=False):
                 if not export and present & _NOTE_FIELDS and _repeated_text(values) in (
                         "Hesaplandı; koşullu", "Computed; conditional"):
                     hide = True
-                # Public CSV, Excel, Word and screen use the same rule for routine metadata.
-                # Canonical scoring state remains in reproducibility records. Display
-                # the common conditioning statement below the screen table.
-                hide = hide or (_routine_state(values) and (not _status_note(values) or
-                                len({bool(_CONDITIONAL_STATE.search(v)) for v in values}) == 1 and
-                                len({bool(_FORM_STATE.search(v)) for v in values}) == 1))
+                # CSV has no cell comments. Standalone CSV and XLSX must keep
+                # identical conditioning metadata alongside uncertainty values.
+                if _routine_state(values):
+                    note = _status_note(values)
+                    standalone = export and not word and bool(present & {"sh", "se", "ss", "sd"})
+                    hide = not note or (not standalone and
+                                        len({bool(_CONDITIONAL_STATE.search(v)) for v in values}) == 1 and
+                                        len({bool(_FORM_STATE.search(v)) for v in values}) == 1)
         elif key in _MODEL_FIELD:
             hide = ((word or not export) and rows and not present & _MODEL_SUBJECT
                     and _repeated_text(column(i)) is not None)
@@ -664,11 +666,6 @@ def _clean_csv(data):
         return data
     header, body = rows[0], rows[1:]
     drop = _drop_indices(header, body, export=True)
-    # A standalone CSV cannot carry a caption or cell comment. Retain the
-    # conditioning of an uncertainty column if it would otherwise be lost.
-    if not _generalizability_page() and any(_base_field(h) in {"sh", "se", "ss", "sd"} for h in header):
-        drop = [i for i in drop if _base_field(header[i]) not in _STATE_FIELDS or
-                not _status_note(row[i] for row in body if i < len(row))]
     cleaned = [_export_record(row, header) for row in body]
     if not drop and cleaned == body:
         return data
