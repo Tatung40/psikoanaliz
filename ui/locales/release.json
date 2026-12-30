@@ -2246,5 +2246,17 @@
   "ui.rruntime.1": {
     "tr": "Sunucu, sabitlenmiş R paketlerini hazırlıyor. Bu analiz birkaç dakika sonra kullanılabilir; sayfayı daha sonra yenileyin.",
     "en": "The server is preparing the pinned R packages. This analysis will be available in a few minutes; refresh the page later."
+  },
+  "ui.presentation.charts_report": {
+    "tr": "Grafikler ve rapor paketi",
+    "en": "Charts and report package"
+  },
+  "ui.presentation.observed_total_note": {
+    "tr": "Gözlenen form toplamına koşullu puanlar hesaplandı.",
+    "en": "Scores conditional on the observed form total were computed."
+  },
+  "ui.presentation.conditional_uncertainty_note": {
+    "tr": "Birey puanı belirsizliği madde kestirimlerine koşulludur.",
+    "en": "Person-score uncertainty is conditional on the item estimates."
   }
 }
