@@ -2246,5 +2246,17 @@
   "ui.rruntime.1": {
     "tr": "Sunucu, sabitlenmiş R paketlerini hazırlıyor. Bu analiz birkaç dakika sonra kullanılabilir; sayfayı daha sonra yenileyin.",
     "en": "The server is preparing the pinned R packages. This analysis will be available in a few minutes; refresh the page later."
+  },
+  "display.equating.kernel.interior.0": {
+    "tr": "Çekirdek eşitlemede iç dağılım farkı sayısal olarak doğrulanamadı",
+    "en": "The interior distribution difference in kernel equating could not be verified numerically"
+  },
+  "display.equating.kernel.interior.1": {
+    "tr": "Çekirdek eşitlemede iç dağılım kökü güvenilir biçimde sınırlandırılamadı",
+    "en": "The interior distribution root in kernel equating could not be bracketed reliably"
+  },
+  "display.equating.kernel.interior.2": {
+    "tr": "Çekirdek eşitlemede iç dağılım kökü sayısal olarak doğrulanamadı",
+    "en": "The interior distribution root in kernel equating could not be verified numerically"
   }
 }
