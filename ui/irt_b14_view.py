@@ -71,6 +71,8 @@ def render(data,existing_item_cols=(),id_col=None,group_col=None):
             numeric=None
             st.error(f"Veri denetimi: {e}")
         if model=="RSM":
+            # The technical reason goes to the generated notes. The visible warning gives the route.
+            st.caption("RSM, Python mirt fit_mirt API'sinde bulunmadığı için bu pilot sayfada kestirilmez.")
             st.warning("RSM bu sayfada kullanılamıyor. Derecelendirme Ölçeği Modeli (RSM) sayfasını seçin.")
         if st.button("Python mirt ile B14 pilot analizi",key="b14_run",type="primary",disabled=numeric is None or model=="RSM"):
             try:

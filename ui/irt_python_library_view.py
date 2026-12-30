@@ -488,7 +488,9 @@ def render(data,items=(),id_col=None,group_col=None,model='1PL'):
                 # Same fit + same scoring version -> reuse the scored table so a plain rerun keeps the Word cache.
                 people=_display_scores(saved,x,model,ids,person_method,score_weights=score_weights)
             else:people=person_abilities(x.to_numpy(),report.curves,model=model,identifiers=ids)
-            st.dataframe(safe_frame(people),hide_index=True,use_container_width=True)
+            score_formats={name:st.column_config.NumberColumn(format="%.4f")
+                           for name in ("Yetenek (θ)","SH (θ)","Posterior SS (θ)") if name in people}
+            st.dataframe(safe_frame(people),hide_index=True,use_container_width=True,column_config=score_formats)
             replaced_note(people)
             st.download_button('Birey yetenekleri — CSV',_csv(people),
                                f'{model}_person_theta.csv','text/csv',

@@ -187,7 +187,7 @@ def render(data=None,item_cols=(),id_col=None):
   st.session_state.pop(KEY,None);saved=None
   try:
    started=perf_counter();outcome=None
-   with st.spinner('Deneysel doğrulayıcı model kestiriliyor' if advanced else 'Çok boyutlu model kestiriliyor'):
+   with st.spinner('Deneysel SciPy genel CFA marjinal ML kestirimi' if advanced else 'Gerçek Python mirt marjinal ML kestirimi'):
     if polybf:result=advr.bifactor_report(data[items],chosen,model,high_precision=high_precision,n_quadpts=nodes,max_iter=int(iterations),tol=tolerance,person_ids=ids)
     elif advanced and engine_choice!=advr.ENGINES[0]:result=advr.native_r_report(data[items],model,chosen,c=c,u=u,n_quadpts=nodes,max_iter=int(iterations),tol=max(tolerance,1e-12),person_ids=ids)
     elif model=='GRM' and high_precision:result=advr.grm_high_precision_report(data[items],chosen,exploratory=efa,n_quadpts=nodes,person_ids=ids)
@@ -234,7 +234,7 @@ def render(data=None,item_cols=(),id_col=None):
  st.info(str(result['metadata'].get('Status','EXPERIMENTAL / NOT CERTIFIED')))
  st.caption(str(result['metadata'].get('Limitations','')))
  if not result['metadata']['Converged']:st.error('Kestirim yakınsamadı. Madde parametreleri geçicidir. Kişi puanları ve eğriler raporlanmadı.')
- if result['metadata'].get('At_box_bound'):st.warning(essential('Bazı parametreler sınıra ulaştı. Parametre sınırları tablosunda belirtilen yükleri, eşikleri ve standart hataları yorumlamayın. Örneklemi ve model yapısını gözden geçirin.'))
+ if result['metadata'].get('At_box_bound'):st.warning(essential('Kutu sınırında parametre var. Parametre sınırları tablosunda belirtilen yükleri, eşikleri ve standart hataları yorumlamayın. Örneklemi ve model yapısını gözden geçirin.'))
  tabs=st.tabs(['Özet / yakınsama','Parametreler / yapı','Kişi puanları','Bilgi / SEM','Eğriler','Raporlar'])
  for tab,names in zip(tabs[:4],[['Summary','Fit','Output_scope'],['Parameters','SharedSteps','Pattern','Covariance','Correlation','Boundaries','LoadingMatrix','Joint_parameter_SD','Joint_parameter_covariance','Conditional_item_Wald'],(['WLE','WLEWeightedCovariance'] if person_method=='WLE' else ['EAP','EAP_fixed_grid','MAP','PosteriorCovariance']),['SEM','IIF','TIF','Directional_TIF','Directional_IIF','DerivedDiagnostics']]):
   with tab:

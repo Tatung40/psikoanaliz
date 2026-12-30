@@ -2415,21 +2415,13 @@
     "tr": "Türetilmiş sonuçların sınırlılıkları",
     "en": "Limitations of derived results"
   },
-  "ui.result.estimating_cfa": {
-    "tr": "Deneysel doğrulayıcı model kestiriliyor",
-    "en": "Estimating the experimental confirmatory model"
-  },
-  "ui.result.estimating_md": {
-    "tr": "Çok boyutlu model kestiriliyor",
-    "en": "Estimating the multidimensional model"
-  },
   "ui.result.failed_md": {
     "tr": "Kestirim yakınsamadı. Madde parametreleri geçicidir. Kişi puanları ve eğriler raporlanmadı.",
     "en": "Estimation did not converge. Item estimates are provisional. Person scores and curves were withheld."
   },
   "ui.result.boundary_md": {
-    "tr": "Bazı parametreler sınıra ulaştı. Parametre sınırları tablosunda belirtilen yükleri, eşikleri ve standart hataları yorumlamayın. Örneklemi ve model yapısını gözden geçirin.",
-    "en": "Some parameters reached a boundary. Do not interpret the affected loadings, thresholds or standard errors listed in the parameter boundaries table. Review the sample and the model structure."
+    "tr": "Kutu sınırında parametre var. Parametre sınırları tablosunda belirtilen yükleri, eşikleri ve standart hataları yorumlamayın. Örneklemi ve model yapısını gözden geçirin.",
+    "en": "At least one parameter reached a box constraint. Do not interpret the affected loadings, thresholds or standard errors listed in the parameter bounds table. Review the sample and the model structure."
   },
   "ui.result.rsm_page": {
     "tr": "RSM bu sayfada kullanılamıyor. Derecelendirme Ölçeği Modeli (RSM) sayfasını seçin.",
@@ -2510,5 +2502,9 @@
   "ui.result.limit": {
     "tr": "Yorumlama sınırları",
     "en": "Interpretive limitations"
+  },
+  "ui.result.rsm_technical_reason": {
+    "tr": "RSM, Python mirt fit_mirt API'sinde bulunmadığı için bu pilot sayfada kestirilmez.",
+    "en": "This page cannot estimate RSM because the Python mirt fit_mirt API does not provide it."
   }
 }
