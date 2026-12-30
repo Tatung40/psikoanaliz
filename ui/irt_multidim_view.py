@@ -54,13 +54,52 @@ _TABLE_TITLES={
 def _result_view(name, frame):
  """Localize known metadata only. Keep source frames and user labels intact."""
  if name=='Summary' and 'Setting' in frame:
-  frame=frame.loc[~frame['Setting'].isin(['Engine','Python','Input_fingerprint','Joint_information_fingerprint'])]
+  technical=['Engine','Python','Input_fingerprint','Joint_information_fingerprint','Advanced_route',
+             'Production_status','Calibration_default_seconds','Continuation_seconds']
+  if 'Value' in frame:
+   # Keep unknown status content, especially item-specific refusals.
+   internal=(frame['Setting'].eq('Status') & frame['Value'].isin(
+    ['EXPERIMENTAL / NOT CERTIFIED','NUMERICALLY CERTIFIED / SCOPED']))
+   frame=frame.loc[~internal]
+  frame=frame.loc[~frame['Setting'].isin(technical)].copy()
+  if 'Value' in frame:
+   # Match metadata only. A failed probability comparison is a result limitation,
+   # not a badge. Do not transfer evidence from the high-precision profile.
+   withheld=frame['Setting'].eq('Inferential_status') & frame['Value'].eq('WITHHELD')
+   frame.loc[withheld,'Setting']='İstatistiksel çıkarım'
+   frame.loc[withheld,'Value']='Raporlanmadı'
+   numerical=frame['Setting'].eq('Numerical_status')
+   failed=numerical & frame['Value'].astype(str).str.startswith(
+    'NOT VALIDATED: the default GRM bifactor profile FAILED the independent R probability gate;',na=False)
+   frame.loc[failed,'Setting']='GRM bifaktör olasılıkları'
+   frame.loc[failed,'Value']='Varsayılan profilde R uyumu sağlanmadı.'
+   comparisons={
+    'EXPERIMENTAL (single-fixture R agreement with the high-precision profile)':
+     'Tek örnekte, yalnız yüksek hassasiyetli profilde R ile uyum gözlendi.',
+    'EXPERIMENTAL (single-fixture R agreement)':'R ile uyum tek örnekte gözlendi.'}
+   matched=numerical & frame['Value'].isin(comparisons)
+   frame.loc[matched,'Value']=frame.loc[matched,'Value'].map(comparisons)
+   frame.loc[matched,'Setting']='Sayısal karşılaştırma'
+   frame.loc[frame['Setting'].eq('MAP') & frame['Value'].eq('NOT VALIDATED / DISABLED'),'Value']='MAP puanı raporlanmadı.'
+   frame.loc[frame['Setting'].eq('Limitations') & frame['Value'].eq(advr.BIFACTOR_LIMITATION),'Value']=(
+    'Madde SH ve GA değerleri ile uyum testlerinin p değerleri raporlanmadı. GRM için R uyumu yalnız yüksek hassasiyetli profilde gözlendi.')
  if name in ('DerivedDiagnostics','Output_scope'):
   frame=frame.copy()
   if 'Output' in frame:
    frame['Output']=frame['Output'].replace(_TABLE_TITLES)
+  if 'Conditions' in frame:
+   # The advanced model comparison is already reported in Summary.
+   # Preserve the outcome-specific limitations for every unavailable statistic.
+   if (name=='Output_scope' and frame['Conditions'].eq('Recorded fixtures only').any()
+       and 'Inferential_status' in frame and frame['Inferential_status'].eq('WITHHELD').all()):
+    frame=frame.drop(columns=['Numerical_status','Inferential_status'],errors='ignore')
+   frame['Conditions']=frame['Conditions'].replace({
+    'Recorded fixtures only':'Yalnızca incelenen örneklerde',
+    'No validated method':'Bu koşullarda yöntem doğrulanmadı.'})
   if 'Qualification' in frame:
    frame['Qualification']=frame['Qualification'].replace({
+    'Not supplied':'Raporlanmadı',
+    'Numerical agreement is not inferential certification':'Sayısal uyum istatistiksel çıkarım için yeterli değildir.',
     'R comparison first16 fixture persons; conditional posterior, not frequentist coverage':
      'Sonsal belirsizlik madde kestirimlerine koşulludur. 16 kişilik sayısal karşılaştırma, güven aralığı kapsamını göstermez.',
     'Not supplied as p/SE/CI':'Bu sonuç için p değeri, SH veya GA raporlanmadı.'})

@@ -131,6 +131,8 @@ def test_grm_bifactor_default_profile_never_claims_agreement_and_actual_docx(mon
         assert banned not in text, banned
     assert doc.tables and 'Yöntem ve kestirim ayarları' in text
     assert 'single-fixture R agreement' not in text
+    assert 'GRM bifaktör olasılıkları' in text
+    assert 'Varsayılan profilde R uyumu sağlanmadı.' in text
 
 
 def test_native_r_metadata_reaches_report_tables(monkeypatch):

@@ -2510,5 +2510,49 @@
   "ui.result.nonconvergence": {
     "tr": "Tablodaki kestirimler yakınsamadı.",
     "en": "The estimates in this table did not converge."
+  },
+  "ui.result.grm_probability": {
+    "tr": "GRM bifaktör olasılıkları",
+    "en": "GRM bifactor probabilities"
+  },
+  "ui.result.grm_default": {
+    "tr": "Varsayılan profilde R uyumu sağlanmadı.",
+    "en": "Default profile disagreed with R."
+  },
+  "ui.result.grm_precise": {
+    "tr": "Tek örnekte, yalnız yüksek hassasiyetli profilde R ile uyum gözlendi.",
+    "en": "Agreement with R was observed in one example, only with the high-precision profile."
+  },
+  "ui.result.mirt_example": {
+    "tr": "R ile uyum tek örnekte gözlendi.",
+    "en": "Agreement with R in one example only."
+  },
+  "ui.result.mirt_agreement": {
+    "tr": "Sayısal karşılaştırma",
+    "en": "Numerical comparison"
+  },
+  "ui.result.mirt_map": {
+    "tr": "MAP puanı raporlanmadı.",
+    "en": "MAP score unavailable."
+  },
+  "ui.result.bifactor_scope": {
+    "tr": "Madde SH ve GA değerleri ile uyum testlerinin p değerleri raporlanmadı. GRM için R uyumu yalnız yüksek hassasiyetli profilde gözlendi.",
+    "en": "Item SEs, CIs and fit-test p-values were withheld. For GRM, agreement with R was observed only with the high-precision profile."
+  },
+  "ui.result.mirt_scope": {
+    "tr": "Yalnızca incelenen örneklerde",
+    "en": "Only in the examples examined"
+  },
+  "ui.result.mirt_limited": {
+    "tr": "Bu koşullarda yöntem doğrulanmadı.",
+    "en": "Method unverified under these conditions."
+  },
+  "ui.result.mirt_inference": {
+    "tr": "Sayısal uyum istatistiksel çıkarım için yeterli değildir.",
+    "en": "Numerical agreement alone does not justify statistical inference."
+  },
+  "ui.result.inference_label": {
+    "tr": "İstatistiksel çıkarım",
+    "en": "Statistical inference"
   }
 }
