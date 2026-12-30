@@ -97,11 +97,15 @@ Records: `sx2_confirmation/` (one file per stage), `EVIDENCE_sx2_limit.txt`, `EV
 
 The first three are compatible with chance among 108 items. The last is not (Bonferroni p = .006 over the stage).
 
-**Stage C:** all criteria met, mean rate .0519 (.0508 to .0529). **Misfit:** the changed item is rejected in 300 of 300 (RSM) and 283 of 300 samples (PCM).
+**Other stages: all criteria met.** B (longer tests, 16 designs) .0498 (.0489 to .0507); C (15 designs) .0519 (.0508 to .0529); D (40 items, 2 designs) .0487 (.0463 to .0510). Misfit: the changed item is rejected in 300 of 300 (RSM) and 283 of 300 samples (PCM).
 
-**Mean under the model:** the average S-X² differs from it by at most 0.23 in the 33 designs of stages A and C.
+**Simulation in base R** (RSM, 4 items, 3 categories, N = 5000, 3000 samples, no pooling): .0500 (.0459 to .0541). With m = 1, 2, 3 and 4 the rates are .042, .063, .095 and .144.
 
-**Whole-number rules in the same samples** (stages A and C, range of the pooled rate): m = 1 .035 to .053 (RSM) and .015 to .042 (PCM); m = K .079 to .118 (RSM) and .059 to .076 (PCM); m = K + 1 .099 to .172 (RSM) and .077 to .128 (PCM).
+**Mean under the model:** the average S-X² differs from it by at most .35 in the 51 designs.
+
+**Whole-number rules in the same samples** (stages A to D, range of the pooled rate): m = 1 .035 to .054 (RSM) and .015 to .045 (PCM); m = K .061 to .118 (RSM) and .053 to .076 (PCM); m = K + 1 .071 to .172 (RSM) and .062 to .128 (PCM).
+
+**Diagnosis of the four designs** (`sx2_item_excess.py`, `EVIDENCE_sx2_item_excess.txt`; made after the runs, no part of the decision). With a new seed the rates of the worst items fall from .062, .059, .061 and .068 to .050, .053 to .057, .053 and .056. A small systematic part remains: cells with small expected frequencies raise the variance of S-X² above that of its limit, by 1 to 6 % for known parameters, and the samples show an increase of the same size. A limit distribution cannot contain this term.
 
 **Decision.** The failed designs cover both models, 4 and 10 items, 3 and 5 categories, N = 1000 and 5000, so no region is left that they do not represent. The p-value is withheld for the PCM and the RSM, as are df and RMSEA. S-X², its cells and its mean under the model stay. The criteria are unchanged, and the failure is not explained away: a pooled rate near .05 does not replace the criterion for single items.
 

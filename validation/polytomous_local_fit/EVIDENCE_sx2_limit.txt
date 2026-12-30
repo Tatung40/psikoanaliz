@@ -4,3 +4,28 @@ pcm | S-X2/weights/mean/p in R: 12.0943/12/9.8306/0.2649 10.7470/12/9.9140/0.369
   largest difference from the application: loglik 2.1e-07 stat 1.3e-08 weight 1.0e-09 p 1.3e-09 
 mixed | S-X2/weights/mean/p in R: 3.6099/7/5.6800/0.7016 26.3613/11/8.7125/0.0012 16.6162/13/8.7921/0.0437 9.5324/9/4.6630/0.0627 
   largest difference from the application: loglik 1.0e-07 stat 1.3e-07 weight 9.6e-09 p 5.4e-09 
+
+RSM, 4 items, 3 categories, N = 5000, 750 samples, seed 20270107, no pooling, mean of the smallest expected frequencies 4.7, used 1.35
+limit              0.0527 (95% interval 0.0440 to 0.0614)
+m = 1              0.0450 (95% interval 0.0370 to 0.0530)
+m = 2 (K - 1)      0.0647 (95% interval 0.0552 to 0.0741)
+m = 3 (K)          0.0960 (95% interval 0.0848 to 0.1072)
+m = 4 (K + 1)      0.1490 (95% interval 0.1353 to 0.1627)
+RSM, 4 items, 3 categories, N = 5000, 750 samples, seed 20270108, no pooling, mean of the smallest expected frequencies 4.7, used 1.35
+limit              0.0473 (95% interval 0.0392 to 0.0555)
+m = 1              0.0390 (95% interval 0.0315 to 0.0465)
+m = 2 (K - 1)      0.0593 (95% interval 0.0503 to 0.0684)
+m = 3 (K)          0.0887 (95% interval 0.0775 to 0.0998)
+m = 4 (K + 1)      0.1353 (95% interval 0.1222 to 0.1485)
+RSM, 4 items, 3 categories, N = 5000, 750 samples, seed 20270109, no pooling, mean of the smallest expected frequencies 4.8, used 1.35
+limit              0.0473 (95% interval 0.0394 to 0.0553)
+m = 1              0.0373 (95% interval 0.0303 to 0.0444)
+m = 2 (K - 1)      0.0620 (95% interval 0.0530 to 0.0710)
+m = 3 (K)          0.0950 (95% interval 0.0840 to 0.1060)
+m = 4 (K + 1)      0.1437 (95% interval 0.1306 to 0.1567)
+RSM, 4 items, 3 categories, N = 5000, 750 samples, seed 20270110, no pooling, mean of the smallest expected frequencies 4.7, used 1.35
+limit              0.0527 (95% interval 0.0446 to 0.0607)
+m = 1              0.0447 (95% interval 0.0373 to 0.0520)
+m = 2 (K - 1)      0.0670 (95% interval 0.0577 to 0.0763)
+m = 3 (K)          0.1020 (95% interval 0.0908 to 0.1132)
+m = 4 (K + 1)      0.1480 (95% interval 0.1348 to 0.1612)

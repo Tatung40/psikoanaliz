@@ -72,7 +72,7 @@ Base R without any package: LD-X², LD-G², df, p, V, EAP, Q3 and the expected S
 - With jointly estimated parameters the limit of S-X² is a weighted sum of chi-square variables. The covariance of the residuals keeps its full rank and the weights that estimation changes lie strictly between 0 and 1, so no whole-number df is exact. The latent variance has no effect on the expected table.
 - Over random parameters the exact error rate of the nominal 5 % test is .025 to .170 with m = K and .007 to .065 with m = 1.
 - Base R, without code of the application, gives the same weights within 1e-8.
-- In the confirmation runs the mean error rate of the weighted sum was .051 to .052, but one registered criterion failed: in 4 of 18 designs the upper limit for a single item was above .07. The p-value is therefore withheld.
+- In the confirmation runs the mean error rate of the weighted sum was .049 to .052 in every stage (51 designs) and .050 in a simulation in base R, but one registered criterion failed: in 4 of the 18 designs to which it applies, the upper limit for a single item was above .07. The p-value is therefore withheld.
 
 ## Limits
 
@@ -92,6 +92,7 @@ python validation/polytomous_local_fit/multiprecision.py
 python validation/polytomous_local_fit/kang_chen_design.py 600
 python validation/polytomous_local_fit/sx2_integer_rules.py 60
 python validation/polytomous_local_fit/sx2_simulation.py STAGE OUT/STAGE.json
+PYTHONPATH=.:validation/polytomous_local_fit python validation/polytomous_local_fit/sx2_item_excess.py
 PYTHONPATH=.:validation/polytomous_local_fit python validation/polytomous_local_fit/sx2_limit_cases.py OUT/limit
 Rscript validation/polytomous_local_fit/sx2_limit.R OUT/limit compare
 Rscript validation/polytomous_local_fit/sx2_limit.R - simulate SEED SAMPLES
