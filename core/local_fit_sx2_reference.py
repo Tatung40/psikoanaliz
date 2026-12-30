@@ -148,18 +148,15 @@ class Reference:
     def weights(self, i, groups):
         """Weights of the limit for the pooled cells of one item; groups: result of local_fit_statistics.pool."""
         pi, change = self.conditional(i)
-        S, K = pi.shape
+        change = self.in_parameters(change)
         cells = [c for g in groups for c in g]
-        A = np.zeros((len(cells), S * K))
+        share, L = np.zeros((len(cells), len(pi))), np.zeros((len(cells), change.shape[2]))
         for n, (_, _, members) in enumerate(cells):
-            A[n, [s * K + k for s, k in members]] = 1.
-        V = np.zeros((S * K, S * K))
-        for s in range(S):
-            at = slice(s * K, s * K + K)
-            V[at, at] = self.persons[s] * (np.diag(pi[s]) - np.outer(pi[s], pi[s]))
-        L = A @ (self.in_parameters(change) * self.persons[:, None, None]).reshape(S * K, -1)
-        scale = np.sqrt([c[1] for c in cells])
-        C = (A @ V @ A.T - L @ self.covariance @ L.T) / np.outer(scale, scale)
+            for s, k in members:
+                share[n, s] += pi[s, k]                                          # part of a cell in the persons with score s
+                L[n] += self.persons[s] * change[s, k]
+        E = share @ self.persons
+        C = (np.diag(E) - (share * self.persons) @ share.T - L @ self.covariance @ L.T) / np.sqrt(np.outer(E, E))
         values = np.linalg.eigvalsh((C + C.T) / 2)
         if not (values[0] > -1e-7 and values[-1] < 1 + 1e-7):
             raise Unavailable(FAILED)

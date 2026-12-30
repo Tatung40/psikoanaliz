@@ -18463,6 +18463,10 @@
     "tr": "Tekdüze çekirdekte bazı puanların tek bir eşdeğeri yoktur: birikimli dağılım, gözlenmeyen puanlar boyunca sabit kalıyor",
     "en": "With the uniform kernel, some scores have no unique equivalent: the cumulative distribution stays constant across scores that were not observed"
   },
+  "ui.local_fit.1668e4313cc6": {
+    "tr": "S-X² için p değeri hesaplanamadı.",
+    "en": "The p-value for S-X² could not be computed."
+  },
   "ui.local_fit.b7ad2062e196": {
     "tr": "Çok kategorili yerel uyum motoru (core.local_fit_polytomous)",
     "en": "The polytomous local fit engine (core.local_fit_polytomous)"

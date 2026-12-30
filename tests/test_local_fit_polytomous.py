@@ -12,6 +12,7 @@ from core import local_fit
 from core import local_fit_models as models
 from core import local_fit_polytomous as L
 from core import local_fit_statistics as S
+from core.local_fit_sx2_reference import Reference, tail
 from validation.polytomous_local_fit import multiprecision
 from validation.polytomous_local_fit.fixtures import responses
 
@@ -179,6 +180,65 @@ def test_order_of_items_does_not_matter():
     one, two = L.run(x, "GRM"), L.run(x[list("ecadb")], "GRM")
     a, b = (o["sx2"]["items"].set_index("Madde").sort_index().to_numpy(float) for o in (one, two))
     np.testing.assert_allclose(a, b, rtol=1e-6, atol=1e-7)
+
+
+# ------------------------------------------------------------------ S-X2 of the PCM and the RSM: jointly estimated parameters
+def limit_by_enumeration(curves, v, persons, i, groups):
+    """Weights of the limit from all response patterns and numerical derivatives; nothing of core.local_fit_sx2_reference."""
+    from itertools import product
+    X = np.array(list(product(*(range(k) for k in curves.K))))
+    score, (z, w) = X.sum(1), models.grid(61)
+    pattern = lambda t: np.prod([p[:, X[:, j]] for j, p in enumerate(curves.probabilities(t, z))], axis=0).T @ w
+    P, h = pattern(v), 1e-3
+    D = np.column_stack([(8 * (pattern(v + e) - pattern(v - e)) - pattern(v + 2 * e) + pattern(v - 2 * e)) / (12 * h) for e in h * np.eye(len(v))])
+    sums = np.eye(len(persons))[score].T
+    Ps, Ds = sums @ P, sums @ D
+    U, q = D / P[:, None] - (Ds / Ps[:, None])[score], persons[score] * P / Ps[score]
+    information = (U * q[:, None]).T @ U + persons.sum() * (Ds / Ps[:, None]).T @ Ds
+    M = np.array([[(s, x) in cell[2] for s, x in zip(score, X[:, i])] for g in groups for cell in g], float)
+    E, share, L = M @ q, (M * (P / Ps[score])) @ sums.T, M @ (q[:, None] * U)
+    C = np.diag(E) - (share * persons) @ share.T - L @ np.linalg.solve(information, L.T)
+    values = np.linalg.eigvalsh(C / np.sqrt(np.outer(E, E)))
+    return values[values > 1e-9]
+
+
+@pytest.mark.parametrize("model,K,seed", [("RSM", (4, 4, 4, 4), 201), ("PCM", (3, 5, 2, 4), 202)])
+def test_sx2_reference_equals_the_enumeration_of_every_pattern(model, K, seed):
+    x = responses(model, (900, K, (1., 1.), .8, 0., 0.), seed)
+    fit = models.fit(x, model, K)
+    z, w = models.grid(fit["nodes"])
+    rows = S.sx2(x, fit["curves"].probabilities(fit["v"], z), w, [0] * len(K))
+    persons = np.bincount(x.sum(1).astype(int), minlength=sum(K) - len(K) + 1).astype(float)
+    reference = Reference(fit, persons)
+    for i, r in enumerate(rows):
+        weights = reference.weights(i, r["groups"])
+        np.testing.assert_allclose(weights, limit_by_enumeration(fit["curves"], fit["v"], persons, i, r["groups"]), atol=1e-8)
+        assert len(weights) == r["df"] and 0 < weights[0] and weights[-1] <= 1 + 1e-12          # estimation removes no dimension
+        used = r["df"] - weights.sum()
+        assert 0 < used < K[i] and abs(used - round(used)) > .01                               # and is no whole number
+
+
+def test_expected_table_of_the_rasch_family_does_not_depend_on_the_latent_distribution():
+    for model, K in (("PCM", (3, 5, 2, 4)), ("RSM", (4, 4, 4))):
+        curves, (z, w) = models.Curves(model, K), models.grid(61)
+        v = np.random.default_rng(1).normal(0, .6, curves.size)
+        table = lambda sd, weight: S.expected_by_score(curves.probabilities(np.r_[np.log(sd), v[1:]], z), weight, 1,
+                                                       *S.score_distributions(curves.probabilities(np.r_[np.log(sd), v[1:]], z)))
+        flat = np.exp(-abs(z - .4)) / np.exp(-abs(z - .4)).sum()
+        np.testing.assert_allclose(table(.5, w), table(2., flat), atol=1e-13)
+
+
+@pytest.mark.parametrize("r", [1, 2, 7, 60, 400])
+def test_tail_of_the_weighted_sum(r):
+    for p in (.999, .5, .05, 1e-6, 1e-40):
+        x = chi2.isf(p, r)
+        assert tail(x, np.ones(r)) == pytest.approx(chi2.sf(x, r), rel=1e-10)
+        assert tail(3 * x, np.full(r, 3.)) == pytest.approx(chi2.sf(x, r), rel=1e-10)
+    # two pairs of equal weights: closed form
+    assert tail(5., [1., 1., .4, .4]) == pytest.approx((np.exp(-2.5) - .4 * np.exp(-6.25)) / .6, rel=1e-10)
+    assert tail(0., np.ones(r)) == 1.
+    with pytest.raises(S.Unavailable):
+        tail(1., [1., 0.])
 
 
 # ------------------------------------------------------------------ dependence, misfit
