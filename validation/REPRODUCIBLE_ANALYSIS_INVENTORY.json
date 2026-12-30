@@ -145,7 +145,6 @@
     "screen": "ui/dimensionality_localfit_view.py",
     "core_imports": [
       "core.dimensionality",
-      "core.local_fit",
       "core.python_mirt_dif.fingerprint"
     ],
     "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
@@ -383,6 +382,15 @@
   {
     "screen": "ui/licenses_view.py",
     "core_imports": [],
+    "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
+  },
+  {
+    "screen": "ui/local_fit_view.py",
+    "core_imports": [
+      "core.local_fit",
+      "core.local_fit_polytomous",
+      "core.python_mirt_dif.fingerprint"
+    ],
     "python": "Runtime capture; GENERATED / UNVERIFIED only for faithfully serializable actual calls; otherwise UNSUPPORTED"
   },
   {

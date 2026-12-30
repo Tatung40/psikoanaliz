@@ -1,0 +1,257 @@
+"""Local dependence and item fit for polytomous models: R reference values, exact enumeration, invariances and refusals."""
+import json
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+from scipy.special import expit, softmax
+from scipy.stats import chi2
+
+from core import local_fit
+from core import local_fit_models as models
+from core import local_fit_polytomous as L
+from core import local_fit_statistics as S
+from validation.polytomous_local_fit import multiprecision
+from validation.polytomous_local_fit.fixtures import responses
+
+ARCHIVE = json.loads((Path(__file__).resolve().parents[1] / "validation/polytomous_local_fit/reference_values.json").read_text())
+
+
+def data(rows):
+    return np.array([[np.nan if v == "." else float(v) for v in row] for row in rows])
+
+
+def curves(case):
+    """Category probabilities at the archived parameters, written out again here."""
+    z, w = models.grid(case["nodes"])
+    P = []
+    for s, d in zip(np.split(np.array(case["slope"]), np.cumsum(case["K"])[:-1]), np.split(np.array(case["intercept"]), np.cumsum(case["K"])[:-1])):
+        eta = np.outer(z, s) + d
+        if case["model"] == "GRM":
+            above = np.column_stack([np.ones(len(z)), expit(eta[:, 1:]), np.zeros(len(z))])
+            P.append(above[:, :-1] - above[:, 1:])
+        else:
+            P.append(softmax(eta, axis=1))
+    return w, P
+
+
+def compare(case, x, P, w, tolerance):
+    r, ordered = case["mirt"], case["model"] != "NRM"
+    pairs = S.local_dependence(x, P, w, ordered)
+    close = lambda a, b: np.testing.assert_allclose(np.asarray(a, float), np.array(b, float), rtol=tolerance, atol=tolerance)
+    close([p["X2"] for p in pairs], r["X2"])
+    close([p["G2"] for p in pairs], r["G2"])
+    close([p["p_X2"] for p in pairs], r["p"])
+    close(np.abs([p["V"] for p in pairs]), np.abs(r["V"]))
+    if not ordered:
+        return
+    close([p["V"] for p in pairs], r["V"])
+    whole = x[np.isfinite(x).all(1)]
+    fit = S.sx2(whole, P, w, case["K"])
+    close([f["stat"] for f in fit], r["sx2"])
+    # R mirt counts one parameter too many for the RSM items after the first one (README.md)
+    extra = np.arange(len(P)) > 0 if case["model"] == "RSM" else np.zeros(len(P), bool)
+    assert [f["df"] for f in fit] == [int(v) + int(e) for v, e in zip(r["sx2_df"], extra)]
+    close([f["p"] for f, e in zip(fit, extra) if not e], [v for v, e in zip(r["sx2_p"], extra) if not e])
+    close([f["rmsea"] for f, e in zip(fit, extra) if not e], [v for v, e in zip(r["rmsea"], extra) if not e])
+
+
+@pytest.mark.parametrize("name", ARCHIVE["cases"])
+def test_statistics_equal_r_mirt_at_the_same_parameters(name):
+    case = ARCHIVE["cases"][name]
+    w, P = curves(case)
+    compare(case, data(case["data"]), P, w, 1e-9)
+
+
+@pytest.mark.parametrize("name", ARCHIVE["cases"])
+def test_complete_analysis_equals_r_mirt(name):
+    case = ARCHIVE["cases"][name]
+    x = pd.DataFrame(data(case["data"]), columns=[f"I{j + 1}" for j in range(len(case["K"]))])
+    out = L.run(x, case["model"], complete_cases=True)
+    assert out["fit"]["loglik"] == pytest.approx(case["loglik"], abs=1e-6)
+    w, P = L.probabilities(out)
+    compare(case, x.to_numpy(), P, w, 2e-5)
+    if case["model"] != "NRM":
+        q = out["q3"]["q3"].to_numpy()[np.triu_indices(len(P), 1)]
+        np.testing.assert_allclose(q, case["mirt"]["Q3"], atol=1e-6)
+        np.testing.assert_allclose(out["q3"]["adjusted"].to_numpy()[np.triu_indices(len(P), 1)], q - q.mean(), atol=1e-14)
+
+
+@pytest.mark.parametrize("model", ARCHIVE["binary"])
+def test_binary_ld_equals_r_mirt(model):
+    case = ARCHIVE["binary"][model]
+    x = pd.DataFrame(data(case["data"]), columns=[f"I{j + 1}" for j in range(6)])
+    w, P = L.binary_probabilities(pd.DataFrame({k: case[k] for k in "abcd"}))
+    rows = S.local_dependence(x.to_numpy(), P, w)
+    for key in ("X2", "G2", "V"):
+        np.testing.assert_allclose([r[key] for r in rows], case["mirt"][key], rtol=1e-10, atol=1e-10)
+    table = L.binary_ld(x, pd.DataFrame({k: case[k] for k in "abcd"}))["pairs"]
+    assert (table["Serbestlik derecesi"] == 1).all()
+
+
+@pytest.mark.parametrize("model", multiprecision.CASES)
+def test_expectations_equal_the_enumeration_of_every_pattern(model):
+    assert max(multiprecision.check(model).values()) < 1e-11
+
+
+# ------------------------------------------------------------------ definitions
+def test_gamma_by_counting_pairs():
+    O = np.array([[4, 1, 0], [2, 5, 3], [0, 2, 6.]])
+    up = down = 0.
+    for (a, b), n in np.ndenumerate(O):
+        for (c, d), m in np.ndenumerate(O):
+            up, down = up + n * m * ((c - a) * (d - b) > 0) / 2, down + n * m * ((c - a) * (d - b) < 0) / 2
+    assert S._gamma(O) == pytest.approx((up - down) / (up + down), abs=1e-14)
+
+
+def test_pooled_cells_are_a_partition_with_the_minimum_expected_frequency():
+    x = responses("GRM", (500, (4, 5, 4, 3, 5), (.8, 2.5), 1.2, 0., 0.), 5)
+    fit = models.fit(x, "GRM", [4, 5, 4, 3, 5])
+    z, w = models.grid(fit["nodes"])
+    for r in S.sx2(x, fit["curves"].probabilities(fit["v"], z), w, [4, 5, 4, 3, 5]):
+        members = [m for g in r["groups"] for _, _, cell in g for m in cell]
+        assert len(members) == len(set(members))
+        for g in r["groups"]:
+            for o, e, cell in g:
+                assert e >= 1 and o == sum(r["observed"][m] for m in cell) and e == pytest.approx(sum(r["expected"][m] for m in cell))
+        assert r["df"] == sum(len(g) - 1 for g in r["groups"]) - r["observed"].shape[1]
+        assert r["p"] == pytest.approx(chi2.sf(r["stat"], r["df"]))
+        used = r["observed"][1:-1].sum()
+        assert sum(o for g in r["groups"] for o, _, _ in g) == used                # no person is lost by pooling
+
+
+def test_total_score_distribution_and_expectations_add_up():
+    x = responses("GPCM", (400, (3, 4, 2, 5), (.8, 1.6), 0., 0., 0.), 11)
+    fit = models.fit(x, "GPCM", [3, 4, 2, 5])
+    z, w = models.grid(fit["nodes"])
+    P = fit["curves"].probabilities(fit["v"], z)
+    total, rest = S.score_distributions(P)
+    np.testing.assert_allclose(total.sum(0), 1, atol=1e-13)
+    for i in range(4):
+        np.testing.assert_allclose(S.expected_by_score(P, w, i, total, rest).sum(1), 1, atol=1e-12)
+
+
+@pytest.mark.parametrize("model,parameters", [("GRM", 14), ("GPCM", 14), ("PCM", 11), ("RSM", 7), ("NRM", 20)])
+def test_number_of_parameters(model, parameters):
+    x = responses(model, (600, (4, 4, 4, 4) if model == "RSM" else (3, 5, 4, 2), (.9, 1.6), 0., 0., 0.), 21)
+    fit = L.run(pd.DataFrame(x), model)["fit"]
+    assert fit["parameters"] == parameters and fit["score"] <= models.SCORE_TOLERANCE
+
+
+# ------------------------------------------------------------------ invariance
+def test_nominal_results_do_not_depend_on_the_labels():
+    x = pd.DataFrame(responses("NRM", (700, (4, 3, 4, 5), (1., 1.), 0., .05, 0.), 31), columns=list("PQRS"))
+    rng = np.random.default_rng(1)
+    y = pd.DataFrame({c: x[c].map(dict(enumerate(rng.permutation(list("ABCDE")[:int(x[c].max()) + 1])))) for c in x})
+    one, two = (L.run(d, "NRM")["ld"]["pairs"].set_index(["Madde 1", "Madde 2"]).sort_index() for d in (x, y))
+    np.testing.assert_allclose(one.to_numpy(float), two.to_numpy(float), rtol=1e-6)
+
+
+@pytest.mark.parametrize("model", ["GRM", "GPCM", "PCM", "RSM"])
+def test_reversed_scoring_gives_the_same_diagnostics(model):
+    K = 4
+    x = pd.DataFrame(responses(model, (600, (K,) * 6, (.8, 1.6), 0., 0., 0.), 41), columns=list("abcdef"))
+    one, two = L.run(x, model), L.run(K - 1 - x, model)
+    for key in ("q3", "ld"):
+        a, b = (o[key]["pairs"].set_index(["Madde 1", "Madde 2"]).sort_index().to_numpy(float) for o in (one, two))
+        np.testing.assert_allclose(a, b, rtol=1e-5, atol=1e-6)
+
+
+def test_order_of_items_does_not_matter():
+    x = pd.DataFrame(responses("GRM", (500, (3, 5, 2, 4, 4), (.8, 1.8), 0., 0., 0.), 51), columns=list("abcde"))
+    one, two = L.run(x, "GRM"), L.run(x[list("ecadb")], "GRM")
+    a, b = (o["sx2"]["items"].set_index("Madde").sort_index().to_numpy(float) for o in (one, two))
+    np.testing.assert_allclose(a, b, rtol=1e-6, atol=1e-7)
+
+
+# ------------------------------------------------------------------ dependence, misfit
+@pytest.mark.parametrize("model", ["GRM", "PCM", "GPCM", "RSM", "NRM"])
+def test_planted_dependence_is_the_strongest_pair(model):
+    x = responses(model, (1500, (4,) * 8, (1., 1.2), 0., 0., 1.5), 61)
+    out = L.run(pd.DataFrame(x, columns=list("abcdefgh")), model)
+    table = out["q3"]["pairs"] if model != "NRM" else out["ld"]["pairs"]
+    assert set(table.loc[0, ["Madde 1", "Madde 2"]]) == {"a", "b"}
+    if model != "NRM":
+        assert table.loc[0, "Düzeltilmiş Q3"] > .15
+
+
+def test_misfitting_item_has_the_largest_rmsea():
+    rng = np.random.default_rng(71)
+    x = responses("PCM", (2000, (4,) * 8, (1., 1.), 0., 0., 0.), 71)
+    theta = x.sum(1)
+    x[:, 3] = np.clip(np.round(1.5 + 1.5 * np.cos(theta / 4) + rng.normal(0, .6, len(x))), 0, 3)      # not monotone
+    fit = L.run(pd.DataFrame(x, columns=list("abcdefgh")), "GRM")["sx2"]["items"]
+    assert fit.loc[fit["RMSEA"].idxmax(), "Madde"] == "d" and fit.loc[3, "p"] < 1e-6
+
+
+def test_bootstrap_is_reproducible_and_keeps_the_missing_pattern():
+    x = pd.DataFrame(responses("GRM", (300, (3, 4, 3, 4), (.9, 1.5), 0., .05, 0.), 81))
+    a, b = (L.run(x, "GRM", bootstrap=8, seed=4)["q3"]["bootstrap"] for _ in range(2))
+    assert a == b and a["used"] + a["failed"] == 8 and 1 / 9 <= a["p"] <= 1
+
+
+# ------------------------------------------------------------------ refusals stay local
+def test_missing_responses_stop_only_sx2():
+    x = pd.DataFrame(responses("GRM", (400, (3, 4, 3, 4), (.9, 1.5), 0., .08, 0.), 91), columns=list("abcd"))
+    out = L.run(x, "GRM")
+    assert out["sx2"] is None and "eksiksiz" in out["reasons"]["sx2"]
+    assert np.isfinite(out["q3"]["pairs"]["Q3"]).all() and np.isfinite(out["ld"]["pairs"]["LD-X²"]).all()
+    assert L.run(x, "GRM", complete_cases=True)["sx2"]["n"] == int(x.notna().all(axis=1).sum()) < len(x)
+
+
+def test_nominal_model_offers_only_the_statistics_without_scores():
+    out = L.run(pd.DataFrame(responses("NRM", (600, (4,) * 6, (1., 1.), 0., 0., 0.), 101)), "NRM")
+    assert out["q3"] is None and out["sx2"] is None and set(out["reasons"]) == {"q3", "sx2"}
+    assert not out["ld"]["ordered"] and (out["ld"]["pairs"]["Cramér V"] >= 0).all()
+
+
+def test_short_test_and_missing_degrees_of_freedom_are_item_level_reasons():
+    # one item with five categories and two binary items: no total score allows all five categories
+    x = pd.DataFrame(responses("GRM", (500, (5, 2, 2), (.9, 1.5), 0., 0., 0.), 111), columns=list("abc"))
+    out = L.run(x, "GRM")
+    assert "çok kısa" in out["sx2"]["reasons"]["a"] and np.isnan(out["sx2"]["items"].loc[0, "S-X²"])
+    assert np.isfinite(out["ld"]["pairs"]["LD-X²"]).all()
+
+
+def test_sparse_pairs_keep_the_statistic_and_lose_the_p_value():
+    x = pd.DataFrame(responses("GRM", (250, (4, 5, 4, 4, 5, 3), (.8, 1.8), 1.6, 0., 0.), 3), columns=list("abcdef"))
+    ld = L.run(x, "GRM")["ld"]
+    sparse = ld["pairs"]["En küçük beklenen"] < 1
+    assert sparse.any() and ld["withheld"] >= sparse.sum()
+    assert ld["pairs"].loc[sparse, "p (LD-X²)"].isna().all() and ld["pairs"]["LD-X²"].notna().all()
+
+
+@pytest.mark.parametrize("change,model,message", [
+    (lambda x: x.replace({"b": {1: 2}}), "GRM", "b = 1"),                                  # a category nobody chose
+    (lambda x: x.assign(b=1), "GPCM", "değişkenliği olmayan maddeler: b"),
+    (lambda x: x.assign(b=x["b"].map({0: "A", 1: "B", 2: "C"})), "PCM", "NRM seçin"),
+    (lambda x: x + 2, "GRM", "0 veya 1'den"),
+    (lambda x: x + .5, "GRM", "tam sayı"),
+    (lambda x: x.assign(b=(x["b"] > 0).astype(int)), "RSM", "aynı basamakları"),
+    (lambda x: x.head(20), "PCM", "En az 30"),
+    (lambda x: x[["a", "b"]], "PCM", "En az üç madde"),
+    (lambda x: (x > 0).astype(int), "GRM", "iki kategorili"),
+])
+def test_unsupported_responses_are_refused_with_the_reason(change, model, message):
+    x = pd.DataFrame(responses("PCM", (300, (3, 3, 3, 3), (1., 1.), 0., 0., 0.), 121).astype(int), columns=list("abcd"))
+    with pytest.raises(ValueError, match=message):
+        L.run(change(x), model)
+
+
+def test_residual_without_variance_has_no_q3():
+    x = np.random.default_rng(0).integers(0, 3, (60, 3)).astype(float)
+    expected = np.full((60, 3), 1.)
+    expected[:, 1] = x[:, 1]
+    q, _ = S.q3_matrix(x, expected)
+    assert np.isnan(q[0, 1]) and np.isfinite(q[0, 2])
+    assert np.isnan(S.q3_matrix(x[:20], expected[:20])[0]).all()                     # fewer than 30 common responses
+
+
+def test_categories_may_start_at_one_and_binary_engine_still_refuses_polytomous_data():
+    x = pd.DataFrame(responses("GRM", (300, (3, 4, 3, 4), (.9, 1.5), 0., 0., 0.), 131), columns=list("abcd"))
+    one, two = L.run(x, "GRM"), L.run(x + 1, "GRM")
+    pd.testing.assert_frame_equal(one["ld"]["pairs"], two["ld"]["pairs"])
+    assert two["labels"][0] == ["1", "2", "3"] and two["sx2"]["scores"]["a"]["Toplam puan"].min() == one["sx2"]["scores"]["a"]["Toplam puan"].min() + 4
+    with pytest.raises(ValueError):
+        local_fit.run(x, "2PL")

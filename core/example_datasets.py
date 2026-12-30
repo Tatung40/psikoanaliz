@@ -17,6 +17,7 @@ LEVELS = ('Temel', 'Gerçekçi', 'İleri')
 # Generalizability examples: one balanced data set per design, then the special cases.
 G_KINDS = ('dengeli veri', 'dengesiz veri ve eksik hücreler', 'sabit yüzey', 'geniş veri', 'çok değişkenli veri')
 G_SPECIAL = ((1, 'p x i x r'), (1, 'p x (r:i)'), (1, '(p:i) x r'), (2, 'p x i x r'), (3, 'p x i'), (4, 'p x i'), (4, 'p x i x r'))
+LOCAL_KINDS = ('2–5 kategorili maddeler, yerel bağımlı bir çift', '2–5 kategorili maddeler, yerel bağımlı bir çift ve eksik yanıtlar')
 IRT_MODELS = ('Rasch','1PL','2PL','3PL','4PL','GRM','PCM','GPCM','NRM','RSM')
 G_PAGE = 'Genellenebilirlik Kuramı (G ve D Çalışmaları)'
 M_PAGE = 'Çok Boyutlu MTK (MIRT)'
@@ -44,6 +45,8 @@ class Dataset:
         name = self.design or self.model
         if self.family == 'gt':
             return f'{name} — {G_KINDS[self.level]} (N={self.n}, k={self.k})'
+        if self.family == 'local':
+            return f'{name} — {LOCAL_KINDS[self.level]} (N={self.n}, k={self.k})'
         return f'{name} — {LEVELS[self.level]} (N={self.n}, k={self.k})'
 
 
@@ -87,6 +90,8 @@ def registry():
         facets,sizes,copies=_g_layout(design,level)
         n=int(np.prod([sizes[f] for f in facets]))*copies
         add('gt','Genellenebilirlik',level,n-n//12 if level==1 else sizes['p'] if level==3 else n,sizes['i'] if level==3 else len(facets),design=design)
+    # Local dependence: items with 2 to 5 categories, one planted dependent pair; the second set has missing responses.
+    for level,(n,k) in enumerate(((800,8),(1000,10))):add('local','GRM',level,n,k,effect='dependent_pair')
     return {d.id:d for d in entries}
 
 
@@ -134,7 +139,9 @@ def available(page):
     if model in IRT_MODELS:return [d for d in datasets if d.family=='irt' and d.model==model]
     if page=='MTK: Çok Kategorili B14':return [d for d in datasets if d.family=='irt' and d.model in ('GRM','PCM','GPCM','NRM')]
     if page=='Boyutluluk ve Faktör Analizi':return [d for d in datasets if d.family=='factor' or d.family=='irt' and d.model in ('2PL','GRM')]
-    if page in ('Yerel Bağımsızlık ve Madde Uyumu','MTK: Karşılaştırma'):
+    if page=='Yerel Bağımsızlık ve Madde Uyumu':
+        return sorted((d for d in datasets if d.family in ('abc','local') or d.family=='irt' and d.model in ('2PL','GRM','PCM','GPCM','RSM','NRM')),key=lambda d:d.family!='local')
+    if page=='MTK: Karşılaştırma':
         return [d for d in datasets if d.family=='abc' or d.family=='irt' and d.model=='2PL']
     return [d for d in datasets if d.family in ('abc',) or d.family=='irt' and d.model in ('2PL','GRM')] if page in analysis_catalog() else []
 
@@ -274,6 +281,19 @@ def _generate(dataset_id):
         df=pd.DataFrame(x,columns=items);df.insert(0,person,[f'B{i+1:03d}' for i in range(spec.n)])
         metadata.update(status='GENERATED teaching data; methods validated only on examples/rater_reliability fixtures',
                         layout='wide: row = rated unit, column = rater',category_semantics='1–5 ordinal rubric')
+    elif spec.family=='local':
+        # Graded responses with unequal category counts. M03 and M04 share a second latent variable besides theta.
+        theta,shared=rng.normal(size=(2,spec.n));counts=np.resize([2,3,5,5,4,3],spec.k);slopes=np.resize([1.1,1.6,1.4,1.4,1.2,1.8],spec.k)
+        centers=np.linspace(-1.,1.,spec.k);x=np.empty((spec.n,spec.k));thresholds=[]
+        for j,c in enumerate(counts):
+            cuts=centers[j]+np.linspace(-1.,1.,c-1) if c>2 else centers[j:j+1]
+            eta=slopes[j]*(theta[:,None]-cuts)+(1.2*shared[:,None] if j in (2,3) else 0.)
+            x[:,j]=(rng.logistic(size=(spec.n,1))<eta).sum(1);thresholds.append(cuts.tolist())
+        if spec.level:x[rng.random(x.shape)<.05]=np.nan
+        items=[f'M{j+1:02d}' for j in range(spec.k)];df=pd.DataFrame(x if spec.level else x.astype(int),columns=items)
+        metadata.update(category_semantics='Ordered categories from 0; 2 to 5 per item',categories=counts.tolist(),
+                        parameters={'discrimination':slopes.tolist(),'thresholds':thresholds},dependent_pair=['M03','M04'],shared_loading=1.2,
+                        missing_rate=.05 if spec.level else 0.,mechanism='MCAR by independent Bernoulli mask' if spec.level else None)
     elif spec.family=='factor':
         z=rng.normal(size=(spec.n,2));loads=np.zeros((spec.k,2));loads[:spec.k//2,0]=.8;loads[spec.k//2:,1]=.8
         df=pd.DataFrame(z@loads.T+rng.normal(0,.6,(spec.n,spec.k)),columns=[f'M{j+1:02d}' for j in range(spec.k)])

@@ -64,7 +64,7 @@ def test_deterministic_schema_real_loader_and_no_shared_mutation(dataset_id):
     pd.testing.assert_frame_equal(actual,frame,check_dtype=False,rtol=1e-14,atol=1e-14)
     if d.family not in ('g','gt','rater','mfrm'):assert frame[first['id']].is_unique and frame[first['group']].nunique()==2
     if d.family=='rater':assert frame[first['id']].is_unique and first['group'] is None
-    if d.family not in ('missing',):assert not frame.isna().any().any()
+    assert frame.isna().any().any()==bool(first['metadata'].get('missing_rate'))
     first['data'].loc[0,first['id']]='MUTATED'
     assert E.materialize(dataset_id)['data'].loc[0,first['id']]!='MUTATED'
 
@@ -160,7 +160,9 @@ def test_guide_and_registry_are_current_and_nominal_not_ordinal():
     assert not any(d.model=='RSM' for d in E.available('MTK: Python mirt NRM'))
     from core.python_mirt_dif import MODELS
     assert all(d.model in MODELS for d in E.available('MTK: Python mirt DIF'))
-    for page in ('Yerel Bağımsızlık ve Madde Uyumu','MTK: Karşılaştırma'):
-        assert all(d.model in ('ABCDE','2PL') for d in E.available(page))
+    assert all(d.model in ('ABCDE','2PL') for d in E.available('MTK: Karşılaştırma'))
+    assert {d.model for d in E.available('Yerel Bağımsızlık ve Madde Uyumu')}=={'ABCDE','2PL','GRM','PCM','GPCM','RSM','NRM'}
+    # The local dependence data sets are last, so the identifiers and seeds of all other data sets stay the same.
+    assert [d.family for d in E.registry().values()].index('local')==len(E.registry())-2==151
     for d in E.registry().values():
         if d.family=='dif' and d.model in ('PCM','RSM'):assert d.effect!='nonuniform'

@@ -1,0 +1,108 @@
+{
+ "note": "Largest differences between the application and three further references. Reproduce with the commands in README.md.",
+ "nominal_model_calibrated_in_base_R": {
+  "columns": [
+   "log-likelihood",
+   "largest score per person at the base R solution",
+   "LD-X2, relative",
+   "LD-G2, relative"
+  ],
+  "NRM_dependent": [
+   9.1e-13,
+   6.2e-14,
+   9.4e-15,
+   1.1e-13
+  ],
+  "NRM_extreme": [
+   -1.8e-12,
+   4.7e-14,
+   4.2e-15,
+   2e-13
+  ],
+  "NRM_missing": [
+   0.0,
+   2e-14,
+   1.3e-13,
+   1.3e-13
+  ],
+  "NRM_mixed": [
+   -1.8e-12,
+   9.2e-14,
+   6.6e-13,
+   7.1e-13
+  ],
+  "NRM_short": [
+   2.3e-13,
+   1.7e-14,
+   4.2e-15,
+   9.5e-14
+  ],
+  "NRM_skewed": [
+   2.3e-13,
+   1.2e-14,
+   2e-14,
+   2.9e-14
+  ]
+ },
+ "enumeration_of_all_response_patterns_50_digits_relative": {
+  "GRM": {
+   "probability": 1.2e-12,
+   "pair": 4.2e-13,
+   "conditional": 4.2e-13
+  },
+  "GPCM": {
+   "probability": 1.1e-14,
+   "pair": 7.3e-16,
+   "conditional": 8.9e-16
+  },
+  "PCM": {
+   "probability": 8.5e-15,
+   "pair": 1.1e-15,
+   "conditional": 1.1e-15
+  },
+  "RSM": {
+   "probability": 1e-14,
+   "pair": 1.2e-15,
+   "conditional": 2.1e-15
+  },
+  "NRM": {
+   "probability": 4.4e-15,
+   "pair": 3.4e-16,
+   "conditional": 1.4e-15
+  }
+ },
+ "binary_LD_base_R_and_mirt_1.48_1.49": {
+  "LD-X2": 6.8e-14,
+  "LD-G2": 2e-13,
+  "p": 6.1e-15,
+  "V": 3.1e-16
+ },
+ "log_likelihood_of_the_nominal_model_R_mirt_minus_application": {
+  "NRM_mixed": -39.9,
+  "NRM_missing": -36.8,
+  "NRM_skewed": -3.59,
+  "NRM_dependent": -1.99,
+  "NRM_extreme": -0.021,
+  "NRM_short": -0.0012
+ },
+ "nominal_S-X2_of_R_mirt_after_exchanging_two_category_codes": {
+  "NRM_skewed": {
+   "original": [
+    25.2,
+    32.6,
+    30.2,
+    23.6,
+    49.6,
+    27.3
+   ],
+   "exchanged": [
+    26.7,
+    24.6,
+    17.5,
+    16.4,
+    25.8,
+    16.8
+   ]
+  }
+ }
+}

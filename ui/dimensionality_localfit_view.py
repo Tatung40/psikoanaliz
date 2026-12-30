@@ -3,17 +3,14 @@
 İndirilebilir çıktılar: CSV, XLSX, PNG (matplotlib) ve hepsini içeren ZIP.
 """
 import io
-from ui.p_display import apa_p_frame
 import zipfile
 
-import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 from core.reproducible import displayed
 
 from core import dimensionality as dm
-from core import local_fit as lf
 from core.python_mirt_dif import fingerprint
 from reports.excel_export import sanitize_excel_cell
 
@@ -104,7 +101,6 @@ LOCAL_METHOD = """YÖNTEM: Yen-Q3 (WLE/EAP kişi kestirimleri ile artık korelas
 tek faktörlü PAF artık korelasyonları. Madde uyumu: Orlando-Thissen S-X² (mirt uyumlu); BH-FDR.
 SERTİFİKA: NOT CERTIFIED. 1PL/2PL asimptotik p/BH-FDR keşifseldir; sabit-parametre referansı tam kestirim zincirini sertifikalandırmaz.
 3PL/4PL veya yakınsamayan kestirim: p/FDR kapalı, EXPERIMENTAL / NOT CERTIFIED; karar üretilmez.
-Çok kategorili modeller: S-X² uygulanmamıştır, ekran kapatılır.
 SINIRLILIKLAR: Q3 için evrensel kesme puanı uydurulmaz; isteğe bağlı parametrik bootstrap veri temelli kritik
 değer verir. S-X², Pearson X² ve M2 farklı istatistiklerdir; burada yalnızca S-X² raporlanır.
 S-X² tam (eksiksiz) veri gerektirir."""
@@ -186,70 +182,5 @@ def render_dimensionality(data, item_cols):
 
 
 def render_local_fit(data, item_cols):
-    st.header(PAGE_LOCAL)
-    items = [c for c in item_cols if c in data.columns]
-    df = data[items].apply(pd.to_numeric, errors="coerce")
-    if dm.data_type(df) != "binary":
-        st.session_state.pop("lf_result", None)
-        st.error("Bu ekran yalnızca 0/1 puanlanmış veriyi destekler. Çok kategorili modeller için S-X² "
-                 "uygulanmamıştır; geçersiz çıkarım üretilmemesi için analiz kapatıldı.")
-        return
-    c = st.columns(4)
-    model = c[0].selectbox("Model", list(lf.SUPPORTED), index=1, key="lf_model")
-    person = c[1].selectbox("Kişi kestirimi (Q3)", ["WLE", "EAP"], key="lf_person")
-    alpha = c[2].number_input("α (FDR)", 0.001, 0.2, 0.05, key="lf_alpha")
-    boot = c[3].number_input("Q3 bootstrap (0 = kapalı)", 0, 200, 0, key="lf_boot")
-    if model not in lf.ASYMPTOTIC_SX2:
-        st.warning(f"{model}: S-X² p/FDR çıkarımları {lf.EXPERIMENTAL}; karar üretilmez.")
-    _invalidate(data, (tuple(items), model, person, float(alpha), int(boot), 2026), "lf")
-    if st.button("Analizi çalıştır", key="lf_run", type="primary"):
-        st.session_state.pop("lf_result", None)
-        try:
-            with st.spinner("Kestirim ve tanılar hesaplanıyor..."):
-                st.session_state["lf_result"] = lf.run(df, model, float(alpha), person, int(boot))
-        except ValueError as e:
-            st.error(str(e)); return
-    res = st.session_state.get("lf_result")
-    if res is None:
-        return
-    displayed(res)
-    if not res["fit"]["converged"]:
-        st.warning("MTK kestirimi yakınsamadı; tanılar yorumlanırken dikkat edin.")
-    st.caption(f"Kalibrasyon motoru: {res['fit']['engine']} — durum: {res['fit']['engine_status']}")
-    li = res["local"]; q3 = li["q3"]
-    m = st.columns(3)
-    m[0].metric("Ortalama Q3", f"{q3['mean_q3']:.3f}")
-    m[1].metric("YB altında beklenen", f"{q3['expected_under_li']:.3f}")
-    bs = q3.get("bootstrap")
-    m[2].metric("Bootstrap %95 (maks. Q3*)", f"{bs['max_quantile_95']:.3f}" if bs else "—")
-    tab1, tab2, tab3, tab4 = st.tabs(["Madde çiftleri", "Q3 ısı haritası", "S-X² madde uyumu", "Gözlenen/beklenen"])
-    tab1.dataframe(apa_p_frame(li["pairs"]).round(4), use_container_width=True)
-    tab1.caption("Evrensel kesme puanı kullanılmaz; çiftler merkezlenmiş Q3'e göre sıralıdır.")
-    tab2.plotly_chart(_heat(q3["adjusted"], "Merkezlenmiş Q3"), use_container_width=True)
-    tab2.plotly_chart(_heat(li["residuals"], "Tek faktör artık korelasyonları"), use_container_width=True)
-    tables = {"madde_ciftleri": li["pairs"], "q3": q3["q3"], "merkezlenmis_q3": q3["adjusted"],
-              "artik_korelasyon": li["residuals"], "madde_parametreleri": res["items"]}
-    pngs = {"q3_isi_haritasi": _png_heatmap(q3["adjusted"], "Merkezlenmiş Q3")}
-    if res["itemfit"] is None:
-        tab3.warning(res["note"])
-    else:
-        it = res["itemfit"]
-        if not res["certified"]:
-            tab3.warning("NOT CERTIFIED: 1PL/2PL p/BH-FDR keşifseldir; 3PL/4PL ve yakınsamayan kestirimlerde p/karar kapalıdır.")
-        tab3.dataframe(apa_p_frame(it).round(4), use_container_width=True)
-        tables["sx2_madde_uyumu"] = it
-        sel = tab4.selectbox("Madde", list(res["obs_exp"]), key="lf_item")
-        g = res["obs_exp"][sel]
-        fig = go.Figure()
-        fig.add_scatter(x=g["Grup"], y=g["Gözlenen oran"], mode="lines+markers", name="Gözlenen")
-        fig.add_scatter(x=g["Grup"], y=g["Beklenen oran"], mode="lines+markers", name="Beklenen", line=dict(dash="dash"))
-        fig.update_layout(title=f"{sel}: puan grubu bazında gözlenen/beklenen", xaxis_title="Toplam puan grubu (birleştirilmiş)",
-                          yaxis_title="P(1)")
-        tab4.plotly_chart(fig, use_container_width=True)
-        tab4.dataframe(apa_p_frame(g).round(4))
-        allg = pd.concat({k: v for k, v in res["obs_exp"].items()}, names=["Madde", "satır"])
-        tables["gozlenen_beklenen"] = allg
-        pngs["gozlenen_beklenen"] = _png_lines(g["Grup"], {"Gözlenen": g["Gözlenen oran"], "Beklenen": g["Beklenen oran"]},
-                                                      f"{sel} S-X² tanı", "Puan grubu", "P(1)")
-    st.subheader("Raporlar"); st.text(LOCAL_METHOD)
-    _downloads("yerel_bagimsizlik_madde_uyumu", tables, pngs, LOCAL_METHOD)
+    from ui.local_fit_view import render
+    render(data, item_cols)
