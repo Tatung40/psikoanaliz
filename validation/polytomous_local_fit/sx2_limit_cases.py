@@ -1,4 +1,4 @@
-"""Writes the cases for sx2_limit.R: responses, pooled cells and the results of the application.
+"""Writes the cases for sx2_limit.R and sx2_conditional.R: responses, pooled cells and the results of the application.
 
 Usage, from the repository root: PYTHONPATH=.:validation/polytomous_local_fit python validation/polytomous_local_fit/sx2_limit_cases.py FOLDER
 """
@@ -11,6 +11,7 @@ import numpy as np
 import sx2_simulation as simulation
 from core import local_fit_models as models
 from core import local_fit_statistics as statistics
+from core.local_fit_sx2_conditional import test
 from core.local_fit_sx2_reference import Reference, tail
 
 CASES = dict(rsm=("RSM", 4, 4, 1500, "centred", 1.), pcm=("PCM", 5, 3, 800, "skewed", 1.4), mixed=("PCM", 4, 0, 2000, "spread", .7))
@@ -26,6 +27,9 @@ if __name__ == "__main__":
         z, w = models.grid(fit["nodes"])
         rows = statistics.sx2(x.astype(float), fit["curves"].probabilities(fit["v"], z), w, np.zeros(items))
         reference = Reference(fit, np.bincount(x.sum(1), minlength=int(curves.K.sum()) - items + 1))
+        p, values = test(x, model, curves.K, [r["groups"] for r in rows], 1, 20000)
+        hit = values >= np.array([r["stat"] for r in rows]) - 1e-9 * (1 + np.array([r["stat"] for r in rows]))
+        se = hit.reshape(50, 400, -1).mean(1).std(0, ddof=1) / 50 ** .5
         with open(folder / f"{name}_x.csv", "w", newline="") as file:
             csv.writer(file).writerows(x.tolist())
         with open(folder / f"{name}_cells.csv", "w", newline="") as file, open(folder / f"{name}_result.csv", "w", newline="") as other:
@@ -39,4 +43,5 @@ if __name__ == "__main__":
                     cells.writerows([i + 1, c + 1, s, m] for s, m in sorted(cell[2]))
                 result.writerow([i + 1, "stat", repr(float(r["stat"]))])
                 result.writerow([i + 1, "p", repr(tail(r["stat"], a))])
+                result.writerows([i + 1, q, repr(float(value[i]))] for q, value in (("p_conditional", p), ("se_conditional", se)))
                 result.writerows([i + 1, "weight", repr(float(t))] for t in a)

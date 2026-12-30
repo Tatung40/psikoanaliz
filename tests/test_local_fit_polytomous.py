@@ -11,6 +11,7 @@ from scipy.stats import chi2
 from core import local_fit
 from core import local_fit_models as models
 from core import local_fit_polytomous as L
+from core import local_fit_sx2_conditional as conditional
 from core import local_fit_statistics as S
 from core.local_fit_sx2_reference import Reference, tail
 from validation.polytomous_local_fit import multiprecision
@@ -264,6 +265,39 @@ def test_a_missing_reference_keeps_the_statistic(monkeypatch):
     monkeypatch.setattr(L, "Reference", refuse)
     table = L.run(x, "RSM")["sx2"]["items"]
     assert np.isfinite(table["S-X²"]).all() and table["Beklenen S-X²"].isna().all()
+
+
+# ------------------------------------------------------------------ conditional test of S-X2
+SMALL = np.array([[0, 1, 0], [1, 0, 0], [0, 1, 1], [1, 1, 0], [2, 0, 0], [1, 1, 1], [0, 2, 1], [2, 1, 1], [2, 1, 2], [1, 2, 2], [0, 0, 2], [1, 0, 1]])
+
+
+@pytest.mark.parametrize("model,exact", [("PCM", (.973576, .611935, .455923)), ("RSM", (.986100, .708197, .510791))])
+def test_conditional_p_equals_the_complete_enumeration_in_base_r(model, exact):
+    E = .6 + .15 * np.arange(7)[:, None] + .3 * np.arange(3)                                   # as in sx2_conditional_exact.R
+    pools = [[[[0, E[s, k], frozenset({(s, k)})] for k in range(3) if 0 <= s - k <= 4] for s in range(1, 6)]] * 3
+    p, values = conditional.test(SMALL, model, [3] * 3, pools, 3, 30000, 2)
+    hit = values >= conditional.Statistic(SMALL.sum(1), [3] * 3, pools)(SMALL.T) - 1e-9
+    se = hit.reshape(100, 300, 3).mean(1).std(0, ddof=1) / 10
+    assert (abs(p - exact) < 4 * se).all() and (se < .006).all()
+
+
+@pytest.mark.parametrize("model,K", [("PCM", (3, 5, 2, 4, 4)), ("RSM", (4,) * 5)])
+def test_chain_keeps_the_sufficient_statistics_the_estimates_and_the_cells(model, K):
+    x = responses(model, (500, K, (1., 1.), 0., 0., 0.), 231).astype(int)
+    chain = conditional.Tables(x, model, np.random.default_rng(1))
+    chain.move(40)
+    y = chain.x.T.astype(int)
+    count = lambda t: np.array([np.bincount(c, minlength=5) for c in t.T])
+    assert (x != y).mean() > .2 and (x.sum(1) == y.sum(1)).all() and (x.sum(0) == y.sum(0)).all() and (count(x).sum(0) == count(y).sum(0)).all()
+    assert (count(x) == count(y)).all() == (model == "PCM")                                    # free in the RSM: the shared steps are tested
+    one, two = (models.fit(t.astype(float), model, K) for t in (x, y))
+    np.testing.assert_allclose(one["v"], two["v"], atol=1e-10)
+    z, w = models.grid(one["nodes"])
+    a, b = (S.sx2(t.astype(float), f["curves"].probabilities(f["v"], z), w, [0] * len(K)) for t, f in ((x, one), (y, two)))
+    assert [[[c[2] for c in g] for g in r["groups"]] for r in a] == [[[c[2] for c in g] for g in r["groups"]] for r in b]
+    statistic = conditional.Statistic(x.sum(1), K, [r["groups"] for r in a])
+    np.testing.assert_allclose(statistic(x.T), [r["stat"] for r in a], rtol=1e-12)
+    np.testing.assert_allclose(statistic(y.T), [r["stat"] for r in b], rtol=1e-9)
 
 
 # ------------------------------------------------------------------ dependence, misfit

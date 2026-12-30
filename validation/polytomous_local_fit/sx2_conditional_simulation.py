@@ -1,0 +1,187 @@
+"""Error rate and power of the conditional S-X2 test with the engine of the application.
+
+Every sample runs the complete procedure: responses, calibration, pooling, S-X2, chain. The stages, seeds and criteria are fixed
+in SX2_CONDITIONAL_TEST.md, section 7. A result counts as a rejection when p <= .05.
+Usage, from the repository root, with PYTHONPATH=.:validation/polytomous_local_fit
+  python validation/polytomous_local_fit/sx2_conditional_simulation.py STAGE OUTPUT.json [SAMPLES]
+  python validation/polytomous_local_fit/sx2_conditional_simulation.py check FOLDER
+"""
+import json
+import sys
+import time
+from multiprocessing import Pool
+from pathlib import Path
+
+import numpy as np
+from scipy.stats import beta
+
+import sx2_simulation as original
+from core import local_fit_models as models
+from core import local_fit_statistics as statistics
+from core.local_fit_sx2_conditional import TABLES, test
+from core.local_fit_sx2_reference import Reference, tail
+
+SHORT = 100                                                # tables per sample in the stages on the error rate
+BOTH = ("RSM", "PCM")
+
+
+def latent(g, kind, n):
+    """Standardized latent values: normal, skewed (chi-square with 3 df) or two separate groups."""
+    if kind == "skewed latent":
+        return (g.chisquare(3, n) - 3) / 6 ** .5
+    if kind == "two groups":
+        return np.where(g.random(n) < .3, 1.4, -.6) + .4 * g.normal(size=n)
+    return g.normal(size=n)
+
+
+def parameters(g, model, items, k, shape, sd):
+    if shape != "random":
+        return original.truth(model, items, k, shape, sd)
+    curves, v = original.truth(model, items, k, "centred", sd)                  # new parameters for every sample
+    if model == "RSM":
+        return curves, np.r_[np.log(sd), v[1:items + 1] + g.normal(0, .5, items), v[items + 1:] + g.normal(0, .4, k - 2)]
+    return curves, np.r_[np.log(sd), v[1:] + g.normal(0, .5, len(v) - 1)]
+
+
+def change(P, z, sd, misfit):
+    """Item 4 does not follow the model."""
+    p, code = P[3], np.arange(P[3].shape[1])
+    if misfit == "noise":
+        return .7 * p + .3 / len(code)
+    d = np.log(p / p[:, :1]) - np.outer(sd * z, code)
+    if misfit == "steps":                                  # step pattern of the item reversed, location kept
+        d = 2 * code * d[:, -1:] / code[-1] - d
+    q = np.exp(np.outer(sd * z, code) * {"slope 2": 2., "slope 0.5": .5, "steps": 1.}[misfit] + d)
+    return q / q.sum(1, keepdims=True)
+
+
+def sample(task):
+    design, seed, number, tables, limit = task
+    model, items, k, persons, shape, sd, gap = design[:7]
+    kind, misfit = design[7] if len(design) > 7 else "normal", design[8] if len(design) > 8 else ""
+    g = np.random.default_rng([seed, number, items, k, persons, int(10 * sd), int(model == "RSM"), len(shape), len(kind), len(misfit)])
+    curves, v = parameters(g, model, items, k, shape, sd)
+    z = latent(g, kind, persons)
+    P = curves.probabilities(v, z)
+    if misfit:
+        P[3] = change(P, z, sd, misfit)
+    x = np.column_stack([(g.random(persons)[:, None] > p.cumsum(1)[:, :-1]).sum(1) for p in P]).astype(float)
+    if gap:
+        x[g.random(x.shape) < gap] = np.nan
+    whole = np.isfinite(x).all(1)
+    out = np.full((items, 2), np.nan)                      # p of the conditional test, p of the weighted chi-square limit
+    if any(len(np.unique(x[whole, j])) < curves.K[j] for j in range(items)):
+        return out
+    try:
+        fit = models.fit(x, model, curves.K)
+        z, w = models.grid(fit["nodes"])
+        rows = statistics.sx2(x[whole], fit["curves"].probabilities(fit["v"], z), w, [0] * items)
+    except ValueError:
+        return out
+    out[:, 0] = test(x[whole], model, curves.K, [r["groups"] for r in rows], number, tables)[0]
+    if limit:
+        try:
+            reference = Reference(fit, rows[0]["observed"].sum(1), x[~whole & np.isfinite(x).any(1)])
+            out[:, 1] = [tail(r["stat"], reference.weights(i, r["groups"])) if r["groups"] else np.nan for i, r in enumerate(rows)]
+        except statistics.Unavailable:
+            pass
+    return out
+
+
+def summary(design, r):
+    done = np.isfinite(r[:, :, 0]).any(1)
+    p, q = r[done, :, 0], r[done, :, 1]
+    seen, items = np.isfinite(p), p.shape[1]
+    table = dict(design=list(design), samples=len(r), not_calibrated=int((~done).sum()), not_evaluable=float((~seen).mean()))
+    for alpha in (.01, .05, .10):
+        hit = np.where(seen, p <= alpha + 1e-12, np.nan)
+        each, n, y = np.nanmean(hit, 1), seen.sum(0), np.nansum(hit, 0)
+        table[str(alpha)] = dict(rate=float(np.nanmean(hit)), se=float(each.std(ddof=1) / len(each) ** .5), items=np.nanmean(hit, 0).round(4).tolist(),
+                                 item_upper=float(beta.ppf(1 - .05 / items, y + 1, np.maximum(n - y, 1e-9)).max()))
+    if np.isfinite(q).any():
+        table["limit"] = dict(rate=float(np.nanmean(np.where(np.isfinite(q), q <= .05, np.nan))), items=np.nanmean(np.where(np.isfinite(q), q <= .05, np.nan), 0).round(4).tolist())
+    return table
+
+
+def designs(stage):
+    """(samples, tables, limit, designs)"""
+    if stage in ("A", "B", "C", "D"):                      # the original designs of SX2_NULL_DISTRIBUTION.md
+        return dict(A=6000, B=1000, C=1500, D=400)[stage], SHORT, False, original.designs(stage)
+    if stage == "H":                                       # held out: new lengths, categories, parameters and latent distributions
+        return 6000, SHORT, True, [
+            ("RSM", 5, 3, 100, "centred", 1., 0.), ("PCM", 5, 3, 100, "centred", 1., 0.),
+            ("RSM", 3, 3, 200, "centred", 1., 0.), ("PCM", 3, 4, 400, "centred", 1., 0.),
+            ("RSM", 6, 4, 500, "random", 1., 0., "skewed latent"), ("PCM", 6, 4, 500, "random", 1., 0., "skewed latent"),
+            ("RSM", 7, 5, 2000, "centred", 1., 0., "two groups"), ("PCM", 7, 3, 2000, "centred", 1., 0., "two groups"),
+            ("RSM", 15, 3, 400, "spread", 1., 0., "skewed latent"), ("PCM", 12, 0, 800, "random", 1.5, 0., "two groups"),
+            ("RSM", 6, 7, 1500, "random", 1., 0.), ("PCM", 6, 7, 1500, "random", 1., 0.)]
+    if stage == "L":                                       # held out: large tables
+        return 400, SHORT, False, [("RSM", 60, 3, 3000, "centred", 1., 0.), ("PCM", 60, 4, 800, "centred", 1., 0.),
+                                   ("RSM", 5, 4, 20000, "centred", 1., 0.), ("PCM", 5, 4, 20000, "centred", 1., 0.)]
+    if stage == "F":                                       # chain of the application at full length
+        return 1500, TABLES, False, [(m, 6, 4, 500, "random", 1., 0.) for m in BOTH]
+    if stage == "power":
+        return 300, TABLES, True, [(m, 10, 4, 1000, "centred", 1., 0., "normal", "slope 2") for m in BOTH] + \
+            [(m, 8, 4, 800, "centred", 1.2, 0., "skewed latent", e) for m in BOTH for e in ("slope 0.5", "noise")] + \
+            [("RSM", 8, 4, 800, "centred", 1.2, 0., "normal", "steps")]
+    raise ValueError(stage)
+
+
+def check(folder):
+    """Applies the criteria of the protocol to the recorded results; prints every violation and returns their number."""
+    failures = 0
+    for stage in SEEDS:
+        tables, found = json.loads((Path(folder) / f"{stage}.json").read_text(encoding="utf-8")), []
+        if [t["design"] for t in tables] != [list(d) for d in designs(stage)[3]] or any(t["samples"] != designs(stage)[0] for t in tables):
+            found.append("designs or numbers of samples differ from the protocol")
+        for t in tables:
+            q, name = t["0.05"], " ".join(map(str, t["design"]))
+            low, high = q["rate"] - 1.96 * q["se"], q["rate"] + 1.96 * q["se"]
+            found += [f"{name}: {t['not_evaluable']:.4f} without a result"] * (t["not_evaluable"] > .01)
+            if stage == "power":                           # refused samples count as not rejected
+                hits = round(q["items"][3] * (t["samples"] - t["not_calibrated"]))
+                bound = beta.ppf(.025, hits, t["samples"] - hits + 1) if hits else 0.
+                print(f"  {name}: item 4 rejected in {hits} of {t['samples']}, lower limit {bound:.3f}; limit distribution {t['limit']['items'][3]:.3f}")
+                found += [f"{name}: misfit not detected"] * (not bound > .10)
+                continue
+            if stage in ("A", "H"):
+                found += [f"{name}: upper limit of an item {q['item_upper']:.4f}"] * (q["item_upper"] > .07)
+                found += [f"{name}: standard error {q['se']:.4f}"] * (q["se"] > .004)
+            found += [f"{name}: lower limit {low:.4f}"] * (low < .03)
+            found += [f"{name}: interval {low:.4f} to {high:.4f} outside .04 to .06"] * (low > .06 or high < .04)
+        if stage != "power":
+            rate, se = np.mean([t["0.05"]["rate"] for t in tables]), np.sum([t["0.05"]["se"] ** 2 for t in tables]) ** .5 / len(tables)
+            print(f"stage {stage}: {len(tables)} designs, mean rate {rate:.4f}, 95% interval {rate - 1.96 * se:.4f} to {rate + 1.96 * se:.4f}, "
+                  f"largest upper limit of an item {max(t['0.05']['item_upper'] for t in tables):.4f}, refused {sum(t['not_calibrated'] for t in tables)} of {sum(t['samples'] for t in tables)}")
+            found += [f"stage {stage}: mean rate outside .04 to .06"] * (not (rate - 1.96 * se >= .04 and rate + 1.96 * se <= .06))
+            if stage in ("A", "H"):
+                found += [f"stage {stage}: mean rate {rate:.4f} outside .048 to .052"] * (not .048 <= rate <= .052)
+        failures += len(found)
+        print("\n".join("FAILED " + f for f in found) or f"stage {stage}: all criteria hold")
+    return failures
+
+
+SEEDS = dict(A=20280101, B=20280102, C=20280103, D=20280104, H=20280105, L=20280106, F=20280107, power=20280108)
+
+
+if __name__ == "__main__":
+    stage, path = sys.argv[1:3]
+    if stage == "check":
+        sys.exit(check(path) > 0)
+    seed = SEEDS.get(stage)
+    if stage.startswith("pilot-"):                         # development only
+        stage, seed = stage[6:], 20270301
+    n, tables, limit, which = designs(stage)
+    n = int(sys.argv[3]) if len(sys.argv) > 3 else n
+    out = []
+    with Pool() as pool:
+        for design in which:
+            start = time.time()
+            r = np.array(pool.map(sample, [(design, seed, s, tables, limit) for s in range(n)], chunksize=2))
+            t = dict(summary(design, r), tables=tables)
+            out.append(t)
+            q = t["0.05"]
+            print(*design, f"| {q['rate']:.4f} ({q['se']:.4f}) items {min(q['items']):.3f}-{max(q['items']):.3f} upper {q['item_upper']:.4f} item4 {q['items'][min(3, len(q['items']) - 1)]:.3f}"
+                  f" | .01: {t['0.01']['rate']:.4f} .10: {t['0.1']['rate']:.4f} | refused {t['not_calibrated']} no p {t['not_evaluable']:.4f}",
+                  f"| limit {t['limit']['rate']:.4f} item4 {t['limit']['items'][min(3, len(q['items']) - 1)]:.3f} max {max(t['limit']['items']):.3f}" if "limit" in t else "", f"| {time.time() - start:.0f} s", flush=True)
+            Path(path).write_text(json.dumps(out, indent=1), encoding="utf-8")
