@@ -106,7 +106,10 @@ _fields = lambda *names: frozenset(_base_field(x) for x in names)
 _MODEL_FIELD = _fields("Model")
 _ROW_FIELDS = _fields("Birey", "Person", "Madde", "Item", "Çapa", "Anchor")      # one row per person, item or anchor
 _MODEL_SUBJECT = _fields("LogLik", "AIC", "BIC", "AICc", "SABIC", "p")          # fit or test under a model: it identifies the result
-_STATE_FIELDS = _fields("Durum", "Status")
+_STATE_FIELDS = _fields("Durum", "Status", "İşlem durumu", "Execution status", "Hesaplama durumu", "Calculation status")
+_RESULT_FIELDS = _ROW_FIELDS | _fields("İstatistik", "Statistic", "Katsayı", "Coefficient", "Puan", "Score",
+                                       "Değişken", "Variable", "Parametre", "Parameter", "Yöntem", "Method",
+                                       "Puanlayıcı", "Rater", "Grup", "Group")
 _CODE_FIELDS = _fields("Tanı kodu", "Diagnostic code")
 _LIMIT_FIELDS = _fields("Sınırlılık", "Limitation")
 _REPEATED_SUMMARY = _fields("Birey kestirimi", "Global · Kestirim", "Global · Model")
@@ -163,11 +166,12 @@ def _descriptive_indices(header, column, *, export=False, word=False):
     for i, key in enumerate(names):
         if key in _CODE_FIELDS:
             hide = bool(present & _LIMIT_FIELDS)
-        elif key in _STATE_FIELDS and rows:
+        elif key in _STATE_FIELDS:
             values = [str(v).strip() for v in column(i)]
-            hide = bool(values) and all(_DEVELOPER_STATE.fullmatch(v) for v in values)
-            hide = hide or not export and bool(_COMPUTED.match(_repeated_text(values) or ""))
-            if not _generalizability_page():
+            old_state = rows and key in _fields("Durum", "Status")
+            hide = old_state and bool(values) and all(_DEVELOPER_STATE.fullmatch(v) for v in values)
+            hide = hide or (old_state and not export and bool(_COMPUTED.match(_repeated_text(values) or "")))
+            if not _generalizability_page() and present & _RESULT_FIELDS:
                 # Public CSV, Excel, Word and screen use the same rule for routine metadata.
                 # Canonical scoring state remains in reproducibility records. Display
                 # the common conditioning statement below the screen table.
@@ -177,6 +181,8 @@ def _descriptive_indices(header, column, *, export=False, word=False):
         elif key in _MODEL_FIELD:
             hide = ((word or not export) and rows and not present & _MODEL_SUBJECT
                     and _repeated_text(column(i)) is not None)
+            if not _generalizability_page() and rows and not present & _MODEL_SUBJECT:
+                hide = hide or _repeated_text(column(i)) is not None
         else:
             hide = not export and key in _REPEATED_SUMMARY and _constant_public_column(column(i))
         if hide:
