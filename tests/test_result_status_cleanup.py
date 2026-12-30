@@ -43,3 +43,16 @@ def test_status_cleaning_workbook():
     sheet = load_workbook(io.BytesIO(cleaned)).active
     assert list(sheet.values) == [("Birey", "theta"), ("1", 1.25), ("2", -0.5)]
     assert sheet["A1"].comment and "koşulludur" in sheet["A1"].comment.text
+
+
+def test_routine_states_in_non_irt_summary():
+    original = pd.DataFrame({"İstatistik": ["a", "b"], "Değer": [0.8, 0.7],
+                             "Hesaplama durumu": ["Hesaplandı", "Başarılı"]})
+    pd.testing.assert_frame_equal(P.clean_frame(original), original.drop(columns="Hesaplama durumu"))
+
+
+def test_constant_model_is_not_a_repeated_result_column_but_comparison_is():
+    original = pd.DataFrame({"Madde": ["M1", "M2"], "b": [1., 2.], "Model": ["2PL", "2PL"]})
+    assert "Model" not in P.clean_export(original.to_csv(index=False), "text/csv").splitlines()[0]
+    comparison = original.assign(AIC=[100, 101])
+    assert "Model" in P.clean_frame(comparison)
