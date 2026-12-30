@@ -65,7 +65,7 @@ SCRUB = [(re.compile(p), r) for p, r in (
     (r"(?i)\bkütüphanenin\s+", ""), (r"\bmotor kuralı", "kural"),
     (r"\s*\((Python mirt|Plotly|Pingouin)\)", ""), (r"\bPython mirt\s*[—-]?\s*", ""), (r"^\s*:\s*", ""))]
 HEADINGS = [(re.compile(p), r) for p, r in (
-    (r"\s*\((θ|Python mirt|Plotly|Pingouin|R mirt[^)]*)\)", ""),
+    (r"\s*\((θ|Python mirt|Plotly|Pingouin|R mirt[^)]*|politomöz|dikotomöz)\)", ""),
     (r"Python mirt Kütüphanesi\s*[—-]\s*(.+?)\s*$", r"\1 Modeli"), (r"\bPython model\b", "Model"),
     (r"Akademik MTK:\s*Python mirt\s+(\S+)\s+Raporu", r"Akademik Rapor (\1)"), (r"Madde uyumu\s*[—-]\s*Python mirt itemfit", "Madde Uyumu"),
     (r"\s*[—-]\s*Python mirt\b[^#\n]*$", ""), (r"\bPython mirt( Kütüphanesi)?\s*[—-]?\s*", ""), (r"\bB1[0-9]\s+", ""),
@@ -114,6 +114,36 @@ _NOTE_FIELDS = _fields("Belirsizlik türü", "SH yöntemi", "Sınırlılık")
 _DEVELOPER_STATE = re.compile(r"(?:IMPLEMENTED|LIBRARY TESTED|(?:NOT )?CERTIFIED|EXPERIMENTAL|UNVERIFIED)"
                               r"(?:\s*/\s*(?:IMPLEMENTED|LIBRARY TESTED|(?:NOT )?CERTIFIED|EXPERIMENTAL|UNVERIFIED))*")
 _COMPUTED = re.compile(r"(?:Hesaplandı|Computed)\b")
+# Routine execution metadata, never substantive categories or statistical decisions.
+_ROUTINE_STATE = re.compile(r"(?i)^(?:hesaplandı|computed|çalıştı|başarılı|success(?:ful)?|completed|tamamlandı|analiz edildi)"
+                            r"(?:\s*[;—-]?\s*(?:madde kestirimlerine koşullu|maddelere koşullu|gözlenen form toplamına koşullu|conditional on item estimates|conditional on items|conditional on the observed form total)"
+                            r"(?:\s*\([^)]*\))?)?$")
+_CONDITIONAL_STATE = re.compile(r"(?i)madde kestirimlerine koşullu|maddelere koşullu|conditional on item estimates|conditional on items")
+_FORM_STATE = re.compile(r"(?i)gözlenen form toplamına koşullu|conditional on the observed form total")
+
+
+def _generalizability_page():
+    # Preserve the existing presentation rules for this independently maintained module.
+    try:
+        return st.session_state.get("nav_page") == "Genellenebilirlik Kuramı (G ve D Çalışmaları)"
+    except (AttributeError, RuntimeError):
+        return False
+
+
+def _routine_state(values):
+    values = [str(v).strip() for v in values]
+    return bool(values) and all(_ROUTINE_STATE.fullmatch(v) for v in values)
+
+
+def _status_note(values):
+    # Keep the scientific conditioning statement, without a repeated execution-status column.
+    notes = []
+    values = list(values)
+    if any(_CONDITIONAL_STATE.search(str(v)) for v in values):
+        notes.append("Birey puanı belirsizliği madde kestirimlerine koşulludur.")
+    if any(_FORM_STATE.search(str(v)) for v in values):
+        notes.append("Gözlenen form toplamına koşullu puanlar hesaplandı.")
+    return " ".join(notes) or None
 
 
 def _repeated_text(values):
@@ -137,6 +167,13 @@ def _descriptive_indices(header, column, *, export=False, word=False):
             values = [str(v).strip() for v in column(i)]
             hide = bool(values) and all(_DEVELOPER_STATE.fullmatch(v) for v in values)
             hide = hide or not export and bool(_COMPUTED.match(_repeated_text(values) or ""))
+            if not _generalizability_page():
+                # Public CSV, Excel, Word and screen use the same rule for routine metadata.
+                # Canonical scoring state remains in reproducibility records. Display
+                # the common conditioning statement below the screen table.
+                hide = hide or (_routine_state(values) and (not _status_note(values) or
+                                len({bool(_CONDITIONAL_STATE.search(v)) for v in values}) == 1 and
+                                len({bool(_FORM_STATE.search(v)) for v in values}) == 1))
         elif key in _MODEL_FIELD:
             hide = ((word or not export) and rows and not present & _MODEL_SUBJECT
                     and _repeated_text(column(i)) is not None)
@@ -462,6 +499,12 @@ def clean_frame(data):
     drop = _drop_indices(list(data.columns), list(data.itertuples(index=False, name=None)))
     notes = [(str(c), text) for i, c in enumerate(data.columns) if i not in drop and _base_field(c) in _NOTE_FIELDS
              for text in [_repeated_text(data.iloc[:, i])] if text and len(text) > 40]
+    if not _generalizability_page():
+        for i in drop:
+            if _base_field(data.columns[i]) in _STATE_FIELDS:
+                note = _status_note(data.iloc[:, i])
+                if note:
+                    notes.append(("", note))
     keep = [i for i, c in enumerate(data.columns) if i not in drop and str(c) not in dict(notes)]
     df = data.iloc[:, keep]
     if notes:
@@ -503,7 +546,7 @@ def _wrap_frame(fn):
         if isinstance(shown, pd.DataFrame):
             from ui.i18n import translate
             for name, text in shown.attrs.get("presentation_notes", ()):
-                _ORIG["caption"](self, f"{translate(name)}: {translate(text)}")
+                _ORIG["caption"](self, f"{translate(name)}: {translate(text)}" if name else translate(text))
         if isinstance(shown, pd.DataFrame) and shown.attrs.get("itemfit_presentation_note"):
             _ORIG["caption"](self, shown.attrs["itemfit_presentation_note"])
         return out
@@ -644,9 +687,20 @@ def clean_export(data, mime):
                         groups[-1][0] = i
                     else:
                         groups.append([i, i])
+                status_notes = [_status_note(ws.cell(ri, i + 1).value for ri in range(2, ws.max_row + 1))
+                                for i in set(drop) if _base_field(header[i]) in _STATE_FIELDS
+                                and not _generalizability_page()]
                 for start, end in groups:
                     ws.delete_cols(start + 1, end - start + 1)
                     changed = True
+                if any(status_notes):
+                    from openpyxl.comments import Comment
+                    from ui.i18n import translate
+                    cell = ws.cell(1, 1)
+                    note = translate(" ".join(dict.fromkeys(n for n in status_notes if n)))
+                    if cell.comment:
+                        note = cell.comment.text + "\n" + note
+                    cell.comment = Comment(note, "EserPsychometrics")
                 current_header = [ws.cell(1, ci).value for ci in range(1, ws.max_column + 1)]
                 for i, field in enumerate(current_header, start=1):
                     if _base_field(field) not in _METHOD_FIELDS:
@@ -747,6 +801,13 @@ def _clean_docx(data):
         # Physical cell removal is safe only for a rectangular, unmerged result table.
         merged = bool(table._tbl.xpath(".//w:gridSpan | .//w:vMerge"))
         if drop and not merged:
+            if not _generalizability_page():
+                notes = [_status_note(row[i] for row in rows if i < len(row))
+                         for i in drop if _base_field(header[i]) in _STATE_FIELDS]
+                if any(notes):
+                    from ui.i18n import translate
+                    paragraph = doc.add_paragraph(translate(" ".join(dict.fromkeys(n for n in notes if n))))
+                    table._tbl.addnext(paragraph._p)
             for row in table.rows:
                 cells = row._tr.findall(qn("w:tc"))
                 for i in sorted(drop, reverse=True):
