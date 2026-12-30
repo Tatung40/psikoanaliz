@@ -57,7 +57,14 @@ def test_truncated_person_tables_are_disclosed():
 
 def test_loadings_screen_and_word_receive_the_same_numbers():
     source = (Path(__file__).resolve().parents[1] / 'ui/dimensionality_localfit_view.py').read_text()
-    assert '.style.format' not in source and 't1.dataframe(res["loadings"].round(3))' in source
+    from ui.result_panels import titled
+    assert '.style.format' not in source
+    assert 't1.dataframe(titled(res["loadings"], "Faktör Yükleri"))' in source
+    assert '"faktor_yukleri": res["loadings"],' in source
+    loadings = pd.DataFrame({"F1": [0.123456789, -0.0000123]}, index=["A", "B"])
+    shown = titled(loadings, "Faktör Yükleri")
+    pd.testing.assert_frame_equal(shown, loadings, check_exact=True)
+    assert shown.attrs["title"] == "Faktör Yükleri" and not loadings.attrs
 
 
 def test_observed_score_dif_page_shows_apa_p_on_screen():

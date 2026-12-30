@@ -55,7 +55,24 @@ def _assert_word(at,page):
 
 
 @pytest.mark.parametrize('page,dataset,ack,button',SCREENS,ids=[x[0] for x in SCREENS])
-def test_actual_family_word_and_python(page,dataset,ack,button):
+def test_actual_family_word_and_python(page,dataset,ack,button,monkeypatch):
+    # Reuse the actual example run. Compare every numeric result at the
+    # presentation boundary before Arrow/Word serialization or display rounding.
+    from ui import presentation as P
+    from reports.itemfit_presentation import itemfit_frame
+    project=P.clean_frame
+    def checked(frame):
+        if not isinstance(frame,pd.DataFrame):
+            return project(frame)
+        before=itemfit_frame(frame).copy(deep=True)
+        after=project(frame)
+        for field,series in before.items():
+            if P._base_field(field) in P._ALWAYS_DROP or not pd.api.types.is_numeric_dtype(series):
+                continue
+            assert field in after,(page,field)
+            pd.testing.assert_series_equal(after[field],series,check_exact=True)
+        return after
+    monkeypatch.setattr(P,'clean_frame',checked)
     if dataset=='abc_108':
         from core import example_datasets as E
         dataset=next(s.id for s in E.registry().values() if s.family=='abc' and s.level==0)

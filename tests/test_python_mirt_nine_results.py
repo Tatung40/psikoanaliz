@@ -164,19 +164,22 @@ def test_actual_streamlit_tables_plots_downloads_and_invalidation(calibrated,mon
     assert outcome.fit.converged
     assert all('Yakınsama' not in getattr(d.value,'columns',[]) for d in at.dataframe)
     parameter_index=1 if model=='NRM' else 2
-    pd.testing.assert_frame_equal(at.dataframe[parameter_index].value,clean_frame(report.parameters))
+    pd.testing.assert_frame_equal(at.dataframe[parameter_index].value,clean_frame(report.parameters),check_exact=True)
     if model in ('1PL','2PL'):
         label=report.metadata['Kullanım durumu']
         assert 'EXPERIMENTAL' not in label and 'Deneysel' not in label
         assert ('NOT VERIFIED' in label) == (model=='1PL')  # shared-free-a UI
         assert report.parameters['Kullanım durumu'].eq(label).all()
         assert outcome.scientific_status=='EXPERIMENTAL_NOT_INDEPENDENTLY_VALIDATED'
-    person_columns = set(at.dataframe[parameter_index+1].value.columns)
+    # The item panel also holds uncertainty tables when available.
+    persons = [d.value for d in at.dataframe if {'Birey','Ham puan','Yetenek (θ)','SH (θ)'} <= set(d.value.columns)]
+    assert len(persons)==1
+    person_columns = set(persons[0].columns)
     assert {'Birey','Ham puan','Yetenek (θ)','SH (θ)'} <= person_columns
     # One model and one scoring rule per page: neither belongs on every result row.
     assert not {'Yöntem','Model','Belirsizlik türü'} & person_columns
     assert all('Tanı kodu' not in getattr(d.value,'columns',[]) for d in at.dataframe)
-    assert len(at.dataframe[parameter_index+1].value)==len(frame)
+    assert len(persons[0])==len(frame)
     at.run();assert len(calls)==1 and len(at.dataframe)==tables and len(rendered_figures)==8
     assert {d.key for d in scientific_downloads(at)} == download_keys
     # Nonconvergence is explicit in UI and exported parameters.

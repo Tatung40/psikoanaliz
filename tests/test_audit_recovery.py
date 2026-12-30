@@ -329,7 +329,13 @@ def test_running_page_shows_and_exports_the_exact_score(locale, monkeypatch):
     from core import irt_exact_eap as ex
     u, s, *_ = posterior(ex.items(out.fit.model, "GRM"), np.array([x]))
     shown = next(d.value for d in app.dataframe if len(d.value) == len(data) and any("(θ)" in str(c) for c in d.value))
-    assert shown.iloc[0].map(lambda v: v == round(float(u[0]), 4)).any() and intact(app)
+    # Rounding belongs to the display formatter. Require the actual score
+    # and its uncertainty in their own columns, with no precision lost.
+    cached = [v for k, v in app.session_state["python_mirt_person_scores"].items() if k[2:4] == ("GRM", "EAP")]
+    assert len(cached) == 1 and intact(app)
+    for field, reference in (("Yetenek (θ)", u), ("SH (θ)", s)):
+        np.testing.assert_array_equal(shown[field].to_numpy(), cached[0][field].to_numpy())
+        assert round(float(shown[field].iloc[0]), 4) == round(float(reference[0]), 4)
     note = "without a probability floor" if locale == "en" else "tabansız yamuk kuralıyla"; assert any(note in c.value for c in app.caption)
     from docx import Document
     doc = Document(io.BytesIO(app.session_state["_academic_history"]["MTK: Python mirt GRM"]["docx"]))

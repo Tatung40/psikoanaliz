@@ -6,6 +6,7 @@ import pandas as pd
 import streamlit as st
 from core.reproducible import displayed
 from ui.presentation import essential
+from ui.result_panels import titled
 from core.irt_multidim import BIFACTOR_RECOVERY,MODELS,LIMITATION,fit,report,structure,support_matrix
 from core.python_mirt_dif import fingerprint
 from core import irt_multidim_factorized as factorized
@@ -19,6 +20,94 @@ from core import mirt_advanced_report as advr
 from core.mirt_r_backend import engine_available
 
 KEY='mirt_multidim_result'
+
+# Stable output keys belong to the original result and reproducibility bundle.
+_TABLE_TITLES={
+ 'Summary':'Model özeti',
+ 'Fit':'Model Uyum İstatistikleri',
+ 'Output_scope':'Sonuçların yorumlanma koşulları',
+ 'Parameters':'Madde Parametreleri',
+ 'SharedSteps':'Ortak adım parametreleri',
+ 'Pattern':'Madde ve boyut yapısı',
+ 'Covariance':'Örtük boyutların kovaryans matrisi',
+ 'Correlation':'Örtük boyutların korelasyon matrisi',
+ 'Boundaries':'Parametre sınırları',
+ 'LoadingMatrix':'Madde ayırt edicilik vektörleri',
+ 'Joint_parameter_SD':'Ortak olabilirlik eğriliğine dayalı standart sapmalar',
+ 'Joint_parameter_covariance':'Ortak parametre kovaryans matrisi',
+ 'Conditional_item_Wald':'Madde parametreleri ve koşullu Wald güven aralıkları',
+ 'WLE':'Ağırlıklı olabilirlik puanları (WLE)',
+ 'WLEWeightedCovariance':'Ağırlıklı amaç fonksiyonunun ters eğriliği',
+ 'EAP':'Sonsal ortalama puanları (EAP)',
+ 'EAP_fixed_grid':'Sabit ızgarada EAP puanları',
+ 'MAP':'Sonsal mod puanları (MAP)',
+ 'PosteriorCovariance':'Kişi puanlarının sonsal kovaryansı',
+ 'SEM':'Koşullu ölçme hatası',
+ 'IIF':'Madde bilgi matrisleri',
+ 'TIF':'Test bilgi matrisleri',
+ 'Directional_TIF':'Yönlü test bilgisi',
+ 'Directional_IIF':'Yönlü madde bilgisi',
+ 'DerivedDiagnostics':'Türetilmiş sonuçların sınırlılıkları',
+}
+
+
+def _result_view(name, frame):
+ """Localize known metadata only. Keep source frames and user labels intact."""
+ if name=='Summary' and 'Setting' in frame:
+  technical=['Engine','Python','Input_fingerprint','Joint_information_fingerprint','Advanced_route',
+             'Production_status','Calibration_default_seconds','Continuation_seconds']
+  if 'Value' in frame:
+   # Keep unknown status content, especially item-specific refusals.
+   internal=(frame['Setting'].eq('Status') & frame['Value'].isin(
+    ['EXPERIMENTAL / NOT CERTIFIED','NUMERICALLY CERTIFIED / SCOPED']))
+   frame=frame.loc[~internal]
+  frame=frame.loc[~frame['Setting'].isin(technical)].copy()
+  if 'Value' in frame:
+   # Match metadata only. A failed probability comparison is a result limitation,
+   # not a badge. Do not transfer evidence from the high-precision profile.
+   withheld=frame['Setting'].eq('Inferential_status') & frame['Value'].eq('WITHHELD')
+   frame.loc[withheld,'Setting']='İstatistiksel çıkarım'
+   frame.loc[withheld,'Value']='Raporlanmadı'
+   numerical=frame['Setting'].eq('Numerical_status')
+   failed=numerical & frame['Value'].astype(str).str.startswith(
+    'NOT VALIDATED: the default GRM bifactor profile FAILED the independent R probability gate;',na=False)
+   frame.loc[failed,'Setting']='GRM bifaktör olasılıkları'
+   frame.loc[failed,'Value']='Varsayılan profilde R uyumu sağlanmadı.'
+   comparisons={
+    'EXPERIMENTAL (single-fixture R agreement with the high-precision profile)':
+     'Tek örnekte, yalnız yüksek hassasiyetli profilde R ile uyum gözlendi.',
+    'EXPERIMENTAL (single-fixture R agreement)':'R ile uyum tek örnekte gözlendi.'}
+   matched=numerical & frame['Value'].isin(comparisons)
+   frame.loc[matched,'Value']=frame.loc[matched,'Value'].map(comparisons)
+   frame.loc[matched,'Setting']='Sayısal karşılaştırma'
+   frame.loc[frame['Setting'].eq('MAP') & frame['Value'].eq('NOT VALIDATED / DISABLED'),'Value']='MAP puanı raporlanmadı.'
+   frame.loc[frame['Setting'].eq('Limitations') & frame['Value'].eq(advr.BIFACTOR_LIMITATION),'Value']=(
+    'Madde SH ve GA değerleri ile uyum testlerinin p değerleri raporlanmadı. GRM için R uyumu yalnız yüksek hassasiyetli profilde gözlendi.')
+ if name in ('DerivedDiagnostics','Output_scope'):
+  frame=frame.copy()
+  if 'Output' in frame:
+   frame['Output']=frame['Output'].replace(_TABLE_TITLES)
+  if 'Conditions' in frame:
+   # The advanced model comparison is already reported in Summary.
+   # Preserve the outcome-specific limitations for every unavailable statistic.
+   if (name=='Output_scope' and frame['Conditions'].eq('Recorded fixtures only').any()
+       and 'Inferential_status' in frame and frame['Inferential_status'].eq('WITHHELD').all()):
+    frame=frame.drop(columns=['Numerical_status','Inferential_status'],errors='ignore')
+   frame['Conditions']=frame['Conditions'].replace({
+    'Recorded fixtures only':'Yalnızca incelenen örneklerde',
+    'No validated method':'Bu koşullarda yöntem doğrulanmadı.'})
+  if 'Qualification' in frame:
+   frame['Qualification']=frame['Qualification'].replace({
+    'Not supplied':'Raporlanmadı',
+    'Numerical agreement is not inferential certification':'Sayısal uyum istatistiksel çıkarım için yeterli değildir.',
+    'R comparison first16 fixture persons; conditional posterior, not frequentist coverage':
+     'Sonsal belirsizlik madde kestirimlerine koşulludur. 16 kişilik sayısal karşılaştırma, güven aralığı kapsamını göstermez.',
+    'Not supplied as p/SE/CI':'Bu sonuç için p değeri, SH veya GA raporlanmadı.'})
+  if 'Status' in frame:
+   frame['Status']=frame['Status'].replace({'WITHHELD':'Raporlanmadı','DESCRIPTIVE IDENTITY':'Betimsel'})
+  frame=frame.rename(columns={'Output':'Çıktı','Scope':'Açıklama','Status':'Durum',
+                             'Conditions':'Koşullar','Qualification':'Yorumlama sınırları'})
+ return titled(frame,_TABLE_TITLES[name])
 
 
 def _selected_weighted(saved,identifiers):
@@ -41,6 +130,8 @@ def render(data=None,item_cols=(),id_col=None):
   supported=support_matrix().copy()
   ready={v['model'] for v in profiles().values()}
   supported.loc[supported.Model.isin(ready),'Status']='SCOPED NUMERICAL PROFILES AVAILABLE / inference WITHHELD'
+  # This hidden API matrix describes available models, not the fitted sample.
+  supported.attrs['mirt_support_matrix']=True
   st.dataframe(supported,hide_index=True)
   st.caption('Kayıtlı 2D/3D 2PL/GRM karşılaştırmaları kayıtlı kapsamda sayısal uygulama doğrulamasıdır; çıkarımsal sertifikasyon değildir. Native profiller validation/mirt_stage1; ayrı SciPy profil/kısıt/engel matrisi validation/mirt_phase3 raporundadır.')
  upload=st.file_uploader('MIRT verisi (CSV/XLSX)',type=['csv','xlsx'],key='md_file')
@@ -183,13 +274,14 @@ def render(data=None,item_cols=(),id_col=None):
  if result['metadata'].get('Missing_cells',0):st.caption('Eksik yanıtlar atanmadan kullanıldı. Tamamen yanıtsız kişilere puan verilmez; kişi tablosunda yanıt sayısı gösterilir.')
  st.info(str(result['metadata'].get('Status','EXPERIMENTAL / NOT CERTIFIED')))
  st.caption(str(result['metadata'].get('Limitations','')))
- if not result['metadata']['Converged']:st.error('NOT CONVERGED — yalnız geçici parametreler; puanlar ve eğriler kapalı.')
- if result['metadata'].get('At_box_bound'):st.warning('Kutu sınırında parametre var (Boundaries tablosu): ilgili yük/eşik ve standart hata yorumlanmamalı; örneklemi büyütün veya yapıyı gözden geçirin.')
+ if not result['metadata']['Converged']:st.error('Kestirim yakınsamadı. Madde parametreleri geçicidir. Kişi puanları ve eğriler raporlanmadı.')
+ if result['metadata'].get('At_box_bound'):st.warning(essential('Kutu sınırında parametre var. Parametre sınırları tablosunda belirtilen yükleri, eşikleri ve standart hataları yorumlamayın. Örneklemi ve model yapısını gözden geçirin.'))
  tabs=st.tabs(['Özet / yakınsama','Parametreler / yapı','Kişi puanları','Bilgi / SEM','Eğriler','Raporlar'])
  for tab,names in zip(tabs[:4],[['Summary','Fit','Output_scope'],['Parameters','SharedSteps','Pattern','Covariance','Correlation','Boundaries','LoadingMatrix','Joint_parameter_SD','Joint_parameter_covariance','Conditional_item_Wald'],(['WLE','WLEWeightedCovariance'] if person_method=='WLE' else ['EAP','EAP_fixed_grid','MAP','PosteriorCovariance']),['SEM','IIF','TIF','Directional_TIF','Directional_IIF','DerivedDiagnostics']]):
   with tab:
    for name in names:
-    if name in tables:st.write(name);st.dataframe(tables[name],hide_index=True)
+    if name in tables:
+     st.dataframe(_result_view(name,tables[name]),hide_index=True)
  with tabs[1]:
   if 'LoadingMatrix' in tables:
    import plotly.graph_objects as go

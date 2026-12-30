@@ -55,6 +55,13 @@ def call_in(original,args,kwargs,target):
     with target:return original(*args,**kwargs)
 
 
+def titled(frame, title):
+    """Give the panel and Word capture one title without changing the source table."""
+    view=frame.copy(deep=False)
+    view.attrs['title']=title
+    return view
+
+
 def panel_title(kind,values,heading):
     title=''
     if kind=='pyplot':
@@ -75,14 +82,34 @@ def panel_title(kind,values,heading):
 
 def render_output(ctx,kind,values,original,args,kwargs):
     target=target_for(original,values)
+    legacy=ctx['page']=='Genellenebilirlik Kuramı (G ve D Çalışmaları)'
+    table=kind in ('dataframe','table')
+    data=values.get('data')
+    if type(data).__name__=='Styler':data=data.data
+    if not legacy and table and getattr(data,'empty',False) is True and values.get('on_select','ignore')=='ignore':
+        return target.caption('Bu tabloda raporlanacak sonuç bulunamadı.')
     if in_expander(target):return original(*args,**kwargs)
     title=panel_title(kind,values,ctx['heading'])
+    if not legacy and table:
+        columns=set(getattr(data,'columns',()))
+        explicit=getattr(data,'attrs',{}).get('title')
+        if isinstance(explicit,str) and explicit.strip():title=explicit
+        elif {'Madde','Parametre','SH'} <= columns:title='Madde Parametreleri'
+        elif {'Infit','Outfit'} <= columns:title='Madde Uyumu'
+        elif {'Katsayı','Güvenirlik'} <= columns:title='Güvenirlik Katsayıları'
+        elif {'Madde','Faktör yükü'} <= columns:title='Faktör Yükleri'
+    # Only combine like outputs in the same container and section. Never move
+    # results between tabs, columns or distinct estimation contexts.
+    group=(id(target._active_dg),ctx['heading'],title,table)
+    if not legacy and group in ctx.get('sections',{}):
+        return call_in(original,args,kwargs,ctx['sections'][group])
     count=ctx['panels'].get(title,0)+1;ctx['panels'][title]=count
-    if count>1:title+=f' ({count})'
+    if legacy and count>1:title+=f' ({count})'
     options={}
     if 'key' in inspect.signature(target.expander).parameters:
         # Public Streamlit identity/CSS key; default on_change='ignore' keeps
         # frontend expansion independent of analysis inputs and calibration.
         options['key']='result_panel_'+hashlib.sha256(f"{ctx['page']}:{title}:{count}".encode()).hexdigest()
     panel=target.expander(title,expanded=False,**options)
+    if not legacy:ctx.setdefault('sections',{})[group]=panel
     return call_in(original,args,kwargs,panel)

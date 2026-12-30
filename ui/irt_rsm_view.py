@@ -4,6 +4,7 @@ Separate from the fixed-anchor RSM DIF page (core.polytomous_dif) and never labe
 """
 import hashlib
 from ui.p_display import apa_p_frame, truncation_note
+from ui.result_panels import titled
 import io
 from datetime import datetime, timezone
 
@@ -182,32 +183,29 @@ def render(data, item_cols=(), id_col=None, group_col=None):
         st.dataframe(pd.DataFrame([{"logLik": f["loglik"], "Parametre": f["npar"], "Yineleme": f["iterations"],
                                     "Yakınsama": "Evet" if f["converged"] else "Hayır",
                                     "Skor/kişi": f["max_score_per_person"]}]), hide_index=True, use_container_width=True)
-        st.dataframe(tables["latent"], hide_index=True, use_container_width=True)
+        st.dataframe(titled(tables["latent"], "Örtük dağılım parametreleri"), hide_index=True, use_container_width=True)
         if not f["converged"]:
             st.error("Kestirim yakınsamadı veya sınırda: SH ve güven aralıkları raporlanmadı.")
         if f["missing"]:
             st.warning(f"{f['missing']} eksik yanıt olabilirlikten çıkarıldı (MAR varsayımı).")
         if res.get("lr"):
             lr = res["lr"]
-            st.markdown("**RSM – PCM iç içe model karşılaştırması**")
-            st.dataframe(lr["table"], hide_index=True, use_container_width=True)
+            st.dataframe(titled(lr["table"], "RSM – PCM iç içe model karşılaştırması"), hide_index=True, use_container_width=True)
             if lr["valid"]:
                 st.caption(f"LR = {lr['LR']:.3f}, sd = {lr['df']}, p = {lr['p']:.4g}. Anlamlı sonuç ortak adım "
                            "varsayımının veriyle çeliştiğini gösterir (PCM daha uygun olabilir).")
             else:
                 st.warning(lr["note"])
     with tabs[2]:
-        st.markdown("**Madde konumları (δ)**")
-        st.dataframe(tables["items"].round(4), hide_index=True, use_container_width=True)
-        st.markdown("**Ortak adım parametreleri (τ, Στ = 0)**")
-        st.dataframe(tables["steps"].round(4), hide_index=True, use_container_width=True)
+        st.dataframe(titled(tables["items"], "Madde konumları (δ)"), hide_index=True, use_container_width=True)
+        st.dataframe(titled(tables["steps"], "Ortak adım parametreleri (τ, Στ = 0)"), hide_index=True, use_container_width=True)
         if np.any(np.diff(f["tau"]) < 0):
             st.warning("Adım parametreleri sıralı değil (τ_s+1 < τ_s). Bu bir kestirim hatası değildir; bazı "
                        "kategorilerin hiçbir θ düzeyinde en olası kategori olmadığını gösterir.")
         st.caption(f["se_reason"] or "Gözlenen bilgi, ortak adımlar dahil. Kapsama doğrulanmadı.")
         if joint is not None:
             st.caption("Tam kovaryans son adımı da içerir. Adımların toplamı sıfırdır.")
-            st.dataframe(joint,hide_index=True)
+            st.dataframe(titled(joint, "Madde konumları ve ortak adımların kovaryans matrisi"),hide_index=True)
         elif not f["se_reason"]:
             st.caption("Analitik kovaryans doğrulanamadı. SH değerleri özgün sayısal bilgi matrisine dayanır.")
     with tabs[3]:
@@ -257,7 +255,7 @@ def render(data, item_cols=(), id_col=None, group_col=None):
                            xaxis_title="Kişi sayısı", template="plotly_white")
         st.plotly_chart(fig4, use_container_width=True)
     with tabs[5]:
-        st.dataframe(apa_p_frame(ifit).round(3), hide_index=True, use_container_width=True)
+        st.dataframe(titled(apa_p_frame(ifit), "Madde Uyumu"), hide_index=True, use_container_width=True)
         st.caption("Infit/Outfit MNSQ ve ZSTD: WLE θ ile, uç puanlı kişiler hariç. θ aynı veriden kestirildiği "
                    "için kısa testlerde MNSQ beklenen değeri 1'in biraz altındadır; ZSTD'yi bu nedenle temkinle "
                    "yorumlayın. Bilgi fonksiyonu Rasch ailesinde koşullu varyansa eşittir.")

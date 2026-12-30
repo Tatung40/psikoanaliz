@@ -78,7 +78,9 @@ def _academic_clean(doc,groups):
     """Remove technical/certification paragraphs and status labels from the academic body (presentation rules of #225)."""
     from docx.text.paragraph import Paragraph
     from docx.oxml.ns import qn
-    from ui.presentation import STATUS_COLS, _strip_status, clean
+    from ui.presentation import (STATUS_COLS, _strip_status, clean, _generalizability_page,
+                                 _base_field, _STATE_FIELDS, _ROW_FIELDS, _DEVELOPER_STATE)
+    legacy = _generalizability_page()
     for name in list(groups):
         kept=[]
         for element in groups[name]:
@@ -115,16 +117,27 @@ def _academic_clean(doc,groups):
                 essential_person={'Birey','Ham puan','Yetenek (θ)','SH (θ)','Posterior SS (θ)','Yöntem','Belirsizlik türü','Durum'}
                 drop=[i for i,h in enumerate(header) if not (person_results and h in essential_person) and
                       (h in STATUS_COLS or h.casefold() in TECHNICAL_KEYS or re.search(r'(?i)kanıt|doğrulama|sertifika|kapsam durumu',h))]
+                # A translated Status column can contain item-specific failures
+                # or statistical decisions. Only remove known developer labels.
+                if not legacy:
+                    for i in list(drop):
+                        if _base_field(header[i]) in _STATE_FIELDS and any(
+                                not _DEVELOPER_STATE.fullmatch(row.cells[i].text.strip()) for row in table.rows[1:]):
+                            drop.remove(i)
+                identity_first = not legacy and header and _base_field(header[0]) in _ROW_FIELDS
                 for row in list(table.rows)[1:]:
                     first=row.cells[0].text.strip().casefold() if row.cells else ''
-                    if not person_results and first in TECHNICAL_KEYS:row._tr.getparent().remove(row._tr)
+                    if not person_results and not identity_first and first in TECHNICAL_KEYS:row._tr.getparent().remove(row._tr)
                 for row in table.rows:
                     cells=row._tr.findall(qn('w:tc'))
                     for i in sorted(drop,reverse=True):
                         if i<len(cells):row._tr.remove(cells[i])
+                visible=[h for i,h in enumerate(header) if i not in drop]
                 for row in table.rows:
-                    for cell in row.cells:
+                    for i,cell in enumerate(row.cells):
                         if person_results:continue  # IDs, refusal reasons and computed results are data, not prose.
+                        if not legacy and i<len(visible) and _base_field(visible[i]) in _ROW_FIELDS | _STATE_FIELDS:
+                            continue
                         t=cell.text
                         new=_strip_status(t) if t else t
                         if new and len(new)>40:new=clean(new,'caption')[0] or ''

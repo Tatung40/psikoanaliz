@@ -34,7 +34,7 @@ def run(output,app_python=None,browser_path=None):
                     names=['Model özeti, LogLik, AIC/BIC ve yakınsama','Madde parametreleri',
                         'Birey EAP yetenekleri ve posterior SH','Madde/kategori tepki eğrileri',
                         'Madde ve test bilgisi, koşullu SEM','Aynı veri üzerinde model karşılaştırması (ML AIC/BIC)',
-                        'Madde uyumu: Infit, Outfit, S-X² (kütüphane API)']
+                        'Madde uyumu: Infit, Outfit, S-X²']
                     for label in names:expect(page.get_by_role('checkbox',name=label,exact=True)).to_be_checked()
                     page.get_by_role('button',name='Hesapla',exact=True).click()
                     summary=wait_converged(page,out)
