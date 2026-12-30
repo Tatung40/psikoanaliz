@@ -31,6 +31,8 @@ NAMES = {"GRM": "Aşamalı tepki modeli (GRM)", "PCM": "Kısmi puan modeli (PCM)
 Q3_NOTE = "Q3 için evrensel bir kesme değeri yoktur. Pozitif düzeltilmiş Q3, iki maddenin modelin açıkladığından daha çok birlikte değiştiğini gösterir."
 LD_NOTE = ("Cramér V etki büyüklüğüdür; p değeri örneklem büyüklüğüne de bağlıdır. LD-X² ve LD-G² için ki-kare dağılımı yaklaşıktır.")
 SX2_NOTE = "S-X² için ki-kare dağılımı yaklaşıktır. RMSEA uyumsuzluğun büyüklüğünü, p değeri yalnız istatistiksel anlamlılığı gösterir."
+SX2_NOTE_RASCH = ("PCM ve RSM için S-X² serbestlik derecesi, p değeri ve RMSEA verilmez: parametreler birlikte kestirildiğinden istatistiğin dağılımı "
+                  "tam sayılı bir serbestlik derecesine karşılık gelmez. Beklenen S-X², model geçerliyken istatistiğin ortalamasıdır; bir kesme değeri değildir.")
 CLOSED = "3PL ve 4PL modellerinde ve yakınsamayan kestirimlerde p değeri sunulmaz; ki-kare yaklaşımı bu koşullarda doğrulanmamıştır."
 OBSERVED = "Kestirim, Q3 ve LD hesapları gözlenen yanıtlarla yapılır; eksiklik için rastgele kayıp (MAR) varsayılır."
 METHODS = {
@@ -40,6 +42,9 @@ METHODS = {
     "p": "LD p değeri, beklenen sıklıkların hiçbiri 1'in altında değilse ve en çok %20'si 5'in altındaysa verilir (Cochran, 1954).",
     "SX2": "S-X²: aynı toplam puanı alan bireylerde gözlenen ve beklenen kategori sıklıkları; beklenen sıklığı 1'in altında kalan "
            "komşu hücreler birleştirilir; sd = hücre sayısı − puan grubu sayısı − madde parametresi sayısı.",
+    "SX2_RASCH": "S-X²: aynı toplam puanı alan bireylerde gözlenen ve beklenen kategori sıklıkları; beklenen sıklığı 1'in altında kalan "
+                 "komşu hücreler birleştirilir. Beklenen S-X²: model geçerliyken büyük örneklemdeki ortalama; parametrelerin birlikte kestirilmesi "
+                 "hesaba katılır.",
     "limits": "p değerleri yaklaşık ki-kare dağılımına dayanır; kesme değeri ve karar verilmez.",
     "ML": "Madde parametreleri marjinal en çok olabilirlik ile kestirilir; eksik yanıtlar olabilirliğe katılmaz.",
 }
@@ -58,6 +63,9 @@ REFERENCES = {
             "Chalmers, R. P. (2012). mirt: A multidimensional item response theory package for the R environment. "
             "*Journal of Statistical Software, 48*(6), 1–29."),
 }
+REFERENCES["SX2_RASCH"] = REFERENCES["SX2"] + (
+    "Chernoff, H. ve Lehmann, E. L. (1954). The use of maximum likelihood estimates in χ² tests for goodness of fit. "
+    "*The Annals of Mathematical Statistics, 25*(3), 579–586.",)
 # diverging: blue - neutral gray - red; sequential: one hue from the neutral gray
 DIVERGING = [[0, "#184f95"], [.25, "#6da7ec"], [.5, "#efefef"], [.75, "#ec835a"], [1, "#b3321f"]]
 SEQUENTIAL = [[0, "#efefef"], [.5, "#6da7ec"], [1, "#184f95"]]
@@ -242,6 +250,11 @@ def _dependence(frame, view, tables, pictures):
     tables["Seçilen çift"] = detail
 
 
+def _rasch(view):
+    """S-X2 of the PCM and the RSM: mean under the model in place of df, p and RMSEA."""
+    return bool(view["sx2"]) and "Beklenen S-X²" in view["sx2"]["items"]
+
+
 def _item_fit(view, tables, pictures):
     st.subheader("Madde Uyumu")
     if view["sx2"] is None:
@@ -254,7 +267,7 @@ def _item_fit(view, tables, pictures):
         _note(f"- {name}: {reason}")
     if view["closed"]:
         _note(CLOSED)
-    _note(SX2_NOTE)
+    _note(SX2_NOTE_RASCH if _rasch(view) else SX2_NOTE)
     if fit["n"] < view["n"]:
         _note(f"S-X² yalnız bütün maddeleri yanıtlayan {fit['n']} bireyle hesaplandı. Bu sonuç, eksik yanıtların tümüyle rastgele olduğu varsayımına dayanır.")
     name = st.selectbox("Madde", list(fit["scores"]), key="lf_item")
@@ -319,7 +332,7 @@ def _software(fit, sort):
 
 
 def _method(view, model, software):
-    used = [k for k, on in (("ML", True), ("Q3", view["q3"]), ("LD", True), ("p", not view["closed"]), ("SX2", view["sx2"]), ("limits", not view["closed"])) if on]
+    used = [k for k, on in (("ML", True), ("Q3", view["q3"]), ("LD", True), ("p", not view["closed"]), ("SX2_RASCH" if _rasch(view) else "SX2", view["sx2"]), ("limits", not view["closed"])) if on]
     packages = ", ".join(f"{name} {number}" for name, number in software["packages"].items())
     lines = [f"Model: {NAMES.get(model, model)}", f"Yazılım: {software['engine']}; {packages}"] + [METHODS[k] for k in used]
     return lines, [r for k in used for r in REFERENCES.get(k, ())]

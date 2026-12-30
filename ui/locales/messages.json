@@ -18463,9 +18463,25 @@
     "tr": "Tekdüze çekirdekte bazı puanların tek bir eşdeğeri yoktur: birikimli dağılım, gözlenmeyen puanlar boyunca sabit kalıyor",
     "en": "With the uniform kernel, some scores have no unique equivalent: the cumulative distribution stays constant across scores that were not observed"
   },
-  "ui.local_fit.1668e4313cc6": {
-    "tr": "S-X² için p değeri hesaplanamadı.",
-    "en": "The p-value for S-X² could not be computed."
+  "ui.local_fit.b3e3979995d0": {
+    "tr": "Beklenen S-X²",
+    "en": "Expected S-X²"
+  },
+  "ui.local_fit.24301a1eb929": {
+    "tr": "PCM ve RSM için S-X² serbestlik derecesi, p değeri ve RMSEA verilmez: parametreler birlikte kestirildiğinden istatistiğin dağılımı tam sayılı bir serbestlik derecesine karşılık gelmez. Beklenen S-X², model geçerliyken istatistiğin ortalamasıdır; bir kesme değeri değildir.",
+    "en": "For the PCM and the RSM, S-X² has no degrees of freedom, p-value or RMSEA: because the parameters are estimated jointly, the distribution of the statistic does not correspond to a whole number of degrees of freedom. Expected S-X² is the mean of the statistic when the model holds; it is not a cut-off."
+  },
+  "ui.local_fit.259b13b76d02": {
+    "tr": "S-X²: aynı toplam puanı alan bireylerde gözlenen ve beklenen kategori sıklıkları; beklenen sıklığı 1'in altında kalan komşu hücreler birleştirilir. Beklenen S-X²: model geçerliyken büyük örneklemdeki ortalama; parametrelerin birlikte kestirilmesi hesaba katılır.",
+    "en": "S-X²: observed and expected category frequencies among persons with the same total score; neighbouring cells with an expected frequency below 1 are merged. Expected S-X²: large-sample mean when the model holds; it takes the joint estimation of the parameters into account."
+  },
+  "ui.local_fit.dcf32899c19e": {
+    "tr": "S-X² için referans dağılım hesaplanamadı.",
+    "en": "The reference distribution of S-X² could not be computed."
+  },
+  "ui.local_fit.f71979927e01": {
+    "tr": "Chernoff, H. ve Lehmann, E. L. (1954). The use of maximum likelihood estimates in χ² tests for goodness of fit. *The Annals of Mathematical Statistics, 25*(3), 579–586.",
+    "en": "Chernoff, H., & Lehmann, E. L. (1954). The use of maximum likelihood estimates in χ² tests for goodness of fit. *The Annals of Mathematical Statistics, 25*(3), 579–586."
   },
   "ui.local_fit.b7ad2062e196": {
     "tr": "Çok kategorili yerel uyum motoru (core.local_fit_polytomous)",

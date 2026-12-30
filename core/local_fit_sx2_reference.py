@@ -16,6 +16,9 @@ does not depend on it. This gives L in closed form from one latent value; the la
 the information without enumeration of response patterns:
     I = sum_s N_s Cov(category indicators | s) + n sum_s P_s' (P_s')^T / P_s,   P_s: probability of the total score s.
 The first part contains the information V holds about the parameters, so C has no negative eigenvalue.
+
+The application shows only the mean of the limit. tail() gives p-values for the validation study; they did not meet every
+registered criterion and are not shown to users.
 """
 import numpy as np
 from scipy.optimize import brentq
@@ -24,7 +27,7 @@ from core import local_fit_models as models
 from core.local_fit_statistics import Unavailable, _add_item, score_distributions
 
 MODELS = ("PCM", "RSM")
-FAILED = "S-X² için p değeri hesaplanamadı."
+FAILED = "S-X² için referans dağılım hesaplanamadı."
 
 
 def tail(x, weights):

@@ -1,0 +1,6 @@
+rsm | S-X2/weights/mean/p in R: 16.2789/18/16.2752/0.4536 18.9835/18/16.2843/0.2839 27.4340/19/17.2463/0.0538 12.9364/18/16.2506/0.6986 
+  largest difference from the application: loglik 1.0e-07 stat 4.9e-09 weight 1.8e-10 p 3.0e-10 
+pcm | S-X2/weights/mean/p in R: 12.0943/12/9.8306/0.2649 10.7470/12/9.9140/0.3695 3.4542/13/10.8313/0.9824 9.2332/13/10.8081/0.5852 7.3251/12/9.8124/0.6811 
+  largest difference from the application: loglik 2.1e-07 stat 1.3e-08 weight 1.0e-09 p 1.3e-09 
+mixed | S-X2/weights/mean/p in R: 3.6099/7/5.6800/0.7016 26.3613/11/8.7125/0.0012 16.6162/13/8.7921/0.0437 9.5324/9/4.6630/0.0627 
+  largest difference from the application: loglik 1.0e-07 stat 1.3e-07 weight 9.6e-09 p 5.4e-09 

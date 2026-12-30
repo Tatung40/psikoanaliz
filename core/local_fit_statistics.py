@@ -23,7 +23,8 @@ Item fit
       within groups of persons with the same total score s,
           E_i(k | s) = N_s * sum_q w_q P_i(k | z_q) L_-i(s - k | z_q) / sum_q w_q L(s | z_q),
       where L is the total score distribution (Lord & Wingersky, 1984) and L_-i leaves item i out.
-      Degrees of freedom = cells - score groups - parameters of the item response function.
+      Degrees of freedom = cells - score groups - parameters of the item response function. This published rule is an
+      approximation. The application does not use it for the PCM and the RSM (core.local_fit_sx2_reference).
       It needs complete responses and ordered categories: with nominal categories the total score depends on arbitrary codes.
   Pooling of sparse cells follows the published behaviour of R mirt 1.48 and 1.49 (Chalmers, 2012), step by step, so
       results can be compared with that package. Every cell stays a union of (score, category) cells of the same item.

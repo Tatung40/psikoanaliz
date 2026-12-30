@@ -38,7 +38,7 @@ The moment generating function Π(1 − 2 λ_c t)^(−1/2) equals that of a chi-
 - a′I_rest a = 0 means that the other items (two or more), given their own total score, do not react to a. For the PCM only changes of item i, a common shift of all other items, and σ do this; for the RSM only the location of item i, the common shift and σ.
 - For μ_j = 1 such a direction would also have to leave the distribution of the total score unchanged. A change of one item, a shift or a change of σ moves that distribution, unless the derivatives of P_s in these few directions are linearly dependent.
 
-Apart from that degenerate case all weights are positive: **the covariance keeps its full rank f, estimation removes no dimension, and no whole-number correction is exact.** Weights near 0 are frequent, because the total score says little about one item. In a long test μ goes to 1 for the parameters of the item itself and to 0 for shared parameters, so tr(I⁻¹ I_i) approaches 1 (RSM) and K − 1 (PCM). This is a tendency, not a rule for finite tests: `sx2_integer_rules.py` finds values from 0.3 to 7.0, and error rates from .025 to .170 for m = K and from .005 to .065 for m = 1 (`EVIDENCE_sx2_integer_rules.txt`).
+Apart from that degenerate case all weights are positive: **the covariance keeps its full rank f, estimation removes no dimension, and no whole-number correction is exact.** Weights near 0 are frequent, because the total score says little about one item. In a long test μ goes to 1 for the parameters of the item itself and to 0 for shared parameters, so tr(I⁻¹ I_i) approaches 1 (RSM) and K − 1 (PCM). This is a tendency, not a rule for finite tests: `sx2_integer_rules.py` finds values from 0.3 to 7.0, and error rates from .025 to .170 for m = K and from .007 to .065 for m = 1 (`EVIDENCE_sx2_integer_rules.txt`).
 
 σ never counts. In the Rasch family S is sufficient for the latent variable (Andersen, 1973), π_sk does not depend on σ and its column in Λ is 0. The estimate of σ still matters through I⁻¹.
 
@@ -79,6 +79,31 @@ Criteria. From `validation/p3_sx2_analytic/PROTOCOL.json`, unchanged, for A: sim
 Independent check in base R (`sx2_limit.R`): own derivatives, information by enumeration of all patterns, Imhof (1961) integral; weights and p-values within 1e-6; own simulation (RSM, 4 items, 3 categories, N = 5000, seeds 20270107 to 20270110 with 750 samples each) with a 95 % interval that overlaps [.045, .055].
 
 Decision. If all criteria hold, p-values from the limit replace the df-based ones for the PCM and the RSM. If a design fails, the p-value is withheld in the region that the design represents, and this region is confirmed with new seeds. If the derivation fails, all p-values of the PCM and the RSM are withheld and S-X² stays. No criterion is changed after the runs. `sx2_simulation.py check` applies the criteria.
+
+## 9. Results
+
+Records: `sx2_confirmation/` (one file per stage), `EVIDENCE_sx2_limit.txt`, `EVIDENCE_sx2_integer_rules.txt`. Sections 1 to 8 are as registered, except for one corrected number in section 4 (smallest error rate for m = 1: .007, not .005).
+
+**Independent check.** Weights, S-X² and p-values of base R and the application agree within 1e-8, 2e-7 and 6e-9 (13 items in three tests, both models, unequal numbers of categories).
+
+**Stage A: the criterion for single items is not met.** Mean rate .0513 (95 % interval .0504 to .0521), but the simultaneous upper limit of the worst item is above .07 in 4 of 18 designs:
+
+| Design | Pooled rate | Largest item rate | Upper limit |
+|---|---|---|---|
+| RSM, 4 items, 5 categories, N = 1000 | .055 | .062 | .073 |
+| RSM, 10 items, 3 categories, N = 1000 | .055 | .059 | .071 |
+| PCM, 4 items, 5 categories, N = 1000 | .050 | .061 | .071 |
+| PCM, 10 items, 3 categories, N = 5000 | .054 | .068 | .080 |
+
+The first three are compatible with chance among 108 items. The last is not (Bonferroni p = .006 over the stage).
+
+**Stage C:** all criteria met, mean rate .0519 (.0508 to .0529). **Misfit:** the changed item is rejected in 300 of 300 (RSM) and 283 of 300 samples (PCM).
+
+**Mean under the model:** the average S-X² differs from it by at most 0.23 in the 33 designs of stages A and C.
+
+**Whole-number rules in the same samples** (stages A and C, range of the pooled rate): m = 1 .035 to .053 (RSM) and .015 to .042 (PCM); m = K .079 to .118 (RSM) and .059 to .076 (PCM); m = K + 1 .099 to .172 (RSM) and .077 to .128 (PCM).
+
+**Decision.** The failed designs cover both models, 4 and 10 items, 3 and 5 categories, N = 1000 and 5000, so no region is left that they do not represent. The p-value is withheld for the PCM and the RSM, as are df and RMSEA. S-X², its cells and its mean under the model stay. The criteria are unchanged, and the failure is not explained away: a pooled rate near .05 does not replace the criterion for single items.
 
 ## Sources
 

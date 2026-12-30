@@ -2,7 +2,7 @@
 
 Code: `core/local_fit_statistics.py` (statistics), `core/local_fit_models.py` (calibration), `core/local_fit_polytomous.py` (tables and refusals), `ui/local_fit_view.py` (page).
 
-This record covers numerical equivalence only. It says nothing about Type I error, power or the validity of an inference; the one calculation that touches the error rate, item 2 under *Discrepancies*, shows a limit and certifies nothing. No certification status changes.
+This record covers numerical equivalence only. It says nothing about Type I error, power or the validity of an inference. The exceptions are item 2 under *Discrepancies* and the section *S-X² of the PCM and the RSM*; they cover only the designs named there. No certification status changes.
 
 ## Applicability
 
@@ -18,7 +18,7 @@ The refusal of S-X² for the NRM is not a missing feature. When two category cod
 
 - **LD-X², LD-G²** (Chen & Thissen, 1997): observed against model-implied two-way table over the persons who answered both items, df = (K1 − 1)(K2 − 1). Their chi-square distribution is an approximation, because the parameters come from all items.
 - **V** = sqrt(X² / (N min(K1 − 1, K2 − 1))). For ordered categories it has the sign of the difference between the observed and the expected Goodman–Kruskal gamma.
-- **S-X²** (Orlando & Thissen, 2000; Kang & Chen, 2008, 2011): df = cells − score groups − parameters of the item response function. That number is K for all four ordered models: slope and K − 1 intercepts (GRM, GPCM), or K − 1 steps and the latent standard deviation (PCM, RSM). Cells are pooled in the order of R mirt, minimum expected frequency 1.
+- **S-X²** (Orlando & Thissen, 2000; Kang & Chen, 2008, 2011): GRM and GPCM: df = cells − score groups − K, the slope and the K − 1 intercepts of the item. PCM and RSM: no df, no p-value and no RMSEA; the table gives the mean of S-X² under the model (section *S-X² of the PCM and the RSM*). Cells are pooled in the order of R mirt, minimum expected frequency 1.
 - **LD p-value**: given only when no expected frequency is below 1 and at most 20 % are below 5 (Cochran, 1954).
 - **PCM, RSM**: slope 1 and free latent variance (R mirt `Rasch` and `rsm`). The PCM page of the application fixes the variance and is a different parameterization.
 - **Missing responses**: they are left out of the likelihood (missing at random). Q3 and LD use the persons who answered both items. S-X² needs complete responses; the user can ask for the persons without missing responses, which assumes that responses are missing completely at random.
@@ -59,15 +59,24 @@ Base R without any package: LD-X², LD-G², df, p, V, EAP, Q3 and the expected S
    - *Literature.* Kang and Chen (2008, p. 396) use df = K_i Z_i − m − C_i: score groups × highest item score − number of item parameters estimated − merged categories. Their example, a GPCM item with five categories, has m = 5, the K of the application. They fix the slope of the PCM and the RSM at 1 and the latent distribution at N(0, 1), so their PCM has at most K − 1 parameters per item. They describe the RSM as nested in the PCM and the PCM as nested in the GPCM, and their number of item parameters never rises in this direction. They do not state m for the RSM. The count of R mirt for the RSM, K + 1 = 6, would be larger than their m for the GPCM. The documentation of the R package irtQ 1.4.0 counts K for GRM and GPCM and K − 1 for the PCM.
    - *Comparison with their error rates* (`kang_chen_design.py`, `EVIDENCE_kang_chen_design.txt`): five items with five categories, calibrated by the application, 600 samples of 1000 and of 5000 persons. Their Table 2 gives, averaged over four sample sizes, .052 (RSM), .053 (PCM) and .049 (GPCM). The application reaches these values with m = 2 for the RSM (.053 and .055), m = 4 for the PCM (.050 and .051) and m = 5 for the GPCM (.057 and .050). With its own count, m = 5, the RSM gives .098 and .095 and the PCM .059 and .061; with the count of R mirt the RSM gives .118 and .116. The published rate for the RSM therefore does not support m = K for the RSM.
    - *Not explained.* Kang and Chen report that leaving out m changes the error rates by only .004 to .006. Here the change is about .04 for the GPCM (m = 5 against m = 0).
-   - The application keeps K. A change of the df would change reported p-values and needs a separate decision.
+   - *Result.* No whole number is right for the PCM and the RSM, neither K nor K + 1, K − 1 or 1. The application therefore no longer gives a df for these two models; see the next section. `local_fit_statistics.sx2` still computes the published rule with K, so that the comparison with R mirt stays possible.
 3. **RSM_skewed, calibrated.** One item is pooled differently because one expected frequency is 0.99999985 in the application and 1.000002 in R mirt; the limit is 1. At equal parameters the cells are identical.
 4. **R mirt 1.49, log-likelihood of PCM and RSM.** At equal parameters 1.49 reports a log-likelihood that differs by up to 6.8e-4 from 1.48. An integral with 2001 nodes agrees with the application and 1.48 within 4.8e-7. The statistics of both versions are equal.
 5. **Found in the application during this work.** When two score groups with one person each followed each other, the first person was lost in the pooling. The comparison of `GRM_skewed` showed it; it is corrected, and a permanent test counts the persons.
 6. **Pooling order of R mirt.** `collapseCells` marks the rows that need pooling before it removes the rows with one person and does not shift the marks. The application follows this order, so that results can be compared. It changes which neighbours are joined; every cell remains a union of cells of the same item.
 
+## S-X² of the PCM and the RSM
+
+`SX2_NULL_DISTRIBUTION.md` holds the derivation, the protocol that was fixed before the confirmation runs, and the results.
+
+- With jointly estimated parameters the limit of S-X² is a weighted sum of chi-square variables. The covariance of the residuals keeps its full rank and the weights that estimation changes lie strictly between 0 and 1, so no whole-number df is exact. The latent variance has no effect on the expected table.
+- Over random parameters the exact error rate of the nominal 5 % test is .025 to .170 with m = K and .007 to .065 with m = 1.
+- Base R, without code of the application, gives the same weights within 1e-8.
+- In the confirmation runs the mean error rate of the weighted sum was .051 to .052, but one registered criterion failed: in 4 of 18 designs the upper limit for a single item was above .07. The p-value is therefore withheld.
+
 ## Limits
 
-- The chi-square distributions of LD-X², LD-G² and S-X² are approximations. The page gives no verdict and no cut-off.
+- The chi-square distributions of LD-X², LD-G² and S-X² are approximations. S-X² of the PCM and the RSM has no p-value. The page gives no verdict and no cut-off.
 - The analysis is refused, with the reason, when a category between the lowest and the highest was never chosen, when an item has no variation, when the RSM gets unequal numbers of categories, or when the maximum likelihood solution does not exist or is not unique.
 
 ## Run
@@ -81,6 +90,11 @@ Rscript validation/polytomous_local_fit/nrm_calibration.R LIBRARY
 Rscript validation/polytomous_local_fit/rsm_df.R LIBRARY 3000
 python validation/polytomous_local_fit/multiprecision.py
 python validation/polytomous_local_fit/kang_chen_design.py 600
+python validation/polytomous_local_fit/sx2_integer_rules.py 60
+python validation/polytomous_local_fit/sx2_simulation.py STAGE OUT/STAGE.json
+PYTHONPATH=.:validation/polytomous_local_fit python validation/polytomous_local_fit/sx2_limit_cases.py OUT/limit
+Rscript validation/polytomous_local_fit/sx2_limit.R OUT/limit compare
+Rscript validation/polytomous_local_fit/sx2_limit.R - simulate SEED SAMPLES
 ```
 
 Run from the repository root with `PYTHONPATH=.`. LIBRARY is the R library with the version of mirt to test. `nrm_calibration.R` and `rsm_df.R` also run without LIBRARY (or with `-`) in base R alone. `reference_values.json` holds the R values that `tests/test_local_fit_polytomous.py` reads.

@@ -241,6 +241,31 @@ def test_tail_of_the_weighted_sum(r):
         tail(1., [1., 0.])
 
 
+@pytest.mark.parametrize("model", ["GRM", "GPCM", "PCM", "RSM"])
+def test_sx2_table_shows_the_reference_of_its_model(model):
+    x = pd.DataFrame(responses(model, (500, (4,) * 5, (.9, 1.3), 0., .02, 0.), 211), columns=list("abcde"))
+    out = L.run(x, model, complete_cases=True)
+    table, (w, P) = out["sx2"]["items"], L.probabilities(out)
+    rows = S.sx2(x.dropna().to_numpy(), P, w, [4] * 5)
+    np.testing.assert_array_equal(table["S-X²"], [r["stat"] for r in rows])
+    if model in ("GRM", "GPCM"):                                                             # the published rule, unchanged
+        for column, key in (("Serbestlik derecesi", "df"), ("p", "p"), ("RMSEA", "rmsea")):
+            np.testing.assert_array_equal(table[column], [r[key] for r in rows])
+        return
+    assert list(table) == ["Madde", "S-X²", "Beklenen S-X²"]                                 # no df, p or RMSEA
+    cells = np.array([r["df"] + 4 for r in rows])
+    assert (table["Beklenen S-X²"] < cells).all() and (table["Beklenen S-X²"] > cells - 4).all()
+
+
+def test_a_missing_reference_keeps_the_statistic(monkeypatch):
+    x = pd.DataFrame(responses("RSM", (400, (4,) * 5, (1., 1.), 0., 0., 0.), 221), columns=list("abcde"))
+    def refuse(*_):
+        raise S.Unavailable("neden")
+    monkeypatch.setattr(L, "Reference", refuse)
+    table = L.run(x, "RSM")["sx2"]["items"]
+    assert np.isfinite(table["S-X²"]).all() and table["Beklenen S-X²"].isna().all()
+
+
 # ------------------------------------------------------------------ dependence, misfit
 @pytest.mark.parametrize("model", ["GRM", "PCM", "GPCM", "RSM", "NRM"])
 def test_planted_dependence_is_the_strongest_pair(model):
