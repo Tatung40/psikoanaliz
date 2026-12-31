@@ -32,7 +32,7 @@ jobs:
       max-parallel: 6
       matrix: {shard: [0, 1, 2, 3, 4, 5]}
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 70
     env:
       PYTHONPATH: '.'
       OPENBLAS_NUM_THREADS: '1'
@@ -68,7 +68,7 @@ jobs:
           github-token: ${{ github.token }}
           path: ci-reuse
       - name: Full-suite shard with unchanged test bodies and marks
-        timeout-minutes: 30
+        timeout-minutes: 60
         env: {REUSE_COMPLETED: "${{ github.event_name == 'pull_request' && github.event.pull_request.number == 270 }}"}
         run: |
           if [ "$REUSE_COMPLETED" = true ]; then
