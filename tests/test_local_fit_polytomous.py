@@ -550,7 +550,8 @@ def test_archived_results_meet_the_registered_criteria_and_streams_are_distinct(
     folder = Path(__file__).resolve().parents[1] / "validation/polytomous_local_fit"
     monkeypatch.syspath_prepend(str(folder))
     study = importlib.import_module("sx2_conditional_simulation")
-    assert study.check(folder / "sx2_conditional_confirmation") == 0
+    from validation.polytomous_local_fit import sx2_conditional_validation as gate
+    assert gate.check(folder / "sx2_conditional_confirmation") == 0
     assert len(set(study.SEEDS.values())) == len(study.SEEDS)
     keys = np.array([np.random.SeedSequence(study.SEEDS[stage], spawn_key=(at, number, 0)).generate_state(2, np.uint64)
                      for stage in ("C3", "F3", "items", "C4", "F4", "items4") for at in range(len(study.designs(stage)[3])) for number in range(100)])
