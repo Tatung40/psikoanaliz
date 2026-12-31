@@ -163,7 +163,7 @@ def check_items(tables):
     found, share = [], .05 / len(tables)
     for t in tables:
         n, J, name, other = t["samples"] - t["not_calibrated"], t["design"][1], " ".join(map(str, t["design"])), [i for i in range(t["design"][1]) if i not in t["changed"]]
-        low = lambda y, a: beta.ppf(a, y, n - y + 1) if y else 0.
+        low = lambda y, a: float(beta.ppf(a, y, n - y + 1)) if y else 0.
         before, after = (np.array(t[k])[other] / n for k in ("before", "after"))
         print(f"  {name}: other items rejected {before.mean():.3f} (largest {before.max():.3f}), corrected {after.mean():.3f} ({after.max():.3f}); any of them {t['any_other_before'] / n:.3f}, "
               f"corrected {t['any_other_after'] / n:.3f}; changed item {[round(t['before'][i] / n, 3) for i in t['changed']]}, corrected {[round(t['after'][i] / n, 3) for i in t['changed']]}; "

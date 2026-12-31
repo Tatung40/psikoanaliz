@@ -1,4 +1,5 @@
 """Local dependence and item fit for polytomous models: R reference values, exact enumeration, invariances and refusals."""
+import importlib
 import json
 from pathlib import Path
 
@@ -408,6 +409,17 @@ def test_every_table_is_reached_and_all_are_equally_frequent(model, start, kinds
         assert ((flow[up] - flow.T[up])[used] ** 2 / both[used]).sum() < chi2.isf(1e-4, max(used.sum(), 1))      # symmetric
         reached = np.linalg.matrix_power((flow + flow.T > 0) + np.eye(len(tables)), len(tables)) > 0
         assert reached.all() == (kind != "link")           # hexagons of two items are not enough with four categories
+
+
+def test_archived_results_meet_the_registered_criteria_and_streams_are_distinct(monkeypatch):
+    folder = Path(__file__).resolve().parents[1] / "validation/polytomous_local_fit"
+    monkeypatch.syspath_prepend(str(folder))
+    study = importlib.import_module("sx2_conditional_simulation")
+    assert study.check(folder / "sx2_conditional_confirmation") == 0
+    assert len(set(study.SEEDS.values())) == len(study.SEEDS)
+    keys = np.array([np.random.SeedSequence(study.SEEDS[stage], spawn_key=(at, number, 0)).generate_state(2, np.uint64)
+                     for stage in ("C3", "F3", "items") for at in range(len(study.designs(stage)[3])) for number in range(100)])
+    assert len(np.unique(keys, axis=0)) == len(keys) == 1700
 
 
 def test_other_items_are_not_blamed_for_a_deviating_one():

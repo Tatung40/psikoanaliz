@@ -196,6 +196,49 @@ Requested by the owner after the audit; section 9 had excluded a third registrat
 
 **Decision.** If all criteria hold, the model p-values are shown within the range of section 7 and p* within its own range. If a criterion for p* fails, p* is withheld. If any other one fails, all p-values of the PCM and the RSM are withheld.
 
+## 14. Results of the third registration
+
+Files and protocol were frozen before the first run (`sx2_conditional_confirmation/FREEZE_third.txt`). Archived: `items.json`, `C3.json`, `F3.json`, `EVIDENCE_sx2_conditional_practical_third.txt`, `EVIDENCE_sx2_conditional_fitted.txt`, `EVIDENCE_sx2_conditional_fitted_compare.txt`, `EVIDENCE_sx2_conditional_check_third.txt`. **All criteria hold.**
+
+| Criterion | Limit | Result |
+|---|---|---|
+| Standard deviation of p over 300 new, disjoint streams, 49 p-values | .012 | largest .0090 |
+| Time, 40 items, 5 categories, 5000 persons | 30 s | PCM 8.3 s, RSM 18.3 s |
+| C3, mean error rate of the four designs | 95 % interval within .04 to .06 | .0496 (.0477 to .0516) |
+| F3, chain of the application, mean error rate | 95 % interval within .04 to .06 | .0491 (.0446 to .0537) |
+| F3, standard error per design | .004 | .0033 and .0032 |
+| Base R, 16 exact p-values with fitted frequencies | 3.5 standard errors | at most 2.84 |
+| Base R, S-X² and cells | 1e-4, equal | 5e-6, equal |
+| Items that follow the model, corrected, one changed item | not above .05 | at most .008 per item |
+| "At most one item deviates", one changed item | not above .05 | .024 to .056, no lower limit above .05 |
+| Common p, no changed item | not above .05 | .050 and .062, no lower limit above .05 |
+| Changed item after the correction | lower limit > .10 | found in .71 to .97 |
+
+*Effect of the correction, 500 samples per design.* "Any other" is the share of samples in which at least one item that follows the model gets p ≤ .05.
+
+| Changed item | Any other, p (model) | Any other, p (item) | Changed item, p (model) | Changed item, p (item) |
+|---|---|---|---|---|
+| RSM, 10 items, slope 2 | .574 | .002 | 1.000 | .944 |
+| PCM, 10 items, slope 2 | .538 | .002 | .934 | .706 |
+| RSM, slope 0.5 | .288 | .000 | 1.000 | .968 |
+| RSM, noise | .234 | .000 | .994 | .930 |
+| PCM, slope 0.5 | .250 | .000 | .978 | .880 |
+| PCM, noise | .302 | .000 | .998 | .944 |
+| RSM, steps | .830 | .034 | 1.000 | .960 |
+| none, RSM | .322 | .000 | – | – |
+| none, PCM | .342 | .002 | – | – |
+
+*Two changed items* (slope 0.5, described only). "At most one item deviates" is rejected in .996 (RSM) and .712 (PCM) of the samples; then no p* is given. No other item is rejected. In the PCM the changed items are found in only .09 and .14 of the samples, because each of them hides the other one: **a large p* is no evidence that an item fits.**
+
+*Remarks.*
+- p* is conservative. It is built for the statement about one item and pays with power, most for a slope of 2 in the PCM (.934 to .706).
+- The archived check script stopped in the stage of the items because a comparison returned a numpy value that cannot be multiplied with a list. The type was corrected after the runs; criteria and results are unchanged. `sx2_conditional_fitted_compare.py`, `sx2_conditional_connection.py` and the page were written after the freeze; the comparison uses the seed 20290604, which no other run used.
+- p* takes 44 s for the PCM and 61 s for the RSM with 20 items, 5 categories and 5000 persons. It is calculated on request only, and the registration has no limit for it.
+
+**Decision.** By the rule of section 13 the model p-values of the PCM and the RSM are shown within the range of section 7, and p* for 4 to 20 items and at most 5000 persons.
+
+*Open.* How fast the chain moves in directions other than S-X² is measured only by the spread of p and by power, not proved. Items with several deviating neighbours cannot be judged one by one. The large-sample p-values of other models are not covered.
+
 ## Sources
 
 Andersen, E. B. (1973), *Psychometrika, 38*, 123–140. Besag, J., & Clifford, P. (1989), *Biometrika, 76*, 633–642. Diaconis, P., & Sturmfels, B. (1998), *Annals of Statistics, 26*, 363–397. Ponocny, I. (2001), *Psychometrika, 66*, 437–459. Verhelst, N. D. (2008), *Psychometrika, 73*, 705–728.
