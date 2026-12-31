@@ -1,0 +1,12 @@
+Files of the third registration, frozen 2026-12-31T03:09Z, before its first run (SHA-256)
+890c99d114289b134f81d57feb91d821b97065648adb00f6352a20a06ec9c7ec  core/local_fit_models.py
+c505698d6c556136bf42b88d7f338791715d3a811c20948101086cb3674a2808  core/local_fit_statistics.py
+5552d822ba41b1835481ca877cec8951a301e43943bfcf922e71914add3a1f6d  core/local_fit_sx2_conditional.py
+7868a8c76f315cdc86b98c34d2ef4370370f255daad4fb96ce1ec4f7f860db0c  core/local_fit_sx2_reference.py
+18950f6bc7046f80d89b09d505c6701e46fe94e19b2702912cb7add7851d9973  validation/polytomous_local_fit/sx2_conditional_simulation.py
+b089d8e1cdd67ab253b4e16f367b864c786733bf5293a9b5666d4a159cc29b87  validation/polytomous_local_fit/sx2_conditional_practical.py
+64d725151d60e97a12a417cd928126780e305f27df8b2cd4d229706d74140936  validation/polytomous_local_fit/sx2_simulation.py
+54f290b98e01bbd17b2099fd5848310faf491b70fd064337a02c5124bebb0e49  validation/polytomous_local_fit/sx2_limit_cases.py
+98402eb3eebd9e0446d25f0a3cc5a41308ca52e598f7d0fcd1ab9098277c8c9d  validation/polytomous_local_fit/sx2_conditional_fitted.R
+protocol: section 13 of SX2_CONDITIONAL_TEST.md, SHA-256 of the text from '## 13.' to '## Sources' (without it):
+d65a8c7f0221df9c403bed356ef97b1686e576d072a3640ad6136dee78c0de38  -

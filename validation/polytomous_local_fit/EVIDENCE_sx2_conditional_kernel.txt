@@ -1,0 +1,23 @@
+shares of the moves:
+  PCM exchange 17/20 link 1/10 redraw 1/20
+  RSM exchange 17/40 link 1/10 redraw 1/20 turn 17/40
+three (PCM, categories (3, 3, 3), 3 persons, 15 tables) exchange: 720 sequences, rows sum to 1 True, symmetric True, 1 connected part, smallest probability 0
+three (PCM, categories (3, 3, 3), 3 persons, 15 tables) link: 354 sequences, rows sum to 1 True, symmetric True, 9 connected parts, smallest probability 0
+three (PCM, categories (3, 3, 3), 3 persons, 15 tables) redraw: 305184 sequences, rows sum to 1 True, symmetric True, 1 connected part, smallest probability 67/64512
+four (PCM, categories (3, 4, 3), 3 persons, 5 tables) exchange: 240 sequences, rows sum to 1 True, symmetric True, 2 connected parts, smallest probability 0
+four (PCM, categories (3, 4, 3), 3 persons, 5 tables) link: 94 sequences, rows sum to 1 True, symmetric True, 4 connected parts, smallest probability 0
+four (PCM, categories (3, 4, 3), 3 persons, 5 tables) redraw: 59856 sequences, rows sum to 1 True, symmetric True, 1 connected part, smallest probability 67/36864
+mixed (PCM, categories (2, 3, 4), 3 persons, 4 tables) exchange: 192 sequences, rows sum to 1 True, symmetric True, 1 connected part, smallest probability 0
+mixed (PCM, categories (2, 3, 4), 3 persons, 4 tables) link: 32 sequences, rows sum to 1 True, symmetric True, 4 connected parts, smallest probability 0
+mixed (PCM, categories (2, 3, 4), 3 persons, 4 tables) redraw: 30656 sequences, rows sum to 1 True, symmetric True, 1 connected part, smallest probability 67/23040
+square (RSM, categories (3, 3, 3), 3 persons, 12 tables) exchange: 576 sequences, rows sum to 1 True, symmetric True, 2 connected parts, smallest probability 0
+square (RSM, categories (3, 3, 3), 3 persons, 12 tables) link: 864 sequences, rows sum to 1 True, symmetric True, 2 connected parts, smallest probability 0
+square (RSM, categories (3, 3, 3), 3 persons, 12 tables) turn: 432 sequences, rows sum to 1 True, symmetric True, 12 connected parts, smallest probability 0
+square (RSM, categories (3, 3, 3), 3 persons, 12 tables) redraw: 325008 sequences, rows sum to 1 True, symmetric True, 1 connected part, smallest probability 67/87808
+edge (RSM, categories (3, 3, 3), 4 persons, 10 tables) exchange: 1920 sequences, rows sum to 1 True, symmetric True, 1 connected part, smallest probability 0
+edge (RSM, categories (3, 3, 3), 4 persons, 10 tables) link: 1000 sequences, rows sum to 1 True, symmetric True, 4 connected parts, smallest probability 0
+edge (RSM, categories (3, 3, 3), 4 persons, 10 tables) turn: 1440 sequences, rows sum to 1 True, symmetric True, 1 connected part, smallest probability 0
+edge (RSM, categories (3, 3, 3), 4 persons, 10 tables) redraw: 934464 sequences, rows sum to 1 True, symmetric True, 1 connected part, smallest probability 71/96768
+window (PCM, categories (3, 3), 6 persons, 10 tables) exchange: 14420 sequences, rows sum to 1 True, symmetric True, 3 connected parts, smallest probability 0
+window (PCM, categories (3, 3), 6 persons, 10 tables) link: 54720 sequences, rows sum to 1 True, symmetric True, 1 connected part, smallest probability 0
+every move is exactly symmetric and redraw connects every set

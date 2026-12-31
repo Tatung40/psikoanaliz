@@ -1,0 +1,4 @@
+moves of the application, 20000 tables: 50 chains, mean 0.0523, standard deviation 0.0022, standard error 0.0003, smallest 0.0457, largest 0.0573, first chain 0.0457
+  autocorrelation of 'S-X2 not below the observed value', lags 1 2 3 5 10 50: [0.163 0.055 0.023 0.007 0.    0.001]
+moves of the R script, 5000 tables: 24 chains, mean 0.0536, standard deviation 0.0030, standard error 0.0006, smallest 0.0482, largest 0.0610, first chain 0.0492
+  autocorrelation of 'S-X2 not below the observed value', lags 1 2 3 5 10 50: [ 0.064  0.02   0.005 -0.002 -0.003  0.001]

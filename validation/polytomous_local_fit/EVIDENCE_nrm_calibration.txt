@@ -1,0 +1,55 @@
+mirt 1.48
+
+separated: 1006 persons
+  base R, first                                  log-likelihood -4245.158592816  largest gradient 2.2e-14  smallest curvature 9.552
+  base R, last                                   log-likelihood -4245.158592816  largest gradient 6.6e-14  smallest curvature 9.944
+  base R, sum                                    log-likelihood -4245.158592816  largest gradient 3.7e-14  smallest curvature 38.438
+  largest difference of the slopes and intercepts between the forms: 1.6e-15
+  ten random starting points, log-likelihood from -4245.158592816 to -4245.158592816
+  the same maximum in the form a1 * s_k: a1 = 0.6783 0.8948 0.6023 0.8036   s_1 = 0.85 1.01 0.65 1.01
+  mirt's estimates, default                      log-likelihood -4245.158618155  largest gradient 1.9e-02  smallest curvature -
+    mirt's own log-likelihood -4245.158618155  converged TRUE  minus base R -0.000025
+  mirt's estimates, TOL 1e-9, 20000 cycles       log-likelihood -4245.158592816  largest gradient 1.4e-06  smallest curvature -
+    mirt's own log-likelihood -4245.158592816  converged TRUE  minus base R 0.000000
+  mirt's log-likelihood at the base R estimates  -4245.158592816
+
+nearly_equal: 999 persons
+  base R, first                                  log-likelihood -4178.698578137  largest gradient 2.5e-14  smallest curvature 11.720
+  base R, last                                   log-likelihood -4178.698578137  largest gradient 3.9e-14  smallest curvature 12.593
+  base R, sum                                    log-likelihood -4178.698578137  largest gradient 4.3e-14  smallest curvature 39.861
+  largest difference of the slopes and intercepts between the forms: 8.9e-16
+  ten random starting points, log-likelihood from -4178.698578137 to -4178.698578137
+  the same maximum in the form a1 * s_k: a1 = 0.0249 0.8833 -0.0144 0.8150   s_1 = 48.81 1.00 -96.92 0.98
+  mirt's estimates, default                      log-likelihood -4179.284844719  largest gradient 7.7e+00  smallest curvature -
+    mirt's own log-likelihood -4179.284844719  converged TRUE  minus base R -0.586267
+  mirt's estimates, TOL 1e-9, 20000 cycles       log-likelihood -4179.280995281  largest gradient 7.5e+00  smallest curvature -
+    mirt's own log-likelihood -4179.280995281  converged FALSE  minus base R -0.582417
+  mirt's log-likelihood at the base R estimates  -4178.698578137
+
+mirt 1.49
+
+separated: 1006 persons
+  base R, first                                  log-likelihood -4245.158592816  largest gradient 2.2e-14  smallest curvature 9.552
+  base R, last                                   log-likelihood -4245.158592816  largest gradient 6.6e-14  smallest curvature 9.944
+  base R, sum                                    log-likelihood -4245.158592816  largest gradient 3.7e-14  smallest curvature 38.438
+  largest difference of the slopes and intercepts between the forms: 1.6e-15
+  ten random starting points, log-likelihood from -4245.158592816 to -4245.158592816
+  the same maximum in the form a1 * s_k: a1 = 0.6783 0.8948 0.6023 0.8036   s_1 = 0.85 1.01 0.65 1.01
+  mirt's estimates, default                      log-likelihood -4245.158618155  largest gradient 1.9e-02  smallest curvature -
+    mirt's own log-likelihood -4245.158618155  converged TRUE  minus base R -0.000025
+  mirt's estimates, TOL 1e-9, 20000 cycles       log-likelihood -4245.158592816  largest gradient 1.4e-06  smallest curvature -
+    mirt's own log-likelihood -4245.158592816  converged TRUE  minus base R 0.000000
+  mirt's log-likelihood at the base R estimates  -4245.158592816
+
+nearly_equal: 999 persons
+  base R, first                                  log-likelihood -4178.698578137  largest gradient 2.5e-14  smallest curvature 11.720
+  base R, last                                   log-likelihood -4178.698578137  largest gradient 3.9e-14  smallest curvature 12.593
+  base R, sum                                    log-likelihood -4178.698578137  largest gradient 4.3e-14  smallest curvature 39.861
+  largest difference of the slopes and intercepts between the forms: 8.9e-16
+  ten random starting points, log-likelihood from -4178.698578137 to -4178.698578137
+  the same maximum in the form a1 * s_k: a1 = 0.0249 0.8833 -0.0144 0.8150   s_1 = 48.81 1.00 -96.92 0.98
+  mirt's estimates, default                      log-likelihood -4179.284844719  largest gradient 7.7e+00  smallest curvature -
+    mirt's own log-likelihood -4179.284844719  converged TRUE  minus base R -0.586267
+  mirt's estimates, TOL 1e-9, 20000 cycles       log-likelihood -4179.280995281  largest gradient 7.5e+00  smallest curvature -
+    mirt's own log-likelihood -4179.280995281  converged FALSE  minus base R -0.582417
+  mirt's log-likelihood at the base R estimates  -4178.698578137

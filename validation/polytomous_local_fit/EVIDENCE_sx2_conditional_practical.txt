@@ -1,0 +1,6 @@
+rsm: mean p [0.4491 0.2812 0.0566 0.6983] standard deviation over the seeds [0.01214 0.01108 0.00524 0.01074]
+pcm: mean p [0.2698 0.3902 0.9844 0.5887 0.688 ] standard deviation over the seeds [0.01077 0.01206 0.00291 0.01173 0.01139]
+mixed: mean p [0.6926 0.003  0.0437 0.0535] standard deviation over the seeds [0.01181 0.00119 0.00568 0.00618]
+largest standard deviation 0.01214 (FAILS: limit .012)
+PCM, 40 items, 5 categories, 5000 persons: 5.4 s (holds: limit 30 s)
+RSM, 40 items, 5 categories, 5000 persons: 20.8 s (holds: limit 30 s)

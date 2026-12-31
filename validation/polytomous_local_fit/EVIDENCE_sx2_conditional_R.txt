@@ -1,0 +1,7 @@
+RSM, 4 items, 3 categories, N = 150, seed 20280111, 500 samples, 0 refused, cells without pooling (13 % with E < 1): rejected at .05 0.0470 (se 0.0047), at .10 0.0990 (se 0.0069)
+RSM, 4 items, 3 categories, N = 150, seed 20280112, 500 samples, 0 refused, cells without pooling (13 % with E < 1): rejected at .05 0.0495 (se 0.0047), at .10 0.1040 (se 0.0071)
+RSM, 4 items, 3 categories, N = 150, seed 20280113, 500 samples, 0 refused, cells without pooling (13 % with E < 1): rejected at .05 0.0510 (se 0.0051), at .10 0.1000 (se 0.0070)
+RSM, 4 items, 3 categories, N = 150, seed 20280114, 500 samples, 0 refused, cells without pooling (13 % with E < 1): rejected at .05 0.0495 (se 0.0052), at .10 0.1010 (se 0.0070)
+rsm | R: 0.4437 0.2808 0.0584 0.7002 | application: 0.4502 0.2778 0.0557 0.6935 | difference / standard error: -1.4 0.6 1.2 1.4 | weighted limit: 0.4536 0.2839 0.0538 0.6986 
+pcm | R: 0.2730 0.3913 0.9825 0.5867 0.6899 | application: 0.2664 0.3886 0.9843 0.5913 0.6826 | difference / standard error: 1.4 0.6 -1.5 -0.8 1.5 | weighted limit: 0.2649 0.3695 0.9824 0.5852 0.6811 
+mixed | R: 0.6911 0.0019 0.0400 0.0541 | application: 0.6894 0.0019 0.0423 0.0457 | difference / standard error: 0.3 0.1 -1.0 3.4 | weighted limit: 0.7016 0.0012 0.0437 0.0627 

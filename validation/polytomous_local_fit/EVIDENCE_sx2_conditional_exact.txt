@@ -1,0 +1,2 @@
+PCM: 1478 frequency tables, 272480 response tables; exact p of the items 0.973576 0.611935 0.455923; largest relative variation of the probability ratio 1.4e-14 (control with one slope of 2: 2.2)
+RSM: 6970 frequency tables, 949614 response tables; exact p of the items 0.986100 0.708197 0.510791; largest relative variation of the probability ratio 0.0e+00 (control with one slope of 2: 4.9)

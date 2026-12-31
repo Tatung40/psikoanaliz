@@ -1,0 +1,32 @@
+stage A: 18 designs, mean rate 0.0495, 95% interval 0.0490 to 0.0501, largest upper limit of an item 0.0666, refused 1 of 108000
+stage A: all criteria hold
+stage B: 16 designs, mean rate 0.0490, 95% interval 0.0482 to 0.0499, largest upper limit of an item 0.0911, refused 11 of 16000
+stage B: all criteria hold
+stage C: 15 designs, mean rate 0.0497, 95% interval 0.0487 to 0.0507, largest upper limit of an item 0.0792, refused 628 of 22500
+stage C: all criteria hold
+stage D: 2 designs, mean rate 0.0481, 95% interval 0.0457 to 0.0505, largest upper limit of an item 0.1201, refused 0 of 800
+stage D: all criteria hold
+stage H: 12 designs, mean rate 0.0501, 95% interval 0.0494 to 0.0508, largest upper limit of an item 0.0648, refused 866 of 72000
+stage H: all criteria hold
+stage L: 4 designs, mean rate 0.0506, 95% interval 0.0470 to 0.0542, largest upper limit of an item 0.1306, refused 16 of 1600
+stage L: all criteria hold
+stage F: 2 designs, mean rate 0.0496, 95% interval 0.0465 to 0.0528, largest upper limit of an item 0.0748, refused 1 of 3000
+stage F: all criteria hold
+  RSM 10 4 1000 centred 1.0 0.0 normal slope 2: item 4 rejected in 300 of 300, lower limit 0.988; limit distribution 1.000
+  PCM 10 4 1000 centred 1.0 0.0 normal slope 2: item 4 rejected in 282 of 300, lower limit 0.907; limit distribution 0.953
+  RSM 8 4 800 centred 1.2 0.0 skewed latent slope 0.5: item 4 rejected in 300 of 300, lower limit 0.988; limit distribution 1.000
+  RSM 8 4 800 centred 1.2 0.0 skewed latent noise: item 4 rejected in 300 of 300, lower limit 0.988; limit distribution 1.000
+  PCM 8 4 800 centred 1.2 0.0 skewed latent slope 0.5: item 4 rejected in 291 of 300, lower limit 0.944; limit distribution 0.977
+  PCM 8 4 800 centred 1.2 0.0 skewed latent noise: item 4 rejected in 300 of 300, lower limit 0.988; limit distribution 1.000
+  RSM 8 4 800 centred 1.2 0.0 normal steps: item 4 rejected in 300 of 300, lower limit 0.988; limit distribution 1.000
+stage power: all criteria hold
+stage F2: 2 designs, mean rate 0.0496, 95% interval 0.0465 to 0.0528, largest upper limit of an item 0.0719, refused 2 of 3000
+stage F2: all criteria hold
+  RSM 10 4 1000 centred 1.0 0.0 normal slope 2: item 4 rejected in 300 of 300, lower limit 0.988; limit distribution 1.000
+  PCM 10 4 1000 centred 1.0 0.0 normal slope 2: item 4 rejected in 282 of 300, lower limit 0.907; limit distribution 0.947
+  RSM 8 4 800 centred 1.2 0.0 skewed latent slope 0.5: item 4 rejected in 300 of 300, lower limit 0.988; limit distribution 1.000
+  RSM 8 4 800 centred 1.2 0.0 skewed latent noise: item 4 rejected in 299 of 300, lower limit 0.982; limit distribution 1.000
+  PCM 8 4 800 centred 1.2 0.0 skewed latent slope 0.5: item 4 rejected in 292 of 300, lower limit 0.948; limit distribution 0.977
+  PCM 8 4 800 centred 1.2 0.0 skewed latent noise: item 4 rejected in 300 of 300, lower limit 0.988; limit distribution 1.000
+  RSM 8 4 800 centred 1.2 0.0 normal steps: item 4 rejected in 300 of 300, lower limit 0.988; limit distribution 1.000
+stage power2: all criteria hold

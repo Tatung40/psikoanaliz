@@ -1,0 +1,14 @@
+Python 3.11.18, numpy 2.4.6, x86_64, one process per time measurement
+300 streams; 10000 tables below 10 items, else 4000; 2 moves between them
+PCM, 40 items, 5 categories, 5000 persons: 8.4, 8.7, 8.0 s (holds: limit 30 s)
+RSM, 40 items, 5 categories, 5000 persons: 19.7, 18.0, 18.6 s (holds: limit 30 s)
+rsm: mean p [0.4495 0.281  0.0565 0.6977 0.2044] standard deviation over the seeds [0.00633 0.00586 0.00269 0.00562 0.00483] standard error of it at most 0.0003 (last: common p)
+pcm: mean p [0.2694 0.3899 0.9844 0.589  0.688  0.7812] standard deviation over the seeds [0.00489 0.00535 0.00125 0.00506 0.00514 0.00455] standard error of it at most 0.00022 (last: common p)
+mixed: mean p [0.6918 0.0025 0.0428 0.0529 0.0062] standard deviation over the seeds [0.00622 0.00065 0.00287 0.00331 0.00094] standard error of it at most 0.00026 (last: common p)
+short: mean p [0.4373 0.8311 0.9504 0.795 ] standard deviation over the seeds [0.00801 0.0056  0.00287 0.00578] standard error of it at most 0.00039 (last: common p)
+middle: mean p [0.8838 0.5785 0.3962 0.0469 0.6832 0.5338 0.2688] standard deviation over the seeds [0.00336 0.00556 0.00542 0.00229 0.00507 0.00571 0.00494] standard error of it at most 0.00024 (last: common p)
+large: mean p [0.0199 0.5389 0.6278 0.3708 0.9701 0.4703 0.0965 0.2006 0.1419] standard deviation over the seeds [0.00145 0.00624 0.00544 0.00586 0.00169 0.00558 0.00324 0.00425 0.00385] standard error of it at most 0.00024 (last: common p)
+long: mean p [0.9599 0.7903 0.2469 0.129  0.6669 0.741  0.3494 0.3487 0.18   0.5449
+ 0.4037 0.9337 0.807 ] standard deviation over the seeds [0.00319 0.00646 0.00759 0.00564 0.00808 0.00751 0.00769 0.00806 0.00639
+ 0.00865 0.00913 0.00384 0.00641] standard error of it at most 0.00037 (last: common p)
+largest standard deviation 0.00913, standard error 0.00037 (holds: limit .012)

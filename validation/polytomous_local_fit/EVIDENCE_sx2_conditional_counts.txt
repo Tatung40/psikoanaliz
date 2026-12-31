@@ -1,0 +1,3 @@
+third registration, analysis after it: 80 comparisons; limits of section 13 have the error 0.0872 together; limit .05/80 = 0.000625: largest lower limit 0.0327 (31 of 500), smallest p of 'rate <= .05' 0.1309, times 80 = 1.000, Holm 1.000; rates above .05: 0
+counts from the p-values of every sample equal the archived counts: TRUE 
+fourth registration: 80 comparisons; limits of section 13 have the error 0.0872 together; limit .05/80 = 0.000625: largest lower limit 0.0298 (29 of 500), smallest p of 'rate <= .05' 0.2317, times 80 = 1.000, Holm 1.000; rates above .05: 0

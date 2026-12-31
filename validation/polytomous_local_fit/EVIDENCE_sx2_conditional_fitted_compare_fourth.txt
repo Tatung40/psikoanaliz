@@ -1,0 +1,4 @@
+first PCM: S-X2 differs by at most 3e-06, cells equal; mean p [0.018   0.73045 1.      0.07502], exact [0.017717 0.732121 1.       0.074057], difference / standard error at most 1.42 (holds: limit 3.5)
+second PCM: S-X2 differs by at most 3e-06, cells equal; mean p [1.      0.17274 0.11583 0.11583], exact [1.       0.171845 0.114178 0.114178], difference / standard error at most 1.57 (holds: limit 3.5)
+first RSM: S-X2 differs by at most 5e-06, cells equal; mean p [0.00429 0.39486 0.60889 0.00843], exact [0.003972 0.392621 0.607749 0.008128], difference / standard error at most 1.65 (holds: limit 3.5)
+second RSM: S-X2 differs by at most 4e-06, cells equal; mean p [0.17418 0.04798 0.81893 0.13931], exact [0.17608  0.048589 0.816638 0.140497], difference / standard error at most 1.81 (holds: limit 3.5)

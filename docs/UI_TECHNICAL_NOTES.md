@@ -60,12 +60,6 @@ Kullanıcı kılavuzu uygulamada: Raporlar → Kullanım Kılavuzu; formüller: 
 - Ayrıntı: validation/DIF_VALIDATION.md.
 - MH tek biçimli olmayan DIF'e duyarsızdır (önceden tanımlı simülasyonda güç %18–41).
 
-## ui/dimensionality_localfit_view.py
-
-- karar üretilmez.
-- Kalibrasyon motoru: {…} — durum: {…}
-- NOT CERTIFIED: 1PL/2PL p/BH-FDR keşifseldir;
-
 ## ui/example_datasets_view.py
 
 - Kendi Veri Setimi Nasıl Hazırlamalıyım?

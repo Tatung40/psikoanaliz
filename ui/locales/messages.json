@@ -15348,8 +15348,8 @@
     "en": "Independent R acceptance applies only to registered profiles; on new data the result is EXPERIMENTAL / NOT CERTIFIED. Mean 0, variance 1; ≥3 pure items per dimension in a confirmatory structure. Rasch/1PL(a=1) is built on 2PL; PCM on GPCM with fixed unit loadings. There is no general/correlated/within-item 3PL/4PL and multidimensional RSM API; 3PL/4PL may exist only on the explicitly labeled independent block path. Parameter SE/CI/p, S-X²/M2 and formal model comparison are disabled. EAP SD is posterior uncertainty; Fisher SEM differs. Nominal category codes are not achievement order; there is no Wright Map/DTF. An identified structure is used instead of exploratory free rotation; 4–5D profiles are experimental and memory-limited."
   },
   "ui.cf1374db66e8": {
-    "tr": "YÖNTEM: Yen-Q3 (WLE/EAP kişi kestirimleri ile artık korelasyonu), merkezlenmiş Q3 (Q3 − ortalama Q3),\ntek faktörlü PAF artık korelasyonları. Madde uyumu: Orlando-Thissen S-X² (mirt uyumlu); BH-FDR.\nSERTİFİKA: NOT CERTIFIED. 1PL/2PL asimptotik p/BH-FDR keşifseldir; sabit-parametre referansı tam kestirim zincirini sertifikalandırmaz.\n3PL/4PL veya yakınsamayan kestirim: p/FDR kapalı, EXPERIMENTAL / NOT CERTIFIED; karar üretilmez.\nÇok kategorili modeller: S-X² uygulanmamıştır, ekran kapatılır.\nSINIRLILIKLAR: Q3 için evrensel kesme puanı uydurulmaz; isteğe bağlı parametrik bootstrap veri temelli kritik\ndeğer verir. S-X², Pearson X² ve M2 farklı istatistiklerdir; burada yalnızca S-X² raporlanır.\nS-X² tam (eksiksiz) veri gerektirir.",
-    "en": "METHOD: Yen-Q3 (residual correlation with WLE/EAP person estimates), centered Q3 (Q3 − mean Q3),\nsingle-factor PAF residual correlations. Item fit: Orlando-Thissen S-X² (mirt compatible); BH-FDR.\nCERTIFICATE: NOT CERTIFIED. 1PL/2PL asymptotic p/BH-FDR are exploratory; the fixed-parameter reference does not certify the full estimation chain.\n3PL/4PL or nonconverged estimate: p/FDR disabled, EXPERIMENTAL / NOT CERTIFIED; no decision produced.\nPolytomous models: S-X² not implemented, screen disabled.\nLIMITATIONS: no universal cutoff is invented for Q3; the optional parametric bootstrap gives a data-based critical\nvalue. S-X², Pearson X² and M2 are different statistics; only S-X² is reported here.\nS-X² requires complete data."
+    "tr": "YÖNTEM: Yen-Q3 (WLE/EAP kişi kestirimleri ile artık korelasyonu), merkezlenmiş Q3 (Q3 − ortalama Q3),\ntek faktörlü PAF artık korelasyonları. Madde uyumu: Orlando-Thissen S-X² (mirt uyumlu); BH-FDR.\nSERTİFİKA: NOT CERTIFIED. 1PL/2PL asimptotik p/BH-FDR keşifseldir; sabit-parametre referansı tam kestirim zincirini sertifikalandırmaz.\n3PL/4PL veya yakınsamayan kestirim: p/FDR kapalı, EXPERIMENTAL / NOT CERTIFIED; karar üretilmez.\nSINIRLILIKLAR: Q3 için evrensel kesme puanı uydurulmaz; isteğe bağlı parametrik bootstrap veri temelli kritik\ndeğer verir. S-X², Pearson X² ve M2 farklı istatistiklerdir; burada yalnızca S-X² raporlanır.\nS-X² tam (eksiksiz) veri gerektirir.",
+    "en": "METHOD: Yen-Q3 (residual correlation with WLE/EAP person estimates), centered Q3 (Q3 − mean Q3),\nsingle-factor PAF residual correlations. Item fit: Orlando-Thissen S-X² (mirt compatible); BH-FDR.\nCERTIFICATE: NOT CERTIFIED. 1PL/2PL asymptotic p/BH-FDR are exploratory; the fixed-parameter reference does not certify the full estimation chain.\n3PL/4PL or nonconverged estimate: p/FDR disabled, EXPERIMENTAL / NOT CERTIFIED; no decision produced.\nLIMITATIONS: no universal cutoff is invented for Q3; the optional parametric bootstrap gives a data-based critical\nvalue. S-X², Pearson X² and M2 are different statistics; only S-X² is reported here.\nS-X² requires complete data."
   },
   "ui.09a9c02f9705": {
     "tr": "YÖNTEM: Korelasyon türü veri türüne göre seçilir (0/1 → tetrakorik, 3-10 kategori → polikorik,\nsürekli → Pearson). Polikorik/tetrakorik: iki aşamalı ML; boş hücrelerde 0.5 düzeltmesi; pozitif tanımlı\nolmayan matris özdeğer kırpma ile düzeltilir ve raporlanır. KMO ve Bartlett seçilen matris üzerinden\nhesaplanır. Bartlett p yalnız sürekli veri üzerinde eksiksiz, düzeltilmemiş Pearson matrisi için verilir; normal dağılım varsayılır. Paralel analiz: sütun permütasyonu, aynı korelasyon\ntürü, %95 nicelik. AFA: temel eksen faktörleştirme (PAF); döndürme varimax/promax.\nSINIRLILIKLAR: Tek boyutluluk özeti betimseldir; evrensel kesme puanı kullanılmaz. Heywood durumu\n(h² ≥ 1) uyarı olarak gösterilir. Eksik veri: ikili-çiftli (pairwise) korelasyon.",
@@ -18462,5 +18462,497 @@
   "ui.equating.uniform_gap": {
     "tr": "Tekdüze çekirdekte bazı puanların tek bir eşdeğeri yoktur: birikimli dağılım, gözlenmeyen puanlar boyunca sabit kalıyor",
     "en": "With the uniform kernel, some scores have no unique equivalent: the cumulative distribution stays constant across scores that were not observed"
+  },
+  "ui.local_fit.73a45ed7dfaa": {
+    "tr": "p (model), modelin bütün maddeler için geçerli olduğu varsayımını sınar. Küçük bir değer, uyumsuz olanın o madde olduğunu göstermez: uyumsuz bir madde diğer maddelerin değerlerini de küçültür. Beklenen S-X², model geçerliyken istatistiğin ortalamasıdır. Serbestlik derecesi ve RMSEA verilmez; dağılımın tam sayılı bir serbestlik derecesi yoktur.",
+    "en": "p (model) tests the hypothesis that the model holds for all items. A small value does not show that this is the misfitting item: one misfitting item also lowers the values of the other items. The expected S-X² is the mean of the statistic when the model holds. No degrees of freedom and no RMSEA are given; the distribution has no whole-number degrees of freedom."
+  },
+  "ui.local_fit.c4b37597d68e": {
+    "tr": "p (madde), bu maddenin ve en çok biri dışında bütün diğer maddelerin modele birlikte uyduğu varsayımını sınar. Değerler madde sayısı için düzeltilmemiştir. Büyük bir değer, maddenin modele uyduğunu göstermez. p (madde çıkarılınca model), o madde olmadan kalan testin modele uyduğu varsayımını sınar.",
+    "en": "p (item) tests the hypothesis that this item and all other items except at most one fit the model together. The values are not corrected for the number of items. A large value does not show that the item fits the model. p (model without the item) tests the hypothesis that the test without this item fits the model."
+  },
+  "ui.local_fit.15df7c6a9cd2": {
+    "tr": "p (model): toplam puanları ve kategori sıklıkları aynı olan 4000 yanıt tablosu (10 maddeden kısa testte 10 000; gözlenen tablo dahil) içinde S-X² değeri gözlenenden küçük olmayanların oranı; Markov zinciri, Besag–Clifford yöntemi. Büyük örneklem ya da normal dağılım varsayılmaz. Ortak p, maddelerin en büyük S-X² değerini aynı tablolarla karşılaştırır; madde sayısı için düzeltme gerektirmez.",
+    "en": "p (model): the share of 4000 response tables with the same total scores and category frequencies (10,000 for tests with fewer than 10 items; including the observed table) whose S-X² is not below the observed one; Markov chain, Besag–Clifford method. No large sample or normal distribution is assumed. The common p compares the largest S-X² of the items with the same tables; it needs no correction for the number of items."
+  },
+  "ui.local_fit.0dc352af847b": {
+    "tr": "p (madde): maddenin bütün testteki ve diğer maddelerin her biri çıkarıldığındaki p değerlerinin en büyüğü. Diğer maddelerden en çok biri uyumsuzsa her değer tek başına geçerlidir. Birkaç madde için birlikte karar verilecekse değerler madde sayısıyla çarpılmalıdır (Bonferroni). Her kısa test yeniden kestirilir ve 1000 tabloyla sınanır.",
+    "en": "p (item): the largest p-value of the item in the whole test and in the tests without each of the other items. Each value by itself is valid if at most one of the other items misfits. For a joint decision about several items the values must be multiplied by the number of items (Bonferroni). Every shorter test is estimated again and tested with 1000 tables."
+  },
+  "ui.local_fit.3e6306e3fcde": {
+    "tr": "S-X² ile model sınaması",
+    "en": "Model tests with S-X²"
+  },
+  "ui.local_fit.757cc25e6dcb": {
+    "tr": "S-X² model sınaması",
+    "en": "S-X² model test"
+  },
+  "ui.local_fit.b6d6d52bad97": {
+    "tr": "Sınanan varsayım",
+    "en": "Tested hypothesis"
+  },
+  "ui.local_fit.dba07e3f7701": {
+    "tr": "Model bütün maddeler için geçerlidir",
+    "en": "The model holds for all items"
+  },
+  "ui.local_fit.235315e3e958": {
+    "tr": "En çok bir madde modele uymaz",
+    "en": "At most one item does not fit the model"
+  },
+  "ui.local_fit.7df9c6da45f9": {
+    "tr": "p (madde)",
+    "en": "p (item)"
+  },
+  "ui.local_fit.367ad6bda1b4": {
+    "tr": "p (madde çıkarılınca model)",
+    "en": "p (model without the item)"
+  },
+  "ui.local_fit.9b0fcca9a489": {
+    "tr": "S-X² ile uyumsuz maddeyi ayırt et (test her madde olmadan yeniden sınanır; daha uzun sürer)",
+    "en": "Identify the misfitting item with S-X² (the test is repeated without each item; takes longer)"
+  },
+  "ui.local_fit.d323ff374d60": {
+    "tr": "S-X² p değeri verilmedi: istatistik ya da beklenen sıklıklar sonlu değil.",
+    "en": "No S-X² p-value is given: the statistic or the expected frequencies are not finite."
+  },
+  "ui.local_fit.9e26fbd52a7d": {
+    "tr": "Maddeye özgü p değeri 4–20 madde ve en çok 5000 birey için hesaplanır.",
+    "en": "The item-specific p-value is calculated for 4–20 items and at most 5000 persons."
+  },
+  "ui.local_fit.e7d7b8a104c3": {
+    "tr": "Maddeye özgü p verilmedi: birden çok madde modele uymuyor ya da model bu test için uygun değil.",
+    "en": "No item-specific p-value is given: more than one item does not fit the model, or the model does not suit this test."
+  },
+  "ui.local_fit.e3c850d17551": {
+    "tr": "LD p değerleri yaklaşık ki-kare dağılımına dayanır; kesme değeri ve karar verilmez.",
+    "en": "The LD p-values rest on an approximate chi-square distribution; no cut-off or verdict is given."
+  },
+  "ui.local_fit.259b13b76d02": {
+    "tr": "S-X²: aynı toplam puanı alan bireylerde gözlenen ve beklenen kategori sıklıkları; beklenen sıklığı 1'in altında kalan komşu hücreler birleştirilir. Beklenen S-X²: model geçerliyken büyük örneklemdeki ortalama; parametrelerin birlikte kestirilmesi hesaba katılır.",
+    "en": "S-X²: observed and expected category frequencies among persons with the same total score; adjacent cells with an expected frequency below 1 are merged. Expected S-X²: the large-sample mean when the model holds; the joint estimation of the parameters is taken into account."
+  },
+  "ui.local_fit.1b7ceaf62511": {
+    "tr": "Besag, J. ve Clifford, P. (1989). Generalized Monte Carlo significance tests. *Biometrika, 76*(4), 633–642.",
+    "en": "Besag, J., & Clifford, P. (1989). Generalized Monte Carlo significance tests. *Biometrika, 76*(4), 633–642."
+  },
+  "ui.local_fit.51bc1a05b4e2": {
+    "tr": "S-X² p değeri yalnız 3–60 madde, 2–7 kategori ve 100–20 000 eksiksiz yanıtlı birey için doğrulandı; bu veri bu aralığın dışında.",
+    "en": "The S-X² p-value was validated only for 3–60 items, 2–7 categories and 100–20 000 persons with complete responses; these data are outside that range."
+  },
+  "ui.local_fit.e2ecbac62057": {
+    "tr": "S-X² p değeri verilmedi: eksiksiz yanıtlayan bireylerde bir maddenin bir kategorisi hiç gözlenmedi.",
+    "en": "No S-X² p-value is given: among the persons with complete responses, one category of an item was never observed."
+  },
+  "ui.local_fit.d1621c809f5e": {
+    "tr": "Her maddede bütün kategoriler gözlenmelidir.",
+    "en": "Every category must be observed in every item."
+  },
+  "ui.local_fit.b3e3979995d0": {
+    "tr": "Beklenen S-X²",
+    "en": "Expected S-X²"
+  },
+  "ui.local_fit.dcf32899c19e": {
+    "tr": "S-X² için referans dağılım hesaplanamadı.",
+    "en": "The reference distribution of S-X² could not be computed."
+  },
+  "ui.local_fit.f71979927e01": {
+    "tr": "Chernoff, H. ve Lehmann, E. L. (1954). The use of maximum likelihood estimates in χ² tests for goodness of fit. *The Annals of Mathematical Statistics, 25*(3), 579–586.",
+    "en": "Chernoff, H., & Lehmann, E. L. (1954). The use of maximum likelihood estimates in χ² tests for goodness of fit. *The Annals of Mathematical Statistics, 25*(3), 579–586."
+  },
+  "ui.local_fit.b7ad2062e196": {
+    "tr": "Çok kategorili yerel uyum motoru (core.local_fit_polytomous)",
+    "en": "The polytomous local fit engine (core.local_fit_polytomous)"
+  },
+  "ui.local_fit.e96b6327d8c0": {
+    "tr": "Model kestirimi, Q3 ve LD yalnız gözlenen yanıtlarla hesaplanır (MAR varsayımı). S-X² ise eksiksiz yanıt gerektirir: eksik yanıt varken verilmez; yalnız bu sayfadaki tam kayıt seçeneği açılırsa bütün maddeleri yanıtlayan kişilerle hesaplanır (MCAR varsayımı).",
+    "en": "The model estimation, Q3 and LD use only the observed responses (assumes MAR). S-X² needs complete responses: it is not given while responses are missing; only when the complete-case option on this page is switched on is it computed from the persons who answered every item (assumes MCAR)."
+  },
+  "ui.local_fit.32c2d9c3ac56": {
+    "tr": "Sırasız kategorilerde NRM kestirimi ve LD yalnız gözlenen yanıtlarla hesaplanır (MAR varsayımı). Q3 ve S-X² sıralı puan gerektirdiği için eksiklikten bağımsız olarak verilmez.",
+    "en": "For unordered categories, the NRM estimation and LD use only the observed responses (assumes MAR). Q3 and S-X² need ordered scores, so they are not given, whether or not responses are missing."
+  },
+  "ui.local_fit.6579890ccaad": {
+    "tr": "2–5 kategorili maddeler, yerel bağımlı bir çift",
+    "en": "items with 2–5 categories, one locally dependent pair"
+  },
+  "ui.local_fit.13559b2d5afd": {
+    "tr": "2–5 kategorili maddeler, yerel bağımlı bir çift ve eksik yanıtlar",
+    "en": "items with 2–5 categories, one locally dependent pair and missing responses"
+  },
+  "ui.local_fit.b658be51ef22": {
+    "tr": "Gözlenen ortalama",
+    "en": "Observed mean"
+  },
+  "ui.local_fit.479e35cc73db": {
+    "tr": "Beklenen ortalama",
+    "en": "Expected mean"
+  },
+  "ui.local_fit.f278da7128bc": {
+    "tr": "p değerleri yaklaşık ki-kare dağılımına dayanır; kesme değeri ve karar verilmez.",
+    "en": "The p-values rest on an approximate chi-square distribution; no cut-off or verdict is given."
+  },
+  "ui.local_fit.665dd31f633a": {
+    "tr": "Puanlanmış yanıtlar",
+    "en": "Scored responses"
+  },
+  "ui.local_fit.e6e2e9ed0624": {
+    "tr": "Özgün yanıtlar",
+    "en": "Original responses"
+  },
+  "ui.local_fit.3d773e897764": {
+    "tr": "Çözümlenecek yanıtlar",
+    "en": "Responses to analyse"
+  },
+  "ui.local_fit.c55d02af6e6c": {
+    "tr": "Aşamalı tepki modeli (GRM)",
+    "en": "Graded response model (GRM)"
+  },
+  "ui.local_fit.214f63fd232c": {
+    "tr": "Kısmi puan modeli (PCM)",
+    "en": "Partial credit model (PCM)"
+  },
+  "ui.local_fit.4ea968b67d40": {
+    "tr": "Genelleştirilmiş kısmi puan modeli (GPCM)",
+    "en": "Generalized partial credit model (GPCM)"
+  },
+  "ui.local_fit.88ee72cc749e": {
+    "tr": "Dereceleme ölçeği modeli (RSM)",
+    "en": "Rating scale model (RSM)"
+  },
+  "ui.local_fit.a8d09e93dc5b": {
+    "tr": "Sınıflamalı tepki modeli (NRM)",
+    "en": "Nominal response model (NRM)"
+  },
+  "ui.local_fit.928efacf60cd": {
+    "tr": "Yerel Bağımsızlık",
+    "en": "Local Independence"
+  },
+  "ui.local_fit.7c8bb6ebff94": {
+    "tr": "Beklenen ortalama Q3",
+    "en": "Expected mean Q3"
+  },
+  "ui.local_fit.678987fbb93a": {
+    "tr": "Kestirim, Q3 ve LD hesapları gözlenen yanıtlarla yapılır; eksiklik için rastgele kayıp (MAR) varsayılır.",
+    "en": "The estimation, Q3 and LD use the observed responses; the responses are assumed to be missing at random (MAR)."
+  },
+  "ui.local_fit.64287d4c3d57": {
+    "tr": "En büyük düzeltilmiş Q3",
+    "en": "Largest adjusted Q3"
+  },
+  "ui.local_fit.335b4ed9343e": {
+    "tr": "En büyük |Cramér V|",
+    "en": "Largest |Cramér's V|"
+  },
+  "ui.local_fit.89443d241854": {
+    "tr": "Q3 artık korelasyonları",
+    "en": "Q3 residual correlations"
+  },
+  "ui.local_fit.507a5ae0d26e": {
+    "tr": "Düzeltilmiş Q3 ısı haritası",
+    "en": "Adjusted Q3 heat map"
+  },
+  "ui.local_fit.04ff44eba834": {
+    "tr": "LD-X² ve LD-G²",
+    "en": "LD-X² and LD-G²"
+  },
+  "ui.local_fit.26789ca077f1": {
+    "tr": "Cramér V ısı haritası",
+    "en": "Cramér's V heat map"
+  },
+  "ui.local_fit.1dfe9c2469c5": {
+    "tr": "Cramér V",
+    "en": "Cramér's V"
+  },
+  "ui.local_fit.17449f3036f7": {
+    "tr": "Madde çifti",
+    "en": "Item pair"
+  },
+  "ui.local_fit.9df7aeb73a19": {
+    "tr": "En küçük beklenen",
+    "en": "Smallest expected"
+  },
+  "ui.local_fit.effcdd35962a": {
+    "tr": "Serbestlik derecesi",
+    "en": "Degrees of freedom"
+  },
+  "ui.local_fit.6210f5bd090f": {
+    "tr": "Standart artık",
+    "en": "Standardized residual"
+  },
+  "ui.local_fit.204ce2d09fe7": {
+    "tr": "p (LD-X², BH-FDR)",
+    "en": "p (LD-X², BH-FDR)"
+  },
+  "ui.local_fit.398fe4664aca": {
+    "tr": "Toplam puan",
+    "en": "Total score"
+  },
+  "ui.local_fit.8ca4c335e18c": {
+    "tr": "Doğru yanıt oranı",
+    "en": "Proportion correct"
+  },
+  "ui.local_fit.3bfaf7d12753": {
+    "tr": "Ortalama madde puanı",
+    "en": "Mean item score"
+  },
+  "ui.local_fit.5bfe24beff36": {
+    "tr": "Gözlenen ve beklenen değerler",
+    "en": "Observed and expected values"
+  },
+  "ui.local_fit.ef3e33f5e04d": {
+    "tr": "Q3 matrisi",
+    "en": "Q3 matrix"
+  },
+  "ui.local_fit.b8703a098909": {
+    "tr": "Düzeltilmiş Q3 matrisi",
+    "en": "Adjusted Q3 matrix"
+  },
+  "ui.local_fit.d651b43e97d3": {
+    "tr": "LD çiftleri",
+    "en": "LD pairs"
+  },
+  "ui.local_fit.5e1328ca5953": {
+    "tr": "Cramér V matrisi",
+    "en": "Cramér's V matrix"
+  },
+  "ui.local_fit.16b0675f784f": {
+    "tr": "Tek faktör artıkları",
+    "en": "One-factor residuals"
+  },
+  "ui.local_fit.69b552f94370": {
+    "tr": "Seçilen çift",
+    "en": "Selected pair"
+  },
+  "ui.local_fit.50ab0e385df9": {
+    "tr": "S-X² hücreleri",
+    "en": "S-X² cells"
+  },
+  "ui.local_fit.368358266311": {
+    "tr": "Yöntem ve kaynaklar",
+    "en": "Method and references"
+  },
+  "ui.local_fit.d52fd231c411": {
+    "tr": "ZIP (tablolar, grafikler, ayarlar)",
+    "en": "ZIP (tables, figures, settings)"
+  },
+  "ui.local_fit.f69a6a1dc920": {
+    "tr": "En az üç madde gerekir.",
+    "en": "At least three items are required."
+  },
+  "ui.local_fit.09b22263782d": {
+    "tr": "Q3 için evrensel bir kesme değeri yoktur. Pozitif düzeltilmiş Q3, iki maddenin modelin açıkladığından daha çok birlikte değiştiğini gösterir.",
+    "en": "There is no universal cut-off for Q3. A positive adjusted Q3 shows that two items vary together more than the model explains."
+  },
+  "ui.local_fit.34a5142fcd00": {
+    "tr": "Cramér V etki büyüklüğüdür; p değeri örneklem büyüklüğüne de bağlıdır. LD-X² ve LD-G² için ki-kare dağılımı yaklaşıktır.",
+    "en": "Cramér's V is an effect size; the p-value also depends on the sample size. The chi-square distribution of LD-X² and LD-G² is approximate."
+  },
+  "ui.local_fit.8707d19cfd48": {
+    "tr": "S-X² için ki-kare dağılımı yaklaşıktır. RMSEA uyumsuzluğun büyüklüğünü, p değeri yalnız istatistiksel anlamlılığı gösterir.",
+    "en": "The chi-square distribution of S-X² is approximate. RMSEA shows the size of the misfit; the p-value shows only statistical significance."
+  },
+  "ui.local_fit.2ae3436b29c0": {
+    "tr": "3PL ve 4PL modellerinde ve yakınsamayan kestirimlerde p değeri sunulmaz; ki-kare yaklaşımı bu koşullarda doğrulanmamıştır.",
+    "en": "No p-value is given for the 3PL and 4PL models or for an estimation that did not converge; the chi-square approximation has not been validated in these conditions."
+  },
+  "ui.local_fit.a52fe99a6c0f": {
+    "tr": "Q3: gözlenen ve beklenen puan farklarının iki madde arasındaki korelasyonu; iki maddeyi de yanıtlayan bireyler. Düzeltilmiş Q3 = Q3 − bütün çiftlerin ortalaması.",
+    "en": "Q3: the correlation between two items of the differences between observed and expected scores, over the persons who answered both items. Adjusted Q3 = Q3 − mean of all pairs."
+  },
+  "ui.local_fit.dd0d8b54d0c5": {
+    "tr": "LD-X² ve LD-G²: iki maddenin gözlenen çapraz tablosu ile modelin beklediği tablonun karşılaştırması; sd = (K1 − 1)(K2 − 1).",
+    "en": "LD-X² and LD-G²: comparison of the observed cross table of two items with the table the model expects; df = (K1 − 1)(K2 − 1)."
+  },
+  "ui.local_fit.32d1a76415d2": {
+    "tr": "LD p değeri, beklenen sıklıkların hiçbiri 1'in altında değilse ve en çok %20'si 5'in altındaysa verilir (Cochran, 1954).",
+    "en": "The LD p-value is given when no expected frequency is below 1 and at most 20% are below 5 (Cochran, 1954)."
+  },
+  "ui.local_fit.0e3554417ae5": {
+    "tr": "S-X²: aynı toplam puanı alan bireylerde gözlenen ve beklenen kategori sıklıkları; beklenen sıklığı 1'in altında kalan komşu hücreler birleştirilir; sd = hücre sayısı − puan grubu sayısı − madde parametresi sayısı.",
+    "en": "S-X²: observed and expected category frequencies of persons with the same total score; neighbouring cells with an expected frequency below 1 are pooled; df = number of cells − number of score groups − number of item parameters."
+  },
+  "ui.local_fit.cfd3422c4251": {
+    "tr": "Madde parametreleri marjinal en çok olabilirlik ile kestirilir; eksik yanıtlar olabilirliğe katılmaz.",
+    "en": "The item parameters are estimated by marginal maximum likelihood; missing responses do not enter the likelihood."
+  },
+  "ui.local_fit.046a1174ae66": {
+    "tr": "Q3 kategori puanlarına dayanır; sırasız kategorilerde tanımlı değildir.",
+    "en": "Q3 rests on category scores; it is not defined for unordered categories."
+  },
+  "ui.local_fit.bf2b6d0a5d4a": {
+    "tr": "S-X² toplam puana dayanır; sırasız kategorilerde toplam puan, kategorilere verilen kodlara göre değişir.",
+    "en": "S-X² rests on the total score; with unordered categories the total score depends on the codes given to the categories."
+  },
+  "ui.local_fit.ba4e73e30afe": {
+    "tr": "S-X² eksiksiz yanıt gerektirir: toplam puan, bütün maddeleri yanıtlayan kişiler için karşılaştırılabilir.",
+    "en": "S-X² requires complete responses: total scores can be compared only for persons who answered every item."
+  },
+  "ui.local_fit.376452910bcb": {
+    "tr": "Hiçbir madde çiftinde Q3 hesaplanamadı.",
+    "en": "Q3 could not be calculated for any item pair."
+  },
+  "ui.local_fit.52b8d4c9b58b": {
+    "tr": "Test bu madde için çok kısa: her kategorinin mümkün olduğu bir toplam puan yok.",
+    "en": "The test is too short for this item: there is no total score at which every category is possible."
+  },
+  "ui.local_fit.4fefd19c1061": {
+    "tr": "Yeterli sayıda dolu puan grubu yok.",
+    "en": "There are not enough score groups with persons."
+  },
+  "ui.local_fit.14621e2e838c": {
+    "tr": "Beklenen sıklıklar tek kategoride toplanıyor.",
+    "en": "The expected frequencies collapse into one category."
+  },
+  "ui.local_fit.d7b33386cfc4": {
+    "tr": "Beklenen sıklıklar tek puan grubunda toplanıyor.",
+    "en": "The expected frequencies collapse into one score group."
+  },
+  "ui.local_fit.aa9886f9589b": {
+    "tr": "Bir kategoride yanıt yok.",
+    "en": "One category has no responses."
+  },
+  "ui.local_fit.da75ef67a6f2": {
+    "tr": "Serbestlik derecesi kalmadı.",
+    "en": "No degrees of freedom are left."
+  },
+  "ui.local_fit.444c6af00fff": {
+    "tr": "Toplam puan dağılımı sayısal olarak hesaplanamadı.",
+    "en": "The total score distribution could not be calculated numerically."
+  },
+  "ui.local_fit.d5be52e15a17": {
+    "tr": "S-X² için bütün maddeleri yanıtlayan en az 30 kişi gerekir.",
+    "en": "S-X² requires at least 30 persons who answered every item."
+  },
+  "ui.local_fit.0305d5dce738": {
+    "tr": "En az üç madde ve benzersiz madde adları gerekir.",
+    "en": "At least three items with unique names are required."
+  },
+  "ui.local_fit.fb0bd29e5005": {
+    "tr": "Sıralı modeller tam sayı kategori puanları gerektirir. Harfle kodlanmış yanıtlar için NRM seçin.",
+    "en": "Ordered models require whole-number category scores. Choose the NRM for responses coded with letters."
+  },
+  "ui.local_fit.a84273f32ac2": {
+    "tr": "Kategori puanları 0 veya 1'den başlamalıdır.",
+    "en": "Category scores must start at 0 or 1."
+  },
+  "ui.local_fit.855d052d2456": {
+    "tr": "Bir maddede en çok 20 kategori olabilir.",
+    "en": "An item can have at most 20 categories."
+  },
+  "ui.local_fit.17b1daf265ac": {
+    "tr": "RSM'de bütün maddeler aynı basamakları paylaşır: kategori sayıları eşit ve en az üç olmalıdır.",
+    "en": "All items share the same steps in the RSM: the numbers of categories must be equal and at least three."
+  },
+  "ui.local_fit.f6bae5c6e546": {
+    "tr": "Olabilirlik integrali yeterli doğrulukla hesaplanamadı.",
+    "en": "The likelihood integral could not be calculated accurately enough."
+  },
+  "ui.local_fit.496e711dd048": {
+    "tr": "Madde parametreleri bu veriyle belirlenemiyor: en çok olabilirlik çözümü yok ya da tek değil. Çok az seçilen kategorileri birleştirin veya sorunlu maddeyi çıkarın.",
+    "en": "These data do not determine the item parameters: there is no maximum likelihood solution, or it is not unique. Merge categories that very few persons chose, or remove the item that causes the problem."
+  },
+  "ui.local_fit.aeb1eee4e9f4": {
+    "tr": "S-X² eksiksiz yanıt gerektirir.",
+    "en": "S-X² requires complete responses."
+  },
+  "ui.local_fit.47d6e9b478fb": {
+    "tr": "En az 30 kişinin yanıtı gerekir.",
+    "en": "Responses of at least 30 persons are required."
+  },
+  "ui.local_fit.3d82bf755eea": {
+    "tr": "Bütün maddeler iki kategorili; iki kategorili modellerden birini seçin.",
+    "en": "All items have two categories; choose one of the binary models."
+  },
+  "ui.local_fit.b0e26b89079e": {
+    "tr": "Christensen, K. B., Makransky, G. ve Horton, M. (2017). Critical values for Yen's Q3. *Applied Psychological Measurement, 41*(3), 178–194.",
+    "en": "Christensen, K. B., Makransky, G., & Horton, M. (2017). Critical values for Yen's Q3. *Applied Psychological Measurement, 41*(3), 178–194."
+  },
+  "ui.local_fit.b12a73f43857": {
+    "tr": "Chen, W.-H. ve Thissen, D. (1997). Local dependence indexes for item pairs using item response theory. *Journal of Educational and Behavioral Statistics, 22*(3), 265–289.",
+    "en": "Chen, W.-H., & Thissen, D. (1997). Local dependence indexes for item pairs using item response theory. *Journal of Educational and Behavioral Statistics, 22*(3), 265–289."
+  },
+  "ui.local_fit.6f29e47be0fe": {
+    "tr": "Orlando, M. ve Thissen, D. (2000). Likelihood-based item-fit indices for dichotomous item response theory models. *Applied Psychological Measurement, 24*(1), 50–64.",
+    "en": "Orlando, M., & Thissen, D. (2000). Likelihood-based item-fit indices for dichotomous item response theory models. *Applied Psychological Measurement, 24*(1), 50–64."
+  },
+  "ui.local_fit.f5011d7c2c9a": {
+    "tr": "Kang, T. ve Chen, T. T. (2008). Performance of the generalized S-X² item fit index for polytomous IRT models. *Journal of Educational Measurement, 45*(4), 391–406.",
+    "en": "Kang, T., & Chen, T. T. (2008). Performance of the generalized S-X² item fit index for polytomous IRT models. *Journal of Educational Measurement, 45*(4), 391–406."
+  },
+  "ui.local_fit.20476604870f": {
+    "tr": "Kang, T. ve Chen, T. T. (2011). Performance of the generalized S-X² item fit index for the graded response model. *Asia Pacific Education Review, 12*(1), 89–96.",
+    "en": "Kang, T., & Chen, T. T. (2011). Performance of the generalized S-X² item fit index for the graded response model. *Asia Pacific Education Review, 12*(1), 89–96."
+  },
+  "fmt.local_fit.c460cd785a52": {
+    "tr": "Yazılım: {0}",
+    "en": "Software: {0}"
+  },
+  "fmt.local_fit.064bbca3155a": {
+    "tr": "2–5 kategorili maddeler, yerel bağımlı bir çift (N={0}, k={1})",
+    "en": "items with 2–5 categories, one locally dependent pair (N={0}, k={1})"
+  },
+  "fmt.local_fit.8f459d327dc9": {
+    "tr": "2–5 kategorili maddeler, yerel bağımlı bir çift ve eksik yanıtlar (N={0}, k={1})",
+    "en": "items with 2–5 categories, one locally dependent pair and missing responses (N={0}, k={1})"
+  },
+  "fmt.local_fit.c696d6b0a849": {
+    "tr": "{0} birey ve {1} madde. Madde başına {2} kategori.",
+    "en": "{0} persons and {1} items. {2} categories per item."
+  },
+  "fmt.local_fit.92e852f2ba2a": {
+    "tr": "Eksik yanıt oranı %{0}.",
+    "en": "Missing responses: {0}%."
+  },
+  "fmt.local_fit.bf985eb1ba28": {
+    "tr": "Bootstrap: en büyük düzeltilmiş Q3'ün %95'lik değeri {0}, p = {1} ({2} tekrar).",
+    "en": "Bootstrap: 95th percentile of the largest adjusted Q3 = {0}, p = {1} ({2} replications)."
+  },
+  "fmt.local_fit.a31036d239c1": {
+    "tr": "{0} bootstrap tekrarı kestirilemediği için hesaba katılmadı.",
+    "en": "{0} bootstrap replications could not be estimated and were left out."
+  },
+  "fmt.local_fit.e936b03a9db0": {
+    "tr": "{0} bireyin yetenek kestirimi tek bir sonlu değer vermediği için bu bireyler Q3 hesabına katılmadı.",
+    "en": "The ability estimate of {0} persons has no single finite value; these persons were left out of Q3."
+  },
+  "fmt.local_fit.5f2c9636b374": {
+    "tr": "Beklenen sıklıkları küçük olan {0} madde çiftinde LD p değeri verilmedi.",
+    "en": "No LD p-value is given for {0} item pairs with small expected frequencies."
+  },
+  "fmt.local_fit.e94f419656ef": {
+    "tr": "Gözlenen ve beklenen sıklıklar: {0} × {1}",
+    "en": "Observed and expected frequencies: {0} × {1}"
+  },
+  "fmt.local_fit.ba3c2eeb2131": {
+    "tr": "S-X² yalnız bütün maddeleri yanıtlayan {0} bireyle hesaplandı. Bu sonuç, eksik yanıtların tümüyle rastgele olduğu varsayımına dayanır.",
+    "en": "S-X² was calculated only from the {0} persons who answered every item. This result assumes that responses are missing completely at random."
+  },
+  "fmt.local_fit.9cccf3e6329b": {
+    "tr": "Toplam puana göre gözlenen ve beklenen değerler: {0}",
+    "en": "Observed and expected values by total score: {0}"
+  },
+  "fmt.local_fit.2ad4e329844d": {
+    "tr": "S-X² hücreleri: {0}",
+    "en": "S-X² cells: {0}"
+  },
+  "fmt.local_fit.52f0ec7822a6": {
+    "tr": "S-X² sınamasının rastgele sayı tohumu: {0}. Tohum her çözümlemede yeniden çekilir; aynı tohum aynı sonucu verir. p değerine bakıp yeni tohum çekmek sınamayı geçersiz kılar.",
+    "en": "Random seed of the S-X² test: {0}. A new seed is drawn for every analysis; the same seed gives the same result. Drawing a new seed after a look at the p-value makes the test invalid."
+  },
+  "fmt.local_fit.2abe35222fc8": {
+    "tr": "S-X² için yalnız bütün maddeleri yanıtlayan {0} bireyi kullan",
+    "en": "Use only the {0} persons who answered every item for S-X²"
+  },
+  "fmt.local_fit.af9ce9aa6815": {
+    "tr": "Eğim 1'dir; örtük değişkenin standart sapması {0} olarak kestirildi.",
+    "en": "The slope is 1; the standard deviation of the latent variable was estimated as {0}."
+  },
+  "fmt.local_fit.8c22eae535d3": {
+    "tr": "Yanıt değişkenliği olmayan maddeler: {0}",
+    "en": "Items without variation in the responses: {0}"
+  },
+  "fmt.local_fit.88feed0165ea": {
+    "tr": "Hiç seçilmeyen kategoriler var: {0}. Bu kategorileri komşu kategoriyle birleştirin.",
+    "en": "Some categories were never chosen: {0}. Merge them with a neighbouring category."
   }
 }

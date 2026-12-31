@@ -16,7 +16,7 @@ def test_every_formatted_example_title_and_both_locale_aliases_keep_ids():
     for dataset_id,spec in registry.items():
         tr=labels[dataset_id]
         en=i18n.translate(tr,"en")
-        if spec.family=="gt":   # one data set per design, named by its data structure instead of a level
+        if spec.family in ("gt","local"):   # named by the data structure instead of a level
             assert tr.endswith(f" (N={spec.n}, k={spec.k})") and en.endswith(f" (N={spec.n}, k={spec.k})")
         else:
             expected_tr=("Temel","Gerçekçi","İleri")[spec.level]

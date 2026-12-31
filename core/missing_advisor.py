@@ -42,6 +42,16 @@ ENGINES = tuple((p, _TOTAL) for p in ("4. Test İstatistikleri", "5. Madde Anali
     ("Puanlayıcı Güvenirliği ve Uyum", dict(native=False, estimator="Puanlayıcı güvenirliği (core.rater_reliability)", data="any",
                                             note="Krippendorff alfa dışındaki tahminciler eksik puanı reddeder (doğrulandı).")),
 )
+# The local fit page takes 0/1 data to the binary engine above and all other data to core.local_fit_polytomous. That engine uses
+# the observed responses; only S-X², which is built on the total score, needs complete responses.
+_LOCAL_FIT = "Yerel Bağımsızlık ve Madde Uyumu"
+_LOCAL_ORDERED = dict(native=True, estimator="Çok kategorili yerel uyum motoru (core.local_fit_polytomous)", data="ordinal",
+                      note="Model kestirimi, Q3 ve LD yalnız gözlenen yanıtlarla hesaplanır (MAR varsayımı). S-X² ise eksiksiz yanıt "
+                           "gerektirir: eksik yanıt varken verilmez; yalnız bu sayfadaki tam kayıt seçeneği açılırsa bütün maddeleri "
+                           "yanıtlayan kişilerle hesaplanır (MCAR varsayımı).")
+_LOCAL_NOMINAL = dict(native=True, estimator="Çok kategorili yerel uyum motoru (core.local_fit_polytomous)", data="nominal",
+                      note="Sırasız kategorilerde NRM kestirimi ve LD yalnız gözlenen yanıtlarla hesaplanır (MAR varsayımı). Q3 ve S-X² "
+                           "sıralı puan gerektirdiği için eksiklikten bağımsız olarak verilmez.")
 REFERENCES = ("Little & Rubin (2019), Statistical Analysis with Missing Data (3rd ed.).",
               "Enders (2010), Applied Missing Data Analysis.",
               "Schafer & Graham (2002), Psychological Methods, 7(2), 147-177.")
@@ -74,6 +84,13 @@ def data_type(x):
     return "continuous"
 
 
+def _engine_for(page, dtype):
+    """The engine record of a page; the local fit page has one engine for 0/1 data and one for more than two categories."""
+    if str(page).startswith(_LOCAL_FIT):
+        return {"nominal": _LOCAL_NOMINAL, "ordinal": _LOCAL_ORDERED, "continuous": _LOCAL_ORDERED}.get(dtype, engine(page))
+    return engine(page)
+
+
 def _nominal_route(page):
     # Only explicit model routes establish nominal semantics for numeric codes.
     # A generic polytomous/MIRT/DIF page name does not identify its chosen model.
@@ -88,7 +105,7 @@ def advise(frame, columns, page):
     # Missingness is a property of ORIGINAL values, never of numeric parsing.
     x = frame.loc[:, list(columns)]
     miss = x.isna(); n, k = x.shape; cells = int(miss.to_numpy().sum())
-    eng = engine(page); dtype = "nominal" if _nominal_route(page) else data_type(x)
+    dtype = "nominal" if _nominal_route(page) else data_type(x); eng = _engine_for(page, dtype)
     rows_any = int(miss.any(axis=1).sum()); rates = miss.mean()
     pattern = dict(n=n, k=k, missing_cells=cells, missing_pct=100 * cells / (n * k) if n * k else 0., rows_with_missing=rows_any,
                    row_loss_pct=100 * rows_any / n if n else 0., complete_rows=n - rows_any,
@@ -106,7 +123,7 @@ def advise(frame, columns, page):
     if cells == 0:
         return dict(out, status="none", recommended=None, allowed={}, excluded={},
                     reason="Seçilen sütunlarda kayıp veri yok; işlem gerekmez.")
-    if eng["native"] is True and dtype != "nominal":
+    if eng["native"] is True and (dtype != "nominal" or eng["data"] == "nominal"):
         return dict(out, status="native", recommended="keep", allowed={"keep": eng["note"]}, excluded={},
                     reason=f"{eng['estimator']} eksik gözlemleri doğrudan işler; atamaya zorlanmaz. {eng['note']}")
     allowed, excluded = {}, {}

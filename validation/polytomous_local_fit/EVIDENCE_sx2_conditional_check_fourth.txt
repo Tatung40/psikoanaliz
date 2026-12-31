@@ -1,0 +1,68 @@
+stage A: 18 designs, mean rate 0.0495, 95% interval 0.0490 to 0.0501, largest upper limit of an item 0.0666, refused 1 of 108000
+stage A: all criteria hold
+stage B: 16 designs, mean rate 0.0490, 95% interval 0.0482 to 0.0499, largest upper limit of an item 0.0911, refused 11 of 16000
+stage B: all criteria hold
+stage C: 15 designs, mean rate 0.0497, 95% interval 0.0487 to 0.0507, largest upper limit of an item 0.0792, refused 628 of 22500
+stage C: all criteria hold
+stage D: 2 designs, mean rate 0.0481, 95% interval 0.0457 to 0.0505, largest upper limit of an item 0.1201, refused 0 of 800
+stage D: all criteria hold
+stage H: 12 designs, mean rate 0.0501, 95% interval 0.0494 to 0.0508, largest upper limit of an item 0.0648, refused 866 of 72000
+stage H: all criteria hold
+stage L: 4 designs, mean rate 0.0506, 95% interval 0.0470 to 0.0542, largest upper limit of an item 0.1306, refused 16 of 1600
+stage L: all criteria hold
+stage F: 2 designs, mean rate 0.0496, 95% interval 0.0465 to 0.0528, largest upper limit of an item 0.0748, refused 1 of 3000
+stage F: all criteria hold
+  RSM 10 4 1000 centred 1.0 0.0 normal slope 2: item 4 rejected in 300 of 300, lower limit 0.988; limit distribution 1.000
+  PCM 10 4 1000 centred 1.0 0.0 normal slope 2: item 4 rejected in 282 of 300, lower limit 0.907; limit distribution 0.953
+  RSM 8 4 800 centred 1.2 0.0 skewed latent slope 0.5: item 4 rejected in 300 of 300, lower limit 0.988; limit distribution 1.000
+  RSM 8 4 800 centred 1.2 0.0 skewed latent noise: item 4 rejected in 300 of 300, lower limit 0.988; limit distribution 1.000
+  PCM 8 4 800 centred 1.2 0.0 skewed latent slope 0.5: item 4 rejected in 291 of 300, lower limit 0.944; limit distribution 0.977
+  PCM 8 4 800 centred 1.2 0.0 skewed latent noise: item 4 rejected in 300 of 300, lower limit 0.988; limit distribution 1.000
+  RSM 8 4 800 centred 1.2 0.0 normal steps: item 4 rejected in 300 of 300, lower limit 0.988; limit distribution 1.000
+stage power: all criteria hold
+stage F2: 2 designs, mean rate 0.0496, 95% interval 0.0465 to 0.0528, largest upper limit of an item 0.0719, refused 2 of 3000
+stage F2: all criteria hold
+  RSM 10 4 1000 centred 1.0 0.0 normal slope 2: item 4 rejected in 300 of 300, lower limit 0.988; limit distribution 1.000
+  PCM 10 4 1000 centred 1.0 0.0 normal slope 2: item 4 rejected in 282 of 300, lower limit 0.907; limit distribution 0.947
+  RSM 8 4 800 centred 1.2 0.0 skewed latent slope 0.5: item 4 rejected in 300 of 300, lower limit 0.988; limit distribution 1.000
+  RSM 8 4 800 centred 1.2 0.0 skewed latent noise: item 4 rejected in 299 of 300, lower limit 0.982; limit distribution 1.000
+  PCM 8 4 800 centred 1.2 0.0 skewed latent slope 0.5: item 4 rejected in 292 of 300, lower limit 0.948; limit distribution 0.977
+  PCM 8 4 800 centred 1.2 0.0 skewed latent noise: item 4 rejected in 300 of 300, lower limit 0.988; limit distribution 1.000
+  RSM 8 4 800 centred 1.2 0.0 normal steps: item 4 rejected in 300 of 300, lower limit 0.988; limit distribution 1.000
+stage power2: all criteria hold
+stage C3: 4 designs, mean rate 0.0496, 95% interval 0.0477 to 0.0516, largest upper limit of an item 0.0752, refused 27 of 6000
+stage C3: all criteria hold
+stage F3: 2 designs, mean rate 0.0491, 95% interval 0.0446 to 0.0537, largest upper limit of an item 0.0795, refused 1 of 1500
+stage F3: all criteria hold
+  RSM 10 4 1000 centred 1.0 0.0 normal slope 2: other items rejected 0.093 (largest 0.120), corrected 0.000 (0.002); any of them 0.574, corrected 0.002; changed item [1.0], corrected [0.944]; common p 1.000; more than one item 0.056; refused 0
+  PCM 10 4 1000 centred 1.0 0.0 normal slope 2: other items rejected 0.081 (largest 0.094), corrected 0.000 (0.002); any of them 0.538, corrected 0.002; changed item [0.934], corrected [0.706]; common p 0.700; more than one item 0.028; refused 0
+  RSM 8 4 800 centred 1.2 0.0 skewed latent slope 0.5: other items rejected 0.047 (largest 0.068), corrected 0.000 (0.000); any of them 0.288, corrected 0.000; changed item [1.0], corrected [0.968]; common p 1.000; more than one item 0.032; refused 0
+  RSM 8 4 800 centred 1.2 0.0 skewed latent noise: other items rejected 0.038 (largest 0.054), corrected 0.000 (0.000); any of them 0.234, corrected 0.000; changed item [0.994], corrected [0.93]; common p 0.974; more than one item 0.044; refused 0
+  PCM 8 4 800 centred 1.2 0.0 skewed latent slope 0.5: other items rejected 0.040 (largest 0.054), corrected 0.000 (0.000); any of them 0.250, corrected 0.000; changed item [0.978], corrected [0.88]; common p 0.906; more than one item 0.024; refused 0
+  PCM 8 4 800 centred 1.2 0.0 skewed latent noise: other items rejected 0.049 (largest 0.064), corrected 0.000 (0.000); any of them 0.302, corrected 0.000; changed item [0.998], corrected [0.944]; common p 0.990; more than one item 0.040; refused 0
+  RSM 8 4 800 centred 1.2 0.0 normal steps: other items rejected 0.200 (largest 0.278), corrected 0.005 (0.008); any of them 0.830, corrected 0.034; changed item [1.0], corrected [0.96]; common p 1.000; more than one item 0.040; refused 0
+  RSM 8 4 800 centred 1.0 0.0 normal : other items rejected 0.048 (largest 0.060), corrected 0.000 (0.000); any of them 0.322, corrected 0.000; changed item [], corrected []; common p 0.050; more than one item 0.000; refused 0
+  PCM 8 4 800 centred 1.0 0.0 normal : other items rejected 0.051 (largest 0.074), corrected 0.000 (0.002); any of them 0.342, corrected 0.002; changed item [], corrected []; common p 0.062; more than one item 0.000; refused 0
+  RSM 8 4 800 centred 1.2 0.0 normal two slope 0.5: other items rejected 0.111 (largest 0.142), corrected 0.000 (0.000); any of them 0.518, corrected 0.000; changed item [1.0, 1.0], corrected [0.004, 0.004]; common p 1.000; more than one item 0.996; refused 0
+  PCM 8 4 800 centred 1.2 0.0 normal two slope 0.5: other items rejected 0.048 (largest 0.058), corrected 0.000 (0.000); any of them 0.256, corrected 0.000; changed item [0.876, 0.944], corrected [0.09, 0.142]; common p 0.950; more than one item 0.712; refused 0
+  80 comparisons with .05, limits of section 13: largest lower limit 0.0372
+  80 comparisons with .05, error .05 for all together: largest lower limit 0.0327
+  analysis after the registration, error .05 for all comparisons together: no rate above .05
+stage items: all criteria hold
+stage C4: 4 designs, mean rate 0.0503, 95% interval 0.0483 to 0.0523, largest upper limit of an item 0.0835, refused 21 of 6000
+stage C4: all criteria hold
+stage F4: 2 designs, mean rate 0.0517, 95% interval 0.0471 to 0.0562, largest upper limit of an item 0.0840, refused 0 of 1500
+stage F4: all criteria hold
+  RSM 10 4 1000 centred 1.0 0.0 normal slope 2: other items rejected 0.098 (largest 0.126), corrected 0.001 (0.002); any of them 0.604, corrected 0.006; changed item [1.0], corrected [0.942]; common p 1.000; more than one item 0.058; refused 0
+  PCM 10 4 1000 centred 1.0 0.0 normal slope 2: other items rejected 0.066 (largest 0.094), corrected 0.000 (0.002); any of them 0.446, corrected 0.002; changed item [0.93], corrected [0.706]; common p 0.678; more than one item 0.010; refused 0
+  RSM 8 4 800 centred 1.2 0.0 skewed latent slope 0.5: other items rejected 0.063 (largest 0.106), corrected 0.000 (0.000); any of them 0.360, corrected 0.000; changed item [1.0], corrected [0.952]; common p 1.000; more than one item 0.048; refused 0
+  RSM 8 4 800 centred 1.2 0.0 skewed latent noise: other items rejected 0.038 (largest 0.050), corrected 0.000 (0.000); any of them 0.242, corrected 0.000; changed item [0.992], corrected [0.922]; common p 0.984; more than one item 0.054; refused 0
+  PCM 8 4 800 centred 1.2 0.0 skewed latent slope 0.5: other items rejected 0.040 (largest 0.052), corrected 0.000 (0.002); any of them 0.246, corrected 0.002; changed item [0.972], corrected [0.846]; common p 0.890; more than one item 0.034; refused 0
+  PCM 8 4 800 centred 1.2 0.0 skewed latent noise: other items rejected 0.043 (largest 0.056), corrected 0.000 (0.000); any of them 0.268, corrected 0.000; changed item [1.0], corrected [0.95]; common p 0.986; more than one item 0.036; refused 0
+  RSM 8 4 800 centred 1.2 0.0 normal steps: other items rejected 0.193 (largest 0.264), corrected 0.004 (0.010); any of them 0.780, corrected 0.028; changed item [1.0], corrected [0.952]; common p 1.000; more than one item 0.048; refused 0
+  RSM 8 4 800 centred 1.0 0.0 normal : other items rejected 0.044 (largest 0.068), corrected 0.000 (0.002); any of them 0.304, corrected 0.002; changed item [], corrected []; common p 0.040; more than one item 0.000; refused 0
+  PCM 8 4 800 centred 1.0 0.0 normal : other items rejected 0.046 (largest 0.056), corrected 0.000 (0.000); any of them 0.306, corrected 0.000; changed item [], corrected []; common p 0.052; more than one item 0.000; refused 0
+  RSM 8 4 800 centred 1.2 0.0 normal two slope 0.5: other items rejected 0.107 (largest 0.130), corrected 0.000 (0.000); any of them 0.510, corrected 0.000; changed item [0.998, 0.996], corrected [0.0, 0.0]; common p 1.000; more than one item 1.000; refused 0
+  PCM 8 4 800 centred 1.2 0.0 normal two slope 0.5: other items rejected 0.050 (largest 0.058), corrected 0.000 (0.000); any of them 0.276, corrected 0.000; changed item [0.92, 0.96], corrected [0.114, 0.16]; common p 0.982; more than one item 0.714; refused 0
+  80 comparisons with .05, error .05 for all together: largest lower limit 0.0298
+stage items4: all criteria hold

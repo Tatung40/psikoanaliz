@@ -83,6 +83,7 @@ tests/test_lord_1pl_policy.py
 tests/test_archived_source_identity.py
 tests/test_dimensionality_localfit.py
 tests/test_dimensionality_localfit_streamlit.py
+tests/test_local_fit_polytomous.py
 tests/test_irt_itemfit.py
 tests/test_startup_imports.py
 tests/test_display_reset.py

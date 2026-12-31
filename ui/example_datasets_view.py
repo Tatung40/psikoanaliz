@@ -53,7 +53,7 @@ def activate(dataset_id,page):
     destination=page
     if page in ('1. Ana Sayfa','2. Veri Yükleme'):
         family=bundle['spec'].family
-        destination=E.G_PAGE if family in ('g','gt') else E.M_PAGE if family=='mirt' else E.MISSING_PAGE if family=='missing' else '3. Puanlama & Veri Hazırlama' if family=='abc' else 'Boyutluluk ve Faktör Analizi' if family=='factor' else 'MTK: Python mirt '+bundle['spec'].model if bundle['spec'].model!='RSM' else 'MTK: RSM'
+        destination=E.G_PAGE if family in ('g','gt') else E.M_PAGE if family=='mirt' else E.MISSING_PAGE if family=='missing' else '3. Puanlama & Veri Hazırlama' if family=='abc' else 'Boyutluluk ve Faktör Analizi' if family=='factor' else 'Yerel Bağımsızlık ve Madde Uyumu' if family=='local' else 'MTK: Python mirt '+bundle['spec'].model if bundle['spec'].model!='RSM' else 'MTK: RSM'
     if page=='6. Çeldirici Analizi':destination=page
     state['nav_page']=destination
     model=bundle['spec'].model

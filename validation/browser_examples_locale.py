@@ -89,7 +89,7 @@ def run(out):
             report.setdefault("open_2pl_dropdowns",{})[locale]="PASS"
         expected=translate(spec.title,locale)
         # G-theory data sets with one example per design are named by their data structure, not by a level.
-        assert expected.endswith(("" if spec.family=="gt" else f" — {levels[spec.level]}")+f" (N={spec.n}, k={spec.k})"),expected
+        assert expected.endswith(("" if spec.family in ("gt","local") else f" — {levels[spec.level]}")+f" (N={spec.n}, k={spec.k})"),expected
         option=menu.get_by_role("option",name=expected,exact=True)
         option.click()
         if opens_missing_page:
@@ -219,7 +219,8 @@ def run(out):
             cases=[
                 ("abc","3. Puanlama & Veri Hazırlama"),("g",E.G_PAGE),("gt",E.G_PAGE),("mirt",E.M_PAGE),
                 ("dif","MTK: Python mirt DIF"),("factor","Boyutluluk ve Faktör Analizi"),
-                ("missing",E.MISSING_PAGE),("rater",E.RATER_PAGE),("mfrm",E.MFRM_PAGE)]
+                ("missing",E.MISSING_PAGE),("rater",E.RATER_PAGE),("mfrm",E.MFRM_PAGE),
+                ("local","Yerel Bağımsızlık ve Madde Uyumu")]
             cases += [("irt","MTK: Python mirt "+m) for m in E.IRT_MODELS if m!="RSM"]
             cases += [("irt","MTK: RSM")]
             for family,route in cases:

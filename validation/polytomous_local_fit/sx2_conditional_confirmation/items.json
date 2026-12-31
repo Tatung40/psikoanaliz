@@ -1,0 +1,492 @@
+[
+ {
+  "design": [
+   "RSM",
+   10,
+   4,
+   1000,
+   "centred",
+   1.0,
+   0.0,
+   "normal",
+   "slope 2"
+  ],
+  "samples": 500,
+  "not_calibrated": 0,
+  "changed": [
+   3
+  ],
+  "before": [
+   29,
+   41,
+   52,
+   500,
+   43,
+   60,
+   57,
+   36,
+   42,
+   57
+  ],
+  "after": [
+   0,
+   0,
+   1,
+   472,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "any_other_before": 287,
+  "any_other_after": 1,
+  "common": 500,
+  "more_than_one": 28,
+  "tables": 200,
+  "steps": 2
+ },
+ {
+  "design": [
+   "PCM",
+   10,
+   4,
+   1000,
+   "centred",
+   1.0,
+   0.0,
+   "normal",
+   "slope 2"
+  ],
+  "samples": 500,
+  "not_calibrated": 0,
+  "changed": [
+   3
+  ],
+  "before": [
+   35,
+   41,
+   39,
+   467,
+   38,
+   39,
+   47,
+   38,
+   44,
+   44
+  ],
+  "after": [
+   0,
+   0,
+   1,
+   353,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "any_other_before": 269,
+  "any_other_after": 1,
+  "common": 350,
+  "more_than_one": 14,
+  "tables": 200,
+  "steps": 2
+ },
+ {
+  "design": [
+   "RSM",
+   8,
+   4,
+   800,
+   "centred",
+   1.2,
+   0.0,
+   "skewed latent",
+   "slope 0.5"
+  ],
+  "samples": 500,
+  "not_calibrated": 0,
+  "changed": [
+   3
+  ],
+  "before": [
+   12,
+   30,
+   34,
+   500,
+   27,
+   9,
+   26,
+   27
+  ],
+  "after": [
+   0,
+   0,
+   0,
+   484,
+   0,
+   0,
+   0,
+   0
+  ],
+  "any_other_before": 144,
+  "any_other_after": 0,
+  "common": 500,
+  "more_than_one": 16,
+  "tables": 200,
+  "steps": 2
+ },
+ {
+  "design": [
+   "RSM",
+   8,
+   4,
+   800,
+   "centred",
+   1.2,
+   0.0,
+   "skewed latent",
+   "noise"
+  ],
+  "samples": 500,
+  "not_calibrated": 0,
+  "changed": [
+   3
+  ],
+  "before": [
+   20,
+   14,
+   20,
+   497,
+   15,
+   20,
+   27,
+   17
+  ],
+  "after": [
+   0,
+   0,
+   0,
+   465,
+   0,
+   0,
+   0,
+   0
+  ],
+  "any_other_before": 117,
+  "any_other_after": 0,
+  "common": 487,
+  "more_than_one": 22,
+  "tables": 200,
+  "steps": 2
+ },
+ {
+  "design": [
+   "PCM",
+   8,
+   4,
+   800,
+   "centred",
+   1.2,
+   0.0,
+   "skewed latent",
+   "slope 0.5"
+  ],
+  "samples": 500,
+  "not_calibrated": 0,
+  "changed": [
+   3
+  ],
+  "before": [
+   15,
+   20,
+   11,
+   489,
+   25,
+   25,
+   27,
+   17
+  ],
+  "after": [
+   0,
+   0,
+   0,
+   440,
+   0,
+   0,
+   0,
+   0
+  ],
+  "any_other_before": 125,
+  "any_other_after": 0,
+  "common": 453,
+  "more_than_one": 12,
+  "tables": 200,
+  "steps": 2
+ },
+ {
+  "design": [
+   "PCM",
+   8,
+   4,
+   800,
+   "centred",
+   1.2,
+   0.0,
+   "skewed latent",
+   "noise"
+  ],
+  "samples": 500,
+  "not_calibrated": 0,
+  "changed": [
+   3
+  ],
+  "before": [
+   26,
+   18,
+   23,
+   499,
+   17,
+   32,
+   32,
+   23
+  ],
+  "after": [
+   0,
+   0,
+   0,
+   472,
+   0,
+   0,
+   0,
+   0
+  ],
+  "any_other_before": 151,
+  "any_other_after": 0,
+  "common": 495,
+  "more_than_one": 20,
+  "tables": 200,
+  "steps": 2
+ },
+ {
+  "design": [
+   "RSM",
+   8,
+   4,
+   800,
+   "centred",
+   1.2,
+   0.0,
+   "normal",
+   "steps"
+  ],
+  "samples": 500,
+  "not_calibrated": 0,
+  "changed": [
+   3
+  ],
+  "before": [
+   60,
+   120,
+   121,
+   500,
+   139,
+   97,
+   88,
+   76
+  ],
+  "after": [
+   0,
+   4,
+   4,
+   480,
+   2,
+   3,
+   3,
+   1
+  ],
+  "any_other_before": 415,
+  "any_other_after": 17,
+  "common": 500,
+  "more_than_one": 20,
+  "tables": 200,
+  "steps": 2
+ },
+ {
+  "design": [
+   "RSM",
+   8,
+   4,
+   800,
+   "centred",
+   1.0,
+   0.0,
+   "normal",
+   ""
+  ],
+  "samples": 500,
+  "not_calibrated": 0,
+  "changed": [],
+  "before": [
+   20,
+   27,
+   30,
+   17,
+   22,
+   28,
+   20,
+   26
+  ],
+  "after": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "any_other_before": 161,
+  "any_other_after": 0,
+  "common": 25,
+  "more_than_one": 0,
+  "tables": 200,
+  "steps": 2
+ },
+ {
+  "design": [
+   "PCM",
+   8,
+   4,
+   800,
+   "centred",
+   1.0,
+   0.0,
+   "normal",
+   ""
+  ],
+  "samples": 500,
+  "not_calibrated": 0,
+  "changed": [],
+  "before": [
+   37,
+   27,
+   26,
+   18,
+   29,
+   20,
+   24,
+   23
+  ],
+  "after": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0
+  ],
+  "any_other_before": 171,
+  "any_other_after": 1,
+  "common": 31,
+  "more_than_one": 0,
+  "tables": 200,
+  "steps": 2
+ },
+ {
+  "design": [
+   "RSM",
+   8,
+   4,
+   800,
+   "centred",
+   1.2,
+   0.0,
+   "normal",
+   "two slope 0.5"
+  ],
+  "samples": 500,
+  "not_calibrated": 0,
+  "changed": [
+   3,
+   5
+  ],
+  "before": [
+   46,
+   71,
+   66,
+   500,
+   47,
+   500,
+   49,
+   55
+  ],
+  "after": [
+   0,
+   0,
+   0,
+   2,
+   0,
+   2,
+   0,
+   0
+  ],
+  "any_other_before": 259,
+  "any_other_after": 0,
+  "common": 500,
+  "more_than_one": 498,
+  "tables": 200,
+  "steps": 2
+ },
+ {
+  "design": [
+   "PCM",
+   8,
+   4,
+   800,
+   "centred",
+   1.2,
+   0.0,
+   "normal",
+   "two slope 0.5"
+  ],
+  "samples": 500,
+  "not_calibrated": 0,
+  "changed": [
+   3,
+   5
+  ],
+  "before": [
+   24,
+   29,
+   19,
+   438,
+   24,
+   472,
+   25,
+   24
+  ],
+  "after": [
+   0,
+   0,
+   0,
+   45,
+   0,
+   71,
+   0,
+   0
+  ],
+  "any_other_before": 128,
+  "any_other_after": 0,
+  "common": 475,
+  "more_than_one": 356,
+  "tables": 200,
+  "steps": 2
+ }
+]
