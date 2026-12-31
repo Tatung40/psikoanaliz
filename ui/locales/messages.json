@@ -18463,21 +18463,69 @@
     "tr": "Tekdüze çekirdekte bazı puanların tek bir eşdeğeri yoktur: birikimli dağılım, gözlenmeyen puanlar boyunca sabit kalıyor",
     "en": "With the uniform kernel, some scores have no unique equivalent: the cumulative distribution stays constant across scores that were not observed"
   },
+  "ui.local_fit.73a45ed7dfaa": {
+    "tr": "p (model), modelin bütün maddeler için geçerli olduğu varsayımını sınar. Küçük bir değer, uyumsuz olanın o madde olduğunu göstermez: uyumsuz bir madde diğer maddelerin değerlerini de küçültür. Beklenen S-X², model geçerliyken istatistiğin ortalamasıdır. Serbestlik derecesi ve RMSEA verilmez; dağılımın tam sayılı bir serbestlik derecesi yoktur.",
+    "en": "p (model) tests the hypothesis that the model holds for all items. A small value does not show that this is the misfitting item: one misfitting item also lowers the values of the other items. The expected S-X² is the mean of the statistic when the model holds. No degrees of freedom and no RMSEA are given; the distribution has no whole-number degrees of freedom."
+  },
+  "ui.local_fit.b133f48c4436": {
+    "tr": "p (madde), o maddenin modele uyduğu varsayımını sınar. Başka en çok bir maddenin uyumsuz olabileceğini varsayar. p (madde çıkarılınca model), o madde olmadan kalan testin modele uyduğu varsayımını sınar.",
+    "en": "p (item) tests the hypothesis that this item fits the model. It assumes that at most one other item may misfit. p (model without the item) tests the hypothesis that the test without this item fits the model."
+  },
+  "ui.local_fit.15df7c6a9cd2": {
+    "tr": "p (model): toplam puanları ve kategori sıklıkları aynı olan 4000 yanıt tablosu (10 maddeden kısa testte 10 000; gözlenen tablo dahil) içinde S-X² değeri gözlenenden küçük olmayanların oranı; Markov zinciri, Besag–Clifford yöntemi. Büyük örneklem ya da normal dağılım varsayılmaz. Ortak p, maddelerin en büyük S-X² değerini aynı tablolarla karşılaştırır; madde sayısı için düzeltme gerektirmez.",
+    "en": "p (model): the share of 4000 response tables with the same total scores and category frequencies (10,000 for tests with fewer than 10 items; including the observed table) whose S-X² is not below the observed one; Markov chain, Besag–Clifford method. No large sample or normal distribution is assumed. The common p compares the largest S-X² of the items with the same tables; it needs no correction for the number of items."
+  },
+  "ui.local_fit.22285beb1f81": {
+    "tr": "p (madde): maddenin bütün testteki ve diğer maddelerin her biri çıkarıldığındaki p değerlerinin en büyüğü. En çok bir madde uyumsuzsa bu değer geçerlidir. Her kısa test yeniden kestirilir ve 1000 tabloyla sınanır.",
+    "en": "p (item): the largest p-value of the item in the whole test and in the tests without each of the other items. It is valid if at most one item misfits. Every shorter test is estimated again and tested with 1000 tables."
+  },
+  "ui.local_fit.3e6306e3fcde": {
+    "tr": "S-X² ile model sınaması",
+    "en": "Model tests with S-X²"
+  },
+  "ui.local_fit.757cc25e6dcb": {
+    "tr": "S-X² model sınaması",
+    "en": "S-X² model test"
+  },
+  "ui.local_fit.b6d6d52bad97": {
+    "tr": "Sınanan varsayım",
+    "en": "Tested hypothesis"
+  },
+  "ui.local_fit.dba07e3f7701": {
+    "tr": "Model bütün maddeler için geçerlidir",
+    "en": "The model holds for all items"
+  },
+  "ui.local_fit.235315e3e958": {
+    "tr": "En çok bir madde modele uymaz",
+    "en": "At most one item does not fit the model"
+  },
+  "ui.local_fit.7df9c6da45f9": {
+    "tr": "p (madde)",
+    "en": "p (item)"
+  },
+  "ui.local_fit.367ad6bda1b4": {
+    "tr": "p (madde çıkarılınca model)",
+    "en": "p (model without the item)"
+  },
+  "ui.local_fit.9b0fcca9a489": {
+    "tr": "S-X² ile uyumsuz maddeyi ayırt et (test her madde olmadan yeniden sınanır; daha uzun sürer)",
+    "en": "Identify the misfitting item with S-X² (the test is repeated without each item; takes longer)"
+  },
+  "ui.local_fit.9e26fbd52a7d": {
+    "tr": "Maddeye özgü p değeri 4–20 madde ve en çok 5000 birey için hesaplanır.",
+    "en": "The item-specific p-value is calculated for 4–20 items and at most 5000 persons."
+  },
+  "ui.local_fit.e7d7b8a104c3": {
+    "tr": "Maddeye özgü p verilmedi: birden çok madde modele uymuyor ya da model bu test için uygun değil.",
+    "en": "No item-specific p-value is given: more than one item does not fit the model, or the model does not suit this test."
+  },
   "ui.local_fit.e3c850d17551": {
     "tr": "LD p değerleri yaklaşık ki-kare dağılımına dayanır; kesme değeri ve karar verilmez.",
     "en": "The LD p-values rest on an approximate chi-square distribution; no cut-off or verdict is given."
   },
-  "ui.local_fit.e2eb72fec9c3": {
-    "tr": "PCM ve RSM için p değeri koşullu testten gelir: toplam puanları ve kategori sıklıkları aynı olan rastgele yanıt tablolarıyla karşılaştırma. Test büyük örneklem ya da normal dağılım varsaymaz. Beklenen S-X², model geçerliyken istatistiğin ortalamasıdır. Serbestlik derecesi ve RMSEA verilmez; dağılımın tam sayılı bir serbestlik derecesi yoktur.",
-    "en": "For the PCM and the RSM, the p-value comes from a conditional test: a comparison with random response tables that have the same total scores and category frequencies. The test assumes neither a large sample nor a normal distribution. The expected S-X² is the mean of the statistic when the model holds. Degrees of freedom and RMSEA are not given; the distribution has no whole-number degrees of freedom."
-  },
   "ui.local_fit.259b13b76d02": {
     "tr": "S-X²: aynı toplam puanı alan bireylerde gözlenen ve beklenen kategori sıklıkları; beklenen sıklığı 1'in altında kalan komşu hücreler birleştirilir. Beklenen S-X²: model geçerliyken büyük örneklemdeki ortalama; parametrelerin birlikte kestirilmesi hesaba katılır.",
     "en": "S-X²: observed and expected category frequencies among persons with the same total score; adjacent cells with an expected frequency below 1 are merged. Expected S-X²: the large-sample mean when the model holds; the joint estimation of the parameters is taken into account."
-  },
-  "ui.local_fit.ded16fe84eb4": {
-    "tr": "S-X² p değeri: yeterli istatistikleri aynı olan 4000 yanıt tablosu (10 maddeden kısa testte 8000; gözlenen tablo dahil) içinde S-X² değeri gözlenenden küçük olmayanların oranı; Markov zinciri, Besag–Clifford yöntemi. Sınanan, modelin bütün tablo için geçerliliğidir; ağır uyumsuz bir madde diğerlerinin p değerini de küçültebilir.",
-    "en": "S-X² p-value: the share of 4000 response tables with the same sufficient statistics (8000 for tests with fewer than 10 items; including the observed table) whose S-X² is not below the observed one; Markov chain, Besag–Clifford method. The hypothesis is the model for the whole table; one badly fitting item can also lower the p-values of the others."
   },
   "ui.local_fit.1b7ceaf62511": {
     "tr": "Besag, J. ve Clifford, P. (1989). Generalized Monte Carlo significance tests. *Biometrika, 76*(4), 633–642.",
@@ -18882,6 +18930,10 @@
   "fmt.local_fit.2ad4e329844d": {
     "tr": "S-X² hücreleri: {0}",
     "en": "S-X² cells: {0}"
+  },
+  "fmt.local_fit.52f0ec7822a6": {
+    "tr": "S-X² sınamasının rastgele sayı tohumu: {0}. Tohum her çözümlemede yeniden çekilir; aynı tohum aynı sonucu verir. p değerine bakıp yeni tohum çekmek sınamayı geçersiz kılar.",
+    "en": "Random seed of the S-X² test: {0}. A new seed is drawn for every analysis; the same seed gives the same result. Drawing a new seed after a look at the p-value makes the test invalid."
   },
   "fmt.local_fit.2abe35222fc8": {
     "tr": "S-X² için yalnız bütün maddeleri yanıtlayan {0} bireyi kullan",

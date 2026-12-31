@@ -1,5 +1,6 @@
 """AppTest: iki yeni ekran çalışır, analiz eder ve indirme düğmeleri üretir."""
 import io
+import re
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -117,15 +118,23 @@ def test_rating_scale_item_fit_shows_the_conditional_p_without_df_and_rmsea():
     df = pd.DataFrame(responses("RSM", (400, (4,) * 6, (1., 1.), 0., 0., 0.), 17), columns=[f"M{j + 1}" for j in range(6)])
     at = _app(df, PAGE_LOCAL).run()
     at.selectbox(key="lf_model_ordered").set_value("RSM").run()
+    at.checkbox(key="lf_single").check().run()
     at.button(key="lf_run").click().run()
     assert not at.exception and not at.error
-    table, expected = next(d.value for d in at.dataframe if "S-X²" in d.value), L.run(df, "RSM", "WLE")["sx2"]["items"]
-    assert list(table) == ["Madde", "S-X²", "Beklenen S-X²", "p", "p (BH-FDR)"]
-    np.testing.assert_allclose(table[["S-X²", "Beklenen S-X²"]], expected[["S-X²", "Beklenen S-X²"]], atol=1e-8)
-    for shown, p in zip(table["p"], expected["p"]):                # the page writes p as text
-        assert p < .001 if "<" in shown else float(shown) == pytest.approx(p, abs=.00005001)
     text = " ".join(_shown(at))
-    assert "koşullu testten" in text and "Besag" in text and "LD p değerleri yaklaşık" in text and "madde parametresi sayısı" not in text
+    seed = int(re.search(r"rastgele sayı tohumu: (\d+)", text)[1])                       # shown, and enough to repeat the analysis
+    fit = L.run(df, "RSM", "WLE", sx2_seed=seed, sx2_single=True)["sx2"]
+    table, expected = next(d.value for d in at.dataframe if "S-X²" in d.value), fit["items"]
+    assert list(table) == list(expected) == ["Madde", "S-X²", "Beklenen S-X²", "p (model)", "p (madde çıkarılınca model)", "p (madde)"]
+    np.testing.assert_allclose(table[["S-X²", "Beklenen S-X²"]], expected[["S-X²", "Beklenen S-X²"]], atol=1e-8)
+    tests = next(d.value for d in at.dataframe if "Sınanan varsayım" in d.value)
+    for shown, p in [*zip(table["p (model)"], expected["p (model)"]), *zip(table["p (madde)"], expected["p (madde)"]), *zip(tests["p"], fit["tests"]["p"])]:
+        assert p < .001 if "<" in shown else float(shown) == pytest.approx(p, abs=.00005001)             # the page writes p as text
+    assert "uyumsuz olanın o madde olduğunu göstermez" in text and "Besag" in text and "LD p değerleri yaklaşık" in text
+    assert "madde parametresi sayısı" not in text and "FDR" not in " ".join(table)
+    call = next(c for c in at.session_state["_repro_history"].manifest()["calls"] if c["function"] == "run")
+    arguments = {key: value for key, value in call["arguments"]["values"]}
+    assert arguments["sx2_seed"] == seed and arguments["sx2_single"] is True                # the script repeats this analysis
 
 
 def test_missing_responses_stop_only_sx2_on_the_page():

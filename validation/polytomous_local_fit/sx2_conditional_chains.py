@@ -27,7 +27,7 @@ def run(task):
     pairs, seed, tables, steps = task
     conditional.Tables = Pairs if pairs else OWN
     x, model, K, pools = practical.data(*CASES["mixed"])
-    values = conditional.test(x, model, K, pools, seed, tables, steps)[1][:, 3]
+    values = conditional.test(x, model, K, pools, seed, tables, steps)[2][:, 3]
     observed = conditional.Statistic(x.sum(1), K, pools)(x.T)[3]
     hit = (values >= observed - 1e-9 * (1 + observed)).astype(float)
     d = hit - hit.mean()

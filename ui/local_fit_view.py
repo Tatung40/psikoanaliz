@@ -31,9 +31,11 @@ NAMES = {"GRM": "Aşamalı tepki modeli (GRM)", "PCM": "Kısmi puan modeli (PCM)
 Q3_NOTE = "Q3 için evrensel bir kesme değeri yoktur. Pozitif düzeltilmiş Q3, iki maddenin modelin açıkladığından daha çok birlikte değiştiğini gösterir."
 LD_NOTE = ("Cramér V etki büyüklüğüdür; p değeri örneklem büyüklüğüne de bağlıdır. LD-X² ve LD-G² için ki-kare dağılımı yaklaşıktır.")
 SX2_NOTE = "S-X² için ki-kare dağılımı yaklaşıktır. RMSEA uyumsuzluğun büyüklüğünü, p değeri yalnız istatistiksel anlamlılığı gösterir."
-SX2_NOTE_RASCH = ("PCM ve RSM için p değeri koşullu testten gelir: toplam puanları ve kategori sıklıkları aynı olan rastgele yanıt tablolarıyla karşılaştırma. "
-                  "Test büyük örneklem ya da normal dağılım varsaymaz. Beklenen S-X², model geçerliyken istatistiğin ortalamasıdır. "
+SX2_NOTE_RASCH = ("p (model), modelin bütün maddeler için geçerli olduğu varsayımını sınar. Küçük bir değer, uyumsuz olanın o madde olduğunu göstermez: "
+                  "uyumsuz bir madde diğer maddelerin değerlerini de küçültür. Beklenen S-X², model geçerliyken istatistiğin ortalamasıdır. "
                   "Serbestlik derecesi ve RMSEA verilmez; dağılımın tam sayılı bir serbestlik derecesi yoktur.")
+SX2_NOTE_SINGLE = ("p (madde), o maddenin modele uyduğu varsayımını sınar. Başka en çok bir maddenin uyumsuz olabileceğini varsayar. "
+                   "p (madde çıkarılınca model), o madde olmadan kalan testin modele uyduğu varsayımını sınar.")
 CLOSED = "3PL ve 4PL modellerinde ve yakınsamayan kestirimlerde p değeri sunulmaz; ki-kare yaklaşımı bu koşullarda doğrulanmamıştır."
 OBSERVED = "Kestirim, Q3 ve LD hesapları gözlenen yanıtlarla yapılır; eksiklik için rastgele kayıp (MAR) varsayılır."
 METHODS = {
@@ -46,9 +48,11 @@ METHODS = {
     "SX2_RASCH": "S-X²: aynı toplam puanı alan bireylerde gözlenen ve beklenen kategori sıklıkları; beklenen sıklığı 1'in altında kalan "
                  "komşu hücreler birleştirilir. Beklenen S-X²: model geçerliyken büyük örneklemdeki ortalama; parametrelerin birlikte kestirilmesi "
                  "hesaba katılır.",
-    "SX2_TEST": "S-X² p değeri: yeterli istatistikleri aynı olan 4000 yanıt tablosu (10 maddeden kısa testte 8000; gözlenen tablo dahil) içinde S-X² "
-                "değeri gözlenenden küçük olmayanların oranı; Markov zinciri, Besag–Clifford yöntemi. "
-                "Sınanan, modelin bütün tablo için geçerliliğidir; ağır uyumsuz bir madde diğerlerinin p değerini de küçültebilir.",
+    "SX2_TEST": "p (model): toplam puanları ve kategori sıklıkları aynı olan 4000 yanıt tablosu (10 maddeden kısa testte 10 000; gözlenen tablo dahil) içinde "
+                "S-X² değeri gözlenenden küçük olmayanların oranı; Markov zinciri, Besag–Clifford yöntemi. Büyük örneklem ya da normal dağılım varsayılmaz. "
+                "Ortak p, maddelerin en büyük S-X² değerini aynı tablolarla karşılaştırır; madde sayısı için düzeltme gerektirmez.",
+    "SX2_SINGLE": "p (madde): maddenin bütün testteki ve diğer maddelerin her biri çıkarıldığındaki p değerlerinin en büyüğü. En çok bir madde uyumsuzsa "
+                  "bu değer geçerlidir. Her kısa test yeniden kestirilir ve 1000 tabloyla sınanır.",
     "limits": "p değerleri yaklaşık ki-kare dağılımına dayanır; kesme değeri ve karar verilmez.",
     "limits_test": "LD p değerleri yaklaşık ki-kare dağılımına dayanır; kesme değeri ve karar verilmez.",
     "ML": "Madde parametreleri marjinal en çok olabilirlik ile kestirilir; eksik yanıtlar olabilirliğe katılmaz.",
@@ -272,6 +276,9 @@ def _item_fit(view, tables, pictures):
     fit = view["sx2"]
     _table("S-X² madde uyumu", fit["items"].dropna(axis=1, how="all"))
     tables["S-X²"] = fit["items"]
+    if "tests" in fit:
+        _table("S-X² ile model sınaması", fit["tests"])
+        tables["S-X² model sınaması"] = fit["tests"]
     for name, reason in fit["reasons"].items():
         _note(f"- {name}: {reason}")
     if view["closed"]:
@@ -282,6 +289,10 @@ def _item_fit(view, tables, pictures):
         _note(fit["withheld"])
     else:
         _note(SX2_NOTE_RASCH)
+        if fit["single"]:
+            _note(fit["single"])
+        elif "p (madde)" in fit["items"]:
+            _note(SX2_NOTE_SINGLE)
     if fit["n"] < view["n"]:
         _note(f"S-X² yalnız bütün maddeleri yanıtlayan {fit['n']} bireyle hesaplandı. Bu sonuç, eksik yanıtların tümüyle rastgele olduğu varsayımına dayanır.")
     name = st.selectbox("Madde", list(fit["scores"]), key="lf_item")
@@ -346,10 +357,13 @@ def _software(fit, sort):
 
 
 def _method(view, model, software):
-    test = _rasch(view) and "p" in view["sx2"]["items"]
-    used = [k for k, on in (("ML", True), ("Q3", view["q3"]), ("LD", True), ("p", not view["closed"]), ("SX2_RASCH" if _rasch(view) else "SX2", view["sx2"]), ("SX2_TEST", test), ("limits_test" if test else "limits", not view["closed"])) if on]
+    test = _rasch(view) and "tests" in view["sx2"]
+    used = [k for k, on in (("ML", True), ("Q3", view["q3"]), ("LD", True), ("p", not view["closed"]), ("SX2_RASCH" if _rasch(view) else "SX2", view["sx2"]), ("SX2_TEST", test),
+                              ("SX2_SINGLE", test and "p (madde)" in view["sx2"]["items"]), ("limits_test" if test else "limits", not view["closed"])) if on]
     packages = ", ".join(f"{name} {number}" for name, number in software["packages"].items())
     lines = [f"Model: {NAMES.get(model, model)}", f"Yazılım: {software['engine']}; {packages}"] + [METHODS[k] for k in used]
+    if test:
+        lines.append(f"S-X² sınamasının rastgele sayı tohumu: {view['sx2']['seed']}. Tohum her çözümlemede yeniden çekilir; aynı tohum aynı sonucu verir. p değerine bakıp yeni tohum çekmek sınamayı geçersiz kılar.")
     return lines, [r for k in used for r in REFERENCES.get(k, ())]
 
 
@@ -391,6 +405,11 @@ def _model(sort):
     return st.selectbox("Model", options, index=options.index(example) if example in options else 0, format_func=NAMES.__getitem__, key="lf_model_" + sort)
 
 
+def _conditional(model, settings):
+    """Arguments of the conditional S-X2 test: a new seed for every analysis. It is recorded, so the script repeats the analysis."""
+    return dict(sx2_seed=poly.conditional.new_seed(), sx2_single=settings.get("sx2_single", False)) if model in poly.RASCH else {}
+
+
 def render(data, item_cols):
     st.header(PAGE_LOCAL)
     items = [c for c in item_cols if c in data.columns]
@@ -413,6 +432,8 @@ def render(data, item_cols):
     if sort == ORDERED and scored and not whole.all():
         complete = st.checkbox(f"S-X² için yalnız bütün maddeleri yanıtlayan {int(whole.sum())} bireyi kullan", key="lf_complete")
     settings = dict(items=items, responses=sort, model=model, person_method=person, bootstrap=boot, seed=2026, complete_cases=complete)
+    if model in poly.RASCH and poly.conditional.outside_own(len(frame), len(items)) is None:
+        settings["sx2_single"] = st.checkbox("S-X² ile uyumsuz maddeyi ayırt et (test her madde olmadan yeniden sınanır; daha uzun sürer)", key="lf_single")
     key = fingerprint(frame, tuple(map(str, settings.values())))
     if st.session_state.get("lf_key") != key:
         st.session_state.pop("lf_result", None)
@@ -425,7 +446,7 @@ def render(data, item_cols):
                     result = binary.run(frame, model, person_method=person, bootstrap=boot)
                     st.session_state["lf_result"] = result, poly.binary_ld(frame, result["items"])
                 else:
-                    st.session_state["lf_result"] = (poly.run(frame, model, person, boot, complete_cases=complete),)
+                    st.session_state["lf_result"] = (poly.run(frame, model, person, boot, complete_cases=complete, **_conditional(model, settings)),)
         except (ValueError, np.linalg.LinAlgError) as error:
             st.error(str(error))
             return
@@ -445,4 +466,5 @@ def render(data, item_cols):
         _note(f"Eğim 1'dir; örtük değişkenin standart sapması {result['latent_sd']:.3f} olarak kestirildi.")
     _table("Madde Parametreleri", result["items"])
     tables["Madde Parametreleri"] = result["items"]
-    _exports(view, model, settings | _software(result["fit"], sort), tables, pictures)
+    seed = {"sx2_seed": result["sx2"]["seed"]} if sort != BINARY and "seed" in (result["sx2"] or {}) else {}
+    _exports(view, model, settings | seed | _software(result["fit"], sort), tables, pictures)

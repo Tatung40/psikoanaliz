@@ -17,7 +17,7 @@ DEVELOPMENT = [("RSM", 4, 5, 1000, "centred", 1.), ("PCM", 3, 4, 500, "centred",
 
 
 def run(design):
-    values = test(*practical.data(*design), 99, 24000, 1)[1]
+    values = test(*practical.data(*design), 99, 24000, 1)[2]
     above = (values >= np.median(values, 0)).astype(float)
     above -= above.mean(0)
     out = []

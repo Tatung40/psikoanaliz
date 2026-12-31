@@ -2,6 +2,8 @@
 
 Code: `core/local_fit_sx2_conditional.py`. S-X², its cells and its expected frequencies are unchanged. `SX2_NULL_DISTRIBUTION.md` (derivation of the weighted chi-square limit, protocol, failed criterion) stays valid as it is; nothing here certifies that p-value.
 
+Sections 1 to 11 are the record of the first two registrations and stay as written. An audit found defects in them; **sections 12 to 14 replace what they say about the random numbers, the moves, the calibration of the RSM, the FDR correction and single items.**
+
 ## 1. Why the weighted chi-square limit failed the item criterion
 
 `sx2_conditional_diagnosis.py`, `EVIDENCE_sx2_conditional_diagnosis.txt`. The critical value of the limit depends only on the sufficient statistics (section 2). The error rate of a design can therefore be averaged over the conditional distribution, which gives standard errors of .001 per item.
@@ -137,6 +139,62 @@ Frozen commit 5b018e07. Raw results: `sx2_conditional_confirmation/F2.json` and 
 - p is a Monte Carlo value. The seed is fixed, so the same data give the same p; another seed changes it by about .01 for p near .5 and by about .004 for p near .05 (standard deviations).
 - Running time grows with items and persons; it was measured for 40 items and 5000 persons.
 - The range is the range of the designs, not of the proof. The bound of section 3 itself needs neither a minimum sample nor a normal latent distribution.
+
+## 12. Defects found after the second registration, and their correction
+
+**12.1 Random numbers.** The generator was seeded with a fixed number and a checksum of the responses. The place of the observed table was then a function of the table, and the proof of section 3 needs a place that is independent of it. The recorded error rates do not contradict the bound, but they do not prove it. Now every analysis draws a seed from the random source of the operating system. The seed is shown, exported and written into the script, and it repeats the analysis exactly. A seed that is chosen after a look at p makes the test invalid.
+
+*Proof for a chain of finite length.* Let π be uniform on the set Ω(T) of tables with the sufficient statistics T, K a kernel with π(x)K(x, y) = π(y)K(y, x), r uniform on 1..M and independent of the table X. Given r, Y_r = X and the chain runs from there in both directions. If the model holds, X ~ π given T, and
+
+P(r, y_1, …, y_M) = (1/M) π(y_r) Π_{t>r} K(y_{t−1}, y_t) Π_{t<r} K(y_{t+1}, y_t) = (1/M) π(y_1) Π_{t>1} K(y_{t−1}, y_t),
+
+because each factor to the left of r can be turned round. The right side does not depend on r. So r is uniform given the path. Let f be any statistic that treats the M tables alike, and p = #{t: f(y_t) ≥ f(y_r)}/M. At most ⌊αM⌋ places of a path have p ≤ α. Hence P(p ≤ α | T) ≤ ⌊αM⌋/M ≤ α. Nothing is assumed about N, M, the mixing or the connection of Ω(T). ∎ A mixture of symmetric moves, chosen with fixed probabilities, and its powers are such a kernel.
+
+**12.2 Seeds of the second registration.** The practical criterion was to be repeated with new seeds. Its seeds 20280401 to 20280700 lie inside the range of the first registration (20280201 to 20281200): 300 of 300 had been used. It was no independent confirmation. The result .0108 stays recorded as a result of that chain. The criterion is repeated in section 13.
+
+**12.3 Calibration.** Property (b) of section 2 holds for the likelihood, not for every algorithm. The start values of the RSM used the category frequencies of single items, which are not part of T, and both models summed over response patterns. The start of the RSM differed by .04 between tables with the same T; the estimates agreed within 1e-15 but not bit for bit. Now the start and the likelihood are computed from T alone: log P(x) = Σ d + g(score), so every matrix H with Σ_k H = 1 per item, Σ_jk k H = score and the observed mean of Σ d gives the same likelihood and the same posterior distributions as the patterns (`core.local_fit_models.score_rows`). Two tables with the same T give bit-identical estimates, expected frequencies and cells. If the likelihood should have several maxima, the choice is a function of T too. Persons with missing responses enter as they are; the test is conditional on them.
+
+**12.4 Shared random numbers in the simulations.** The key of a design used the length of its names. In stage C two pairs of designs (RSM and PCM, 8 items, N = 1000: spread and skewed) therefore shared their random numbers. Their results are valid one by one but not independent of each other, so the standard error of the stage mean was too small. The study of the weighted limit has the same two pairs; its p-value is not used. Every design, sample and purpose now has its own stream, and the four designs are repeated.
+
+**12.5 Unconnected sets of tables.** The rows A = 000, 001, 012, 122, 202 and B = 000, 001, 102, 212, 022, each 20 times, have the same T. No `exchange` or `turn` changes A: the chain stood still and p was 1 for every item. p was valid and the test had no power. Complete enumeration of small tables (`sx2_conditional_connection.py`, `EVIDENCE_sx2_conditional_connection.txt`): with three or four categories the old moves leave 1 to 9 % of the sets of the PCM unconnected, and 429 of the 4057 sets of the RSM; with two categories none.
+
+*What is missing.* Let C(a, b) be the number of persons with responses a and b to two items. A change of C that keeps both margins and the distribution of a + b is a polynomial in x, y that vanishes for x = 1, for y = 1 and for x = y. So it is a multiple of
+
+(x − 1)(y − 1)(x − y) = x²y + y² + x − xy² − x² − y,
+
+a hexagon of three gaining and three losing cells. `exchange` never changes C when no third item helps. New moves:
+
+- *Link.* Two random items, one random hexagon (all sizes). Its number of steps t is drawn from the exact conditional distribution, which is proportional to Π 1/(cell frequency)!, and the persons with the same a + b share the new pairs at random. This is a Gibbs step, so it is symmetric. It connects A and B.
+- *Redraw.* Random persons are put into blocks of m; every block draws new responses to a random set of items, uniformly among all responses with the same sums, and keeps them if its own sufficient statistics stay. The proposal depends on the sums only, so it is symmetric.
+
+**Connection.** `redraw` takes m = N and all items with positive probability. It then proposes every table with the same total scores with positive probability and accepts it exactly if it belongs to Ω(T). *So every table of Ω(T) can follow every other one in a single move, for every number of persons, items and categories, for both models and with the condition that every item shows every category: the chain is irreducible and aperiodic.* Hexagons alone are not enough: with four categories there are sets that need three items at once (rows 001, 112, 230).
+
+*Limits of this result.* Validity needs no connection (12.1). Connection is no statement about speed: in large tables the step with m = N is only of theoretical use. What counts there is how fast S-X² moves; section 13 measures it by the spread of p over the seeds, and the power runs show the rest. A slow direction can cost power, not validity.
+
+**12.6 What p says.** Every p of sections 3 to 11 tests the model for the whole table. When one item deviates, the hypothesis of every other item is false in this sense as well, and its p gets small more often (.237 on average, up to .333, for a changed step pattern in the RSM). Statements about the error rate of a single item hold only if the model holds for the whole table, and the Benjamini–Hochberg column was not justified: its error rate refers to true hypotheses of single items, and no positive dependence of the kind it needs was shown. The column is removed. In its place there is one *common p* for all items: the largest S-X² on a common scale, compared with the largest one in every table of the same chain. It needs no correction for the number of items.
+
+**12.7 Single items.** *Limits.* If any other items may deviate in any way, "item i fits" has no testable meaning: a slope or a step pattern deviates only in relation to other items. One more assumption is needed: at most one item deviates.
+
+*Test.* Every subset of the items of a PCM (RSM) follows a PCM (RSM) with the same persons. So when only item m deviates, the model holds for the test without m, whatever m does. Let p_i be the value of item i in the whole test and p_i(−k) its value in the test without item k, with its own calibration, cells and chain. Then
+
+**p*_i = max(p_i, max_{k≠i} p_i(−k))**
+
+is a valid p-value for "item i follows the model and at most one other item does not": if no item deviates, p_i is valid; if item m ≠ i deviates, p_i(−m) is valid; p*_i is at least as large. The other direction is not lost: if item i deviates, it does so in each of these tests, so p*_i stays small. In the same way the largest common p of the whole test and of all shortened tests tests "at most one item deviates". The application gives no p*_i when this p is .05 or smaller. p*_i costs one calibration and one chain of 1000 tables per item; it is offered on request for 4 to 20 items and at most 5000 persons.
+
+**12.8 Exact check with fitted frequencies in base R.** The enumeration of section 6 used arbitrary constants as expected frequencies. `sx2_conditional_fitted.R` repeats it for two data sets with 13 persons with its own maximum likelihood estimation from the response patterns (four starts), own expected frequencies from the sums over all patterns, own pooling and the common p. Results in section 14.
+
+## 13. Third registration
+
+Requested by the owner after the audit; section 9 had excluded a third registration within that work, and its decision is suspended until the results of this one. Fixed before the first run. **No limit is changed.** The kinds of moves and their shares (.85 exchange or turn, .10 link, .05 redraw, two moves between tables) and the length (4000 tables, 10 000 below 10 items) were chosen on development data by precision and time only, never by error rates.
+
+- **Practical criteria** (`sx2_conditional_practical.py`): the seven data sets of section 9, 300 streams each. Their entropy [20290601, data set, number] has a form that no earlier run used. Largest standard deviation of the 49 p-values (42 items, 7 common p) ≤ **.012**. At most 30 s for 40 items, five categories and 5000 persons.
+- **C3** (seed 20290501): the four designs of 12.4, 1500 samples, chains of 100 tables; criteria of stage C.
+- **F3** (seed 20290502): chain of the application at full length, 750 samples in each of the two designs of stage F; criteria of stage F, including a standard error of at most .004.
+- **items** (seed 20290503): 500 samples, all chains with 200 tables: the seven designs of the power stage, two designs without a deviating item and two with two deviating items (slope 0.5). Criteria: after the correction no item that follows the model is rejected significantly above .05 while at most one item deviates; the same for "at most one item deviates" and, without a deviating item, for the common p (exact lower limits, error .05 for the stage); the changed item is still found after the correction (lower 97.5 % limit > .10). The designs with two deviating items are described, without a criterion.
+- **Base R**: the exact p-values of 12.8 agree with the chain of the application (12 chains of 20 000 tables) within 3.5 standard errors; S-X² agrees within 1e-4 and the cells are the same.
+- Stages A, B, D, H, L, the other eleven designs of C and the runs in base R stay recorded as results of the first chain. They are not repeated: the bound of 12.1 holds for every symmetric chain, and C3, F3 and the exact values test the new code.
+
+**Decision.** If all criteria hold, the model p-values are shown within the range of section 7 and p* within its own range. If a criterion for p* fails, p* is withheld. If any other one fails, all p-values of the PCM and the RSM are withheld.
 
 ## Sources
 

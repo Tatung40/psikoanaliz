@@ -253,9 +253,10 @@ def test_sx2_table_shows_the_reference_of_its_model(model):
         for column, key in (("Serbestlik derecesi", "df"), ("p", "p"), ("RMSEA", "rmsea")):
             np.testing.assert_array_equal(table[column], [r[key] for r in rows])
         return
-    assert list(table) == ["Madde", "S-X²", "Beklenen S-X²", "p", "p (BH-FDR)"]              # no df and no RMSEA
-    p = conditional.test(x.dropna().to_numpy(), model, [4] * 5, [r["groups"] for r in rows], L.SEED)[0]
-    np.testing.assert_array_equal(table["p"], p)
+    assert list(table) == ["Madde", "S-X²", "Beklenen S-X²", "p (model)"]                    # no df, no RMSEA and no FDR correction
+    p, common, _ = conditional.test(x.dropna().to_numpy(), model, [4] * 5, [r["groups"] for r in rows], out["sx2"]["seed"])
+    np.testing.assert_array_equal(table["p (model)"], p)
+    assert out["sx2"]["tests"]["p"].tolist() == [common]
     cells = np.array([r["df"] + 4 for r in rows])
     assert (table["Beklenen S-X²"] < cells).all() and (table["Beklenen S-X²"] > cells - 4).all()
 
@@ -277,17 +278,17 @@ SMALL = np.array([[0, 1, 0], [1, 0, 0], [0, 1, 1], [1, 1, 0], [2, 0, 0], [1, 1, 
 def test_conditional_p_equals_the_complete_enumeration_in_base_r(model, exact):
     E = .6 + .15 * np.arange(7)[:, None] + .3 * np.arange(3)                                   # as in sx2_conditional_exact.R
     pools = [[[[0, E[s, k], frozenset({(s, k)})] for k in range(3) if 0 <= s - k <= 4] for s in range(1, 6)]] * 3
-    p, values = conditional.test(SMALL, model, [3] * 3, pools, 3, 30000, 2)
+    p, _, values = conditional.test(SMALL, model, [3] * 3, pools, 3, 30000, 2)
     hit = values >= conditional.Statistic(SMALL.sum(1), [3] * 3, pools)(SMALL.T) - 1e-9
     se = hit.reshape(100, 300, 3).mean(1).std(0, ddof=1) / 10
     assert (abs(p - exact) < 4 * se).all() and (se < .006).all()
 
 
 def test_length_of_the_chain_depends_only_on_the_number_of_items():
-    assert [conditional.length(n) for n in (3, 9, 10, 60)] == [8000, 8000, 4000, 4000] and conditional.STEPS == 2
+    assert [conditional.length(n) for n in (3, 9, 10, 60)] == [10000, 10000, 4000, 4000] and conditional.STEPS == 2
     pools = [[[[0, 1., frozenset({(s, k)})] for k in range(3) if 0 <= s - k <= 4] for s in range(1, 6)]] * 3
     first, second = (conditional.test(SMALL, "PCM", [3] * 3, pools, 5) for _ in range(2))
-    assert first[1].shape == (8000, 3) and np.array_equal(first[1], second[1])                 # same seed, same chain
+    assert first[2].shape == (10000, 3) and np.array_equal(first[2], second[2])                # same seed, same chain
 
 
 @pytest.mark.parametrize("model,K", [("PCM", (3, 5, 2, 4, 4)), ("RSM", (4,) * 5)])
@@ -300,10 +301,10 @@ def test_chain_keeps_the_sufficient_statistics_the_estimates_and_the_cells(model
     assert (x != y).mean() > .2 and (x.sum(1) == y.sum(1)).all() and (x.sum(0) == y.sum(0)).all() and (count(x).sum(0) == count(y).sum(0)).all()
     assert (count(x) == count(y)).all() == (model == "PCM")                                    # free in the RSM: the shared steps are tested
     one, two = (models.fit(t.astype(float), model, K) for t in (x, y))
-    np.testing.assert_allclose(one["v"], two["v"], atol=1e-10)
+    assert np.array_equal(one["v"], two["v"]) and one["loglik"] == two["loglik"]               # bit for bit
     z, w = models.grid(one["nodes"])
     a, b = (S.sx2(t.astype(float), f["curves"].probabilities(f["v"], z), w, [0] * len(K)) for t, f in ((x, one), (y, two)))
-    assert [[[c[2] for c in g] for g in r["groups"]] for r in a] == [[[c[2] for c in g] for g in r["groups"]] for r in b]
+    assert [[[c[1:] for c in g] for g in r["groups"]] for r in a] == [[[c[1:] for c in g] for g in r["groups"]] for r in b]
     statistic = conditional.Statistic(x.sum(1), K, [r["groups"] for r in a])
     np.testing.assert_allclose(statistic(x.T), [r["stat"] for r in a], rtol=1e-12)
     np.testing.assert_allclose(statistic(y.T), [r["stat"] for r in b], rtol=1e-9)
@@ -327,8 +328,103 @@ def test_conditional_p_finds_the_misfitting_item():
     x = responses("PCM", (800, (4,) * 7, (1., 1.), 0., 0., 0.), 251)
     x[:, 3] = np.where(rng.random(800) < .6, rng.integers(0, 4, 800), x[:, 3])
     for model in ("PCM", "RSM"):
-        p = L.run(pd.DataFrame(x, columns=list("abcdefg")), model)["sx2"]["items"]["p"]
+        p = L.run(pd.DataFrame(x, columns=list("abcdefg")), model, sx2_seed=1)["sx2"]["items"]["p (model)"]
         assert p[3] <= .005                                # a neighbour in the chain can keep the value of an item
+
+
+def test_the_seed_does_not_depend_on_the_responses_and_repeats_the_analysis(monkeypatch):
+    x = pd.DataFrame(responses("PCM", (300, (3,) * 4, (1., 1.), 0., 0., 0.), 261), columns=list("abcd"))
+    first, second = (L.run(x, "PCM")["sx2"] for _ in range(2))
+    assert first["seed"] != second["seed"] and max(first["seed"], second["seed"]) < 10 ** 15   # new for every analysis, whole in a spreadsheet
+    again = L.run(x, "PCM", sx2_seed=first["seed"])["sx2"]
+    pd.testing.assert_frame_equal(first["items"], again["items"], check_exact=True)
+    places = {conditional.chain(t, "PCM", [3] * 4, [r["groups"] for r in S.sx2(t, *_curves(t), [0] * 4)], 7, 50)[1]
+              for t in (x.to_numpy(float), x.to_numpy(float)[::-1], responses("PCM", (300, (3,) * 4, (1., 1.), 0., 0., 0.), 262))}
+    assert len(places) == 1                                # the place of the observed table is a function of the seed alone
+
+
+def _curves(x):
+    fit = models.fit(x, "PCM", [int(c.max()) + 1 for c in x.T])
+    z, w = models.grid(fit["nodes"])
+    return fit["curves"].probabilities(fit["v"], z), w
+
+
+# S-X2, p of the items and common p from sx2_conditional_fitted.R: own estimation, expected frequencies, pooling and enumeration in base R
+FITTED = {"first": ([0, 0, 0], [0, 1, 0], [0, 1, 2], [1, 0, 0], [1, 0, 0], [1, 0, 1], [1, 1, 2], [1, 2, 1], [1, 2, 2], [1, 2, 2], [2, 0, 1], [2, 1, 0], [2, 2, 2]),
+          "second": ([0, 0, 0], [0, 0, 0], [0, 1, 0], [0, 2, 0], [1, 1, 0], [1, 1, 1], [1, 1, 1], [2, 0, 1], [2, 0, 2], [2, 1, 1], [2, 1, 2], [2, 1, 2], [2, 2, 1])}
+
+
+@pytest.mark.parametrize("name,model,stat,cells,exact", [
+    ("first", "PCM", (4.12986, .59573, .01329), (4, 6, 4), (.017717, .732121, 1., .074057)),
+    ("second", "PCM", (.32517, .87651, 4.05674), (4, 4, 6), (1., .171845, .114178, .114178)),
+    ("first", "RSM", (9.51534, 1.17836, .63943), (4, 4, 4), (.003972, .392621, .607749, .008128)),
+    ("second", "RSM", (2.91955, 3.47365, .34941), (4, 4, 4), (.176080, .048589, .816638, .140497))])
+def test_fitted_frequencies_cells_and_exact_p_agree_with_base_r(name, model, stat, cells, exact):
+    x = np.array(FITTED[name], float)
+    fit = models.fit(x, model, [3] * 3)
+    z, w = models.grid(fit["nodes"])
+    rows = S.sx2(x, fit["curves"].probabilities(fit["v"], z), w, [0] * 3)
+    np.testing.assert_allclose([r["stat"] for r in rows], stat, atol=2e-5)
+    assert tuple(sum(map(len, r["groups"])) for r in rows) == cells
+    runs = np.array([np.r_[conditional.test(x, model, [3] * 3, [r["groups"] for r in rows], [271, s], 3000)[:2]] for s in range(8)])
+    assert (abs(runs.mean(0) - exact) <= 5 * runs.std(0, ddof=1) / 8 ** .5 + 1e-9).all()
+
+
+@pytest.mark.parametrize("model", ["PCM", "RSM"])
+def test_chain_connects_tables_that_exchanges_leave_apart(model):
+    one = np.repeat([[0, 0, 0], [0, 0, 1], [0, 1, 2], [1, 2, 2], [2, 0, 2]], 20, 0)
+    two = np.repeat([[0, 0, 0], [0, 0, 1], [1, 0, 2], [2, 1, 2], [0, 2, 2]], 20, 0)
+    count = lambda t: [np.bincount(c, minlength=3).tolist() for c in t.T]
+    assert sorted(one.sum(1)) == sorted(two.sum(1)) and count(one) == count(two)
+    alone = conditional.Tables(one, model, np.random.default_rng(1))
+    for _ in range(50):
+        alone.exchange()
+    assert (alone.x.T == one).all()                        # the earlier moves of the PCM stand still
+    for x in (one, two):
+        out = L.run(pd.DataFrame(x, columns=list("abc")), model, sx2_seed=1)["sx2"]
+        assert out["items"]["p (model)"][:2].max() < .02 and out["tests"]["p"][0] < .02
+
+
+@pytest.mark.parametrize("model,start,kinds", [("PCM", [[0, 0, 1], [1, 1, 2], [2, 3, 0]], ("link", "redraw", "move")), ("RSM", [[0, 1, 2], [1, 2, 0], [2, 0, 1], [0, 0, 1]], ("redraw", "move"))])
+def test_every_table_is_reached_and_all_are_equally_frequent(model, start, kinds):
+    from itertools import product
+    start = np.array(start)
+    K = start.max(0) + 1
+    count = lambda t: np.array([np.bincount(c, minlength=4) for c in t.T])
+    keep = lambda t: (count(t) == count(start)).all() if model == "PCM" else \
+        (t.sum(0) == start.sum(0)).all() and (count(t).sum(0) == count(start).sum(0)).all() and (count(t)[:, :3] > 0).all()
+    tables = [np.array(t) for t in product(*[[r for r in product(*map(range, K)) if sum(r) == s] for s in start.sum(1)]) if keep(np.array(t))]
+    at, rng = {t.astype(np.int8).tobytes(): i for i, t in enumerate(tables)}, np.random.default_rng(281)
+    for kind in kinds:
+        flow = np.zeros((len(tables),) * 2)
+        for _ in range(6000):
+            i = rng.integers(len(tables))
+            chain = conditional.Tables(tables[i], model, rng, K)
+            chain.move(1) if kind == "move" else getattr(chain, kind)()
+            flow[i, at[chain.x.T.tobytes()]] += 1
+        up = np.triu_indices(len(tables), 1)
+        both = flow[up] + flow.T[up]
+        used = both >= 10
+        assert ((flow[up] - flow.T[up])[used] ** 2 / both[used]).sum() < chi2.isf(1e-4, max(used.sum(), 1))      # symmetric
+        reached = np.linalg.matrix_power((flow + flow.T > 0) + np.eye(len(tables)), len(tables)) > 0
+        assert reached.all() == (kind != "link")           # hexagons of two items are not enough with four categories
+
+
+def test_other_items_are_not_blamed_for_a_deviating_one():
+    p, whole, each = np.array([.01, .02, .9]), .01, np.array([[np.nan, .4, .6], [.03, np.nan, .7], [.02, .01, np.nan]])
+    own, one = conditional.own(p, whole, each, np.array([.3, .02, .01]))
+    assert own.tolist() == [.03, .4, .9] and one == .3
+    each[1, 0] = np.nan                                    # a shorter test without a result decides nothing
+    assert conditional.own(p, whole, each, np.array([.3, np.nan, .01]))[0][0] == 1. and conditional.own(p, whole, each, np.array([.3, np.nan, .01]))[1] == 1.
+    rng = np.random.default_rng(291)
+    x = responses("RSM", (900, (4,) * 6, (1., 1.), 0., 0., 0.), 291)
+    x[:, 3] = np.where(rng.random(900) < .6, rng.integers(0, 4, 900), x[:, 3])
+    out = L.run(pd.DataFrame(x, columns=list("abcdef")), "RSM", sx2_seed=2, sx2_single=True)["sx2"]
+    assert out["items"]["p (madde)"][3] <= .01 and out["items"]["p (madde)"].drop(3).min() > .05
+    assert out["items"]["p (madde çıkarılınca model)"][3] > .05 and out["tests"]["p"].tolist()[0] < .01 < .05 < out["tests"]["p"].tolist()[1]
+    x[:, 1] = np.where(rng.random(900) < .6, rng.integers(0, 4, 900), x[:, 1])
+    out = L.run(pd.DataFrame(x, columns=list("abcdef")), "RSM", sx2_seed=2, sx2_single=True)["sx2"]
+    assert "p (madde)" not in out["items"] and "birden çok madde" in out["single"]
 
 
 # ------------------------------------------------------------------ dependence, misfit

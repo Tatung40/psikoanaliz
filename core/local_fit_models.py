@@ -141,11 +141,45 @@ class Curves:
         return list(zip(*parts))
 
 
+def score_rows(x, curves):
+    """PCM and RSM: rows over (item, category) and their frequencies that give the likelihood of the complete responses x and are
+    a function of its sufficient statistics alone: the total scores and, for the PCM, the category frequencies of every item, for
+    the RSM the item totals and the category frequencies of the table.
+
+    log P(x) = sum of d over the responses + a function of the total score. Every matrix H with sum_k H = 1 per item,
+    sum_jk k H = score and the observed sum of d on average therefore gives the same likelihood, up to a constant per row, and the
+    same posterior distributions as the response patterns. Two tables with the same statistics give bit-identical results."""
+    scores, count = np.unique(x.sum(1).astype(int), return_counts=True)
+    number = np.array([np.bincount(c.astype(int), minlength=n)[:n] for c, n in zip(x.T, curves.K)], dtype=object)
+    if curves.model == "PCM":
+        mean = np.concatenate(list(number)).astype(float) / len(x)
+    else:
+        number = np.array([list(c) for c in number], int)
+        pooled, code = number.sum(0) / number.sum(), np.arange(curves.K[0])
+        mean = np.tile(pooled, curves.J)
+        shift = (number @ code) / len(x) - pooled @ code
+        mean[curves.first + 1] += shift
+        mean[curves.first] -= shift
+    H = np.tile(mean, (len(scores), 1))
+    away = scores - (scores @ count) / len(x)
+    H[:, 1] += away
+    H[:, 0] -= away
+    return H, count
+
+
 class Data:
-    """Distinct response patterns with their frequencies, as an indicator matrix over (item, category)."""
+    """Distinct response patterns with their frequencies, as an indicator matrix over (item, category). PCM and RSM: the complete
+    responses enter through score_rows."""
 
     def __init__(self, x, curves):
         x = x[np.isfinite(x).any(1)]
+        whole = np.isfinite(x).all(1)
+        if curves.model in ("PCM", "RSM") and whole.any():
+            H, count = score_rows(x[whole], curves)
+            rest = Data(x[~whole], curves) if not whole.all() else None
+            self.n = len(x)
+            self.H, self.count = (H, count) if rest is None else (np.vstack([H, rest.H]), np.r_[count, rest.count])
+            return
         patterns, self.count = np.unique(np.where(np.isfinite(x), x, -1).astype(int), axis=0, return_counts=True)
         self.n = len(x)
         self.H = np.zeros((len(patterns), len(curves.item)))
@@ -171,7 +205,8 @@ def _objective(v, curves, data, z, w):
 
 
 def _start(x, curves):
-    """Moderate slopes in the direction of the first dimension of the response categories, and marginal intercepts."""
+    """Moderate slopes in the direction of the first dimension of the response categories, and marginal intercepts. PCM and RSM:
+    a function of the sufficient statistics (score_rows)."""
     K = curves.K
     data = Data(x, curves)
     share = (data.count @ data.H) / np.maximum(np.add.reduceat(data.count @ data.H, curves.first)[curves.item], 1)
@@ -185,6 +220,10 @@ def _start(x, curves):
     if np.bincount(curves.item, curves.code * mean * share).sum() < 0:
         mean, proxy = -mean, -proxy
     centre = np.add.reduceat(share * curves.code, curves.first)
+    if curves.model == "RSM":                                                       # steps of the whole table, locations from the item means
+        pooled, top = np.log(np.maximum(share.reshape(-1, K[0]).mean(0), 1e-4)), K[0] - 1
+        line, part = pooled - pooled[0], np.clip(centre / top, .01, .99)
+        return np.r_[0., line[-1] / top + np.log(part / (1 - part)) - np.log(part.mean() / (1 - part.mean())), line[1:-1] - np.arange(1, top) * line[-1] / top]
     trend = np.sign(np.add.reduceat(share * (curves.code - centre[curves.item]) * mean, curves.first))
     trend[trend == 0] = 1.
     item, code = curves.item[curves.free], curves.code[curves.free]
@@ -201,10 +240,6 @@ def _start(x, curves):
         return np.r_[.7 * trend, line]
     if curves.model == "PCM":
         return np.r_[0., line]
-    if curves.model == "RSM":
-        c = line[code == K[0] - 1] / (K[0] - 1)
-        T = np.array([np.mean(line[code == k] - k * c) for k in range(1, K[0] - 1)])
-        return np.r_[0., c, T]
     slope = mean[curves.free] - mean[curves.first][item]
     return np.r_[np.clip(slope, -2., 2.), line]
 

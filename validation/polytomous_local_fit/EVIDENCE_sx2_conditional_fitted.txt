@@ -1,0 +1,6 @@
+first PCM: 531 frequency tables, 16933 response tables; cells 4 6 4; S-X2 4.12986 0.59573 0.01329; exact p 0.017717 0.732121 1.000000; common 0.074057; starts agree within 2e-08, expected frequencies of three other tables within 2e-08
+second PCM: 379 frequency tables, 12971 response tables; cells 4 4 6; S-X2 0.32517 0.87651 4.05674; exact p 1.000000 0.171845 0.114178; common 0.114178; starts agree within 3e-08, expected frequencies of three other tables within 8e-09
+first RSM: 4688 frequency tables, 167691 response tables; cells 4 4 4; S-X2 9.51534 1.17836 0.63943; exact p 0.003972 0.392621 0.607749; common 0.008128; starts agree within 2e-08, expected frequencies of three other tables within 4e-09
+second RSM: 2922 frequency tables, 96956 response tables; cells 4 4 4; S-X2 2.91955 3.47365 0.34941; exact p 0.176080 0.048589 0.816638; common 0.140497; starts agree within 2e-08, expected frequencies of three other tables within 9e-09
+counterexample, rows repeated 2 times: 3 frequency tables with the statistics of A, B among them: TRUE; share of A 1.00e-01, of B 1.00e-01
+counterexample, rows repeated 4 times: 5 frequency tables with the statistics of A, B among them: TRUE; share of A 2.89e-03, of B 2.89e-03

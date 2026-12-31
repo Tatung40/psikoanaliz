@@ -8,10 +8,13 @@ does not stop the others:
   LD     all models; missing responses allowed
   S-X2   ordered categories; complete responses, or the persons with complete responses when the user asks for it
 P-values use the published chi-square reference distributions, except S-X2 for the PCM and the RSM: with jointly estimated
-parameters no whole-number df is right (core.local_fit_sx2_reference), and p comes from a conditional test that is exact for
-every sample size (core.local_fit_sx2_conditional). It is given within the range of its validation.
-All p-values are approximate, no decision is derived from them, and an LD p-value is given only when the expected frequencies meet the rule of Cochran (1954): none below 1 and at most
-20 % below 5.
+parameters no whole-number df is right (core.local_fit_sx2_reference), and p comes from a conditional test that is valid for
+every sample size (core.local_fit_sx2_conditional), within the range of its validation. Its random numbers come from a new seed
+for every analysis, which is stored with the result. These p-values test the model for the whole table. They get no FDR
+correction: when one item deviates the hypotheses of the others are false as well, and their dependence is not of a kind for
+which the Benjamini-Hochberg procedure is proven. On request the test without every item in turn gives a p for the single item.
+The other p-values are approximate. No decision is derived from any of them. An LD p-value is given only when the expected
+frequencies meet the rule of Cochran (1954): none below 1 and at most 20 % below 5.
 """
 import numpy as np
 import pandas as pd
@@ -24,7 +27,7 @@ from core.local_fit_sx2_reference import MODELS as RASCH, Reference
 MODELS, ORDERED = models.MODELS, models.ORDERED
 PERSON_METHODS = ("EAP", "WLE")
 MAX_BOOTSTRAP = 200
-SEED = 2026                                # of the conditional S-X2 test
+SEVERAL = .05                              # no p for single items when "at most one item deviates" is rejected at this level
 NO_Q3 = "Q3 kategori puanlarına dayanır; sırasız kategorilerde tanımlı değildir."
 NO_SX2 = "S-X² toplam puana dayanır; sırasız kategorilerde toplam puan, kategorilere verilen kodlara göre değişir."
 MISSING = "S-X² eksiksiz yanıt gerektirir: toplam puan, bütün maddeleri yanıtlayan kişiler için karşılaştırılabilir."
@@ -196,11 +199,11 @@ def _sx2_items(records, names):
                          "p (BH-FDR)": bh_fdr(p), "RMSEA": [r["rmsea"] for r in records]})
 
 
-def _sx2_items_rasch(records, names, fit, x):
-    """PCM and RSM: S-X2, its mean under the model and the p-value of the conditional test. No df and no RMSEA: no whole-number
-    df is right (validation/polytomous_local_fit/SX2_NULL_DISTRIBUTION.md, SX2_CONDITIONAL_TEST.md)."""
-    from core.local_fit import bh_fdr
-    whole, mean, p = np.isfinite(x).all(1), np.full(len(records), np.nan), np.full(len(records), np.nan)
+def _sx2_items_rasch(records, names, fit, x, seed, single):
+    """PCM and RSM: S-X2, its mean under the model and the p-values of the conditional test. No df and no RMSEA: no whole-number
+    df is right (validation/polytomous_local_fit/SX2_NULL_DISTRIBUTION.md, SX2_CONDITIONAL_TEST.md).
+    p (model): the model holds for the whole table. p (madde), when single is set: this item follows the model."""
+    whole, mean = np.isfinite(x).all(1), np.full(len(records), np.nan)
     try:
         reference = Reference(fit, records[0]["observed"].sum(1), x[~whole & np.isfinite(x).any(1)])
         for i, r in enumerate(records):
@@ -208,24 +211,40 @@ def _sx2_items_rasch(records, names, fit, x):
                 mean[i] = reference.weights(i, r["groups"]).sum()
     except S.Unavailable:
         mean[:] = np.nan
-    reason = conditional.outside(x[whole], fit["curves"].K, fit["model"])
-    if reason is None and any(r["groups"] for r in records):
-        p = conditional.test(x[whole], fit["model"], fit["curves"].K, [r["groups"] for r in records], SEED)[0]
-    table = pd.DataFrame({"Madde": names, "S-X²": [r["stat"] for r in records], "Beklenen S-X²": mean, "p": p, "p (BH-FDR)": bh_fdr(p)})
-    return (table if reason is None else table.drop(columns=["p", "p (BH-FDR)"])), reason
+    table = pd.DataFrame({"Madde": names, "S-X²": [r["stat"] for r in records], "Beklenen S-X²": mean})
+    model, K = fit["model"], fit["curves"].K
+    out = dict(items=table, withheld=conditional.outside(x[whole], K, model), single=None)
+    if out["withheld"] or not any(r["groups"] for r in records):
+        return out
+    seed = conditional.new_seed() if seed is None else int(seed)
+    p, common, _ = conditional.test(x[whole], model, K, [r["groups"] for r in records], seed)
+    table["p (model)"] = p
+    out.update(seed=seed, tests=pd.DataFrame({"Sınanan varsayım": ["Model bütün maddeler için geçerlidir"], "p": [common]}))
+    if single:
+        out["single"] = conditional.outside_own(int(whole.sum()), len(names))
+        if out["single"] is None:
+            each, every = conditional.without(x[whole], model, K, seed)
+            own, one = conditional.own(p, common, each, every)
+            out["tests"].loc[1] = ["En çok bir madde modele uymaz", one]
+            table["p (madde çıkarılınca model)"] = every
+            if one > SEVERAL:
+                table["p (madde)"] = own
+            else:
+                out["single"] = "Maddeye özgü p verilmedi: birden çok madde modele uymuyor ya da model bu test için uygun değil."
+    return out
 
 
-def sx2_table(fit, x, P, w, names, labels):
+def sx2_table(fit, x, P, w, names, labels, seed=None, single=False):
     """S-X2 of every item for the persons with complete responses, and the pooled and unpooled frequencies.
 
-    x: all responses of the calibration."""
-    whole, withheld = np.isfinite(x).all(1), None
+    x: all responses of the calibration. seed, single: of the conditional test (PCM, RSM)."""
+    whole = np.isfinite(x).all(1)
     if fit["model"] in RASCH:
         records = S.sx2(x[whole], P, w, [0] * len(names))
-        table, withheld = _sx2_items_rasch(records, names, fit, x)
+        head = _sx2_items_rasch(records, names, fit, x, seed, single)
     else:
         records = S.sx2(x[whole], P, w, [len(v) for v in labels])
-        table = _sx2_items(records, names)
+        head = dict(items=_sx2_items(records, names), withheld=None)
     cells, scores = {}, {}
     origin = sum(int(v[0]) for v in labels)
     for name, r, own in zip(names, records, labels):
@@ -245,13 +264,16 @@ def sx2_table(fit, x, P, w, names, labels):
                 rows.append({"Toplam puan": span, "Kategori": _span({int(own[k]) for _, k in members}),
                              "Gözlenen": int(o), "Beklenen": e, "Standart artık": (o - e) / np.sqrt(e)})
         cells[name] = pd.DataFrame(rows)
-    return dict(items=table, cells=cells, scores=scores, n=int(whole.sum()), withheld=withheld,
+    return dict(head, cells=cells, scores=scores, n=int(whole.sum()),
                 reasons={name: r["reason"] for name, r in zip(names, records) if r["reason"]})
 
 
 # ------------------------------------------------------------------ complete analyses
-def run(data, model="GRM", person_method="EAP", bootstrap=0, seed=2026, complete_cases=False):
-    """Calibrate one model once and return every diagnostic the model and the responses allow."""
+def run(data, model="GRM", person_method="EAP", bootstrap=0, seed=2026, complete_cases=False, sx2_seed=None, sx2_single=False):
+    """Calibrate one model once and return every diagnostic the model and the responses allow.
+
+    sx2_seed: seed of the conditional S-X2 test (PCM, RSM); None draws a new one. Give a stored seed only to repeat a stored
+    analysis: a seed chosen after a look at p makes the test invalid. sx2_single: also p for single items (slower)."""
     if person_method not in PERSON_METHODS:
         raise ValueError("Kişi kestirimi WLE veya EAP olmalıdır.")
     if not (isinstance(bootstrap, (int, np.integer)) and 0 <= bootstrap <= MAX_BOOTSTRAP):
@@ -282,7 +304,7 @@ def run(data, model="GRM", person_method="EAP", bootstrap=0, seed=2026, complete
     try:
         if whole.sum() < 30:
             raise S.Unavailable("S-X² için bütün maddeleri yanıtlayan en az 30 kişi gerekir.")
-        out["sx2"] = sx2_table(fit, x, P, w, names, labels)
+        out["sx2"] = sx2_table(fit, x, P, w, names, labels, sx2_seed, sx2_single)
     except S.Unavailable as reason:
         out["reasons"]["sx2"] = str(reason)
     return out

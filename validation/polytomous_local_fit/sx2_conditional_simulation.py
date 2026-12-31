@@ -1,7 +1,9 @@
 """Error rate and power of the conditional S-X2 test with the engine of the application.
 
 Every sample runs the complete procedure: responses, calibration, pooling, S-X2, chain. The stages, seeds and criteria are fixed
-in SX2_CONDITIONAL_TEST.md, sections 7 and 9. A result counts as a rejection when p <= .05.
+in SX2_CONDITIONAL_TEST.md, sections 7, 9 and 13. A result counts as a rejection when p <= .05.
+The records of the stages A to L, F, F2, power and power2 belong to the commits named there. There the designs of a stage could
+share random numbers; now every design, sample and purpose has its own stream (SeedSequence with the key stage, design, sample).
 Usage, from the repository root, with PYTHONPATH=.:validation/polytomous_local_fit
   python validation/polytomous_local_fit/sx2_conditional_simulation.py STAGE OUTPUT.json [SAMPLES]
   python validation/polytomous_local_fit/sx2_conditional_simulation.py check FOLDER
@@ -18,11 +20,12 @@ from scipy.stats import beta
 import sx2_simulation as original
 from core import local_fit_models as models
 from core import local_fit_statistics as statistics
-from core.local_fit_sx2_conditional import length, test
+from core.local_fit_sx2_conditional import length, own, test, without
 from core.local_fit_sx2_reference import Reference, tail
 
 SHORT, FIRST = (100, 4), (2000, 4)                         # tables and moves between them: error rate; application, first registration
 SECOND = (None, 2)                                         # application, second registration: core.local_fit_sx2_conditional.length
+THIRD, ITEMS = (None, 2), (200, 2)                        # third registration: application; stage "items", all chains
 BOTH = ("RSM", "PCM")
 
 
@@ -44,9 +47,9 @@ def parameters(g, model, items, k, shape, sd):
     return curves, np.r_[np.log(sd), v[1:] + g.normal(0, .5, len(v) - 1)]
 
 
-def change(P, z, sd, misfit):
-    """Item 4 does not follow the model."""
-    p, code = P[3], np.arange(P[3].shape[1])
+def change(P, z, sd, misfit, item=3):
+    """The item (number 4 unless given) does not follow the model."""
+    p, code = P[item], np.arange(P[item].shape[1])
     if misfit == "noise":
         return .7 * p + .3 / len(code)
     d = np.log(p / p[:, :1]) - np.outer(sd * z, code)
@@ -57,20 +60,22 @@ def change(P, z, sd, misfit):
 
 
 def sample(task):
-    design, seed, number, (tables, steps), limit = task
+    design, seed, at, number, (tables, steps), limit = task
     model, items, k, persons, shape, sd, gap = design[:7]
     kind, misfit = design[7] if len(design) > 7 else "normal", design[8] if len(design) > 8 else ""
-    g = np.random.default_rng([seed, number, items, k, persons, int(10 * sd), int(model == "RSM"), len(shape), len(kind), len(misfit)])
+    g = np.random.default_rng(np.random.SeedSequence(seed, spawn_key=(at, number, 0)))
     curves, v = parameters(g, model, items, k, shape, sd)
     z = latent(g, kind, persons)
     P = curves.probabilities(v, z)
     if misfit:
-        P[3] = change(P, z, sd, misfit)
+        for item in (3, 5) if misfit.startswith("two ") else (3,):
+            P[item] = change(P, z, sd, misfit.removeprefix("two "), item)
     x = np.column_stack([(g.random(persons)[:, None] > p.cumsum(1)[:, :-1]).sum(1) for p in P]).astype(float)
     if gap:
         x[g.random(x.shape) < gap] = np.nan
     whole = np.isfinite(x).all(1)
-    out = np.full((items, 2), np.nan)                      # p of the conditional test, p of the weighted chi-square limit
+    single = limit == "items"
+    out = np.full((items, 5 if single else 2), np.nan)     # p of the conditional test, p of the weighted chi-square limit
     if any(len(np.unique(x[whole, j])) < curves.K[j] for j in range(items)):
         return out
     try:
@@ -79,14 +84,31 @@ def sample(task):
         rows = statistics.sx2(x[whole], fit["curves"].probabilities(fit["v"], z), w, [0] * items)
     except ValueError:
         return out
-    out[:, 0] = test(x[whole], model, curves.K, [r["groups"] for r in rows], number, tables, steps)[0]
-    if limit:
+    chain = [seed, at, number, 1]
+    out[:, 0], common, _ = test(x[whole], model, curves.K, [r["groups"] for r in rows], chain, tables, steps)
+    if single:                                             # p of the single items, common p, p of "at most one item deviates"
+        out[:, 3] = common
+        out[:, 2], out[:, 4] = own(out[:, 0], common, *without(x[whole], model, curves.K, chain, tables))
+    elif limit:
         try:
             reference = Reference(fit, rows[0]["observed"].sum(1), x[~whole & np.isfinite(x).any(1)])
             out[:, 1] = [tail(r["stat"], reference.weights(i, r["groups"])) if r["groups"] else np.nan for i, r in enumerate(rows)]
         except statistics.Unavailable:
             pass
     return out
+
+
+def items_summary(design, r):
+    """Stage "items": rejections at .05 per item before and after the correction, and of the two hypotheses for the whole test."""
+    done = np.isfinite(r[:, 0, 0])
+    before, after = (np.where(np.isfinite(r[done][:, :, c]), r[done][:, :, c], 1.) <= .05 + 1e-12 for c in (0, 2))
+    several = r[done][:, 0, 4] <= .05 + 1e-12
+    after = after & ~several[:, None]                      # the application gives no p for single items then
+    changed = [] if len(design) < 9 or not design[8] else [3, 5] if design[8].startswith("two ") else [3]
+    others = [i for i in range(design[1]) if i not in changed]
+    return dict(design=list(design), samples=len(r), not_calibrated=int((~done).sum()), changed=changed, before=before.sum(0).tolist(), after=after.sum(0).tolist(),
+                any_other_before=int(before[:, others].any(1).sum()), any_other_after=int(after[:, others].any(1).sum()),
+                common=int((r[done][:, 0, 3] <= .05 + 1e-12).sum()), more_than_one=int(several.sum()))
 
 
 def summary(design, r):
@@ -121,11 +143,40 @@ def designs(stage):
                                    ("RSM", 5, 4, 20000, "centred", 1., 0.), ("PCM", 5, 4, 20000, "centred", 1., 0.)]
     if stage in ("F", "F2"):                               # chain of the application at full length
         return 1500, FIRST if stage == "F" else SECOND, False, [(m, 6, 4, 500, "random", 1., 0.) for m in BOTH]
+    if stage == "C3":                                      # the four designs of stage C that shared random numbers in pairs
+        return 1500, (100, 2), False, [(m, 8, 4, 1000, shape, 1., 0.) for m in BOTH for shape in ("spread", "skewed")]
+    if stage == "F3":
+        return 750, THIRD, False, [(m, 6, 4, 500, "random", 1., 0.) for m in BOTH]
+    if stage == "items":                                   # the seven designs of the power stage, no deviating item, two deviating items
+        return 500, ITEMS, "items", designs("power")[3] + [(m, 8, 4, 800, "centred", 1., 0., "normal", "") for m in BOTH] + \
+            [(m, 8, 4, 800, "centred", 1.2, 0., "normal", "two slope 0.5") for m in BOTH]
     if stage in ("power", "power2"):
         return 300, FIRST if stage == "power" else SECOND, True, [(m, 10, 4, 1000, "centred", 1., 0., "normal", "slope 2") for m in BOTH] + \
             [(m, 8, 4, 800, "centred", 1.2, 0., "skewed latent", e) for m in BOTH for e in ("slope 0.5", "noise")] + \
             [("RSM", 8, 4, 800, "centred", 1.2, 0., "normal", "steps")]
     raise ValueError(stage)
+
+
+def check_items(tables):
+    """Criteria of section 13 for the single items. A rate is above .05 when its exact lower limit is; the error of these limits is
+    .05 for the stage: divided by the number of designs and, for items, by their number."""
+    found, share = [], .05 / len(tables)
+    for t in tables:
+        n, J, name, other = t["samples"] - t["not_calibrated"], t["design"][1], " ".join(map(str, t["design"])), [i for i in range(t["design"][1]) if i not in t["changed"]]
+        low = lambda y, a: beta.ppf(a, y, n - y + 1) if y else 0.
+        before, after = (np.array(t[k])[other] / n for k in ("before", "after"))
+        print(f"  {name}: other items rejected {before.mean():.3f} (largest {before.max():.3f}), corrected {after.mean():.3f} ({after.max():.3f}); any of them {t['any_other_before'] / n:.3f}, "
+              f"corrected {t['any_other_after'] / n:.3f}; changed item {[round(t['before'][i] / n, 3) for i in t['changed']]}, corrected {[round(t['after'][i] / n, 3) for i in t['changed']]}; "
+              f"common p {t['common'] / n:.3f}; more than one item {t['more_than_one'] / n:.3f}; refused {t['not_calibrated']}")
+        if len(t["changed"]) < 2:
+            found += [f"{name}: item {i + 1} above .05" for i in other if low(t["after"][i], share / J) > .05]
+            found += [f"{name}: 'at most one item' rejected above .05"] * (low(t["more_than_one"], share) > .05)
+        if len(t["changed"]) == 1:                         # refused samples count as not rejected
+            hits = t["after"][3]
+            found += [f"{name}: misfit not detected after the correction"] * (not (hits and beta.ppf(.025, hits, t["samples"] - hits + 1) > .10))
+        if not t["changed"]:
+            found += [f"{name}: common p rejected above .05"] * (low(t["common"], share) > .05)
+    return found
 
 
 def check(folder):
@@ -139,6 +190,11 @@ def check(folder):
         tables, found = json.loads((Path(folder) / f"{stage}.json").read_text(encoding="utf-8")), []
         if [t["design"] for t in tables] != [list(d) for d in designs(stage)[3]] or any(t["samples"] != designs(stage)[0] for t in tables):
             found.append("designs or numbers of samples differ from the protocol")
+        if stage == "items":
+            found += check_items(tables)
+            failures += len(found)
+            print("\n".join("FAILED " + f for f in found) or f"stage {stage}: all criteria hold")
+            continue
         for t in tables:
             q, name = t["0.05"], " ".join(map(str, t["design"]))
             low, high = q["rate"] - 1.96 * q["se"], q["rate"] + 1.96 * q["se"]
@@ -166,7 +222,8 @@ def check(folder):
     return failures
 
 
-SEEDS = dict(A=20280101, B=20280102, C=20280103, D=20280104, H=20280105, L=20280106, F=20280107, power=20280108, F2=20280307, power2=20280308)   # F2, power2: second registration
+SEEDS = dict(A=20280101, B=20280102, C=20280103, D=20280104, H=20280105, L=20280106, F=20280107, power=20280108, F2=20280307, power2=20280308,   # F2, power2: second registration
+             C3=20290501, F3=20290502, items=20290503)                       # third registration
 
 
 if __name__ == "__main__":
@@ -180,9 +237,14 @@ if __name__ == "__main__":
     n = int(sys.argv[3]) if len(sys.argv) > 3 else n
     out = []
     with Pool() as pool:
-        for design in which:
+        for at, design in enumerate(which):
             start = time.time()
-            r = np.array(pool.map(sample, [(design, seed, s, tables, limit) for s in range(n)], chunksize=2))
+            r = np.array(pool.map(sample, [(design, seed, at, s, tables, limit) for s in range(n)], chunksize=2))
+            if stage == "items":
+                out.append(dict(items_summary(design, r), tables=tables[0], steps=tables[1]))
+                print(out[-1], f"{time.time() - start:.0f} s", flush=True)
+                Path(path).write_text(json.dumps(out, indent=1), encoding="utf-8")
+                continue
             t = dict(summary(design, r), tables=tables[0] or length(design[1]), steps=tables[1])
             out.append(t)
             q = t["0.05"]
