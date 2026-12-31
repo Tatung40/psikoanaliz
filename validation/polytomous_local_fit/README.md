@@ -114,3 +114,13 @@ Rscript validation/polytomous_local_fit/sx2_conditional.R - simulate SEED SAMPLE
 The scripts `sx2_conditional_*.py` need `PYTHONPATH=.:validation/polytomous_local_fit`; their usage is in the first lines of each file. `python validation/polytomous_local_fit/sx2_conditional_simulation.py check validation/polytomous_local_fit/sx2_conditional_confirmation` applies the registered criteria to the archived results.
 
 Run from the repository root with `PYTHONPATH=.`. LIBRARY is the R library with the version of mirt to test. `nrm_calibration.R` and `rsm_df.R` also run without LIBRARY (or with `-`) in base R alone. `reference_values.json` holds the R values that `tests/test_local_fit_polytomous.py` reads.
+
+## Post-registration validation automation
+After #347, the two omitted automated checks are provided by `sx2_conditional_validation.py`; the frozen scripts, recorded hashes, thresholds and archived results are unmodified. This supplementary checker is not part of the fourth pre-run freeze, which remains partially documented as described in section 17.
+
+```
+PYTHONPATH=.:validation/polytomous_local_fit python validation/polytomous_local_fit/sx2_conditional_validation.py check validation/polytomous_local_fit/sx2_conditional_confirmation
+PYTHONPATH=.:validation/polytomous_local_fit python validation/polytomous_local_fit/sx2_conditional_validation.py practical NEW_OUTPUT.csv.gz
+```
+
+The first command runs the original archive checker and additionally enforces the registered per-design MCSE limit (.004) for F3 and F4. The second reuses the frozen fourth-registration cases, chains and seeds for reproducibility checks, returns a nonzero status if any of the six time measurements exceeds 30 s or any of the 49 standard deviations exceeds .012, and rejects non-finite results. The checks use unrounded values. Save its console output with the new CSV archive; existing output paths are refused. Replays are not independent confirmations or a new prospective registration. No new empirical run is claimed by this automation change.
