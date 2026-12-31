@@ -20,7 +20,7 @@ from scipy.stats import beta, binom
 import sx2_simulation as simulation
 from core import local_fit_models as models
 from core import local_fit_statistics as statistics
-from core.local_fit_sx2_conditional import Statistic, Tables
+from core.local_fit_sx2_conditional import Draws, Statistic, Tables
 from core.local_fit_sx2_reference import Reference, tail
 
 DESIGNS = [(m, j, k, n, "centred", 1., 0.) for m, j, k, n in (("RSM", 4, 5, 1000), ("RSM", 10, 3, 1000), ("PCM", 4, 5, 1000), ("PCM", 10, 3, 5000))]
@@ -55,7 +55,7 @@ def one(task):
     c = np.array([critical(a) for a in weights])
     m = np.array([a.sum() for a in weights])
     ratio = np.array([1 + excess(p) / (2 * (a ** 2).sum()) for p, a in zip(pools, weights)])
-    statistic, chain, values = Statistic(x.sum(1), curves.K, pools), Tables(x, model, g), []
+    statistic, chain, values = Statistic(x.sum(1), curves.K, pools), Tables(x, model, Draws([SEED, number])), []
     for _ in range(TABLES):
         chain.move(2)
         values.append(statistic(chain.x))

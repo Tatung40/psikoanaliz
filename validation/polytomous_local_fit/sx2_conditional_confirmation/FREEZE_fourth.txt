@@ -1,0 +1,21 @@
+Files of the fourth registration, frozen 2026-12-31T05:46Z, before its first run (SHA-256)
+890c99d114289b134f81d57feb91d821b97065648adb00f6352a20a06ec9c7ec  core/local_fit_models.py
+c505698d6c556136bf42b88d7f338791715d3a811c20948101086cb3674a2808  core/local_fit_statistics.py
+33c175dd2a7ab67e95570d437cceb0f341e6e67f9f77bd063cf07ed6c5555e21  core/local_fit_sx2_conditional.py
+7868a8c76f315cdc86b98c34d2ef4370370f255daad4fb96ce1ec4f7f860db0c  core/local_fit_sx2_reference.py
+7d393b33463b41b3bfcc29de06a8156398c038732f543dbed19a72307c9ab406  validation/polytomous_local_fit/sx2_conditional_simulation.py
+940abf742109a44689016f0c91a017576d2782f0e7e312e90b8fe08ca4a3cef9  validation/polytomous_local_fit/sx2_conditional_practical.py
+64d725151d60e97a12a417cd928126780e305f27df8b2cd4d229706d74140936  validation/polytomous_local_fit/sx2_simulation.py
+
+Supplement, written 2026-12-31T06:52Z, after the runs
+The command that wrote the lines above was cut off after 7 of the 13 files; the other 6 hashes and the hash of the protocol are missing there.
+They are given here from the frozen copy of the files from which all runs were started. No file of that copy was changed after 2026-12-31T05:46:48.98Z
+(change times of the file system); the first run started at 05:46:49.02Z. The 7 hashes above agree with it.
+54f290b98e01bbd17b2099fd5848310faf491b70fd064337a02c5124bebb0e49  validation/polytomous_local_fit/sx2_limit_cases.py
+98402eb3eebd9e0446d25f0a3cc5a41308ca52e598f7d0fcd1ab9098277c8c9d  validation/polytomous_local_fit/sx2_conditional_fitted.R
+074113098ea9f168715ddb5697cf65bb71ad6656373d8a5078b91d906a91deca  validation/polytomous_local_fit/sx2_conditional_fitted_compare.py
+c91036e2c5b1f2170451cccf9c20ee81972ead6816e76f84506c059673fc6d32  validation/polytomous_local_fit/sx2_conditional_kernel.py
+ee26cfc562e193efc7607c17aec61c4732d8473501628f0ce052ba15ced63008  validation/polytomous_local_fit/sx2_conditional_kernel.R
+4c60dcee7e55e2f7059f2b8ad9cd42a8f2cdcf0a45fbecb3e20d89bc50e6feae  validation/polytomous_local_fit/sx2_conditional_counts.R
+protocol: section 16 of SX2_CONDITIONAL_TEST.md, SHA-256 of the text from '## 16.' to '## Sources' (without it):
+e97e45659a11f70022b73a31b9cd652a84002a042db16b22d7f243a6f2a770f8  -

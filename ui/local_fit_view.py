@@ -34,7 +34,8 @@ SX2_NOTE = "S-X² için ki-kare dağılımı yaklaşıktır. RMSEA uyumsuzluğun
 SX2_NOTE_RASCH = ("p (model), modelin bütün maddeler için geçerli olduğu varsayımını sınar. Küçük bir değer, uyumsuz olanın o madde olduğunu göstermez: "
                   "uyumsuz bir madde diğer maddelerin değerlerini de küçültür. Beklenen S-X², model geçerliyken istatistiğin ortalamasıdır. "
                   "Serbestlik derecesi ve RMSEA verilmez; dağılımın tam sayılı bir serbestlik derecesi yoktur.")
-SX2_NOTE_SINGLE = ("p (madde), o maddenin modele uyduğu varsayımını sınar. Başka en çok bir maddenin uyumsuz olabileceğini varsayar. "
+SX2_NOTE_SINGLE = ("p (madde), bu maddenin ve en çok biri dışında bütün diğer maddelerin modele birlikte uyduğu varsayımını sınar. "
+                   "Değerler madde sayısı için düzeltilmemiştir. Büyük bir değer, maddenin modele uyduğunu göstermez. "
                    "p (madde çıkarılınca model), o madde olmadan kalan testin modele uyduğu varsayımını sınar.")
 CLOSED = "3PL ve 4PL modellerinde ve yakınsamayan kestirimlerde p değeri sunulmaz; ki-kare yaklaşımı bu koşullarda doğrulanmamıştır."
 OBSERVED = "Kestirim, Q3 ve LD hesapları gözlenen yanıtlarla yapılır; eksiklik için rastgele kayıp (MAR) varsayılır."
@@ -51,8 +52,9 @@ METHODS = {
     "SX2_TEST": "p (model): toplam puanları ve kategori sıklıkları aynı olan 4000 yanıt tablosu (10 maddeden kısa testte 10 000; gözlenen tablo dahil) içinde "
                 "S-X² değeri gözlenenden küçük olmayanların oranı; Markov zinciri, Besag–Clifford yöntemi. Büyük örneklem ya da normal dağılım varsayılmaz. "
                 "Ortak p, maddelerin en büyük S-X² değerini aynı tablolarla karşılaştırır; madde sayısı için düzeltme gerektirmez.",
-    "SX2_SINGLE": "p (madde): maddenin bütün testteki ve diğer maddelerin her biri çıkarıldığındaki p değerlerinin en büyüğü. En çok bir madde uyumsuzsa "
-                  "bu değer geçerlidir. Her kısa test yeniden kestirilir ve 1000 tabloyla sınanır.",
+    "SX2_SINGLE": "p (madde): maddenin bütün testteki ve diğer maddelerin her biri çıkarıldığındaki p değerlerinin en büyüğü. Diğer maddelerden "
+                  "en çok biri uyumsuzsa her değer tek başına geçerlidir. Birkaç madde için birlikte karar verilecekse değerler madde sayısıyla çarpılmalıdır "
+                  "(Bonferroni). Her kısa test yeniden kestirilir ve 1000 tabloyla sınanır.",
     "limits": "p değerleri yaklaşık ki-kare dağılımına dayanır; kesme değeri ve karar verilmez.",
     "limits_test": "LD p değerleri yaklaşık ki-kare dağılımına dayanır; kesme değeri ve karar verilmez.",
     "ML": "Madde parametreleri marjinal en çok olabilirlik ile kestirilir; eksik yanıtlar olabilirliğe katılmaz.",

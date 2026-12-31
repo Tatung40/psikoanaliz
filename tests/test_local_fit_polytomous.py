@@ -1,6 +1,8 @@
 """Local dependence and item fit for polytomous models: R reference values, exact enumeration, invariances and refusals."""
 import importlib
 import json
+from fractions import Fraction
+from math import factorial, prod
 from pathlib import Path
 
 import numpy as np
@@ -295,7 +297,7 @@ def test_length_of_the_chain_depends_only_on_the_number_of_items():
 @pytest.mark.parametrize("model,K", [("PCM", (3, 5, 2, 4, 4)), ("RSM", (4,) * 5)])
 def test_chain_keeps_the_sufficient_statistics_the_estimates_and_the_cells(model, K):
     x = responses(model, (500, K, (1., 1.), 0., 0., 0.), 231).astype(int)
-    chain = conditional.Tables(x, model, np.random.default_rng(1))
+    chain = conditional.Tables(x, model, conditional.Draws(1))
     chain.move(40)
     y = chain.x.T.astype(int)
     count = lambda t: np.array([np.bincount(c, minlength=5) for c in t.T])
@@ -377,7 +379,7 @@ def test_chain_connects_tables_that_exchanges_leave_apart(model):
     two = np.repeat([[0, 0, 0], [0, 0, 1], [1, 0, 2], [2, 1, 2], [0, 2, 2]], 20, 0)
     count = lambda t: [np.bincount(c, minlength=3).tolist() for c in t.T]
     assert sorted(one.sum(1)) == sorted(two.sum(1)) and count(one) == count(two)
-    alone = conditional.Tables(one, model, np.random.default_rng(1))
+    alone = conditional.Tables(one, model, conditional.Draws(1))
     for _ in range(50):
         alone.exchange()
     assert (alone.x.T == one).all()                        # the earlier moves of the PCM stand still
@@ -396,11 +398,12 @@ def test_every_table_is_reached_and_all_are_equally_frequent(model, start, kinds
         (t.sum(0) == start.sum(0)).all() and (count(t).sum(0) == count(start).sum(0)).all() and (count(t)[:, :3] > 0).all()
     tables = [np.array(t) for t in product(*[[r for r in product(*map(range, K)) if sum(r) == s] for s in start.sum(1)]) if keep(np.array(t))]
     at, rng = {t.astype(np.int8).tobytes(): i for i, t in enumerate(tables)}, np.random.default_rng(281)
+    draws = conditional.Draws(282)
     for kind in kinds:
         flow = np.zeros((len(tables),) * 2)
         for _ in range(6000):
             i = rng.integers(len(tables))
-            chain = conditional.Tables(tables[i], model, rng, K)
+            chain = conditional.Tables(tables[i], model, draws, K)
             chain.move(1) if kind == "move" else getattr(chain, kind)()
             flow[i, at[chain.x.T.tobytes()]] += 1
         up = np.triu_indices(len(tables), 1)
@@ -411,6 +414,138 @@ def test_every_table_is_reached_and_all_are_equally_frequent(model, start, kinds
         assert reached.all() == (kind != "link")           # hexagons of two items are not enough with four categories
 
 
+@pytest.fixture
+def kernel(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "validation/polytomous_local_fit"))
+    return importlib.import_module("sx2_conditional_kernel")
+
+
+@pytest.mark.parametrize("name,kinds", [("four", ("exchange", "link", "redraw")), ("edge", ("exchange", "turn", "link"))])
+def test_moves_are_exactly_symmetric(kernel, name, kinds):
+    n = len(kernel.tables(*kernel.CASES[name][:2], np.array(kernel.CASES[name][2])))
+    for kind in kinds:                                     # every sequence of random decisions, probabilities as fractions
+        P = [kernel.row((name, kind, i))[0] for i in range(n)]
+        assert all(sum(p) == 1 for p in P) and all(P[i][j] == P[j][i] for i in range(n) for j in range(i))
+        assert kind != "redraw" or min(map(min, P)) > 0    # every table follows every other one in one move
+
+
+def test_kinds_of_moves_have_the_documented_shares(kernel):
+    assert {k: str(v) for k, v in kernel.shares("RSM").items()} == {"redraw": "1/20", "link": "1/10", "turn": "17/40", "exchange": "17/40"}
+    assert {k: str(v) for k, v in kernel.shares("PCM").items()} == {"redraw": "1/20", "link": "1/10", "exchange": "17/20"}
+
+
+class Chosen(conditional.Draws):
+    """The full block is chosen and every person draws the responses of the table `goal` (items x persons)."""
+
+    def __init__(self, goal):
+        super().__init__(1)
+        self.goal, self.sizes = goal, []
+
+    def one_in(self, n):
+        assert n == conditional.FULL
+        return True
+
+    def permutation(self, n):
+        self.order, before = super().permutation(n), getattr(self, "order", None)
+        if before is not None:                             # second call: persons; the first one was the order of the items
+            self.items, self.at = before, 0
+        return self.order
+
+    def responses(self, K, rest, left):
+        values, self.at = self.goal[self.items[self.at], self.order], self.at + 1
+        count = np.array(conditional.splits(K, rest)[0], dtype=object)[left]
+        before = np.where(values > 0, count[np.arange(len(left)), values - 1], 0)
+        assert (count[np.arange(len(left)), values] > before).all()                            # positive probability for every person
+        self.sizes.append(len(left))
+        return values
+
+
+@pytest.mark.parametrize("model", ["PCM", "RSM"])
+@pytest.mark.parametrize("persons", [55, 2000])
+def test_full_block_reaches_any_table_of_the_set(model, persons):
+    x = responses("RSM", (persons, (4,) * 6, (1., 1.), 0., 0., 0.), 301).astype(int)
+    walk = conditional.Tables(x, model, conditional.Draws(3))
+    walk.move(60)
+    goal, draws = walk.x.astype(int), Chosen(walk.x.astype(int))
+    assert (goal != x.T).mean() > .2
+    chain = conditional.Tables(x, model, draws)
+    chain.redraw()                                         # one move, one block: NumPy's geometric numbers end at 53
+    assert np.array_equal(chain.x, goal) and draws.sizes == [persons] * 6
+
+
+def test_full_block_is_drawn_for_any_number_of_persons(monkeypatch):
+    seen = []
+    monkeypatch.setattr(conditional.Draws, "one_in", lambda self, n: seen.append(n) or True)
+    drawn, x = conditional.Draws.responses, responses("PCM", (300, (3,) * 5, (1., 1.), 0., 0., 0.), 302)
+    monkeypatch.setattr(conditional.Draws, "responses", lambda self, K, rest, left: seen.append(len(left)) or drawn(self, K, rest, left))
+    conditional.Tables(x, "PCM", conditional.Draws(1)).redraw()
+    assert seen == [conditional.FULL] + [300] * 5
+
+
+def test_random_decisions_are_exact(monkeypatch):
+    draws, weights = conditional.Draws(5), [3, 0, 5, 10 ** 30, 1]
+    values = iter([0, 2, 3, 7, 8, 7 + 10 ** 30, 8 + 10 ** 30])
+    monkeypatch.setattr(conditional.Draws, "below", lambda self, n: next(values))
+    assert [draws.weighted(weights) for _ in range(7)] == [0, 0, 2, 2, 3, 3, 4]                 # weight = number of integers
+    monkeypatch.undo()
+    n = 3 * 2 ** 70
+    big = [draws.below(n) for _ in range(6000)]
+    assert min(big) >= 0 and max(big) < n and chi2.sf(((np.bincount([b // 2 ** 70 for b in big]) - 2000) ** 2 / 2000).sum(), 2) > 1e-4
+    plus, minus = np.array([3, 5, 2]), np.array([4, 1, 6])
+    ratio = [Fraction(w, 1) * prod(factorial(int(c) + t) for c in plus) * prod(factorial(int(c) - t) for c in minus) for t, w in zip(range(-2, 2), conditional.line(plus, minus, -2, 1))]
+    assert len(set(ratio)) == 1
+    assert conditional.ways((3, 4)) == (1, 2, 3, 3, 2, 1)
+    assert conditional.ways((7,) * 60)[180] > 2 ** 160     # far beyond 64 bits
+
+
+@pytest.mark.parametrize("bits", [1, 3, 62])
+def test_responses_compare_the_random_bits_with_exact_shares(monkeypatch, bits):
+    monkeypatch.setattr(conditional, "BITS", bits)
+    conditional.splits.cache_clear()
+    K, rest, rng = 4, (3, 4), np.random.default_rng(7)
+    left, count = rng.integers(0, 9, 400), conditional.splits(K, rest)[0]
+    draws = conditional.Draws(9)
+    first = conditional.Draws(9).rng.integers(0, 1 << bits, 400)
+    more, below = [], conditional.Draws.below
+    monkeypatch.setattr(conditional.Draws, "below", lambda self, n: more.append(below(self, n)) or more[-1])
+    new, more = draws.responses(K, rest, left), iter(more)
+    for s, f, got in zip(left, first, new):
+        shares, low, high = [Fraction(c, count[s][-1]) for c in count[s][:-1]], Fraction(int(f), 1 << bits), Fraction(int(f) + 1, 1 << bits)
+        while any(low < c < high for c in shares):         # the bits do not decide: the next 62
+            width = (high - low) / 2 ** 62
+            low += width * next(more)
+            high = low + width
+        assert got == sum(c <= low for c in shares)
+    assert next(more, None) is None
+    conditional.splits.cache_clear()
+
+
+def test_persons_never_leave_their_group():
+    assert 100 + (1 - 2. ** -53) == 101                    # why a random fraction must not be added to the group number
+    chain = conditional.Tables(responses("PCM", (400, (3,) * 4, (1., 1.), 0., 0., 0.), 303), "PCM", conditional.Draws(4))
+    key = chain.x.sum(0, dtype=np.int16)
+    here, there = chain._same(key)
+    assert np.array_equal(key[here], key[there]) and sorted(there) == list(range(400)) and (here != there).mean() > .5
+
+
+@pytest.mark.parametrize("value", [np.nan, np.inf])
+def test_values_that_are_not_finite_give_no_p(monkeypatch, value):
+    values = np.array([[1., 2.], [2., value], [3., 1.]])
+    for place in range(3):
+        with pytest.raises(ValueError, match="sonlu değil"):
+            conditional.share(values, place)
+    with pytest.raises(ValueError, match="sonlu değil"):
+        conditional.common(values, np.ones(2))
+    with pytest.raises(ValueError, match="sonlu değil"):
+        conditional.Statistic(SMALL.sum(1), [3] * 3, [[[[0, value, frozenset({(2, k)})] for k in range(3)]]] * 3)
+    own, one = conditional.own(np.array([.2, .3]), np.nan, np.full((2, 2), .1), np.array([.1, .1]))
+    assert one == 1. and own.tolist() == [.2, .3]
+    ready = conditional.Statistic.__call__
+    monkeypatch.setattr(conditional.Statistic, "__call__", lambda self, x: ready(self, x) * value)
+    out = L.run(pd.DataFrame(responses("PCM", (200, (3,) * 4, (1., 1.), 0., 0., 0.), 304), columns=list("abcd")), "PCM", sx2_seed=1)["sx2"]
+    assert "sonlu değil" in out["withheld"] and "tests" not in out and not any(c.startswith("p") for c in out["items"])
+
+
 def test_archived_results_meet_the_registered_criteria_and_streams_are_distinct(monkeypatch):
     folder = Path(__file__).resolve().parents[1] / "validation/polytomous_local_fit"
     monkeypatch.syspath_prepend(str(folder))
@@ -418,8 +553,8 @@ def test_archived_results_meet_the_registered_criteria_and_streams_are_distinct(
     assert study.check(folder / "sx2_conditional_confirmation") == 0
     assert len(set(study.SEEDS.values())) == len(study.SEEDS)
     keys = np.array([np.random.SeedSequence(study.SEEDS[stage], spawn_key=(at, number, 0)).generate_state(2, np.uint64)
-                     for stage in ("C3", "F3", "items") for at in range(len(study.designs(stage)[3])) for number in range(100)])
-    assert len(np.unique(keys, axis=0)) == len(keys) == 1700
+                     for stage in ("C3", "F3", "items", "C4", "F4", "items4") for at in range(len(study.designs(stage)[3])) for number in range(100)])
+    assert len(np.unique(keys, axis=0)) == len(keys) == 3400
 
 
 def test_other_items_are_not_blamed_for_a_deviating_one():

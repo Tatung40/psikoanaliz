@@ -17,25 +17,35 @@ item lacks a category; for the RSM the tables are therefore also restricted to t
 Validity. The tables come from a reversible Markov chain and the observed table gets a random place in it. The place and the
 moves use random numbers that do not depend on the responses. Then p = share of the tables with a statistic at least as large as
 the observed one has P(p <= a) <= a for every length and every mixing of the chain (Besag and Clifford, 1989, serial method).
-Mixing decides about power and precision. The move `redraw` reaches every table of the set, so the chain is irreducible.
+Mixing decides about precision and may cost power; no power is guaranteed.
 
-Scope. Every p tests one hypothesis: the model holds for the whole table. It does not say which item deviates, because one
+Random numbers. In the model of independent fair random bits every decision has exactly the stated probability: `Draws` uses
+whole numbers only, no rounded probabilities and no sorting by random fractions. Every move is then exactly symmetric, and
+`redraw` proposes a new table for all persons and items with a fixed positive probability, so every table can follow every other
+one. The program replaces the bits by a generator with a finite state (PCG64), started from a seed below 10^15. The statements
+hold for the program as far as its output cannot be told apart from random bits.
+
+Scope. p of `test` tests one hypothesis: the model holds for the whole table. It does not say which item deviates, because one
 deviating item changes the total scores and the estimates and with them the statistics of the other items. `without` tests the
-model again for the test without item k, for every k. Every subset of items of a PCM or an RSM follows the same model, so the
-hypothesis for the test without the only deviating item is true. `own` combines these p-values into one
-valid p for every item.
+model again for the test without item k, for every k; `own` combines these p-values. Hypothesis of `own` for item i: item i and
+all other items except at most one follow the model together. Every value is valid by itself; it is not corrected for the number
+of items, and a large value is no evidence that the item fits.
 """
 import secrets
 from functools import lru_cache
+from math import prod
 
 import numpy as np
-from scipy.special import gammaln
 
 MODELS = ("PCM", "RSM")
+NOT_FINITE = "S-X² p değeri verilmedi: istatistik ya da beklenen sıklıklar sonlu değil."
 ITEMS, CATEGORIES, PERSONS = (3, 60), (2, 7), (100, 20000)          # range of the validation (SX2_CONDITIONAL_TEST.md)
 OWN_ITEMS, OWN_PERSONS = (4, 20), 5000    # range of the item statements; the time grows with the square of the test length
 STEPS = 2                                  # moves between two tables of the chain
-LINK, WIDE = .10, .05                      # shares of the moves `link` and `redraw`
+KINDS = 20                                 # of 20 moves on average 1 is `redraw`, 2 are `link`, the others `exchange` or `turn`
+FULL = 64                                  # one of 64 `redraw` moves proposes new responses for the whole table
+WINDOW = 128                               # largest number of steps `link` chooses from
+BITS = 62                                  # random bits per response in `redraw`; more are drawn when they do not decide
 
 
 def outside(x, categories, model):
@@ -81,17 +91,118 @@ def hexagons(one, two):
     return np.array(out).reshape(-1, 2, 2, 3)
 
 
-class Tables:
-    """Reversible chain on the response tables with the sufficient statistics of x (persons x items, codes 0..K-1, complete)."""
+@lru_cache(4096)
+def ways(categories):
+    """Numbers of response patterns by their sum, for items with these numbers of categories (whole numbers of any size)."""
+    if not categories:
+        return (1,)
+    before, K = ways(categories[:-1]), categories[-1]
+    return tuple(sum(before[max(0, s - K + 1):s + 1]) for s in range(len(before) + K - 1))
 
-    def __init__(self, x, model, rng, categories=None):
+
+@lru_cache(1024)
+def splits(K, rest):
+    """For an item with K categories, followed by items with the categories `rest`: among all patterns with the sum `left`, the
+    numbers with response <= 0, 1, ..., K - 1 (rows: left), and the first K - 1 of them as shares of the last one, in whole
+    units of 2^-BITS, rounded down."""
+    after = ways(rest)
+    count = []
+    for left in range(len(after) + K - 1):
+        row, total = [], 0
+        for k in range(K):
+            total += after[left - k] if 0 <= left - k < len(after) else 0
+            row.append(total)
+        count.append(row)
+    return count, np.array([[(c << BITS) // row[-1] for c in row[:-1]] for row in count], np.int64)
+
+
+def line(plus, minus, low, high):
+    """Weights of the steps low..high of a hexagon: 1 / product of the factorials of the six cell frequencies, times a common
+    factor that makes all of them whole numbers. plus, minus: frequencies of the gaining and the losing cells at step 0."""
+    up = [prod(int(c) - t for c in minus) for t in range(low, high)]
+    down = [prod(int(c) + t + 1 for c in plus) for t in range(low, high)]
+    before, after = [1], [1]
+    for u, d in zip(up, reversed(down)):
+        before.append(before[-1] * u)
+        after.append(after[-1] * d)
+    return [a * b for a, b in zip(before, reversed(after))]
+
+
+class Draws:
+    """Random decisions of the chain. Given independent fair random bits every outcome has exactly the stated probability. Whole
+    numbers below n come from rejection: a draw outside the range is repeated, never folded or rounded."""
+
+    def __init__(self, seed, stream=()):
+        self.rng = np.random.default_rng(np.random.SeedSequence(seed, spawn_key=stream))
+
+    def below(self, n):
+        """0, ..., n - 1 with equal probability; n may have any size."""
+        if n <= 1 << 62:
+            return int(self.rng.integers(n))
+        size = (n - 1).bit_length()
+        while True:
+            value = int.from_bytes(self.rng.bytes((size + 7) // 8), "little") >> -size % 8
+            if value < n:
+                return value
+
+    def one_in(self, n):
+        return self.below(n) == 0
+
+    def coins(self, n):
+        return self.rng.integers(0, 2, n, dtype=np.int8) == 1
+
+    def permutation(self, n):
+        """All n! orders with equal probability (exchanges with whole numbers from rejection)."""
+        return self.rng.permutation(n)
+
+    def run(self, most):
+        """Number of tosses of a coin up to the first tail, at most `most`: P(n) = 2^-n for n < most."""
+        n = 1
+        while n < most and self.below(2):
+            n += 1
+        return n
+
+    def weighted(self, weights):
+        """Place in a list of whole numbers, with probability proportional to them."""
+        at, n = self.below(sum(weights)), 0
+        while at >= weights[n]:
+            at -= weights[n]
+            n += 1
+        return n
+
+    def responses(self, K, rest, left):
+        """For every person the response to an item with K categories in a pattern drawn uniformly among all patterns of this item
+        and the items `rest` with the sum `left`. The response is the number of shares count[k] / count[-1], k < K - 1, that a
+        uniform number U does not lie below. The first BITS bits of U decide unless they equal those of a share."""
+        count, share = splits(K, rest)
+        first, bound = self.rng.integers(0, 1 << BITS, len(left)), share[left]
+        new = (first[:, None] >= bound).sum(1)
+        for n in np.flatnonzero((first[:, None] == bound).any(1)):
+            new[n] = self._decide(int(first[n]), BITS, count[left[n]])
+        return new
+
+    def _decide(self, first, bits, count):
+        while True:
+            low = [c << bits for c in count[:-1]]                                # U lies in [first, first + 1) / 2^bits
+            above, below = [first * count[-1] >= c for c in low], [(first + 1) * count[-1] <= c for c in low]
+            if all(a or b for a, b in zip(above, below)):
+                return sum(above)
+            first, bits = first << 62 | self.below(1 << 62), bits + 62
+
+
+class Tables:
+    """Reversible chain on the response tables with the sufficient statistics of x (persons x items, codes 0..K-1, complete).
+
+    Every move chooses its persons, items and kinds without looking at the responses, or as a function of quantities that the
+    move keeps. Each choice then leads from table a to table b exactly as often as from b to a."""
+
+    def __init__(self, x, model, draws, categories=None):
         if model not in MODELS:
             raise ValueError("Geçersiz model.")
-        self.x, self.shared, self.rng = np.array(x, np.int8).T.copy(), model == "RSM", rng
+        self.x, self.shared, self.draws = np.array(x, np.int8).T.copy(), model == "RSM", draws
         self.J, self.N = self.x.shape
         self.K = int(self.x.max()) + 1
-        self.categories = np.full(self.J, self.K) if categories is None else np.asarray(categories, int)
-        self.logfactorial = gammaln(np.arange(self.N + 2) + 1.)
+        self.categories = [self.K] * self.J if categories is None else [int(k) for k in categories]
         if self.shared and not all(self._complete(row) for row in self.x):
             raise ValueError("Her maddede bütün kategoriler gözlenmelidir.")
 
@@ -99,13 +210,14 @@ class Tables:
         return np.bincount(row, minlength=self.K).all()
 
     def _same(self, key):
-        """Persons sorted by key, and the same with a random order inside every value of key."""
-        return np.argsort(key.astype(np.int16), kind="stable"), np.argsort(key + self.rng.random(self.N))
+        """Persons grouped by the whole number key, and the same groups with a uniformly random order inside each."""
+        order = self.draws.permutation(self.N)
+        return np.argsort(key, kind="stable"), order[np.argsort(key[order], kind="stable")]
 
     def exchange(self):
         """The items are split into two sets at random. Persons with equal sums over a set exchange their responses to it; one
         set does not affect the other, so both are renewed at once."""
-        pick = self.rng.random(self.J) < .5
+        pick = self.draws.coins(self.J)
         for items in (np.flatnonzero(pick), np.flatnonzero(~pick)):
             if len(items) > 1:
                 part = self.x[items]
@@ -115,8 +227,9 @@ class Tables:
 
     def turn(self):
         """RSM only. In random pairs of items, persons with equal |difference| exchange the sign of the difference: some persons
-        swap their two responses. Item totals, total scores and the category frequencies of the table stay."""
-        order = self.rng.permutation(self.J)
+        swap their two responses. Item totals, total scores and the category frequencies of the table stay. A pair of items keeps
+        its responses when one of them would lose a category."""
+        order = self.draws.permutation(self.J)
         for i, j in zip(order[:self.J // 2], order[self.J // 2:]):
             a, b = self.x[i], self.x[j]
             d = a - b
@@ -130,44 +243,44 @@ class Tables:
     def link(self):
         """Two random items and one hexagon: the number of its steps is drawn from the exact conditional distribution, then the
         persons with the same sum a + b share the new pairs at random. This changes the joint frequencies of the two items,
-        which `exchange` cannot do in a short or sparse table."""
-        i, j = self.rng.choice(self.J, 2, replace=False)
+        which `exchange` cannot do in a short or sparse table. When more than WINDOW steps are possible, the choice is made in a
+        window of that length whose place around the present step is uniform."""
+        i, j = self.draws.permutation(self.J)[:2]
         one, two = self.categories[i], self.categories[j]
-        choice = hexagons(int(one), int(two))
+        choice = hexagons(one, two)
         if not len(choice):
             return
-        (gain, lose), (up, down) = choice[self.rng.integers(len(choice))]
+        (gain, lose), (up, down) = choice[self.draws.below(len(choice))]
         a, total = self.x[i], self.x[i] + self.x[j]
         count = np.bincount(a * two + self.x[j], minlength=one * two).reshape(one, two)
         plus, minus = count[gain, up], count[lose, down]
-        steps = np.arange(-plus.min(), minus.min() + 1)
-        if len(steps) == 1:
+        low, high = -int(plus.min()), int(minus.min())
+        if low == high:
             return
-        weight = -self.logfactorial[plus[:, None] + steps].sum(0) - self.logfactorial[minus[:, None] - steps].sum(0)
-        weight = np.cumsum(np.exp(weight - weight.max()))
-        step = steps[min(np.searchsorted(weight, self.rng.random() * weight[-1], "right"), len(steps) - 1)]
+        if high - low >= WINDOW:
+            start = -self.draws.below(WINDOW)
+            low, high = max(low, start), min(high, start + WINDOW - 1)
+        step = low + self.draws.weighted(line(plus, minus, low, high))
         count[gain, up] += step
         count[lose, down] -= step
         cells = np.lexsort((np.repeat(np.arange(one), two), np.add.outer(np.arange(one), np.arange(two)).ravel()))
-        new = np.repeat(cells // two, count.ravel()[cells])                      # sorted by a + b
-        self.x[i][np.argsort(total + self.rng.random(self.N))] = new
+        self.x[i][self._same(total)[1]] = np.repeat(cells // two, count.ravel()[cells])            # both sorted by a + b
         self.x[j] = total - self.x[i]
 
     def redraw(self):
-        """Blocks of m random persons draw new responses to a random set of items, uniformly among all responses with the same
-        sums. A block keeps them when its own sufficient statistics stay. m = N with all items has a positive probability, so
-        every table can follow every other one."""
-        m, size = (min(1 + self.rng.geometric(.5), n) for n in (self.N, self.J))
-        items, persons = self.rng.choice(self.J, size, replace=False), self.rng.permutation(self.N)[:self.N // m * m]
+        """Blocks of m random persons draw new responses to a random set of items, uniformly among all patterns with the same
+        sums. A block keeps them when its own sufficient statistics stay. One in FULL of these moves takes all persons as one
+        block and all items. It proposes every table with the same total scores with the same positive probability, so every
+        table of the set can follow every other one, for every number of persons."""
+        if self.draws.one_in(FULL):
+            m, size = self.N, self.J
+        else:
+            m, size = 1 + self.draws.run(self.N - 1), 1 + self.draws.run(self.J - 1)
+        items, persons = self.draws.permutation(self.J)[:size], self.draws.permutation(self.N)[:self.N // m * m]
         old = self.x[np.ix_(items, persons)]
-        left, new, ways = old.sum(0, dtype=np.int64), np.empty_like(old), [np.ones(1)]
-        for i in items[:0:-1]:                                                   # numbers of responses of the last items by sum
-            ways.append(np.convolve(ways[-1], np.ones(self.categories[i])))
-        ways = ways[::-1]                                                        # ways[n]: of the items after the n-th
+        left, new = old.sum(0, dtype=np.int64), np.empty_like(old)
         for n, i in enumerate(items):
-            rest = left[:, None] - np.arange(self.categories[i])
-            table = np.where((rest >= 0) & (rest < len(ways[n])), ways[n][np.clip(rest, 0, len(ways[n]) - 1)], 0.).cumsum(1)
-            new[n] = (self.rng.random(len(left))[:, None] * table[:, -1:] >= table).sum(1)
+            new[n] = self.draws.responses(self.categories[i], tuple(sorted(self.categories[k] for k in items[n + 1:])), left)
             left = left - new[n]
         a, b = (t.reshape(size, -1, m) for t in (old, new))
         if self.shared:
@@ -183,15 +296,15 @@ class Tables:
             self.x[items] = rows
 
     def move(self, steps):
-        """Every step chooses one kind of move at random. All kinds are symmetric, so the chain is reversible and the uniform
-        distribution on the set of tables stays."""
+        """Every step chooses one kind of move with fixed probabilities. All kinds are symmetric, so the chain is reversible and
+        the uniform distribution on the set of tables stays."""
         for _ in range(steps):
-            kind = self.rng.random()
-            if kind < WIDE:
+            kind = self.draws.below(KINDS)
+            if kind == 0:
                 self.redraw()
-            elif kind < WIDE + LINK:
+            elif kind < 3:
                 self.link()
-            elif self.shared and self.rng.random() < .5:
+            elif self.shared and self.draws.below(2):
                 self.turn()
             else:
                 self.exchange()
@@ -218,6 +331,8 @@ class Statistic:
             start += size * K
         self.cell_of, self.base = np.concatenate(cell_of) + 1, np.array(base)
         self.E, self.first = np.array(E), np.array(first)
+        if not (np.isfinite(self.E).all() and (self.E > 0).all()):
+            raise ValueError(NOT_FINITE)
         self.free = np.array([max(sum(len(g) - 1 for g in pools[i]) - int(categories[i]) + 1, 1) for i in self.item], float)
 
     def __call__(self, x):
@@ -234,13 +349,13 @@ def chain(x, model, categories, pools, seed, tables=None, steps=STEPS, stream=(0
     seed: a whole number or a list of them, chosen without looking at the responses. stream: separates the chains of one seed."""
     x = np.asarray(x).astype(int)
     tables = tables or length(x.shape[1])
-    rng = np.random.default_rng(np.random.SeedSequence(seed, spawn_key=stream))
+    draws = Draws(seed, stream)
     statistic = Statistic(x.sum(1), categories, pools)
     values = np.empty((tables, len(statistic.item)))
-    place = int(rng.integers(tables))
+    place = draws.below(tables)
     values[place] = statistic(x.T)
     for path in (range(place + 1, tables), range(place - 1, -1, -1)):
-        walk = Tables(x, model, rng, categories)
+        walk = Tables(x, model, draws, categories)
         for n in path:
             walk.move(steps)
             values[n] = statistic(walk.x)
@@ -249,7 +364,9 @@ def chain(x, model, categories, pools, seed, tables=None, steps=STEPS, stream=(0
 
 def share(values, place):
     """Share of the tables with a value at least as large as the one at place, column by column. Equal tables give equal values
-    up to rounding."""
+    up to rounding. A comparison with a value that is not finite is always false and would make p too small: refused."""
+    if not np.isfinite(values).all():
+        raise ValueError(NOT_FINITE)
     seen = values[place]
     return (values >= seen - 1e-9 * (1 + abs(seen))).mean(0)
 
@@ -258,6 +375,8 @@ def common(values, free):
     """One value per table for all items: the largest S-X2 on a common scale, the cube root scale of a chi-square variable with
     `free` degrees of freedom. The scale only balances the items: it depends on the cells, not on the table, and p does not rest
     on it. An item with the same value in every table says nothing and is left out."""
+    if not np.isfinite(values).all():
+        raise ValueError(NOT_FINITE)
     moves = np.ptp(values, 0) > 1e-9 * (1 + values.max(0))
     if not moves.any():
         return np.zeros(len(values))
@@ -288,19 +407,20 @@ def without(x, model, categories, seed, tables=1000):
             fit = models.fit(x[:, use], model, categories[use])
             z, w = models.grid(fit["nodes"])
             pools = [r["groups"] for r in statistics.sx2(x[:, use], fit["curves"].probabilities(fit["v"], z), w, [0] * len(use))]
+            if any(pools):
+                each[k, use], every[k], _ = test(x[:, use], model, categories[use], pools, seed, tables, stream=(1, k))
         except ValueError:
             continue
-        if any(pools):
-            each[k, use], every[k], _ = test(x[:, use], model, categories[use], pools, seed, tables, stream=(1, k))
     return each, every
 
 
 def own(p, whole, each, every):
-    """p of every item for "this item follows the model, and at most one other item does not", and p of "at most one item deviates".
+    """p*_i of every item and p of "at most one item deviates".
 
-    p, whole: item values and common value of `test`; each, every: result of `without`. If at most one item deviates, either the
-    whole test or the test without this item follows the model, and there the p of every other item is valid. The largest p of
-    an item over the whole test and the tests without another item is at least as large, so it is valid too. A missing value
-    counts as 1."""
+    p, whole: item values and common value of `test`; each, every: result of `without`.
+    Hypothesis of p*_i: there is an item k (or none) other than i such that the model holds for the test without k. If no item
+    has to be left out, p_i of the whole test is valid; otherwise p_i of the test without k is. The largest of these p-values is
+    at least as large as the valid one, so P(p*_i <= a) <= a. This holds for every item by itself. For a statement about several
+    items at once the values have to be corrected for their number. A missing value counts as 1."""
     full = lambda v: np.where(np.isfinite(v), v, 1.)
-    return np.maximum(full(p), [np.delete(full(each[:, i]), i).max() for i in range(len(p))]), float(max(whole, full(every).max()))
+    return np.maximum(full(p), [np.delete(full(each[:, i]), i).max() for i in range(len(p))]), float(max(full(whole), full(every).max()))

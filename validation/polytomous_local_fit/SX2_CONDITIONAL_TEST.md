@@ -2,7 +2,7 @@
 
 Code: `core/local_fit_sx2_conditional.py`. S-X², its cells and its expected frequencies are unchanged. `SX2_NULL_DISTRIBUTION.md` (derivation of the weighted chi-square limit, protocol, failed criterion) stays valid as it is; nothing here certifies that p-value.
 
-Sections 1 to 11 are the record of the first two registrations and stay as written. An audit found defects in them; **sections 12 to 14 replace what they say about the random numbers, the moves, the calibration of the RSM, the FDR correction and single items.**
+Sections 1 to 11 are the record of the first two registrations and stay as written. An audit found defects in them; **sections 12 to 14 replace what they say about the random numbers, the moves, the calibration of the RSM, the FDR correction and single items.** A second audit found defects in sections 12 to 14, which also stay as written; **section 15 corrects them, sections 16 and 17 hold the fourth registration.**
 
 ## 1. Why the weighted chi-square limit failed the item criterion
 
@@ -238,6 +238,107 @@ Files and protocol were frozen before the first run (`sx2_conditional_confirmati
 **Decision.** By the rule of section 13 the model p-values of the PCM and the RSM are shown within the range of section 7, and p* for 4 to 20 items and at most 5000 persons.
 
 *Open.* How fast the chain moves in directions other than S-X² is measured only by the spread of p and by power, not proved. Items with several deviating neighbours cannot be judged one by one. The large-sample p-values of other models are not covered.
+
+## 15. Defects found after the third registration, and their correction
+
+**15.1 The full block of `redraw` was never proposed in tables with more than 54 persons.** Section 12.5 needs a block of all N persons with positive probability. The block size was 1 + a geometric number from NumPy. For probability ½ NumPy adds ½ + ¼ + … until the sum reaches a double precision number below 1; the sum reaches the largest one, 1 − 2⁻⁵³, after 53 terms. So no block had more than 54 persons, and *the proof of connection did not hold for the program when N > 54*, that is, in the whole range of the application. Now one of 64 `redraw` moves, chosen by a whole number, takes all persons as one block and all items; the other ones count coin tosses without a limit.
+
+**15.2 Rounded probabilities.** `link` drew from weights in floating point: far steps with a positive weight had weight 0, the others a relative error up to 7e-12. `redraw` counted patterns in floating point, which is exact only below 2⁵³. Persons were put into random order inside a group by sorting the group number plus a random fraction; 100 plus the largest fraction is rounded to 101, so with a probability of about 1e-14 per draw a person could enter the neighbouring group and change a total score. None of this is visible in results, but the symmetry of the moves was not exact, and the proof of section 12.1 assumes that it is. Now:
+
+- *Random decisions* (`Draws`) are whole numbers from rejection; permutations are exchanges with such numbers.
+- *Groups*: a random permutation of all persons, then a stable sort by the group number. The order inside every group is uniform and nobody can change the group.
+- *link*: the weights 1/Π(cell frequency)! are multiplied by a common factor that makes them whole numbers of any size, and a whole number below their sum decides. When more than 128 steps are possible, the choice is made in a window of 128 steps.
+- *redraw*: the numbers of patterns are whole numbers of any size. A response is chosen by comparing the first 62 random bits with the exact shares; when they do not decide, more bits are drawn until they do.
+
+**15.3 Every transition.** Let Ω(T) be the admissible set: persons with their total scores, for the PCM the category frequencies of every item, for the RSM the item totals, the category frequencies of the table and every item with every category.
+
+| Move | Choice, independent of the responses or a function of what the move keeps | Given the choice | Boundary and refusal |
+|---|---|---|---|
+| exchange | set of items | uniform on all tables with the same responses inside every group of equal sums: a uniform distribution on a class | one item: nothing changes. Category frequencies stay, so no refusal |
+| turn | pairs of items | uniform on the signs of the differences inside every group of equal absolute difference | a pair in which an item would lose a category stays: the uniform kernel is restricted to the admissible set, which keeps symmetry. Difference 0: no change |
+| link | two items, one hexagon | uniform on all tables on the line of the hexagon: Π1/(cell frequency)! times uniform sharing | one possible step: stays. Fewer than three categories: no hexagon, stays |
+| link, window | place of the window, uniform | P(s → t) = Σ (1/128) w(t)/w(window) over the windows that hold s and t; so w(s)P(s → t) = w(t)P(t → s) | the length of the line is the same for all its tables, so all of them use a window or none does |
+| redraw | block size, items, order of the persons | every block proposes y with probability Π 1/(number of patterns with the person's sum), which is the same from x and from y | a block with other sufficient statistics stays; when an item would lose a category, the whole move stays |
+
+A mixture with fixed probabilities (1/20 redraw, 2/20 link, 17/20 exchange or turn) and its powers are symmetric. So detailed balance holds exactly on Ω(T).
+
+*Connection.* Let x, y be in Ω(T). They have the same total scores. The full block with all items proposes y with probability Π_p 1/W(s_p) > 0, where W(s) is the number of patterns with the sum s, and accepts it, because y has the same sufficient statistics and no item lacks a category. Hence P(x → y) ≥ (1/20)(1/64) Π_p 1/W(s_p) > 0 **for all x, y in Ω(T), every N, both models.** The chain is irreducible and aperiodic, also with two moves between tables. ∎ For large tables this probability is astronomically small. It proves connection and says nothing about speed.
+
+*Exact check.* `sx2_conditional_kernel.py` runs the code of the application once for every possible sequence of random decisions and adds the probabilities as fractions, without simulation: six sets with 4 to 15 tables, PCM and RSM, equal and unequal numbers of categories, a set that hexagons do not connect, a set whose neighbours lack a category, and a line longer than the window. Every matrix is exactly symmetric, all rows sum to 1, and every entry of `redraw` is positive. `sx2_conditional_kernel.R` computes the 19 matrices in base R from the closed formulas of the table above; the largest difference is 1.1e-16.
+
+**15.4 Random bits and the generator.** P(p ≤ α | T) ≤ α and the connection are theorems about independent fair bits. The program uses PCG64, a generator with a finite state, started from one of 10¹⁵ seeds. It can only follow 10¹⁵ paths, so in a large table it cannot reach every other table, and the bound is no theorem about the program. It holds for the program as far as the output of PCG64 cannot be told apart from random bits. The same is true for every Monte Carlo test on a computer.
+
+**15.5 Error of the registered limits.** Section 13 says that the exact lower limits of the stage "items" have the error .05 together. That is wrong. The script used .05/11 per design, divided by the number of items for the items, and the same .05/11 again for "at most one item deviates" and for the common p. These are 69 + 9 + 2 = 80 comparisons with a total error of .087. The registration and its result stay as recorded. *Analysis after the registration:* with .05/80 for each comparison the total error is at most .05, whatever the dependence. No archived rate is above .05; the largest lower limit is .0327 (31 of 500). `sx2_conditional_counts.R` finds the same in base R.
+
+**15.6 Values that are not finite.** A comparison with a value that is not a number is false, so a statistic without a finite value got p = 0. Expected frequencies are at least 1 after pooling, and no such case occurred in the archived runs. Now a chain with such a value gives no p, and the application states the reason.
+
+**15.7 Power.** Section 12.7 says that nothing is lost in the other direction and that p*_i stays small when item i deviates. **This is withdrawn.** No power is guaranteed. Two deviating items can hide each other (section 14), a deviation can be absorbed by the estimates, and a chain that moves slowly can hide a difference. The recorded rates describe seven designs and nothing else.
+
+**15.8 Hypothesis of p*_i, exactly.** H_i: *there is a set of items that contains item i and all other items except at most one, and the model holds for these items together.*
+
+- *Valid value.* If the model holds for all items, P(p_i ≤ α) ≤ α. If it holds only without item k ≠ i, P(p_i(−k) ≤ α) ≤ α. p*_i is at least as large as both, so P(p*_i ≤ α) ≤ α under H_i, for every α and every kind of deviation of item k.
+- *Assumption.* When two or more other items deviate, H_i is false although item i may follow the model. A small p*_i then says nothing about item i. The gate, "at most one item deviates" with p ≤ .05, finds such cases only with the power it has (.71 in the PCM design with two changed items). It is a test, not a proof of the assumption, and the bound holds before the gate is applied, not given its result.
+- *Several items.* The bound holds for each item by itself. The probability that at least one of several items gets p*_i ≤ α is not bounded by α. For a statement about J items together multiply p*_i by J (Bonferroni) or use the method of Holm; both are valid for every dependence. The application shows the values without correction and says so.
+- *No evidence of fit.* A large p*_i does not show that the item fits.
+
+## 16. Fourth registration
+
+Requested by the owner after the second audit. Fixed before the first run. **No limit of the earlier registrations is changed.** The kernel is the one of section 15; shares of the moves, moves between tables and chain lengths are those of section 13. The constants 64, 128 and 62 were chosen by time only. All criteria that depend on the kernel are repeated with new random numbers for data and chains; the numbers 20301001 to 20301006 were never used before.
+
+- **Practical** (`sx2_conditional_practical.py`): seven data sets, 300 streams [20301004, data set, number], largest standard deviation of the 49 p-values ≤ .012; 40 items, five categories, 5000 persons, longest of three measurements ≤ 30 s.
+- **C4** (20301001): designs, samples, chains and criteria of C3.
+- **F4** (20301002): designs, samples, chains and criteria of F3.
+- **items4** (20301003): designs, samples and chains of the stage "items". A rate counts as above .05 when its exact lower limit with the error .05/80 is; the 80 comparisons together have at most the error .05. The changed item is found after the correction with a lower 97.5 % limit above .10 in each of the seven designs. This describes these designs and is no guarantee of power.
+- **Base R**: the 16 exact p-values of section 12.8 within 3.5 standard errors (12 chains of 20 000 tables, 20301006), S-X² within 1e-4, equal cells; the counts of items4 are repeated in base R from the p-values of every sample.
+- Archived: p of every sample and every stream, Monte Carlo standard errors, all time measurements.
+
+**Decision.** As in section 13: when a criterion for p* fails, p* is withheld; when any other one fails, all p-values of the PCM and the RSM are withheld. There is no second run of a failed stage.
+
+## 17. Results of the fourth registration
+
+All files, results and random numbers are archived in `sx2_conditional_confirmation/`: `C4`, `F4` and `items4` (`.json`, and `.csv.gz` with p of every sample), `practical4.csv.gz` (p of every stream), `kernel.csv`. Outputs: `EVIDENCE_sx2_conditional_practical_fourth.txt`, `…_check_fourth.txt`, `…_fitted_compare_fourth.txt`, `…_kernel.txt`, `…_kernel_R.txt`, `…_counts.txt`. **All criteria hold.**
+
+| Criterion | Limit | Result | Monte Carlo standard error |
+|---|---|---|---|
+| Standard deviation of p over 300 new streams, 49 p-values | .012 | largest .0091 | .0004 |
+| Time, 40 items, 5 categories, 5000 persons, longest of three | 30 s | PCM 8.7 s (8.4, 8.7, 8.0), RSM 19.7 s (19.7, 18.0, 18.6) | – |
+| C4, mean error rate of the four designs | 95 % interval within .04 to .06 | .0503 (.0483 to .0523) | .0010 |
+| F4, chain of the application, mean error rate | 95 % interval within .04 to .06 | .0517 (.0471 to .0562) | .0023 |
+| F4, standard error per design | .004 | .0032 (RSM), .0034 (PCM) | – |
+| Base R, 16 exact p-values with fitted frequencies | 3.5 standard errors | at most 1.81 | – |
+| Base R, S-X² and cells | 1e-4, equal | 5e-6, equal | – |
+| 80 comparisons with .05, error .05 for all together | no exact lower limit above .05 | largest .0298 (29 of 500) | .010 |
+| Changed item after the correction, seven designs | lower 97.5 % limit > .10 | found in .706 to .952 | at most .020 |
+
+Single designs of C4: .0513, .0493 (RSM), .0476, .0529 (PCM), standard error .002 each; F4: .0496 (RSM), .0538 (PCM). The calibration refused 21 of 6000 samples in C4, none in F4 and items4. Base R recounts all 80 rates of items4 from the archived p-values; they are equal. The exact check of the kernel, repeated after the runs, gives the same file.
+
+*Effect of the correction, 500 samples per design* (standard error at most .022).
+
+| Changed item | Any other, p (model) | Any other, p (item) | Changed item, p (model) | Changed item, p (item) | "At most one" rejected |
+|---|---|---|---|---|---|
+| RSM, 10 items, slope 2 | .604 | .006 | 1.000 | .942 | .058 |
+| PCM, 10 items, slope 2 | .446 | .002 | .930 | .706 | .010 |
+| RSM, slope 0.5 | .360 | .000 | 1.000 | .952 | .048 |
+| RSM, noise | .242 | .000 | .992 | .922 | .054 |
+| PCM, slope 0.5 | .246 | .002 | .972 | .846 | .034 |
+| PCM, noise | .268 | .000 | 1.000 | .950 | .036 |
+| RSM, steps | .780 | .028 | 1.000 | .952 | .048 |
+| none, RSM | .304 | .002 | – | – | .000 |
+| none, PCM | .306 | .000 | – | – | .000 |
+
+*Two changed items* (slope 0.5, described only). "At most one item deviates" is rejected in 1.000 (RSM) and .714 (PCM) of the samples; then the application gives no p*. In the PCM p* finds the changed items in .11 and .16 of the samples, in the RSM never. No other item is rejected.
+
+*Remarks.*
+- **The freeze record was incomplete.** The command that wrote `FREEZE_fourth.txt` was cut off after 7 of the 13 files, which was noticed only after the runs. The other hashes and the one of the protocol were added afterwards, marked as such, from the frozen copy from which all runs were started. By the change times of the file system no file of that copy was changed after the first run began. This is weaker evidence than a complete record written before the runs.
+- p* takes 50 s for the PCM and 61 s for the RSM with 20 items, 5 categories and 5000 persons (one measurement each, both at the same time). No limit was registered for it.
+
+**Decision.** By the rule of section 16 the model p-values of the PCM and the RSM stay available within the range of section 7, and p* for 4 to 20 items and at most 5000 persons.
+
+*Limits that remain.*
+- The bound P(p ≤ α) ≤ α is a theorem for independent random bits. The application uses PCG64 with a seed of the operating system; for it the bound is supported by the simulations, not proved.
+- Every table can be reached, but how fast the chain mixes is not proved. Slow mixing costs power, not validity. No power is guaranteed.
+- p* refers to one item, needs that at most one other item deviates, and is not corrected for the number of items. When it is given only after "at most one item deviates" was not rejected, that is a check of the assumption and no proof of it.
+- With missing responses the bound needs responses that are missing completely at random.
 
 ## Sources
 

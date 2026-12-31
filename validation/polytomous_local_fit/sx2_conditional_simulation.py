@@ -1,13 +1,14 @@
 """Error rate and power of the conditional S-X2 test with the engine of the application.
 
 Every sample runs the complete procedure: responses, calibration, pooling, S-X2, chain. The stages, seeds and criteria are fixed
-in SX2_CONDITIONAL_TEST.md, sections 7, 9 and 13. A result counts as a rejection when p <= .05.
+in SX2_CONDITIONAL_TEST.md, sections 7, 9, 13 and 16. A result counts as a rejection when p <= .05.
 The records of the stages A to L, F, F2, power and power2 belong to the commits named there. There the designs of a stage could
 share random numbers; now every design, sample and purpose has its own stream (SeedSequence with the key stage, design, sample).
 Usage, from the repository root, with PYTHONPATH=.:validation/polytomous_local_fit
-  python validation/polytomous_local_fit/sx2_conditional_simulation.py STAGE OUTPUT.json [SAMPLES]
+  python validation/polytomous_local_fit/sx2_conditional_simulation.py STAGE OUTPUT.json [SAMPLES]     also writes OUTPUT.csv.gz, p of every sample
   python validation/polytomous_local_fit/sx2_conditional_simulation.py check FOLDER
 """
+import gzip
 import json
 import sys
 import time
@@ -143,11 +144,11 @@ def designs(stage):
                                    ("RSM", 5, 4, 20000, "centred", 1., 0.), ("PCM", 5, 4, 20000, "centred", 1., 0.)]
     if stage in ("F", "F2"):                               # chain of the application at full length
         return 1500, FIRST if stage == "F" else SECOND, False, [(m, 6, 4, 500, "random", 1., 0.) for m in BOTH]
-    if stage == "C3":                                      # the four designs of stage C that shared random numbers in pairs
+    if stage in ("C3", "C4"):                                      # the four designs of stage C that shared random numbers in pairs
         return 1500, (100, 2), False, [(m, 8, 4, 1000, shape, 1., 0.) for m in BOTH for shape in ("spread", "skewed")]
-    if stage == "F3":
+    if stage in ("F3", "F4"):
         return 750, THIRD, False, [(m, 6, 4, 500, "random", 1., 0.) for m in BOTH]
-    if stage == "items":                                   # the seven designs of the power stage, no deviating item, two deviating items
+    if stage in ("items", "items4"):                       # the seven designs of the power stage, no deviating item, two deviating items
         return 500, ITEMS, "items", designs("power")[3] + [(m, 8, 4, 800, "centred", 1., 0., "normal", "") for m in BOTH] + \
             [(m, 8, 4, 800, "centred", 1.2, 0., "normal", "two slope 0.5") for m in BOTH]
     if stage in ("power", "power2"):
@@ -157,25 +158,46 @@ def designs(stage):
     raise ValueError(stage)
 
 
-def check_items(tables):
-    """Criteria of section 13 for the single items. A rate is above .05 when its exact lower limit is; the error of these limits is
-    .05 for the stage: divided by the number of designs and, for items, by their number."""
-    found, share = [], .05 / len(tables)
+def raw(path, results):
+    """p of every sample, one line per design and sample: p of the items, for the stage of the items also p of the single items
+    (without the gate), common p and p of "at most one item deviates". Empty: no result."""
+    lines = []
+    for at, r in results:
+        for number, one in enumerate(r):
+            values = np.r_[one[:, 0], one[:, 2], one[0, 3:]] if one.shape[1] == 5 else one[:, 0]
+            lines.append(f"{at},{number}," + ",".join("" if np.isnan(v) else f"{v:.6g}" for v in values))
+    with open(path, "wb") as f, gzip.GzipFile("", "wb", mtime=0, fileobj=f) as g:
+        g.write(("\n".join(lines) + "\n").encode())
+
+
+def comparisons(tables):
+    """Number of rates that are compared with .05: items that follow the model, "at most one item deviates", common p."""
+    return sum(t["design"][1] - len(t["changed"]) + 1 + (not t["changed"]) for t in tables if len(t["changed"]) < 2)
+
+
+def check_items(tables, simultaneous, show=True):
+    """Criteria for the single items. A rate is above .05 when its exact lower limit is. simultaneous: the limits together have the
+    error .05 (section 16). Otherwise the limits registered in section 13: .05 divided by the number of designs and, for items, by
+    their number. Those have the error .087 together, not .05 as stated there (section 15)."""
+    found, share, worst = [], .05 / (comparisons(tables) if simultaneous else len(tables)), 0.
     for t in tables:
         n, J, name, other = t["samples"] - t["not_calibrated"], t["design"][1], " ".join(map(str, t["design"])), [i for i in range(t["design"][1]) if i not in t["changed"]]
         low = lambda y, a: float(beta.ppf(a, y, n - y + 1)) if y else 0.
         before, after = (np.array(t[k])[other] / n for k in ("before", "after"))
-        print(f"  {name}: other items rejected {before.mean():.3f} (largest {before.max():.3f}), corrected {after.mean():.3f} ({after.max():.3f}); any of them {t['any_other_before'] / n:.3f}, "
+        n and show and print(f"  {name}: other items rejected {before.mean():.3f} (largest {before.max():.3f}), corrected {after.mean():.3f} ({after.max():.3f}); any of them {t['any_other_before'] / n:.3f}, "
               f"corrected {t['any_other_after'] / n:.3f}; changed item {[round(t['before'][i] / n, 3) for i in t['changed']]}, corrected {[round(t['after'][i] / n, 3) for i in t['changed']]}; "
               f"common p {t['common'] / n:.3f}; more than one item {t['more_than_one'] / n:.3f}; refused {t['not_calibrated']}")
         if len(t["changed"]) < 2:
-            found += [f"{name}: item {i + 1} above .05" for i in other if low(t["after"][i], share / J) > .05]
+            single = share if simultaneous else share / J
+            worst = max([worst, low(t["more_than_one"], share)] + [low(t["after"][i], single) for i in other] + [low(t["common"], share)] * (not t["changed"]))
+            found += [f"{name}: item {i + 1} above .05" for i in other if low(t["after"][i], single) > .05]
             found += [f"{name}: 'at most one item' rejected above .05"] * (low(t["more_than_one"], share) > .05)
         if len(t["changed"]) == 1:                         # refused samples count as not rejected
             hits = t["after"][3]
             found += [f"{name}: misfit not detected after the correction"] * (not (hits and beta.ppf(.025, hits, t["samples"] - hits + 1) > .10))
         if not t["changed"]:
             found += [f"{name}: common p rejected above .05"] * (low(t["common"], share) > .05)
+    print(f"  {comparisons(tables)} comparisons with .05, {'error .05 for all together' if simultaneous else 'limits of section 13'}: largest lower limit {worst:.4f}")
     return found
 
 
@@ -190,8 +212,11 @@ def check(folder):
         tables, found = json.loads((Path(folder) / f"{stage}.json").read_text(encoding="utf-8")), []
         if [t["design"] for t in tables] != [list(d) for d in designs(stage)[3]] or any(t["samples"] != designs(stage)[0] for t in tables):
             found.append("designs or numbers of samples differ from the protocol")
-        if stage == "items":
-            found += check_items(tables)
+        if stage.startswith("items"):
+            found += check_items(tables, stage != "items")
+            if stage == "items":
+                late = check_items(tables, True, show=False)
+                print("  analysis after the registration, error .05 for all comparisons together:", "; ".join(late) or "no rate above .05")
             failures += len(found)
             print("\n".join("FAILED " + f for f in found) or f"stage {stage}: all criteria hold")
             continue
@@ -223,7 +248,8 @@ def check(folder):
 
 
 SEEDS = dict(A=20280101, B=20280102, C=20280103, D=20280104, H=20280105, L=20280106, F=20280107, power=20280108, F2=20280307, power2=20280308,   # F2, power2: second registration
-             C3=20290501, F3=20290502, items=20290503)                       # third registration
+             C3=20290501, F3=20290502, items=20290503,                       # third registration
+             C4=20301001, F4=20301002, items4=20301003)                      # fourth registration
 
 
 if __name__ == "__main__":
@@ -235,12 +261,14 @@ if __name__ == "__main__":
         stage, seed = stage[6:], 20270301
     n, tables, limit, which = designs(stage)
     n = int(sys.argv[3]) if len(sys.argv) > 3 else n
-    out = []
+    out, every = [], []
     with Pool() as pool:
         for at, design in enumerate(which):
             start = time.time()
             r = np.array(pool.map(sample, [(design, seed, at, s, tables, limit) for s in range(n)], chunksize=2))
-            if stage == "items":
+            every.append((at, r))
+            raw(Path(path).with_suffix(".csv.gz"), every)
+            if limit == "items":
                 out.append(dict(items_summary(design, r), tables=tables[0], steps=tables[1]))
                 print(out[-1], f"{time.time() - start:.0f} s", flush=True)
                 Path(path).write_text(json.dumps(out, indent=1), encoding="utf-8")

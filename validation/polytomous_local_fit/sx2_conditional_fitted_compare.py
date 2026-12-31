@@ -1,4 +1,4 @@
-"""Chain of the application against the exact values of base R (section 13 of SX2_CONDITIONAL_TEST.md).
+"""Chain of the application against the exact values of base R (sections 13 and 16 of SX2_CONDITIONAL_TEST.md).
 
 The values of base R are read from EVIDENCE_sx2_conditional_fitted.txt, the output of sx2_conditional_fitted.R.
 Usage: PYTHONPATH=. python validation/polytomous_local_fit/sx2_conditional_fitted_compare.py
@@ -14,7 +14,7 @@ from core.local_fit_statistics import sx2
 from core.local_fit_sx2_conditional import test
 
 DATA = dict(first="000 010 012 100 100 101 112 121 122 122 201 210 222", second="000 000 010 020 110 111 111 201 202 211 212 212 221")
-CHAINS, TABLES, SEED, LIMIT = 12, 20000, 20290604, 3.5
+CHAINS, TABLES, SEED, LIMIT = 12, 20000, 20301006, 3.5
 
 
 def chain(job):

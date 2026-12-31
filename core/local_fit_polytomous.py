@@ -217,7 +217,11 @@ def _sx2_items_rasch(records, names, fit, x, seed, single):
     if out["withheld"] or not any(r["groups"] for r in records):
         return out
     seed = conditional.new_seed() if seed is None else int(seed)
-    p, common, _ = conditional.test(x[whole], model, K, [r["groups"] for r in records], seed)
+    try:
+        p, common, _ = conditional.test(x[whole], model, K, [r["groups"] for r in records], seed)
+    except ValueError as error:
+        out["withheld"] = str(error)
+        return out
     table["p (model)"] = p
     out.update(seed=seed, tests=pd.DataFrame({"Sınanan varsayım": ["Model bütün maddeler için geçerlidir"], "p": [common]}))
     if single:

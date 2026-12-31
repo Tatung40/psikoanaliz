@@ -18467,17 +18467,17 @@
     "tr": "p (model), modelin bütün maddeler için geçerli olduğu varsayımını sınar. Küçük bir değer, uyumsuz olanın o madde olduğunu göstermez: uyumsuz bir madde diğer maddelerin değerlerini de küçültür. Beklenen S-X², model geçerliyken istatistiğin ortalamasıdır. Serbestlik derecesi ve RMSEA verilmez; dağılımın tam sayılı bir serbestlik derecesi yoktur.",
     "en": "p (model) tests the hypothesis that the model holds for all items. A small value does not show that this is the misfitting item: one misfitting item also lowers the values of the other items. The expected S-X² is the mean of the statistic when the model holds. No degrees of freedom and no RMSEA are given; the distribution has no whole-number degrees of freedom."
   },
-  "ui.local_fit.b133f48c4436": {
-    "tr": "p (madde), o maddenin modele uyduğu varsayımını sınar. Başka en çok bir maddenin uyumsuz olabileceğini varsayar. p (madde çıkarılınca model), o madde olmadan kalan testin modele uyduğu varsayımını sınar.",
-    "en": "p (item) tests the hypothesis that this item fits the model. It assumes that at most one other item may misfit. p (model without the item) tests the hypothesis that the test without this item fits the model."
+  "ui.local_fit.c4b37597d68e": {
+    "tr": "p (madde), bu maddenin ve en çok biri dışında bütün diğer maddelerin modele birlikte uyduğu varsayımını sınar. Değerler madde sayısı için düzeltilmemiştir. Büyük bir değer, maddenin modele uyduğunu göstermez. p (madde çıkarılınca model), o madde olmadan kalan testin modele uyduğu varsayımını sınar.",
+    "en": "p (item) tests the hypothesis that this item and all other items except at most one fit the model together. The values are not corrected for the number of items. A large value does not show that the item fits the model. p (model without the item) tests the hypothesis that the test without this item fits the model."
   },
   "ui.local_fit.15df7c6a9cd2": {
     "tr": "p (model): toplam puanları ve kategori sıklıkları aynı olan 4000 yanıt tablosu (10 maddeden kısa testte 10 000; gözlenen tablo dahil) içinde S-X² değeri gözlenenden küçük olmayanların oranı; Markov zinciri, Besag–Clifford yöntemi. Büyük örneklem ya da normal dağılım varsayılmaz. Ortak p, maddelerin en büyük S-X² değerini aynı tablolarla karşılaştırır; madde sayısı için düzeltme gerektirmez.",
     "en": "p (model): the share of 4000 response tables with the same total scores and category frequencies (10,000 for tests with fewer than 10 items; including the observed table) whose S-X² is not below the observed one; Markov chain, Besag–Clifford method. No large sample or normal distribution is assumed. The common p compares the largest S-X² of the items with the same tables; it needs no correction for the number of items."
   },
-  "ui.local_fit.22285beb1f81": {
-    "tr": "p (madde): maddenin bütün testteki ve diğer maddelerin her biri çıkarıldığındaki p değerlerinin en büyüğü. En çok bir madde uyumsuzsa bu değer geçerlidir. Her kısa test yeniden kestirilir ve 1000 tabloyla sınanır.",
-    "en": "p (item): the largest p-value of the item in the whole test and in the tests without each of the other items. It is valid if at most one item misfits. Every shorter test is estimated again and tested with 1000 tables."
+  "ui.local_fit.0dc352af847b": {
+    "tr": "p (madde): maddenin bütün testteki ve diğer maddelerin her biri çıkarıldığındaki p değerlerinin en büyüğü. Diğer maddelerden en çok biri uyumsuzsa her değer tek başına geçerlidir. Birkaç madde için birlikte karar verilecekse değerler madde sayısıyla çarpılmalıdır (Bonferroni). Her kısa test yeniden kestirilir ve 1000 tabloyla sınanır.",
+    "en": "p (item): the largest p-value of the item in the whole test and in the tests without each of the other items. Each value by itself is valid if at most one of the other items misfits. For a joint decision about several items the values must be multiplied by the number of items (Bonferroni). Every shorter test is estimated again and tested with 1000 tables."
   },
   "ui.local_fit.3e6306e3fcde": {
     "tr": "S-X² ile model sınaması",
@@ -18510,6 +18510,10 @@
   "ui.local_fit.9b0fcca9a489": {
     "tr": "S-X² ile uyumsuz maddeyi ayırt et (test her madde olmadan yeniden sınanır; daha uzun sürer)",
     "en": "Identify the misfitting item with S-X² (the test is repeated without each item; takes longer)"
+  },
+  "ui.local_fit.d323ff374d60": {
+    "tr": "S-X² p değeri verilmedi: istatistik ya da beklenen sıklıklar sonlu değil.",
+    "en": "No S-X² p-value is given: the statistic or the expected frequencies are not finite."
   },
   "ui.local_fit.9e26fbd52a7d": {
     "tr": "Maddeye özgü p değeri 4–20 madde ve en çok 5000 birey için hesaplanır.",
