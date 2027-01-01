@@ -30,6 +30,8 @@ SEE, standard errors and the NEC (covariate) design are not produced.
 """
 from __future__ import annotations
 
+import math
+
 import numpy as np
 from scipy.optimize import brentq, fminbound
 from scipy.special import expit, log_expit, log_ndtr, logsumexp
@@ -114,6 +116,59 @@ def _plateaus(s, y, h, mean, var):
     return cdf_at((c[1:] + c[:-1])[np.diff(c) - 2 * BUNIF * a * h > 1e-9] / 2, s, y, h, mean, var, "uniform")
 
 
+def _cdf_parts(point, distribution, kernel, sign=1):
+    """F = sum(weights for z >= 0) + signed small tails; never round Phi(z) to 1."""
+    r, x, h, mean, var = distribution
+    keep = r > 0
+    w = r[keep]
+    a = _shrink(var, h, kernel)
+    z = sign * (point - a * x[keep] - (1 - a) * mean) / (a * h)
+    left = z >= 0
+    log_tail = log_ndtr(-abs(z)) if kernel == "gaussian" else log_expit(-abs(z) / SLOG)
+    return w[left], np.log(w) + log_tail, left
+
+
+def _interior_inverse(point, candidate, source, target, kernel, sign=1):
+    """Sign of G(y)-F(x) without cancellation of a common interior plateau mass.
+
+    Compute the difference of the two step masses with fsum, then combine the
+    remaining signed tails in log space. A monotone continuous CDF has a unique
+    root even between widely separated observed scores.
+    """
+    base_x, tails_x, left_x = _cdf_parts(point, source, kernel, sign)
+
+    def residual(y):
+        base_y, tails_y, left_y = _cdf_parts(y, target, kernel, sign)
+        delta = math.fsum([*base_y, *(-base_x)])
+        positive = [tails_y[~left_y], tails_x[left_x]]
+        negative = [tails_y[left_y], tails_x[~left_x]]
+        if delta > 0:
+            positive.append([math.log(delta)])
+        elif delta < 0:
+            negative.append([math.log(-delta)])
+        lp = logsumexp(np.concatenate(positive))
+        ln = logsumexp(np.concatenate(negative))
+        if np.isneginf(lp) and np.isneginf(ln):
+            raise ValueError("Çekirdek eşitlemede iç dağılım farkı sayısal olarak doğrulanamadı")
+        return float(sign * np.tanh((lp - ln) / 2))
+
+    # Keep the existing ordinary result if independently bracketed to this
+    # numerical resolution; otherwise recover the original, unrounded equation.
+    def certified(y):
+        eps = max(1e-10, 64 * np.finfo(float).eps * abs(y))
+        return residual(y - eps) < 0 < residual(y + eps)
+
+    if np.isfinite(candidate) and certified(candidate):
+        return candidate
+    lo, hi = target[1].min() - 1000, target[1].max() + 1000
+    if not residual(lo) < 0 < residual(hi):
+        raise ValueError("Çekirdek eşitlemede iç dağılım kökü güvenilir biçimde sınırlandırılamadı")
+    y = brentq(residual, lo, hi, xtol=1e-14, rtol=4 * np.finfo(float).eps, maxiter=500)
+    if not certified(y):
+        raise ValueError("Çekirdek eşitlemede iç dağılım kökü sayısal olarak doğrulanamadı")
+    return y
+
+
 def _equivalent(points, source, target, kernel):
     """G^-1(F(points)). The probability scale loses the tails: F underflows to 0 or rounds to 1 and the inverse would then
     return the edge of its search interval. There the same equation is solved on the log scale of the smaller tail."""
@@ -129,13 +184,29 @@ def _equivalent(points, source, target, kernel):
             raise ValueError("Tekdüze çekirdekte bazı puanların tek bir eşdeğeri yoktur: birikimli dağılım, gözlenmeyen "
                              "puanlar boyunca sabit kalıyor")
         lower = upper = np.zeros(len(u), bool)
-    out = np.empty(len(u)); middle = ~(lower | upper); out[middle] = invert(u[middle], *target, kernel)
+    out = np.empty(len(u)); middle = ~(lower | upper)
+    if kernel == "uniform":
+        out[middle] = invert(u[middle], *target, kernel)
+    else:
+        # Use the old fast inversion as a candidate, but check the original
+        # equation, not its rounded probability, before accepting it.
+        for j in np.flatnonzero(middle):
+            try:
+                candidate = invert(u[j:j+1], *target, kernel)[0]
+            except ValueError:
+                candidate = np.nan
+            out[j] = _interior_inverse(points[j], candidate, source, target, kernel, -1 if u[j] > .5 else 1)
     for part, sign in ((lower, 1), (upper, -1)):
         if part.any():
             goal = _log_tail(points[part], *source, kernel, sign)
             lo, hi = target[1].min() - 1000, target[1].max() + 1000
-            out[part] = [brentq(lambda t: _log_tail([t], *target, kernel, sign)[0] - g, lo, hi, xtol=1e-14,
-                                rtol=4 * np.finfo(float).eps) for g in goal]
+            for j, g in zip(np.flatnonzero(part), goal):
+                try:
+                    candidate = brentq(lambda t: _log_tail([t], *target, kernel, sign)[0] - g,
+                                       lo, hi, xtol=1e-14, rtol=4 * np.finfo(float).eps)
+                except ValueError:
+                    candidate = np.nan
+                out[j] = _interior_inverse(points[j], candidate, source, target, kernel, sign)
     return out
 
 
@@ -192,3 +263,4 @@ def kernel_equate(design, *, kernel="gaussian", x=None, y=None, a=None, r=None, 
             return dict(design=design, kernel=kernel, eqYx=eqYx, h=dict(hxP=hxP, hyQ=hyQ, haP=haP, haQ=haQ), eAx=eAx)
     eqYx = _equivalent(x, (r, x, h["hx"], mx, vx), (s, y, h["hy"], my, vy), kernel)
     return dict(design=design, kernel=kernel, eqYx=eqYx, h=h, r=r, s=s)
+
